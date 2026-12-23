@@ -46,7 +46,9 @@ dropped-claims.jsonl  optional: {"key", "field", "language", "source", "hash",
                   sexualises minors; so it stays out of Git
 chinese-conversions.jsonl  optional: {"source", "traditional"}: a phrase that the
                   converter turns into wrong characters, or that the source
-                  misspells, and the right Traditional of the same length
+                  misspells, and the right Traditional of the same length. With
+                  "whole": true it counts only as the whole text, for a character
+                  such as "面" that means something else inside longer texts
 corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one change:
     "value"       the new value of the field, or null to empty it. A list field
                   accepts only null, which drops everything the sources gave
@@ -379,12 +381,14 @@ def _converter(path):
     for row in rows:
         same_length = row["source"] and len(row["source"]) == len(row["traditional"])
         _check(same_length, f"the Traditional of {row['source']!r} must have the same length")
-    phrases = {row["source"]: row["traditional"] for row in rows}
-    if not phrases:
-        return _to_traditional
-    pattern = re.compile("|".join(re.escape(phrase) for phrase in sorted(phrases, key=len, reverse=True)))
+    whole = {row["source"]: row["traditional"] for row in rows if row.get("whole")}
+    phrases = {row["source"]: row["traditional"] for row in rows if not row.get("whole")}
+    longest_first = sorted(phrases, key=len, reverse=True)
+    pattern = re.compile("|".join(map(re.escape, longest_first)) or "(?!)")  # without phrases, nothing matches
 
     def convert(text):
+        if text in whole:
+            return whole[text]
         # The whole text is converted first, because OpenCC looks at the context.
         shown = _to_traditional(text)
         matches = list(pattern.finditer(text))

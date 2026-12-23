@@ -11,8 +11,9 @@ import shutil
 import pytest
 
 from ekotoba.dataset import normalise
+from pipeline.build import build
 from pipeline.selection import THRESHOLD, SelectionError, record
-from pipeline.sources import SourceError
+from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
     INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
 )
@@ -226,11 +227,16 @@ def test_unplaced_tag_goes_to_review():
     assert not review.keys() & {row["key"] for row in stored("decisions")}
 
 
-def test_every_candidate_has_one_decision(tmp_path):
-    cache = INPUTS.parent / ".cache"
+@pytest.fixture(scope="module")
+def cache():
+    folder = INPUTS.parent / ".cache"
     register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
-    if not all((cache / file["path"]).exists() for files in register["snapshots"].values() for file in files):
+    if not all((folder / file["path"]).exists() for files in register["snapshots"].values() for file in files):
         pytest.skip("snapshots not fetched")
+    return folder
+
+
+def test_every_candidate_has_one_decision(cache, tmp_path):
     inputs = shutil.copytree(INPUTS, tmp_path / "inputs")
 
     # Without new verdicts the stored decisions must settle every candidate, and stay as they are.
@@ -269,3 +275,32 @@ def test_the_five_style_groups_are_filled():
 
 def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    folder = shutil.copytree(INPUTS, tmp_path / "inputs")
+    (folder / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
+    return folder
+
+
+def test_every_filled_core_field_is_confirmed(inputs, cache, tmp_path):
+    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    assert result.unconfirmed_core == []
+    [watercolor] = [
+        entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
+    ]
+    assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}
+
+
+def test_core_value_without_a_matching_hash_is_unconfirmed(inputs, cache, tmp_path):
+    rows = read_rows(inputs / "confirmations.jsonl")
+    changed = next(row for row in rows if row["field"] == "names")
+    changed["hash"] = "0" * 64
+    write_rows(inputs / "confirmations.jsonl", *rows)
+
+    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    assert result.unconfirmed_core == [{name: changed[name] for name in ("id", "field", "language")}]
+    assert not (tmp_path / "data").exists()

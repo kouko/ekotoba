@@ -1,5 +1,8 @@
 {"id": "ek-000061", "field": "names", "language": "zh", "by": "ai", "value": "單色"}
 {"id": "ek-000076", "field": "secondary_categories", "language": null, "by": "ai", "remove": "scene/city"}
+{"id": "ek-000100", "field": "names", "language": "zh", "by": "ai", "value": "單眼閉合"}
+{"id": "ek-000106", "field": "names", "language": "zh", "by": "ai", "value": "頸圈"}
+{"id": "ek-000106", "field": "synonyms", "language": "zh", "by": "ai", "add": "項圈"}
 {"id": "ek-000128", "field": "names", "language": "ja", "by": "ai", "value": "へそ出し"}
 {"id": "ek-000128", "field": "names", "language": "zh", "by": "ai", "value": "露腰"}
 {"id": "ek-000143", "field": "names", "language": "ja", "by": "ai", "value": "お腹"}
@@ -7,6 +10,8 @@
 {"id": "ek-000206", "field": "names", "language": "ja", "by": "ai", "value": "Oの字口"}
 {"id": "ek-000216", "field": "names", "language": "ja", "by": "ai", "value": "水色瞳"}
 {"id": "ek-000228", "field": "names", "language": "zh", "by": "ai", "value": "毛皮鑲邊"}
+{"id": "ek-000234", "field": "names", "language": "zh", "by": "ai", "value": "黑色頸圈"}
+{"id": "ek-000234", "field": "synonyms", "language": "zh", "by": "ai", "add": "黑色項圈"}
 {"id": "ek-000245", "field": "names", "language": "ja", "by": "ai", "value": "キラキラ"}
 {"id": "ek-000245", "field": "subcategory", "language": null, "by": "ai", "value": "light-colour/particles"}
 {"id": "ek-000261", "field": "names", "language": "ja", "by": "ai", "value": "首傾げ"}
@@ -18,10 +23,15 @@
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
 {"id": "ek-002864", "field": "names", "language": "zh", "by": "ai", "value": "鋼筆畫"}
 {"id": "ek-002864", "field": "synonyms", "language": "zh", "by": "ai", "add": "鋼筆繪製"}
+{"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
+{"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
+{"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
+{"id": "ek-005147", "field": "synonyms", "language": "zh", "by": "ai", "add": "蒸汽朋克"}
 {"id": "ek-006411", "field": "names", "language": "zh", "by": "ai", "value": "日本畫"}
 {"id": "ek-006448", "field": "names", "language": "ja", "by": "ai", "value": "書道"}
 {"id": "ek-006454", "field": "names", "language": "ja", "by": "ai", "value": "イリデッセンス"}
@@ -29,6 +39,8 @@
 {"id": "ek-006455", "field": "names", "language": "ja", "by": "ai", "value": "毛筆"}
 {"id": "ek-006463", "field": "synonyms", "language": "en", "by": "ai", "add": "ukiyo-ye"}
 {"id": "ek-006463", "field": "synonyms", "language": "en", "by": "ai", "remove": "uikyo-ye"}
+{"id": "ek-006472", "field": "names", "language": "zh", "by": "ai", "value": "錄影帶偽影"}
+{"id": "ek-006472", "field": "synonyms", "language": "zh", "by": "ai", "add": "錄像帶偽影"}
 {"id": "ek-006473", "field": "names", "language": "ja", "by": "ai", "value": "太いアウトライン"}
 {"id": "ek-006479", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽波"}
 {"id": "ek-006493", "field": "names", "language": "zh", "by": "ai", "value": "色階斷層"}
@@ -103,5 +115,6 @@
 {"id": "ek-006649", "field": "names", "language": "zh", "by": "ai", "value": "溼畫法"}
 {"id": "ek-006652", "field": "names", "language": "en", "by": "ai", "value": "woodcut"}
 {"id": "ek-006652", "field": "synonyms", "language": "en", "by": "ai", "add": "woodcut process"}
+{"id": "ek-006667", "field": "names", "language": "ja", "by": "ai", "value": "ペニス"}
 {"id": "ek-006682", "field": "names", "language": "ja", "by": "ai", "value": "海苔修正"}
 {"id": "ek-006892", "field": "names", "language": "zh", "by": "ai", "value": "X光透視"}

@@ -101,16 +101,22 @@ def test_priority_and_conversion(out):
 
 
 def test_stored_phrase_replaces_a_wrong_conversion(inputs, out):
-    rows = [{"source": "粉发", "traditional": "粉髮"}, {"source": "粉发光", "traditional": "粉發光"}]
+    rows = [
+        {"source": "粉发", "traditional": "粉髮"},
+        {"source": "粉发光", "traditional": "粉發光"},
+        {"source": "面", "traditional": "麵", "whole": True},
+    ]
     path = inputs / "chinese-conversions.jsonl"
     path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
-    texts = [claim("glare", "synonyms", text, "wangjue520", "zh") for text in ("浅粉发", "粉发光", "发光")]
+    texts = [claim("glare", "synonyms", text, "wangjue520", "zh") for text in ("浅粉发", "粉发光", "发光", "面", "面纱")]
     build(inputs, CLAIMS + texts, out)
 
     assert load(out).entries["ek-000007"]["synonyms"]["zh"] == [
         value("發光", "wangjue520", original="发光"),
         value("淺粉髮", "wangjue520", original="浅粉发"),
         value("粉發光", "wangjue520", original="粉发光"),
+        value("麵", "wangjue520", original="面"),
+        value("面紗", "wangjue520", original="面纱"),
     ]
 
     path.write_text(json.dumps({"source": "粉发", "traditional": "粉紅髮"}), encoding="utf-8")
