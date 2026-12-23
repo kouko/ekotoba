@@ -31,7 +31,7 @@ WIKI_BODY = """An invented wiki text about [[Cat|cats]] and [[fake_ears]], a.k.a
 See "this page":[https://example.org/a_(b)] or "that one":https://example.org/c.\r
 * [[tail]]\r
 * !post #1\r
-* [[Paw]]: only when visible\r
+* [[Paw]]: only when visible. Common on a [[training_bra]] (e.g. a cat). Lolita stays.\r
 See also: [[wolf ears]], [[dog ears]].\r
 \r
 h4. See also\r
@@ -47,7 +47,7 @@ def cache(tmp_path):
         database.execute("PRAGMA journal_mode = WAL")  # as in the real file
         database.execute("CREATE TABLE tags (name TEXT, body_raw TEXT)")
         database.executemany(
-            "INSERT INTO tags VALUES (?, ?)", [("cat_ears", WIKI_BODY), ("bow", "h4. See also\n\n* [[ribbon]]")]
+            "INSERT INTO tags VALUES (?, ?)", [("cat_ears", WIKI_BODY), ("bow", "Seen on [[Loli|lolis]].\n\nh4. See also\n\n* [[ribbon]]")]
         )
     database.close()
     return folder
@@ -60,6 +60,7 @@ def inputs(tmp_path, cache):
     folder.mkdir()
     for name in ("mappings.jsonl", "wikidata.jsonl", "wikipedia.jsonl"):
         shutil.copy(FIXTURES / name, folder)
+    shutil.copy(Path(__file__).parents[1] / "inputs" / "exclusion-rules.json", folder)
     snapshots = {
         source: [
             {
@@ -248,7 +249,7 @@ def test_local_wiki_text_absent_from_built_files(inputs, cache, tmp_path):
         {
             "tag": "cat_ears",
             "value": "An invented wiki text about cats and fake ears, a.k.a. nekomimi.\n\n"
-            "See this page or that one.\n* Paw: only when visible",
+            "See this page or that one.\n* Paw: only when visible. Lolita stays.",
             "source": "danbooru-wiki",
             "origin": "source",
             "confirmed_by": None,

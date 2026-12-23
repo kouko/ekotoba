@@ -60,13 +60,12 @@ of such a key is in a second row, without id.
 
 import csv
 import json
-import re
-import tempfile
 from collections import Counter
 from pathlib import Path
 
 from ekotoba.dataset import LANGUAGES, normalise
-from pipeline.sources import META, locked, read_claims, write_local_wiki
+from pipeline.rules import finder, read_rules
+from pipeline.sources import META, locked, read_claims, read_wiki
 
 THRESHOLD = 1000
 MEDIUM_ENDINGS = ("(medium)", " media")
@@ -108,7 +107,7 @@ def list_candidates(inputs, cache):
         candidate = facts.setdefault(key, _candidate(term["key"]))
         for language, name in term.get("names", {}).items():
             candidate["names"][language].append({"value": name, "source": OWN_SOURCE})
-    for row in _wiki_rows(inputs, cache):
+    for row in read_wiki(inputs, cache):
         if normalise(row["tag"]) in chosen:
             facts[normalise(row["tag"])]["descriptions"]["en"].append({"value": row["value"], "source": row["source"]})
 
@@ -234,57 +233,37 @@ def _meta_tags(inputs, cache):
     return {tag for tag, category in categories.items() if category == META}
 
 
-def _wiki_rows(inputs, cache):
-    with tempfile.TemporaryDirectory() as folder:
-        path = Path(folder, "wiki.jsonl")
-        write_local_wiki(inputs, cache, path)
-        return _read_rows(path)
-
-
 # Rules
 
 
 def _rules(inputs):
     """Return a function from a candidate to its rule result and the texts to keep out."""
-    content = json.loads((inputs / "exclusion-rules.json").read_text(encoding="utf-8"))
+    content = read_rules(inputs)
     rules = [
-        (rule, {normalise(key) for key in rule.get("keys", [])}, _pattern(rule["terms"])) for rule in content["rules"]
+        (rule, {normalise(key) for key in rule.get("keys", [])}, finder(content, rule["terms"]))
+        for rule in content["rules"]
     ]
-    harmless = _pattern(content["harmless"])
     reviewed = {normalise(review["key"]): review["reason"] for review in content["reviewed"]}
-
-    def matching(pattern, texts):
-        # A sign takes the place of a harmless phrase, so that its neighbours do not join.
-        return [text for text in texts if pattern.search(harmless.sub("|", normalise(text)))]
 
     def judge(candidate):
         key, parts = normalise(candidate["key"]), _parts(candidate)
         if key in reviewed:
             kept_out = {
                 text
-                for rule, _, pattern in rules
+                for rule, _, names_term in rules
                 if rule["result"] == "exclude"
                 for part in rule["in"]
                 if part != "descriptions"
-                for text in matching(pattern, parts[part])
-                if normalise(text) != key
+                for text in parts[part]
+                if names_term(text) and normalise(text) != key
             }
             return {"result": "check", "reason": reviewed[key]}, sorted(kept_out)
-        for rule, keys, pattern in rules:
-            if key in keys or any(matching(pattern, parts[part]) for part in rule["in"]):
+        for rule, keys, names_term in rules:
+            if key in keys or any(names_term(text) for part in rule["in"] for text in parts[part]):
                 return {"result": rule["result"], "reason": rule["reason"]}, []
         return None, []
 
     return judge
-
-
-def _pattern(terms):
-    """Return a pattern for any of the terms; without terms it matches nothing."""
-    choices = []
-    for term in map(normalise, terms):
-        choice = re.escape(term)
-        choices.append(rf"(?<![a-z0-9]){choice}(?![a-z0-9])" if term.isascii() else choice)
-    return re.compile("|".join(choices) or r"(?!)")
 
 
 def _parts(candidate):

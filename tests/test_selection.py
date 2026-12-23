@@ -56,7 +56,7 @@ def write_sources(root, tags):
     database = sqlite3.connect(cache / "wiki.db")
     with database:
         database.execute("CREATE TABLE tags (name TEXT, body_raw TEXT)")
-        database.execute("INSERT INTO tags VALUES ('jitome', 'A [[look]] of scorn.')")
+        database.execute("INSERT INTO tags VALUES ('jitome', 'A [[look]] of scorn, not [[lolidom]].')")
     database.close()
     files = {"tagcomplete": "tags.csv", "wangjue520": "zh.csv", "danbooru-wiki": "wiki.db"}
     snapshots = {
@@ -113,7 +113,7 @@ def test_candidate_holds_what_a_judge_needs(root):
         "descriptions": {
             "zh": [{"value": "不屑的眼神。", "source": "wangjue520"}],
             "ja": [],
-            "en": [{"value": "A look of scorn.", "source": "danbooru-wiki"}],
+            "en": [{"value": "A look of scorn, not lolidom.", "source": "danbooru-wiki"}],
         },
         "rule": None,
         "kept_out": [],

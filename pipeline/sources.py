@@ -21,7 +21,8 @@ mappings.jsonl    {"key"} and optionally "wikidata": item and
 The local wiki file holds English text of the Danbooru wiki, which has no reuse
 licence. It is private to this machine and never becomes a claim. It covers
 tags of every kind, adult ones too; the lookup joins only the rows of tags that
-are in the dataset.
+are in the dataset. Sentences that name a term or key of an "exclude" rule are
+left out of the file, because a search for that word would list the entry.
 """
 
 import csv
@@ -42,6 +43,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from ekotoba.dataset import LANGUAGES, normalise
+from pipeline.rules import finder, read_rules
 
 GENERAL, META = "0", "5"  # Danbooru's category numbers
 
@@ -121,7 +123,16 @@ def read_claims(inputs, cache):
 
 
 def write_local_wiki(inputs, cache, path):
-    """Write the English text of the pinned Danbooru wiki copy to `path`, sorted by tag."""
+    """Write the rows of `read_wiki` to `path`, without the sentences that the "exclude" rules keep out."""
+    content = read_rules(inputs)
+    excluding = [rule for rule in content["rules"] if rule["result"] == "exclude"]
+    is_excluded = finder(content, [term for rule in excluding for term in rule["terms"] + rule.get("keys", [])])
+    rows = [{**row, "value": _without_sentences(row["value"], is_excluded)} for row in read_wiki(inputs, cache)]
+    _write_rows(path, [row for row in rows if row["value"]])
+
+
+def read_wiki(inputs, cache):
+    """Return a row with the English text of each page of the pinned Danbooru wiki copy, sorted by tag."""
     register = _register(inputs)
     _verified(register, "danbooru-wiki", cache)
     [file] = register["snapshots"]["danbooru-wiki"]
@@ -133,7 +144,7 @@ def write_local_wiki(inputs, cache, path):
         database.close()
     facts = {"source": "danbooru-wiki", "origin": "source", "confirmed_by": None}
     texts = ((tag, _plain_text(body or "")) for tag, body in pages)
-    _write_rows(path, [{"tag": tag, "value": text, **facts} for tag, text in texts if text])
+    return [{"tag": tag, "value": text, **facts} for tag, text in texts if text]
 
 
 def fetch_wikidata(items, path, download=download, pause=time.sleep):
@@ -381,6 +392,18 @@ def _plain_text(body):
     for pattern, replacement in _REPLACEMENTS:
         text = pattern.sub(replacement, text)
     return text.strip()
+
+
+# A sentence with the space after it. A small letter after the point, as in "e.g. this", continues it.
+_SENTENCE = re.compile(r""".+?(?:[.!?]["')\]]*\s+(?=[^a-z\s])|$)""")
+
+
+def _without_sentences(text, is_excluded):
+    lines = [
+        "".join(sentence for sentence in _SENTENCE.findall(line) if not is_excluded(sentence)).rstrip()
+        for line in text.split("\n")
+    ]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 # Wikidata and Wikipedia
