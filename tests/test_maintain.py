@@ -444,6 +444,7 @@ def test_removal_preview_counts(run, inputs):
 
 
 def test_preview_changes_nothing(run, inputs, out):
+    assert "correct" in run("remove-source", "tagcomplete")[1]  # the way to a category without the count source
     run("rebuild")
     before = contents(inputs), contents(out)
 

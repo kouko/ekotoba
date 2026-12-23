@@ -105,7 +105,9 @@ from pipeline.build import (
     dropped_id, value_hash,
 )
 from pipeline.files import read_rows
-from pipeline.sources import SourceError, download, fetch, locked, read_claims, write_local_wiki
+from pipeline.sources import (
+    COUNT_SOURCE, WIKI_SOURCE, SourceError, download, fetch, locked, read_claims, write_local_wiki,
+)
 
 INPUTS = ROOT / "inputs"
 CACHE = ROOT / ".cache"
@@ -129,7 +131,6 @@ USAGE = f"""\
 
 SCHEMA_VERSION = 1
 OWN_SOURCE = "ekotoba"
-WIKI_SOURCE = "danbooru-wiki"
 OPTIONAL_FILES = ("corrections.jsonl", "confirmations.jsonl", "references.jsonl", "dropped-claims.jsonl")
 SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
 SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
@@ -593,6 +594,8 @@ def _remove_source(arguments, places):
         print(f"由它衍生、仍會保留的來源：{'、'.join(remaining) or '（沒有）'}")
         if source == WIKI_SOURCE:
             print("本機的 Danbooru wiki 檔案也會刪除")
+        if source == COUNT_SOURCE:
+            print("移除後不能再收錄新詞彙或記錄判斷，因為候選詞取自這個來源；沒有分類的詞彙要用 correct 指定分類")
         if not arguments.apply:
             if _is_incomplete(after):
                 print("移除後要先處理下列項目，資料集才會更新：")
@@ -717,11 +720,10 @@ def _review_items(stage, result, claims):
     held = {normalise(row["tag"]): row["tag"] for row in read_rows(stage / "held.jsonl")}
     held = {form: tag for form, tag in held.items() if form not in excluded}
     unusable = excluded | held.keys()
-    removed = _read_json(stage / "sources.json").get("removed", [])
     dropped = {dropped_id(row) for row in read_rows(stage / "dropped-claims.jsonl")}
     claimed = {}
     for claim in claims:
-        if claim["source"] not in removed and normalise(str(claim["value"])) not in unusable:
+        if normalise(str(claim["value"])) not in unusable:
             claimed.setdefault((normalise(claim["key"]), *_slot(claim)), []).append(claim)
 
     def candidates(entry_id, field, language, chosen):

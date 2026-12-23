@@ -4,7 +4,8 @@
 writes the stored decisions that `pipeline.build` reads: selection.jsonl,
 decisions.jsonl, exclusions.jsonl and held.jsonl, all sorted. Both read the
 inputs folder and the cache of `pipeline.sources`, and use no network. Keys and
-tags are compared after `normalise`.
+tags are compared after `normalise`. Both need the count source, so they refuse once
+it was removed.
 
 Candidates are the general tags used at least THRESHOLD times, the medium tags
 of the meta category, and the terms of style-terms.jsonl. The most used comes
@@ -66,7 +67,7 @@ from pathlib import Path
 from ekotoba.dataset import LANGUAGES, normalise
 from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
-from pipeline.sources import META, locked, read_claims, read_wiki
+from pipeline.sources import COUNT_SOURCE, META, locked, read_claims, read_register, read_wiki
 
 THRESHOLD = 1000
 MEDIUM_ENDINGS = ("(medium)", " media")
@@ -95,9 +96,11 @@ class SelectionError(Exception):
 def list_candidates(inputs, cache):
     """Return the candidates with the result of the rules."""
     inputs = Path(inputs)
+    snapshots = read_register(inputs)["snapshots"]
+    _check(COUNT_SOURCE in snapshots, f"verdicts need the tags and counts of {COUNT_SOURCE}, which was removed")
     facts = _facts(read_claims(inputs, cache))
     terms = _read_style_terms(inputs, facts)
-    meta = _meta_tags(inputs, cache)
+    meta = _meta_tags(snapshots, cache)
     chosen = set(terms)
     for key, candidate in facts.items():
         if candidate["tag"] is None:
@@ -223,10 +226,9 @@ def _read_style_terms(inputs, facts):
     return terms
 
 
-def _meta_tags(inputs, cache):
+def _meta_tags(snapshots, cache):
     """Return the meta tags of the count source, whose file `read_claims` has checked."""
-    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
-    [file] = register["snapshots"]["tagcomplete"]
+    [file] = snapshots[COUNT_SOURCE]
     categories = {}
     with open(Path(cache, file["path"]), encoding="utf-8-sig", newline="") as rows:
         for tag, category, *_ in csv.reader(rows):

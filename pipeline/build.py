@@ -103,7 +103,8 @@ pass the claims of every source, those of the removed one included. Its claims
 then only tell which entries it named: such an entry left without a name is
 retired, while any other entry without a name fails the build. Once the ids in
 `Build.newly_retired` are stored as retired in selection.jsonl, the claims of the
-removed source are no longer needed. A category decision made from a removed
+removed source are no longer needed. `pipeline.sources.read_claims` leaves them
+out, so `remove-source` reads them before it marks the source. A category decision made from a removed
 source gives no value, so its entry needs a new decision or corrections. The
 "derived_from" of a remaining source keeps naming the removed one.
 

@@ -46,6 +46,8 @@ from ekotoba.dataset import LANGUAGES, normalise
 from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
 
+COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
+WIKI_SOURCE = "danbooru-wiki"
 GENERAL, META = "0", "5"  # Danbooru's category numbers
 
 BATCH = 10  # items or titles per request
@@ -90,7 +92,7 @@ def fetch(inputs, cache, download=download):
 
     A file is replaced only by content with the pinned checksum.
     """
-    for source, files in _register(inputs)["snapshots"].items():
+    for source, files in read_register(inputs)["snapshots"].items():
         for file in files:
             path = Path(cache, file["path"])
             if path.exists() and _sha256(path.read_bytes()) == file["sha256"]:
@@ -107,11 +109,11 @@ def fetch(inputs, cache, download=download):
 def read_claims(inputs, cache):
     """Return the claims of every source with snapshots or an extract, after checking its files.
 
-    A removed source is still read: the build needs its claims to retire entries.
+    A removed source has none, so nothing that is decided from claims can use it.
     Where a file repeats a key, the first row counts. An alias that is a tag
     itself, or that an earlier row has, is left out.
     """
-    register = _register(inputs)
+    register = read_register(inputs)
     claims = []
     for source, read in READERS.items():
         if source in register["snapshots"]:
@@ -119,7 +121,8 @@ def read_claims(inputs, cache):
             claims += _named(source, read(*texts))
     mappings = _read_input(inputs, "mappings.jsonl")
     for source, read in EXTRACT_READERS.items():
-        claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
+        if source not in register.get("removed", []):
+            claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
     return claims
 
 
@@ -127,23 +130,29 @@ def write_local_wiki(inputs, cache, path):
     """Write the rows of `read_wiki` to `path`, without the sentences that the "exclude" rules keep out."""
     content = read_rules(inputs)
     excluding = [rule for rule in content["rules"] if rule["result"] == "exclude"]
-    is_excluded = finder(content, [term for rule in excluding for term in rule["terms"] + rule.get("keys", [])])
+    terms = [term for rule in excluding for term in rule["terms"] + rule.get("keys", [])]
+    is_excluded = finder(content, terms)
     rows = [{**row, "value": _without_sentences(row["value"], is_excluded)} for row in read_wiki(inputs, cache)]
     _write_rows(path, [row for row in rows if row["value"]])
 
 
 def read_wiki(inputs, cache):
-    """Return a row with the English text of each page of the pinned Danbooru wiki copy, sorted by tag."""
-    register = _register(inputs)
-    _verified(register, "danbooru-wiki", cache)
-    [file] = register["snapshots"]["danbooru-wiki"]
+    """Return a row with the English text of each page of the pinned Danbooru wiki copy, sorted by tag.
+
+    There are none once that source was removed.
+    """
+    register = read_register(inputs)
+    if WIKI_SOURCE not in register["snapshots"]:
+        return []
+    _verified(register, WIKI_SOURCE, cache)
+    [file] = register["snapshots"][WIKI_SOURCE]
     # "immutable" opens the file, which is in WAL mode, without writing next to it.
     database = sqlite3.connect(Path(cache, file["path"]).resolve().as_uri() + "?immutable=1", uri=True)
     try:
         pages = database.execute("SELECT name, body_raw FROM tags ORDER BY name").fetchall()
     finally:
         database.close()
-    facts = {"source": "danbooru-wiki", "origin": "source", "confirmed_by": None}
+    facts = {"source": WIKI_SOURCE, "origin": "source", "confirmed_by": None}
     texts = ((tag, _plain_text(body or "")) for tag, body in pages)
     return [{"tag": tag, "value": text, **facts} for tag, text in texts if text]
 
@@ -197,8 +206,12 @@ def fetch_wikipedia(titles, path, download=download, pause=time.sleep):
 # Files
 
 
-def _register(inputs):
-    return json.loads(Path(inputs, "sources.json").read_text(encoding="utf-8"))
+def read_register(inputs):
+    """Return the register, without the snapshots of removed sources."""
+    register = json.loads(Path(inputs, "sources.json").read_text(encoding="utf-8"))
+    removed = register.get("removed", [])
+    snapshots = {source: files for source, files in register["snapshots"].items() if source not in removed}
+    return {**register, "snapshots": snapshots}
 
 
 def _sha256(content):

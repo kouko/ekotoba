@@ -120,6 +120,22 @@ def test_candidate_holds_what_a_judge_needs(root):
     }
 
 
+def test_removed_source_is_neither_listed_nor_accepted(root):
+    inputs = root / "inputs"
+    article = {"title": "Grape", "article_url": "https://example.org/grape", "revision": 1, "text": "A fruit."}
+    write_rows(inputs / "wikipedia.jsonl", {"language": "en", **article})
+    write_rows(inputs / "mappings.jsonl", {"key": "grape", "wikipedia": {"en": "Grape"}})
+    assert all(listed(root)[key]["descriptions"]["en"] for key in ("grape", "jitome"))
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    write_rows(inputs / "sources.json", {**register, "removed": ["danbooru-wiki", "wikipedia"]})
+    assert [listed(root)[key]["descriptions"]["en"] for key in ("grape", "jitome")] == [[], []]
+    with pytest.raises(SelectionError, match="wikipedia"):
+        save(root, select("grape", derived_from=["wikipedia"]), partial=True)
+    write_rows(inputs / "sources.json", {**register, "removed": ["tagcomplete"]})
+    with pytest.raises(SelectionError, match="tagcomplete"):
+        save(root, select("grape"), partial=True)
+
+
 def test_excluded_tag_takes_its_aliases_along(root):
     assert listed(root)[EXCLUDED_KEY]["rule"]["result"] == "exclude"
     with pytest.raises(SelectionError, match=EXCLUDED_KEY):

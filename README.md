@@ -146,6 +146,9 @@ uv run python -m pipeline.maintain remove-source boorutan --apply
 移除後若有重點內容需要重新確認，或有詞彙失去分類，要先處理完才能重建；
 在那之前，資料集維持原狀。
 
+候選詞和使用次數取自 `tagcomplete`。移除它之後，不能再收錄新詞彙或用 `record` 記錄判斷；
+沒有分類的詞彙要用 `correct` 指定分類。
+
 ### 測試
 
 ```sh
