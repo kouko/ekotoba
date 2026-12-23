@@ -1,0 +1,127 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-23-visual-vocabulary-dataset",
+  "content_digest": "74150fbf20413e7d9a7f49ac559e9e93ef186f9c",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "e1070cbf6cc2830b84d2065f7d02c07067b2183e",
+        "ran_at": "2026-12-23T11:48:27.832849+00:00",
+        "content_digest": "74150fbf20413e7d9a7f49ac559e9e93ef186f9c"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-23-visual-vocabulary-dataset/evidence/probes/test_stored_decisions.py",
+      "artifact": "docs/loom/2026-12-23-visual-vocabulary-dataset/evidence/probes/test_stored_decisions.py",
+      "result": "pass",
+      "command_digest": "ba8a294e0b306d090bb0752e6a74e738652148bb3b228a70850c271778cb15e9"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "lens": "code",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "pipeline/build.py:228",
+          "text": "After a source is removed, undoing a correction that is the only name left of an entry is refused with 'has no name'. Nothing is changed or lost, but the message does not say what to do.",
+          "fix": "Say that the source was removed and that another name can be given with `correct --set`."
+        }
+      ]
+    },
+    {
+      "reviewer": "reviewer-docs",
+      "vendor": "anthropic",
+      "lens": "skill",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "8a02bfe3c8d7cbd2821a219d91f3bf25e93400d7",
+  "tested_commit": "74a1c11",
+  "reviewed_commit": "693aafba1e3d9e1f6b1505b69fc6e766b55a5650",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "works"
+    },
+    {
+      "acceptance": 13,
+      "status": "works"
+    },
+    {
+      "acceptance": 14,
+      "status": "works"
+    },
+    {
+      "acceptance": 15,
+      "status": "works"
+    },
+    {
+      "acceptance": 16,
+      "status": "works"
+    },
+    {
+      "acceptance": 17,
+      "status": "works"
+    }
+  ]
+}
