@@ -184,8 +184,8 @@ on the machine of the user, and the lookup marks them as local.
 - Name: ekotoba
 - Version: 1
 
-The project's own content: categories, corrections and some names, marked as made
-by AI or by hand. No licence is stated for it.
+The project's own content: categories, corrections, and some names and synonyms,
+marked as made by AI or by hand. No licence is stated for it.
 
 ## tagcomplete
 

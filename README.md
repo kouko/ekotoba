@@ -6,7 +6,7 @@
 內容是一個 Claude Code plugin，包含：
 
 - **資料集**：「基礎視覺」領域共 7,517 筆詞彙，分成 13 類，每個欄位都標明來源。
-- **查詢指令** `ekotoba`：只需要 Python 3，不需要網路。
+- **查詢指令** `ekotoba`：只需要 Python 3.9 或更新版本，不需要網路。
 - **`visual-vocabulary` skill**：讓 agent 用上面兩者回答問題。
 
 目前還不會產生完整的提示詞。

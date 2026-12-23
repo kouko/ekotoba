@@ -323,3 +323,8 @@ def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
 
     assert (done.returncode, done.stdout, done.stderr) == (0, JITOME_LINE.replace("\n", LOCAL_MATCH), "")
     assert sorted(tmp_path.rglob("*")) == before
+
+    reader, writer = os.pipe()
+    os.close(reader)  # as `head` does once it has enough
+    assert subprocess.run([link, "sources"], stdout=writer, stderr=subprocess.PIPE).stderr == b""
+    os.close(writer)
