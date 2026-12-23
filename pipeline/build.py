@@ -38,7 +38,12 @@ selection.jsonl   {"id", "key", "status": "selected" | "rejected" | "review" |
                   null for a candidate that never had one
 exclusions.jsonl  {"tag", "reason"}; each excluded alias has its own row
 held.jsonl        {"tag"}: awaiting exclusion review
-corrections.jsonl {"id", "field", "language"} and one change:
+dropped-claims.jsonl  optional: {"key", "field", "language", "source", "hash",
+                  "reason": "adult" | "wrong"}, one claim to ignore. "field" is
+                  "names", "synonyms", "descriptions" or "tag_aliases", and
+                  "hash" the SHA-256 of the claim's value in UTF-8, in hex. The
+                  text itself is never stored, so an adult one stays out of Git
+corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one change:
     "value"       the new value of the field, or null to empty it. A list field
                   accepts only null, which drops everything the sources gave
     "add", "remove"   one item of a list field
@@ -52,12 +57,22 @@ Corrections and confirmations name any field of an entry except "id", "domain"
 and "search_forms"; "language" is null for a field without languages. The list
 fields are "synonyms", "tag_aliases" and "secondary_categories".
 
+A dropped claim is ignored before the priorities apply: the next source fills
+the field, and a dropped name does not become a synonym. The same text from
+another source, or in another field, is another claim. Once a source changes the
+text, the row matches nothing, the new text counts like any other, and
+`Build.unmatched_drops` names the row. Rows for a removed source are not named.
+
 A corrected value is stored as written, so Chinese is given in Traditional. It
-gets the source "ekotoba", which sources.json must then hold, the origin
-"manual", and counts as confirmed by the user. Items to add or remove are
-compared after `normalise`; removing an item the sources no longer give has no
-effect. An excluded or held tag cannot be brought in by a correction: that fails
-the build.
+gets the source "ekotoba", which sources.json must then hold. One made by the
+user has the origin "manual" and counts as confirmed by the user. One made by
+the AI has the origin "ai" and needs a confirmation like any other value. The
+build fails if a correction does not say who made it, if the AI and the user
+both correct the same value or item, or if the AI adds to a list that the user
+emptied. Items to add or remove are compared after `normalise`; removing an item
+the sources no longer give has no effect. An excluded or held tag cannot be
+brought in by a correction: that fails the build. A correction holds its text,
+so an adult text of a source is dropped, never removed by a correction.
 
 A confirmation holds the `value_hash` of what was checked. In a list field each
 item is confirmed by its own row, so a new item does not affect the others. A
@@ -81,6 +96,7 @@ build fails while references.jsonl still refers to one of them.
 
 import hashlib
 import json
+import re
 import tempfile
 from dataclasses import dataclass
 from operator import itemgetter
@@ -96,6 +112,8 @@ TAG_FIELDS = ("anime_tag", "tag_aliases", "usage_count")
 CATEGORY_FIELDS = ("category", "subcategory", "secondary_categories")
 LIST_FIELDS = ("synonyms", "tag_aliases", "secondary_categories")
 CHANGES = ("value", "add", "remove")
+DROP_FIELDS = ("key", "field", "language", "source", "hash", "reason")
+DROP_REASONS = ("adult", "wrong")
 CORRECTION_SOURCE = "ekotoba"
 STYLE_CATEGORY = ("visual-basics", "style")
 
@@ -115,6 +133,7 @@ class Build:
     uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
     newly_retired: list  # ids that lost their last name, retired in `out` only
     orphaned_corrections: list  # rows of corrections.jsonl whose entry does not exist
+    unmatched_drops: list  # rows of dropped-claims.jsonl that match no claim
 
 
 def value_hash(value):
@@ -125,6 +144,17 @@ def value_hash(value):
     """
     content = json.dumps([value["value"], value.get("original")], ensure_ascii=False)
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def claim_id(claim):
+    """What a dropped claim is recognised by: key, field, language, source and the hash of its value."""
+    digest = hashlib.sha256(str(claim["value"]).encode("utf-8")).hexdigest()
+    return dropped_id({**claim, "hash": digest})
+
+
+def dropped_id(row):
+    """The `claim_id` of the claim that a row of dropped-claims.jsonl names."""
+    return normalise(row["key"]), row["field"], row.get("language"), row["source"], row["hash"]
 
 
 def build(inputs, claims, out):
@@ -148,13 +178,14 @@ def build(inputs, claims, out):
     excluded = {normalise(row["tag"]) for row in exclusions}
     held = [row for row in _read_rows(inputs / "held.jsonl") if normalise(row["tag"]) not in excluded]
     blocked = excluded | {normalise(row["tag"]) for row in held}
+    dropped = _read_dropped_claims(inputs / "dropped-claims.jsonl", sources, removed)
     corrections = _read_corrections(inputs / "corrections.jsonl")
     confirmations = _read_confirmations(inputs / "confirmations.jsonl")
 
     selected = {normalise(row["key"]): row["id"] for row in selection if row["status"] == "selected"}
     for key in selected:
         _check(key not in blocked, f"{key!r} is selected, but excluded or held")
-    claims_by_key = _group_claims(claims, register, selected, blocked)
+    claims_by_key, matched = _group_claims(claims, register, selected, blocked, dropped)
     entries, newly_retired = [], []
     for key, entry_id in sorted(selected.items(), key=lambda item: item[1]):
         entry = _entry(entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked)
@@ -206,7 +237,8 @@ def build(inputs, claims, out):
         for rows in changes.values()
         for row in rows
     ]
-    return Build(entries, unconfirmed, uncategorised, newly_retired, orphans)
+    unmatched = [row for name, row in dropped.items() if name not in matched and row["source"] not in removed]
+    return Build(entries, unconfirmed, uncategorised, newly_retired, orphans, unmatched)
 
 
 # Reading the inputs
@@ -292,6 +324,27 @@ def _check_slot(row, what):
     _check(known, f"{what} of {row['id']} has the unknown field {field!r}, language {language!r}")
 
 
+def _read_dropped_claims(path, sources, removed):
+    """Return {claim id: row}, in an order that does not depend on the file's.
+
+    No message repeats a content that could be a text put there by mistake.
+    """
+    dropped = {}
+    rows = _read_rows(path) if path.exists() else []
+    for row in sorted(rows, key=lambda row: json.dumps(row, sort_keys=True)):
+        field, language = row["field"], row.get("language")
+        what = f"a dropped claim of {row['key']}"
+        _check(row.keys() <= set(DROP_FIELDS), f"{what} may only have {', '.join(DROP_FIELDS)}")
+        known = (field in TEXT_FIELDS and language in LANGUAGES) or (field == "tag_aliases" and language is None)
+        _check(known, f"{what} has an unknown field or language")
+        _check(row["source"] in sources or row["source"] in removed, f"{what} has an unknown source")
+        _check(re.fullmatch("[0-9a-f]{64}", str(row["hash"])), f"{what} has no SHA-256 hash")
+        _check(row["reason"] in DROP_REASONS, f"{what} needs one of the reasons {', '.join(DROP_REASONS)}")
+        _check(dropped_id(row) not in dropped, f"{what} occurs twice: {row['hash']}")
+        dropped[dropped_id(row)] = row
+    return dropped
+
+
 def _read_corrections(path):
     """Return {id: {(field, language): rows}}, in an order that does not depend on the file's."""
     corrections, changed = {}, []
@@ -299,6 +352,7 @@ def _read_corrections(path):
         _check_slot(row, "a correction")
         entry_id, field, language = row["id"], row["field"], row.get("language")
         what = f"the correction of {entry_id} {field} {language or ''}".rstrip()
+        _check(row.get("by") in ("ai", "user"), f"{what} does not say whether ai or user made it")
         changes = [name for name in CHANGES if name in row]
         _check(len(changes) == 1, f"{what} needs exactly one of {', '.join(CHANGES)}")
         change = changes[0]
@@ -310,9 +364,16 @@ def _read_corrections(path):
             _check(content is not None or field not in CATEGORY_FIELDS, f"{what} cannot empty it")
         kind = int if field == "usage_count" else str
         _check(type(content) is kind or (change == "value" and content is None), f"{what} has a wrong type")
+        _check(type(content) is not str or content.strip(), f"{what} is blank")
         changed.append((entry_id, field, language, None if change == "value" else normalise(content)))
         corrections.setdefault(entry_id, {}).setdefault((field, language), []).append(row)
     _check_unique(changed, "correction")
+    for entry_id, fields in corrections.items():
+        for (field, language), rows in fields.items():
+            emptied_by_user = any("value" in row and row["by"] == "user" for row in rows)
+            added_by_ai = any("add" in row and row["by"] == "ai" for row in rows)
+            what = " ".join(filter(None, [entry_id, field, language]))
+            _check(not (emptied_by_user and added_by_ai), f"the AI adds to {what}, which the user emptied")
     return corrections
 
 
@@ -349,9 +410,12 @@ def _catalogue(categories):
 # Merging the claims
 
 
-def _group_claims(claims, register, selected, blocked):
-    """Return {key: {(field, language): claims, best source first}} for the selected keys."""
-    grouped = {key: {} for key in selected}
+def _group_claims(claims, register, selected, blocked, dropped):
+    """Return {key: {(field, language): claims, best source first}} for the selected keys, without
+    the `dropped` claims, and the ids of the dropped claims that occurred.
+    """
+    grouped, matched = {key: {} for key in selected}, set()
+    keys_with_drops = {key for key, *_ in dropped}  # spares hashing every claim
     for claim in claims:
         key, field, language, source = normalise(claim["key"]), claim["field"], claim.get("language"), claim["source"]
         _check(source in register["sources"], f"{key} has a claim from the unknown source {source!r}")
@@ -363,6 +427,9 @@ def _group_claims(claims, register, selected, blocked):
         if field == "tag_aliases" and key in blocked:
             alias = claim["value"]
             _check(normalise(alias) in blocked, f"{alias!r}, an alias of the excluded or held {key!r}, is not listed")
+        if key in keys_with_drops and claim_id(claim) in dropped:
+            matched.add(claim_id(claim))
+            continue
         if key not in grouped:
             continue
         if field == "anime_tag":
@@ -380,7 +447,7 @@ def _group_claims(claims, register, selected, blocked):
             if field not in LIST_FIELDS:
                 what = f"{key}: {field} {language or ''}".rstrip()
                 _check_unique((claim["source"] for claim in ordered.values()), f"{what} from source")
-    return grouped
+    return grouped, matched
 
 
 def _entry(entry_id, key, decision, fields, corrections, blocked):
@@ -428,26 +495,26 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
 def _correct(entry, corrections, blocked):
     """Apply the corrections of one entry, {(field, language): rows}."""
 
-    def manual(content):
+    def corrected(content, by):
         is_tag_or_name = field in ("names", "synonyms", "anime_tag", "tag_aliases")
         _check(
             not is_tag_or_name or normalise(content) not in blocked,
             f"the correction of {entry['id']} brings in {content!r}, which is excluded or held",
         )
-        return {"value": content, "source": CORRECTION_SOURCE, "origin": "manual", "confirmed_by": "user"}
+        made = {"origin": "manual", "confirmed_by": "user"} if by == "user" else {"origin": "ai", "confirmed_by": None}
+        return {"value": content, "source": CORRECTION_SOURCE, **made}
 
     for (field, language), rows in corrections.items():
         holder, name = (entry[field], language) if language else (entry, field)
         if field not in LIST_FIELDS:
             content = rows[0]["value"]
-            holder[name] = None if content is None else manual(content)
+            holder[name] = None if content is None else corrected(content, rows[0]["by"])
             continue
         emptied = any("value" in row for row in rows)
-        added = [row["add"] for row in rows if "add" in row]
         # An added item replaces the same item from a source.
-        replaced = {normalise(text) for text in added + [row["remove"] for row in rows if "remove" in row]}
+        replaced = {normalise(row[change]) for row in rows for change in ("add", "remove") if change in row}
         kept = [value for value in holder[name] if not emptied and normalise(value["value"]) not in replaced]
-        holder[name] = kept + [manual(text) for text in added]
+        holder[name] = kept + [corrected(row["add"], row["by"]) for row in rows if "add" in row]
 
     # A corrected name or tag may repeat one of the synonyms or aliases.
     for language in LANGUAGES:

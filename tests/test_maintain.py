@@ -19,6 +19,11 @@ from test_sources import cache, inputs, rows_in, without_jp_assist, write  # noq
 WATERCOLOUR_ZH_HASH = "09f1ece9d8ab98857539a04459f30addfd620e98e3262dc7f9b29f254ab65e6f"
 WATERCOLOUR_JA_HASH = "536bc0f254faa0fb7ff0f78ebcc68fdb143b96889e33569088314f77d87b414a"
 
+# sha256 of the UTF-8 texts, made with shasum
+WATERCOLOUR_TEXT_HASH = "22c08846bafeba5432626cd4014471948b8f0d2520393daa38875a84afa4bdc4"  # 水彩
+ANIMAL_EARS_TEXT_HASH = "a3186d2705e1120494ced07bf81b96061b41caf960045312a526218e59e86fff"  # 兽耳
+OTHER_TEXT_HASH = "a22a70b565d9f738e76cb010c2cc09c902bb518ea04d21cc4635ccd340455ae1"  # 猫娘耳, which no source says
+
 
 def add_rows(path, *rows):
     write(path, *rows_in(path), *rows)
@@ -83,6 +88,10 @@ def run(inputs, cache, out, tmp_path, capsys):
     return run
 
 
+def dropped_claim(key, field, source, digest, language="zh", reason="wrong"):
+    return {"key": key, "field": field, "language": language, "source": source, "hash": digest, "reason": reason}
+
+
 def make_watercolour_core(inputs):
     edit_rows(inputs / "selection.jsonl", "id", "ek-000002", core=True)
 
@@ -96,15 +105,16 @@ def test_correct_shows_old_and_new(run, inputs, out):
     assert run("rebuild")[0] == 0
     before = contents(out)
 
-    code, text = run("correct", "cat ears", "names", "--language", "zh", "--set", "獸耳")
+    code, text = run("correct", "cat ears", "names", "--language", "zh", "--set", "獸耳", "--by", "user")
 
     assert code == 0
     assert "舊：貓耳（wangjue520，原文：猫耳）" in text and "新：獸耳（人工修正）" in text
     assert contents(out) == before
 
-    assert "舊：獸耳（人工修正）" in run("correct", "ek-000001", "names", "--language", "zh", "--set", "貓耳朵")[1]
+    text = run("correct", "ek-000001", "names", "--language", "zh", "--set", "貓耳朵", "--by", "user")[1]
+    assert "舊：獸耳（人工修正）" in text
     assert rows_in(inputs / "corrections.jsonl") == [
-        {"id": "ek-000001", "field": "names", "language": "zh", "value": "貓耳朵"}
+        {"id": "ek-000001", "field": "names", "language": "zh", "by": "user", "value": "貓耳朵"}
     ]
     assert run("rebuild")[0] == 0
     assert load(out).entries["ek-000001"]["names"]["zh"] == {
@@ -113,13 +123,13 @@ def test_correct_shows_old_and_new(run, inputs, out):
 
 
 def test_correction_of_a_list_and_its_withdrawal(run, inputs):
-    synonyms = ("correct", "ek-000001", "synonyms", "--language", "zh")
+    synonyms = ("correct", "ek-000001", "synonyms", "--language", "zh", "--by", "user")
     ears, animal_ears = "貓耳朵（amenorira，原文：猫耳朵）", "獸耳（wangjue520，原文：兽耳）"
     assert f"新：{ears}、{animal_ears}、貓娘耳（人工修正）" in run(*synonyms, "--add", "貓娘耳")[1]
     assert f"新：{animal_ears}、貓娘耳（人工修正）" in run(*synonyms, "--remove", "貓耳朵")[1]
     assert "新：（無資料）" in run(*synonyms, "--empty")[1]
     assert rows_in(inputs / "corrections.jsonl") == [
-        {"id": "ek-000001", "field": "synonyms", "language": "zh", "value": None}
+        {"id": "ek-000001", "field": "synonyms", "language": "zh", "by": "user", "value": None}
     ]
 
     assert f"新：{ears}、{animal_ears}\n" in run(*synonyms, "--undo")[1]
@@ -145,10 +155,128 @@ def test_correction_of_unknown_id_refused(run, inputs, arguments, named):
     """And every other correction that cannot be applied."""
     before = contents(inputs)
 
-    code, text = run("correct", *arguments)
+    code, text = run("correct", *arguments, "--by", "user")
 
     assert code == 1 and named in text
     assert contents(inputs) == before
+
+
+def test_ai_cannot_change_what_the_user_corrected(run, inputs, tmp_path):
+    name = ("correct", "ek-000001", "names", "--language", "zh")
+    item = ("correct", "ek-000001", "synonyms", "--language", "zh")
+    run(*name, "--set", "獸耳", "--by", "user")
+    run(*item, "--add", "貓娘耳", "--by", "user")
+    batch = tmp_path / "batch.jsonl"
+    write(batch, {"id": "ek-000001", "field": "names", "language": "zh", "value": "貓耳朵"})
+    before = contents(inputs)
+
+    for command in (
+        [*name, "--set", "貓耳朵"], [*name, "--undo"], [*item, "--remove", "貓娘耳"], [*item, "--empty"],
+        ["correct", "--file", str(batch)],
+    ):
+        code, text = run(*command, "--by", "ai")
+        assert code == 1 and "使用者" in text and "ek-000001" in text
+        assert contents(inputs) == before
+
+    # The user may replace what the AI did, and another item of the list is free.
+    assert run(*item, "--add", "貓咪耳", "--by", "ai")[0] == 0
+    assert run(*item, "--remove", "貓咪耳", "--by", "user")[0] == 0
+
+
+def test_batch_of_ai_corrections(run, inputs, out, tmp_path):
+    """It can name an entry that has no name yet, which fails every build until then."""
+    add_rows(
+        inputs / "selection.jsonl",
+        {"id": "ek-000006", "key": "new term", "status": "selected", "reason": None, "core": False},
+    )
+    add_rows(inputs / "decisions.jsonl", {
+        "key": "new term", "domain": "visual-basics", "category": "any", "subcategory": "any/thing",
+        "source": "ekotoba", "origin": "ai", "derived_from": [],
+    })
+    batch = tmp_path / "batch.jsonl"
+    rows = [
+        {"id": "ek-000001", "field": "synonyms", "language": "zh", "remove": "獸耳"},
+        {"id": "ek-000006", "field": "names", "language": "zh", "value": "新詞"},
+    ]
+    write(batch, *({**row, "note": "ignored"} for row in rows))
+
+    code, text = run("correct", "--file", str(batch), "--by", "ai")
+
+    assert code == 0 and "已儲存 2 項修正（AI）" in text
+    stored = rows_in(inputs / "corrections.jsonl")
+    assert sorted(stored, key=lambda row: row["id"]) == [{**row, "by": "ai"} for row in rows]
+    assert "已儲存 0 項" in run("correct", "--file", str(batch), "--by", "ai")[1]
+    assert run("rebuild")[0] == 0
+    entries = load(out).entries
+    assert entries["ek-000006"]["names"]["zh"] == {
+        "value": "新詞", "source": "ekotoba", "origin": "ai", "confirmed_by": None,
+    }
+    assert [item["value"] for item in entries["ek-000001"]["synonyms"]["zh"]] == ["貓耳朵"]
+
+
+@pytest.mark.parametrize(
+    ("row", "named"),
+    [
+        ({"id": "ek-000099", "value": "新"}, "ek-000099"),
+        ({"field": "synonyms", "remove": "狗耳"}, "狗耳"),
+        ({"by": "user", "value": "新"}, "ek-000001"),
+        ({"value": " "}, "ek-000001"),
+    ],
+    ids=["unknown-id", "item-not-in-list", "made-by-another", "blank"],
+)
+def test_batch_with_one_wrong_row_stores_nothing(run, inputs, tmp_path, row, named):
+    batch = tmp_path / "batch.jsonl"
+    good = {"id": "ek-000002", "field": "names", "language": "zh", "value": "透明水彩"}
+    write(batch, good, {"id": "ek-000001", "field": "names", "language": "zh", **row})
+    before = contents(inputs)
+
+    code, text = run("correct", "--file", str(batch), "--by", "ai")
+
+    assert code == 1 and named in text
+    assert contents(inputs) == before
+
+
+def test_dropped_claims_are_stored_and_withdrawn(run, inputs, out, tmp_path):
+    make_watercolour_core(inputs)
+    batch = tmp_path / "batch.jsonl"
+    name = dropped_claim("watercolor_(medium)", "names", "wangjue520", WATERCOLOUR_TEXT_HASH)
+    synonym = dropped_claim("cat ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH, reason="adult")
+    write(batch, {**name, "note": "ignored"}, synonym)
+
+    code, text = run("drop", "--file", str(batch))
+
+    assert code == 0 and "2 項" in text
+    path = inputs / "dropped-claims.jsonl"
+    assert sorted(rows_in(path), key=lambda row: row["key"]) == [synonym, name]
+    items = json.loads(run("review", "--kind", "core", "--json")[1])["items"]
+    [shown] = [item for item in items if (item["field"], item["language"]) == ("names", "zh")]
+    # The next source fills the field, and the dropped text is not offered again.
+    assert (shown["value"]["value"], shown["candidates"]) == ("水彩畫", [])
+
+    assert run("drop", "--file", str(batch), "--undo")[0] == 0
+    assert rows_in(path) == []
+
+
+def test_drop_of_a_text_that_no_source_has_is_refused(run, inputs, tmp_path):
+    batch = tmp_path / "batch.jsonl"
+    good = dropped_claim("cat_ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH)
+    write(batch, good, dropped_claim("glassy", "names", "wangjue520", OTHER_TEXT_HASH))
+    before = contents(inputs)
+
+    code, text = run("drop", "--file", str(batch))
+    assert code == 1 and "glassy" in text
+    assert run("drop", "--file", str(batch), "--undo")[0] == 1
+    assert contents(inputs) == before
+
+
+def test_dropped_claim_outlives_its_source(run, inputs, tmp_path):
+    batch = tmp_path / "batch.jsonl"
+    write(batch, dropped_claim("cat_ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH))
+    assert run("drop", "--file", str(batch))[0] == 0
+
+    assert run("remove-source", "wangjue520", "--apply")[0] == 0
+
+    assert run("review", "--kind", "dropped") == (0, "沒有需要你決定的項目\n")
 
 
 def test_moving_an_entry_out_of_the_core_drops_its_ai_confirmations(run, inputs):
@@ -157,7 +285,7 @@ def test_moving_an_entry_out_of_the_core_drops_its_ai_confirmations(run, inputs)
     kept = {"id": "ek-000001", **name, "confirmed_by": "user"}
     write(inputs / "confirmations.jsonl", kept, {"id": "ek-000002", **name, "confirmed_by": "ai"})
 
-    code, text = run("correct", "ek-000002", "subcategory", "--set", "any/other")
+    code, text = run("correct", "ek-000002", "subcategory", "--set", "any/other", "--by", "user")
 
     assert code == 0 and "移除 1 項" in text
     assert rows_in(inputs / "confirmations.jsonl") == [kept]
@@ -176,7 +304,7 @@ def test_rebuild_summary(run, inputs, out):
     assert "新增 4 筆、變更 0 筆、移除 0 筆" in text and "需要你決定：1 項" in text
 
     edit_rows(inputs / "selection.jsonl", "id", "ek-000003", status="retired")
-    run("correct", "ek-000001", "names", "--language", "ja", "--set", "ねこみみ")
+    run("correct", "ek-000001", "names", "--language", "ja", "--set", "ねこみみ", "--by", "user")
     code, text = run("rebuild")
     assert code == 0 and "新增 0 筆、變更 1 筆、移除 1 筆" in text
     assert text.index("步驟：") < text.index("新增")
@@ -210,16 +338,18 @@ def test_review_before_the_first_build(run, inputs, out):
     make_watercolour_core(inputs)
     add_candidate_for_review(inputs)
     write(inputs / "held.jsonl", {"tag": "held_tag"})
-    orphan = {"id": "ek-000004", "field": "names", "language": "zh", "value": "舊"}
+    orphan = {"id": "ek-000004", "field": "names", "language": "zh", "by": "user", "value": "舊"}
     write(inputs / "corrections.jsonl", orphan)
+    dropped = dropped_claim("watercolor_(medium)", "synonyms", "wangjue520", OTHER_TEXT_HASH)
+    write(inputs / "dropped-claims.jsonl", dropped)
 
     code, text = run("review", "--json")
 
     report = json.loads(text)
     assert code == 0 and report["schema_version"] == 1
     # The 13 fields of the core entry; its English synonyms and its aliases are two values each.
-    assert report["counts"] == {"core": 15, "category": 0, "correction": 1, "held": 1, "candidate": 1}
-    assert report["total"] == len(report["items"]) == 18
+    assert report["counts"] == {"core": 15, "category": 0, "correction": 1, "dropped": 1, "held": 1, "candidate": 1}
+    assert report["total"] == len(report["items"]) == 19
     [name] = [item for item in report["items"] if (item.get("field"), item.get("language")) == ("names", "zh")]
     assert name == {
         "kind": "core",
@@ -231,8 +361,9 @@ def test_review_before_the_first_build(run, inputs, out):
         "hash": WATERCOLOUR_ZH_HASH,
         "candidates": [{"value": "水彩画", "source": "amenorira"}],
     }
-    assert report["items"][-3:] == [
+    assert report["items"][-4:] == [
         {"kind": "correction", "id": "ek-000004", "key": "old tag", "correction": orphan},
+        {"kind": "dropped", **dropped},
         {"kind": "held", "tag": "held_tag"},
         {"kind": "candidate", "key": "odd tag", "id": None, "reason": "x"},
     ]
@@ -401,7 +532,10 @@ def test_failed_download_keeps_dataset(run, cache, out):
         [],
         ["publish"],
         ["remove-source"],
-        ["correct", "ek-000001", "names"],
+        ["correct", "ek-000001", "names", "--by", "user"],
+        ["correct", "ek-000001", "names", "--language", "zh", "--set", "x"],
+        ["correct", "--file", "x", "--set", "x", "--by", "ai"],
+        ["drop"],
         ["review", "--kind", "other"],
         ["confirm", "ek-000001"],
         ["confirm", "--by", "ai"],

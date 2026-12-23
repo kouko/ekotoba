@@ -7,10 +7,14 @@ import pytest
 
 from ekotoba.dataset import load
 from pipeline.build import BuildError, build
-from test_build import CLAIMS, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
+from test_build import CLAIMS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
 
 # sha256 of the UTF-8 text ["鄙視眼", "鄙视眼"], made with shasum
 JITOME_ZH_HASH = "b5f17f459714c4f86003dae7990c478367c0331efefa0f24a5f613e0246cdb46"
+
+# sha256 of the UTF-8 texts, made with shasum
+JITOME_JA_TEXT_HASH = "411d00762894390d72152c5f782f515bce1d845c38c11100ef18c517e201a821"  # ジト目
+SCORNFUL_EYES_TEXT_HASH = "63f90c38da90bd4e1ff4dfb55db8b1af33eed79c2ffb7db5a18a6c57073800e5"  # scornful_eyes
 
 JITOME_VALUES = [
     ("category", None, "face", None),
@@ -34,8 +38,15 @@ def add_rows(inputs, file, *rows):
         stream.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
 
 
-def correction(field, language=None, entry_id="ek-000001", **change):
-    return {"id": entry_id, "field": field, "language": language, **change}
+def correction(field, language=None, entry_id="ek-000001", by="user", **change):
+    return {"id": entry_id, "field": field, "language": language, "by": by, **change}
+
+
+def dropped(field, language, source, digest, **changes):
+    return {
+        "key": "Jitome", "field": field, "language": language, "source": source, "hash": digest, "reason": "wrong",
+        **changes,
+    }
 
 
 def confirmation(field, language, digest, confirmed_by="ai"):
@@ -156,8 +167,15 @@ def test_changed_value_becomes_unconfirmed(inputs, out):
                                correction("synonyms", "en", remove="Glower")], "ek-000001"),
         ("corrections.jsonl", [correction("category", value=None)], "category"),
         ("corrections.jsonl", [correction("synonyms", "en", value="glower")], "synonyms"),
+        ("corrections.jsonl", [correction("names", "en", value=" ")], "ek-000001"),
+        ("corrections.jsonl", [correction("names", "en", by=None, value="glower")], "ek-000001"),
+        ("corrections.jsonl", [correction("names", "en", value="glower"),
+                               correction("names", "en", by="ai", value="scowl")], "ek-000001"),
+        ("corrections.jsonl", [correction("synonyms", "en", value=None),
+                               correction("synonyms", "en", by="ai", add="glower")], "ek-000001"),
     ],
-    ids=["ai-confirms-outside-core", "excluded-name", "added-and-removed", "emptied-category", "text-for-a-list"],
+    ids=["ai-confirms-outside-core", "excluded-name", "added-and-removed", "emptied-category", "text-for-a-list",
+         "blank", "nobody-made-it", "ai-against-user", "ai-adds-to-a-list-the-user-emptied"],
 )
 def test_invalid_decision_is_named(inputs, out, file, rows, named):
     add_rows(inputs, file, *rows)
@@ -166,3 +184,89 @@ def test_invalid_decision_is_named(inputs, out, file, rows, named):
         build(inputs, CLAIMS, out)
 
     assert not out.exists()
+
+
+def test_ai_correction_is_not_user_confirmed(inputs, out):
+    make_jitome_core(inputs)
+    confirm_jitome(inputs)
+    add_rows(
+        inputs, "corrections.jsonl",
+        correction("names", "ja", by="ai", value="蔑み目"),
+        correction("synonyms", "en", by="ai", add="glower"),
+        correction("descriptions", "zh", by="ai", value=None),
+    )
+
+    result = build(inputs, CLAIMS, out)
+
+    jitome = result.entries[0]
+    assert jitome["names"]["ja"] == value("蔑み目", "ekotoba", "ai")
+    assert jitome["synonyms"]["en"] == [value("glower", "ekotoba", "ai")]
+    assert jitome["descriptions"]["zh"] is None
+    assert result.unconfirmed_core == [
+        {"id": "ek-000001", "field": "names", "language": "ja"},
+        {"id": "ek-000001", "field": "synonyms", "language": "en"},
+    ]
+
+
+def test_dropped_claim_lets_next_source_win(inputs, out):
+    add_rows(
+        inputs, "dropped-claims.jsonl",
+        dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH),
+        dropped("tag_aliases", None, "tagcomplete", SCORNFUL_EYES_TEXT_HASH, reason="adult"),
+    )
+
+    assert build(inputs, CLAIMS, out).unmatched_drops == []
+
+    jitome = load(out).entries["ek-000001"]
+    assert jitome["names"]["ja"] == value("半目", "jp-assist")
+    assert jitome["synonyms"]["ja"] == []
+    assert jitome["tag_aliases"] == []
+
+
+def test_unmatched_dropped_claim_is_reported(inputs, out):
+    """After a source update the changed text is back, and unconfirmed."""
+    make_jitome_core(inputs)
+    confirm_jitome(inputs)
+    row = dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH)
+    add_rows(inputs, "dropped-claims.jsonl", row)
+
+    result = build(inputs, with_claim_value("ジト目", "じと目"), out)
+
+    assert result.unmatched_drops == [row]
+    assert result.entries[0]["names"]["ja"] == value("じと目", "boorutan")
+    assert {"id": "ek-000001", "field": "names", "language": "ja"} in result.unconfirmed_core
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"hash": "placeholder text"},
+        {"reason": "placeholder text"},
+        {"value": "placeholder text"},
+        {"source": "unregistered"},
+        {"field": "usage_count", "language": None},
+        {"language": None},
+    ],
+    ids=["text-as-hash", "text-as-reason", "text-in-its-own-field", "unknown-source", "not-a-text", "no-language"],
+)
+def test_adult_text_is_stored_as_hash_only(inputs, out, changes):
+    """A row that holds a text is malformed like any other, and the message does not repeat the text."""
+    row = dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH)
+    add_rows(inputs, "dropped-claims.jsonl", {**row, **changes})
+
+    with pytest.raises(BuildError, match="Jitome") as error:
+        build(inputs, CLAIMS, out)
+
+    assert "placeholder" not in str(error.value)
+    assert not out.exists()
+
+
+def test_alias_of_an_excluded_tag_cannot_be_dropped_from_the_list(inputs, out):
+    digest = hashlib.sha256(b"best_alias").hexdigest()
+    add_rows(inputs, "exclusions.jsonl", {"tag": "masterpiece", "reason": "x"})
+    add_rows(
+        inputs, "dropped-claims.jsonl", dropped("tag_aliases", None, "tagcomplete", digest, key="masterpiece")
+    )
+
+    with pytest.raises(BuildError, match="best_alias"):
+        build(inputs, [*CLAIMS, claim("masterpiece", "tag_aliases", "best_alias", "tagcomplete")], out)
