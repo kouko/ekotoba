@@ -1,7 +1,6 @@
 """Listing candidates and recording verdicts, with the real rules, categories and priorities.
 
-The snapshots are invented. Where a test needs an adult term, it takes one from
-the rule file instead of spelling it out.
+The snapshots are invented. EXCLUDED_KEY is a tag that the real rules exclude.
 """
 
 import csv
@@ -13,21 +12,20 @@ from pathlib import Path
 
 import pytest
 
-from ekotoba.dataset import load
+from ekotoba.dataset import load, normalise
 from pipeline.build import build
 from pipeline.selection import SelectionError, list_candidates, record
 from pipeline.sources import read_claims
 
 INPUTS = Path(__file__).parents[1] / "inputs"
 REGISTER = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
-RULES = json.loads((INPUTS / "exclusion-rules.json").read_text(encoding="utf-8"))["rules"]
-ADULT_TERM = next(rule for rule in RULES if rule["result"] == "exclude" and rule["in"] == ["descriptions"])["terms"][0]
+EXCLUDED_KEY = "kodomo_doushi"
 
 TAGS = [  # tag, Danbooru category, count, aliases, Chinese name, Chinese synonyms, Chinese description
     ("grape", 0, 5000, "grapes", "葡萄", "", "一串葡萄。"),
     ("sailor_senshi_uniform", 0, 4000, "", "水手戰士制服", "", "作品中的制服。"),
     ("jitome", 0, 3000, "scornful_eyes", "鄙視眼", "三白眼", "不屑的眼神。"),
-    ("plain_name", 0, 2000, "plain_alias,other_alias", "普通名稱", "", f"暗指{ADULT_TERM}的詞。"),
+    (EXCLUDED_KEY, 0, 2000, "plain_alias,other_alias", "普通名稱", "", ""),
     ("masterpiece", 0, 1500, "", "傑作", "", ""),
     ("twitter_username", 0, 1200, "", "帳號", "", ""),
     ("impasto", 0, 541, "thick_paint", "厚塗", "", "厚厚的顏料。"),
@@ -37,7 +35,7 @@ TAGS = [  # tag, Danbooru category, count, aliases, Chinese name, Chinese synony
     ("invented_person", 4, 8000, "", "某人", "", ""),
 ]
 LISTED = [
-    "grape", "sailor_senshi_uniform", "jitome", "plain_name", "masterpiece", "twitter_username", "watercolor_(medium)",
+    "grape", "sailor_senshi_uniform", "jitome", EXCLUDED_KEY, "masterpiece", "twitter_username", "watercolor_(medium)",
 ]
 JUDGED = ["grape", "sailor_senshi_uniform", "jitome", "watercolor_(medium)"]
 
@@ -129,22 +127,20 @@ def test_candidate_holds_what_a_judge_needs(root):
     }
 
 
-def test_adult_meaning_in_description_excluded(root):
-    assert listed(root)["plain_name"]["rule"]["result"] == "exclude"
-    with pytest.raises(SelectionError, match="plain_name"):
-        save(root, select("plain_name"), partial=True)
+def test_excluded_tag_takes_its_aliases_along(root):
+    assert listed(root)[EXCLUDED_KEY]["rule"]["result"] == "exclude"
+    with pytest.raises(SelectionError, match=EXCLUDED_KEY):
+        save(root, select(EXCLUDED_KEY), partial=True)
 
     save(root, *map(select, JUDGED))
 
     excluded = read_rows(root / "inputs" / "exclusions.jsonl")
-    assert [row["tag"] for row in excluded] == ["other_alias", "plain_alias", "plain_name"]
-    assert all(row["reason"] and ADULT_TERM not in row["reason"] for row in excluded)
+    assert sorted(row["tag"] for row in excluded) == sorted(["other_alias", "plain_alias", EXCLUDED_KEY])
+    assert all(row["reason"] for row in excluded)
 
 
 def test_work_specific_clothing_kept(root):
-    candidates = listed(root)
-    # "grape" contains an adult word, but is not one.
-    assert candidates["sailor_senshi_uniform"]["rule"] is None and candidates["grape"]["rule"] is None
+    assert listed(root)["sailor_senshi_uniform"]["rule"] is None
 
     save(root, select("sailor_senshi_uniform", "clothing/uniforms"), partial=True)
 
@@ -191,7 +187,7 @@ def test_quality_word_rejected(root, key):
     assert (row["id"], row["status"]) == (None, "rejected")
 
 
-def test_reviewed_tag_goes_to_the_judge_without_its_adult_alias(root):
+def test_reviewed_tag_goes_to_the_judge_without_its_excluded_alias(root):
     path = root / "inputs" / "exclusion-rules.json"
     rules = json.loads(path.read_text(encoding="utf-8"))
     rules["rules"].insert(0, {"result": "exclude", "reason": "invented", "in": ["aliases"], "terms": ["scornful"]})
@@ -334,8 +330,8 @@ def test_recorded_output_builds_and_loads(root):
     assert {key: entry["subcategory"]["value"] for key, entry in dataset.entries.items()} == {
         "ek-000001": "objects/food-tableware", "ek-000002": "face/look",
     }
-    assert set(dataset.excluded) == {"plain name", "plain alias", "other alias"}
+    assert set(dataset.excluded) == {normalise(EXCLUDED_KEY), "plain alias", "other alias"}
     assert dataset.held == {"sailor senshi uniform"}
     [domain] = dataset.catalogue["domains"]
     assert len(domain["categories"]) == 13
-    assert sum(len(category["subcategories"]) for category in domain["categories"]) == 94
+    assert sum(len(category["subcategories"]) for category in domain["categories"]) == 97

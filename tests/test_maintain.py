@@ -240,7 +240,7 @@ def test_dropped_claims_are_stored_and_withdrawn(run, inputs, out, tmp_path):
     make_watercolour_core(inputs)
     batch = tmp_path / "batch.jsonl"
     name = dropped_claim("watercolor_(medium)", "names", "wangjue520", WATERCOLOUR_TEXT_HASH)
-    synonym = dropped_claim("cat ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH, reason="adult")
+    synonym = dropped_claim("cat ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH, reason="minor")
     write(batch, {**name, "note": "ignored"}, synonym)
 
     code, text = run("drop", "--file", str(batch))

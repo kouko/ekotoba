@@ -33,6 +33,14 @@ PLACED = {  # the examples of the spec for words that combine two parts
     "lens_flare": "light-colour/effects",
     "film_grain": "style/effects",
 }
+EXPLICIT = {
+    "sex": "pose/sexual-acts",
+    "cum": "body/sexual-fluids",
+    "dildo": "objects/sex-toys",
+    "nipples": "body/parts",
+    "completely_nude": "clothing/wearing-state",
+}
+MINORS_REASON = "成人內容：性化的未成年形象"
 MAPPED_TAGS = """
 3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
 bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage
@@ -95,17 +103,37 @@ def test_unknown_category_id_is_rejected(root):  # noqa: F811
         save(root, select("grey_shirt", "clothing/shirts", derived_from=["tagcomplete"]))
 
 
-def test_known_adult_tags_are_excluded(root):  # noqa: F811
-    write_sources(root, [tag(name) for name in ("nipples", "condom", "sex_toy", "pubic_hair")])
+def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
+    minors = ["kodomo_doushi", "loli", "mesugaki", "shortstack", "shota", "training_bra"]
+    write_sources(root, [tag(name) for name in minors])
 
-    assert {candidate["rule"]["result"] for candidate in listed(root).values()} == {"exclude"}
+    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(
+        minors, {"result": "exclude", "reason": MINORS_REASON}
+    )
+    excluded = {row["tag"]: row["reason"] for row in stored("exclusions")}
+    for name in [*minors, "child_on_child", "bitch_brat", "short_stack"]:
+        assert excluded[name] == MINORS_REASON, name
 
 
-def test_harmless_lookalikes_are_kept(root):  # noqa: F811
-    lookalikes = ["cucumber", "peacock", "canal", "grapes", "sextant", "assassin", "document"]
-    write_sources(root, [tag(name) for name in lookalikes])
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ("children", "", "", ""), ("", "兒童", "", ""), ("", "", "儿童", ""), ("", "", "", "作品中的未成年角色。"),
+        ("", "", "女子高生", ""), ("", "", "子供", ""),
+    ],
+    ids=["english-alias", "traditional-name", "simplified-synonym", "description", "japanese-kanji", "japanese-word"],
+)
+def test_word_for_minors_is_shown_to_the_judge(root, texts):  # noqa: F811
+    write_sources(root, [("some_thing", 0, 5000, *texts)])
 
-    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(sorted(lookalikes))
+    assert listed(root)["some_thing"]["rule"]["result"] == "check"
+
+
+def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
+    names = ["condom", "gothic_lolita", "kidney", "lollipop", "minority", "nipples", "sex"]
+    write_sources(root, [tag(name) for name in names])
+
+    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(names)
 
 
 def copy_style_inputs(root):  # noqa: F811
@@ -212,10 +240,19 @@ def test_every_candidate_has_one_decision(tmp_path):
         assert (inputs / f"{name}.jsonl").read_bytes() == (INPUTS / f"{name}.jsonl").read_bytes()
 
 
-def test_doubtful_tag_is_not_selected():
+def test_explicit_tags_have_their_subcategory():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in EXPLICIT} == EXPLICIT
+
+
+def test_adult_tag_is_selected():
+    assert {"nipples", "completely_nude", "gag", "panties"} <= selected_keys()
+
+
+def test_blocked_tag_is_not_selected():
     held, excluded = ({normalise(row["tag"]) for row in stored(name)} for name in ("held", "exclusions"))
 
-    assert "gag" in held
     assert not held & excluded
     assert not (held | excluded) & {normalise(key) for key in selected_keys()}
 

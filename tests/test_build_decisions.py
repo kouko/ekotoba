@@ -212,7 +212,7 @@ def test_dropped_claim_lets_next_source_win(inputs, out):
     add_rows(
         inputs, "dropped-claims.jsonl",
         dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH),
-        dropped("tag_aliases", None, "tagcomplete", SCORNFUL_EYES_TEXT_HASH, reason="adult"),
+        dropped("tag_aliases", None, "tagcomplete", SCORNFUL_EYES_TEXT_HASH, reason="minor"),
     )
 
     assert build(inputs, CLAIMS, out).unmatched_drops == []
@@ -249,7 +249,7 @@ def test_unmatched_dropped_claim_is_reported(inputs, out):
     ],
     ids=["text-as-hash", "text-as-reason", "text-in-its-own-field", "unknown-source", "not-a-text", "no-language"],
 )
-def test_adult_text_is_stored_as_hash_only(inputs, out, changes):
+def test_dropped_text_is_stored_as_hash_only(inputs, out, changes):
     """A row that holds a text is malformed like any other, and the message does not repeat the text."""
     row = dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH)
     add_rows(inputs, "dropped-claims.jsonl", {**row, **changes})

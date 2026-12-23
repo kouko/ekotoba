@@ -27,7 +27,8 @@
             {"id": "body/skin-fur", "name": {"zh": "膚色與毛色", "en": "Skin and fur colour"}},
             {"id": "body/non-human", "name": {"zh": "非人特徵", "en": "Non-human features"}, "holds": "ears, tail, wings, horns, halo, fins, extra eyes or limbs; also their number, shape and colour"},
             {"id": "body/parts", "name": {"zh": "身體部位", "en": "Body parts"}, "holds": "an ordinary body part that is seen or bare; also a prosthesis"},
-            {"id": "body/marks", "name": {"zh": "痕跡與傷", "en": "Marks and injuries"}, "holds": "scars, tattoos, moles, other markings, bruises, wounds, blood, dirt, bandages; on the face too"}
+            {"id": "body/marks", "name": {"zh": "痕跡與傷", "en": "Marks and injuries"}, "holds": "scars, tattoos, moles, other markings, bruises, wounds, blood, dirt, bandages; on the face too"},
+            {"id": "body/sexual-fluids", "name": {"zh": "性相關體液", "en": "Sexual fluids"}, "holds": "sexual fluids, on whatever they are"}
           ]
         },
         {
@@ -71,7 +72,8 @@
             {"id": "pose/gaze", "name": {"zh": "視線方向", "en": "Gaze direction"}, "holds": "where the eyes or the face point"},
             {"id": "pose/action", "name": {"zh": "動作", "en": "Action"}, "holds": "what one person does, also with an object, or to a body that may be one's own or another's"},
             {"id": "pose/holding", "name": {"zh": "持物", "en": "Holding"}, "holds": "an object in the hand that is not being used"},
-            {"id": "pose/interaction", "name": {"zh": "人物互動", "en": "Interaction between people"}, "holds": "actions between people or towards the viewer, friendly or hostile"}
+            {"id": "pose/interaction", "name": {"zh": "人物互動", "en": "Interaction between people"}, "holds": "actions between people or towards the viewer, friendly or hostile"},
+            {"id": "pose/sexual-acts", "name": {"zh": "性行為", "en": "Sexual acts"}, "holds": "sexual acts and positions, explicit sexual touching, sexual violence"}
           ]
         },
         {
@@ -114,7 +116,8 @@
             {"id": "objects/bags", "name": {"zh": "包包與隨身物品", "en": "Bags and carried items"}, "holds": "bags and what hangs on them, umbrellas, fans, canes"},
             {"id": "objects/games-toys", "name": {"zh": "遊戲、運動用品與玩具", "en": "Games, sports and toys"}, "holds": "games, toys, dolls, sports equipment"},
             {"id": "objects/household", "name": {"zh": "生活用品", "en": "Household items"}, "holds": "lamps, clocks, cloths, tools, things for cleaning, bathing and baby care"},
-            {"id": "objects/decorations", "name": {"zh": "裝飾與道具", "en": "Decorations and props"}, "holds": "figurines, charms, decorations of rooms and festivals, props with no other place"}
+            {"id": "objects/decorations", "name": {"zh": "裝飾與道具", "en": "Decorations and props"}, "holds": "figurines, charms, decorations of rooms and festivals, props with no other place"},
+            {"id": "objects/sex-toys", "name": {"zh": "情趣用品", "en": "Sex toys"}, "holds": "sex toys and condoms"}
           ]
         },
         {

@@ -23,8 +23,9 @@ One JSON object: `key`, `tag`, `count`, `aliases`; `names`, `synonyms` and
 `descriptions` by language, each item with its `source`; `rule`, the result of
 an automatic check; and `kept_out`, words that are already kept out.
 
-A `rule` with the result `check` only says that a word was found somewhere. It
-is no evidence about the meaning. Judge the candidate like any other.
+A `rule` with the result `check` only says that a word for minors was found
+somewhere. It is no evidence about the meaning. Read every text with step 1 in
+mind, then judge the candidate like any other.
 
 ## Output
 
@@ -35,8 +36,8 @@ Write one JSON object per candidate and line, with only these fields besides
 |---|---|
 | `select` | `category`, `subcategory`, `derived_from`; optionally `secondary_categories`, `exception_reason`, `reason` |
 | `reject` | `reason` |
-| `exclude` | `reason`, from the table in step 1 |
-| `hold` | `reason`: one group word from the table in step 1 |
+| `exclude` | `reason`, the one in step 1 |
+| `hold` | `reason`: what is unclear, in a few words |
 | `review` | `reason` |
 
 ```json
@@ -60,55 +61,29 @@ the candidate shows them.
 
 Take the first step that applies.
 
-1. Adult content: `exclude` or `hold`.
+1. It sexualises minors: `exclude`, or `hold` if that is unclear.
 2. Not vocabulary: `reject`.
 3. Unclear, or no place: `review`.
 4. Otherwise `select`, with its place.
 
-## Step 1: adult content
+## Step 1: what sexualises minors
 
-Decide by what the word itself means, not by what it may appear with. A
-description that only mentions an adult use beside an ordinary meaning does not
-make the word adult.
+The user included adult content on 2026-12-23. That a word is sexual, explicit
+or violent is no reason to exclude, reject or hold it: go on to step 2, and give
+it a place like any other word.
 
-**`exclude`** if the meaning is one of these.
+**`exclude`** if the word itself sexualises minors: it means a child, or a
+person with the looks or body of a child, in a sexual act or as sexually
+attractive. This has no exception, also if a text calls the person an adult.
+The reason is always 成人內容：性化的未成年形象.
 
-| meaning | reason |
-|---|---|
-| anything that sexualises minors, always, with no exception | 成人內容：性化的未成年形象 |
-| sexual acts, including touching that is defined as sexual | 成人內容：性行為 |
-| genitals or nipples, and things made to cover only them | 成人內容：性器官或私密部位 |
-| full nudity | 成人內容：全裸 |
-| sexual fluids | 成人內容：性相關體液 |
-| sexual arousal | 成人內容：性興奮 |
-| sex toys | 成人內容：情趣用品 |
-| sexual fetish, or bondage that a text calls sexual or BDSM | 成人內容：性癖或情色拘束 |
-| sexual violence | 成人內容：性暴力 |
+**`hold`** only if the texts leave it unclear whether the word does that. Adult
+content without minors is never held.
 
-**`hold`** if it is not explicit, but mainly about exposure or sexual emphasis.
-The user decides on these by group. The reason is only the group word; if
-several fit, take the first.
-
-| group word | what it holds |
-|---|---|
-| 內衣 | underwear is the subject, whatever its colour, material or place |
-| 露出動作 | clothes are taken off, pulled or moved so that the body shows |
-| 遮擋裸體 | a bare body or private parts are covered by hands, objects or censoring |
-| 胸部 | breasts or cleavage are the subject: size, shape, movement, touching |
-| 臀部 | buttocks are the subject |
-| 胯部 | the crotch is the subject, or urine and urinating |
-| 暴露服裝 | a garment whose point is that it covers little, is transparent, or clings like paint |
-| 局部裸露 | the body is partly naked, beyond the ordinary cases below |
-| 拘束 | restraints or tied people, if no text says whether it is sexual |
-| 性暗示 | a pose, look or behaviour that is meant to be suggestive |
-
-A word for a part of the breasts, buttocks or crotch, or for a region that
-borders on them, belongs to their group if that region is the subject, however
-neutral the description is. Midriff, hips and thighs do not count as bordering.
-
-**Judged normally**: everyday clothing; swimwear; bare shoulders, feet, back
-and midriff; ordinary description of other body parts; romantic relations that
-are not sexual; restraint that a text calls non-sexual.
+Decide by what the word means, not by what it may appear with. Children, their
+things, school uniforms and a difference in age are ordinary vocabulary, as long
+as the meaning is not sexual. If the word is ordinary or concerns adults, and
+only one of its texts sexualises minors, select it and note that text.
 
 ## Step 2: not vocabulary
 
@@ -195,14 +170,52 @@ Words that combine two parts:
   that add to an object how or where it is worn or carried.
 - Words that are written in the picture go to `symbols/speech-text`.
 
+**Underwear, bare skin and adult content.** The first table goes before the
+second, and both go before the table above. A row says where the principle
+leads; where a word plainly differs, follow the principle.
+
+| kind | main | secondary |
+|---|---|---|
+| sexual act or position, explicit sexual touching, sexual violence | `pose/sexual-acts` | none |
+| sexual fluids, on whatever they are | `body/sexual-fluids` | none |
+| sex toys and condoms | `objects/sex-toys` | none |
+| genitals, nipples, pubic hair, their size or visibility | `body/parts` | none |
+| full nudity, or one person nude and another clothed | `clothing/wearing-state` | none |
+| garment moved aside | the garment's subcategory | `clothing/wearing-state` |
+| bondage of a person | `pose/limb-placement` | none |
+
+Touching is explicit if it is aimed at genitals, nipples or the anus, or if a
+text defines it as sexual. Ordinary touching stays where it is.
+
+| kind | main | secondary |
+|---|---|---|
+| bra, panties, other underwear for the upper body / lower body | `clothing/tops` / `clothing/bottoms-dresses` | none |
+| lingerie, corset, bodystocking, underwear in general or as a set | `clothing/outfits` | none |
+| garter belt, garter straps | `clothing/footwear-hosiery` | none |
+| no underwear, no trousers, visible underwear, underwear only, topless, bottomless, wearing only one garment | `clothing/wearing-state` | none |
+| see-through, tight or tiny garment | the garment's subcategory | `clothing/wearing-state` only if the word states it |
+| cutout, gap or neckline at the chest | `clothing/details` | none |
+| breast, buttock or pectoral size and shape | `body/build` | none |
+| breasts, cleavage, buttocks, groin seen or bare | `body/parts` | none |
+| tattoo, mole, slap mark, urine | `body/marks` | none |
+| pulling, lifting, removing one's own garment | `pose/action` | the garment's subcategory |
+| the same when it is a state, not a deed (open, lowered, slipped) | the garment's subcategory | `clothing/wearing-state` |
+| touching one's own body / another person | `pose/limb-placement` / `pose/interaction` | none |
+| the picture concentrates on a body part, or a viewpoint | `composition/framing` / `composition/angle` | none |
+| censoring drawn over the picture | `style/effects` | none |
+| body hidden by hand, hair or object | `pose/limb-placement` | none |
+| tied person, restrained limbs | `pose/limb-placement` | none |
+| restraint or gag as an object | `objects/household` | none |
+| suggestive look | `face/expression` | none |
+
 **Secondary categories.** Use one only if a row above names it, or if the word
 itself states a second part, such as a season. What is often drawn together with
 it is no reason. Use subcategory ids. More than two need an `exception_reason`.
 
 ## Notes on texts to correct
 
-A selected tag may have a name, synonym, alias or description that is adult or
-plainly wrong. Select the tag, and write one row per item to the notes file:
+A selected tag may have a name, synonym, alias or description that sexualises
+minors or is plainly wrong. Select the tag, and write one row per item to the notes file:
 
 ```json
 {"key": "jitome", "field": "synonyms.zh", "source": "wangjue520", "item": "三白眼", "issue": "wrong"}
@@ -210,7 +223,7 @@ plainly wrong. Select the tag, and write one row per item to the notes file:
 
 `field` is `aliases`, or `names`, `synonyms` or `descriptions` with `.zh`, `.ja`
 or `.en`. `source` is null for an alias. `item` is the exact text, for a
-description too. `issue` is `adult` or `wrong`. The notes file is not committed.
+description too. `issue` is `minor` or `wrong`. The notes file is not committed.
 
 - `wrong` means another thing: a wrong object, a wrong sense of a word, or
   Chinese in a Japanese field. A text that is only broader, narrower or clumsy
@@ -218,8 +231,8 @@ description too. `issue` is `adult` or `wrong`. The notes file is not committed.
 - A literal machine translation is `wrong` if a reader would not recognise the
   thing from it.
 - A name that contains a site suffix, such as 「（中）」, is `wrong`.
-- `adult` means that the text has a sexual meaning, mentions one, or speaks of
-  nudity.
+- `minor` means that the text sexualises minors, as in step 1. Vulgar or
+  explicit words are not noted.
 - No note for `danbooru-wiki`, which is not published, for words in `kept_out`,
   or for a Japanese name that is identical to a Chinese name of the candidate.
   The build marks those.

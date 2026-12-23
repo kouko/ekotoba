@@ -39,10 +39,11 @@ selection.jsonl   {"id", "key", "status": "selected" | "rejected" | "review" |
 exclusions.jsonl  {"tag", "reason"}; each excluded alias has its own row
 held.jsonl        {"tag"}: awaiting exclusion review
 dropped-claims.jsonl  optional: {"key", "field", "language", "source", "hash",
-                  "reason": "adult" | "wrong"}, one claim to ignore. "field" is
+                  "reason": "minor" | "wrong"}, one claim to ignore. "field" is
                   "names", "synonyms", "descriptions" or "tag_aliases", and
                   "hash" the SHA-256 of the claim's value in UTF-8, in hex. The
-                  text itself is never stored, so an adult one stays out of Git
+                  text itself is never stored. "minor" means that the text
+                  sexualises minors; so it stays out of Git
 corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one change:
     "value"       the new value of the field, or null to empty it. A list field
                   accepts only null, which drops everything the sources gave
@@ -72,7 +73,7 @@ both correct the same value or item, or if the AI adds to a list that the user
 emptied. Items to add or remove are compared after `normalise`; removing an item
 the sources no longer give has no effect. An excluded or held tag cannot be
 brought in by a correction: that fails the build. A correction holds its text,
-so an adult text of a source is dropped, never removed by a correction.
+so a text that sexualises minors is dropped, never removed by a correction.
 
 A confirmation holds the `value_hash` of what was checked. In a list field each
 item is confirmed by its own row, so a new item does not affect the others. A
@@ -113,7 +114,7 @@ CATEGORY_FIELDS = ("category", "subcategory", "secondary_categories")
 LIST_FIELDS = ("synonyms", "tag_aliases", "secondary_categories")
 CHANGES = ("value", "add", "remove")
 DROP_FIELDS = ("key", "field", "language", "source", "hash", "reason")
-DROP_REASONS = ("adult", "wrong")
+DROP_REASONS = ("minor", "wrong")
 CORRECTION_SOURCE = "ekotoba"
 STYLE_CATEGORY = ("visual-basics", "style")
 

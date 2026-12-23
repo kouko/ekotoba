@@ -24,7 +24,7 @@ A verdict is a dict of "key", "verdict" and, depending on the verdict,
                   optionally "secondary_categories": [id], "exception_reason",
                   which more than two of them need, and "reason"
     "reject", "exclude", "review"   "reason", which must not quote the wiki
-    "hold"        optionally "reason": the adult status is undecided
+    "hold"        optionally "reason": undecided whether it sexualises minors
 
 The inputs folder holds, besides the files that `pipeline.build` describes:
 
@@ -34,8 +34,9 @@ exclusion-rules.json  {"rules": [rule], "harmless": [term], "reviewed": [review]
                   the keys, or with a term in one of the parts: "key",
                   "aliases", "names", "synonyms", "descriptions". The first
                   rule that matches counts
-    result        "exclude": adult for certain. "reject": not vocabulary. Both
-                  are final. "check": may be adult, the judge decides
+    result        "exclude": sexualises minors for certain. "reject": not
+                  vocabulary. Both are final. "check": the judge decides
+                  whether it sexualises minors
     term          matches whole words if it is ASCII, else any part of the text
     harmless      phrases that are taken out of the text before it is matched
     review        {"key", "reason"}: this tag was looked at, so an "exclude"
@@ -426,7 +427,7 @@ def _blocked_rows(candidates, outcomes, stored):
         elif outcome and outcome["verdict"] == "hold":
             held.update((form, {"tag": tag}) for form, tag in tags.items())
         for text in candidate["kept_out"]:
-            facts = {"reason": f"成人用語，不列為 {candidate['key']} 的名稱", "origin": "rule"}
+            facts = {"reason": f"性化未成年人的用語，不列為 {candidate['key']} 的名稱", "origin": "rule"}
             excluded.setdefault(normalise(text), {"tag": text, **facts})
     for row in stored["exclusions"]:
         form = normalise(row["tag"])

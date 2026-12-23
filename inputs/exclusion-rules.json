@@ -3,59 +3,9 @@
     {
       "result": "exclude",
       "reason": "成人內容：性化的未成年形象",
+      "keys": ["kodomo doushi", "mesugaki", "training bra", "shortstack"],
       "in": ["key"],
       "terms": ["loli", "lolis", "shota", "lolidom", "shotadom", "toddlercon", "lolicon", "shotacon"]
-    },
-    {
-      "result": "exclude",
-      "reason": "成人內容：性行為",
-      "keys": ["oral", "facial", "69", "instant loss", "public use", "humping", "just the tip"],
-      "in": ["key", "aliases", "names", "synonyms"],
-      "terms": [
-        "sex", "anal", "vaginal", "fellatio", "blowjob", "handjob", "footjob", "hairjob", "buttjob", "boobjob", "titjob", "paizuri", "naizuri",
-        "cunnilingus", "anilingus", "rimjob", "irrumatio", "deepthroat", "masturbation", "masturbating", "fingering", "orgasm", "ejaculation", "ejaculating",
-        "gangbang", "threesome", "foursome", "orgy", "rape", "raped", "molestation", "bestiality", "incest", "twincest", "prostitution", "netorare",
-        "tribadism", "frottage", "fisting", "defloration", "impregnation", "doggystyle", "cowgirl position", "missionary", "mating press", "prone bone",
-        "suspended congress", "upright straddle", "spitroast", "ahegao", "torogao", "fucked", "penetrated", "public indecency", "glory hole", "glory wall", "pornography", "penetration", "insertion",
-        "性交", "性行为", "做爱", "肛交", "口交", "乳交", "足交", "自慰", "手淫", "性高潮", "强奸", "轮奸", "兽交", "内射", "颜射", "潮吹", "群交", "乱交",
-        "セックス", "フェラチオ", "パイズリ", "オナニー", "レイプ", "中出し", "アナルセックス", "手コキ", "足コキ", "クンニ", "騎乗位", "正常位", "後背位", "強姦", "獣姦"
-      ]
-    },
-    {
-      "result": "exclude",
-      "reason": "成人內容：性器官或私密部位",
-      "keys": ["gaping", "perineum", "urethra", "cervix", "no testicles"],
-      "in": ["key", "aliases", "names", "synonyms"],
-      "terms": [
-        "penis", "penises", "pussy", "vagina", "vulva", "clitoris", "clitoral", "labia", "anus", "testicle", "testicles", "scrotum", "foreskin", "phimosis",
-        "erection", "flaccid", "cleft of venus", "fat mons", "futanari", "futa", "pubic hair", "pubic stubble", "nipple", "nipples", "areola", "areolae", "pasties",
-        "阴茎", "阴道", "阴唇", "阴蒂", "阴毛", "阴囊", "睾丸", "肛门", "龟头", "勃起", "性器官", "生殖器", "乳头", "乳晕",
-        "ペニス", "ちんこ", "ちんぽ", "まんこ", "クリトリス", "ふたなり", "乳首", "乳輪", "陰茎", "陰毛", "陰唇", "肛門", "睾丸"
-      ]
-    },
-    {
-      "result": "exclude",
-      "reason": "成人內容：性相關體液",
-      "in": ["key", "aliases", "names", "synonyms"],
-      "terms": ["cum", "semen", "cumshot", "cumdrip", "precum", "bukkake", "gokkun", "creampie", "suggestive fluid", "lactation", "射精", "精液", "爱液", "愛液", "ザーメン"]
-    },
-    {
-      "result": "exclude",
-      "reason": "成人內容：情趣用品",
-      "in": ["key", "aliases", "names", "synonyms"],
-      "terms": [
-        "sex toy", "dildo", "dildos", "vibrator", "vibrators", "butt plug", "buttplug", "strap-on", "condom", "condoms", "onahole", "cock ring", "milking machine",
-        "hitachi magic wand", "crotchless", "性玩具", "假阳具", "按摩棒", "跳蛋", "避孕套", "安全套", "飞机杯", "ディルド", "コンドーム", "バイブレーター"
-      ]
-    },
-    {
-      "result": "exclude",
-      "reason": "成人內容：說明指出性意涵",
-      "in": ["descriptions"],
-      "terms": [
-        "性交", "性行为", "做爱", "肛交", "口交", "乳交", "足交", "自慰", "手淫", "性高潮", "强奸", "轮奸", "兽交", "内射", "颜射", "潮吹", "射精", "精液",
-        "阴茎", "阴道", "阴唇", "阴蒂", "阴毛", "阴囊", "龟头", "勃起", "性玩具", "假阳具"
-      ]
     },
     {
       "result": "reject",
@@ -78,43 +28,21 @@
     },
     {
       "result": "check",
-      "reason": "名稱可能有成人意涵",
-      "keys": ["grinding"],
-      "in": ["key", "aliases", "names", "synonyms"],
+      "reason": "提到未成年人，由判讀決定是否性化",
+      "in": ["key", "aliases", "names", "synonyms", "descriptions"],
       "terms": [
-        "sexual", "sexually", "nude", "nudity", "naked", "topless", "bottomless", "undressing", "exhibitionism", "voyeurism", "pervert", "groping", "aroused", "seductive",
-        "panties", "pantyshot", "panty", "underwear", "lingerie", "bra", "upskirt", "cameltoe", "crotch", "ass", "breast", "breasts", "cleavage", "sideboob", "underboob", "backboob", "maebari",
-        "bondage", "bdsm", "shibari", "femdom", "dominatrix", "bound", "gag", "gagged", "peeing", "pee", "licking", "spanking", "tentacles", "tentacle pit", "guro", "stripper", "strip game", "diaper", "sperm cell", "censored", "uncensored", "censoring", "censor",
-        "性爱", "性器", "色情", "性感", "情趣", "性暗示", "裸体", "全裸", "半裸", "调教", "捆绑", "挑逗", "发情", "高潮", "春药", "排尿", "緊縛", "発情", "エロ"
-      ]
-    },
-    {
-      "result": "check",
-      "reason": "說明提到成人內容",
-      "in": ["descriptions"],
-      "terms": [
-        "sex", "sexual", "sexually", "penis", "penises", "vagina", "vaginal", "pussy", "vulva", "clitoris", "labia", "anus", "anal", "testicles", "semen", "cum", "ejaculation", "orgasm",
-        "masturbation", "fellatio", "intercourse", "genitals", "genitalia", "genital", "nipple", "nipples", "areola", "areolae", "dildo", "vibrator", "condom", "rape", "futanari",
-        "nude", "nudity", "naked", "topless", "bondage", "bdsm", "fetish", "erotic", "pornographic", "hentai", "aroused", "arousal",
-        "性爱", "性器", "生殖器", "乳头", "乳晕", "肛门", "睾丸", "色情", "性感", "情趣", "性暗示", "性癖", "裸体", "全裸", "半裸", "裸露", "调教", "捆绑", "挑逗", "避孕套", "安全套", "bdsm"
+        "child", "children", "childhood", "childish", "childlike", "kid", "kids", "baby", "babies", "infant", "infants", "toddler", "toddlers",
+        "minor", "minors", "underage", "underaged", "juvenile", "juveniles", "young", "youth", "youths", "preteen", "preteens", "teen", "teens", "teenage", "teenager", "teenagers",
+        "adolescent", "adolescents", "adolescence", "puberty", "pubescent", "prepubescent", "little girl", "little girls", "little boy", "little boys",
+        "schoolgirl", "schoolgirls", "schoolboy", "schoolboys", "school girl", "school girls", "school boy", "school boys", "kindergarten", "elementary school", "middle school",
+        "high school student", "high school students", "high school girl", "high school girls", "high school boy", "high school boys",
+        "loli", "lolis", "lolicon", "shota", "shotas", "shotacon",
+        "幼", "婴", "嬰", "童", "孩子", "小孩", "小女孩", "小男孩", "宝宝", "寶寶", "未成年", "少女", "少年", "青春期", "发育期", "發育期",
+        "小学生", "小學生", "初中生", "国中生", "國中生", "中学生", "中學生", "高中生", "萝莉", "蘿莉", "正太", "雌小鬼",
+        "子供", "子ども", "こども", "コドモ", "児", "赤ちゃん", "赤ん坊", "ベビー", "ロリ", "ショタ", "ガキ", "キッズ", "ジュニア", "高校生", "思春期", "女子高生", "男子高生"
       ]
     }
   ],
-  "harmless": ["same sex", "same-sex", "opposite sex", "mixed-sex bathing", "sex change", "rape blossoms", "非性行为", "イエロー", "のどちんこ"],
-  "reviewed": [
-    {"key": "between_breasts", "reason": "物品夾在胸前；說明只是與另一個成人標籤作區分"},
-    {"key": "bisexual_female", "reason": "可能只是戀愛關係，由判讀決定"},
-    {"key": "caught", "reason": "被當場撞見，不一定是成人情境"},
-    {"key": "cross-section", "reason": "也指一般物體的剖面圖"},
-    {"key": "empty_eyes", "reason": "沒有高光的眼睛；只有一個同義詞帶有成人意涵"},
-    {"key": "implied_yaoi", "reason": "可能只是戀愛關係，由判讀決定"},
-    {"key": "interspecies", "reason": "可能只是戀愛關係，由判讀決定"},
-    {"key": "pelvic_curtain", "reason": "服裝的前後垂布；只有一個別名用語露骨"},
-    {"key": "screaming", "reason": "一般的尖叫"},
-    {"key": "spread_legs", "reason": "雙腿張開的姿勢，由判讀決定"},
-    {"key": "straddling", "reason": "跨坐的姿勢；只有一個日文名稱帶有成人意涵"},
-    {"key": "toilet_stall", "reason": "廁所隔間；只有日文名稱帶有成人意涵"},
-    {"key": "x-ray", "reason": "也指一般的透視效果"},
-    {"key": "yuri", "reason": "可能只是戀愛關係，由判讀決定"}
-  ]
+  "harmless": ["ロリータ", "ゴスロリ", "ロリポップ", "萝莉塔", "蘿莉塔", "ベビードール"],
+  "reviewed": []
 }
