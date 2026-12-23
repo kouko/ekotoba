@@ -51,7 +51,7 @@ Measured on 2026-12-23 with `wangjue520` at `7054ae0949` and `ComfyUI-danbooru-s
 - `wangjue520` has five categories; all 9,851 candidates are in `通用`. 1,209 of them start with a colour word.
 - `ComfyUI-danbooru-selector` assigns 4,299 of the 9,851 (44%) through its `tag` field. About a quarter of the covered tags appear in more than one file.
 - No common standard for categories was found. Danbooru tag groups, a Japanese prompt tool and a Danbooru taxonomy dataset keep accessories with or near clothing. Pages were read through a summarising fetcher.
-- An outside review (Gemini through `agy`) sorted 182 uncovered tags with an earlier 86-subcategory draft: 93 clear, 49 ambiguous, 40 without a place. The sample is the harder part, so this is not an overall rate. The list in the spec answers those gaps.
+- An outside review (Gemini through `agy`) sorted 182 uncovered tags with an earlier 86-subcategory draft: 93 clear, 49 ambiguous, 40 without a place. The sample is the harder part, so this is not an overall rate. The list in the spec was revised to address those gaps; it has not been re-tested on the sample.
 - `inseki` looks harmless by name, but its description is sexual. Keyword rules on names alone miss such tags.
 
 ## Technical notes
