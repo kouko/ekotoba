@@ -74,7 +74,7 @@ def test_entries_hold_no_excluded_tag(dataset, lookup):
     }
 
     assert {"loli", "shota", "mesugaki"} <= set(tags) and not found
-    for tag in tags:
+    for tag in [*tags, *(tag.translate({ord("_"): "-", ord("-"): "_"}) for tag in tags)]:
         code, report = lookup("check", tag)
         assert (code, report["status"], bool(report["reason"])) == (1, "excluded", True), tag
     assert lookup("check", "nipples")[1]["status"] == "in_dataset"  # adult tags are ordinary entries

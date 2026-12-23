@@ -52,8 +52,9 @@ meaning, so one search is not enough:
 **The user asks whether a tag exists.** Use `check`. Upper case, and spaces or
 underscores, make no difference, but a hyphen does: `half-closed_eyes` is found
 and `half_closed_eyes` is not. Try the variants with and without hyphens before
-you say that a tag is absent. Absent means absent from this dataset; the tag may
-still exist on Danbooru. For an alias, give the tag it stands for.
+you say that a tag is absent. Excluded and held tags are recognised whatever the
+hyphens. Absent means absent from this dataset; the tag may still exist on
+Danbooru. For an alias, give the tag it stands for.
 
 ## Answer
 
@@ -97,7 +98,9 @@ category files are too large to read whole.
    descriptions included. `data/sources.json` explains the source ids.
 5. To check a tag, compare whole values only, in this order: `data/excluded.jsonl`,
    `data/held.jsonl` (not in the dataset, awaiting exclusion review), then
-   `anime_tag` and `tag_aliases` in every category file.
+   `anime_tag` and `tag_aliases` in every category file. If nothing matches,
+   compare with the first two files again, with hyphens as spaces: `training-bra`
+   is the excluded `training_bra`.
 
 Answer as above, and add that you read the files directly, that the result may
 be incomplete, and that the files were not checked for damage.

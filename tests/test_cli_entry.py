@@ -198,8 +198,8 @@ NO_ANIME_TAG = NOT_COLLECTED + "。這個名稱有收錄，但沒有對應的動
                      {"status": "not_in_dataset", "entry_id": "ek-000006", "note": "no_anime_tag"}, id="name-without-tag"),
         pytest.param("wet_technique", 1, NO_ANIME_TAG,
                      {"status": "not_in_dataset", "entry_id": "ek-000006", "note": "no_anime_tag"}, id="synonym-without-tag"),
-        pytest.param("wet_clothes", 1, NOT_COLLECTED + "。等待排除審查",
-                     {"status": "not_in_dataset", "note": "awaiting_exclusion_review"}, id="held"),
+        pytest.param("wet-clothes", 1, NOT_COLLECTED + "。等待排除審查",
+                     {"status": "not_in_dataset", "note": "awaiting_exclusion_review"}, id="held-with-a-hyphen"),
     ],
 )
 def test_check_tag(run, dataset, query, code, text, answer):
@@ -215,10 +215,11 @@ def test_check_tag(run, dataset, query, code, text, answer):
 
 
 def test_held_tag_is_not_answered_from_an_alias(run, dataset):
-    edit_entry(dataset, FACE, "ek-000001", tag_aliases=[value("wet_clothes", "tagcomplete")])
+    edit_entry(dataset, FACE, "ek-000001", tag_aliases=[value(tag, "tagcomplete") for tag in ("wet_clothes", "wet-clothes")])
 
     assert run("show", "wet_clothes", root=dataset) == (1, "找不到這筆詞彙\n")
     assert run("check", "wet_clothes", root=dataset) == (1, NOT_COLLECTED + "。等待排除審查\n")
+    assert run("check", "wet-clothes", root=dataset)[0] == run("show", "wet-clothes", root=dataset)[0] == 0
 
 
 @pytest.mark.parametrize("words", [["-_-"], ["--", "-_-"], ["-_-", "--json"], ["--json", "-_-"]])

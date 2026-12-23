@@ -61,6 +61,9 @@ check:
      "entry_id": the entry of the tag or, with "no_anime_tag", of the name,
      "note": "no_anime_tag" | "awaiting_exclusion_review" | null}
 
+`show` and `check` compare a query that matches nothing with the excluded and
+held tags again, with hyphens as spaces, so that the reason is shown.
+
 When the command could not be carried out (exit code 2):
 
     {"schema_version": 1, "error", "message": text for display}
@@ -326,7 +329,7 @@ def _line(result):
 
 
 def _show(arguments, dataset):
-    query = arguments.query
+    query = _known_spelling(dataset, arguments.query)
     entry = None
     reason = dataset.excluded.get(query)
     if reason is not None:
@@ -342,6 +345,19 @@ def _show(arguments, dataset):
         entry = _details(entry, dataset.catalogue)
         text = _details_text(entry, dataset.sources)
     return 0 if entry else 1, {"status": status, "reason": reason, "entry": entry}, text
+
+
+def _known_spelling(dataset, query):
+    """Return `query` or, if nothing has that name, the excluded or held tag that differs in hyphens only."""
+    exact = (dataset.excluded, dataset.held, dataset.retired, dataset.entries)
+    if (
+        any(query in names for names in exact)
+        or _entry_with_tag(dataset, query)
+        or _untagged_entry_named(dataset, query)
+    ):
+        return query
+    blocked = {normalise(tag.replace("-", " ")): tag for tag in [*sorted(dataset.held), *dataset.excluded]}
+    return blocked.get(normalise(query.replace("-", " ")), query)
 
 
 def _entry_with_tag(dataset, query):
@@ -432,7 +448,7 @@ def _sources(arguments, dataset):
 
 
 def _check(arguments, dataset):
-    query = arguments.query
+    query = _known_spelling(dataset, arguments.query)
     report = {"status": "not_in_dataset", "canonical_tag": None, "reason": None, "entry_id": None, "note": None}
     text = "不在資料集中；Danbooru 上仍可能有這個標籤"
     if query in dataset.excluded:
