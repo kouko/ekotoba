@@ -77,7 +77,12 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 - Test: A3 positive: every-selected-id-has-category; negative: unplaced-tag-goes-to-review. A8 positive: every-candidate-has-one-decision; negative: doubtful-tag-not-selected. A13 positive: five-style-groups-filled; negative: style-term-below-threshold-kept.
 - Risk: Names alone miss adult tags, so AI reads every description (REQ-8). Results carry origin `ai`. Ids and the 300 most-used tags are fixed after the pass.
 
-**W3-04 Core content review**  after: W2-03, W3-02  acceptance: 17
+**W3-06 Corrections made by the AI, and the fixed core**  after: W2-03, W3-02  acceptance: 8, 17
+- Files: pipeline/build.py (entry: `build`), pipeline/maintain.py, inputs/dropped-claims.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/held.jsonl, tests/test_build.py, tests/test_inputs.py
+- Test: A8 positive: dropped-claim-lets-next-source-win; negative: adult-text-is-stored-as-hash-only. A17 positive: ai-correction-is-not-user-confirmed; negative: unmatched-dropped-claim-is-reported.
+- Risk: The build counts every correction as the user's, false for AI ones (REQ-17). agent-decided: bad source texts are dropped by hash, so no adult text enters Git. user-decided: all held groups are included.
+
+**W3-04 Core content review**  after: W3-06  acceptance: 17
 - Files: inputs/confirmations.jsonl, inputs/corrections.jsonl, tests/test_inputs.py
 - Test: A17 positive: core-fields-all-confirmed; negative: value-without-matching-hash-unconfirmed.
 - Risk: AI checks every filled core field against its sources; doubtful items go to the user (REQ-17). Known faults from the source research are corrected.
