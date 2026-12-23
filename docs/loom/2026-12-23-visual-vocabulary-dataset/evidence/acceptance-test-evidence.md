@@ -1,6 +1,6 @@
 # Shared visual vocabulary dataset with zh/ja/en lookup — acceptance test evidence
 
-Tried on 2026-12-23. Sections 1 to 17 and the flows describe the first run at 4f17b14; the re-run at 7080b98 is at the end and replaces them where it says so. First run: clean clones of the project at 4f17b14 (`git clone --no-local`, `git checkout 4f17b14`), in a scratch folder.
+Tried on 2026-12-23. Sections 1 to 17 and the flows describe the first run at 4f17b14; the re-runs at 7080b98 and e1070cb are at the end and replace them where they say so. First run: clean clones of the project at 4f17b14 (`git clone --no-local`, `git checkout 4f17b14`), in a scratch folder.
 
 - Clone `repo`: no `.cache/`, no `.local/`; used for every lookup unless stated otherwise.
 - Clone `work`: with copies of `.cache/` and `.local/`; copied again for each storing test. No storing command ran in the real repository.
@@ -139,3 +139,26 @@ New clean clones: `r2` without `.cache/` and `.local/`, `r2w` with fresh copies 
 - Flow A: re-tested — by name, by description, files only and nothing found (量子糾纏), following the new `SKILL.md`; the new file check of `training-bra` leads to `training_bra` in `data/excluded.jsonl`. Automatic start of the skill not tried.
 - Flow B: re-tested — install from the local clone, then `check training-bra` with the installed command; more than 10 matches, empty query, unknown domain, unknown name, excluded name, damaged file: answers as before.
 - Flow C: re-tested — drop, undo (dataset equal to the original again), correct, confirm, held tag (also with other hyphens: 等待排除審查), failed build, removal. `fetch` with the cached files and no network wrote the same local wiki file as the real one; without the cache it failed and left the dataset unchanged. A real download was not tried.
+
+## Re-run on 2026-12-23, at e1070cb
+
+New clean clones: `q` without `.cache/` and `.local/`, `qw` with fresh copies of both. Diff 7080b98..e1070cb: the pipeline (`build`, `maintain`, `selection`, `sources`, new `files`), `plugin/bin/ekotoba`, wording in `SKILL.md`, `README.md` and `NOTICES.md`, tests. `plugin/data`, `inputs/` and `plugin/ekotoba` are unchanged. The main agent reported the complete suite (313) and the four adversarial cases as passed; not run again here.
+
+- 1, 3, 4, 6, 11, 12, 13, 14: carried over — `plugin/ekotoba` and the data are not in the diff; the start file changed only for a closed pipe, tested under flow B.
+- 2: re-tested — a new description, 窓から差し込む夕日で部屋がオレンジ色に染まる, with short words: `sunset` (names.ja 夕焼け), `light_rays`, `sunbeam`, `window`; 夕日 and 差し込む find nothing. The 7 earlier command descriptions find the same entries, and 水窪 is still found in the scene file by text search.
+- 5: re-tested — the trial domain `photo` again: each limit lists only its own and referenced entries.
+- 7: re-tested — `pipeline/build.py` changed, so the 21 queries were compared before and after adding `photo`: identical, 1,447,013 bytes.
+- 8: re-tested, for the part that changed — with the fresh local text, shota, shortstack, "short stack", shortstacks, lolicon and mesugaki find nothing, so the plural left over at 7080b98 is gone. loli lists only clothing styles, `lollipop`, one costume and garments whose text names such a style. "training bra" lists two unrelated art terms. `check` gives the reason for training-bra, onee_loli and shortstack. The 56 spellings were not repeated, because that code is unchanged.
+- 9: re-tested — a rebuild in place and one with `plugin/data` moved away: `diff -r` with the first-run copy shows no difference, both times.
+- 10: re-tested — `sandbox-exec` without network, through the changed start file: search, show, check and sources answer as usual.
+- 15: re-tested — the correction 鄙視眼 stayed through two rebuilds and, in another copy, through the removal of `wikipedia`; still marked 人工修正.
+- 16: re-tested — `wikipedia`, once, to the end. Preview: 832 項, 0 詞彙, 失去分類 198 筆. After `--apply`, `rebuild` refused: 檢查未通過，資料集沒有變更.
+  - Judge input: `list_candidates` gave 7,917 candidates, 0 mentioning `wikipedia`. A verdict derived from `wikipedia` was refused: "3d is derived from wikipedia, which has no text about it".
+  - I recorded the 198 earlier categories again without `wikipedia` as a basis, in a throwaway copy, without judging them anew. `rebuild` then succeeded: 變更 206 筆, 移除 0 筆, and no core item was left open.
+  - Result: 0 values from `wikipedia`, no description file of it, not in `sources`; `show silhouette` has no Japanese description. A second rebuild changed nothing.
+  - `boorutan` and `wikidata` were not removed again.
+  - Preview for `tagcomplete`: it says that no new terms can be collected or judged after the removal. Not applied.
+- 17: carried over — the data and its confirmations are not in the diff.
+- Flow A: re-tested — by description as in row 2, by name and nothing found (量子糾纏), with the new `SKILL.md`. Automatic start of the skill not tried.
+- Flow B: re-tested — install from the local clone; more than 10 matches, empty query, unknown domain, unknown and excluded name, nothing found, damaged file: as before. `search 眼 --all | head -2` printed two lines and no error (status 141 for the command, 0 for `head`); the same with `| true` and with `--json | head -c 60`. The command also ran with Python 3.9.6.
+- Flow C: re-tested — drop and correct with undo (dataset equal to the original again), confirm, held tag, failed build, removal; `fetch` with the cached files wrote the same local wiki file as the real one, and without cache and network it failed with the retry command. A real download was not tried.
