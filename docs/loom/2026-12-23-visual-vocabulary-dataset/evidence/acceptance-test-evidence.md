@@ -1,13 +1,13 @@
 # Shared visual vocabulary dataset with zh/ja/en lookup — acceptance test evidence
 
-Tried on 2026-12-23. Sections 1 to 17 and the flows describe the first run at 4f17b14; the re-runs at 7080b98 and e1070cb are at the end and replace them where they say so. First run: clean clones of the project at 4f17b14 (`git clone --no-local`, `git checkout 4f17b14`), in a scratch folder.
+Tried on 2026-12-23. Sections 1 to 17 and the flows describe the first run at bd4c7cd; the re-runs at 85a545d and 74a1c11 are at the end and replace them where they say so. First run: clean clones of the project at bd4c7cd (`git clone --no-local`, `git checkout bd4c7cd`), in a scratch folder.
 
 - Clone `repo`: no `.cache/`, no `.local/`; used for every lookup unless stated otherwise.
 - Clone `work`: with copies of `.cache/` and `.local/`; copied again for each storing test. No storing command ran in the real repository.
 - One batch of read-only `search` and `show` calls ran in the real repository by mistake, because the first clone path was taken. They were repeated in `repo` and are not used as evidence.
 - Network: none used. `uv` ran with `--offline`. `$E` is `plugin/bin/ekotoba`, `$M` is `uv run --offline python -m pipeline.maintain`.
 - Setup: README install steps with an empty `CLAUDE_CONFIG_DIR` and the local clone as marketplace: "Successfully added marketplace: ekotoba", "Successfully installed plugin: ekotoba@ekotoba"; the installed command then found `jitome`. The GitHub form of the install was not tried (network). `claude plugin validate` passed with a warning.
-- The complete package suite (`uv run pytest`, 313 passed at 4f17b14) was reported by the main agent and was not run again here.
+- The complete package suite (`uv run pytest`, 313 passed at bd4c7cd) was reported by the main agent and was not run again here.
 
 ## 1. 用中文、日文或英文的詞彙名稱查詢，都能找到對應的詞彙；例如「ジト目」能找到 `jitome`。
 - How I tried it: `$E search <q>` for ジト目, 冷眼, 鄙夷眼神, 轻蔑眼神 (Simplified), "half closed", 木漏れ日, 逆光, 雙馬尾, 双马尾, ツインテール, twintails, 胶片颗粒, "film grain".
@@ -114,9 +114,9 @@ Tried on 2026-12-23. Sections 1 to 17 and the flows describe the first run at 4f
 - Corrected: 20 tags of drawing or animation programs are rejected in `inputs/selection.jsonl`, not two.
 - Not checked: the second reading of 60 entries, the 5% bound, the exact number of adult tags left out, and how the texts were screened.
 
-## Re-run on 2026-12-23, at 7080b98
+## Re-run on 2026-12-23, at 85a545d
 
-New clean clones: `r2` without `.cache/` and `.local/`, `r2w` with fresh copies of both. Diff 4f17b14..7080b98: `check` and `show` in `plugin/ekotoba/cli.py`, `SKILL.md`, the local wiki file in `pipeline/sources.py`, rule matching moved to `pipeline/rules.py`, tests. `plugin/data` and `inputs/` are unchanged. The main agent reported the complete suite (313) and the four adversarial cases as passed; not run again here.
+New clean clones: `r2` without `.cache/` and `.local/`, `r2w` with fresh copies of both. Diff bd4c7cd..85a545d: `check` and `show` in `plugin/ekotoba/cli.py`, `SKILL.md`, the local wiki file in `pipeline/sources.py`, rule matching moved to `pipeline/rules.py`, tests. `plugin/data` and `inputs/` are unchanged. The main agent reported the complete suite (313) and the four adversarial cases as passed; not run again here.
 
 - 1: re-tested — the same 13 searches in `r2`; each lists the expected entry first, exit 0.
 - 2: re-tested — the 7 descriptions with the command, in `r2` and `r2w`, and the one with files only; all entries named in section 2 were found again, whole sentences still give 0. With the local text, scorn still finds `jitome`, marked local.
@@ -140,15 +140,15 @@ New clean clones: `r2` without `.cache/` and `.local/`, `r2w` with fresh copies 
 - Flow B: re-tested — install from the local clone, then `check training-bra` with the installed command; more than 10 matches, empty query, unknown domain, unknown name, excluded name, damaged file: answers as before.
 - Flow C: re-tested — drop, undo (dataset equal to the original again), correct, confirm, held tag (also with other hyphens: 等待排除審查), failed build, removal. `fetch` with the cached files and no network wrote the same local wiki file as the real one; without the cache it failed and left the dataset unchanged. A real download was not tried.
 
-## Re-run on 2026-12-23, at e1070cb
+## Re-run on 2026-12-23, at 74a1c11
 
-New clean clones: `q` without `.cache/` and `.local/`, `qw` with fresh copies of both. Diff 7080b98..e1070cb: the pipeline (`build`, `maintain`, `selection`, `sources`, new `files`), `plugin/bin/ekotoba`, wording in `SKILL.md`, `README.md` and `NOTICES.md`, tests. `plugin/data`, `inputs/` and `plugin/ekotoba` are unchanged. The main agent reported the complete suite (313) and the four adversarial cases as passed; not run again here.
+New clean clones: `q` without `.cache/` and `.local/`, `qw` with fresh copies of both. Diff 85a545d..74a1c11: the pipeline (`build`, `maintain`, `selection`, `sources`, new `files`), `plugin/bin/ekotoba`, wording in `SKILL.md`, `README.md` and `NOTICES.md`, tests. `plugin/data`, `inputs/` and `plugin/ekotoba` are unchanged. The main agent reported the complete suite (313) and the four adversarial cases as passed; not run again here.
 
 - 1, 3, 4, 6, 11, 12, 13, 14: carried over — `plugin/ekotoba` and the data are not in the diff; the start file changed only for a closed pipe, tested under flow B.
 - 2: re-tested — a new description, 窓から差し込む夕日で部屋がオレンジ色に染まる, with short words: `sunset` (names.ja 夕焼け), `light_rays`, `sunbeam`, `window`; 夕日 and 差し込む find nothing. The 7 earlier command descriptions find the same entries, and 水窪 is still found in the scene file by text search.
 - 5: re-tested — the trial domain `photo` again: each limit lists only its own and referenced entries.
 - 7: re-tested — `pipeline/build.py` changed, so the 21 queries were compared before and after adding `photo`: identical, 1,447,013 bytes.
-- 8: re-tested, for the part that changed — with the fresh local text, shota, shortstack, "short stack", shortstacks, lolicon and mesugaki find nothing, so the plural left over at 7080b98 is gone. loli lists only clothing styles, `lollipop`, one costume and garments whose text names such a style. "training bra" lists two unrelated art terms. `check` gives the reason for training-bra, onee_loli and shortstack. The 56 spellings were not repeated, because that code is unchanged.
+- 8: re-tested, for the part that changed — with the fresh local text, shota, shortstack, "short stack", shortstacks, lolicon and mesugaki find nothing, so the plural left over at 85a545d is gone. loli lists only clothing styles, `lollipop`, one costume and garments whose text names such a style. "training bra" lists two unrelated art terms. `check` gives the reason for training-bra, onee_loli and shortstack. The 56 spellings were not repeated, because that code is unchanged.
 - 9: re-tested — a rebuild in place and one with `plugin/data` moved away: `diff -r` with the first-run copy shows no difference, both times.
 - 10: re-tested — `sandbox-exec` without network, through the changed start file: search, show, check and sources answer as usual.
 - 15: re-tested — the correction 鄙視眼 stayed through two rebuilds and, in another copy, through the removal of `wikipedia`; still marked 人工修正.
