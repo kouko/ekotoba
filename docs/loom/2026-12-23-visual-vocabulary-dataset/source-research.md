@@ -46,6 +46,14 @@ so Chinese text was counted.
 - Searching `不屑` in names, synonyms and descriptions gives `disdain` and `snort`, not `jitome`. `鄙夷` and `轻蔑` find `jitome`. Description search therefore needs the agent to try several wordings.
 - Keyword estimate of adult tags at 1,000 or more uses: general 437 of 9,851, meta 2 of 211. This is an estimate, not an exclusion list.
 
+## Category facts
+Measured on 2026-12-23 with `wangjue520` at `7054ae0949` and `ComfyUI-danbooru-selector` at `0810a56ab4`.
+- `wangjue520` has five categories; all 9,851 candidates are in `通用`. 1,209 of them start with a colour word.
+- `ComfyUI-danbooru-selector` assigns 4,299 of the 9,851 (44%) through its `tag` field. About a quarter of the covered tags appear in more than one file.
+- No common standard for categories was found. Danbooru tag groups, a Japanese prompt tool and a Danbooru taxonomy dataset keep accessories with or near clothing. Pages were read through a summarising fetcher.
+- An outside review (Gemini through `agy`) sorted 182 uncovered tags with an earlier 86-subcategory draft: 93 clear, 49 ambiguous, 40 without a place. The sample is the harder part, so this is not an overall rate. The list in the spec answers those gaps.
+- `inseki` looks harmless by name, but its description is sexual. Keyword rules on names alone miss such tags.
+
 ## Technical notes
 - Wikipedia returned HTTP 429 after about 100 titles at 20 per request with 0.5 s pauses. Fetch slowly and cache.
 - The Danbooru site returned a Cloudflare challenge. It was not bypassed.
