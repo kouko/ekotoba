@@ -1,0 +1,70 @@
+{
+  "amenorira": {
+    "derived_from": [],
+    "licence": "MIT",
+    "name": "danbooru-tags-data-zh",
+    "url": "https://github.com/amenorira/danbooru-tags-data-zh",
+    "version": "1dbec95e6610eab4ea2afa84a422abca15d0995b"
+  },
+  "boorutan": {
+    "derived_from": [],
+    "licence": "MIT",
+    "name": "booru-japanese-tag",
+    "url": "https://github.com/boorutan/booru-japanese-tag",
+    "version": "cec5f7eefbe5c3addd8fb9338d11435518ae8ccf"
+  },
+  "danbooru-wiki": {
+    "derived_from": [],
+    "licence": "no reuse licence stated; local use only",
+    "name": "Danbooru wiki, from danbooru-db",
+    "url": "https://huggingface.co/datasets/JackBinary/danbooru-db",
+    "version": "ac9f38e8007965af819e627733d5ce9634040c25"
+  },
+  "ekotoba": {
+    "derived_from": [],
+    "licence": null,
+    "name": "ekotoba",
+    "url": null,
+    "version": "1"
+  },
+  "tagcomplete": {
+    "derived_from": [],
+    "licence": "MIT",
+    "name": "a1111-sd-webui-tagcomplete",
+    "url": "https://github.com/DominikDoom/a1111-sd-webui-tagcomplete",
+    "version": "2706e306f65fb1d3f4a150e6eb57b874ab8ee240"
+  },
+  "tagdb-updater": {
+    "derived_from": [
+      "boorutan"
+    ],
+    "licence": "MIT",
+    "name": "tagdb-updater",
+    "url": "https://github.com/PYU224/tagdb-updater",
+    "version": "299155ff8778a4d7ec11c664545997137c824507"
+  },
+  "wangjue520": {
+    "derived_from": [
+      "amenorira",
+      "tagcomplete"
+    ],
+    "licence": "MIT",
+    "name": "danbooru-zh-dict",
+    "url": "https://github.com/wangjue520/danbooru-zh-dict",
+    "version": "7054ae0949d88e5c39fe0754ad0d5798c783a4c4"
+  },
+  "wikidata": {
+    "derived_from": [],
+    "licence": "CC0-1.0",
+    "name": "Wikidata",
+    "url": "https://www.wikidata.org/",
+    "version": "revision per item, shown with each value"
+  },
+  "wikipedia": {
+    "derived_from": [],
+    "licence": "CC BY-SA 4.0",
+    "name": "Wikipedia",
+    "url": "https://www.wikipedia.org/",
+    "version": "revision per article, shown with each value"
+  }
+}

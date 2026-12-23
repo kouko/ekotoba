@@ -723,6 +723,7 @@
 {"key": "hairclip", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "ae688955f9acbe886c764db14f342c2a5816e7735a7760abd7e317baf1f85413", "reason": "wrong"}
 {"key": "hairclip", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "cf4c441f026f390838bceb1da77d2847b520218083967a1f1b236be655c7b159", "reason": "wrong"}
 {"key": "hairdressing", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "3f82a196953c603cf2889fd45be8f58a55dd5bb3e68cc451037beffcc7b9e402", "reason": "wrong"}
+{"key": "half-closed_eyes", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "27fcc0f7bb8d60dcd1d8a092d97d3294486f4db32700001f6dfe015aff716f82", "reason": "wrong"}
 {"key": "half-spread pussy", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "0403ba7c2a6ef093fef5d58d01d234f530ec77cf18652217a604cb62a7d49ee0", "reason": "wrong"}
 {"key": "halftone background", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "6acb1a02bad928e91e329f9f351b7b6bd0c590421147039fec58ee82a8a3d48f", "reason": "wrong"}
 {"key": "halloween bucket", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "c3e8429d22f5793ee2dd6c1a65d698062f7fdb2464996d59626042129f44ec70", "reason": "wrong"}
