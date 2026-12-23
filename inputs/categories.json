@@ -138,9 +138,9 @@
           "holds": "The place and moment around the subject: indoors, landscape, city, weather, time, season, background type.",
           "serves": {"image-prompt": "where and when the picture takes place"},
           "subcategories": [
-            {"id": "scene/indoors", "name": {"zh": "室內", "en": "Indoors"}, "holds": "rooms and their parts, and places mostly shown from inside"},
+            {"id": "scene/indoors", "name": {"zh": "室內", "en": "Indoors"}, "holds": "rooms and their parts, and facilities whose main activity takes place in a room"},
             {"id": "scene/nature", "name": {"zh": "自然景觀", "en": "Nature"}, "holds": "landscapes, water, sky, outer space"},
-            {"id": "scene/city", "name": {"zh": "城市與建築", "en": "City and buildings"}, "holds": "buildings and their outside parts, streets, paths, harbours and other built places outdoors"},
+            {"id": "scene/city", "name": {"zh": "城市與建築", "en": "City and buildings"}, "holds": "buildings and their outside parts, streets, paths, harbours and all other built places"},
             {"id": "scene/weather", "name": {"zh": "天氣與大氣", "en": "Weather and atmosphere"}},
             {"id": "scene/time", "name": {"zh": "時段", "en": "Time of day"}},
             {"id": "scene/season-holiday", "name": {"zh": "季節與節日", "en": "Season and holiday"}},

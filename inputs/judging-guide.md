@@ -101,9 +101,13 @@ several fit, take the first.
 | 拘束 | restraints or tied people, if no text says whether it is sexual |
 | 性暗示 | a pose, look or behaviour that is meant to be suggestive |
 
+A word for a part of the breasts, buttocks or crotch, or for a region that
+borders on them, belongs to their group if that region is the subject, however
+neutral the description is. Midriff, hips and thighs do not count as bordering.
+
 **Judged normally**: everyday clothing; swimwear; bare shoulders, feet, back
-and midriff; ordinary body description; romantic relations that are not sexual;
-restraint that a text calls non-sexual.
+and midriff; ordinary description of other body parts; romantic relations that
+are not sexual; restraint that a text calls non-sexual.
 
 ## Step 2: not vocabulary
 
@@ -112,11 +116,12 @@ restraint that a text calls non-sexual.
 - a quality word, such as `masterpiece`;
 - information about the site or the file: user names, logos, watermarks, years,
   source notes;
-- a program or tool, if the texts say only that the picture was made with it.
-  Select it as a medium if a text says what the result looks like, such as 3D or
-  imitated paint;
+- a program, unless a text says how the resulting picture looks; then select it
+  as a medium. 3D, also as a property of the program, and imitated paint are
+  looks. Animation alone is not;
 - a comparison with the original work;
 - a situation, story fact or habit without a fixed visible form;
+- an attack, move or skill of one work, if no text says what it looks like;
 - the name of an artist, character, work, faction or organisation.
 
 Clothing and props that belong to one work are kept, such as
@@ -128,13 +133,15 @@ Begin the reason with one of these words, then say in a few words what is open.
 
 | word | when |
 |---|---|
-| 意思不明 | there are no texts and the name has more than one plausible meaning, or the texts contradict each other |
+| 意思不明 | there are no texts and the plausible meanings of the name lead to different places, or the texts contradict each other |
 | 分類不明 | the meaning is clear, but no subcategory fits, or several do and no rule below decides |
-| 作品專有 | a race, creature or machine that exists in one work only, which is neither clothing nor a prop |
+| 作品專有 | a race, creature or machine that exists in one work only, which is neither clothing nor a prop; or an attack, move or skill of one work whose look a text describes |
 | 標籤廢棄 | a text says that the tag is no longer used |
 
 A candidate without texts is still judged if its name has one plain meaning,
-such as a colour and a garment.
+such as a colour and a garment, or if every plausible meaning leads to the same
+subcategory. If it is open whose body part is meant, compare the place for one's
+own with the place for another person's.
 
 A theme that covers people, clothes and places at once, with none in front, is
 `分類不明`.
@@ -162,13 +169,22 @@ Words that combine two parts:
 | natural feature, or an imitation that is worn | `body/non-human`, or `clothing/hair-ornaments` | none | `cat_ears` |
 | occupation | `subject/occupation` | `clothing/uniforms` | `nurse` |
 | optical light, or medium and processing | `light-colour/effects`, or `style/effects` | none | `lens_flare`, `film_grain` |
+| medium named after the object it is made of | `style/medium` | the object's subcategory | |
+| traditional dress that is also a uniform | `clothing/traditional` | `clothing/uniforms` | |
 
 - A mark on a body part goes by what it is, not by where it is.
+- An injury or bodily state that is visible on one body goes to `body/marks`,
+  even if the word names its cause. An action that needs two people goes to
+  `pose/interaction`.
+- A business or facility goes to `scene/indoors` if its main activity takes
+  place in a room, else to `scene/city`, also if the texts show both.
+  `scene/nature` is only for what is not built.
 - A garment goes to the garment's subcategory, even if the name states its
   material or pattern. A pattern without a garment goes to
   `clothing/pattern-fabric`.
-- The row for an object worn or carried applies only if the word says how or
-  where it is worn or carried.
+- A lamp, tool or device made to be worn stays an object, without
+  `clothing/wearing-state`. The row for an object worn or carried is for words
+  that add to an object how or where it is worn or carried.
 - Words that are written in the picture go to `symbols/speech-text`.
 
 **Secondary categories.** Use one only if a row above names it, or if the word
@@ -188,9 +204,12 @@ plainly wrong. Select the tag, and write one row per item to the notes file:
 or `.en`. `source` is null for an alias. `item` is the exact text, for a
 description too. `issue` is `adult` or `wrong`. The notes file is not committed.
 
-- `wrong` means another thing: a wrong object, a wrong sense of a word, a
-  literal translation that says something else, or Chinese in a Japanese field.
-  A text that is only broader, narrower or clumsy is not wrong.
+- `wrong` means another thing: a wrong object, a wrong sense of a word, or
+  Chinese in a Japanese field. A text that is only broader, narrower or clumsy
+  is not wrong.
+- A literal machine translation is `wrong` if a reader would not recognise the
+  thing from it.
+- A name that contains a site suffix, such as 「（中）」, is `wrong`.
 - `adult` means that the text has a sexual meaning, mentions one, or speaks of
   nudity.
 - No note for `danbooru-wiki`, which is not published, for words in `kept_out`,
