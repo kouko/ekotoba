@@ -312,6 +312,9 @@ def _read_wikipedia(mappings, rows):
     for mapping in mappings:
         for article in mapping.get("wikipedia", {}).items():
             row = _mapped(articles, mapping, article)
+            for fact in ("article_url", "revision"):
+                if not row.get(fact):
+                    raise SourceError(f"{row['language']} article {row['title']!r} has no {fact}")
             further = {"article_url": row["article_url"], "revision": row["revision"]}
             yield mapping["key"], "descriptions", row["language"], row["text"], further
 

@@ -5,11 +5,15 @@ The candidates are written here, so no downloaded snapshot is needed.
 
 import json
 import re
+import shutil
 
 import pytest
 
-from pipeline.selection import SelectionError
-from test_selection import INPUTS, listed, root, save, select, write_sources  # noqa: F401 (root is a fixture)
+from pipeline.selection import THRESHOLD, SelectionError
+from pipeline.sources import SourceError
+from test_selection import (  # noqa: F401 (root is a fixture)
+    INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
+)
 
 MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
@@ -26,6 +30,23 @@ PLACED = {  # the examples of the spec for words that combine two parts
     "nurse": "subject/occupation",
     "lens_flare": "light-colour/effects",
     "film_grain": "style/effects",
+}
+MAPPED_TAGS = """
+3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
+bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage
+colored_pencil_(medium) crayon_(medium) cyberpunk depth_of_field dithering embroidery film_grain glitch
+gouache_(medium) graffiti greyscale halftone hatching_(texture) isometric latte_art_(medium) lens_flare lineart
+marker_(medium) mixed_media monochrome motion_blur nihonga oil_painting_(medium) origami painting_(medium)
+paper_cutout_(medium) papercraft_(medium) pastel_(medium) pastel_colors photo_(medium) photorealistic pixel_art
+print_(medium) screentones sepia silhouette sketch stained_glass steampunk sunbeam vignetting watercolor_(medium)
+""".split()  # candidates by their use alone, so not style terms, that a mapping gives names and descriptions
+WRONG_SENSES = {  # tag or term -> the item and article that its name leads to, but that mean something else
+    "brush_stroke": ("Q4979739", "Brushstroke"),  # one painting of that name
+    "butterfly_lighting": ("Q5002923", "Butterfly (lighting)"),  # a frame that holds cloth in front of a lamp
+    "dunhuang_style": ("Q43286", "Mogao Caves"),  # the place
+    "halation": ("Q4774373", "Anti-halation backing"),  # the film layer that prevents it
+    "spot_color": ("Q1751288", "Spot color"),  # a printing ink
+    "synthwave": ("Q19938910", "Synthwave"),  # the music
 }
 
 
@@ -83,3 +104,63 @@ def test_harmless_lookalikes_are_kept(root):  # noqa: F811
     write_sources(root, [tag(name) for name in lookalikes])
 
     assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(sorted(lookalikes))
+
+
+def copy_style_inputs(root):  # noqa: F811
+    for name in ("style-terms", "mappings", "wikidata", "wikipedia"):
+        shutil.copy(INPUTS / f"{name}.jsonl", root / "inputs")
+
+
+def test_style_terms_are_candidates(root):  # noqa: F811
+    terms = read_rows(INPUTS / "style-terms.jsonl")
+    copy_style_inputs(root)
+    write_sources(root, [(row["key"], 0, THRESHOLD - 1, "", "", "", "") for row in terms if "anime_tag" in row])
+
+    candidates = listed(root)
+
+    assert candidates.keys() == {row["key"] for row in terms}
+    assert [key for key, row in candidates.items() if row["rule"] and row["rule"]["result"] == "exclude"] == []
+    assert candidates["impasto"]["count"] < THRESHOLD
+    assert {"value": "濕壁畫", "source": "wikidata"} in candidates["fresco"]["names"]["zh"]
+    assert {"low-key_lighting", "shan_shui", "surrealism", "chiaroscuro", "craquelure"} <= candidates.keys()
+
+
+def test_mappings_belong_to_style_terms_or_known_tags():
+    terms = {row["key"] for row in read_rows(INPUTS / "style-terms.jsonl")}
+    keys = [row["key"] for row in read_rows(INPUTS / "mappings.jsonl")]
+
+    assert len(keys) == len(set(keys))
+    assert not terms & set(MAPPED_TAGS)
+    assert set(keys) - terms == set(MAPPED_TAGS)
+
+
+def test_every_article_has_its_url_and_revision():
+    articles = read_rows(INPUTS / "wikipedia.jsonl")
+
+    assert {row["language"] for row in articles} == {"zh", "ja", "en"}
+    for row in articles:
+        assert row["article_url"].startswith(f"https://{row['language']}.wikipedia.org/wiki/")
+        assert type(row["revision"]) is int and row["revision"] > 0
+        assert row["text"].strip()
+
+
+@pytest.mark.parametrize("missing", ["article_url", "revision"])
+def test_article_without_url_or_revision_is_rejected(missing, root):  # noqa: F811
+    article = {"language": "en", "title": "Fresco", "article_url": "https://en.wikipedia.org/wiki/Fresco", "revision": 1}
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "fresco", "wikipedia": {"en": "Fresco"}})
+    write_rows(root / "inputs" / "wikipedia.jsonl", {**article, "text": "A mural technique.", missing: None})
+
+    with pytest.raises(SourceError, match=f"en article 'Fresco' has no {missing}"):
+        listed(root)
+
+
+def test_article_with_the_wrong_sense_is_not_mapped():
+    mappings = {row["key"]: row for row in read_rows(INPUTS / "mappings.jsonl")}
+    items = [row["wikidata"] for row in mappings.values() if "wikidata" in row]
+
+    assert "wikidata" in mappings["halation"], "the right item of a term with a wrong one is still used"
+    assert len(items) == len(set(items)), "one item cannot be the exact sense of two terms"
+    for key, (item, article) in WRONG_SENSES.items():
+        mapping = mappings.get(key, {})
+        assert mapping.get("wikidata") != item
+        assert mapping.get("wikipedia", {}).get("en") != article
