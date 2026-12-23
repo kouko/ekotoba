@@ -54,6 +54,12 @@ Measured on 2026-12-23 with `wangjue520` at `7054ae0949` and `ComfyUI-danbooru-s
 - An outside review (Gemini through `agy`) sorted 182 uncovered tags with an earlier 86-subcategory draft: 93 clear, 49 ambiguous, 40 without a place. The sample is the harder part, so this is not an overall rate. The list in the spec was revised to address those gaps; it has not been re-tested on the sample.
 - `inseki` looks harmless by name, but its description is sexual. Keyword rules on names alone miss such tags.
 
+## Pinned sources, measured after fetching
+Measured on 2026-12-23 over the 7,823 general and meta tags with at least 1,000 uses in the pinned `tagcomplete` file, the chosen count source.
+- Japanese names: 7,483 (95.7%), and all of the 300 most-used. Chinese names: 7,650 (97.8%).
+- `Danbooru-Tag-JP-Assist` is not used. Its notice at `dd1a686987` limits MIT to the code and the author's own work; the translations come from a CivitAI resource. agent-decided: coverage is sufficient without it.
+- `tagdb-updater` takes Japanese names from Danbooru wiki `other_names` first and fills gaps from community files that include machine translation. Some names are wrong, so they stay unconfirmed outside the reviewed core.
+
 ## Technical notes
 - Wikipedia returned HTTP 429 after about 100 titles at 20 per request with 0.5 s pauses. Fetch slowly and cache.
 - The Danbooru site returned a Cloudflare challenge. It was not bypassed.
