@@ -166,13 +166,19 @@ def test_ai_cannot_change_what_the_user_corrected(run, inputs, tmp_path):
     item = ("correct", "ek-000001", "synonyms", "--language", "zh")
     run(*name, "--set", "獸耳", "--by", "user")
     run(*item, "--add", "貓娘耳", "--by", "user")
-    batch = tmp_path / "batch.jsonl"
+    # A value that the user confirmed, given by a source or by the AI, counts like a correction.
+    run("confirm", *item[1:], "--value", "貓耳朵", "--by", "user")
+    run(*name[:4], "ja", "--set", "ねこみみ", "--by", "ai")
+    run("confirm", *name[1:4], "ja", "--value", "ねこみみ", "--by", "user")
+    batch, confirmed = tmp_path / "batch.jsonl", tmp_path / "confirmed.jsonl"
     write(batch, {"id": "ek-000001", "field": "names", "language": "zh", "value": "貓耳朵"})
+    write(confirmed, {"id": "ek-000001", "field": "synonyms", "language": "zh", "remove": "貓耳朵"})
     before = contents(inputs)
 
     for command in (
         [*name, "--set", "貓耳朵"], [*name, "--undo"], [*item, "--remove", "貓娘耳"], [*item, "--empty"],
-        ["correct", "--file", str(batch)],
+        ["correct", "--file", str(batch)], [*item, "--remove", "貓耳朵"], [*name[:4], "ja", "--set", "猫耳"],
+        [*name[:4], "ja", "--undo"], ["correct", "--file", str(confirmed)],
     ):
         code, text = run(*command, "--by", "ai")
         assert code == 1 and "使用者" in text and "ek-000001" in text

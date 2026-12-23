@@ -155,6 +155,7 @@ class BuildError(Exception):
 @dataclass(frozen=True)
 class Build:
     entries: list  # merged entries by id, all descriptions included
+    core: set  # ids that the AI may confirm: the core, and the entries whose lost category may belong to it
     unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
     uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
     newly_retired: list  # ids that lost their last name, retired in `out` only
@@ -235,7 +236,8 @@ def build(inputs, claims, out):
         or (entry["category"] and (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY)
     }
     # Without a category an entry may still belong to the core.
-    _confirm(entries, confirmations, core.union(uncategorised))
+    confirmable = core.union(uncategorised)
+    _confirm(entries, confirmations, confirmable)
 
     files = {
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
@@ -267,7 +269,7 @@ def build(inputs, claims, out):
         for row in rows
     ]
     unmatched = [row for name, row in dropped.items() if name not in matched and row["source"] not in removed]
-    return Build(entries, unconfirmed, uncategorised, newly_retired, orphans, unmatched)
+    return Build(entries, confirmable, unconfirmed, uncategorised, newly_retired, orphans, unmatched)
 
 
 # Reading the inputs

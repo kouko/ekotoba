@@ -26,7 +26,8 @@
                Without --apply, only show what would disappear.
 
 --by of `correct` says who decided the change. What the AI corrected still needs
-a confirmation. The AI cannot replace or withdraw a correction of the user.
+a confirmation. The AI cannot replace or withdraw a correction of the user, nor
+change a value that the user confirmed.
 
 The FILE of `correct` holds one {"id", "field", "language"} with "value", "add"
 or "remove" per line, as in corrections.jsonl of `pipeline.build`: "value": null
@@ -34,9 +35,10 @@ empties the field, and a new main category needs its own line beside that of the
 subcategory. The FILE of `drop` holds one row of dropped-claims.jsonl per line:
 {"key", "field", "language", "source", "hash", "reason"}. Other fields are
 ignored and never stored. One line that cannot be applied refuses the whole
-FILE; a correction or drop that is stored already is no error. The build must
-accept the inputs with the new rows, not without them, so `correct --file` can
-give a name to entries that have none.
+FILE; a correction or drop that is stored already is no error. A text with the
+reason "minor" is never given another one. The build must accept the inputs with
+the new rows, not without them, so `correct --file` can give a name to entries
+that have none.
 
 Except with --file, `confirm` stores nothing unless --hash, or for one value
 --value, gives what was reviewed; without it the command shows that hash. If
@@ -335,6 +337,7 @@ def _correct(arguments, places):
         _write_rows(path, sorted(rows, key=_json))
         after, dropped_later = _merge(stage, claims)
         dropped += dropped_later
+        _check_confirmed_stay(before, after, arguments.by)
         changed = next((item for item in after.entries if item["id"] == entry_id), None)
         if entry and entry == changed and not arguments.undo:
             already_stored = sorted(map(_json, rows)) == sorted(map(_json, stored))
@@ -361,7 +364,7 @@ def _corrected_rows(arguments, stored, entry_id, entry):
         rows = [row for row in stored if row["id"] != entry_id or _slot(row) not in slots]
         if len(rows) == len(stored):
             raise Refused(f"沒有儲存 {entry_id} 這個欄位的修正")
-        _check_may_replace([row for row in stored if row not in rows], arguments.by)
+        _check_may_replace(_slots_of_user(row for row in stored if row not in rows), arguments.by)
         return rows, slots
 
     [change] = [name for name in ("set", "add", "remove", "empty") if getattr(arguments, name) not in (None, False)]
@@ -402,14 +405,33 @@ def _without_replaced(stored, new, by):
     for row in stored:
         is_replaced = (row["id"], *_slot(row)) in fields or ("value" not in row and item(row) in items)
         (replaced if is_replaced else kept).append(row)
-    _check_may_replace(replaced, by)
+    _check_may_replace(_slots_of_user(replaced), by)
     return kept
 
 
-def _check_may_replace(rows, by):
-    of_user = sorted({" ".join(filter(None, [row["id"], *_slot(row)])) for row in rows if row.get("by") == "user"})
-    if by == "ai" and of_user:
-        raise Refused(f"下列內容有使用者的修正，AI 不能取代或撤回：{'、'.join(of_user)}")
+def _slots_of_user(rows):
+    return {(row["id"], *_slot(row)) for row in rows if row.get("by") == "user"}
+
+
+def _check_confirmed_stay(before, after, by):
+    """Refuse a change by the AI after which a value that the user confirmed is gone or different."""
+
+    def confirmed(result):
+        return {
+            (entry["id"], field, language, _json(value))
+            for entry in result.entries
+            for field, language in SLOTS
+            for value in _values(entry, field, language)
+            if value["confirmed_by"] == "user"
+        }
+
+    _check_may_replace({row[:3] for row in confirmed(before) - confirmed(after)}, by)
+
+
+def _check_may_replace(slots_of_user, by):
+    if by == "ai" and slots_of_user:
+        names = sorted(" ".join(filter(None, slot)) for slot in slots_of_user)
+        raise Refused(f"下列內容有使用者的修正或確認，AI 不能取代或撤回：{'、'.join(names)}")
 
 
 def _check_present(entry, field, language, item):
@@ -424,20 +446,30 @@ def _correct_from_file(arguments, places):
         path = stage / "corrections.jsonl"
         stored = _read_rows(path)
         known = {json.dumps(row, sort_keys=True) for row in stored}
-        new = []
+        rows = []
         for row in _read_rows(Path(arguments.file)):
             if row.get("by", by) != by:
                 raise Refused(f"{row['id']} 的修正在檔案中寫明不是由{CONFIRMERS[by]}決定")
             facts = {"id": row["id"], "field": row["field"], "language": row.get("language"), "by": by}
             facts.update((name, row[name]) for name in CHANGES if name in row)
-            if json.dumps(facts, sort_keys=True) not in known:
-                new.append(facts)
-        kept = _without_replaced(stored, new, by)
+            rows.append(facts)
+        # Every row decides what is replaced, or a stored item would go with the list that the file empties.
+        kept = _without_replaced(stored, rows, by)
+        new = [row for row in rows if json.dumps(row, sort_keys=True) not in known]
 
-        # First without the removals: one that names nothing in the list would have no effect unnoticed.
+        dropped = []
+        if by == "ai":
+            # The entries that the user confirmed as they are; another one may not have a name without the file.
+            ids = {row["id"] for row in _read_rows(stage / "confirmations.jsonl") if row["confirmed_by"] == "user"}
+            present = [row for row in stored if row["id"] in ids]
+            _write_rows(path, present + [row for row in kept + rows if row["id"] not in ids])
+            before, dropped = _merge(stage, claims)
+
+        # First without the new removals: one that names nothing in the list would have no effect unnoticed.
         removals = [row for row in new if "remove" in row]
-        _write_rows(path, sorted(kept + [row for row in new if row not in removals], key=_json))
-        result, dropped = _merge(stage, claims)
+        _write_rows(path, sorted(kept + [row for row in rows if row not in removals], key=_json))
+        result, dropped_later = _merge(stage, claims)
+        dropped += dropped_later
         entries = {entry["id"]: entry for entry in result.entries}
         unknown = sorted({row["id"] for row in new} - entries.keys())
         if unknown:
@@ -446,9 +478,11 @@ def _correct_from_file(arguments, places):
             _check_slot(*_slot(row))
             _check_present(entries[row["id"]], *_slot(row), row["remove"])
         if removals:
-            _write_rows(path, sorted(kept + new, key=_json))
+            _write_rows(path, sorted(kept + rows, key=_json))
             result, dropped_later = _merge(stage, claims)
             dropped += dropped_later
+        if by == "ai":
+            _check_confirmed_stay(before, result, by)
         _replace_files(_stored_files(stage, places.inputs, "corrections.jsonl", dropped))
     _print_dropped(dropped)
     print(f"已儲存 {len(new)} 項修正（{CONFIRMERS[by]}），重建後生效：{COMMAND} rebuild")
@@ -465,11 +499,14 @@ def _drop(arguments, places):
         given = [
             {name: row[name] for name in DROP_FIELDS if name in row} for row in _read_rows(Path(arguments.file))
         ]
+        minor = {dropped_id(row) for row in [*stored.values(), *given] if row.get("reason") == "minor"}
+        relabelled = [row for row in given if dropped_id(row) in minor and row.get("reason") != "minor"]
         given = {dropped_id(row): row for row in given}
         if arguments.undo:
             _refuse_drops("先前沒有儲存", [row for name, row in given.items() if name not in stored])
             rows = {name: row for name, row in stored.items() if name not in given}
         else:
+            _refuse_drops("這些內容的原因是 minor，不能改為其他原因", relabelled)
             rows = {**stored, **given}
         _write_rows(path, sorted(rows.values(), key=_json))
         result, dropped = _merge(stage, claims)
@@ -606,7 +643,7 @@ def _merge(stage, claims):
     """Return the Build and the confirmations dropped from `stage` because the build refuses them.
 
     The build refuses what the AI confirmed outside the core. Without any
-    confirmations it reports every core entry, which tells the others apart.
+    confirmations it succeeds and tells which entries those are.
     """
     try:
         return _build_aside(stage, claims), []
@@ -615,8 +652,7 @@ def _merge(stage, claims):
         rows = _read_rows(path)
         _write_rows(path, [])
         bare = _build_aside(stage, claims)
-        core = {row["id"] for row in bare.unconfirmed_core}.union(bare.uncategorised)
-        outside = {entry["id"] for entry in bare.entries} - core
+        outside = {entry["id"] for entry in bare.entries} - bare.core
         dropped = [row for row in rows if row.get("confirmed_by") == "ai" and row["id"] in outside]
         _write_rows(path, [row for row in rows if row not in dropped])
         return _build_aside(stage, claims), dropped
@@ -783,9 +819,8 @@ def _target_counts(arguments, result, stored, out):
         if entry["id"] in once and entry["usage_count"] and entry["usage_count"]["confirmed_by"] is None
     ]
     if arguments.by == "ai":
-        core = {row["id"] for row in result.unconfirmed_core if row["field"] == "usage_count"}
-        outside = [entry["id"] for entry in changed if entry["id"] not in core]
-        changed = [entry for entry in changed if entry["id"] in core]
+        outside = [entry["id"] for entry in changed if entry["id"] not in result.core]
+        changed = [entry for entry in changed if entry["id"] in result.core]
         if outside:
             print(f"不在重點範圍，只能由使用者確認：{'、'.join(outside)}")
     previous, _ = _previous_entries(out)
