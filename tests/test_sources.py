@@ -22,7 +22,6 @@ SNAPSHOTS = {
     "wangjue520": ["wangjue520.csv"],
     "amenorira": ["amenorira-general.csv", "amenorira-meta.csv"],
     "boorutan": ["boorutan.csv"],
-    "jp-assist": ["jp-assist.csv"],
     "tagdb-updater": ["tagdb-general-ja.csv", "tagdb-meta-ja.csv"],
     "danbooru-wiki": ["danbooru.db"],
 }
@@ -146,11 +145,6 @@ READ = {
         ("watercolor_(medium)", "descriptions", "zh", "用水彩颜料画的作品", {}),
     ],
     "boorutan": [("cat_ears", "names", "ja", "猫耳", {})],
-    "jp-assist": [
-        ("cat_ears", "names", "ja", "ネコミミ", {}),
-        ("cat_ears", "synonyms", "ja", "猫の耳", {}),
-        ("watercolor_(medium)", "names", "ja", "水彩", {}),
-    ],
     "tagdb-updater": [
         ("cat ears", "names", "ja", "ネコミミ", {}),
         ("^_^", "names", "ja", "にっこり、笑顔", {}),
@@ -190,15 +184,7 @@ def test_mapping_to_an_article_not_in_the_extract_is_rejected(inputs, cache):
         read_claims(inputs, cache)
 
 
-def without_jp_assist(inputs):
-    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
-    del register["snapshots"]["jp-assist"]  # not pinned in the real register
-    write(inputs / "sources.json", register)
-
-
 def test_values_carry_pinned_source(inputs, cache, tmp_path):
-    without_jp_assist(inputs)
-
     build(inputs, read_claims(inputs, cache), tmp_path / "data")
 
     dataset = load(tmp_path / "data")
@@ -239,7 +225,6 @@ def test_checksum_mismatch_rejected(change, use, file, inputs, cache, tmp_path):
 
 
 def test_local_wiki_text_absent_from_built_files(inputs, cache, tmp_path):
-    without_jp_assist(inputs)
     wiki = tmp_path / ".local" / "danbooru-wiki.jsonl"
 
     write_local_wiki(inputs, cache, wiki)

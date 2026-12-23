@@ -13,9 +13,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.maintain import main
 from test_build import contents
-from test_sources import (  # noqa: F401 (cache and inputs are fixtures)
-    cache, edit_rows, inputs, rows_in, without_jp_assist, write,
-)
+from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
 
 # sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
 WATERCOLOUR_ZH_HASH = "09f1ece9d8ab98857539a04459f30addfd620e98e3262dc7f9b29f254ab65e6f"
@@ -56,7 +54,6 @@ def out(tmp_path):
 @pytest.fixture
 def run(inputs, cache, out, tmp_path, capsys):
     """Run a command on inputs with four entries, of which only amenorira names "glassy"; return the code and output."""
-    without_jp_assist(inputs)
     row = "^_^,0,,眯眼笑,640,"
     edit_snapshot(inputs, cache, "amenorira-general.csv", row, f"{row}\nglassy,0,,玻璃感,500,")
     subcategories = [{"id": "any/thing", "name": {}}, {"id": "any/other", "name": {}}]

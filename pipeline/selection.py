@@ -64,6 +64,7 @@ from collections import Counter
 from pathlib import Path
 
 from ekotoba.dataset import LANGUAGES, normalise
+from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
 from pipeline.sources import META, locked, read_claims, read_wiki
 
@@ -210,7 +211,7 @@ def _facts(claims):
 def _read_style_terms(inputs, facts):
     """Return {normalised key: row}."""
     terms = {}
-    for row in _read_rows(inputs / "style-terms.jsonl"):
+    for row in read_rows(inputs / "style-terms.jsonl", optional=True):
         key, tag = normalise(row["key"]), row.get("anime_tag")
         _check(key not in terms, f"style term {row['key']} occurs twice")
         # The build joins claims by key, so a term cannot use a tag under another key.
@@ -346,23 +347,17 @@ def _merge(candidates, given, stored, partial):
 # Stored files
 
 
-def _read_rows(path):
-    """Return the rows of a file, none if it does not exist yet."""
-    if not path.exists():
-        return []
-    # Not splitlines(): it also splits at U+2028, which JSON strings may contain.
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
-
-
 def _read_stored(inputs):
     """Return the stored rows, ids and core, and {key: outcome} without what a rule decided.
 
     An excluded or held alias looks like a key here. That has no effect, as an
     alias is neither a candidate nor has an id.
     """
-    selection = _read_rows(inputs / "selection.jsonl")
-    exclusions, held = _read_rows(inputs / "exclusions.jsonl"), _read_rows(inputs / "held.jsonl")
-    decisions = {normalise(row["key"]): row for row in _read_rows(inputs / "decisions.jsonl")}
+    selection, exclusions, held, decided = (
+        read_rows(inputs / f"{name}.jsonl", optional=True)
+        for name in ("selection", "exclusions", "held", "decisions")
+    )
+    decisions = {normalise(row["key"]): row for row in decided}
     ids, retired, outcomes = {}, {}, {}
     for row in selection:
         key, status = normalise(row["key"]), row["status"]

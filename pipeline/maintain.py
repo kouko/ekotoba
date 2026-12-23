@@ -104,6 +104,7 @@ from pipeline.build import (
     CATEGORY_FIELDS, CHANGES, DROP_FIELDS, LIST_FIELDS, TAG_FIELDS, TEXT_FIELDS, BuildError, build, claim_id,
     dropped_id, value_hash,
 )
+from pipeline.files import read_rows
 from pipeline.sources import SourceError, download, fetch, locked, read_claims, write_local_wiki
 
 INPUTS = ROOT / "inputs"
@@ -331,7 +332,7 @@ def _correct(arguments, places):
         claims = read_claims(places.inputs, places.cache)
         before, dropped = _merge(stage, claims)
         path = stage / "corrections.jsonl"
-        stored = _read_rows(path)
+        stored = read_rows(path)
         entry = _find(before.entries, arguments.name, required=not arguments.undo)
         # An orphaned correction is withdrawn by the id it holds.
         entry_id = entry["id"] if entry else arguments.name
@@ -446,10 +447,10 @@ def _correct_from_file(arguments, places):
     with _staged(places.inputs) as stage:
         claims = read_claims(places.inputs, places.cache)
         path = stage / "corrections.jsonl"
-        stored = _read_rows(path)
+        stored = read_rows(path)
         known = {json.dumps(row, sort_keys=True) for row in stored}
         rows = []
-        for row in _read_rows(Path(arguments.file)):
+        for row in read_rows(Path(arguments.file)):
             if row.get("by", by) != by:
                 raise Refused(f"{row['id']} 的修正在檔案中寫明不是由{CONFIRMERS[by]}決定")
             facts = {"id": row["id"], "field": row["field"], "language": row.get("language"), "by": by}
@@ -462,7 +463,7 @@ def _correct_from_file(arguments, places):
         dropped = []
         if by == "ai":
             # The entries that the user confirmed as they are; another one may not have a name without the file.
-            ids = {row["id"] for row in _read_rows(stage / "confirmations.jsonl") if row["confirmed_by"] == "user"}
+            ids = {row["id"] for row in read_rows(stage / "confirmations.jsonl") if row["confirmed_by"] == "user"}
             present = [row for row in stored if row["id"] in ids]
             _write_rows(path, present + [row for row in kept + rows if row["id"] not in ids])
             before, dropped = _merge(stage, claims)
@@ -496,10 +497,10 @@ def _drop(arguments, places):
     with _staged(places.inputs) as stage:
         claims = read_claims(places.inputs, places.cache)
         path = stage / "dropped-claims.jsonl"
-        stored = {dropped_id(row): row for row in _read_rows(path)}
+        stored = {dropped_id(row): row for row in read_rows(path)}
         # Only the known fields are copied, so that a text beside them is not stored.
         given = [
-            {name: row[name] for name in DROP_FIELDS if name in row} for row in _read_rows(Path(arguments.file))
+            {name: row[name] for name in DROP_FIELDS if name in row} for row in read_rows(Path(arguments.file))
         ]
         minor = {dropped_id(row) for row in [*stored.values(), *given] if row.get("reason") == "minor"}
         relabelled = [row for row in given if dropped_id(row) in minor and row.get("reason") != "minor"]
@@ -532,7 +533,7 @@ def _confirm(arguments, places):
         claims = read_claims(places.inputs, places.cache)
         before, dropped = _merge(stage, claims)
         path = stage / "confirmations.jsonl"
-        stored = _read_rows(path)
+        stored = read_rows(path)
         if arguments.file is not None:
             targets = _targets_of_file(arguments.file, before.entries)
         elif arguments.field is not None:
@@ -651,7 +652,7 @@ def _merge(stage, claims):
         return _build_aside(stage, claims), []
     except BuildError:
         path = stage / "confirmations.jsonl"
-        rows = _read_rows(path)
+        rows = read_rows(path)
         _write_rows(path, [])
         bare = _build_aside(stage, claims)
         outside = {entry["id"] for entry in bare.entries} - bare.core
@@ -708,16 +709,16 @@ def _find(entries, name, required=True):
 
 
 def _review_items(stage, result, claims):
-    selection = _read_rows(stage / "selection.jsonl")
+    selection = read_rows(stage / "selection.jsonl")
     keys = {row["id"]: row["key"] for row in selection if row["id"]}
     entries = {entry["id"]: entry for entry in result.entries}
-    decisions = {normalise(row["key"]): row for row in _read_rows(stage / "decisions.jsonl")}
-    excluded = {normalise(row["tag"]) for row in _read_rows(stage / "exclusions.jsonl")}
-    held = {normalise(row["tag"]): row["tag"] for row in _read_rows(stage / "held.jsonl")}
+    decisions = {normalise(row["key"]): row for row in read_rows(stage / "decisions.jsonl")}
+    excluded = {normalise(row["tag"]) for row in read_rows(stage / "exclusions.jsonl")}
+    held = {normalise(row["tag"]): row["tag"] for row in read_rows(stage / "held.jsonl")}
     held = {form: tag for form, tag in held.items() if form not in excluded}
     unusable = excluded | held.keys()
     removed = _read_json(stage / "sources.json").get("removed", [])
-    dropped = {dropped_id(row) for row in _read_rows(stage / "dropped-claims.jsonl")}
+    dropped = {dropped_id(row) for row in read_rows(stage / "dropped-claims.jsonl")}
     claimed = {}
     for claim in claims:
         if claim["source"] not in removed and normalise(str(claim["value"])) not in unusable:
@@ -775,7 +776,7 @@ def _targets_of_file(file, entries):
         for field, language in SLOTS
         for value in _values(entry, field, language)
     }
-    targets = [(row["id"], *_slot(row), row["hash"]) for row in _read_rows(Path(file))]
+    targets = [(row["id"], *_slot(row), row["hash"]) for row in read_rows(Path(file))]
     stale = [" ".join(filter(None, target[:3])) for target in targets if target not in present]
     if stale:
         raise Refused("下列內容在檢查後已改變，或不存在：\n" + "\n".join(stale))
@@ -869,7 +870,7 @@ def _write_register_without(source, register, stage):
 def _retire(stage, ids, reason):
     path = stage / "selection.jsonl"
     rows = [
-        {**row, "status": "retired", "reason": reason} if row["id"] in ids else row for row in _read_rows(path)
+        {**row, "status": "retired", "reason": reason} if row["id"] in ids else row for row in read_rows(path)
     ]
     # In the order of `pipeline.selection`: by key, the row that holds the id first.
     _write_rows(path, sorted(rows, key=lambda row: (normalise(row["key"]), row["id"] is None, row["id"] or "")))
@@ -894,11 +895,6 @@ def _json(content):
 
 def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _read_rows(path):
-    # Not splitlines(): it also splits at U+2028, which JSON strings may contain.
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def _write_rows(path, rows):

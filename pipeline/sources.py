@@ -43,6 +43,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from ekotoba.dataset import LANGUAGES, normalise
+from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
 
 GENERAL, META = "0", "5"  # Danbooru's category numbers
@@ -116,9 +117,9 @@ def read_claims(inputs, cache):
         if source in register["snapshots"]:
             texts = [content.decode("utf-8-sig") for content in _verified(register, source, cache)]
             claims += _named(source, read(*texts))
-    mappings = _read_rows(inputs, "mappings.jsonl")
+    mappings = _read_input(inputs, "mappings.jsonl")
     for source, read in EXTRACT_READERS.items():
-        claims += _named(source, read(mappings, _read_rows(inputs, f"{source}.jsonl")))
+        claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
     return claims
 
 
@@ -217,12 +218,11 @@ def _verified(register, source, cache):
     return contents
 
 
-def _read_rows(inputs, name):
+def _read_input(inputs, name):
     path = Path(inputs, name)
     if not path.exists():
         raise SourceError(f"{path} is missing")
-    # Not splitlines(): it also splits at U+2028, which JSON strings may contain.
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
+    return read_rows(path)
 
 
 def _write_rows(path, rows):
@@ -304,26 +304,16 @@ def _read_boorutan(text):
         yield tag, "names", "ja", name
 
 
-def _read_jp_assist(text):
-    for row in _table(text):
-        name, *synonyms = row["ja"].split(",")
-        yield row["tag"], "names", "ja", name
-        for synonym in synonyms:
-            yield row["tag"], "synonyms", "ja", synonym
-
-
 def _read_tagdb_updater(*texts):
     for tag, _, _, _, name in _rows(*texts):
         yield tag, "names", "ja", name
 
 
-# "jp-assist" is not in the register: its notice says that MIT does not cover the translations.
 READERS = {
     "tagcomplete": _read_tagcomplete,
     "wangjue520": _read_wangjue520,
     "amenorira": _read_amenorira,
     "boorutan": _read_boorutan,
-    "jp-assist": _read_jp_assist,
     "tagdb-updater": _read_tagdb_updater,
 }
 

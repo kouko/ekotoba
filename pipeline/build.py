@@ -122,6 +122,7 @@ from pathlib import Path
 from opencc import OpenCC
 
 from ekotoba.dataset import LANGUAGES, load, normalise
+from pipeline.files import read_rows
 
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
@@ -201,9 +202,9 @@ def build(inputs, claims, out):
     catalogue = _catalogue(_read_json(inputs / "categories.json"))
     selection = _read_selection(inputs / "selection.jsonl")
     decisions = _read_decisions(inputs / "decisions.jsonl", sources, removed)
-    exclusions = _read_rows(inputs / "exclusions.jsonl")
+    exclusions = read_rows(inputs / "exclusions.jsonl")
     excluded = {normalise(row["tag"]) for row in exclusions}
-    held = [row for row in _read_rows(inputs / "held.jsonl") if normalise(row["tag"]) not in excluded]
+    held = [row for row in read_rows(inputs / "held.jsonl") if normalise(row["tag"]) not in excluded]
     blocked = excluded | {normalise(row["tag"]) for row in held}
     dropped = _read_dropped_claims(inputs / "dropped-claims.jsonl", sources, removed)
     corrections = _read_corrections(inputs / "corrections.jsonl")
@@ -279,11 +280,6 @@ def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _read_rows(path):
-    # Not splitlines(): it also splits at U+2028, which JSON strings may contain.
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
-
-
 def _check(condition, reason):
     if not condition:
         raise BuildError(reason)
@@ -306,7 +302,7 @@ def _removed_sources(register):
 
 def _read_references(path, entries, catalogue):
     """Return the rows, checked against the entries and domains that exist."""
-    rows = _read_rows(path)
+    rows = read_rows(path)
     _check_unique(((row["domain"], row["id"]) for row in rows), "reference")
     domains = {domain["id"] for domain in catalogue["domains"]}
     homes = {entry["id"]: entry["domain"] for entry in entries if entry["domain"] in domains}
@@ -320,7 +316,7 @@ def _read_references(path, entries, catalogue):
 
 
 def _read_selection(path):
-    rows = _read_rows(path)
+    rows = read_rows(path)
     for row in rows:
         _check(row["status"] in STATUSES, f"{row['key']} has the unknown status {row['status']!r}")
         _check(row["id"] or row["status"] in ("rejected", "review"), f"{row['key']} has no id")
@@ -332,7 +328,7 @@ def _read_selection(path):
 
 def _read_decisions(path, sources, removed):
     """Return {key: row}, each with "withdrawn": whether it rests on a removed source."""
-    rows = _read_rows(path)
+    rows = read_rows(path)
     _check_unique((normalise(row["key"]) for row in rows), "decision key")
     for row in rows:
         origins = {row.get("source"), *row.get("derived_from", [])} - {None}
@@ -361,7 +357,7 @@ def _read_dropped_claims(path, sources, removed):
     No message repeats a content that could be a text put there by mistake.
     """
     dropped = {}
-    rows = _read_rows(path) if path.exists() else []
+    rows = read_rows(path, optional=True)
     for row in sorted(rows, key=lambda row: json.dumps(row, sort_keys=True)):
         field, language = row["field"], row.get("language")
         what = f"a dropped claim of {row['key']}"
@@ -378,7 +374,7 @@ def _read_dropped_claims(path, sources, removed):
 
 def _converter(path):
     """Return the function that makes Chinese Traditional, with the phrases of `path` as exceptions."""
-    rows = _read_rows(path) if path.exists() else []
+    rows = read_rows(path, optional=True)
     _check_unique((row["source"] for row in rows), "Chinese phrase")
     for row in rows:
         same_length = row["source"] and len(row["source"]) == len(row["traditional"])
@@ -405,7 +401,7 @@ def _converter(path):
 def _read_corrections(path):
     """Return {id: {(field, language): rows}}, in an order that does not depend on the file's."""
     corrections, changed = {}, []
-    for row in sorted(_read_rows(path), key=lambda row: json.dumps(row, sort_keys=True)):
+    for row in sorted(read_rows(path), key=lambda row: json.dumps(row, sort_keys=True)):
         _check_slot(row, "a correction")
         entry_id, field, language = row["id"], row["field"], row.get("language")
         what = f"the correction of {entry_id} {field} {language or ''}".rstrip()
@@ -435,7 +431,7 @@ def _read_corrections(path):
 
 
 def _read_confirmations(path):
-    rows = _read_rows(path)
+    rows = read_rows(path)
     for row in rows:
         _check_slot(row, "a confirmation")
         _check(row["confirmed_by"] in ("ai", "user"), f"a confirmation of {row['id']} names neither ai nor user")
