@@ -1,0 +1,295 @@
+"""The search command. Entries added by these tests are invented."""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from ekotoba.cli import main
+
+PLUGIN = Path(__file__).parent.parent / "plugin"
+FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
+FACE = "visual-basics/face.jsonl"
+
+
+@pytest.fixture
+def dataset(tmp_path):
+    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "data"))
+
+
+@pytest.fixture
+def search(capsys, tmp_path):
+    """Run `search` and return its exit code and what it printed."""
+
+    def run(*args, root=FIXTURE, local_wiki=tmp_path / "absent.jsonl"):
+        code = main(["search", *args], root=root, local_wiki=local_wiki)
+        return code, capsys.readouterr().out
+
+    return run
+
+
+def value(text, confirmed_by=None):
+    return {"value": text, "source": "ekotoba", "origin": "manual", "confirmed_by": confirmed_by}
+
+
+def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases=(), count=None,
+              forms=(), confirmed_by=None):
+    def optional(content):
+        return None if content is None else value(content, confirmed_by)
+
+    entry = {
+        "id": f"ek-{number:06}",
+        "domain": "visual-basics",
+        "category": value("face", confirmed_by),
+        "subcategory": value("face/look", confirmed_by),
+        "secondary_categories": [],
+        "names": {"zh": value(zh, confirmed_by), "ja": None, "en": None},
+        "synonyms": {"zh": [value(text, confirmed_by) for text in synonyms], "ja": [], "en": []},
+        "descriptions": {"zh": optional(description), "ja": None, "en": None},
+        "anime_tag": optional(tag),
+        "tag_aliases": [value(text, confirmed_by) for text in aliases],
+        "usage_count": optional(count),
+        "search_forms": list(forms),
+    }
+    path = root / FACE
+    with path.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    manifest["files"][FACE] = hashlib.sha256(path.read_bytes()).hexdigest()
+    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def ids(output):
+    return [line.split("\t")[0] for line in output.splitlines()]
+
+
+JITOME_LINE = "ek-000001\t鄙視眼\tジト目\tjitome\t使用 20000 次\t未確認\n"
+
+
+@pytest.mark.parametrize(
+    "query",
+    ["ジト目", "鄙視眼", "鄙视眼", "Jitome", "輕蔑的眼神", "轻蔑的眼神", "scornful_eyes", "ｼﾞﾄ目", "懷疑"],
+)
+def test_search_three_languages(search, query):
+    assert search(query) == (0, JITOME_LINE)
+
+
+def test_json_reports_the_stored_text_that_matched(search):
+    code, output = search("轻蔑的眼神", "--json")
+
+    assert code == 0
+    assert json.loads(output) == {
+        "schema_version": 1,
+        "total": 1,
+        "results": [
+            {
+                "id": "ek-000001",
+                "names": {"zh": "鄙視眼", "ja": "ジト目"},
+                "anime_tag": "jitome",
+                "usage_count": 20000,
+                "confirmed": False,
+                "matched_field": "synonyms.zh",
+                "matched_text": "輕蔑的眼神",
+            }
+        ],
+    }
+
+
+@pytest.mark.parametrize(
+    ("query", "field", "text"),
+    [
+        ("鄙视眼", "names.zh", "鄙視眼"),
+        ("怀疑", "descriptions.zh", "半閉著眼、帶有不屑或懷疑的眼神。"),
+        ("scornful eyes", "tag_aliases", "scornful_eyes"),
+    ],
+)
+def test_matched_field_names_where_the_text_is_stored(search, query, field, text):
+    result = json.loads(search(query, "--json")[1])["results"][0]
+
+    assert (result["matched_field"], result["matched_text"]) == (field, text)
+
+
+def test_search_form_that_fits_two_stored_texts_is_reported_itself(search, dataset):
+    add_entry(dataset, 10, "紅眼", synonyms=["藍眼"], forms=["紅眼", "红眼", "藍眼", "蓝眼"])
+
+    result = json.loads(search("蓝眼", "--json", root=dataset)[1])["results"][0]
+
+    assert (result["matched_field"], result["matched_text"]) == ("search_forms", "蓝眼")
+
+
+def test_local_wiki_searched_when_present(search, tmp_path):
+    wiki = tmp_path / "wiki.jsonl"
+    assert search("half-lidded", local_wiki=wiki)[0] == 1
+
+    row = {"tag": "jitome", **value("Invented half-lidded text."), "source": "danbooru-wiki"}
+    wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
+
+    assert search("half-lidded", local_wiki=wiki) == (0, JITOME_LINE)
+
+
+def test_domain_filters_results(search):
+    grain = "ek-000004\t膠片顆粒\t（無資料）\tfilm_grain\t使用 9000 次\t未確認\n"
+
+    assert search("顆粒", "--domain", "visual-basics") == (0, grain)
+    assert search("顆粒", "--domain", "storyboard") == (0, grain)
+    assert search("微笑", "--domain", "storyboard")[0] == 1
+
+
+def test_unknown_domain_exit_2(search):
+    code, output = search("微笑", "--domain", "manga")
+    assert code == 2
+    assert "沒有這個領域" in output
+    assert "visual-basics" in output and "storyboard" in output
+
+    code, output = search("微笑", "--domain", "manga", "--json")
+    assert code == 2
+    assert json.loads(output) == {
+        "schema_version": 1,
+        "error": "unknown_domain",
+        "message": output_message(output),
+        "domains": ["visual-basics", "storyboard"],
+    }
+
+
+def output_message(output):
+    message = json.loads(output)["message"]
+    assert message
+    return message
+
+
+def test_count_shown_and_no_tag_stated(search):
+    assert search("水彩") == (0, "ek-000003\t水彩\t水彩\twatercolor_(medium)\t使用 22913 次\t未確認\n")
+    assert search("濕畫法") == (0, "ek-000006\t濕畫法\t（無資料）\t無動漫標籤\t無使用次數\t未確認\n")
+
+    result = json.loads(search("濕畫法", "--json")[1])["results"][0]
+    assert result["anime_tag"] is None
+    assert result["usage_count"] is None
+
+
+def test_confirmed_only_when_every_filled_field_is(search, dataset):
+    add_entry(dataset, 10, "測試詞", tag="test_word", count=5, confirmed_by="ai")
+
+    assert search("測試詞", root=dataset) == (0, "ek-000010\t測試詞\t（無資料）\ttest_word\t使用 5 次\t已確認\n")
+
+
+def test_order_is_match_kind_then_count_then_id(search, dataset):
+    add_entry(dataset, 19, "甲", description="有星星", count=9000)
+    add_entry(dataset, 18, "星星眼", count=8000)
+    add_entry(dataset, 17, "乙", synonyms=["大星星"], count=8500)
+    add_entry(dataset, 16, "丙", aliases=["星星"], count=10)
+    add_entry(dataset, 15, "丁", synonyms=["星星"], count=20)
+    add_entry(dataset, 14, "戊", tag="星星", count=0)
+    add_entry(dataset, 13, "星星")
+    add_entry(dataset, 12, "星星")
+    add_entry(dataset, 11, "星星", count=1)
+
+    code, output = search("星星", root=dataset)
+
+    assert code == 0
+    assert ids(output) == [f"ek-0000{n}" for n in (11, 14, 12, 13, 15, 16, 17, 18, 19)]
+
+
+def test_every_word_must_occur_in_the_entry(search, dataset):
+    add_entry(dataset, 10, "grain of film", count=99999)
+    add_entry(dataset, 11, "grain", description="seen on film", count=5)
+    add_entry(dataset, 12, "grain", count=5)
+
+    for words in (["film", "grain"], ["film grain"], ["film_grain"]):
+        code, output = search(*words, root=dataset)
+        assert code == 0
+        assert ids(output) == ["ek-000004", "ek-000010", "ek-000011"]
+
+
+def test_more_than_ten_matches(search, dataset):
+    for number in range(10, 20):
+        add_entry(dataset, number, "星星")
+    first_ten = [f"ek-0000{n}" for n in range(10, 20)]
+    assert ids(search("星星", root=dataset)[1]) == first_ten
+
+    add_entry(dataset, 20, "星星")
+    code, output = search("星星", root=dataset)
+    assert code == 0
+    assert output.splitlines()[-1] == "共 11 筆，顯示前 10 筆；加上 --all 可看全部"
+    assert ids(output)[:-1] == first_ten
+    assert ids(search("星星", "--all", root=dataset)[1]) == [*first_ten, "ek-000020"]
+
+    limited = json.loads(search("星星", "--json", root=dataset)[1])
+    assert (limited["total"], len(limited["results"])) == (11, 10)
+    full = json.loads(search("星星", "--json", "--all", root=dataset)[1])
+    assert (full["total"], len(full["results"])) == (11, 11)
+
+
+@pytest.mark.parametrize("query", ["沒有這種詞", "inseki", "wet_clothes"])
+def test_no_match(search, query):
+    code, output = search(query)
+    assert code == 1
+    assert output.startswith("找不到相符的詞")
+    assert "agent" in output
+
+    code, output = search(query, "--json")
+    assert code == 1
+    assert json.loads(output) == {"schema_version": 1, "total": 0, "results": []}
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"]],
+)
+def test_incomplete_command(capsys, tmp_path, argv):
+    # The dataset is missing, so reading it would give another message.
+    assert main(argv, root=tmp_path) == 2
+    assert capsys.readouterr().out.startswith("用法：ekotoba search")
+
+    assert main([*argv, "--json"], root=tmp_path) == 2
+    output = capsys.readouterr().out
+    assert json.loads(output) == {"schema_version": 1, "error": "usage", "message": output_message(output)}
+
+
+def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
+    (dataset / FACE).write_text("damaged", encoding="utf-8")
+    rebuild = "uv run python -m pipeline.maintain rebuild"
+
+    code, output = search("眼", root=dataset)
+    assert code == 2
+    assert FACE in output
+    assert "重新安裝或更新" in output
+    assert rebuild not in output
+
+    (tmp_path / "pipeline").mkdir()
+    code, output = search("眼", root=dataset)
+    assert code == 2
+    assert FACE in output
+    assert rebuild in output
+
+    code, output = search("眼", "--json", root=dataset)
+    assert code == 2
+    assert json.loads(output) == {
+        "schema_version": 1,
+        "error": "dataset_unusable",
+        "message": output_message(output),
+        "file": FACE,
+        "recovery": "rebuild",
+    }
+
+
+def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
+    plugin = tmp_path / "repo" / "plugin"
+    shutil.copytree(PLUGIN, plugin, ignore=shutil.ignore_patterns("__pycache__", "data"))
+    shutil.copytree(FIXTURE, plugin / "data")
+    wiki = tmp_path / "repo" / ".local" / "danbooru-wiki.jsonl"
+    wiki.parent.mkdir()
+    row = {"tag": "jitome", **value("Invented half-lidded text."), "source": "danbooru-wiki"}
+    wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    link = tmp_path / "ekotoba"
+    link.symlink_to(plugin / "bin" / "ekotoba")
+    before = sorted(tmp_path.rglob("*"))
+
+    environment = {name: text for name, text in os.environ.items() if not name.startswith("PYTHON")}
+    done = subprocess.run([link, "search", "half-lidded"], cwd="/", env=environment, capture_output=True, encoding="utf-8")
+
+    assert (done.returncode, done.stdout, done.stderr) == (0, JITOME_LINE, "")
+    assert sorted(tmp_path.rglob("*")) == before
