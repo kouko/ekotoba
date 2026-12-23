@@ -1,0 +1,16 @@
+[project]
+name = "ekotoba"
+version = "0.1.0"
+description = "Visual vocabulary dataset with Chinese, Japanese and English lookup"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["plugin"]
+testpaths = ["tests"]
