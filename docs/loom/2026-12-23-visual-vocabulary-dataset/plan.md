@@ -1,6 +1,6 @@
 # Shared visual vocabulary dataset with zh/ja/en lookup — plan
 intent: 2026-12-23-visual-vocabulary-dataset@2673af7
-spec: docs/loom/2026-12-23-visual-vocabulary-dataset/spec.md@c01a9f8
+spec: docs/loom/2026-12-23-visual-vocabulary-dataset/spec.md@b7f8194
 charter: 1.1
 
 ## Task DAG
@@ -63,9 +63,9 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 ### Wave 3 — real content
 
 **W3-01 Fetch, exclusion rules and 300-tag trial**  after: W2-02  acceptance: 3, 8
-- Files: inputs/sources.json, inputs/exclusion-rules.json, inputs/categories.json, inputs/category-map.json, inputs/decisions.jsonl, tests/test_inputs.py
+- Files: inputs/sources.json, inputs/exclusion-rules.json, inputs/categories.json, inputs/judging-guide.md, tests/test_inputs.py
 - Test: A3 positive: trial-tags-have-valid-category; negative: unknown-category-id-rejected. A8 positive: known-adult-tags-excluded; negative: harmless-lookalike-kept.
-- Risk: One reading decides exclusion, category and selection together. Report counts and adjust subcategories; a main-category change stops for the user. Licences are read again before pinning.
+- Risk: One reading decides exclusion, category and selection together. A second judge repeats the trial blind, to measure agreement. Report counts and adjust subcategories; a main-category change stops for the user.
 
 **W3-02 Full decision pass and id assignment**  after: W3-01  acceptance: 3, 8
 - Files: inputs/decisions.jsonl, inputs/exclusions.jsonl, inputs/selection.jsonl, tests/test_inputs.py
