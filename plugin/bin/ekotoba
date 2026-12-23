@@ -7,4 +7,5 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from ekotoba.cli import main
 
+sys.stdout.reconfigure(encoding="utf-8")  # another encoding may lack characters of the dataset
 sys.exit(main(sys.argv[1:]))

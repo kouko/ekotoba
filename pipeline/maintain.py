@@ -1015,4 +1015,6 @@ def _print_dropped(rows):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")  # another encoding may lack characters of the dataset
     sys.exit(main(sys.argv[1:]))

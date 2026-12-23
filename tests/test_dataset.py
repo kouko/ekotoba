@@ -169,5 +169,5 @@ def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):
 
 
 def test_normalise_treats_spellings_alike():
-    assert normalise("  Watercolor_(Ｍｅｄｉｕｍ) ") == "watercolor (medium)"
+    assert normalise("  Watercolor_ \u3000(Ｍｅｄｉｕｍ) ") == "watercolor (medium)"
     assert normalise("ｼﾞﾄ目") == "ジト目"

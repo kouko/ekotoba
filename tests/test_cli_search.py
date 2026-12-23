@@ -68,6 +68,7 @@ def ids(output):
 
 
 JITOME_LINE = "ek-000001\t鄙視眼\tジト目\tjitome\t使用 20000 次\t未確認\n"
+LOCAL_MATCH = "\t符合的文字僅存本機，不屬於資料集\n"
 
 
 @pytest.mark.parametrize(
@@ -128,7 +129,10 @@ def test_local_wiki_searched_when_present(search, tmp_path):
     row = {"tag": "jitome", **value("Invented half-lidded text."), "source": "danbooru-wiki"}
     wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
 
-    assert search("half-lidded", local_wiki=wiki) == (0, JITOME_LINE)
+    assert search("half-lidded", local_wiki=wiki) == (0, JITOME_LINE.replace("\n", LOCAL_MATCH))
+    marks = [json.loads(search(query, "--json", local_wiki=wiki)[1])["results"][0].get("local_only")
+             for query in ("half-lidded", "jitome", "懷疑")]
+    assert marks == [True, None, None]
 
 
 def test_domain_filters_results(search):
@@ -180,7 +184,7 @@ def test_confirmed_only_when_every_filled_field_is(search, dataset, tmp_path):
     wiki = tmp_path / "wiki.jsonl"
     row = {"tag": "test_word", **value("Invented local text."), "source": "danbooru-wiki"}
     wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
-    assert search("local text", root=dataset, local_wiki=wiki) == (0, line)
+    assert search("local text", root=dataset, local_wiki=wiki) == (0, line.replace("\n", LOCAL_MATCH))
 
 
 def test_english_name_shown_when_it_is_the_only_name(search, dataset):
@@ -324,7 +328,8 @@ def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
     before = sorted(tmp_path.rglob("*"))
 
     environment = {name: text for name, text in os.environ.items() if not name.startswith("PYTHON")}
+    environment["PYTHONIOENCODING"] = "cp950"  # it lacks characters of the dataset
     done = subprocess.run([link, "search", "half-lidded"], cwd="/", env=environment, capture_output=True, encoding="utf-8")
 
-    assert (done.returncode, done.stdout, done.stderr) == (0, JITOME_LINE, "")
+    assert (done.returncode, done.stdout, done.stderr) == (0, JITOME_LINE.replace("\n", LOCAL_MATCH), "")
     assert sorted(tmp_path.rglob("*")) == before

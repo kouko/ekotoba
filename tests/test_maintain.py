@@ -555,9 +555,10 @@ def test_incomplete_command_shows_usage(run, argv):
 
 
 def test_command_starts_outside_the_test_setup():
+    """And writes UTF-8 where another encoding is usual."""
     environment = {name: content for name, content in os.environ.items() if name != "PYTHONPATH"}
     result = subprocess.run(
         [sys.executable, "-m", "pipeline.maintain"],
-        cwd=Path(__file__).parents[1], env={**environment, "PYTHONUTF8": "1"}, capture_output=True, encoding="utf-8",
+        cwd=Path(__file__).parents[1], env={**environment, "PYTHONIOENCODING": "cp950"}, capture_output=True, encoding="utf-8",
     )
     assert result.returncode == 2 and result.stdout.startswith("用法：")

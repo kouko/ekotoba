@@ -76,8 +76,8 @@ class Dataset:
 
 
 def normalise(text):
-    """The form in which queries, names and tags are compared."""
-    return unicodedata.normalize("NFKC", text).lower().replace("_", " ").strip()
+    """The form in which queries, names and tags are compared; any run of spaces and underscores is one space."""
+    return " ".join(unicodedata.normalize("NFKC", text).lower().replace("_", " ").split())
 
 
 def load(root, local_wiki=None):

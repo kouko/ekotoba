@@ -200,7 +200,7 @@ NO_ANIME_TAG = NOT_COLLECTED + "。這個名稱有收錄，但沒有對應的動
     [
         pytest.param("Jitome", 0, "在資料集中",
                      {"status": "in_dataset", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="tag"),
-        pytest.param("scornful eyes", 0, "在資料集中\n對應的標籤：jitome",
+        pytest.param("scornful  _eyes", 0, "在資料集中\n對應的標籤：jitome",
                      {"status": "in_dataset", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="alias"),
         pytest.param("inseki", 1, "已排除：成人內容", {"status": "excluded", "reason": "成人內容"}, id="excluded-reason"),
         pytest.param("not_a_real_tag", 1, NOT_COLLECTED, {"status": "not_in_dataset"}, id="unknown"),

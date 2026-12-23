@@ -19,13 +19,17 @@ search:
                   "names": {"zh", "ja", "en"},  text or null
                   "anime_tag", "usage_count",   null when there is none
                   "confirmed",                  true when every filled field is
-                  "matched_field", "matched_text"}]}
+                  "matched_field", "matched_text",
+                  "local_only": true}]}         only when "matched_text" is not
+                                                part of the dataset
 
 `results` holds the first 10 matches, or all with --all. `matched_field` is
 "names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases" or
 "descriptions.<language>", and `matched_text` is the text stored there, also
 when the query matched its Simplified form. It is "search_forms", with the form
-itself, when the stored text behind a form cannot be determined.
+itself, when the stored text behind a form cannot be determined. A text that is
+"local_only" comes from the local wiki file, as in an entry of `show`; it is
+unconfirmed and does not count for "confirmed".
 
 show:
 
@@ -86,6 +90,7 @@ USAGE = """\
       ekotoba sources [--json]
       ekotoba check <標籤> [--json]"""
 NO_DATA = "（無資料）"
+LOCAL_ONLY = "僅存本機，不屬於資料集"
 
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, PARTIAL, DESCRIPTION = range(4)
@@ -288,6 +293,8 @@ def _content(value):
 
 
 def _result(entry, field, text):
+    name, _, language = field.partition(".")
+    is_local = name == "descriptions" and entry[name][language].get("local_only")
     return {
         "id": entry["id"],
         "names": {language: _content(entry["names"][language]) for language in LANGUAGES},
@@ -296,10 +303,12 @@ def _result(entry, field, text):
         "confirmed": _is_confirmed(entry),
         "matched_field": field,
         "matched_text": text,
+        **({"local_only": True} if is_local else {}),
     }
 
 
 def _line(result):
+    local_mark = [f"符合的文字{LOCAL_ONLY}"] if result.get("local_only") else []
     count = result["usage_count"]
     names = result["names"]
     first_name = names["zh"] or (NO_DATA if names["ja"] else names["en"])
@@ -311,6 +320,7 @@ def _line(result):
             result["anime_tag"] or "無動漫標籤",
             "無使用次數" if count is None else f"使用 {count} 次",
             "已確認" if result["confirmed"] else "未確認",
+            *local_mark,
         ]
     )
 
@@ -400,7 +410,7 @@ def _value_text(value, sources):
         f"由簡體轉換，原文：{value['original']}" if value.get("original") else None,
         f"條目：{value['article_url']}" if value.get("article_url") else None,
         f"版本：{value['revision']}" if value.get("revision") else None,
-        "僅存本機，不屬於資料集" if value.get("local_only") else None,
+        LOCAL_ONLY if value.get("local_only") else None,
     ]
     return f"{value.get('name', value['value'])}［{'；'.join(note for note in notes if note)}］"
 

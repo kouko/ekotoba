@@ -45,6 +45,8 @@ meaning, so one search is not enough:
 2. Search each word on its own with `--json`. Several words in one search must
    all occur in the same entry. Two Chinese characters find more than a phrase.
 3. Read `matched_text` and drop entries that match the word but not the meaning.
+   With `"local_only": true` that text is not part of the dataset and is
+   unconfirmed, whatever `confirmed` says; say so if you rely on it.
 4. If few are left, use the words in the good entries for another round.
 
 **The user asks whether a tag exists.** Use `check`. Upper case, and spaces or
