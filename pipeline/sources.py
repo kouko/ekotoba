@@ -25,12 +25,16 @@ are in the dataset.
 """
 
 import csv
+import fcntl
 import hashlib
 import io
 import json
+import os
 import re
 import sqlite3
+import sys
 import time
+from contextlib import contextmanager
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
@@ -57,6 +61,25 @@ def download(url):
     """Return the content at `url`."""
     with urlopen(Request(url, headers={"User-Agent": "ekotoba-fetch/1"}), timeout=60) as response:
         return response.read()
+
+
+@contextmanager
+def locked(inputs):
+    """Let one command at a time work on the inputs folder; another one says so and waits.
+
+    The lock is on the folder itself, so there is no lock file, and the system
+    releases it when the process ends in any way.
+    """
+    folder = os.open(inputs, os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(folder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("另一個維護指令正在執行，等它完成後會自動繼續", file=sys.stderr, flush=True)
+            fcntl.flock(folder, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(folder)
 
 
 def fetch(inputs, cache, download=download):

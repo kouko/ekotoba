@@ -78,9 +78,10 @@ With --json a failure prints {"schema_version": 1, "error": "failed", "message"}
 Exit codes: 0 done, also when a preview was shown or nothing was found; 1 failed
 or refused; 2 the command is incomplete or unknown.
 
-Every command works on a copy of the inputs folder and stores its result only
-after the build accepted it. The files of corrections, confirmations, references
-and dropped claims may be absent, which means that there are none yet.
+One command runs at a time; another one waits and says so on stderr. Every
+command works on a copy of the inputs folder and stores its result only after
+the build accepted it. The files of corrections, confirmations, references and
+dropped claims may be absent, which means that there are none yet.
 """
 
 import argparse
@@ -103,7 +104,7 @@ from pipeline.build import (
     CATEGORY_FIELDS, CHANGES, DROP_FIELDS, LIST_FIELDS, TAG_FIELDS, TEXT_FIELDS, BuildError, build, claim_id,
     dropped_id, value_hash,
 )
-from pipeline.sources import SourceError, download, fetch, read_claims, write_local_wiki
+from pipeline.sources import SourceError, download, fetch, locked, read_claims, write_local_wiki
 
 INPUTS = ROOT / "inputs"
 CACHE = ROOT / ".cache"
@@ -172,7 +173,8 @@ def main(argv, inputs=INPUTS, cache=CACHE, out=OUT, local_wiki=LOCAL_WIKI, downl
         return 2
     places = _Places(Path(inputs), Path(cache), Path(out), Path(local_wiki), download)
     try:
-        return arguments.run(arguments, places)
+        with locked(places.inputs):
+            return arguments.run(arguments, places)
     except FAILURES as error:
         # The text of a KeyError is only the missing name.
         reason = f"缺少 {error}" if isinstance(error, KeyError) else str(error)

@@ -66,7 +66,7 @@ from collections import Counter
 from pathlib import Path
 
 from ekotoba.dataset import LANGUAGES, normalise
-from pipeline.sources import META, read_claims, write_local_wiki
+from pipeline.sources import META, locked, read_claims, write_local_wiki
 
 THRESHOLD = 1000
 MEDIUM_ENDINGS = ("(medium)", " media")
@@ -130,7 +130,11 @@ def record(inputs, cache, verdicts, partial=False, choose_core=False):
     Nothing is written if anything is wrong. In the result "rules" counts what
     the rules settled, and "verdicts" what the judges did.
     """
-    inputs = Path(inputs)
+    with locked(inputs):
+        return _record(Path(inputs), cache, verdicts, partial, choose_core)
+
+
+def _record(inputs, cache, verdicts, partial, choose_core):
     candidates = {normalise(candidate["key"]): candidate for candidate in list_candidates(inputs, cache)}
     given = _check_verdicts(verdicts, candidates)
     stored = _read_stored(inputs)
