@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "tagcomplete": {"name": "tagcomplete", "url": "https://example.org/tagcomplete", "licence": "MIT", "derived_from": [], "version": "fixture-1"},
+    "wangjue520": {"name": "wangjue520", "url": "https://example.org/wangjue520", "licence": "MIT", "derived_from": ["amenorira"], "version": "fixture-1"},
+    "amenorira": {"name": "amenorira", "url": "https://example.org/amenorira", "licence": "MIT", "derived_from": [], "version": "fixture-1", "separate_descriptions": true},
+    "boorutan": {"name": "boorutan", "url": "https://example.org/boorutan", "licence": "MIT", "derived_from": [], "version": "fixture-1"},
+    "jp-assist": {"name": "Danbooru-Tag-JP-Assist", "url": "https://example.org/jp-assist", "licence": "MIT", "derived_from": [], "version": "fixture-1"},
+    "wikidata": {"name": "Wikidata", "url": "https://example.org/wikidata", "licence": "CC0-1.0", "derived_from": [], "retrieved": "2026-12-23"},
+    "wikipedia": {"name": "Wikipedia", "url": "https://example.org/wikipedia", "licence": "CC BY-SA 4.0", "derived_from": [], "retrieved": "2026-12-23", "separate_descriptions": true},
+    "ekotoba": {"name": "ekotoba", "url": null, "licence": null, "derived_from": [], "version": "1"}
+  },
+  "priority": {
+    "names.zh": ["wikidata", "wangjue520", "amenorira"],
+    "names.ja": ["wikidata", "boorutan", "jp-assist"],
+    "names.en": ["wikidata", "tagcomplete"],
+    "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
+    "descriptions.ja": ["wikipedia"],
+    "descriptions.en": ["wikipedia"],
+    "anime_tag": ["tagcomplete"],
+    "tag_aliases": ["tagcomplete"],
+    "usage_count": ["tagcomplete"]
+  }
+}

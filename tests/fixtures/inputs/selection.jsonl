@@ -1,0 +1,9 @@
+{"id": "ek-000007", "key": "glare", "status": "selected", "reason": "look in the eyes", "core": false}
+{"id": "ek-000002", "key": "wet-on-wet", "status": "selected", "reason": "brushwork term", "core": true}
+{"id": "ek-000001", "key": "jitome", "status": "selected", "reason": "look in the eyes", "core": true}
+{"id": "ek-000003", "key": "inseki", "status": "selected", "reason": "chosen before its exclusion", "core": false}
+{"id": "ek-000004", "key": "wet clothes", "status": "selected", "reason": "chosen before its exclusion review", "core": false}
+{"id": "ek-000005", "key": "old tag", "status": "retired", "reason": "removed upstream", "core": false}
+{"id": null, "key": "masterpiece", "status": "rejected", "reason": "quality word", "core": false}
+{"id": null, "key": "odd tag", "status": "review", "reason": "fits no subcategory", "core": false}
+{"id": "ek-000006", "key": "soaked look", "status": "selected", "reason": "authored key for a held tag", "core": false}

@@ -1,0 +1,28 @@
+{
+  "domains": [
+    {
+      "id": "visual-basics",
+      "name": {"zh": "基礎視覺", "en": "Visual basics"},
+      "categories": [
+        {
+          "id": "style",
+          "name": {"zh": "畫風與質感", "en": "Style and texture"},
+          "holds": "medium, brushwork, colouring, picture effects",
+          "subcategories": [
+            {"id": "style/medium", "name": {"zh": "媒材", "en": "Medium"}},
+            {"id": "style/brushwork", "name": {"zh": "筆觸", "en": "Brushwork"}}
+          ]
+        },
+        {
+          "id": "face",
+          "name": {"zh": "臉部與表情", "en": "Face and expression"},
+          "holds": "eyes, look, mouth, expression",
+          "subcategories": [
+            {"id": "face/look", "name": {"zh": "眼神", "en": "Look in the eyes"}},
+            {"id": "face/expression", "name": {"zh": "表情與情緒", "en": "Expression and emotion"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ name = "ekotoba"
 version = "0.1.0"
 description = "Visual vocabulary dataset with Chinese, Japanese and English lookup"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["opencc==1.4.2"]
 
 [dependency-groups]
 dev = ["pytest>=8"]
@@ -12,5 +12,5 @@ dev = ["pytest>=8"]
 package = false
 
 [tool.pytest.ini_options]
-pythonpath = ["plugin"]
+pythonpath = [".", "plugin"]
 testpaths = ["tests"]
