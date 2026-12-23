@@ -20,6 +20,7 @@ The inputs folder holds these files. Keys and tags are compared after
 `normalise`, so "wet_clothes" and "wet clothes" are the same.
 
 sources.json      {"sources": {source id: source}, "priority": {field: [source id]}}
+                  and optionally "removed": [source id]
     source        a source of the output format, and optionally
                   "separate_descriptions": true to keep its descriptions in
                   descriptions/<source id>.jsonl
@@ -42,6 +43,8 @@ corrections.jsonl {"id", "field", "language"} and one change:
                   accepts only null, which drops everything the sources gave
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
+references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
+                  is another domain
 
 A selected key that is excluded or held, or whose anime tag is, fails the build.
 
@@ -62,6 +65,18 @@ usage count is confirmed like any other value, and so again after a source
 update changed it; search forms are derived and need no confirmation. The AI
 confirms core entries only: those with the core flag and those in the main
 category "style" of "visual-basics".
+
+To remove a source, move its id from "sources" and "priority" to "removed" and
+pass the claims of every source, those of the removed one included. Its claims
+then only tell which entries it named: such an entry left without a name is
+retired, while any other entry without a name fails the build. Once the ids in
+`Build.newly_retired` are stored as retired in selection.jsonl, the claims of the
+removed source are no longer needed. A category decision made from a removed
+source gives no value, so its entry needs a new decision or corrections. The
+"derived_from" of a remaining source keeps naming the removed one.
+
+To remove a domain, take it out of categories.json and retire its entries; the
+build fails while references.jsonl still refers to one of them.
 """
 
 import hashlib
@@ -97,6 +112,8 @@ class BuildError(Exception):
 class Build:
     entries: list  # merged entries by id, all descriptions included
     unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
+    uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
+    newly_retired: list  # ids that lost their last name, retired in `out` only
     orphaned_corrections: list  # rows of corrections.jsonl whose entry does not exist
 
 
@@ -114,14 +131,19 @@ def build(inputs, claims, out):
     """Write the dataset folder `out` and return a Build.
 
     `out` stays as it was when the inputs are invalid, which raises, and when a
-    core entry has an unconfirmed field, which the Build reports for review.
+    core entry has an unconfirmed field or an entry lost its category, which the
+    Build reports for review.
     """
     inputs = Path(inputs)
     register = _read_json(inputs / "sources.json")
     sources = register["sources"]
+    removed = _removed_sources(register)
+    claims = list(claims)
+    formerly_named = {normalise(row["key"]) for row in claims if row["source"] in removed and row["field"] == "names"}
+    claims = [row for row in claims if row["source"] not in removed]
     catalogue = _catalogue(_read_json(inputs / "categories.json"))
     selection = _read_selection(inputs / "selection.jsonl")
-    decisions = _read_decisions(inputs / "decisions.jsonl", sources)
+    decisions = _read_decisions(inputs / "decisions.jsonl", sources, removed)
     exclusions = _read_rows(inputs / "exclusions.jsonl")
     excluded = {normalise(row["tag"]) for row in exclusions}
     held = [row for row in _read_rows(inputs / "held.jsonl") if normalise(row["tag"]) not in excluded]
@@ -133,24 +155,34 @@ def build(inputs, claims, out):
     for key in selected:
         _check(key not in blocked, f"{key!r} is selected, but excluded or held")
     claims_by_key = _group_claims(claims, register, selected, blocked)
-    entries = [
-        _entry(entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked)
-        for key, entry_id in sorted(selected.items(), key=lambda item: item[1])
-    ]
+    entries, newly_retired = [], []
+    for key, entry_id in sorted(selected.items(), key=lambda item: item[1]):
+        entry = _entry(entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked)
+        if any(entry["names"].values()):
+            entries.append(entry)
+        else:
+            _check(key in formerly_named, f"{key} has no name")
+            newly_retired.append(entry_id)
     _check_tags_unique(entries)
+    references = _read_references(inputs / "references.jsonl", entries, catalogue)
+    categorised = [entry for entry in entries if entry["category"] and entry["subcategory"]]
+    uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
     flagged = {row["id"] for row in selection if row.get("core")}
     core = {
         entry["id"]
         for entry in entries
-        if entry["id"] in flagged or (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY
+        if entry["id"] in flagged
+        or (entry["category"] and (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY)
     }
-    _confirm(entries, confirmations, core)
+    # Without a category an entry may still belong to the core.
+    _confirm(entries, confirmations, core.union(uncategorised))
 
     files = {
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
         "held.jsonl": _lines({"tag": row["tag"]} for row in _by_tag(held)),
         "retired.jsonl": _lines(
-            {"id": entry_id} for entry_id in sorted(row["id"] for row in selection if row["status"] == "retired")
+            {"id": entry_id}
+            for entry_id in sorted([row["id"] for row in selection if row["status"] == "retired"] + newly_retired)
         ),
         "sources.json": _document({
             source_id: {name: value for name, value in source.items() if name != "separate_descriptions"}
@@ -158,14 +190,15 @@ def build(inputs, claims, out):
         }),
     }
     separate = {source_id for source_id, source in sources.items() if source.get("separate_descriptions")}
-    stored_entries, description_files = _split_descriptions(entries, separate)
+    stored_entries, description_files = _split_descriptions(categorised, separate)
     files.update(description_files)
     files.update(_category_files(stored_entries, catalogue))
+    files.update(_reference_files(references, categorised, catalogue))
     files["catalogue.json"] = _document({**catalogue, "description_files": sorted(description_files)})
 
     unconfirmed = _unconfirmed(entries, core)
-    _replace(Path(out), files, only_check=bool(unconfirmed))
-    existing = set(selected.values())
+    _replace(Path(out), files, only_check=bool(unconfirmed or uncategorised))
+    existing = {entry["id"] for entry in entries}
     orphans = [
         row
         for entry_id, changes in sorted(corrections.items())
@@ -173,7 +206,7 @@ def build(inputs, claims, out):
         for rows in changes.values()
         for row in rows
     ]
-    return Build(entries, unconfirmed, orphans)
+    return Build(entries, unconfirmed, uncategorised, newly_retired, orphans)
 
 
 # Reading the inputs
@@ -200,6 +233,29 @@ def _check_unique(names, what):
         seen.add(name)
 
 
+def _removed_sources(register):
+    removed = set(register.get("removed", []))
+    remaining = set(register["sources"]).union(*register["priority"].values())
+    kept = ", ".join(sorted(removed & remaining))
+    _check(not kept, f"removed, but still among the sources or priorities: {kept}")
+    return removed
+
+
+def _read_references(path, entries, catalogue):
+    """Return the rows, checked against the entries and domains that exist."""
+    rows = _read_rows(path)
+    _check_unique(((row["domain"], row["id"]) for row in rows), "reference")
+    domains = {domain["id"] for domain in catalogue["domains"]}
+    homes = {entry["id"]: entry["domain"] for entry in entries if entry["domain"] in domains}
+    wrong = [
+        f"{row['domain']} refers to {row['id']}"
+        for row in sorted(rows, key=itemgetter("domain", "id"))
+        if row["domain"] not in domains or homes.get(row["id"], row["domain"]) == row["domain"]
+    ]
+    _check(not wrong, f"a reference needs two existing domains and an entry at home in the other: {'; '.join(wrong)}")
+    return rows
+
+
 def _read_selection(path):
     rows = _read_rows(path)
     for row in rows:
@@ -211,12 +267,15 @@ def _read_selection(path):
     return rows
 
 
-def _read_decisions(path, sources):
+def _read_decisions(path, sources, removed):
+    """Return {key: row}, each with "withdrawn": whether it rests on a removed source."""
     rows = _read_rows(path)
     _check_unique((normalise(row["key"]) for row in rows), "decision key")
     for row in rows:
-        for source in [row.get("source"), *row.get("derived_from", [])]:
-            _check(source is None or source in sources, f"{row['key']} has the unknown source {source!r}")
+        origins = {row.get("source"), *row.get("derived_from", [])} - {None}
+        for source in sorted(origins - removed):
+            _check(source in sources, f"{row['key']} has the unknown source {source!r}")
+        row["withdrawn"] = bool(origins & removed)
         _check(
             len(row.get("secondary_categories", [])) <= 2 or row.get("exception_reason"),
             f"{row['key']} has more than two secondary categories and no reason",
@@ -336,6 +395,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
     def category(value):
         return {"value": value, "source": decision["source"], "origin": decision["origin"], "confirmed_by": None}
 
+    withdrawn = decision["withdrawn"]
+    secondary = [] if withdrawn else sorted(decision.get("secondary_categories", []))
+
     tags = [normalise(claim["value"]) for claim in fields.get(("anime_tag", None), [])]
     _check(len(set(tags)) <= 1, f"{key} has more than one anime tag: {', '.join(tags)}")
     names = {language: first("names", language) for language in LANGUAGES}
@@ -347,9 +409,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
     entry = {
         "id": entry_id,
         "domain": decision["domain"],
-        "category": category(decision["category"]),
-        "subcategory": category(decision["subcategory"]),
-        "secondary_categories": [category(value) for value in sorted(decision.get("secondary_categories", []))],
+        "category": None if withdrawn else category(decision["category"]),
+        "subcategory": None if withdrawn else category(decision["subcategory"]),
+        "secondary_categories": [category(value) for value in secondary],
         "names": names,
         "synonyms": synonyms,
         "descriptions": {language: first("descriptions", language) for language in LANGUAGES},
@@ -358,7 +420,6 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
         "usage_count": first("usage_count"),
     }
     _correct(entry, corrections, blocked)
-    _check(any(entry["names"].values()), f"{key} has no name")
     chinese = [value for value in [entry["names"]["zh"], *entry["synonyms"]["zh"]] if value]
     entry["search_forms"] = list(dict.fromkeys(form for value in chinese for form in _search_forms(value)))
     return entry
@@ -508,9 +569,19 @@ def _category_files(entries, catalogue):
         place = entry["domain"], entry["category"]["value"]
         _check(place in rows, f"{entry['id']} has the unknown category {'/'.join(place)}")
         rows[place][1].append(entry)
-    files = {path: _lines(category_entries) for path, category_entries in rows.values()}
-    files.update({f"{domain['id']}/references.jsonl": "" for domain in catalogue["domains"]})
-    return files
+    return {path: _lines(category_entries) for path, category_entries in rows.values()}
+
+
+def _reference_files(references, entries, catalogue):
+    homes = {entry["id"]: entry["domain"] for entry in entries}
+    return {
+        f"{domain['id']}/references.jsonl": _lines(
+            {"domain": homes[entry_id], "id": entry_id}
+            for entry_id in sorted(row["id"] for row in references if row["domain"] == domain["id"])
+            if entry_id in homes
+        )
+        for domain in catalogue["domains"]
+    }
 
 
 def _replace(out, files, only_check):
