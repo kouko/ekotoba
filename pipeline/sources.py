@@ -21,8 +21,9 @@ mappings.jsonl    {"key"} and optionally "wikidata": item and
 The local wiki file holds English text of the Danbooru wiki, which has no reuse
 licence. It is private to this machine and never becomes a claim. It covers
 tags of every kind, adult ones too; the lookup joins only the rows of tags that
-are in the dataset. Sentences that name a term or key of an "exclude" rule are
-left out of the file, because a search for that word would list the entry.
+are in the dataset. Sentences that name a term or key of an "exclude" rule, or
+its plural with "s", are left out of the file, because a search for that word
+would list the entry.
 """
 
 import csv
@@ -131,7 +132,7 @@ def write_local_wiki(inputs, cache, path):
     content = read_rules(inputs)
     excluding = [rule for rule in content["rules"] if rule["result"] == "exclude"]
     terms = [term for rule in excluding for term in rule["terms"] + rule.get("keys", [])]
-    is_excluded = finder(content, terms)
+    is_excluded = finder(content, terms + [f"{term}s" for term in terms])
     rows = [{**row, "value": _without_sentences(row["value"], is_excluded)} for row in read_wiki(inputs, cache)]
     _write_rows(path, [row for row in rows if row["value"]])
 

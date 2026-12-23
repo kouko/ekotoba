@@ -30,7 +30,7 @@ WIKI_BODY = """An invented wiki text about [[Cat|cats]] and [[fake_ears]], a.k.a
 See "this page":[https://example.org/a_(b)] or "that one":https://example.org/c.\r
 * [[tail]]\r
 * !post #1\r
-* [[Paw]]: only when visible. Common on a [[training_bra]] (e.g. a cat). Lolita stays.\r
+* [[Paw]]: only when visible. Common on a [[training_bra|training bras]] (e.g. a cat). Lolita stays.\r
 See also: [[wolf ears]], [[dog ears]].\r
 \r
 h4. See also\r
