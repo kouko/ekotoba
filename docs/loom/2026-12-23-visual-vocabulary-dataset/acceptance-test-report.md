@@ -3,7 +3,9 @@
 **結論：你要的 17 項全部可用，試用中沒有發現會擋下這次變更的問題。**
 最需要知道的一點：「已確認」目前都是 AI 確認的，不是人工確認；其餘約九成的詞彙都是未確認。
 
-試用日期 2026-12-23，在 74a1c11 的乾淨副本中進行。之前試過 bd4c7cd 和 85a545d；每次修正後，重測可能受影響的項目，其餘沿用先前的結果。每一項怎麼試、得到什麼：`docs/loom/2026-12-23-visual-vocabulary-dataset/evidence/acceptance-test-evidence.md`。
+Tried on 2026-12-23 at 74a1c11.
+
+以上是試用日期和版本，在乾淨副本中進行。之前試過 bd4c7cd 和 85a545d；每次修正後，重測可能受影響的項目，其餘沿用先前的結果。每一項怎麼試、得到什麼：`docs/loom/2026-12-23-visual-vocabulary-dataset/evidence/acceptance-test-evidence.md`。
 
 先說明幾個詞：
 - **標籤**：動漫圖像網站 Danbooru 用的固定英文詞，動漫圖像模型常用它們，例如 `jitome`。
