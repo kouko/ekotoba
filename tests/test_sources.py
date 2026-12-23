@@ -1,0 +1,399 @@
+"""Fetching and reading sources. Fixtures copy each source's format; their content is invented."""
+
+import hashlib
+import json
+import shutil
+import sqlite3
+from email.message import Message
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+
+from ekotoba.dataset import load
+from pipeline.build import build
+from pipeline.sources import SourceError, fetch, fetch_wikidata, fetch_wikipedia, read_claims, write_local_wiki
+
+REGISTER = json.loads((Path(__file__).parents[1] / "inputs" / "sources.json").read_text(encoding="utf-8"))
+FIXTURES = Path(__file__).parent / "fixtures" / "snapshots"
+SNAPSHOTS = {
+    "tagcomplete": ["tagcomplete.csv"],
+    "wangjue520": ["wangjue520.csv"],
+    "amenorira": ["amenorira-general.csv", "amenorira-meta.csv"],
+    "boorutan": ["boorutan.csv"],
+    "jp-assist": ["jp-assist.csv"],
+    "tagdb-updater": ["tagdb-general-ja.csv", "tagdb-meta-ja.csv"],
+    "danbooru-wiki": ["danbooru.db"],
+}
+WIKI_BODY = """An invented wiki text about [[Cat|cats]] and [[fake_ears]], a.k.a. [i]nekomimi[/i].\r
+\r
+See "this page":[https://example.org/a_(b)] or "that one":https://example.org/c.\r
+* [[tail]]\r
+* !post #1\r
+* [[Paw]]: only when visible\r
+See also: [[wolf ears]], [[dog ears]].\r
+\r
+h4. See also\r
+\r
+* [[rabbit ears]]\r
+"""
+
+
+@pytest.fixture
+def cache(tmp_path):
+    folder = Path(shutil.copytree(FIXTURES, tmp_path / "cache"))
+    with sqlite3.connect(folder / "danbooru.db") as database:
+        database.execute("PRAGMA journal_mode = WAL")  # as in the real file
+        database.execute("CREATE TABLE tags (name TEXT, body_raw TEXT)")
+        database.executemany(
+            "INSERT INTO tags VALUES (?, ?)", [("cat_ears", WIKI_BODY), ("bow", "h4. See also\n\n* [[ribbon]]")]
+        )
+    database.close()
+    return folder
+
+
+@pytest.fixture
+def inputs(tmp_path, cache):
+    """The real register, pointing at the fixture snapshots, and build inputs for two entries."""
+    folder = tmp_path / "inputs"
+    folder.mkdir()
+    for name in ("mappings.jsonl", "wikidata.jsonl", "wikipedia.jsonl"):
+        shutil.copy(FIXTURES / name, folder)
+    snapshots = {
+        source: [
+            {
+                "path": path,
+                "url": f"https://example.org/{path}",
+                "sha256": hashlib.sha256((cache / path).read_bytes()).hexdigest(),
+            }
+            for path in paths
+        ]
+        for source, paths in SNAPSHOTS.items()
+    }
+    write(folder / "sources.json", {**REGISTER, "snapshots": snapshots})
+    category = {"id": "any", "name": {}, "holds": "", "subcategories": [{"id": "any/thing", "name": {}}]}
+    write(folder / "categories.json", {"domains": [{"id": "visual-basics", "name": {}, "categories": [category]}]})
+    keys = {"ek-000001": "cat_ears", "ek-000002": "watercolor_(medium)"}
+    write(
+        folder / "selection.jsonl",
+        *({"id": id, "key": key, "status": "selected", "reason": None, "core": False} for id, key in keys.items()),
+    )
+    place = {"domain": "visual-basics", "category": "any", "subcategory": "any/thing"}
+    write(
+        folder / "decisions.jsonl",
+        *({"key": key, **place, "source": "ekotoba", "origin": "ai"} for key in keys.values()),
+    )
+    for name in ("exclusions", "held", "corrections", "confirmations", "references"):
+        write(folder / f"{name}.jsonl")
+    return folder
+
+
+def write(path, *rows):
+    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+
+
+def claims_of(source, inputs, cache):
+    """Return the claims of one source as (key, field, language, value, further facts)."""
+    names = ("key", "field", "language", "value", "source")
+    return [
+        (*(claim[name] for name in names[:4]), {name: claim[name] for name in claim if name not in names})
+        for claim in read_claims(inputs, cache)
+        if claim["source"] == source
+    ]
+
+
+READ = {
+    "tagcomplete": [
+        ("cat_ears", "anime_tag", None, "cat_ears", {}),
+        ("cat_ears", "names", "en", "cat_ears", {}),
+        ("cat_ears", "usage_count", None, 1200, {}),
+        ("cat_ears", "tag_aliases", None, "nekomimi", {}),
+        ("cat_ears", "tag_aliases", None, "/ce", {}),
+        ("animal_ears", "anime_tag", None, "animal_ears", {}),
+        ("animal_ears", "names", "en", "animal_ears", {}),
+        ("animal_ears", "usage_count", None, 900, {}),
+        ("animal_ears", "tag_aliases", None, "beast_ears", {}),
+        ("watercolor_(medium)", "anime_tag", None, "watercolor_(medium)", {}),
+        ("watercolor_(medium)", "names", "en", "watercolor_(medium)", {}),
+        ("watercolor_(medium)", "usage_count", None, 700, {}),
+        ("watercolor_(medium)", "tag_aliases", None, "watercolor", {}),
+        ("watercolor_(medium)", "tag_aliases", None, "watercolour", {}),
+        ("^_^", "anime_tag", None, "^_^", {}),
+        ("^_^", "names", "en", "^_^", {}),
+        ("^_^", "usage_count", None, 600, {}),
+    ],
+    "wangjue520": [
+        ("cat_ears", "names", "zh", "猫耳", {}),
+        ("cat_ears", "synonyms", "zh", "猫耳朵", {}),
+        ("cat_ears", "synonyms", "zh", "兽耳", {}),
+        ("cat_ears", "descriptions", "zh", "头上长着猫的耳朵", {}),
+        ("watercolor_(medium)", "names", "zh", "水彩", {}),
+        ("watercolor_(medium)", "descriptions", "zh", "用透明颜料作画，颜色轻。", {}),
+    ],
+    "amenorira": [
+        ("cat_ears", "names", "zh", "猫耳朵", {}),
+        ("cat_ears", "descriptions", "zh", "角色有猫的耳朵", {}),
+        ("^_^", "names", "zh", "眯眼笑", {}),
+        ("watercolor_(medium)", "names", "zh", "水彩画", {}),
+        ("watercolor_(medium)", "descriptions", "zh", "用水彩颜料画的作品", {}),
+    ],
+    "boorutan": [("cat_ears", "names", "ja", "猫耳", {})],
+    "jp-assist": [
+        ("cat_ears", "names", "ja", "ネコミミ", {}),
+        ("cat_ears", "synonyms", "ja", "猫の耳", {}),
+        ("watercolor_(medium)", "names", "ja", "水彩", {}),
+    ],
+    "tagdb-updater": [
+        ("cat ears", "names", "ja", "ネコミミ", {}),
+        ("^_^", "names", "ja", "にっこり、笑顔", {}),
+        ("watercolor (medium)", "names", "ja", "すいさい", {}),
+    ],
+    "wikidata": [
+        ("watercolor_(medium)", "names", "ja", "水彩画", {"revision": 501}),
+        ("watercolor_(medium)", "names", "en", "watercolor painting", {"revision": 501}),
+        ("watercolor_(medium)", "synonyms", "en", "aquarelle", {"revision": 501}),
+    ],
+    "wikipedia": [
+        (
+            "watercolor_(medium)", "descriptions", "ja", "水で溶いた絵具で描く技法。",
+            {"article_url": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E5%BD%A9", "revision": 602},
+        ),
+        (
+            "watercolor_(medium)", "descriptions", "zh", "用水調和顏料作畫。",
+            {"article_url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E5%BD%A9%E7%94%BB", "revision": 604},
+        ),
+        (
+            "cat_ears", "descriptions", "en", "An invented article.",
+            {"article_url": "https://en.wikipedia.org/wiki/Invented_ears", "revision": 601},
+        ),
+    ],
+}
+
+
+@pytest.mark.parametrize("source", READ)
+def test_reader_gives_the_claims_of_its_source(source, inputs, cache):
+    assert claims_of(source, inputs, cache) == READ[source]
+
+
+def test_mapping_to_an_article_not_in_the_extract_is_rejected(inputs, cache):
+    write(inputs / "mappings.jsonl", {"key": "cat_ears", "wikipedia": {"en": "Absent article"}})
+
+    with pytest.raises(SourceError, match="Absent article"):
+        read_claims(inputs, cache)
+
+
+def without_jp_assist(inputs):
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    del register["snapshots"]["jp-assist"]  # not pinned in the real register
+    write(inputs / "sources.json", register)
+
+
+def test_values_carry_pinned_source(inputs, cache, tmp_path):
+    without_jp_assist(inputs)
+
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    dataset = load(tmp_path / "data")
+    names = dataset.entries["ek-000001"]["names"]
+    assert {language: (value["value"], value["source"]) for language, value in names.items()} == {
+        "zh": ("貓耳", "wangjue520"),
+        "ja": ("猫耳", "boorutan"),
+        "en": ("cat_ears", "tagcomplete"),
+    }
+    assert dataset.entries["ek-000001"]["usage_count"]["value"] == 1200
+    assert dataset.entries["ek-000002"]["descriptions"]["ja"]["revision"] == 602
+    assert dataset.sources["amenorira"]["version"] == "1dbec95e6610eab4ea2afa84a422abca15d0995b"
+
+
+def test_register_pins_every_downloaded_file_to_its_source_version():
+    pinned = {source: [file["url"] for file in files] for source, files in REGISTER["snapshots"].items()}
+
+    assert {"tagcomplete", "wangjue520", "amenorira", "boorutan", "tagdb-updater", "danbooru-wiki"} == set(pinned)
+    for source, urls in pinned.items():
+        version = REGISTER["sources"][source]["version"]
+        assert len(version) == 40
+        assert all(f"/{version}/" in url for url in urls)
+
+
+@pytest.mark.parametrize("change", ["altered", "missing"])
+@pytest.mark.parametrize("use, file", [("claims", "amenorira-meta.csv"), ("wiki", "danbooru.db")])
+def test_checksum_mismatch_rejected(change, use, file, inputs, cache, tmp_path):
+    if change == "altered":
+        (cache / file).write_bytes((cache / file).read_bytes() + b"\n")
+    else:
+        (cache / file).unlink()
+
+    with pytest.raises(SourceError, match=file):
+        if use == "claims":
+            read_claims(inputs, cache)
+        else:
+            write_local_wiki(inputs, cache, tmp_path / "wiki.jsonl")
+
+
+def test_local_wiki_text_absent_from_built_files(inputs, cache, tmp_path):
+    without_jp_assist(inputs)
+    wiki = tmp_path / ".local" / "danbooru-wiki.jsonl"
+
+    write_local_wiki(inputs, cache, wiki)
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    assert [json.loads(line) for line in wiki.read_text(encoding="utf-8").splitlines()] == [
+        {
+            "tag": "cat_ears",
+            "value": "An invented wiki text about cats and fake ears, a.k.a. nekomimi.\n\n"
+            "See this page or that one.\n* Paw: only when visible",
+            "source": "danbooru-wiki",
+            "origin": "source",
+            "confirmed_by": None,
+        }
+    ]
+    built = [path.read_text(encoding="utf-8") for path in (tmp_path / "data").rglob("*") if path.is_file()]
+    assert built and not any("invented wiki text" in text for text in built)
+    assert load(tmp_path / "data", wiki).entries["ek-000002"]["descriptions"]["en"] is None
+
+
+def test_fetch_downloads_only_what_is_not_valid(inputs, cache, tmp_path):
+    new = tmp_path / "new"
+    requested = []
+
+    def download(url):
+        requested.append(url.rsplit("/", 1)[1])
+        return (cache / requested[-1]).read_bytes()
+
+    fetch(inputs, new, download)
+    everything = sorted(path for paths in SNAPSHOTS.values() for path in paths)
+    assert sorted(requested) == everything
+    assert sorted(path.name for path in new.iterdir()) == everything
+
+    requested.clear()
+    (new / "boorutan.csv").write_text("damaged", encoding="utf-8")
+    fetch(inputs, new, download)
+    assert requested == ["boorutan.csv"]
+    assert read_claims(inputs, new) == read_claims(inputs, cache)
+
+
+@pytest.mark.parametrize("answer", [URLError("unreachable"), b"another file"])
+def test_failed_fetch_names_the_source_and_keeps_files(answer, inputs, cache):
+    (cache / "boorutan.csv").write_text("an older version", encoding="utf-8")
+    before = {path.name: path.read_bytes() for path in cache.iterdir()}
+
+    def download(url):
+        if isinstance(answer, bytes):
+            return answer
+        raise answer
+
+    with pytest.raises(SourceError, match="boorutan"):
+        fetch(inputs, cache, download)
+    assert {path.name: path.read_bytes() for path in cache.iterdir()} == before
+
+
+class Api:
+    """Answers API requests from `answer(host, parameters)` and records them with the pauses."""
+
+    def __init__(self, answer, refusals=0):
+        self.answer, self.refusals, self.log = answer, refusals, []
+
+    def download(self, url):
+        parts = urlsplit(url)
+        parameters = {name: values[0] for name, values in parse_qs(parts.query).items()}
+        wanted = parameters.get("ids") or parameters.get("titles")
+        self.log.append((parts.netloc, wanted.count("|") + 1))
+        if self.refusals:
+            self.refusals -= 1
+            headers = Message()
+            headers["Retry-After"] = "90"
+            raise HTTPError(url, 429, "Too Many Requests", headers, None)
+        return json.dumps(self.answer(parts.netloc, parameters)).encode()
+
+    def pause(self, seconds):
+        self.log.append(seconds)
+
+
+def rows_in(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def test_wikidata_extract_is_fetched_slowly_and_sorted(tmp_path):
+    def answer(host, parameters):
+        def label(code, text):
+            return {"language": code, "value": text}
+
+        entities = {name: {"id": name, "missing": ""} for name in parameters["ids"].split("|")}
+        if "Q11" in entities:
+            entities["Q11"] = {
+                "id": "Q11",
+                "lastrevid": 77,
+                "labels": {
+                    "zh": label("zh", "水彩画作品"),
+                    "zh-hant": label("zh-hant", "水彩畫"),
+                    "mul": label("mul", "Aquarelle"),
+                },
+                "aliases": {"zh": [label("zh", "水彩畫")], "en": [label("en", "watercolour")]},
+            }
+        if "Q2" in entities:
+            entities["Q2"] = {"id": "Q2", "lastrevid": 78, "labels": {"ja": label("ja", "油彩")}, "aliases": {}}
+        return {"entities": entities}
+
+    api = Api(answer, refusals=1)
+    items = ["Q2", *(f"Q{number}" for number in range(11, 21)), "Q2"]
+
+    missing = fetch_wikidata(items, tmp_path / "wikidata.jsonl", api.download, api.pause)
+
+    assert rows_in(tmp_path / "wikidata.jsonl") == [
+        {
+            "item": "Q11",
+            "revision": 77,
+            "names": {"zh": "水彩畫", "en": "Aquarelle"},
+            "synonyms": {"zh": ["水彩画作品"], "en": ["watercolour"]},
+        },
+        {"item": "Q2", "revision": 78, "names": {"ja": "油彩"}, "synonyms": {}},
+    ]
+    assert missing == [f"Q{number}" for number in range(12, 21)]
+    # 11 different items in batches of 10; the refused request is repeated after the wait it asked for.
+    host = "www.wikidata.org"
+    assert api.log == [(host, 10), 90, (host, 10), 5, (host, 1), 5]
+
+
+def test_wikipedia_extract_records_article_and_revision(tmp_path):
+    def answer(host, parameters):
+        assert host == "ja.wikipedia.org"
+        page = {
+            "title": "水彩画",
+            "extract": "水で溶いた絵具で描く。\n",
+            "canonicalurl": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E5%BD%A9%E7%94%BB",
+            "revisions": [{"revid": 41, "parentid": 40}],
+        }
+        return {
+            "query": {
+                "redirects": [{"from": "水彩", "to": "水彩画"}],
+                "pages": [{"title": "無い記事", "missing": True}, page],
+            }
+        }
+
+    api = Api(answer)
+    titles = [("ja", "水彩"), ("ja", "無い記事")]
+
+    missing = fetch_wikipedia(titles, tmp_path / "wikipedia.jsonl", api.download, api.pause)
+
+    assert rows_in(tmp_path / "wikipedia.jsonl") == [
+        {
+            "language": "ja",
+            "title": "水彩画",
+            "article_url": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E5%BD%A9%E7%94%BB",
+            "revision": 41,
+            "text": "水で溶いた絵具で描く。",
+        }
+    ]
+    assert missing == [("ja", "無い記事")]
+
+
+def test_extract_refused_for_good_keeps_the_old_file(tmp_path):
+    path = tmp_path / "wikidata.jsonl"
+    path.write_text("old\n", encoding="utf-8")
+    api = Api(None, refusals=100)
+
+    with pytest.raises(SourceError, match="www.wikidata.org"):
+        fetch_wikidata(["Q1"], path, api.download, api.pause)
+    assert path.read_text(encoding="utf-8") == "old\n"
+    assert len(api.log) < 20

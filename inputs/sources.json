@@ -1,0 +1,134 @@
+{
+  "sources": {
+    "tagcomplete": {
+      "name": "a1111-sd-webui-tagcomplete",
+      "url": "https://github.com/DominikDoom/a1111-sd-webui-tagcomplete",
+      "licence": "MIT",
+      "version": "2706e306f65fb1d3f4a150e6eb57b874ab8ee240",
+      "derived_from": []
+    },
+    "wangjue520": {
+      "name": "danbooru-zh-dict",
+      "url": "https://github.com/wangjue520/danbooru-zh-dict",
+      "licence": "MIT",
+      "version": "7054ae0949d88e5c39fe0754ad0d5798c783a4c4",
+      "derived_from": ["amenorira", "tagcomplete"]
+    },
+    "amenorira": {
+      "name": "danbooru-tags-data-zh",
+      "url": "https://github.com/amenorira/danbooru-tags-data-zh",
+      "licence": "MIT",
+      "version": "1dbec95e6610eab4ea2afa84a422abca15d0995b",
+      "derived_from": [],
+      "separate_descriptions": true
+    },
+    "boorutan": {
+      "name": "booru-japanese-tag",
+      "url": "https://github.com/boorutan/booru-japanese-tag",
+      "licence": "MIT",
+      "version": "cec5f7eefbe5c3addd8fb9338d11435518ae8ccf",
+      "derived_from": []
+    },
+    "tagdb-updater": {
+      "name": "tagdb-updater",
+      "url": "https://github.com/PYU224/tagdb-updater",
+      "licence": "MIT",
+      "version": "299155ff8778a4d7ec11c664545997137c824507",
+      "derived_from": ["boorutan"]
+    },
+    "wikidata": {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0-1.0",
+      "version": "revision per item, shown with each value",
+      "derived_from": []
+    },
+    "wikipedia": {
+      "name": "Wikipedia",
+      "url": "https://www.wikipedia.org/",
+      "licence": "CC BY-SA 4.0",
+      "version": "revision per article, shown with each value",
+      "derived_from": [],
+      "separate_descriptions": true
+    },
+    "danbooru-wiki": {
+      "name": "Danbooru wiki, from danbooru-db",
+      "url": "https://huggingface.co/datasets/JackBinary/danbooru-db",
+      "licence": "no reuse licence stated; local use only",
+      "version": "ac9f38e8007965af819e627733d5ce9634040c25",
+      "derived_from": []
+    },
+    "ekotoba": {
+      "name": "ekotoba",
+      "url": null,
+      "licence": null,
+      "version": "1",
+      "derived_from": []
+    }
+  },
+  "priority": {
+    "names.zh": ["wikidata", "wangjue520", "amenorira"],
+    "names.ja": ["wikidata", "boorutan", "tagdb-updater"],
+    "names.en": ["wikidata", "tagcomplete"],
+    "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
+    "descriptions.ja": ["wikipedia"],
+    "descriptions.en": ["wikipedia"],
+    "anime_tag": ["tagcomplete"],
+    "tag_aliases": ["tagcomplete"],
+    "usage_count": ["tagcomplete"]
+  },
+  "snapshots": {
+    "tagcomplete": [
+      {
+        "path": "tagcomplete/danbooru.csv",
+        "url": "https://raw.githubusercontent.com/DominikDoom/a1111-sd-webui-tagcomplete/2706e306f65fb1d3f4a150e6eb57b874ab8ee240/tags/danbooru.csv",
+        "sha256": "f936684fa0b041e9a55d35f2052588e28d95eef8672be6829241f8b1a7214732"
+      }
+    ],
+    "wangjue520": [
+      {
+        "path": "wangjue520/danbooru_zh_dict.csv",
+        "url": "https://raw.githubusercontent.com/wangjue520/danbooru-zh-dict/7054ae0949d88e5c39fe0754ad0d5798c783a4c4/dist/danbooru_zh_dict.csv",
+        "sha256": "4e7b29976cb6c9b1831411c35a4cff7fd419f644fc3796f7a29384922b90f2e9"
+      }
+    ],
+    "amenorira": [
+      {
+        "path": "amenorira/general.csv",
+        "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/general.csv",
+        "sha256": "272621befbef4392f9ccc8a8a661408432de12da23982ea3a29a657c030c109f"
+      },
+      {
+        "path": "amenorira/meta.csv",
+        "url": "https://raw.githubusercontent.com/amenorira/danbooru-tags-data-zh/1dbec95e6610eab4ea2afa84a422abca15d0995b/tags/meta.csv",
+        "sha256": "077b75c9a57b14494906c243dfe332001924a539ea746e17db89efd9c5144fb7"
+      }
+    ],
+    "boorutan": [
+      {
+        "path": "boorutan/danbooru-jp.csv",
+        "url": "https://raw.githubusercontent.com/boorutan/booru-japanese-tag/cec5f7eefbe5c3addd8fb9338d11435518ae8ccf/danbooru-jp.csv",
+        "sha256": "d7523b81e3c62219fc12f2d5a99b4be76e89c7a96d08e70fc30cedea3e058d24"
+      }
+    ],
+    "tagdb-updater": [
+      {
+        "path": "tagdb-updater/danbooru-general-ja.csv",
+        "url": "https://raw.githubusercontent.com/PYU224/tagdb-updater/299155ff8778a4d7ec11c664545997137c824507/dist/danbooru-general-ja.csv",
+        "sha256": "2dd1469dd50ecbc386087b24b31acc5b864d32cb6af99531eda7b59bd4ac5dd5"
+      },
+      {
+        "path": "tagdb-updater/danbooru-meta-ja.csv",
+        "url": "https://raw.githubusercontent.com/PYU224/tagdb-updater/299155ff8778a4d7ec11c664545997137c824507/dist/danbooru-meta-ja.csv",
+        "sha256": "aeceb228431590487ebc538fd14b69cf864293d4d72b20603d5a364f5a7a5015"
+      }
+    ],
+    "danbooru-wiki": [
+      {
+        "path": "danbooru-wiki/danbooru.db",
+        "url": "https://huggingface.co/datasets/JackBinary/danbooru-db/resolve/ac9f38e8007965af819e627733d5ce9634040c25/danbooru.db",
+        "sha256": "a6de939017024777a79e76788141c28e3db3dcbdb0421367095265e3a99e9be0"
+      }
+    ]
+  }
+}
