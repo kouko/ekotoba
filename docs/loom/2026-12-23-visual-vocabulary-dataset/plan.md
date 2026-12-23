@@ -77,17 +77,22 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 - Test: A3 positive: every-selected-id-has-category; negative: unplaced-tag-goes-to-review. A8 positive: every-candidate-has-one-decision; negative: doubtful-tag-not-selected. A13 positive: five-style-groups-filled; negative: style-term-below-threshold-kept.
 - Risk: Names alone miss adult tags, so AI reads every description (REQ-8). Results carry origin `ai`. Ids and the 300 most-used tags are fixed after the pass.
 
-**W3-06 Corrections made by the AI, and the fixed core**  after: W2-03, W3-02  acceptance: 8, 17
-- Files: pipeline/build.py (entry: `build`), pipeline/maintain.py, inputs/dropped-claims.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/held.jsonl, tests/test_build.py, tests/test_inputs.py
+**W3-06 Corrections made by the AI**  after: W2-03, W3-02  acceptance: 8, 17
+- Files: pipeline/build.py (entry: `build`), pipeline/maintain.py, tests/test_build_decisions.py, tests/test_maintain.py
 - Test: A8 positive: dropped-claim-lets-next-source-win; negative: adult-text-is-stored-as-hash-only. A17 positive: ai-correction-is-not-user-confirmed; negative: unmatched-dropped-claim-is-reported.
-- Risk: The build counts every correction as the user's, false for AI ones (REQ-17). agent-decided: bad source texts are dropped by hash, so no adult text enters Git. user-decided: all held groups are included.
+- Risk: The build counts every correction as the user's, false for AI ones (REQ-17). agent-decided: bad source texts are dropped by hash, so their text never enters Git.
 
-**W3-04 Core content review**  after: W3-06  acceptance: 17
+**W3-07 Include adult tags, and fix the core**  after: W3-06  acceptance: 3, 8
+- Files: inputs/exclusion-rules.json, inputs/categories.json, inputs/judging-guide.md, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/exclusions.jsonl, inputs/held.jsonl, tests/test_inputs.py
+- Test: A3 positive: explicit-tags-have-their-subcategory; negative: unknown-category-id-rejected. A8 positive: adult-tag-is-selected; negative: tag-sexualising-minors-excluded.
+- Risk: user-decided: only what sexualises minors stays excluded (REQ-8). AI judges every tag released by the changed rules. Existing ids stay.
+
+**W3-04 Core content review**  after: W3-07  acceptance: 17
 - Files: inputs/confirmations.jsonl, inputs/corrections.jsonl, tests/test_inputs.py
 - Test: A17 positive: core-fields-all-confirmed; negative: value-without-matching-hash-unconfirmed.
 - Risk: AI checks every filled core field against its sources; doubtful items go to the user (REQ-17). Known faults from the source research are corrected.
 
-**W3-05 First real build, with boundary test for adult content**  after: W1-02, W3-04  acceptance: 1, 8, 9
+**W3-05 First real build, with boundary test for excluded content**  after: W1-02, W3-04  acceptance: 1, 8, 9
 - Files: plugin/data/, tests/test_real_dataset.py
 - Test: A1 positive: jitome-by-japanese-name; negative: known-bad-names-absent. A8 positive: entries-hold-no-excluded-tag; boundary: exclusion-list-holds-name-and-reason-only. A9 positive: real-rebuild-identical; negative: input-change-detected.
 - Risk: Boundary cases come first. The rebuild case needs `maintain fetch`; without `.cache/` it skips, saying "snapshots not fetched". One recorded run with snapshots is required (REQ-9).
@@ -101,7 +106,7 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 
 ## Simplicity check
 - One reading pass for exclusion, category and selection instead of two — taken
-- Adult-content boundary cases inside the first real build, review as its own task — taken
+- Excluded-content boundary cases inside the first real build, review as its own task — taken
 - Show, sources and check commands as one task — taken
 - Skill, README and notices as one task — taken
 - One file as selection record and id register — taken
@@ -113,9 +118,11 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 ① — what — 「內容正確的話，請回覆「確認，縮小版」或「確認，完整版」」
 ② — behaviour — 「這些行為符合你要的嗎？」
 ② — behaviour — 「作品專屬的服裝和道具要收錄嗎？」
+② — scope — 「請回覆「照建議」，或告訴我哪幾組要改。」 (held groups; answer: 「全部都收」)
+② — scope — 「請回覆 A 或 B，或告訴我哪一列要改。」 (adult rule; answer: 「B」, changed Acceptance 8 confirmed with 「確認」)
 
 ## Risks
-1. Risk: adult content reaches the shipped dataset through a synonym, alias or description; boundary test W3-05 in `tests/test_real_dataset.py`.
+1. Risk: a text that sexualises minors reaches the shipped dataset through a synonym, alias or description; boundary test W3-05 in `tests/test_real_dataset.py`.
 2. An upstream repository may disappear, so a rebuild on a new machine could fail. The committed dataset stays usable.
 3. AI classification and review cover about 10,000 tags and may contain errors. They are marked as AI, and everything outside the core stays unconfirmed.
 4. A source licence may have changed since the research. It is read again before each source is pinned.

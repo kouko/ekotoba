@@ -1,6 +1,6 @@
 # Shared visual vocabulary dataset with zh/ja/en lookup — spec
-intent: 2026-12-23-visual-vocabulary-dataset@5b5d0e7
-confirmed-behavior: 2026-12-23 @418ccea
+intent: 2026-12-23-visual-vocabulary-dataset@754c760
+confirmed-behavior: 2026-12-23 @07f43e3
 pre-build-review: required — every later skill reads this record format and lookup output, so it is a shared contract that is costly to change
 
 Terms: an **entry** is one vocabulary meaning. A **domain** is a professional
@@ -31,8 +31,8 @@ REQ-6 — Entries without an anime tag
 REQ-7 — Adding a domain leaves existing results unchanged
   WHEN a new domain is added and the dataset is rebuilt, the lookup shall return the same entries in the same order for a query limited to an existing domain → Acceptance #7
 
-REQ-8 — Adult tags are excluded
-  The dataset shall hold no adult tag as an entry; WHEN the user checks an excluded tag, the lookup shall show that it is excluded and the reason, and searches shall never list it; an alias of an excluded tag counts as excluded, and neither is stored as a synonym → Acceptance #8
+REQ-8 — Tags that sexualise minors are excluded
+  The dataset shall hold adult tags as ordinary entries, and no tag that sexualises minors as an entry; WHEN the user checks an excluded tag, the lookup shall show that it is excluded and the reason, and searches shall never list it; an alias of an excluded tag counts as excluded, and neither is stored as a synonym → Acceptance #8
 
 REQ-9 — Repeatable build
   WHEN the dataset is rebuilt from the same source versions, tool versions and stored decisions, the build shall produce byte-identical dataset files → Acceptance #9
@@ -68,8 +68,8 @@ REQ-17 — Reviewed core
 - A field value carries its source id; the record table below fixes the shape. The source register holds name, URL, licence, version and `derived_from` once. agent-decided: removal and attribution need field-level origin.
 - An entry has one home domain. Another domain refers to it by id. Ranking within a limited domain uses only entries visible in that domain. user-decided: the user chose the full version including domain limits and cross-domain references.
 - The home domain cannot be removed while another domain refers to its entries; the build fails and names the references.
-- Selection for `visual-basics` is a step before the build that writes a selection record of ids. Candidates: general tags used at least 1,000 times, medium tags from the meta category, and a style and texture list that ignores the threshold. The threshold only proposes candidates. A candidate is kept when its category is on the authored category list, where each category names the skill use it serves (first consumer: `image-prompt`), and it is not a quality word, a site or file artefact (user names, logos, watermarks, years, source notes), a comparison with the original work, a story situation with no visible form, or an artist, character, copyright, faction or organisation name. Clothing and props that belong to one work, such as `sailor_senshi_uniform`, are kept: they are exempt from the name exclusion only, and the threshold, category and adult rules still apply. user-decided: the user chose to collect them. A candidate that fits no subcategory, or fits several with no rule to decide, goes to the review list with the reason, and the number is reported after the trial classification. The record also fixes the 300 most-used tags. agent-decided: the intent forbids selection by count alone.
-- Adult exclusion is applied before entries are written. It combines a rule file with a reviewed list, and stores tag name and reason only; each excluded alias is its own row. The rules read the source descriptions as well as the tag name, because a tag such as `inseki` shows its adult meaning only there. A tag that the rules cannot settle is left out and listed for review; `check` answers not in the dataset and adds that it awaits exclusion review. agent-decided: failing closed keeps REQ-8 true.
+- Selection for `visual-basics` is a step before the build that writes a selection record of ids. Candidates: general tags used at least 1,000 times, medium tags from the meta category, and a style and texture list that ignores the threshold. The threshold only proposes candidates. A candidate is kept when its category is on the authored category list, where each category names the skill use it serves (first consumer: `image-prompt`), and it is not a quality word, a site or file artefact (user names, logos, watermarks, years, source notes), a comparison with the original work, a story situation with no visible form, or an artist, character, copyright, faction or organisation name. Clothing and props that belong to one work, such as `sailor_senshi_uniform`, are kept: they are exempt from the name exclusion only, and the threshold, category and exclusion rules still apply. user-decided: the user chose to collect them. A candidate that fits no subcategory, or fits several with no rule to decide, goes to the review list with the reason, and the number is reported after the trial classification. The record also fixes the 300 most-used tags. agent-decided: the intent forbids selection by count alone.
+- Exclusion covers only tags and texts that sexualise minors. user-decided: the user first excluded all adult content, then found that too strict and chose on 2026-12-23 to include the rest. Sexual acts, sexual fluids and sex toys each have their own subcategory, so that they stay recognisable; agent-decided. Exclusion is applied before entries are written. It combines a rule file with a reviewed list, and stores tag name and reason only; each excluded alias is its own row. The rules read the source descriptions as well as the tag name, because a tag may show its meaning only there. A tag that the rules cannot settle is left out and listed for review; `check` answers not in the dataset and adds that it awaits exclusion review. agent-decided: failing closed keeps REQ-8 true.
 - Source priority. Tag, count and English aliases: `tagcomplete`, with one count source only. Chinese name: `wangjue520`, then `amenorira`. Chinese description: `amenorira`, `wangjue520`, then Wikipedia. Japanese name: `boorutan` manual list, `Danbooru-Tag-JP-Assist`, `tagdb-updater`. Japanese description: Wikipedia. English description: Wikipedia, then the local Danbooru wiki file. Style and texture names: Wikidata, then Danbooru sources. One description is kept per language. Category: classified by AI for every candidate and marked as such, because each one is read for exclusion anyway; `ComfyUI-danbooru-selector` is used only to check the result and supplies no value. agent-decided from coverage measurements made on 2026-12-23.
 - Classification principle: the part of the picture that the word determines. Each entry has one main category and one subcategory; secondary categories are normally at most two, and an exception records its reason in the classification input file. Words that would replace each other in a prompt share a subcategory. user-decided: the user confirmed the principle, the 13 main categories and the list below. Subcategories may be adjusted after the trial classification and the changes are reported; adding, merging or removing a main category needs the user's decision.
 - When the agent cannot run scripts it reads the catalogue, then searches the likely category files, the separate description files, and then the other category files; a hit in a description file is joined to its entry by `id`. For a tag it tries the case and space or underscore variants, and checks the exclusion list, the list awaiting review, and then `anime_tag` and `tag_aliases` in every category file, exact matches only. It never infers that a tag exists. user-decided: the user asked for this fallback.
@@ -116,12 +116,12 @@ reference file.
 | id | main category | subcategories |
 |---|---|---|
 | `subject` | 人物與主體 | count; gender and age group; occupation and role; species and non-human characters; relationships |
-| `body` | 身體特徵 | build; skin and fur colour; non-human features (ears, tail, wings, horns, halo); body parts; marks and injuries (scars, tattoos, moles, bruises, dirt, bandages) |
+| `body` | 身體特徵 | build; skin and fur colour; non-human features (ears, tail, wings, horns, halo); body parts; marks and injuries (scars, tattoos, moles, bruises, dirt, bandages); sexual fluids |
 | `hair` | 頭髮 | length; hairstyle; bangs; colour; texture and state; facial hair |
 | `face` | 臉部與表情 | eye colour; eye shape, pupils and lashes; look in the eyes; mouth and teeth; eyebrows; expression and emotion; blush and makeup |
-| `pose` | 姿勢與動作 | whole-body pose; hand gesture (finger shapes); limb and hand placement; gaze direction; action; holding; interaction between people |
+| `pose` | 姿勢與動作 | whole-body pose; hand gesture (finger shapes); limb and hand placement; gaze direction; action; holding; interaction between people; sexual acts |
 | `clothing` | 服裝與配件 | tops and outerwear; skirts, trousers and dresses; uniforms and work clothes; traditional dress; swimwear; full-body outfits and costumes; garment details (sleeves, collars, straps, trims, insignia); footwear and hosiery; armour; hats and headwear; hair ornaments and bows; glasses and masks; jewellery; neckwear and gloves; pattern and fabric; wearing state and damage |
-| `objects` | 物品 | weapons; food and tableware; vehicles; instruments; electronics; furniture; books and stationery; bags and carried items; games, sports and toys; household items; decorations and props |
+| `objects` | 物品 | weapons; food and tableware; vehicles; instruments; electronics; furniture; books and stationery; bags and carried items; games, sports and toys; household items; decorations and props; sex toys |
 | `nature` | 動植物 | land animals; birds; aquatic life; insects; fantasy creatures; flowers; trees and leaves |
 | `scene` | 場景 | indoors; nature; city and buildings; weather and atmosphere; time of day; season and holiday; background type |
 | `composition` | 構圖與視角 | framing; angle and direction; lens, focus and camera effects; layout and cropping |
@@ -153,7 +153,7 @@ Precedence for words that combine two parts:
 - A separate main category for accessories — the sources checked usually keep them with clothing.
 - One table with a domain column and shared ranking — adding a domain could change existing results.
 - Vector search — excluded by the intent; it also adds a model download.
-- Keeping adult tags with a hidden flag — contradicts Acceptance #8.
+- Marking adult entries with a separate flag — not asked for; their subcategories identify the explicit ones.
 - AI translation of missing descriptions — contradicts the Constraints.
 
 ## Current state evidence
