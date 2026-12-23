@@ -1,0 +1,14 @@
+{
+  "name": "ekotoba",
+  "description": "The ekotoba plugin: visual vocabulary for image generation.",
+  "owner": {
+    "name": "kouko"
+  },
+  "plugins": [
+    {
+      "name": "ekotoba",
+      "source": "./plugin",
+      "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks."
+    }
+  ]
+}

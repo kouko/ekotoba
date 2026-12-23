@@ -41,7 +41,7 @@ EXPLICIT = {
     "nipples": "body/parts",
     "completely_nude": "clothing/wearing-state",
 }
-MINORS_REASON = "成人內容：性化的未成年形象"
+MINORS_REASON = "把未成年人性化的標籤"
 MAPPED_TAGS = """
 3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
 bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage

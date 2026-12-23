@@ -2,7 +2,7 @@
   "rules": [
     {
       "result": "exclude",
-      "reason": "成人內容：性化的未成年形象",
+      "reason": "把未成年人性化的標籤",
       "keys": ["kodomo doushi", "mesugaki", "training bra", "shortstack"],
       "in": ["key"],
       "terms": ["loli", "lolis", "shota", "lolidom", "shotadom", "toddlercon", "lolicon", "shotacon"]

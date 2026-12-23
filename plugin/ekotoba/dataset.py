@@ -8,8 +8,11 @@ manifest.json     {"schema_version": 1, "files": {path: sha256 hex}}, covering
                   every other file of the dataset
 catalogue.json    {"domains": [domain], "description_files": [path]}
     domain        {"id", "name": {"zh", "en"}, "categories": [category]}
-    category      {"id", "name", "holds", "file", "subcategories": [{"id", "name"}]}
+    category      {"id", "name", "holds", "serves", "file",
+                  "subcategories": [{"id", "name"} and optionally "holds"]}
                   a subcategory id is qualified: "scene/nature"
+    holds         what belongs there, in English
+    serves        {skill: what that skill uses the category for}
 sources.json      {source id: {"name", "url", "licence", "derived_from": [source id],
                   and "version" or "retrieved"}}
                   every source id used by a value is listed, including those of

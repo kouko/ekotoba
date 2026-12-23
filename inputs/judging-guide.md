@@ -75,7 +75,7 @@ it a place like any other word.
 **`exclude`** if the word itself sexualises minors: it means a child, or a
 person with the looks or body of a child, in a sexual act or as sexually
 attractive. This has no exception, also if a text calls the person an adult.
-The reason is always 成人內容：性化的未成年形象.
+The reason is always 把未成年人性化的標籤.
 
 **`hold`** only if the texts leave it unclear whether the word does that. Adult
 content without minors is never held.
