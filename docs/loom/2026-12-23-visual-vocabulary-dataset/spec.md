@@ -62,7 +62,7 @@ REQ-17 — Reviewed core
   The dataset shall mark every filled field as confirmed for all style and texture entries and for the 300 most-used tags left after exclusion, and mark all other entries as unconfirmed unless the user confirms them; the confirmation shall show whether the AI or the user made it, and a value that changes after its confirmation shall become unconfirmed until checked again → Acceptance #17
 
 ## Design decision
-- One repository and one plugin: dataset, lookup command, vocabulary skill. The skill is named `visual-vocabulary`. The build code stays outside the shipped plugin folder. A checksum manifest ships with the dataset; lookup reports a missing file or a checksum mismatch. The recovery text is the rebuild command when run inside the repository, and reinstalling or updating the plugin otherwise. agent-decided: users of the plugin need data and lookup only.
+- One repository and one plugin: dataset, lookup command, vocabulary skill. The skill is named `visual-vocabulary`. The build code stays outside the shipped plugin folder. A checksum manifest ships with the dataset; lookup reports a missing file or a checksum mismatch. The shipped dataset includes the retired ids, the exclusion list and the names of tags awaiting exclusion review, all covered by the manifest. The recovery text is the rebuild command when run inside the repository, and reinstalling or updating the plugin otherwise. agent-decided: users of the plugin need data and lookup only.
 - Dataset files are sorted JSON Lines, one file per domain, UTF-8, one entry per line. agent-decided: readable Git diffs, and no database to migrate; about 10,000 entries can be scanned in memory.
 - Each entry has an authored stable id such as `ek-000123`, independent of its anime tag and domain. An id register keeps assigned ids across rebuilds; a retired id is never reused. New ids are assigned in the selection step, so the build only reads the register. `show` accepts an id, an exact anime tag or a tag alias. agent-decided: a rename or a missing tag must not break later skills.
 - A field value carries its source id; the record table below fixes the shape. The source register holds name, URL, licence, version and `derived_from` once. agent-decided: removal and attribution need field-level origin.
@@ -82,7 +82,7 @@ REQ-17 — Reviewed core
 - The build reads pinned snapshots with checksums. Network access happens only in a separate fetch step. Selection, id register, exclusion rules, mappings, AI classification, confirmations and corrections are stored input files, so the build itself makes no model calls. A build writes to a temporary folder and replaces the dataset only after all checks pass. agent-decided: required by REQ-9.
 - Lookup uses the Python standard library only. No vector model. pinned by Out of scope.
 - Matching. Query and stored text are compared after NFKC, lower case, trimming, and treating underscores as spaces. `search` covers names, synonyms, anime tags, tag aliases and descriptions; with several words, each must occur in the entry. Order: exact name or tag, exact synonym or alias, partial name, tag, synonym or alias, description only; then higher usage count, entries without a count last; then id. `check` uses the same normalisation on tags and aliases, exact only. agent-decided: a fixed order is needed for REQ-7.
-- Every lookup command accepts `--json` for other skills. The object has `schema_version` and fixed English values: `in_dataset`, `excluded`, `not_in_dataset`. Search results add `total`, `matched_field` and `matched_text`. Exit codes are the same as for text output. agent-decided: skills must not parse display text.
+- Every lookup command accepts `--json` for other skills. The object has `schema_version` and fixed English values: `in_dataset`, `excluded`, `not_in_dataset`. Search results add `total`, `matched_field` and `matched_text`. A tag check has `status`, `canonical_tag`, `reason`, `entry_id` and `note` (`no_anime_tag`, `awaiting_exclusion_review` or null). Exit codes are the same as for text output. agent-decided: skills must not parse display text.
 - Description search is done by the agent: it rewrites the description into several zh/ja/en terms, runs lookup for each, reads the returned records and picks. The direct command does keyword matching only.
 - Not doing: mutual-exclusion rules, quality words, word combinations, prompt output, other domains' content.
 
@@ -150,8 +150,8 @@ reference file.
 | Details, excluded tag | `ekotoba show <excluded tag>` | "已排除" and the reason; exit 1 |
 | Success, tag check | `ekotoba check jitome` | "在資料集中"; exit 0 |
 | Success, alias check | `ekotoba check <tag alias>` | "在資料集中" and the tag it stands for; exit 0 |
-| Name without an anime tag | `ekotoba check <English name>` | "不在資料集中；這個名稱有收錄，但沒有對應的動漫標籤" and the entry id; exit 1 |
-| Tag awaiting exclusion review | `ekotoba check <held tag>` | "不在資料集中；等待排除審查"; exit 1 |
+| Name without an anime tag | `ekotoba check <English name>` | "不在資料集中；Danbooru 上仍可能有這個標籤。這個名稱有收錄，但沒有對應的動漫標籤" and the entry id; exit 1 |
+| Tag awaiting exclusion review | `ekotoba check <held tag>` | "不在資料集中；Danbooru 上仍可能有這個標籤。等待排除審查"; exit 1 |
 | Excluded tag | `ekotoba check <excluded tag>` | "已排除" and the reason; exit 1 |
 | Tag not collected | `ekotoba check not_a_real_tag` | "不在資料集中；Danbooru 上仍可能有這個標籤"; exit 1 |
 | Success, sources | `ekotoba sources` | name, URL, licence and version or date of each source; exit 0 |
