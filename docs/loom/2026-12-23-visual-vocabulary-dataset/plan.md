@@ -67,17 +67,17 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 - Test: A3 positive: trial-tags-have-valid-category; negative: unknown-category-id-rejected. A8 positive: known-adult-tags-excluded; negative: harmless-lookalike-kept.
 - Risk: One reading decides exclusion, category and selection together. A second judge repeats the trial blind, to measure agreement. Report counts and adjust subcategories; a main-category change stops for the user.
 
-**W3-02 Full decision pass and id assignment**  after: W3-01  acceptance: 3, 8
+**W3-03 Style and texture terms**  after: W3-01  acceptance: 12, 13
+- Files: inputs/style-terms.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, inputs/wikipedia.jsonl, tests/test_inputs.py
+- Test: A12 positive: article-has-url-and-revision; negative: missing-revision-rejected. A13 positive: style-terms-are-candidates; negative: wrong-sense-article-not-mapped.
+- Risk: Articles can have the wrong sense, so each mapping is reviewed (REQ-13). Fetch slowly; Wikipedia limited requests earlier. The list precedes the full pass, so one pass judges every candidate.
+
+**W3-02 Full decision pass and id assignment**  after: W3-03  acceptance: 3, 8, 13
 - Files: inputs/decisions.jsonl, inputs/exclusions.jsonl, inputs/selection.jsonl, tests/test_inputs.py
-- Test: A3 positive: every-selected-id-has-category; negative: unplaced-tag-goes-to-review. A8 positive: every-candidate-has-one-decision; negative: doubtful-tag-not-selected.
+- Test: A3 positive: every-selected-id-has-category; negative: unplaced-tag-goes-to-review. A8 positive: every-candidate-has-one-decision; negative: doubtful-tag-not-selected. A13 positive: five-style-groups-filled; negative: style-term-below-threshold-kept.
 - Risk: Names alone miss adult tags, so AI reads every description (REQ-8). Results carry origin `ai`. Ids and the 300 most-used tags are fixed after the pass.
 
-**W3-03 Style and texture terms**  after: W3-02  acceptance: 12, 13
-- Files: inputs/style-terms.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, inputs/wikipedia.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, tests/test_inputs.py
-- Test: A12 positive: article-has-url-and-revision; negative: missing-revision-rejected. A13 positive: five-style-groups-filled; negative: wrong-sense-article-not-mapped.
-- Risk: Articles can have the wrong sense, so each mapping is reviewed (REQ-13). Fetch slowly; Wikipedia limited requests earlier.
-
-**W3-04 Core content review**  after: W2-03, W3-03  acceptance: 17
+**W3-04 Core content review**  after: W2-03, W3-02  acceptance: 17
 - Files: inputs/confirmations.jsonl, inputs/corrections.jsonl, tests/test_inputs.py
 - Test: A17 positive: core-fields-all-confirmed; negative: value-without-matching-hash-unconfirmed.
 - Risk: AI checks every filled core field against its sources; doubtful items go to the user (REQ-17). Known faults from the source research are corrected.
