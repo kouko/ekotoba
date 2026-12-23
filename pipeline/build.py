@@ -37,13 +37,37 @@ selection.jsonl   {"id", "key", "status": "selected" | "rejected" | "review" |
                   null for a candidate that never had one
 exclusions.jsonl  {"tag", "reason"}; each excluded alias has its own row
 held.jsonl        {"tag"}: awaiting exclusion review
+corrections.jsonl {"id", "field", "language"} and one change:
+    "value"       the new value of the field, or null to empty it. A list field
+                  accepts only null, which drops everything the sources gave
+    "add", "remove"   one item of a list field
+confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 
-A selected key that is excluded or held gets no entry.
+A selected key that is excluded or held, or whose anime tag is, fails the build.
+
+Corrections and confirmations name any field of an entry except "id", "domain"
+and "search_forms"; "language" is null for a field without languages. The list
+fields are "synonyms", "tag_aliases" and "secondary_categories".
+
+A corrected value is stored as written, so Chinese is given in Traditional. It
+gets the source "ekotoba", which sources.json must then hold, the origin
+"manual", and counts as confirmed by the user. Items to add or remove are
+compared after `normalise`; removing an item the sources no longer give has no
+effect. An excluded or held tag cannot be brought in by a correction: that fails
+the build.
+
+A confirmation holds the `value_hash` of what was checked. In a list field each
+item is confirmed by its own row, so a new item does not affect the others. A
+usage count is confirmed like any other value, and so again after a source
+update changed it; search forms are derived and need no confirmation. The AI
+confirms core entries only: those with the core flag and those in the main
+category "style" of "visual-basics".
 """
 
 import hashlib
 import json
 import tempfile
+from dataclasses import dataclass
 from operator import itemgetter
 from pathlib import Path
 
@@ -54,7 +78,11 @@ from ekotoba.dataset import LANGUAGES, load, normalise
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
 TAG_FIELDS = ("anime_tag", "tag_aliases", "usage_count")
-LIST_FIELDS = ("synonyms", "tag_aliases")
+CATEGORY_FIELDS = ("category", "subcategory", "secondary_categories")
+LIST_FIELDS = ("synonyms", "tag_aliases", "secondary_categories")
+CHANGES = ("value", "add", "remove")
+CORRECTION_SOURCE = "ekotoba"
+STYLE_CATEGORY = ("visual-basics", "style")
 
 # Script and character variants only; the "p" configurations also replace words.
 _to_traditional = OpenCC("s2tw").convert
@@ -65,8 +93,29 @@ class BuildError(Exception):
     """The inputs or claims contradict each other or are incomplete."""
 
 
+@dataclass(frozen=True)
+class Build:
+    entries: list  # merged entries by id, all descriptions included
+    unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
+    orphaned_corrections: list  # rows of corrections.jsonl whose entry does not exist
+
+
+def value_hash(value):
+    """The hash that a confirmation of `value` holds.
+
+    It covers the displayed value and, for converted Chinese, the original, which
+    is displayed too: the SHA-256 of the UTF-8 JSON text [value, original or null].
+    """
+    content = json.dumps([value["value"], value.get("original")], ensure_ascii=False)
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
 def build(inputs, claims, out):
-    """Write the dataset folder `out`; on any failure `out` stays as it was."""
+    """Write the dataset folder `out` and return a Build.
+
+    `out` stays as it was when the inputs are invalid, which raises, and when a
+    core entry has an unconfirmed field, which the Build reports for review.
+    """
     inputs = Path(inputs)
     register = _read_json(inputs / "sources.json")
     sources = register["sources"]
@@ -77,19 +126,25 @@ def build(inputs, claims, out):
     excluded = {normalise(row["tag"]) for row in exclusions}
     held = [row for row in _read_rows(inputs / "held.jsonl") if normalise(row["tag"]) not in excluded]
     blocked = excluded | {normalise(row["tag"]) for row in held}
+    corrections = _read_corrections(inputs / "corrections.jsonl")
+    confirmations = _read_confirmations(inputs / "confirmations.jsonl")
 
-    selected = {
-        normalise(row["key"]): row["id"]
-        for row in selection
-        if row["status"] == "selected" and normalise(row["key"]) not in blocked
-    }
+    selected = {normalise(row["key"]): row["id"] for row in selection if row["status"] == "selected"}
+    for key in selected:
+        _check(key not in blocked, f"{key!r} is selected, but excluded or held")
     claims_by_key = _group_claims(claims, register, selected, blocked)
     entries = [
-        _entry(entry_id, key, decisions.get(key), claims_by_key[key])
+        _entry(entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked)
         for key, entry_id in sorted(selected.items(), key=lambda item: item[1])
-        if not _has_blocked_tag(claims_by_key[key], blocked)
     ]
     _check_tags_unique(entries)
+    flagged = {row["id"] for row in selection if row.get("core")}
+    core = {
+        entry["id"]
+        for entry in entries
+        if entry["id"] in flagged or (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY
+    }
+    _confirm(entries, confirmations, core)
 
     files = {
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
@@ -103,11 +158,22 @@ def build(inputs, claims, out):
         }),
     }
     separate = {source_id for source_id, source in sources.items() if source.get("separate_descriptions")}
-    description_files = _split_descriptions(entries, separate)
+    stored_entries, description_files = _split_descriptions(entries, separate)
     files.update(description_files)
-    files.update(_category_files(entries, catalogue))
+    files.update(_category_files(stored_entries, catalogue))
     files["catalogue.json"] = _document({**catalogue, "description_files": sorted(description_files)})
-    _replace(Path(out), files)
+
+    unconfirmed = _unconfirmed(entries, core)
+    _replace(Path(out), files, only_check=bool(unconfirmed))
+    existing = set(selected.values())
+    orphans = [
+        row
+        for entry_id, changes in sorted(corrections.items())
+        if entry_id not in existing
+        for rows in changes.values()
+        for row in rows
+    ]
+    return Build(entries, unconfirmed, orphans)
 
 
 # Reading the inputs
@@ -158,6 +224,48 @@ def _read_decisions(path, sources):
     return {normalise(row["key"]): row for row in rows}
 
 
+def _check_slot(row, what):
+    """Check the field and language of a correction or confirmation."""
+    field, language = row["field"], row.get("language")
+    known = (field in TEXT_FIELDS and language in LANGUAGES) or (
+        field in TAG_FIELDS + CATEGORY_FIELDS and language is None
+    )
+    _check(known, f"{what} of {row['id']} has the unknown field {field!r}, language {language!r}")
+
+
+def _read_corrections(path):
+    """Return {id: {(field, language): rows}}, in an order that does not depend on the file's."""
+    corrections, changed = {}, []
+    for row in sorted(_read_rows(path), key=lambda row: json.dumps(row, sort_keys=True)):
+        _check_slot(row, "a correction")
+        entry_id, field, language = row["id"], row["field"], row.get("language")
+        what = f"the correction of {entry_id} {field} {language or ''}".rstrip()
+        changes = [name for name in CHANGES if name in row]
+        _check(len(changes) == 1, f"{what} needs exactly one of {', '.join(CHANGES)}")
+        change = changes[0]
+        content = row[change]
+        if field in LIST_FIELDS:
+            _check(change != "value" or content is None, f"{what} must add or remove items, or empty the list")
+        else:
+            _check(change == "value", f"{what} cannot add or remove items")
+            _check(content is not None or field not in CATEGORY_FIELDS, f"{what} cannot empty it")
+        kind = int if field == "usage_count" else str
+        _check(type(content) is kind or (change == "value" and content is None), f"{what} has a wrong type")
+        changed.append((entry_id, field, language, None if change == "value" else normalise(content)))
+        corrections.setdefault(entry_id, {}).setdefault((field, language), []).append(row)
+    _check_unique(changed, "correction")
+    return corrections
+
+
+def _read_confirmations(path):
+    rows = _read_rows(path)
+    for row in rows:
+        _check_slot(row, "a confirmation")
+        _check(row["confirmed_by"] in ("ai", "user"), f"a confirmation of {row['id']} names neither ai nor user")
+        _check(type(row["hash"]) is str, f"a confirmation of {row['id']} has no hash")
+    return rows
+
+
 def _catalogue(categories):
     """Return the output catalogue, without its description files."""
     by_id = itemgetter("id")
@@ -198,6 +306,9 @@ def _group_claims(claims, register, selected, blocked):
             _check(normalise(alias) in blocked, f"{alias!r}, an alias of the excluded or held {key!r}, is not listed")
         if key not in grouped:
             continue
+        if field == "anime_tag":
+            tag = claim["value"]
+            _check(normalise(tag) not in blocked, f"{key!r} is selected, but its tag {tag!r} is excluded or held")
         if field in ("names", "synonyms", "tag_aliases") and normalise(claim["value"]) in blocked:
             continue
         rank = register["priority"][slot].index(source)
@@ -213,11 +324,7 @@ def _group_claims(claims, register, selected, blocked):
     return grouped
 
 
-def _has_blocked_tag(fields, blocked):
-    return any(normalise(claim["value"]) in blocked for claim in fields.get(("anime_tag", None), []))
-
-
-def _entry(entry_id, key, decision, fields):
+def _entry(entry_id, key, decision, fields, corrections, blocked):
     decision = decision or {}
     for name in ("category", "subcategory", "domain", "source", "origin"):
         _check(decision.get(name), f"{key} has no {name} in its decision")
@@ -232,14 +339,12 @@ def _entry(entry_id, key, decision, fields):
     tags = [normalise(claim["value"]) for claim in fields.get(("anime_tag", None), [])]
     _check(len(set(tags)) <= 1, f"{key} has more than one anime tag: {', '.join(tags)}")
     names = {language: first("names", language) for language in LANGUAGES}
-    _check(any(names.values()), f"{key} has no name")
     synonyms = {}
     for language in LANGUAGES:
         others = fields.get(("names", language), [])[1:] + fields.get(("synonyms", language), [])
         synonyms[language] = _distinct([_value(claim, language) for claim in others], names[language])
     anime_tag = first("anime_tag")
-    chinese = [value for value in [names["zh"], *synonyms["zh"]] if value]
-    return {
+    entry = {
         "id": entry_id,
         "domain": decision["domain"],
         "category": category(decision["category"]),
@@ -251,8 +356,42 @@ def _entry(entry_id, key, decision, fields):
         "anime_tag": anime_tag,
         "tag_aliases": _distinct([_value(claim) for claim in fields.get(("tag_aliases", None), [])], anime_tag),
         "usage_count": first("usage_count"),
-        "search_forms": list(dict.fromkeys(form for value in chinese for form in _search_forms(value))),
     }
+    _correct(entry, corrections, blocked)
+    _check(any(entry["names"].values()), f"{key} has no name")
+    chinese = [value for value in [entry["names"]["zh"], *entry["synonyms"]["zh"]] if value]
+    entry["search_forms"] = list(dict.fromkeys(form for value in chinese for form in _search_forms(value)))
+    return entry
+
+
+def _correct(entry, corrections, blocked):
+    """Apply the corrections of one entry, {(field, language): rows}."""
+
+    def manual(content):
+        is_tag_or_name = field in ("names", "synonyms", "anime_tag", "tag_aliases")
+        _check(
+            not is_tag_or_name or normalise(content) not in blocked,
+            f"the correction of {entry['id']} brings in {content!r}, which is excluded or held",
+        )
+        return {"value": content, "source": CORRECTION_SOURCE, "origin": "manual", "confirmed_by": "user"}
+
+    for (field, language), rows in corrections.items():
+        holder, name = (entry[field], language) if language else (entry, field)
+        if field not in LIST_FIELDS:
+            content = rows[0]["value"]
+            holder[name] = None if content is None else manual(content)
+            continue
+        emptied = any("value" in row for row in rows)
+        added = [row["add"] for row in rows if "add" in row]
+        # An added item replaces the same item from a source.
+        replaced = {normalise(text) for text in added + [row["remove"] for row in rows if "remove" in row]}
+        kept = [value for value in holder[name] if not emptied and normalise(value["value"]) not in replaced]
+        holder[name] = kept + [manual(text) for text in added]
+
+    # A corrected name or tag may repeat one of the synonyms or aliases.
+    for language in LANGUAGES:
+        entry["synonyms"][language] = _distinct(entry["synonyms"][language], entry["names"][language])
+    entry["tag_aliases"] = _distinct(entry["tag_aliases"], entry["anime_tag"])
 
 
 def _value(claim, language=None):
@@ -293,6 +432,44 @@ def _check_tags_unique(entries):
             _check(owner == entry["id"], f"anime tag {value['value']!r} belongs to both {owner} and {entry['id']}")
 
 
+# Confirmations
+
+
+def _values(entry):
+    """Yield (field, language, values) for every field that can be confirmed."""
+    for field in CATEGORY_FIELDS + TEXT_FIELDS + TAG_FIELDS:
+        contents = entry[field].items() if field in TEXT_FIELDS else [(None, entry[field])]
+        for language, content in contents:
+            yield field, language, content if field in LIST_FIELDS else [content] if content else []
+
+
+def _confirm(entries, confirmations, core):
+    """Set "confirmed_by" where a confirmation holds the hash of the present value."""
+    outside_core = {entry["id"] for entry in entries} - core
+    confirmed_by = {}
+    for row in confirmations:
+        by_ai = row["confirmed_by"] == "ai"
+        _check(not (by_ai and row["id"] in outside_core), f"the AI confirmed {row['id']}, which is not in the core")
+        checked = row["id"], row["field"], row.get("language"), row["hash"]
+        if not by_ai or checked not in confirmed_by:
+            confirmed_by[checked] = row["confirmed_by"]
+    for entry in entries:
+        for field, language, values in _values(entry):
+            for value in values:
+                if value["confirmed_by"] is None:
+                    value["confirmed_by"] = confirmed_by.get((entry["id"], field, language, value_hash(value)))
+
+
+def _unconfirmed(entries, core):
+    return [
+        {"id": entry["id"], "field": field, "language": language}
+        for entry in entries
+        if entry["id"] in core
+        for field, language, values in _values(entry)
+        if not all(value["confirmed_by"] for value in values)
+    ]
+
+
 # Writing the output
 
 
@@ -309,14 +486,16 @@ def _document(content):
 
 
 def _split_descriptions(entries, separate):
-    """Move descriptions of the `separate` sources out of the entries; return {path: text}."""
-    rows = {}
+    """Return the entries without the descriptions of the `separate` sources, and those as {path: text}."""
+    stored, rows = [], {}
     for entry in entries:
+        descriptions = dict(entry["descriptions"])
         for language, value in entry["descriptions"].items():
             if value and value["source"] in separate:
                 rows.setdefault(value["source"], []).append({"id": entry["id"], "language": language, **value})
-                entry["descriptions"][language] = None
-    return {f"descriptions/{source}.jsonl": _lines(source_rows) for source, source_rows in rows.items()}
+                descriptions[language] = None
+        stored.append({**entry, "descriptions": descriptions})
+    return stored, {f"descriptions/{source}.jsonl": _lines(source_rows) for source, source_rows in rows.items()}
 
 
 def _category_files(entries, catalogue):
@@ -334,8 +513,8 @@ def _category_files(entries, catalogue):
     return files
 
 
-def _replace(out, files):
-    """Write and check `files` in a temporary folder, then put it in place of `out`."""
+def _replace(out, files, only_check):
+    """Write and check `files` in a temporary folder, then put it in place of `out` unless `only_check`."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{out.name}-", dir=out.parent) as temporary:
         new, old = Path(temporary, "new"), Path(temporary, "old")
@@ -347,6 +526,8 @@ def _replace(out, files):
             (new / path).write_bytes(content)
         (new / "manifest.json").write_bytes(_document({"schema_version": 1, "files": checksums}).encode("utf-8"))
         load(new)
+        if only_check:
+            return
         # Two renames, so a process killed between them leaves the old dataset in
         # the temporary folder; a swap in one step needs a call Python lacks.
         if out.exists():

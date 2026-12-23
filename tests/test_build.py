@@ -114,6 +114,7 @@ def test_separately_licensed_descriptions_have_own_file(out):
         "id": "ek-000002",
         "language": "en",
         **value("A painting technique.", "wikipedia"),
+        "confirmed_by": "ai",
         "article_url": "https://en.wikipedia.org/wiki/Wet-on-wet",
         "revision": 1000000002,
     }
@@ -189,8 +190,13 @@ def test_failed_check_keeps_old_dataset(inputs, out):
          [claim("jitome", "names", "睨み", "unregistered", "ja")], "unregistered"),
         ("exclusions.jsonl", {"tag": "masterpiece", "reason": "x"},
          [claim("masterpiece", "tag_aliases", "best_alias", "tagcomplete")], "best_alias"),
+        ("exclusions.jsonl", {"tag": "Glare", "reason": "x"}, [], "glare"),
+        ("held.jsonl", {"tag": "Glare"}, [], "glare"),
+        ("decisions.jsonl", {"key": "smile"},
+         [claim("wet-on-wet", "anime_tag", "wet_clothes", "tagcomplete")], "wet_clothes"),
     ],
-    ids=["no-category", "duplicate-id", "duplicate-key", "tag-in-two-entries", "unknown-source", "alias-not-excluded"],
+    ids=["no-category", "duplicate-id", "duplicate-key", "tag-in-two-entries", "unknown-source", "alias-not-excluded",
+         "selected-key-excluded", "selected-key-held", "selected-tag-held"],
 )
 def test_contradictory_input_is_named(inputs, out, file, row, claims, named):
     with (inputs / file).open("a", encoding="utf-8") as stream:
