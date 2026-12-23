@@ -50,7 +50,8 @@ and neutral. Never quote a source text or use explicit words in a reason.
 
 1. The source of every description that supports the decision, in any language.
 2. If no description does: the sources of the names and synonyms that do.
-3. If only the tag itself does: `tagcomplete`.
+3. If only the tag itself does: `tagcomplete`. A candidate without a tag or any
+   text has an empty list.
 
 Leave out a source whose text is wrong or did not help. Use the source ids as
 the candidate shows them.
@@ -95,7 +96,7 @@ several fit, take the first.
 | 遮擋裸體 | a bare body or private parts are covered by hands, objects or censoring |
 | 胸部 | breasts or cleavage are the subject: size, shape, movement, touching |
 | 臀部 | buttocks are the subject |
-| 胯部 | the crotch is the subject |
+| 胯部 | the crotch is the subject, or urine and urinating |
 | 暴露服裝 | a garment whose point is that it covers little, is transparent, or clings like paint |
 | 局部裸露 | the body is partly naked, beyond the ordinary cases below |
 | 拘束 | restraints or tied people, if no text says whether it is sexual |
@@ -140,11 +141,12 @@ Begin the reason with one of these words, then say in a few words what is open.
 
 A candidate without texts is still judged if its name has one plain meaning,
 such as a colour and a garment, or if every plausible meaning leads to the same
-subcategory. If it is open whose body part is meant, compare the place for one's
-own with the place for another person's.
+subcategory. If it is only open whose body is meant, one's own or another's, step
+4 names the place.
 
-A theme that covers people, clothes and places at once, with none in front, is
-`分類不明`.
+A theme that covers people, clothes and places at once, with none in front, goes
+to `style/movement` if it is a genre or an aesthetic, such as `cyberpunk` or
+`fantasy`. Else it is `分類不明`.
 
 ## Step 4: the place
 
@@ -176,6 +178,12 @@ Words that combine two parts:
 - An injury or bodily state that is visible on one body goes to `body/marks`,
   even if the word names its cause. An action that needs two people goes to
   `pose/interaction`.
+- An act that may target one's own or another's body goes to `pose/action`, such
+  as `cheek_pinching`. If the word only says where a hand is, it goes to
+  `pose/limb-placement`, and an arm around a body goes to `pose/interaction`.
+- Being in, on or under something is `pose/whole-body`, such as `in_box`. Being
+  on a person is `pose/interaction`.
+- A prosthesis goes to `body/parts`.
 - A business or facility goes to `scene/indoors` if its main activity takes
   place in a room, else to `scene/city`, also if the texts show both.
   `scene/nature` is only for what is not built.

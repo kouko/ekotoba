@@ -20,7 +20,7 @@
 {"key": "bokashi_(printing)"}
 {"key": "boneless_painting"}
 {"key": "brush_stroke", "anime_tag": "brush_stroke"}
-{"key": "butterfly_lighting"}
+{"key": "butterfly_lighting", "names": {"zh": "蝴蝶光", "ja": "バタフライライティング", "en": "butterfly lighting"}}
 {"key": "byzantine_art"}
 {"key": "calendar_poster"}
 {"key": "calligraphy", "anime_tag": "calligraphy"}

@@ -1,6 +1,7 @@
-"""The committed inputs themselves: categories, exclusion rules and judging guide.
+"""The committed inputs themselves: categories, exclusion rules, judging guide and decisions.
 
-The candidates are written here, so no downloaded snapshot is needed.
+The candidates are written here, so no downloaded snapshot is needed. Only the
+test that compares the decisions with the real candidates needs the snapshots.
 """
 
 import json
@@ -9,7 +10,8 @@ import shutil
 
 import pytest
 
-from pipeline.selection import THRESHOLD, SelectionError
+from ekotoba.dataset import normalise
+from pipeline.selection import THRESHOLD, SelectionError, record
 from pipeline.sources import SourceError
 from test_selection import (  # noqa: F401 (root is a fixture)
     INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
@@ -164,3 +166,69 @@ def test_article_with_the_wrong_sense_is_not_mapped():
         mapping = mappings.get(key, {})
         assert mapping.get("wikidata") != item
         assert mapping.get("wikipedia", {}).get("en") != article
+
+
+def stored(name):
+    return read_rows(INPUTS / f"{name}.jsonl")
+
+
+def selected_keys():
+    return {row["key"] for row in stored("selection") if row["status"] == "selected"}
+
+
+def test_every_selected_id_has_a_category():
+    places = {category["id"]: {row["id"] for row in category["subcategories"]} for category in categories()}
+    selected = [row for row in stored("selection") if row["status"] == "selected"]
+    decisions = {row["key"]: row for row in stored("decisions")}
+
+    assert selected and len({row["id"] for row in selected}) == len(selected)
+    assert all(re.fullmatch(r"ek-\d{6}", row["id"]) for row in selected)
+    assert decisions.keys() == {row["key"] for row in selected}
+    for row in decisions.values():
+        assert row["subcategory"] in places[row["category"]], row["key"]
+        assert row["origin"] == "ai"
+
+
+def test_unplaced_tag_goes_to_review():
+    review = {row["key"]: row for row in stored("selection") if row["status"] == "review"}
+
+    # A material, a trace on a thing and a country have no subcategory.
+    assert {"glass", "stain", "japan"} <= review.keys()
+    assert all(row["id"] is None and row["reason"] for row in review.values())
+    assert not review.keys() & {row["key"] for row in stored("decisions")}
+
+
+def test_every_candidate_has_one_decision(tmp_path):
+    cache = INPUTS.parent / ".cache"
+    register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
+    if not all((cache / file["path"]).exists() for files in register["snapshots"].values() for file in files):
+        pytest.skip("snapshots not fetched")
+    inputs = shutil.copytree(INPUTS, tmp_path / "inputs")
+
+    # Without new verdicts the stored decisions must settle every candidate, and stay as they are.
+    assert record(inputs, cache, [], partial=True)["undecided"] == []
+
+    for name in ("selection", "decisions", "exclusions", "held"):
+        assert (inputs / f"{name}.jsonl").read_bytes() == (INPUTS / f"{name}.jsonl").read_bytes()
+
+
+def test_doubtful_tag_is_not_selected():
+    held, excluded = ({normalise(row["tag"]) for row in stored(name)} for name in ("held", "exclusions"))
+
+    assert "gag" in held
+    assert not held & excluded
+    assert not (held | excluded) & {normalise(key) for key in selected_keys()}
+
+
+def test_the_five_style_groups_are_filled():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert places["watercolor_(medium)"] == "style/medium"
+    assert places["impasto"] == "style/brushwork"
+    assert places["cel_shading"] == "style/colouring"
+    assert places["retro_artstyle"] == "style/period"
+    assert places["film_grain"] == "style/effects"
+
+
+def test_style_terms_below_the_threshold_are_kept():
+    assert {row["key"] for row in stored("style-terms")} <= selected_keys()
