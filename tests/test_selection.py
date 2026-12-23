@@ -16,6 +16,7 @@ from ekotoba.dataset import load, normalise
 from pipeline.build import build
 from pipeline.selection import SelectionError, list_candidates, record
 from pipeline.sources import read_claims
+from test_sources import rows_in as read_rows, write as write_rows
 
 INPUTS = Path(__file__).parents[1] / "inputs"
 REGISTER = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
@@ -38,14 +39,6 @@ LISTED = [
     "grape", "sailor_senshi_uniform", "jitome", EXCLUDED_KEY, "masterpiece", "twitter_username", "watercolor_(medium)",
 ]
 JUDGED = ["grape", "sailor_senshi_uniform", "jitome", "watercolor_(medium)"]
-
-
-def write_rows(path, *rows):
-    path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
-
-
-def read_rows(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def write_sources(root, tags):

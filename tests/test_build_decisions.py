@@ -8,6 +8,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.build import BuildError, build
 from test_build import CLAIMS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
+from test_sources import edit_rows
 
 # sha256 of the UTF-8 text ["鄙視眼", "鄙视眼"], made with shasum
 JITOME_ZH_HASH = "b5f17f459714c4f86003dae7990c478367c0331efefa0f24a5f613e0246cdb46"
@@ -60,10 +61,7 @@ def confirm_jitome(inputs):
 
 
 def make_jitome_core(inputs):
-    path = inputs / "selection.jsonl"
-    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    path.write_text("", encoding="utf-8")
-    add_rows(inputs, "selection.jsonl", *({**row, "core": row["core"] or row["key"] == "jitome"} for row in rows))
+    edit_rows(inputs / "selection.jsonl", "key", "jitome", core=True)
 
 
 def with_claim_value(old, new):

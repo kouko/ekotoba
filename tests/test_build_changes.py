@@ -9,6 +9,7 @@ from ekotoba.dataset import load
 from pipeline.build import BuildError, build
 from test_build import CLAIMS, INPUTS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
 from test_build_decisions import JITOME_ZH_HASH, add_rows, confirmation, correction, manual
+from test_sources import edit_rows
 
 PHOTO = {
     "id": "photo",
@@ -34,13 +35,6 @@ def edit_json(path, change):
     content = json.loads(path.read_text(encoding="utf-8"))
     change(content)
     path.write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
-
-
-def edit_rows(path, key, **changes):
-    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    assert [row["key"] for row in rows].count(key) == 1
-    path.write_text("", encoding="utf-8")
-    add_rows(path.parent, path.name, *({**row, **changes} if row["key"] == key else row for row in rows))
 
 
 def add_photo_domain(inputs):
@@ -175,8 +169,8 @@ def test_shared_value_and_correction_remain(inputs, out):
 
 def test_entry_without_category_waits_for_a_new_decision(inputs, out):
     # wet-on-wet is core only through its category, which goes; its AI confirmations stay stored.
-    edit_rows(inputs / "selection.jsonl", "wet-on-wet", core=False)
-    edit_rows(inputs / "decisions.jsonl", "wet-on-wet", derived_from=["wangjue520"])
+    edit_rows(inputs / "selection.jsonl", "key", "wet-on-wet", core=False)
+    edit_rows(inputs / "decisions.jsonl", "key", "wet-on-wet", derived_from=["wangjue520"])
     build(inputs, CLAIMS, out)
     before = contents(out)
     remove_sources(inputs, "wangjue520")
@@ -189,7 +183,7 @@ def test_entry_without_category_waits_for_a_new_decision(inputs, out):
     assert jitome["names"]["zh"] == value("鄙夷的眼神", "amenorira")
     assert contents(out) == before
 
-    edit_rows(inputs / "decisions.jsonl", "wet-on-wet", derived_from=[])
+    edit_rows(inputs / "decisions.jsonl", "key", "wet-on-wet", derived_from=[])
     add_rows(
         inputs, "corrections.jsonl", correction("category", value="face"), correction("subcategory", value="face/look")
     )

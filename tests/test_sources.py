@@ -93,6 +93,12 @@ def write(path, *rows):
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
+def edit_rows(path, name, value, **changes):
+    rows = rows_in(path)
+    assert [row[name] for row in rows].count(value) == 1
+    write(path, *({**row, **changes} if row[name] == value else row for row in rows))
+
+
 def claims_of(source, inputs, cache):
     """Return the claims of one source as (key, field, language, value, further facts)."""
     names = ("key", "field", "language", "value", "source")

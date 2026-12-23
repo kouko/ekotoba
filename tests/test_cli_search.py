@@ -1,35 +1,24 @@
 """The search command. Entries added by these tests are invented."""
 
-import hashlib
 import json
 import os
 import shutil
 import subprocess
+from functools import partial
 from pathlib import Path
 
 import pytest
 
 from ekotoba.cli import main
+from test_cli_entry import run  # noqa: F401 (a fixture)
+from test_dataset import FACE, FIXTURE, dataset, update_checksum  # noqa: F401 (dataset is a fixture)
 
 PLUGIN = Path(__file__).parent.parent / "plugin"
-FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
-FACE = "visual-basics/face.jsonl"
 
 
 @pytest.fixture
-def dataset(tmp_path):
-    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "data"))
-
-
-@pytest.fixture
-def search(capsys, tmp_path):
-    """Run `search` and return its exit code and what it printed."""
-
-    def run(*args, root=FIXTURE, local_wiki=tmp_path / "absent.jsonl"):
-        code = main(["search", *args], root=root, local_wiki=local_wiki)
-        return code, capsys.readouterr().out
-
-    return run
+def search(run):  # noqa: F811
+    return partial(run, "search")
 
 
 def value(text, confirmed_by=None):
@@ -55,12 +44,9 @@ def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases
         "usage_count": optional(count),
         "search_forms": list(forms),
     }
-    path = root / FACE
-    with path.open("a", encoding="utf-8") as file:
+    with (root / FACE).open("a", encoding="utf-8") as file:
         file.write(json.dumps(entry, ensure_ascii=False) + "\n")
-    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    manifest["files"][FACE] = hashlib.sha256(path.read_bytes()).hexdigest()
-    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    update_checksum(root, FACE)
 
 
 def ids(output):
@@ -254,12 +240,16 @@ def test_no_match(search, query):
 
 @pytest.mark.parametrize(
     "argv",
-    [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"]],
+    [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
+     ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
+     ["check", "jitome", "--all"], ["sources", "extra"], ["sources", "-_-"],
+     ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
 def test_incomplete_command(capsys, tmp_path, argv):
     # The dataset is missing, so reading it would give another message.
     assert main(argv, root=tmp_path) == 2
-    assert capsys.readouterr().out.startswith("用法：ekotoba search")
+    output = capsys.readouterr().out
+    assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "sources", "check"))
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out

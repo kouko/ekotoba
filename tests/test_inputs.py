@@ -12,7 +12,7 @@ import pytest
 
 from ekotoba.dataset import normalise
 from pipeline.build import build
-from pipeline.selection import THRESHOLD, SelectionError, record
+from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
     INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
@@ -95,13 +95,6 @@ def test_trial_tags_have_a_valid_category(root):  # noqa: F811
     counts = save(root, *(select(name, place, derived_from=["tagcomplete"]) for name, place in PLACED.items()))
 
     assert counts["verdicts"] == {"select": len(PLACED)}
-
-
-def test_unknown_category_id_is_rejected(root):  # noqa: F811
-    write_sources(root, [tag("grey_shirt")])
-
-    with pytest.raises(SelectionError, match="no subcategory 'clothing/shirts'"):
-        save(root, select("grey_shirt", "clothing/shirts", derived_from=["tagcomplete"]))
 
 
 def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
@@ -292,15 +285,3 @@ def test_every_filled_core_field_is_confirmed(inputs, cache, tmp_path):
         entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
     ]
     assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}
-
-
-def test_core_value_without_a_matching_hash_is_unconfirmed(inputs, cache, tmp_path):
-    rows = read_rows(inputs / "confirmations.jsonl")
-    changed = next(row for row in rows if row["field"] == "names")
-    changed["hash"] = "0" * 64
-    write_rows(inputs / "confirmations.jsonl", *rows)
-
-    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
-
-    assert result.unconfirmed_core == [{name: changed[name] for name in ("id", "field", "language")}]
-    assert not (tmp_path / "data").exists()

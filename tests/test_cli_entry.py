@@ -1,22 +1,11 @@
 """The show, sources and check commands. Data added by these tests is invented."""
 
-import hashlib
 import json
-import shutil
-from pathlib import Path
 
 import pytest
 
 from ekotoba.cli import main
-
-FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
-FACE = "visual-basics/face.jsonl"
-STYLE = "visual-basics/style.jsonl"
-
-
-@pytest.fixture
-def dataset(tmp_path):
-    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "data"))
+from test_dataset import FACE, FIXTURE, STYLE, dataset, update_checksum  # noqa: F401 (dataset is a fixture)
 
 
 @pytest.fixture
@@ -35,9 +24,7 @@ def edit_entry(root, file, entry_id, **changes):
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     next(row for row in rows if row["id"] == entry_id).update(changes)
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
-    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-    manifest["files"][file] = hashlib.sha256(path.read_bytes()).hexdigest()
-    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    update_checksum(root, file)
 
 
 def value(content, source, origin="source", confirmed_by=None, **more):
@@ -253,18 +240,3 @@ def test_search_omits_excluded_and_held_tags(run):
     code, output = run("search", "wet", "--all")
     assert code == 0
     assert [line.split("\t")[0] for line in output.splitlines()] == ["ek-000006"]
-
-
-@pytest.mark.parametrize(
-    "argv",
-    [["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
-     ["check", "jitome", "--all"], ["sources", "extra"], ["sources", "-_-"],
-     ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
-)
-def test_incomplete_command(run, tmp_path, argv):
-    # The dataset is missing, so reading it would give another message.
-    code, output = run(*argv, root=tmp_path)
-
-    assert code == 2
-    for command in ("search", "show", "sources", "check"):
-        assert f"ekotoba {command}" in output

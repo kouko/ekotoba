@@ -64,7 +64,7 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 
 **W3-01 Fetch, exclusion rules and 300-tag trial**  after: W2-02  acceptance: 3, 8
 - Files: inputs/sources.json, inputs/exclusion-rules.json, inputs/categories.json, inputs/judging-guide.md, tests/test_inputs.py
-- Test: A3 positive: trial-tags-have-valid-category; negative: unknown-category-id-rejected. A8 positive: known-adult-tags-excluded; negative: harmless-lookalike-kept.
+- Test: A3 positive: trial-tags-have-valid-category; negative: wrong-verdicts-change-nothing (in tests/test_selection.py). A8 positive: known-adult-tags-excluded; negative: harmless-lookalike-kept.
 - Risk: One reading decides exclusion, category and selection together. A second judge repeats the trial blind, to measure agreement. Report counts and adjust subcategories; a main-category change stops for the user.
 
 **W3-03 Style and texture terms**  after: W3-01  acceptance: 12, 13
@@ -84,12 +84,12 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 
 **W3-07 Include adult tags, and fix the core**  after: W3-06  acceptance: 3, 8
 - Files: inputs/exclusion-rules.json, inputs/categories.json, inputs/judging-guide.md, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/exclusions.jsonl, inputs/held.jsonl, tests/test_inputs.py
-- Test: A3 positive: explicit-tags-have-their-subcategory; negative: unknown-category-id-rejected. A8 positive: adult-tag-is-selected; negative: tag-sexualising-minors-excluded.
+- Test: A3 positive: explicit-tags-have-their-subcategory; negative: wrong-verdicts-change-nothing (in tests/test_selection.py). A8 positive: adult-tag-is-selected; negative: tag-sexualising-minors-excluded.
 - Risk: user-decided: only what sexualises minors stays excluded (REQ-8). AI judges every tag released by the changed rules. Existing ids stay.
 
 **W3-04 Core content review**  after: W3-07  acceptance: 17
 - Files: inputs/confirmations.jsonl, inputs/corrections.jsonl, tests/test_inputs.py
-- Test: A17 positive: core-fields-all-confirmed; negative: value-without-matching-hash-unconfirmed.
+- Test: A17 positive: core-fields-all-confirmed; negative: changed-value-becomes-unconfirmed (in tests/test_build_decisions.py).
 - Risk: AI checks every filled core field against its sources; doubtful items go to the user (REQ-17). Known faults from the source research are corrected.
 
 **W3-05 First real build, with boundary test for excluded content**  after: W1-02, W3-04  acceptance: 1, 8, 9
@@ -101,7 +101,7 @@ Layout: `plugin/` is what ships (manifest, skill, lookup, dataset);
 
 **W4-01 Vocabulary skill, plugin manifest and documents**  after: W3-05  acceptance: 2, 10, 12
 - Files: plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json, plugin/skills/visual-vocabulary/SKILL.md, README.md, plugin/NOTICES.md, tests/test_plugin.py
-- Test: A2 positive: disdain-description-finds-jitome; negative: no-match-invents-no-tag. A10 positive: fallback-reads-files-without-scripts; negative: no-file-access-is-stated. A12 positive: every-source-has-notice; negative: missing-notice-fails.
+- Test: A2 positive: disdain-description-finds-jitome; negative: no-match-invents-no-tag. A10 positive: fallback-reads-files-without-scripts; negative: no-file-access-is-stated. A12 positive: every-source-has-notice; negative: the same case names a source without one.
 - Risk: Fresh agents run the A2 and A10 cases, since code cannot test meaning (REQ-2). Notices include both `amenorira` texts and CC BY-SA attribution (REQ-12).
 
 ## Simplicity check

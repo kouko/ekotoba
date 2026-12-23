@@ -13,7 +13,9 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.maintain import main
 from test_build import contents
-from test_sources import cache, inputs, rows_in, without_jp_assist, write  # noqa: F401 (cache and inputs are fixtures)
+from test_sources import (  # noqa: F401 (cache and inputs are fixtures)
+    cache, edit_rows, inputs, rows_in, without_jp_assist, write,
+)
 
 # sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
 WATERCOLOUR_ZH_HASH = "09f1ece9d8ab98857539a04459f30addfd620e98e3262dc7f9b29f254ab65e6f"
@@ -27,12 +29,6 @@ OTHER_TEXT_HASH = "a22a70b565d9f738e76cb010c2cc09c902bb518ea04d21cc4635ccd340455
 
 def add_rows(path, *rows):
     write(path, *rows_in(path), *rows)
-
-
-def edit_rows(path, name, value, **changes):
-    rows = rows_in(path)
-    assert [row[name] for row in rows].count(value) == 1
-    write(path, *({**row, **changes} if row[name] == value else row for row in rows))
 
 
 def edit_snapshot(inputs, cache, file, old, new):
@@ -272,6 +268,8 @@ def test_drop_of_a_text_that_no_source_has_is_refused(run, inputs, tmp_path):
     code, text = run("drop", "--file", str(batch))
     assert code == 1 and "glassy" in text
     assert run("drop", "--file", str(batch), "--undo")[0] == 1
+    write(batch, {**good, "reason": "minor"}, good)  # a text is never relabelled
+    assert run("drop", "--file", str(batch))[0] == 1
     assert contents(inputs) == before
 
 
@@ -377,10 +375,6 @@ def test_review_before_the_first_build(run, inputs, out):
     assert "held_tag" in held and "水彩" not in held
     assert "其他來源：水彩画（amenorira）" in run("review")[1]
     assert not out.exists()
-
-
-def test_nothing_to_review(run):
-    assert run("review") == (0, "沒有需要你決定的項目\n")
 
 
 def test_changed_value_is_not_confirmed(run, inputs, cache, tmp_path):

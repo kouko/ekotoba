@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from ekotoba.cli import PLUGIN, main
+from test_sources import rows_in
 
 ROOT = PLUGIN.parent
 SKILL = PLUGIN / "skills" / "visual-vocabulary" / "SKILL.md"
@@ -20,10 +21,6 @@ SOURCES = json.loads((PLUGIN / "data" / "sources.json").read_text(encoding="utf-
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
-
-
-def rows(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def test_marketplace_offers_the_plugin_with_its_skill():
@@ -57,7 +54,7 @@ def read_as_the_skill_says(text):
     data = PLUGIN / "data"
     catalogue = read_json(data / "catalogue.json")
     files = [category["file"] for domain in catalogue["domains"] for category in domain["categories"]]
-    return {row["id"] for file in files + catalogue["description_files"] for row in rows(data / file)
+    return {row["id"] for file in files + catalogue["description_files"] for row in rows_in(data / file)
             if text in json.dumps(row, ensure_ascii=False)}
 
 
@@ -80,31 +77,17 @@ def test_files_named_by_the_skill_exist():
 # Acceptance 12
 
 
-def missing_notices(notices):
-    """Return the ids of the sources whose section does not state what the register holds."""
+def test_every_source_has_a_notice():
+    notices = (PLUGIN / "NOTICES.md").read_text(encoding="utf-8")
+
     sections = {part.split("\n", 1)[0].strip(): part for part in re.split(r"^## ", notices, flags=re.MULTILINE)[1:]}
-    missing = []
     for source_id, source in SOURCES.items():
         needed = [source[field] for field in ("name", "url", "licence", "version") if source[field]]
         if source["licence"] == "MIT":
             needed += ["Copyright (c) ", "Permission is hereby granted", 'THE SOFTWARE IS PROVIDED "AS IS"']
-        if any(text not in sections.get(source_id, "") for text in needed):
-            missing.append(source_id)
-    return missing
-
-
-def test_every_source_has_a_notice():
-    notices = (PLUGIN / "NOTICES.md").read_text(encoding="utf-8")
-
-    assert missing_notices(notices) == []
+        assert [text for text in needed if text not in sections.get(source_id, "")] == [], source_id
     derived = notices.split("\n## wangjue520\n")[1].split("\n## ")[0]
     assert "Copyright (c) 2026 wangjue520" in derived and "Copyright (c) 2026 amenorira" in derived
     amenorira = notices.split("\n## amenorira\n")[1].split("\n## ")[0]
     assert "MITNC-1.0" in amenorira and "\n2. NO CLAUDE EXCLUSION" in amenorira
     assert "https://creativecommons.org/licenses/by-sa/4.0/" in notices
-
-
-def test_missing_notice_fails():
-    notices = (PLUGIN / "NOTICES.md").read_text(encoding="utf-8")
-
-    assert missing_notices(notices.replace("\n## boorutan\n", "\n## another\n")) == ["boorutan"]

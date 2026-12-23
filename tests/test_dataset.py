@@ -18,18 +18,22 @@ WIKIPEDIA = "descriptions/wikipedia.jsonl"
 
 @pytest.fixture
 def dataset(tmp_path):
-    return Path(shutil.copytree(FIXTURE, tmp_path / "dataset"))
+    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "data"))
 
 
-def replace_once(root, file, old, new, update_checksum=True):
+def update_checksum(root, file):
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    manifest["files"][file] = hashlib.sha256((root / file).read_bytes()).hexdigest()
+    (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def replace_once(root, file, old, new):
     path = root / file
     text = path.read_text(encoding="utf-8")
     assert text.count(old) == 1
     path.write_text(text.replace(old, new), encoding="utf-8")
-    if update_checksum:
-        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-        manifest["files"][file] = hashlib.sha256(path.read_bytes()).hexdigest()
-        (root / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    if file != "manifest.json":
+        update_checksum(root, file)
 
 
 def test_load_entry_without_tag():
@@ -93,7 +97,7 @@ def test_missing_file_is_named(dataset, file):
 
 
 def test_checksum_mismatch_is_named(dataset):
-    replace_once(dataset, FACE, "20000", "20001", update_checksum=False)
+    (dataset / FACE).write_bytes((dataset / FACE).read_bytes().replace(b"20000", b"20001"))
 
     with pytest.raises(DatasetError) as caught:
         load(dataset)
@@ -104,6 +108,7 @@ def test_checksum_mismatch_is_named(dataset):
 @pytest.mark.parametrize(
     ("file", "old", "new"),
     [
+        pytest.param("manifest.json", '"schema_version": 1', '"schema_version": 2', id="unsupported-schema-version"),
         pytest.param(FACE, '{"id": "ek-000002"', '{"id" "ek-000002"', id="unreadable-json"),
         pytest.param("catalogue.json", FACE, "visual-basics/gone.jsonl", id="file-not-in-manifest"),
         pytest.param(FACE, '"id": "ek-000002"', '"id": "ek-000001"', id="duplicate-id"),
@@ -139,15 +144,6 @@ def test_damaged_file_is_named(dataset, file, old, new):
         load(dataset)
 
     assert caught.value.file == file
-
-
-def test_unsupported_schema_version_is_refused(dataset):
-    replace_once(dataset, "manifest.json", '"schema_version": 1', '"schema_version": 2', update_checksum=False)
-
-    with pytest.raises(DatasetError) as caught:
-        load(dataset)
-
-    assert caught.value.file == "manifest.json"
 
 
 def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):
