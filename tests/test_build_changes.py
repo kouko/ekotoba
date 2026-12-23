@@ -7,7 +7,7 @@ import pytest
 from ekotoba.cli import main
 from ekotoba.dataset import load
 from pipeline.build import BuildError, build
-from test_build import CLAIMS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
+from test_build import CLAIMS, INPUTS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
 from test_build_decisions import JITOME_ZH_HASH, add_rows, confirmation, correction, manual
 
 PHOTO = {
@@ -88,6 +88,15 @@ def test_old_domain_results_unchanged(inputs, out, capsys):
     assert [search(capsys, out, word, "--domain", "visual-basics") for word in words] == before
     assert ids(search(capsys, out, "glare")) == ["ek-000101", "ek-000007"]
     assert ids(search(capsys, out, "鄙視眼", "--domain", "photo")) == ["ek-000101", "ek-000001"]
+
+
+def test_tag_form_still_finds_a_name_shown_as_words(out, capsys):
+    tag = "hard_glare_(style)"
+    claims = [claim("glare", "anime_tag", tag, "tagcomplete"), claim("glare", "names", tag, "tagcomplete", "en")]
+    build(INPUTS, [row for row in CLAIMS if row["key"] != "glare"] + claims, out)
+
+    assert load(out).entries["ek-000007"]["anime_tag"]["value"] == tag
+    assert ids(search(capsys, out, tag)) == ids(search(capsys, out, "hard glare")) == ["ek-000007"]
 
 
 def test_referenced_home_domain_removal_fails(inputs, out):

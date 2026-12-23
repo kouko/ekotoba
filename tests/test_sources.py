@@ -199,7 +199,7 @@ def test_values_carry_pinned_source(inputs, cache, tmp_path):
     assert {language: (value["value"], value["source"]) for language, value in names.items()} == {
         "zh": ("貓耳", "wangjue520"),
         "ja": ("猫耳", "boorutan"),
-        "en": ("cat_ears", "tagcomplete"),
+        "en": ("cat ears", "tagcomplete"),
     }
     assert dataset.entries["ek-000001"]["usage_count"]["value"] == 1200
     assert dataset.entries["ek-000002"]["descriptions"]["ja"]["revision"] == 602

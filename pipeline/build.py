@@ -44,6 +44,9 @@ dropped-claims.jsonl  optional: {"key", "field", "language", "source", "hash",
                   "hash" the SHA-256 of the claim's value in UTF-8, in hex. The
                   text itself is never stored. "minor" means that the text
                   sexualises minors; so it stays out of Git
+chinese-conversions.jsonl  optional: {"source", "traditional"}: a phrase that the
+                  converter turns into wrong characters, or that the source
+                  misspells, and the right Traditional of the same length
 corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one change:
     "value"       the new value of the field, or null to empty it. A list field
                   accepts only null, which drops everything the sources gave
@@ -51,6 +54,17 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
+
+Chinese becomes Traditional by OpenCC, except where a phrase of
+chinese-conversions.jsonl occurs in the source text. Where phrases overlap, the
+one that begins first counts, and of those the longest. So a longer phrase can
+protect a word, as "粉发光" does from the rule for "粉发".
+
+A name or synonym is shown without the form of a tag: in English, underscores
+become spaces, except in an emoticon such as "^_^", and in each language a
+qualifier at the end that only names the kind of the tag is left out, such as
+"_(medium)" or "（媒介）". "original" then holds the Chinese without it. Anime
+tags and aliases keep their exact form.
 
 A selected key that is excluded or held, or whose anime tag is, fails the build.
 
@@ -122,6 +136,15 @@ STYLE_CATEGORY = ("visual-basics", "style")
 _to_traditional = OpenCC("s2tw").convert
 _to_simplified = OpenCC("tw2s").convert
 
+# Qualifiers that say of what kind a tag is, not which of several meanings it has.
+# The sources translated them by machine: "中" is "medium" in Japanese names.
+_KIND_QUALIFIER = re.compile(
+    r"(?<=[^\s_])[\s_]*[(（](?:medium|style|theme|texture|art[_ ]movement"
+    r"|媒介|[风風]格|画风|畫風|主[题題]|[纹紋]理|画材|畫材|[软軟]件|[视視][觉覺][艺藝][术術]|[摄攝]影"
+    r"|中|スタイル|美術)[)）]$",
+    re.IGNORECASE,
+)
+
 
 class BuildError(Exception):
     """The inputs or claims contradict each other or are incomplete."""
@@ -182,6 +205,7 @@ def build(inputs, claims, out):
     dropped = _read_dropped_claims(inputs / "dropped-claims.jsonl", sources, removed)
     corrections = _read_corrections(inputs / "corrections.jsonl")
     confirmations = _read_confirmations(inputs / "confirmations.jsonl")
+    convert = _converter(inputs / "chinese-conversions.jsonl")
 
     selected = {normalise(row["key"]): row["id"] for row in selection if row["status"] == "selected"}
     for key in selected:
@@ -189,7 +213,9 @@ def build(inputs, claims, out):
     claims_by_key, matched = _group_claims(claims, register, selected, blocked, dropped)
     entries, newly_retired = [], []
     for key, entry_id in sorted(selected.items(), key=lambda item: item[1]):
-        entry = _entry(entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked)
+        entry = _entry(
+            entry_id, key, decisions.get(key), claims_by_key[key], corrections.get(entry_id, {}), blocked, convert
+        )
         if any(entry["names"].values()):
             entries.append(entry)
         else:
@@ -346,6 +372,30 @@ def _read_dropped_claims(path, sources, removed):
     return dropped
 
 
+def _converter(path):
+    """Return the function that makes Chinese Traditional, with the phrases of `path` as exceptions."""
+    rows = _read_rows(path) if path.exists() else []
+    _check_unique((row["source"] for row in rows), "Chinese phrase")
+    for row in rows:
+        same_length = row["source"] and len(row["source"]) == len(row["traditional"])
+        _check(same_length, f"the Traditional of {row['source']!r} must have the same length")
+    phrases = {row["source"]: row["traditional"] for row in rows}
+    if not phrases:
+        return _to_traditional
+    pattern = re.compile("|".join(re.escape(phrase) for phrase in sorted(phrases, key=len, reverse=True)))
+
+    def convert(text):
+        # The whole text is converted first, because OpenCC looks at the context.
+        shown = _to_traditional(text)
+        matches = list(pattern.finditer(text))
+        _check(not matches or len(shown) == len(text), f"OpenCC changed the length of {text!r}")
+        for match in matches:
+            shown = shown[:match.start()] + phrases[match[0]] + shown[match.end():]
+        return shown
+
+    return convert
+
+
 def _read_corrections(path):
     """Return {id: {(field, language): rows}}, in an order that does not depend on the file's."""
     corrections, changed = {}, []
@@ -438,6 +488,10 @@ def _group_claims(claims, register, selected, blocked, dropped):
             _check(normalise(tag) not in blocked, f"{key!r} is selected, but its tag {tag!r} is excluded or held")
         if field in ("names", "synonyms", "tag_aliases") and normalise(claim["value"]) in blocked:
             continue
+        if field in ("names", "synonyms"):
+            claim = {**claim, "value": _without_tag_form(claim["value"], language)}
+            if normalise(claim["value"]) in blocked:
+                continue
         rank = register["priority"][slot].index(source)
         grouped[key].setdefault((field, language), []).append((rank, json.dumps(claim, sort_keys=True), claim))
 
@@ -451,14 +505,21 @@ def _group_claims(claims, register, selected, blocked, dropped):
     return grouped, matched
 
 
-def _entry(entry_id, key, decision, fields, corrections, blocked):
+def _without_tag_form(text, language):
+    # An emoticon has no two letters or digits in a row.
+    if language == "en" and re.search("[^\\W_]{2}", text):
+        text = text.replace("_", " ")
+    return _KIND_QUALIFIER.sub("", text)
+
+
+def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
     decision = decision or {}
     for name in ("category", "subcategory", "domain", "source", "origin"):
         _check(decision.get(name), f"{key} has no {name} in its decision")
 
     def first(field, language=None):
         claims = fields.get((field, language))
-        return _value(claims[0], language) if claims else None
+        return _value(claims[0], convert, language) if claims else None
 
     def category(value):
         return {"value": value, "source": decision["source"], "origin": decision["origin"], "confirmed_by": None}
@@ -472,7 +533,7 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
     synonyms = {}
     for language in LANGUAGES:
         others = fields.get(("names", language), [])[1:] + fields.get(("synonyms", language), [])
-        synonyms[language] = _distinct([_value(claim, language) for claim in others], names[language])
+        synonyms[language] = _distinct([_value(claim, convert, language) for claim in others], names[language])
     anime_tag = first("anime_tag")
     entry = {
         "id": entry_id,
@@ -484,7 +545,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked):
         "synonyms": synonyms,
         "descriptions": {language: first("descriptions", language) for language in LANGUAGES},
         "anime_tag": anime_tag,
-        "tag_aliases": _distinct([_value(claim) for claim in fields.get(("tag_aliases", None), [])], anime_tag),
+        "tag_aliases": _distinct(
+            [_value(claim, convert) for claim in fields.get(("tag_aliases", None), [])], anime_tag
+        ),
         "usage_count": first("usage_count"),
     }
     _correct(entry, corrections, blocked)
@@ -523,10 +586,10 @@ def _correct(entry, corrections, blocked):
     entry["tag_aliases"] = _distinct(entry["tag_aliases"], entry["anime_tag"])
 
 
-def _value(claim, language=None):
+def _value(claim, convert, language=None):
     """Return the output value of a claim; Chinese text becomes Traditional."""
     text = claim["value"]
-    shown = _to_traditional(text) if language == "zh" else text
+    shown = convert(text) if language == "zh" else text
     value = {"value": shown, "source": claim["source"], "origin": "source", "confirmed_by": None}
     if shown != text:
         value["original"] = text

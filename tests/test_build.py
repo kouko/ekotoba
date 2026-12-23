@@ -100,6 +100,45 @@ def test_priority_and_conversion(out):
     }
 
 
+def test_stored_phrase_replaces_a_wrong_conversion(inputs, out):
+    rows = [{"source": "粉发", "traditional": "粉髮"}, {"source": "粉发光", "traditional": "粉發光"}]
+    path = inputs / "chinese-conversions.jsonl"
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    texts = [claim("glare", "synonyms", text, "wangjue520", "zh") for text in ("浅粉发", "粉发光", "发光")]
+    build(inputs, CLAIMS + texts, out)
+
+    assert load(out).entries["ek-000007"]["synonyms"]["zh"] == [
+        value("發光", "wangjue520", original="发光"),
+        value("淺粉髮", "wangjue520", original="浅粉发"),
+        value("粉發光", "wangjue520", original="粉发光"),
+    ]
+
+    path.write_text(json.dumps({"source": "粉发", "traditional": "粉紅髮"}), encoding="utf-8")
+    with pytest.raises(BuildError, match="粉发"):
+        build(inputs, CLAIMS, out)
+
+
+@pytest.mark.parametrize(
+    ("language", "source", "text", "shown"),
+    [
+        ("en", "tagcomplete", "canvas_board_(medium)", "canvas board"),
+        ("en", "tagcomplete", "long_bow_(weapon)", "long bow (weapon)"),
+        ("en", "tagcomplete", "(medium)", "(medium)"),
+        ("en", "tagcomplete", "^_^", "^_^"),
+        ("en", "tagcomplete", "o_o", "o_o"),
+        ("zh", "wangjue520", "畫布（媒介）", "畫布"),
+        ("zh", "wangjue520", "極簡主義 （視覺藝術）", "極簡主義"),
+        ("zh", "wangjue520", "弓（武器）", "弓（武器）"),
+        ("ja", "boorutan", "ブラシ（中）", "ブラシ"),
+    ],
+)
+def test_name_is_shown_without_tag_form(out, language, source, text, shown):
+    others = [row for row in CLAIMS if row["key"] != "glare"]
+    build(INPUTS, others + [claim("glare", "names", text, source, language)], out)
+
+    assert load(out).entries["ek-000007"]["names"][language] == value(shown, source)
+
+
 def test_separately_licensed_descriptions_have_own_file(out):
     build(INPUTS, CLAIMS, out)
 
