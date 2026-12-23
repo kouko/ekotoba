@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 使用者會輸入查詢並讀取詞彙結果，其他 skill 也會依賴這份資料，目前沒有任何文件定義這些介面
 status: confirmed 2026-12-23
-intent_confirmed_sha: d6b550836f473785fb877b8bdd23c8496ffdae08
+intent_confirmed_sha: 8a02bfe3c8d7cbd2821a219d91f3bf25e93400d7
 publication: automatic — authorized 2026-12-23 by kouko
 
 ## Problem
@@ -20,7 +20,7 @@ publication: automatic — authorized 2026-12-23 by kouko
 5. 查詢可以限定領域，結果只包含該領域的詞彙。
 6. 沒有 Danbooru 標籤的詞彙也能收錄和查詢。
 7. 加入一個新領域後，限定在原有領域的相同查詢，結果不變。
-8. 資料集不含成人標籤；被排除的標籤可以查到排除原因，但不會出現在搜尋結果中。
+8. 資料集收錄成人標籤，但不含把未成年人性化的標籤；被排除的標籤可以查到排除原因，但不會出現在搜尋結果中。
 9. 使用相同版本的來源資料重新建立，會得到相同的內容。
 10. 資料集建立完成後，沒有網路也能查詢。
 11. 每個欄位的內容都能查到來源；由 AI 產生或人工修正的內容會標明，並顯示是否已確認。
@@ -61,7 +61,7 @@ publication: automatic — authorized 2026-12-23 by kouko
 - 產生提示詞
 - 只對特定模型有效的品質詞（例如 `masterpiece`）
 - 多個詞彙的固定搭配（例如「膠片感」由哪些詞組成）
-- 成人內容
+- 把未成年人性化的內容
 - 畫師、角色和作品名稱
 - 以向量模型進行搜尋
 - AI 撰寫的日文說明
