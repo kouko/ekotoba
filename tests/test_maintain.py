@@ -1,0 +1,423 @@
+"""The maintenance command, on the invented snapshots of test_sources."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from urllib.error import URLError
+
+import pytest
+
+from ekotoba.dataset import load
+from pipeline.maintain import main
+from test_build import contents
+from test_sources import cache, inputs, rows_in, without_jp_assist, write  # noqa: F401 (cache and inputs are fixtures)
+
+# sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
+WATERCOLOUR_ZH_HASH = "09f1ece9d8ab98857539a04459f30addfd620e98e3262dc7f9b29f254ab65e6f"
+WATERCOLOUR_JA_HASH = "536bc0f254faa0fb7ff0f78ebcc68fdb143b96889e33569088314f77d87b414a"
+
+
+def add_rows(path, *rows):
+    write(path, *rows_in(path), *rows)
+
+
+def edit_rows(path, name, value, **changes):
+    rows = rows_in(path)
+    assert [row[name] for row in rows].count(value) == 1
+    write(path, *({**row, **changes} if row[name] == value else row for row in rows))
+
+
+def edit_snapshot(inputs, cache, file, old, new):
+    """Change a snapshot and its pinned checksum, as a source update does."""
+    path = cache / file
+    before = path.read_bytes()
+    assert before.count(old.encode()) == 1
+    path.write_bytes(before.replace(old.encode(), new.encode()))
+    register = (inputs / "sources.json").read_text(encoding="utf-8")
+    digests = [hashlib.sha256(content).hexdigest() for content in (before, path.read_bytes())]
+    assert register.count(digests[0]) == 1
+    (inputs / "sources.json").write_text(register.replace(*digests), encoding="utf-8")
+
+
+def shown_hash(text):
+    [line] = [line for line in text.splitlines() if "--hash" in line]
+    return line.split()[-1]
+
+
+@pytest.fixture
+def out(tmp_path):
+    return tmp_path / "built" / "data"
+
+
+@pytest.fixture
+def run(inputs, cache, out, tmp_path, capsys):
+    """Run a command on inputs with four entries, of which only amenorira names "glassy"; return the code and output."""
+    without_jp_assist(inputs)
+    row = "^_^,0,,眯眼笑,640,"
+    edit_snapshot(inputs, cache, "amenorira-general.csv", row, f"{row}\nglassy,0,,玻璃感,500,")
+    subcategories = [{"id": "any/thing", "name": {}}, {"id": "any/other", "name": {}}]
+    categories = [
+        {"id": "any", "name": {}, "holds": "", "subcategories": subcategories},
+        {"id": "style", "name": {}, "holds": "", "subcategories": [{"id": "style/medium", "name": {}}]},
+    ]
+    write(inputs / "categories.json", {"domains": [{"id": "visual-basics", "name": {}, "categories": categories}]})
+    for entry_id, key, status in (
+        ("ek-000003", "^_^", "selected"), ("ek-000004", "old tag", "retired"), ("ek-000005", "glassy", "selected"),
+    ):
+        add_rows(
+            inputs / "selection.jsonl", {"id": entry_id, "key": key, "status": status, "reason": None, "core": False}
+        )
+        add_rows(inputs / "decisions.jsonl", {
+            "key": key, "domain": "visual-basics", "category": "any", "subcategory": "any/thing",
+            "source": "ekotoba", "origin": "ai", "derived_from": [],
+        })
+    write(inputs / "exclusions.jsonl", {"tag": "adult_tag", "reason": "成人內容"})
+
+    def run(*argv, download=None):
+        code = main(list(argv), inputs, cache, out, tmp_path / ".local" / "wiki.jsonl", download)
+        return code, capsys.readouterr().out
+
+    return run
+
+
+def make_watercolour_core(inputs):
+    edit_rows(inputs / "selection.jsonl", "id", "ek-000002", core=True)
+
+
+def add_candidate_for_review(inputs):
+    row = {"id": None, "key": "odd tag", "status": "review", "reason": "x", "core": False}
+    add_rows(inputs / "selection.jsonl", row)
+
+
+def test_correct_shows_old_and_new(run, inputs, out):
+    assert run("rebuild")[0] == 0
+    before = contents(out)
+
+    code, text = run("correct", "cat ears", "names", "--language", "zh", "--set", "獸耳")
+
+    assert code == 0
+    assert "舊：貓耳（wangjue520，原文：猫耳）" in text and "新：獸耳（人工修正）" in text
+    assert contents(out) == before
+
+    assert "舊：獸耳（人工修正）" in run("correct", "ek-000001", "names", "--language", "zh", "--set", "貓耳朵")[1]
+    assert rows_in(inputs / "corrections.jsonl") == [
+        {"id": "ek-000001", "field": "names", "language": "zh", "value": "貓耳朵"}
+    ]
+    assert run("rebuild")[0] == 0
+    assert load(out).entries["ek-000001"]["names"]["zh"] == {
+        "value": "貓耳朵", "source": "ekotoba", "origin": "manual", "confirmed_by": "user",
+    }
+
+
+def test_correction_of_a_list_and_its_withdrawal(run, inputs):
+    synonyms = ("correct", "ek-000001", "synonyms", "--language", "zh")
+    ears, animal_ears = "貓耳朵（amenorira，原文：猫耳朵）", "獸耳（wangjue520，原文：兽耳）"
+    assert f"新：{ears}、{animal_ears}、貓娘耳（人工修正）" in run(*synonyms, "--add", "貓娘耳")[1]
+    assert f"新：{animal_ears}、貓娘耳（人工修正）" in run(*synonyms, "--remove", "貓耳朵")[1]
+    assert "新：（無資料）" in run(*synonyms, "--empty")[1]
+    assert rows_in(inputs / "corrections.jsonl") == [
+        {"id": "ek-000001", "field": "synonyms", "language": "zh", "value": None}
+    ]
+
+    assert f"新：{ears}、{animal_ears}\n" in run(*synonyms, "--undo")[1]
+    assert rows_in(inputs / "corrections.jsonl") == []
+
+
+@pytest.mark.parametrize(
+    ("arguments", "named"),
+    [
+        (["ek-000099", "names", "--language", "zh", "--set", "新"], "ek-000099"),
+        (["no_such_tag", "names", "--language", "zh", "--set", "新"], "no_such_tag"),
+        (["ek-000001", "colour", "--set", "新"], "colour"),
+        (["ek-000001", "names", "--set", "新"], "names"),
+        (["ek-000001", "names", "--language", "en", "--set", "adult tag"], "adult tag"),
+        (["ek-000001", "category", "--set", "style"], "ek-000001"),
+        (["ek-000001", "usage_count", "--set", "many"], "many"),
+        (["ek-000001", "synonyms", "--language", "zh", "--remove", "狗耳"], "狗耳"),
+    ],
+    ids=["unknown-id", "unknown-tag", "unknown-field", "no-language", "excluded-name", "category-without-subcategory",
+         "count-not-a-number", "item-not-in-list"],
+)
+def test_correction_of_unknown_id_refused(run, inputs, arguments, named):
+    """And every other correction that cannot be applied."""
+    before = contents(inputs)
+
+    code, text = run("correct", *arguments)
+
+    assert code == 1 and named in text
+    assert contents(inputs) == before
+
+
+def test_moving_an_entry_out_of_the_core_drops_its_ai_confirmations(run, inputs):
+    edit_rows(inputs / "decisions.jsonl", "key", "watercolor_(medium)", category="style", subcategory="style/medium")
+    name = {"field": "names", "language": "zh", "hash": WATERCOLOUR_ZH_HASH}
+    kept = {"id": "ek-000001", **name, "confirmed_by": "user"}
+    write(inputs / "confirmations.jsonl", kept, {"id": "ek-000002", **name, "confirmed_by": "ai"})
+
+    code, text = run("correct", "ek-000002", "subcategory", "--set", "any/other")
+
+    assert code == 0 and "移除 1 項" in text
+    assert rows_in(inputs / "confirmations.jsonl") == [kept]
+    # A subcategory brings its main category with it.
+    assert [(row["field"], row["value"]) for row in rows_in(inputs / "corrections.jsonl")] == [
+        ("category", "any"), ("subcategory", "any/other"),
+    ]
+
+
+def test_rebuild_summary(run, inputs, out):
+    add_candidate_for_review(inputs)
+    (inputs / "references.jsonl").unlink()  # nobody has made such a decision yet
+
+    code, text = run("rebuild")
+    assert code == 0
+    assert "新增 4 筆、變更 0 筆、移除 0 筆" in text and "需要你決定：1 項" in text
+
+    edit_rows(inputs / "selection.jsonl", "id", "ek-000003", status="retired")
+    run("correct", "ek-000001", "names", "--language", "ja", "--set", "ねこみみ")
+    code, text = run("rebuild")
+    assert code == 0 and "新增 0 筆、變更 1 筆、移除 1 筆" in text
+    assert text.index("步驟：") < text.index("新增")
+
+    (out / "manifest.json").write_text("damaged", encoding="utf-8")
+    code, text = run("rebuild")
+    assert code == 0 and "manifest.json" in text
+    assert list(load(out).entries) == ["ek-000001", "ek-000002", "ek-000005"]
+
+
+def test_failed_check_is_named_and_keeps_dataset(run, inputs, out):
+    run("rebuild")
+    before = contents(out)
+
+    make_watercolour_core(inputs)
+    code, text = run("rebuild")
+    # Two categories, names and synonyms in three languages, two descriptions, tag, aliases and count.
+    assert code == 1 and "未確認的重點內容：13 個欄位" in text and "review --kind core" in text
+
+    edit_rows(inputs / "decisions.jsonl", "key", "cat_ears", subcategory="any/unknown")
+    code, text = run("rebuild")
+    assert code == 1 and "ek-000001" in text and "資料集沒有變更" in text
+
+    (inputs / "decisions.jsonl").unlink()
+    code, text = run("rebuild")
+    assert code == 1 and str(inputs / "decisions.jsonl") in text
+    assert contents(out) == before
+
+
+def test_review_before_the_first_build(run, inputs, out):
+    make_watercolour_core(inputs)
+    add_candidate_for_review(inputs)
+    write(inputs / "held.jsonl", {"tag": "held_tag"})
+    orphan = {"id": "ek-000004", "field": "names", "language": "zh", "value": "舊"}
+    write(inputs / "corrections.jsonl", orphan)
+
+    code, text = run("review", "--json")
+
+    report = json.loads(text)
+    assert code == 0 and report["schema_version"] == 1
+    # The 13 fields of the core entry; its English synonyms and its aliases are two values each.
+    assert report["counts"] == {"core": 15, "category": 0, "correction": 1, "held": 1, "candidate": 1}
+    assert report["total"] == len(report["items"]) == 18
+    [name] = [item for item in report["items"] if (item.get("field"), item.get("language")) == ("names", "zh")]
+    assert name == {
+        "kind": "core",
+        "id": "ek-000002",
+        "name": "水彩",
+        "field": "names",
+        "language": "zh",
+        "value": {"value": "水彩", "source": "wangjue520", "origin": "source", "confirmed_by": None},
+        "hash": WATERCOLOUR_ZH_HASH,
+        "candidates": [{"value": "水彩画", "source": "amenorira"}],
+    }
+    assert report["items"][-3:] == [
+        {"kind": "correction", "id": "ek-000004", "key": "old tag", "correction": orphan},
+        {"kind": "held", "tag": "held_tag"},
+        {"kind": "candidate", "key": "odd tag", "id": None, "reason": "x"},
+    ]
+    held = run("review", "--kind", "held")[1]
+    assert "held_tag" in held and "水彩" not in held
+    assert "其他來源：水彩画（amenorira）" in run("review")[1]
+    assert not out.exists()
+
+
+def test_nothing_to_review(run):
+    assert run("review") == (0, "沒有需要你決定的項目\n")
+
+
+def test_changed_value_is_not_confirmed(run, inputs, cache, tmp_path):
+    make_watercolour_core(inputs)
+    name = ["confirm", "ek-000002", "names", "--language", "zh", "--by", "ai"]
+    assert WATERCOLOUR_ZH_HASH in run(*name)[1]
+    entry_hash = shown_hash(run("confirm", "ek-000002", "--by", "ai")[1])
+    batch = tmp_path / "batch.jsonl"
+    write(
+        batch,
+        {"id": "ek-000002", "field": "names", "language": "ja", "hash": WATERCOLOUR_JA_HASH},
+        {"id": "ek-000002", "field": "names", "language": "zh", "hash": WATERCOLOUR_ZH_HASH},
+    )
+    edit_snapshot(inputs, cache, "wangjue520.csv", "元标签,750,水彩,", "元标签,750,透明水彩,")
+
+    for command in (
+        [*name, "--hash", WATERCOLOUR_ZH_HASH],
+        [*name, "--value", "水彩"],
+        ["confirm", "ek-000002", "--by", "ai", "--hash", entry_hash],
+        ["confirm", "--file", str(batch), "--by", "ai"],
+    ):
+        code, text = run(*command)
+        assert code == 1 and "已改變" in text
+        assert rows_in(inputs / "confirmations.jsonl") == []
+
+    assert run(*name, "--value", "透明水彩")[0] == 0
+    [row] = rows_in(inputs / "confirmations.jsonl")
+    assert row["confirmed_by"] == "ai" and "水彩" not in json.dumps(row, ensure_ascii=False)
+
+
+def test_confirmed_core_is_published(run, inputs, cache, out, tmp_path):
+    make_watercolour_core(inputs)
+    batch = tmp_path / "batch.jsonl"
+    write(batch, *json.loads(run("review", "--kind", "core", "--json")[1])["items"])
+    assert run("confirm", "--file", str(batch), "--by", "ai")[0] == 0
+    assert run("rebuild")[0] == 0
+
+    edit_snapshot(inputs, cache, "tagcomplete.csv", "5,700,", "5,701,")
+    code, text = run("confirm", "--usage-counts", "--by", "ai")
+    assert code == 0 and "700 → 701" in text
+    assert run("rebuild")[0] == 1
+    assert run("confirm", "--usage-counts", "--by", "ai", "--hash", shown_hash(text))[0] == 0
+    assert run("rebuild")[0] == 0
+    assert load(out).entries["ek-000002"]["usage_count"]["confirmed_by"] == "ai"
+
+
+def test_ai_cannot_confirm_outside_the_core(run, inputs):
+    name = ["confirm", "ek-000001", "names", "--language", "zh", "--value", "貓耳"]
+    code, text = run(*name, "--by", "ai")
+    assert code == 1 and "ek-000001" in text
+    assert rows_in(inputs / "confirmations.jsonl") == []
+
+    assert run(*name, "--by", "user")[0] == 0
+    assert [row["confirmed_by"] for row in rows_in(inputs / "confirmations.jsonl")] == ["user"]
+
+
+def test_removal_preview_counts(run, inputs):
+    edit_rows(inputs / "decisions.jsonl", "key", "^_^", derived_from=["amenorira"])
+
+    code, text = run("remove-source", "amenorira")
+
+    assert code == 0
+    # The description of cat_ears; a synonym and the description of watercolor; the name and both
+    # categories of ^_^; the name and both categories of glassy.
+    assert "消失的內容：9 項" in text
+    assert "消失的詞彙：1 筆" in text
+    assert "失去分類的詞彙：1 筆" in text
+    assert "由它衍生、仍會保留的來源：wangjue520" in text
+    assert "回答「是」" in text
+
+
+def test_preview_changes_nothing(run, inputs, out):
+    run("rebuild")
+    before = contents(inputs), contents(out)
+
+    assert run("remove-source", "amenorira")[0] == 0
+
+    assert (contents(inputs), contents(out)) == before
+
+
+def test_applied_removal(run, inputs, cache, out):
+    run("rebuild")
+
+    assert run("remove-source", "amenorira", "--apply")[0] == 0
+
+    data = load(out)
+    assert list(data.entries) == ["ek-000001", "ek-000002", "ek-000003"]
+    assert data.retired == {"ek-000004", "ek-000005"}
+    assert "amenorira" not in data.sources
+    assert b"amenorira" not in b"".join(content for path, content in contents(out).items() if path != "sources.json")
+    assert [row["status"] for row in rows_in(inputs / "selection.jsonl") if row["id"] == "ek-000005"] == ["retired"]
+    # Not even the files of the removed source are needed any more.
+    (cache / "amenorira-general.csv").unlink()
+    code, text = run("rebuild")
+    assert code == 0 and "新增 0 筆、變更 0 筆、移除 0 筆" in text
+    assert run("remove-source", "amenorira")[0] == 1
+
+
+def test_applied_removal_waits_for_decisions(run, inputs, out):
+    run("rebuild")
+    before = contents(out)
+    edit_rows(inputs / "decisions.jsonl", "key", "^_^", derived_from=["amenorira"])
+
+    code, text = run("remove-source", "amenorira", "--apply")
+
+    assert code == 0 and "資料集尚未更新" in text and "review --kind category" in text
+    assert contents(out) == before
+    [item] = json.loads(run("review", "--json")[1])["items"]
+    assert (item["kind"], item["id"]) == ("category", "ek-000003")
+
+
+def test_failed_removal_restores_inputs(run, inputs, out):
+    out.parent.write_text("a file in the place of the folder", encoding="utf-8")
+    before = contents(inputs)
+
+    code, text = run("remove-source", "amenorira", "--apply")
+
+    assert code == 1 and "沒有變更" in text
+    assert contents(inputs) == before
+
+
+def test_removing_the_wiki_source_removes_its_local_file(run, out, tmp_path):
+    assert run("fetch")[0] == 0
+    wiki = tmp_path / ".local" / "wiki.jsonl"
+    assert "invented wiki text" in wiki.read_text(encoding="utf-8")
+
+    assert run("remove-source", "danbooru-wiki", "--apply")[0] == 0
+
+    assert not wiki.exists()
+    assert run("fetch")[0] == 0
+    assert load(out, wiki).entries["ek-000003"]["descriptions"]["en"] is None
+
+
+def test_failed_download_keeps_dataset(run, cache, out):
+    run("rebuild")
+    before = contents(out)
+    good = (cache / "boorutan.csv").read_bytes()
+    (cache / "boorutan.csv").write_text("damaged", encoding="utf-8")
+
+    def unreachable(url):
+        raise URLError("unreachable")
+
+    code, text = run("fetch", download=unreachable)
+    assert code == 1
+    assert "boorutan" in text and "沒有變更" in text and "重試" in text
+    assert contents(out) == before
+
+    assert run("fetch", download=lambda url: good)[0] == 0
+    assert (cache / "boorutan.csv").read_bytes() == good
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        [],
+        ["publish"],
+        ["remove-source"],
+        ["correct", "ek-000001", "names"],
+        ["review", "--kind", "other"],
+        ["confirm", "ek-000001"],
+        ["confirm", "--by", "ai"],
+        ["confirm", "--by", "ai", "--file", "x", "--usage-counts"],
+    ],
+    ids=" ".join,
+)
+def test_incomplete_command_shows_usage(run, argv):
+    code, text = run(*argv)
+    assert code == 2 and text.startswith("用法：")
+
+
+def test_command_starts_outside_the_test_setup():
+    environment = {name: content for name, content in os.environ.items() if name != "PYTHONPATH"}
+    result = subprocess.run(
+        [sys.executable, "-m", "pipeline.maintain"],
+        cwd=Path(__file__).parents[1], env={**environment, "PYTHONUTF8": "1"}, capture_output=True, encoding="utf-8",
+    )
+    assert result.returncode == 2 and result.stdout.startswith("用法：")
