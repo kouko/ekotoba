@@ -1,6 +1,6 @@
 # Shared visual vocabulary dataset with zh/ja/en lookup — plan
-intent: 2026-12-23-visual-vocabulary-dataset@2673af7
-spec: docs/loom/2026-12-23-visual-vocabulary-dataset/spec.md@b7f8194
+intent: 2026-12-23-visual-vocabulary-dataset@5651728
+spec: docs/loom/2026-12-23-visual-vocabulary-dataset/spec.md@ac9076c
 charter: 1.1
 
 ## Task DAG
