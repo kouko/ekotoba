@@ -133,7 +133,8 @@ uv run python -m pipeline.maintain confirm jitome --by user
 
 新出現的標籤不會自動收錄，要先由 agent 依 `inputs/judging-guide.md` 判斷，
 再用 `pipeline/selection.py` 的 `record` 儲存。
-Wikidata 和 Wikipedia 的內容直接存放在 `inputs/`，不由 `fetch` 更新。
+Wikidata 和 Wikipedia 的內容直接存放在 `inputs/`，不由 `fetch` 更新；
+要更新時，由 agent 呼叫 `pipeline/sources.py` 的 `fetch_wikidata` 和 `fetch_wikipedia`。
 
 ### 移除來源
 

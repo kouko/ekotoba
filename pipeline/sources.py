@@ -159,7 +159,11 @@ def read_wiki(inputs, cache):
 
 
 def fetch_wikidata(items, path, download=download, pause=time.sleep):
-    """Replace the Wikidata extract `path` with `items`; return those that do not exist."""
+    """Replace the Wikidata extract `path` with `items`; return those that do not exist.
+
+    No command calls this or `fetch_wikipedia`. They are the only way to renew the stored extracts.
+    API: https://www.wikidata.org/w/api.php?action=help&modules=wbgetentities
+    """
     languages = "|".join(code for codes in LABEL_CODES.values() for code in codes)
     parameters = {"action": "wbgetentities", "props": "info|labels|aliases", "languages": languages}
     rows, missing = {}, []
@@ -179,6 +183,10 @@ def fetch_wikipedia(titles, path, download=download, pause=time.sleep):
 
     `titles` are pairs of language and title. A redirect is followed, and the
     row holds the title of the article itself. Return the pairs without an article.
+    API: https://www.mediawiki.org/wiki/API:Query, with these values of "prop":
+    https://www.mediawiki.org/wiki/Extension:TextExtracts
+    https://www.mediawiki.org/wiki/API:Revisions
+    https://www.mediawiki.org/wiki/API:Info
     """
     parameters = {
         "action": "query", "prop": "extracts|revisions|info", "redirects": 1, "exintro": 1, "explaintext": 1,
@@ -419,7 +427,10 @@ def _batches(names):
 
 
 def _ask(host, parameters, download, pause):
-    """Return the answer of the API at `host`, waiting longer each time it refuses."""
+    """Return the answer of the API at `host`, waiting longer each time it refuses.
+
+    One request at a time, as https://www.mediawiki.org/wiki/API:Etiquette asks.
+    """
     url = f"https://{host}/w/api.php?" + urlencode({**parameters, "format": "json", "formatversion": 2})
     for wait in WAITS:
         try:

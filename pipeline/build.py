@@ -137,6 +137,7 @@ CORRECTION_SOURCE = "ekotoba"
 STYLE_CATEGORY = ("visual-basics", "style")
 
 # Script and character variants only; the "p" configurations also replace words.
+# Configurations: https://github.com/BYVoid/OpenCC
 _to_traditional = OpenCC("s2tw").convert
 _to_simplified = OpenCC("tw2s").convert
 
