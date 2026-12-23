@@ -138,7 +138,11 @@ def _parse(argv):
     add_command("show", _show).add_argument("query", type=_query)
     add_command("sources", _sources)
     add_command("check", _check).add_argument("query", type=_query)
-    arguments = parser.parse_args(argv)
+    # Every option starts with two hyphens. A leading space, which normalise()
+    # removes, keeps argparse from taking a tag such as -_- for an option.
+    arguments = parser.parse_args(
+        [f" {word}" if word.startswith("-") and not word.startswith("--") else word for word in argv]
+    )
     if arguments.command == "search":
         # Split after normalising, so film_grain and "film grain" are the same query.
         arguments.words = normalise(" ".join(arguments.words)).split()

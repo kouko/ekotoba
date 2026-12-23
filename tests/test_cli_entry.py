@@ -234,6 +234,17 @@ def test_held_tag_is_not_answered_from_an_alias(run, dataset):
     assert run("check", "wet_clothes", root=dataset) == (1, NOT_COLLECTED + "。等待排除審查\n")
 
 
+@pytest.mark.parametrize("words", [["-_-"], ["--", "-_-"], ["-_-", "--json"], ["--json", "-_-"]])
+def test_tag_starting_with_a_hyphen(run, dataset, words):
+    edit_entry(dataset, FACE, "ek-000001", anime_tag=value("-_-", "tagcomplete"))
+
+    for command in ("check", "show", "search"):
+        code, output = run(command, *words, root=dataset)
+        assert code == 0
+        assert output.startswith("{") == ("--json" in words)
+    assert run("search", "-_-", "--domain", "visual-basics", "--all", root=dataset)[0] == 0
+
+
 def test_search_omits_excluded_and_held_tags(run):
     assert run("check", "inseki")[1].startswith("已排除")
     assert run("search", "inse")[0] == 1
@@ -247,7 +258,8 @@ def test_search_omits_excluded_and_held_tags(run):
 @pytest.mark.parametrize(
     "argv",
     [["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
-     ["check", "jitome", "--all"], ["sources", "extra"]],
+     ["check", "jitome", "--all"], ["sources", "extra"], ["sources", "-_-"],
+     ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
 def test_incomplete_command(run, tmp_path, argv):
     # The dataset is missing, so reading it would give another message.
