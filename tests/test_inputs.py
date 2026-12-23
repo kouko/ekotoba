@@ -1,0 +1,287 @@
+"""The committed inputs themselves: categories, exclusion rules, judging guide and decisions.
+
+The candidates are written here, so no downloaded snapshot is needed. Only the
+test that compares the decisions with the real candidates needs the snapshots.
+"""
+
+import json
+import re
+import shutil
+
+import pytest
+
+from ekotoba.dataset import normalise
+from pipeline.build import build
+from pipeline.selection import THRESHOLD, record
+from pipeline.sources import SourceError, read_claims
+from test_selection import (  # noqa: F401 (root is a fixture)
+    INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
+)
+
+MAIN_CATEGORIES = [
+    "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
+    "light-colour", "style", "symbols",
+]
+PLACED = {  # the examples of the spec for words that combine two parts
+    "torn_shorts": "clothing/bottoms-dresses",
+    "grey_shirt": "clothing/tops",
+    "blonde_hair": "hair/colour",
+    "muscular_female": "body/build",
+    "holding_sword": "pose/holding",
+    "lifting_person": "pose/interaction",
+    "cat_ears": "body/non-human",
+    "nurse": "subject/occupation",
+    "lens_flare": "light-colour/effects",
+    "film_grain": "style/effects",
+}
+EXPLICIT = {
+    "sex": "pose/sexual-acts",
+    "cum": "body/sexual-fluids",
+    "dildo": "objects/sex-toys",
+    "nipples": "body/parts",
+    "completely_nude": "clothing/wearing-state",
+}
+MINORS_REASON = "把未成年人性化的標籤"
+MAPPED_TAGS = """
+3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
+bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage
+colored_pencil_(medium) crayon_(medium) cyberpunk depth_of_field dithering embroidery film_grain glitch
+gouache_(medium) graffiti greyscale halftone hatching_(texture) isometric latte_art_(medium) lens_flare lineart
+marker_(medium) mixed_media monochrome motion_blur nihonga oil_painting_(medium) origami painting_(medium)
+paper_cutout_(medium) papercraft_(medium) pastel_(medium) pastel_colors photo_(medium) photorealistic pixel_art
+print_(medium) screentones sepia silhouette sketch stained_glass steampunk sunbeam vignetting watercolor_(medium)
+""".split()  # candidates by their use alone, so not style terms, that a mapping gives names and descriptions
+WRONG_SENSES = {  # tag or term -> the item and article that its name leads to, but that mean something else
+    "brush_stroke": ("Q4979739", "Brushstroke"),  # one painting of that name
+    "butterfly_lighting": ("Q5002923", "Butterfly (lighting)"),  # a frame that holds cloth in front of a lamp
+    "dunhuang_style": ("Q43286", "Mogao Caves"),  # the place
+    "halation": ("Q4774373", "Anti-halation backing"),  # the film layer that prevents it
+    "spot_color": ("Q1751288", "Spot color"),  # a printing ink
+    "synthwave": ("Q19938910", "Synthwave"),  # the music
+}
+
+
+def categories():
+    [domain] = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
+    return domain["categories"]
+
+
+def tag(name):
+    return (name, 0, 5000, "", "", "", "")
+
+
+def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
+    ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
+
+    assert [category["id"] for category in categories()] == MAIN_CATEGORIES
+    assert len(ids) == len(set(ids))
+    for category in categories():
+        for subcategory in category["subcategories"]:
+            assert re.fullmatch(rf"{category['id']}/[a-z]+(-[a-z]+)*", subcategory["id"])
+
+
+def test_guide_names_only_existing_categories():
+    ids = {subcategory["id"] for category in categories() for subcategory in category["subcategories"]}
+    guide = (INPUTS / "judging-guide.md").read_text(encoding="utf-8")
+    named = set(re.findall(rf"[`\"]((?:{'|'.join(MAIN_CATEGORIES)})/[^`\"]*)[`\"]", guide))
+
+    assert "clothing/wearing-state" in named
+    assert named <= ids
+
+
+def test_trial_tags_have_a_valid_category(root):  # noqa: F811
+    write_sources(root, [tag(name) for name in PLACED])
+
+    counts = save(root, *(select(name, place, derived_from=["tagcomplete"]) for name, place in PLACED.items()))
+
+    assert counts["verdicts"] == {"select": len(PLACED)}
+
+
+def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
+    minors = ["kodomo_doushi", "loli", "mesugaki", "shortstack", "shota", "training_bra"]
+    write_sources(root, [tag(name) for name in minors])
+
+    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(
+        minors, {"result": "exclude", "reason": MINORS_REASON}
+    )
+    excluded = {row["tag"]: row["reason"] for row in stored("exclusions")}
+    for name in [*minors, "child_on_child", "bitch_brat", "short_stack"]:
+        assert excluded[name] == MINORS_REASON, name
+
+
+@pytest.mark.parametrize(
+    "texts",
+    [
+        ("children", "", "", ""), ("", "兒童", "", ""), ("", "", "儿童", ""), ("", "", "", "作品中的未成年角色。"),
+        ("", "", "女子高生", ""), ("", "", "子供", ""),
+    ],
+    ids=["english-alias", "traditional-name", "simplified-synonym", "description", "japanese-kanji", "japanese-word"],
+)
+def test_word_for_minors_is_shown_to_the_judge(root, texts):  # noqa: F811
+    write_sources(root, [("some_thing", 0, 5000, *texts)])
+
+    assert listed(root)["some_thing"]["rule"]["result"] == "check"
+
+
+def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
+    names = ["condom", "gothic_lolita", "kidney", "lollipop", "minority", "nipples", "sex"]
+    write_sources(root, [tag(name) for name in names])
+
+    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(names)
+
+
+def copy_style_inputs(root):  # noqa: F811
+    for name in ("style-terms", "mappings", "wikidata", "wikipedia"):
+        shutil.copy(INPUTS / f"{name}.jsonl", root / "inputs")
+
+
+def test_style_terms_are_candidates(root):  # noqa: F811
+    terms = read_rows(INPUTS / "style-terms.jsonl")
+    copy_style_inputs(root)
+    write_sources(root, [(row["key"], 0, THRESHOLD - 1, "", "", "", "") for row in terms if "anime_tag" in row])
+
+    candidates = listed(root)
+
+    assert candidates.keys() == {row["key"] for row in terms}
+    assert [key for key, row in candidates.items() if row["rule"] and row["rule"]["result"] == "exclude"] == []
+    assert candidates["impasto"]["count"] < THRESHOLD
+    assert {"value": "濕壁畫", "source": "wikidata"} in candidates["fresco"]["names"]["zh"]
+    assert {"low-key_lighting", "shan_shui", "surrealism", "chiaroscuro", "craquelure"} <= candidates.keys()
+
+
+def test_mappings_belong_to_style_terms_or_known_tags():
+    terms = {row["key"] for row in read_rows(INPUTS / "style-terms.jsonl")}
+    keys = [row["key"] for row in read_rows(INPUTS / "mappings.jsonl")]
+
+    assert len(keys) == len(set(keys))
+    assert not terms & set(MAPPED_TAGS)
+    assert set(keys) - terms == set(MAPPED_TAGS)
+
+
+def test_every_article_has_its_url_and_revision():
+    articles = read_rows(INPUTS / "wikipedia.jsonl")
+
+    assert {row["language"] for row in articles} == {"zh", "ja", "en"}
+    for row in articles:
+        assert row["article_url"].startswith(f"https://{row['language']}.wikipedia.org/wiki/")
+        assert type(row["revision"]) is int and row["revision"] > 0
+        assert row["text"].strip()
+
+
+@pytest.mark.parametrize("missing", ["article_url", "revision"])
+def test_article_without_url_or_revision_is_rejected(missing, root):  # noqa: F811
+    article = {"language": "en", "title": "Fresco", "article_url": "https://en.wikipedia.org/wiki/Fresco", "revision": 1}
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "fresco", "wikipedia": {"en": "Fresco"}})
+    write_rows(root / "inputs" / "wikipedia.jsonl", {**article, "text": "A mural technique.", missing: None})
+
+    with pytest.raises(SourceError, match=f"en article 'Fresco' has no {missing}"):
+        listed(root)
+
+
+def test_article_with_the_wrong_sense_is_not_mapped():
+    mappings = {row["key"]: row for row in read_rows(INPUTS / "mappings.jsonl")}
+    items = [row["wikidata"] for row in mappings.values() if "wikidata" in row]
+
+    assert "wikidata" in mappings["halation"], "the right item of a term with a wrong one is still used"
+    assert len(items) == len(set(items)), "one item cannot be the exact sense of two terms"
+    for key, (item, article) in WRONG_SENSES.items():
+        mapping = mappings.get(key, {})
+        assert mapping.get("wikidata") != item
+        assert mapping.get("wikipedia", {}).get("en") != article
+
+
+def stored(name):
+    return read_rows(INPUTS / f"{name}.jsonl")
+
+
+def selected_keys():
+    return {row["key"] for row in stored("selection") if row["status"] == "selected"}
+
+
+def test_every_selected_id_has_a_category():
+    places = {category["id"]: {row["id"] for row in category["subcategories"]} for category in categories()}
+    selected = [row for row in stored("selection") if row["status"] == "selected"]
+    decisions = {row["key"]: row for row in stored("decisions")}
+
+    assert selected and len({row["id"] for row in selected}) == len(selected)
+    assert all(re.fullmatch(r"ek-\d{6}", row["id"]) for row in selected)
+    assert decisions.keys() == {row["key"] for row in selected}
+    for row in decisions.values():
+        assert row["subcategory"] in places[row["category"]], row["key"]
+        assert row["origin"] == "ai"
+
+
+def test_unplaced_tag_goes_to_review():
+    review = {row["key"]: row for row in stored("selection") if row["status"] == "review"}
+
+    # A material, a trace on a thing and a country have no subcategory.
+    assert {"glass", "stain", "japan"} <= review.keys()
+    assert all(row["id"] is None and row["reason"] for row in review.values())
+    assert not review.keys() & {row["key"] for row in stored("decisions")}
+
+
+@pytest.fixture(scope="module")
+def cache():
+    folder = INPUTS.parent / ".cache"
+    register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
+    if not all((folder / file["path"]).exists() for files in register["snapshots"].values() for file in files):
+        pytest.skip("snapshots not fetched")
+    return folder
+
+
+def test_every_candidate_has_one_decision(cache, tmp_path):
+    inputs = shutil.copytree(INPUTS, tmp_path / "inputs")
+
+    # Without new verdicts the stored decisions must settle every candidate, and stay as they are.
+    assert record(inputs, cache, [], partial=True)["undecided"] == []
+
+    for name in ("selection", "decisions", "exclusions", "held"):
+        assert (inputs / f"{name}.jsonl").read_bytes() == (INPUTS / f"{name}.jsonl").read_bytes()
+
+
+def test_explicit_tags_have_their_subcategory():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in EXPLICIT} == EXPLICIT
+
+
+def test_adult_tag_is_selected():
+    assert {"nipples", "completely_nude", "gag", "panties"} <= selected_keys()
+
+
+def test_blocked_tag_is_not_selected():
+    held, excluded = ({normalise(row["tag"]) for row in stored(name)} for name in ("held", "exclusions"))
+
+    assert not held & excluded
+    assert not (held | excluded) & {normalise(key) for key in selected_keys()}
+
+
+def test_the_five_style_groups_are_filled():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert places["watercolor_(medium)"] == "style/medium"
+    assert places["impasto"] == "style/brushwork"
+    assert places["cel_shading"] == "style/colouring"
+    assert places["retro_artstyle"] == "style/period"
+    assert places["film_grain"] == "style/effects"
+
+
+def test_style_terms_below_the_threshold_are_kept():
+    assert {row["key"] for row in stored("style-terms")} <= selected_keys()
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    folder = shutil.copytree(INPUTS, tmp_path / "inputs")
+    (folder / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
+    return folder
+
+
+def test_every_filled_core_field_is_confirmed(inputs, cache, tmp_path):
+    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    assert result.unconfirmed_core == []
+    [watercolor] = [
+        entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
+    ]
+    assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}

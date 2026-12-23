@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "files": {
+    "catalogue.json": "88fd60dd14b13b057b07f459e3fb659ef4e884bb76f36829d2e734608ad6f5e4",
+    "descriptions/wikipedia.jsonl": "b6fc9376c899fbe655183782f9fa90df90fcb30e8b824847b2265f34dedfa3b6",
+    "excluded.jsonl": "2c1370f0967201f99b25ab0becef7ba17a1f9620d3256c1377432ac2935916a0",
+    "held.jsonl": "2e1bbc849a317abd5246ed5865faaf7bd5fd5bfe64144285613fa0ecfeb5a66d",
+    "retired.jsonl": "1bcd4922002986647c949d6b9e105d6ef0543126d11c19a19406db5104172279",
+    "sources.json": "261196d9e8186cd048097d6f222173b369d72d119741151b9b53a776e63414a4",
+    "storyboard/references.jsonl": "ad00a29262a2d28d2af1c2efdbae11a7abc6987c9db065281b2d4ae232b4b6b2",
+    "visual-basics/face.jsonl": "ca850b30d7d271fb6ac403b0487607ff3e338ccd1616035f3cf5720154dd7695",
+    "visual-basics/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visual-basics/style.jsonl": "dbaeda8c70c4cbc892c00d8acdee176692ce6e22744ece9c68d2085e2978e081"
+  }
+}

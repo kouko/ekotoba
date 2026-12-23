@@ -1,0 +1,9 @@
+{
+  "name": "ekotoba",
+  "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks.",
+  "author": {
+    "name": "kouko"
+  },
+  "repository": "https://github.com/kouko/ekotoba",
+  "keywords": ["danbooru", "image-prompt", "vocabulary", "zh", "ja"]
+}

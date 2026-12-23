@@ -1,0 +1,462 @@
+"""Fetch the pinned source files and read them as claims for `pipeline.build`.
+
+inputs/sources.json is the register that `pipeline.build` describes, with one
+more part: {"snapshots": {source id: [{"path", "url", "sha256"}]}}. "path" is
+relative to the cache folder and "url" names the pinned version. The files of a
+source are listed in the order in which its reader takes them.
+
+Downloaded files hold adult rows, so the cache stays out of Git. Nothing here
+decides which tags are adult: the claims cover every general and meta tag.
+
+The committed extracts and their reviewed mapping also belong to the inputs
+folder. All three must exist, and may be empty:
+
+wikidata.jsonl    {"item", "revision", "names": {language: text},
+                  "synonyms": {language: [text]}}
+wikipedia.jsonl   {"language", "title", "article_url", "revision", "text"}
+mappings.jsonl    {"key"} and optionally "wikidata": item and
+                  "wikipedia": {language: title}. Only a mapped row becomes a
+                  claim. "wikidata" is for style and texture terms only
+
+The local wiki file holds English text of the Danbooru wiki, which has no reuse
+licence. It is private to this machine and never becomes a claim. It covers
+tags of every kind, adult ones too; the lookup joins only the rows of tags that
+are in the dataset. Sentences that name a term or key of an "exclude" rule, or
+its plural with "s", are left out of the file, because a search for that word
+would list the entry.
+"""
+
+import csv
+import fcntl
+import hashlib
+import io
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+from contextlib import contextmanager
+from http.client import HTTPException
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from ekotoba.dataset import LANGUAGES, normalise
+from pipeline.files import read_rows
+from pipeline.rules import finder, read_rules
+
+COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
+WIKI_SOURCE = "danbooru-wiki"
+GENERAL, META = "0", "5"  # Danbooru's category numbers
+
+BATCH = 10  # items or titles per request
+PAUSE = 5  # seconds after each request
+WAITS = (30, 60, 120, 240)  # seconds after each refusal in a row; then give up
+
+# Wikidata keeps names per script; the first one present becomes the name.
+LABEL_CODES = {"zh": ("zh-hant", "zh-tw", "zh", "zh-hans", "zh-cn"), "ja": ("ja",), "en": ("en", "mul")}
+
+
+class SourceError(Exception):
+    """A source cannot be fetched, or its file is missing or not the pinned one."""
+
+
+def download(url):
+    """Return the content at `url`."""
+    with urlopen(Request(url, headers={"User-Agent": "ekotoba-fetch/1"}), timeout=60) as response:
+        return response.read()
+
+
+@contextmanager
+def locked(inputs):
+    """Let one command at a time work on the inputs folder; another one says so and waits.
+
+    The lock is on the folder itself, so there is no lock file, and the system
+    releases it when the process ends in any way.
+    """
+    folder = os.open(inputs, os.O_RDONLY)
+    try:
+        try:
+            fcntl.flock(folder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("另一個維護指令正在執行，等它完成後會自動繼續", file=sys.stderr, flush=True)
+            fcntl.flock(folder, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(folder)
+
+
+def fetch(inputs, cache, download=download):
+    """Download the pinned files that `cache` lacks or holds in another version.
+
+    A file is replaced only by content with the pinned checksum.
+    """
+    for source, files in read_register(inputs)["snapshots"].items():
+        for file in files:
+            path = Path(cache, file["path"])
+            if path.exists() and _sha256(path.read_bytes()) == file["sha256"]:
+                continue
+            try:
+                content = download(file["url"])
+            except (OSError, HTTPException) as error:
+                raise SourceError(f"{source}: cannot download {file['url']}: {error}") from error
+            if _sha256(content) != file["sha256"]:
+                raise SourceError(f"{source}: {file['url']} does not have the pinned checksum")
+            _write(path, content)
+
+
+def read_claims(inputs, cache):
+    """Return the claims of every source with snapshots or an extract, after checking its files.
+
+    A removed source has none, so nothing that is decided from claims can use it.
+    Where a file repeats a key, the first row counts. An alias that is a tag
+    itself, or that an earlier row has, is left out.
+    """
+    register = read_register(inputs)
+    claims = []
+    for source, read in READERS.items():
+        if source in register["snapshots"]:
+            texts = [content.decode("utf-8-sig") for content in _verified(register, source, cache)]
+            claims += _named(source, read(*texts))
+    mappings = _read_input(inputs, "mappings.jsonl")
+    for source, read in EXTRACT_READERS.items():
+        if source not in register.get("removed", []):
+            claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
+    return claims
+
+
+def write_local_wiki(inputs, cache, path):
+    """Write the rows of `read_wiki` to `path`, without the sentences that the "exclude" rules keep out."""
+    content = read_rules(inputs)
+    excluding = [rule for rule in content["rules"] if rule["result"] == "exclude"]
+    terms = [term for rule in excluding for term in rule["terms"] + rule.get("keys", [])]
+    is_excluded = finder(content, terms + [f"{term}s" for term in terms])
+    rows = [{**row, "value": _without_sentences(row["value"], is_excluded)} for row in read_wiki(inputs, cache)]
+    _write_rows(path, [row for row in rows if row["value"]])
+
+
+def read_wiki(inputs, cache):
+    """Return a row with the English text of each page of the pinned Danbooru wiki copy, sorted by tag.
+
+    There are none once that source was removed.
+    """
+    register = read_register(inputs)
+    if WIKI_SOURCE not in register["snapshots"]:
+        return []
+    _verified(register, WIKI_SOURCE, cache)
+    [file] = register["snapshots"][WIKI_SOURCE]
+    # "immutable" opens the file, which is in WAL mode, without writing next to it.
+    database = sqlite3.connect(Path(cache, file["path"]).resolve().as_uri() + "?immutable=1", uri=True)
+    try:
+        pages = database.execute("SELECT name, body_raw FROM tags ORDER BY name").fetchall()
+    finally:
+        database.close()
+    facts = {"source": WIKI_SOURCE, "origin": "source", "confirmed_by": None}
+    texts = ((tag, _plain_text(body or "")) for tag, body in pages)
+    return [{"tag": tag, "value": text, **facts} for tag, text in texts if text]
+
+
+def fetch_wikidata(items, path, download=download, pause=time.sleep):
+    """Replace the Wikidata extract `path` with `items`; return those that do not exist.
+
+    No command calls this or `fetch_wikipedia`. They are the only way to renew the stored extracts.
+    API: https://www.wikidata.org/w/api.php?action=help&modules=wbgetentities
+    """
+    languages = "|".join(code for codes in LABEL_CODES.values() for code in codes)
+    parameters = {"action": "wbgetentities", "props": "info|labels|aliases", "languages": languages}
+    rows, missing = {}, []
+    for batch in _batches(items):
+        answer = _ask("www.wikidata.org", {**parameters, "ids": "|".join(batch)}, download, pause)
+        for entity in answer["entities"].values():
+            if "missing" in entity:
+                missing.append(entity["id"])
+            else:
+                rows[entity["id"]] = _wikidata_row(entity)
+    _write_rows(path, [rows[item] for item in sorted(rows)])
+    return sorted(missing)
+
+
+def fetch_wikipedia(titles, path, download=download, pause=time.sleep):
+    """Replace the Wikipedia extract `path` with the introductions of the articles.
+
+    `titles` are pairs of language and title. A redirect is followed, and the
+    row holds the title of the article itself. Return the pairs without an article.
+    API: https://www.mediawiki.org/wiki/API:Query, with these values of "prop":
+    https://www.mediawiki.org/wiki/Extension:TextExtracts
+    https://www.mediawiki.org/wiki/API:Revisions
+    https://www.mediawiki.org/wiki/API:Info
+    """
+    parameters = {
+        "action": "query", "prop": "extracts|revisions|info", "redirects": 1, "exintro": 1, "explaintext": 1,
+        "exlimit": "max", "rvprop": "ids", "inprop": "url",
+    }
+    rows, missing = {}, []
+    for language in LANGUAGES:
+        for batch in _batches(title for code, title in titles if code == language):
+            answer = _ask(f"{language}.wikipedia.org", {**parameters, "titles": "|".join(batch)}, download, pause)
+            for page in answer["query"]["pages"]:
+                text = page.get("extract", "").strip()
+                if not text:
+                    missing.append((language, page["title"]))
+                    continue
+                rows[language, page["title"]] = {
+                    "language": language,
+                    "title": page["title"],
+                    "article_url": page["canonicalurl"],
+                    "revision": page["revisions"][0]["revid"],
+                    "text": text,
+                }
+    _write_rows(path, [rows[key] for key in sorted(rows)])
+    return sorted(missing)
+
+
+# Files
+
+
+def read_register(inputs):
+    """Return the register, without the snapshots of removed sources."""
+    register = json.loads(Path(inputs, "sources.json").read_text(encoding="utf-8"))
+    removed = register.get("removed", [])
+    snapshots = {source: files for source, files in register["snapshots"].items() if source not in removed}
+    return {**register, "snapshots": snapshots}
+
+
+def _sha256(content):
+    return hashlib.sha256(content).hexdigest()
+
+
+def _verified(register, source, cache):
+    """Return the content of each file of `source`."""
+    contents = []
+    for file in register["snapshots"][source]:
+        path = Path(cache, file["path"])
+        if not path.exists():
+            raise SourceError(f"{source}: {path} is missing; fetch the sources first")
+        contents.append(path.read_bytes())
+        if _sha256(contents[-1]) != file["sha256"]:
+            raise SourceError(f"{source}: {path} does not have the pinned checksum")
+    return contents
+
+
+def _read_input(inputs, name):
+    path = Path(inputs, name)
+    if not path.exists():
+        raise SourceError(f"{path} is missing")
+    return read_rows(path)
+
+
+def _write_rows(path, rows):
+    _write(Path(path), "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode("utf-8"))
+
+
+def _write(path, content):
+    """Put `content` at `path` in one step, so a stopped run leaves no half file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_name(path.name + ".part")
+    part.write_bytes(content)
+    part.replace(path)
+
+
+# Readers: each takes the texts of its files and yields (key, field, language, value, further facts)
+
+
+def _named(source, facts):
+    return [
+        {"key": key, "field": field, "language": language, "value": value, "source": source, **further}
+        for key, field, language, value, *rest in facts
+        for further in [rest[0] if rest else {}]
+        if value is not None and str(value).strip()
+    ]
+
+
+def _rows(*texts):
+    """Yield the CSV rows of the texts, the first one of each key only."""
+    seen = set()
+    for text in texts:
+        for row in csv.reader(io.StringIO(text, newline="")):
+            key = normalise(row[0])
+            if key not in seen:
+                seen.add(key)
+                yield row
+
+
+def _table(*texts):
+    """Yield the rows of texts with a header row as {column: value}."""
+    for text in texts:
+        header, _, body = text.partition("\n")
+        [columns] = csv.reader([header])
+        for row in _rows(body):
+            yield dict(zip(columns, row, strict=True))
+
+
+def _read_tagcomplete(text):
+    rows = list(_rows(text))
+    taken = {normalise(tag) for tag, *_ in rows}
+    for tag, category, count, aliases in rows:
+        if category not in (GENERAL, META):
+            continue
+        yield tag, "anime_tag", None, tag
+        yield tag, "names", "en", tag
+        yield tag, "usage_count", None, int(count)
+        for alias in aliases.split(","):
+            if normalise(alias) not in taken:
+                taken.add(normalise(alias))
+                yield tag, "tag_aliases", None, alias
+
+
+def _read_wangjue520(text):
+    for row in _table(text):
+        if row["分类"] in ("通用", "元标签"):
+            yield row["标签"], "names", "zh", row["中文名"]
+            for synonym in row["中文同义词"].split("|"):
+                yield row["标签"], "synonyms", "zh", synonym
+            yield row["标签"], "descriptions", "zh", row["说明"]
+
+
+def _read_amenorira(*texts):
+    for row in _table(*texts):
+        yield row["tag"], "names", "zh", row["zh"]
+        yield row["tag"], "descriptions", "zh", row["notes"]
+
+
+def _read_boorutan(text):
+    for tag, name in _rows(text):
+        yield tag, "names", "ja", name
+
+
+def _read_tagdb_updater(*texts):
+    for tag, _, _, _, name in _rows(*texts):
+        yield tag, "names", "ja", name
+
+
+READERS = {
+    "tagcomplete": _read_tagcomplete,
+    "wangjue520": _read_wangjue520,
+    "amenorira": _read_amenorira,
+    "boorutan": _read_boorutan,
+    "tagdb-updater": _read_tagdb_updater,
+}
+
+
+def _read_wikidata(mappings, rows):
+    items = {row["item"]: row for row in rows}
+    for mapping in mappings:
+        if "wikidata" not in mapping:
+            continue
+        row = _mapped(items, mapping, mapping["wikidata"])
+        further = {"revision": row["revision"]}
+        for language in LANGUAGES:
+            yield mapping["key"], "names", language, row["names"].get(language), further
+            for synonym in row["synonyms"].get(language, []):
+                yield mapping["key"], "synonyms", language, synonym, further
+
+
+def _read_wikipedia(mappings, rows):
+    articles = {(row["language"], row["title"]): row for row in rows}
+    for mapping in mappings:
+        for article in mapping.get("wikipedia", {}).items():
+            row = _mapped(articles, mapping, article)
+            for fact in ("article_url", "revision"):
+                if not row.get(fact):
+                    raise SourceError(f"{row['language']} article {row['title']!r} has no {fact}")
+            further = {"article_url": row["article_url"], "revision": row["revision"]}
+            yield mapping["key"], "descriptions", row["language"], row["text"], further
+
+
+def _mapped(rows, mapping, wanted):
+    if wanted not in rows:
+        raise SourceError(f"{mapping['key']} is mapped to {wanted}, which is not in the extract")
+    return rows[wanted]
+
+
+EXTRACT_READERS = {"wikidata": _read_wikidata, "wikipedia": _read_wikipedia}
+
+
+# Danbooru wiki markup
+
+_LINK = r"\[\[[^\]\n]*\]\]"
+# A heading starts the examples, related tags and references.
+_FIRST_HEADING = re.compile(r"^\s*h[1-6](?:#[\w-]+)?\..*", re.MULTILINE | re.DOTALL | re.IGNORECASE)
+_TABLE = re.compile(r"\[table\].*?(?:\[/table\]|\Z)", re.DOTALL | re.IGNORECASE)
+_ONLY_LINKS = re.compile(
+    rf"^[*\s]*(?:see also|related tags?)?[:\s]*(?:(?:{_LINK}\w*|!\w+ #\d+)(?:[\s,/.;&]|\b(?:and|or)\b)*)+$\n?",
+    re.MULTILINE | re.IGNORECASE,
+)
+_REPLACEMENTS = [
+    (re.compile(r"\[\[(?:[^\]|\n]*\|)?([^\]|\n]+)\]\]"), lambda match: match[1].replace("_", " ")),
+    (re.compile(r"\[\[([^\]|\n]+)\|\]\]"), lambda match: match[1].replace("_", " ")),
+    (re.compile(r"\{\{([^}\n]*)\}\}"), r"\1"),
+    (re.compile(r'"([^"\n]+)":(?:\[[^\]\n]*\]|(?:https?://|/|#)\S*[^\s.,;:!?)])'), r"\1"),
+    (re.compile(r"!\w+ #\d+"), ""),
+    (re.compile(r"\[/?(?:i|b|u|s|tn|br|quote|spoilers?|expand|nodtext|code)(?:=[^\]\n]*)?\]", re.IGNORECASE), ""),
+    (re.compile(r"</?[a-z]+>", re.IGNORECASE), ""),
+    (re.compile(r"[ \t]+$", re.MULTILINE), ""),
+    (re.compile(r"\n{3,}"), "\n\n"),
+]
+
+
+def _plain_text(body):
+    """Return the explanation at the start of a wiki page, without markup or lists of tags."""
+    text = _FIRST_HEADING.sub("", body.replace("\r\n", "\n"))
+    text = _ONLY_LINKS.sub("", _TABLE.sub("", text))
+    for pattern, replacement in _REPLACEMENTS:
+        text = pattern.sub(replacement, text)
+    return text.strip()
+
+
+# A sentence with the space after it. A small letter after the point, as in "e.g. this", continues it.
+_SENTENCE = re.compile(r""".+?(?:[.!?]["')\]]*\s+(?=[^a-z\s])|$)""")
+
+
+def _without_sentences(text, is_excluded):
+    lines = [
+        "".join(sentence for sentence in _SENTENCE.findall(line) if not is_excluded(sentence)).rstrip()
+        for line in text.split("\n")
+    ]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+# Wikidata and Wikipedia
+
+
+def _batches(names):
+    names = sorted(set(names))
+    return [names[start : start + BATCH] for start in range(0, len(names), BATCH)]
+
+
+def _ask(host, parameters, download, pause):
+    """Return the answer of the API at `host`, waiting longer each time it refuses.
+
+    One request at a time, as https://www.mediawiki.org/wiki/API:Etiquette asks.
+    """
+    url = f"https://{host}/w/api.php?" + urlencode({**parameters, "format": "json", "formatversion": 2})
+    for wait in WAITS:
+        try:
+            answer = json.loads(download(url))
+        except HTTPError as error:
+            if error.code != 429:
+                raise SourceError(f"{host}: {error}") from error
+            asked = error.headers.get("Retry-After", "")
+            pause(max(wait, int(asked) if asked.isdigit() else 0))
+            continue
+        except (OSError, HTTPException) as error:
+            raise SourceError(f"{host}: {error}") from error
+        if "error" in answer:
+            raise SourceError(f"{host}: {answer['error'].get('info')}")
+        pause(PAUSE)
+        return answer
+    raise SourceError(f"{host}: still refuses requests; try again later")
+
+
+def _wikidata_row(entity):
+    names, synonyms = {}, {}
+    for language, codes in LABEL_CODES.items():
+        found = [entity["labels"][code]["value"] for code in codes if code in entity["labels"]]
+        found += [alias["value"] for code in codes for alias in entity["aliases"].get(code, [])]
+        if found:
+            names[language], *others = dict.fromkeys(found)
+            if others:
+                synonyms[language] = others
+    return {"item": entity["id"], "revision": entity["lastrevid"], "names": names, "synonyms": synonyms}

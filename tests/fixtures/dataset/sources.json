@@ -1,0 +1,51 @@
+{
+  "boorutan": {
+    "name": "boorutan",
+    "url": "https://example.org/boorutan",
+    "licence": "MIT",
+    "version": "fixture-1",
+    "derived_from": []
+  },
+  "danbooru-wiki": {
+    "name": "danbooru-wiki",
+    "url": "https://example.org/danbooru-wiki",
+    "licence": "unstated; local use only",
+    "retrieved": "2026-12-23",
+    "derived_from": []
+  },
+  "ekotoba": {
+    "name": "ekotoba",
+    "url": null,
+    "licence": null,
+    "version": "1",
+    "derived_from": []
+  },
+  "tagcomplete": {
+    "name": "tagcomplete",
+    "url": "https://example.org/tagcomplete",
+    "licence": "MIT",
+    "version": "fixture-1",
+    "derived_from": []
+  },
+  "wangjue520": {
+    "name": "wangjue520",
+    "url": "https://example.org/wangjue520",
+    "licence": "MIT",
+    "version": "fixture-1",
+    "derived_from": []
+  },
+  "wikidata": {
+    "name": "wikidata",
+    "url": "https://example.org/wikidata",
+    "licence": "CC0-1.0",
+    "retrieved": "2026-12-23",
+    "derived_from": []
+  },
+  "wikipedia": {
+    "name": "wikipedia",
+    "url": "https://example.org/wikipedia",
+    "licence": "CC BY-SA 4.0",
+    "retrieved": "2026-12-23",
+    "derived_from": []
+  }
+}

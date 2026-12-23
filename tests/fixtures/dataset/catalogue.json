@@ -1,0 +1,81 @@
+{
+  "domains": [
+    {
+      "id": "visual-basics",
+      "name": {
+        "zh": "基礎視覺",
+        "en": "Visual basics"
+      },
+      "categories": [
+        {
+          "id": "face",
+          "name": {
+            "zh": "臉部與表情",
+            "en": "Face and expression"
+          },
+          "holds": "eyes, look, mouth, expression",
+          "file": "visual-basics/face.jsonl",
+          "subcategories": [
+            {
+              "id": "face/look",
+              "name": {
+                "zh": "眼神",
+                "en": "Look in the eyes"
+              }
+            },
+            {
+              "id": "face/expression",
+              "name": {
+                "zh": "表情與情緒",
+                "en": "Expression and emotion"
+              }
+            }
+          ]
+        },
+        {
+          "id": "style",
+          "name": {
+            "zh": "畫風與質感",
+            "en": "Style and texture"
+          },
+          "holds": "medium, brushwork, colouring, picture effects",
+          "file": "visual-basics/style.jsonl",
+          "subcategories": [
+            {
+              "id": "style/medium",
+              "name": {
+                "zh": "媒材",
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "style/colouring-method",
+              "name": {
+                "zh": "上色方式",
+                "en": "Colouring method"
+              }
+            },
+            {
+              "id": "style/picture-effects",
+              "name": {
+                "zh": "畫面效果",
+                "en": "Picture effects"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storyboard",
+      "name": {
+        "zh": "分鏡",
+        "en": "Storyboard"
+      },
+      "categories": []
+    }
+  ],
+  "description_files": [
+    "descriptions/wikipedia.jsonl"
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "description_files": [
+    "descriptions/amenorira.jsonl",
+    "descriptions/wikipedia.jsonl"
+  ],
+  "domains": [
+    {
+      "categories": [
+        {
+          "file": "visual-basics/body.jsonl",
+          "holds": "The body itself: build, skin, body parts, marks, and features people do not have. Hair and face have their own categories.",
+          "id": "body",
+          "name": {
+            "en": "Body features",
+            "zh": "身體特徵"
+          },
+          "serves": {
+            "image-prompt": "what a body looks like"
+          },
+          "subcategories": [
+            {
+              "holds": "size, weight, height and muscles; also drawn proportions, such as chibi",
+              "id": "body/build",
+              "name": {
+                "en": "Build",
+                "zh": "體型"
+              }
+            },
+            {
+              "holds": "scars, tattoos, moles, other markings, bruises, wounds, blood, dirt, bandages; on the face too",
+              "id": "body/marks",
+              "name": {
+                "en": "Marks and injuries",
+                "zh": "痕跡與傷"
+              }
+            },
+            {
+              "holds": "ears, tail, wings, horns, halo, fins, extra eyes or limbs; also their number, shape and colour",
+              "id": "body/non-human",
+              "name": {
+                "en": "Non-human features",
+                "zh": "非人特徵"
+              }
+            },
+            {
+              "holds": "an ordinary body part that is seen or bare; also a prosthesis",
+              "id": "body/parts",
+              "name": {
+                "en": "Body parts",
+                "zh": "身體部位"
+              }
+            },
+            {
+              "holds": "sexual fluids, on whatever they are",
+              "id": "body/sexual-fluids",
+              "name": {
+                "en": "Sexual fluids",
+                "zh": "性相關體液"
+              }
+            },
+            {
+              "id": "body/skin-fur",
+              "name": {
+                "en": "Skin and fur colour",
+                "zh": "膚色與毛色"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/clothing.jsonl",
+          "holds": "Everything worn, its details, pattern and fabric, and how it is worn or damaged. An object held in the hand belongs to pose or objects.",
+          "id": "clothing",
+          "name": {
+            "en": "Clothing and accessories",
+            "zh": "服裝與配件"
+          },
+          "serves": {
+            "image-prompt": "what someone wears"
+          },
+          "subcategories": [
+            {
+              "holds": "armour of the body; helmets belong to headwear",
+              "id": "clothing/armour",
+              "name": {
+                "en": "Armour",
+                "zh": "盔甲"
+              }
+            },
+            {
+              "id": "clothing/bottoms-dresses",
+              "name": {
+                "en": "Skirts, trousers and dresses",
+                "zh": "裙裝、褲裝與洋裝"
+              }
+            },
+            {
+              "holds": "sleeves, collars, straps, harnesses, belts, trims, cutouts, insignia",
+              "id": "clothing/details",
+              "name": {
+                "en": "Garment details",
+                "zh": "服裝細節"
+              }
+            },
+            {
+              "id": "clothing/footwear-hosiery",
+              "name": {
+                "en": "Footwear and hosiery",
+                "zh": "鞋襪"
+              }
+            },
+            {
+              "id": "clothing/glasses-masks",
+              "name": {
+                "en": "Glasses and masks",
+                "zh": "眼鏡與面具"
+              }
+            },
+            {
+              "holds": "hair ornaments, hairbands, and bows and ribbons in general",
+              "id": "clothing/hair-ornaments",
+              "name": {
+                "en": "Hair ornaments and bows",
+                "zh": "髮飾與蝴蝶結"
+              }
+            },
+            {
+              "holds": "hats, helmets, crowns, veils, hoods",
+              "id": "clothing/headwear",
+              "name": {
+                "en": "Hats and headwear",
+                "zh": "帽子與頭飾"
+              }
+            },
+            {
+              "holds": "rings, necklaces, earrings, bracelets, brooches, piercings",
+              "id": "clothing/jewellery",
+              "name": {
+                "en": "Jewellery",
+                "zh": "珠寶首飾"
+              }
+            },
+            {
+              "id": "clothing/neckwear-gloves",
+              "name": {
+                "en": "Neckwear and gloves",
+                "zh": "頸飾與手套"
+              }
+            },
+            {
+              "holds": "bodysuits, leotards, protective suits, costumes; not dresses, uniforms or swimwear",
+              "id": "clothing/outfits",
+              "name": {
+                "en": "Full-body outfits and costumes",
+                "zh": "全身套裝與扮裝"
+              }
+            },
+            {
+              "holds": "patterns, prints and materials that may be on any garment",
+              "id": "clothing/pattern-fabric",
+              "name": {
+                "en": "Pattern and fabric",
+                "zh": "花紋與布料"
+              }
+            },
+            {
+              "id": "clothing/swimwear",
+              "name": {
+                "en": "Swimwear",
+                "zh": "泳裝"
+              }
+            },
+            {
+              "holds": "shirts, sweaters, vests, jackets, coats, cloaks",
+              "id": "clothing/tops",
+              "name": {
+                "en": "Tops and outerwear",
+                "zh": "上衣與外套"
+              }
+            },
+            {
+              "holds": "dress of a culture or a past age, religious robes, cloth wraps",
+              "id": "clothing/traditional",
+              "name": {
+                "en": "Traditional dress",
+                "zh": "傳統服飾"
+              }
+            },
+            {
+              "holds": "uniforms of schools, services, teams and jobs; aprons",
+              "id": "clothing/uniforms",
+              "name": {
+                "en": "Uniforms and work clothes",
+                "zh": "制服與工作服"
+              }
+            },
+            {
+              "holds": "open, untied, torn, wet, tucked in, incomplete, not worn",
+              "id": "clothing/wearing-state",
+              "name": {
+                "en": "Wearing state and damage",
+                "zh": "穿著狀態與破損"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/composition.jsonl",
+          "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus, layout.",
+          "id": "composition",
+          "name": {
+            "en": "Composition and view",
+            "zh": "構圖與視角"
+          },
+          "serves": {
+            "image-prompt": "how the picture is framed"
+          },
+          "subcategories": [
+            {
+              "holds": "the place and direction from which the viewer sees the subject",
+              "id": "composition/angle",
+              "name": {
+                "en": "Angle and direction",
+                "zh": "角度與方向"
+              }
+            },
+            {
+              "holds": "how much of the subject is in the picture, and which part or thing it concentrates on",
+              "id": "composition/framing",
+              "name": {
+                "en": "Framing",
+                "zh": "取景範圍"
+              }
+            },
+            {
+              "holds": "cropping, several views or panels, and pictures made as a cover, poster, card or page",
+              "id": "composition/layout",
+              "name": {
+                "en": "Layout and cropping",
+                "zh": "版面與裁切"
+              }
+            },
+            {
+              "id": "composition/lens",
+              "name": {
+                "en": "Lens, focus and camera effects",
+                "zh": "鏡頭、對焦與攝影效果"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/face.jsonl",
+          "holds": "Eyes, mouth, eyebrows, make-up, and the look or emotion a face shows. Where the eyes point belongs to pose.",
+          "id": "face",
+          "name": {
+            "en": "Face and expression",
+            "zh": "臉部與表情"
+          },
+          "serves": {
+            "image-prompt": "what a face looks like and feels"
+          },
+          "subcategories": [
+            {
+              "id": "face/blush-makeup",
+              "name": {
+                "en": "Blush and makeup",
+                "zh": "臉紅與妝容"
+              }
+            },
+            {
+              "holds": "the emotion or look of the whole face; also a face without drawn features",
+              "id": "face/expression",
+              "name": {
+                "en": "Expression and emotion",
+                "zh": "表情與情緒"
+              }
+            },
+            {
+              "id": "face/eye-colour",
+              "name": {
+                "en": "Eye colour",
+                "zh": "瞳色"
+              }
+            },
+            {
+              "holds": "also whether the eyes are open or closed",
+              "id": "face/eye-shape",
+              "name": {
+                "en": "Eye shape, pupils and lashes",
+                "zh": "眼型、瞳孔與睫毛"
+              }
+            },
+            {
+              "id": "face/eyebrows",
+              "name": {
+                "en": "Eyebrows",
+                "zh": "眉毛"
+              }
+            },
+            {
+              "holds": "what the eyes express, not where they point",
+              "id": "face/look",
+              "name": {
+                "en": "Look in the eyes",
+                "zh": "眼神"
+              }
+            },
+            {
+              "id": "face/mouth",
+              "name": {
+                "en": "Mouth and teeth",
+                "zh": "嘴與牙齒"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/hair.jsonl",
+          "holds": "Hair of the head and face: length, style, bangs, colour, texture. Ornaments worn in it belong to clothing.",
+          "id": "hair",
+          "name": {
+            "en": "Hair",
+            "zh": "頭髮"
+          },
+          "serves": {
+            "image-prompt": "how hair is cut, coloured and moves"
+          },
+          "subcategories": [
+            {
+              "holds": "hair on the forehead, over or between the eyes, and beside the face",
+              "id": "hair/bangs",
+              "name": {
+                "en": "Bangs",
+                "zh": "瀏海"
+              }
+            },
+            {
+              "holds": "colours, gradients, and patterns inside the hair",
+              "id": "hair/colour",
+              "name": {
+                "en": "Colour",
+                "zh": "髮色"
+              }
+            },
+            {
+              "id": "hair/facial-hair",
+              "name": {
+                "en": "Facial hair",
+                "zh": "鬍鬚"
+              }
+            },
+            {
+              "holds": "how hair is cut, tied, braided or folded, also if the style combines lengths",
+              "id": "hair/hairstyle",
+              "name": {
+                "en": "Hairstyle",
+                "zh": "髮型"
+              }
+            },
+            {
+              "id": "hair/length",
+              "name": {
+                "en": "Length",
+                "zh": "髮長"
+              }
+            },
+            {
+              "holds": "straight, wavy, messy, wet, moving",
+              "id": "hair/texture",
+              "name": {
+                "en": "Texture and state",
+                "zh": "髮質與狀態"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/light-colour.jsonl",
+          "holds": "Light and colour of the whole picture: source, direction, effects, tone, contrast, particles. The colour of one object belongs to that object.",
+          "id": "light-colour",
+          "name": {
+            "en": "Light and colour",
+            "zh": "光線與色彩"
+          },
+          "serves": {
+            "image-prompt": "how the picture is lit and coloured"
+          },
+          "subcategories": [
+            {
+              "id": "light-colour/contrast",
+              "name": {
+                "en": "Contrast and saturation",
+                "zh": "對比與飽和度"
+              }
+            },
+            {
+              "id": "light-colour/direction",
+              "name": {
+                "en": "Light direction",
+                "zh": "光線方向"
+              }
+            },
+            {
+              "id": "light-colour/effects",
+              "name": {
+                "en": "Light effects",
+                "zh": "光線效果"
+              }
+            },
+            {
+              "holds": "particles, sparkles and magic; also fire, drops, splashes, visible breath and air",
+              "id": "light-colour/particles",
+              "name": {
+                "en": "Particles and magic effects",
+                "zh": "粒子與魔法效果"
+              }
+            },
+            {
+              "holds": "kinds of light, such as sunlight or candlelight; the lamp itself belongs to objects",
+              "id": "light-colour/source",
+              "name": {
+                "en": "Light source",
+                "zh": "光源"
+              }
+            },
+            {
+              "id": "light-colour/tone",
+              "name": {
+                "en": "Tone and main colour",
+                "zh": "色調與主色"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/nature.jsonl",
+          "holds": "Living things that are not characters: animals, fantasy creatures, flowers, trees. Landscapes belong to scene.",
+          "id": "nature",
+          "name": {
+            "en": "Animals and plants",
+            "zh": "動植物"
+          },
+          "serves": {
+            "image-prompt": "which animals and plants appear"
+          },
+          "subcategories": [
+            {
+              "holds": "animals that live in water, and amphibians",
+              "id": "nature/aquatic",
+              "name": {
+                "en": "Aquatic life",
+                "zh": "水中生物"
+              }
+            },
+            {
+              "id": "nature/birds",
+              "name": {
+                "en": "Birds",
+                "zh": "鳥類"
+              }
+            },
+            {
+              "holds": "dragons and other invented creatures that are animals rather than people",
+              "id": "nature/fantasy",
+              "name": {
+                "en": "Fantasy creatures",
+                "zh": "幻想生物"
+              }
+            },
+            {
+              "id": "nature/flowers",
+              "name": {
+                "en": "Flowers",
+                "zh": "花"
+              }
+            },
+            {
+              "id": "nature/insects",
+              "name": {
+                "en": "Insects",
+                "zh": "昆蟲"
+              }
+            },
+            {
+              "holds": "animals that live on land; also animals in general",
+              "id": "nature/land-animals",
+              "name": {
+                "en": "Land animals",
+                "zh": "陸生動物"
+              }
+            },
+            {
+              "holds": "trees, leaves, grass and other plants without flowers",
+              "id": "nature/trees-leaves",
+              "name": {
+                "en": "Trees and leaves",
+                "zh": "樹木與葉子"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/objects.jsonl",
+          "holds": "Things that are made and not worn as clothing, from weapons and food to furniture and props.",
+          "id": "objects",
+          "name": {
+            "en": "Objects",
+            "zh": "物品"
+          },
+          "serves": {
+            "image-prompt": "which things appear in the picture"
+          },
+          "subcategories": [
+            {
+              "holds": "bags and what hangs on them, umbrellas, fans, canes",
+              "id": "objects/bags",
+              "name": {
+                "en": "Bags and carried items",
+                "zh": "包包與隨身物品"
+              }
+            },
+            {
+              "holds": "books, magazines, printed sheets, notices, files, writing tools",
+              "id": "objects/books-stationery",
+              "name": {
+                "en": "Books and stationery",
+                "zh": "書籍與文具"
+              }
+            },
+            {
+              "holds": "figurines, charms, decorations of rooms and festivals, props with no other place",
+              "id": "objects/decorations",
+              "name": {
+                "en": "Decorations and props",
+                "zh": "裝飾與道具"
+              }
+            },
+            {
+              "holds": "electronics, telephones, audio devices, cameras, optical devices",
+              "id": "objects/electronics",
+              "name": {
+                "en": "Electronics",
+                "zh": "電子產品"
+              }
+            },
+            {
+              "id": "objects/food-tableware",
+              "name": {
+                "en": "Food and tableware",
+                "zh": "食物與餐具"
+              }
+            },
+            {
+              "id": "objects/furniture",
+              "name": {
+                "en": "Furniture",
+                "zh": "家具"
+              }
+            },
+            {
+              "holds": "games, toys, dolls, sports equipment",
+              "id": "objects/games-toys",
+              "name": {
+                "en": "Games, sports and toys",
+                "zh": "遊戲、運動用品與玩具"
+              }
+            },
+            {
+              "holds": "lamps, clocks, cloths, tools, things for cleaning, bathing and baby care",
+              "id": "objects/household",
+              "name": {
+                "en": "Household items",
+                "zh": "生活用品"
+              }
+            },
+            {
+              "id": "objects/instruments",
+              "name": {
+                "en": "Instruments",
+                "zh": "樂器"
+              }
+            },
+            {
+              "holds": "sex toys and condoms",
+              "id": "objects/sex-toys",
+              "name": {
+                "en": "Sex toys",
+                "zh": "情趣用品"
+              }
+            },
+            {
+              "holds": "vehicles, ships, aircraft, and their parts",
+              "id": "objects/vehicles",
+              "name": {
+                "en": "Vehicles",
+                "zh": "交通工具"
+              }
+            },
+            {
+              "holds": "weapons, magic staffs, and weapon parts, mechanisms and accessories",
+              "id": "objects/weapons",
+              "name": {
+                "en": "Weapons",
+                "zh": "武器"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/pose.jsonl",
+          "holds": "How a body is held and what it does, alone or with others: posture, hands, gaze direction, action, holding.",
+          "id": "pose",
+          "name": {
+            "en": "Pose and action",
+            "zh": "姿勢與動作"
+          },
+          "serves": {
+            "image-prompt": "what a body does"
+          },
+          "subcategories": [
+            {
+              "holds": "what one person does, also with an object, or to a body that may be one's own or another's",
+              "id": "pose/action",
+              "name": {
+                "en": "Action",
+                "zh": "動作"
+              }
+            },
+            {
+              "holds": "where the eyes or the face point",
+              "id": "pose/gaze",
+              "name": {
+                "en": "Gaze direction",
+                "zh": "視線方向"
+              }
+            },
+            {
+              "holds": "finger shapes",
+              "id": "pose/hand-gesture",
+              "name": {
+                "en": "Hand gesture",
+                "zh": "手勢"
+              }
+            },
+            {
+              "holds": "an object in the hand that is not being used",
+              "id": "pose/holding",
+              "name": {
+                "en": "Holding",
+                "zh": "持物"
+              }
+            },
+            {
+              "holds": "actions between people or towards the viewer, friendly or hostile",
+              "id": "pose/interaction",
+              "name": {
+                "en": "Interaction between people",
+                "zh": "人物互動"
+              }
+            },
+            {
+              "holds": "where hands, arms, legs or the head are, a hand on something, a body that is tied",
+              "id": "pose/limb-placement",
+              "name": {
+                "en": "Limb and hand placement",
+                "zh": "手腳位置"
+              }
+            },
+            {
+              "holds": "sexual acts and positions, explicit sexual touching, sexual violence",
+              "id": "pose/sexual-acts",
+              "name": {
+                "en": "Sexual acts",
+                "zh": "性行為"
+              }
+            },
+            {
+              "holds": "standing, sitting, lying, bending, bowing, balancing; also being in, on or under something",
+              "id": "pose/whole-body",
+              "name": {
+                "en": "Whole-body pose",
+                "zh": "全身姿勢"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/scene.jsonl",
+          "holds": "The place and moment around the subject: indoors, landscape, city, weather, time, season, background type.",
+          "id": "scene",
+          "name": {
+            "en": "Scene",
+            "zh": "場景"
+          },
+          "serves": {
+            "image-prompt": "where and when the picture takes place"
+          },
+          "subcategories": [
+            {
+              "id": "scene/background",
+              "name": {
+                "en": "Background type",
+                "zh": "背景類型"
+              }
+            },
+            {
+              "holds": "buildings and their outside parts, streets, paths, harbours and all other built places",
+              "id": "scene/city",
+              "name": {
+                "en": "City and buildings",
+                "zh": "城市與建築"
+              }
+            },
+            {
+              "holds": "rooms and their parts, and facilities whose main activity takes place in a room",
+              "id": "scene/indoors",
+              "name": {
+                "en": "Indoors",
+                "zh": "室內"
+              }
+            },
+            {
+              "holds": "landscapes, water, sky, outer space",
+              "id": "scene/nature",
+              "name": {
+                "en": "Nature",
+                "zh": "自然景觀"
+              }
+            },
+            {
+              "holds": "seasons, holidays and zodiac years; also events, such as a wedding or concert",
+              "id": "scene/season-holiday",
+              "name": {
+                "en": "Season and holiday",
+                "zh": "季節與節日"
+              }
+            },
+            {
+              "id": "scene/time",
+              "name": {
+                "en": "Time of day",
+                "zh": "時段"
+              }
+            },
+            {
+              "id": "scene/weather",
+              "name": {
+                "en": "Weather and atmosphere",
+                "zh": "天氣與大氣"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/style.jsonl",
+          "holds": "How the picture is made and what its surface looks like: medium, brushwork, colouring, line, period, movement, effects.",
+          "id": "style",
+          "name": {
+            "en": "Style and texture",
+            "zh": "畫風與質感"
+          },
+          "serves": {
+            "image-prompt": "in which medium and manner the picture is made"
+          },
+          "subcategories": [
+            {
+              "id": "style/brushwork",
+              "name": {
+                "en": "Brushwork",
+                "zh": "筆觸"
+              }
+            },
+            {
+              "id": "style/colouring",
+              "name": {
+                "en": "Colouring method",
+                "zh": "上色方式"
+              }
+            },
+            {
+              "holds": "grain, blur, mosaic, glitch and similar processing",
+              "id": "style/effects",
+              "name": {
+                "en": "Picture effects",
+                "zh": "畫面效果"
+              }
+            },
+            {
+              "id": "style/finish",
+              "name": {
+                "en": "Surface finish",
+                "zh": "表面質感"
+              }
+            },
+            {
+              "holds": "line quality, and outlines around figures",
+              "id": "style/line",
+              "name": {
+                "en": "Line",
+                "zh": "線條"
+              }
+            },
+            {
+              "holds": "material or technique the picture is made with, such as paint, pencil or 3D rendering",
+              "id": "style/medium",
+              "name": {
+                "en": "Medium",
+                "zh": "媒材"
+              }
+            },
+            {
+              "holds": "movements, and national or regional traditions of painting; also genres and aesthetics, such as cyberpunk or fantasy",
+              "id": "style/movement",
+              "name": {
+                "en": "Art movement",
+                "zh": "藝術流派"
+              }
+            },
+            {
+              "id": "style/period",
+              "name": {
+                "en": "Period style",
+                "zh": "年代風格"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/subject.jsonl",
+          "holds": "How many people or creatures there are, and what they are: gender, age group, occupation, species, relationship.",
+          "id": "subject",
+          "name": {
+            "en": "People and subjects",
+            "zh": "人物與主體"
+          },
+          "serves": {
+            "image-prompt": "who or what the picture shows"
+          },
+          "subcategories": [
+            {
+              "id": "subject/count",
+              "name": {
+                "en": "Count",
+                "zh": "人數"
+              }
+            },
+            {
+              "holds": "gender, age group, and which gender the picture concentrates on",
+              "id": "subject/gender-age",
+              "name": {
+                "en": "Gender and age group",
+                "zh": "性別與年齡層"
+              }
+            },
+            {
+              "holds": "occupations and fictional roles that an outfit or task shows",
+              "id": "subject/occupation",
+              "name": {
+                "en": "Occupation and role",
+                "zh": "職業與身分"
+              }
+            },
+            {
+              "holds": "family, couples and other lasting relationships",
+              "id": "subject/relationship",
+              "name": {
+                "en": "Relationships",
+                "zh": "人物關係"
+              }
+            },
+            {
+              "holds": "people of other species, robots, and monsters that look or act like people",
+              "id": "subject/species",
+              "name": {
+                "en": "Species and non-human characters",
+                "zh": "種族與非人角色"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/symbols.jsonl",
+          "holds": "Marks drawn into the picture that are not things in the scene: symbols, manga marks, text, motion lines, interface.",
+          "id": "symbols",
+          "name": {
+            "en": "Symbols and text",
+            "zh": "符號與文字"
+          },
+          "serves": {
+            "image-prompt": "which signs and text are drawn into the picture"
+          },
+          "subcategories": [
+            {
+              "id": "symbols/general",
+              "name": {
+                "en": "General symbols",
+                "zh": "一般符號"
+              }
+            },
+            {
+              "id": "symbols/interface",
+              "name": {
+                "en": "Interface and frames",
+                "zh": "介面與框線"
+              }
+            },
+            {
+              "id": "symbols/manga",
+              "name": {
+                "en": "Manga symbols",
+                "zh": "漫畫符號"
+              }
+            },
+            {
+              "id": "symbols/motion-lines",
+              "name": {
+                "en": "Motion lines",
+                "zh": "動態線"
+              }
+            },
+            {
+              "holds": "speech bubbles, and words written in the picture",
+              "id": "symbols/speech-text",
+              "name": {
+                "en": "Speech bubbles and text",
+                "zh": "對話框與文字"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "visual-basics",
+      "name": {
+        "en": "Visual basics",
+        "zh": "基礎視覺"
+      }
+    }
+  ]
+}

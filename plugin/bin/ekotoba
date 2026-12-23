@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import signal
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # a lookup writes nothing to disk
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from ekotoba.cli import main
+
+sys.stdout.reconfigure(encoding="utf-8")  # another encoding may lack characters of the dataset
+if hasattr(signal, "SIGPIPE"):  # Windows has none
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # end quietly when the reader, such as `head`, has enough
+sys.exit(main(sys.argv[1:]))

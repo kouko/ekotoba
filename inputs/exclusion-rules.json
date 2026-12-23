@@ -1,0 +1,48 @@
+{
+  "rules": [
+    {
+      "result": "exclude",
+      "reason": "把未成年人性化的標籤",
+      "keys": ["kodomo doushi", "mesugaki", "training bra", "shortstack"],
+      "in": ["key"],
+      "terms": ["loli", "lolis", "shota", "lolidom", "shotadom", "toddlercon", "lolicon", "shotacon"]
+    },
+    {
+      "result": "reject",
+      "reason": "品質詞，不描述畫面",
+      "keys": ["bad anatomy", "bad hands", "bad feet", "bad proportions", "bad perspective", "artistic error", "error", "highres", "absurdres", "lowres"],
+      "in": ["key"],
+      "terms": ["masterpiece", "best quality", "high quality", "low quality", "worst quality", "normal quality", "amazing quality", "very aesthetic"]
+    },
+    {
+      "result": "reject",
+      "reason": "網站或檔案附帶的資訊，不是畫面內容",
+      "keys": [
+        "dated", "timestamp", "page number", "credits", "content rating", "pixiv id", "web address", "copyright name", "copyright notice", "character name",
+        "company name", "group name", "circle name", "song name", "artist name", "commissioner name", "source request",
+        "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019",
+        "2020", "2021", "2022", "2023", "2024", "2025", "2026"
+      ],
+      "in": ["key"],
+      "terms": ["username", "signature", "watermark", "watermarks", "logo", "commentary"]
+    },
+    {
+      "result": "check",
+      "reason": "提到未成年人，由判讀決定是否性化",
+      "in": ["key", "aliases", "names", "synonyms", "descriptions"],
+      "terms": [
+        "child", "children", "childhood", "childish", "childlike", "kid", "kids", "baby", "babies", "infant", "infants", "toddler", "toddlers",
+        "minor", "minors", "underage", "underaged", "juvenile", "juveniles", "young", "youth", "youths", "preteen", "preteens", "teen", "teens", "teenage", "teenager", "teenagers",
+        "adolescent", "adolescents", "adolescence", "puberty", "pubescent", "prepubescent", "little girl", "little girls", "little boy", "little boys",
+        "schoolgirl", "schoolgirls", "schoolboy", "schoolboys", "school girl", "school girls", "school boy", "school boys", "kindergarten", "elementary school", "middle school",
+        "high school student", "high school students", "high school girl", "high school girls", "high school boy", "high school boys",
+        "loli", "lolis", "lolicon", "shota", "shotas", "shotacon",
+        "幼", "婴", "嬰", "童", "孩子", "小孩", "小女孩", "小男孩", "宝宝", "寶寶", "未成年", "少女", "少年", "青春期", "发育期", "發育期",
+        "小学生", "小學生", "初中生", "国中生", "國中生", "中学生", "中學生", "高中生", "萝莉", "蘿莉", "正太", "雌小鬼",
+        "子供", "子ども", "こども", "コドモ", "児", "赤ちゃん", "赤ん坊", "ベビー", "ロリ", "ショタ", "ガキ", "キッズ", "ジュニア", "高校生", "思春期", "女子高生", "男子高生"
+      ]
+    }
+  ],
+  "harmless": ["ロリータ", "ゴスロリ", "ロリポップ", "萝莉塔", "蘿莉塔", "ベビードール"],
+  "reviewed": []
+}
