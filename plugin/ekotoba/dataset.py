@@ -39,7 +39,8 @@ A value is {"value", "source", "origin": "source" | "ai" | "manual",
 "article_url" and "revision".
 
 The local Danbooru wiki file is not part of the folder. Its rows are
-{"tag", **value} with an English description.
+{"tag", **value} with an English description. A value joined from it is not part
+of the dataset: it is unconfirmed and carries "local_only": true.
 """
 
 import hashlib
@@ -233,4 +234,4 @@ def _join_local_wiki(path, entries, sources):
             entry = by_tag.get(normalise(row.pop("tag")))
             _check_value(row, sources)
             if entry and entry["descriptions"]["en"] is None:
-                entry["descriptions"]["en"] = row
+                entry["descriptions"]["en"] = {**row, "confirmed_by": None, "local_only": True}

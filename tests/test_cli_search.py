@@ -37,7 +37,7 @@ def value(text, confirmed_by=None):
 
 
 def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases=(), count=None,
-              forms=(), confirmed_by=None):
+              forms=(), confirmed_by=None, en=None):
     def optional(content):
         return None if content is None else value(content, confirmed_by)
 
@@ -47,7 +47,7 @@ def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases
         "category": value("face", confirmed_by),
         "subcategory": value("face/look", confirmed_by),
         "secondary_categories": [],
-        "names": {"zh": value(zh, confirmed_by), "ja": None, "en": None},
+        "names": {"zh": optional(zh), "ja": None, "en": optional(en)},
         "synonyms": {"zh": [value(text, confirmed_by) for text in synonyms], "ja": [], "en": []},
         "descriptions": {"zh": optional(description), "ja": None, "en": None},
         "anime_tag": optional(tag),
@@ -88,7 +88,7 @@ def test_json_reports_the_stored_text_that_matched(search):
         "results": [
             {
                 "id": "ek-000001",
-                "names": {"zh": "鄙視眼", "ja": "ジト目"},
+                "names": {"zh": "鄙視眼", "ja": "ジト目", "en": "jitome"},
                 "anime_tag": "jitome",
                 "usage_count": 20000,
                 "confirmed": False,
@@ -170,10 +170,23 @@ def test_count_shown_and_no_tag_stated(search):
     assert result["usage_count"] is None
 
 
-def test_confirmed_only_when_every_filled_field_is(search, dataset):
+def test_confirmed_only_when_every_filled_field_is(search, dataset, tmp_path):
     add_entry(dataset, 10, "測試詞", tag="test_word", count=5, confirmed_by="ai")
 
-    assert search("測試詞", root=dataset) == (0, "ek-000010\t測試詞\t（無資料）\ttest_word\t使用 5 次\t已確認\n")
+    line = "ek-000010\t測試詞\t（無資料）\ttest_word\t使用 5 次\t已確認\n"
+    assert search("測試詞", root=dataset) == (0, line)
+
+    # Local wiki text is not part of the dataset.
+    wiki = tmp_path / "wiki.jsonl"
+    row = {"tag": "test_word", **value("Invented local text."), "source": "danbooru-wiki"}
+    wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    assert search("local text", root=dataset, local_wiki=wiki) == (0, line)
+
+
+def test_english_name_shown_when_it_is_the_only_name(search, dataset):
+    add_entry(dataset, 10, None, en="side glance")
+
+    assert search("side glance", root=dataset) == (0, "ek-000010\tside glance\t（無資料）\t無動漫標籤\t無使用次數\t未確認\n")
 
 
 def test_order_is_match_kind_then_count_then_id(search, dataset):
@@ -273,6 +286,28 @@ def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
         "message": output_message(output),
         "file": FACE,
         "recovery": "rebuild",
+    }
+
+
+def test_damaged_local_wiki_names_the_fetch_command(search, dataset, tmp_path):
+    (tmp_path / "pipeline").mkdir()
+    wiki = tmp_path / "wiki.jsonl"
+    wiki.write_text("damaged\n", encoding="utf-8")
+
+    code, output = search("眼", root=dataset, local_wiki=wiki)
+    assert code == 2
+    assert str(wiki) in output
+    assert "uv run python -m pipeline.maintain fetch" in output
+    assert "rebuild" not in output
+
+    code, output = search("眼", "--json", root=dataset, local_wiki=wiki)
+    assert code == 2
+    assert json.loads(output) == {
+        "schema_version": 1,
+        "error": "dataset_unusable",
+        "message": output_message(output),
+        "file": str(wiki),
+        "recovery": "fetch",
     }
 
 

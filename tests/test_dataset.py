@@ -158,7 +158,7 @@ def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):
     tags = ("jitome", "watercolor_(medium)", "not_collected")
     wiki.write_text("".join(json.dumps({"tag": tag, **text}) + "\n" for tag in tags), encoding="utf-8")
     entries = load(FIXTURE, wiki).entries
-    assert entries["ek-000001"]["descriptions"]["en"] == text
+    assert entries["ek-000001"]["descriptions"]["en"] == {**text, "local_only": True}
     assert entries["ek-000003"]["descriptions"]["en"]["source"] == "wikipedia"
 
     for damaged in ("not json\n", json.dumps({"tag": "jitome", **text, "source": "nowhere"}) + "\n"):
