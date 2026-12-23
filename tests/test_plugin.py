@@ -99,6 +99,8 @@ def test_every_source_has_a_notice():
     assert missing_notices(notices) == []
     derived = notices.split("\n## wangjue520\n")[1].split("\n## ")[0]
     assert "Copyright (c) 2026 wangjue520" in derived and "Copyright (c) 2026 amenorira" in derived
+    amenorira = notices.split("\n## amenorira\n")[1].split("\n## ")[0]
+    assert "MITNC-1.0" in amenorira and "\n2. NO CLAUDE EXCLUSION" in amenorira
     assert "https://creativecommons.org/licenses/by-sa/4.0/" in notices
 
 
