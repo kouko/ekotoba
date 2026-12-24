@@ -14,6 +14,9 @@ FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
 FACE = "visual-basics/face.jsonl"
 STYLE = "visual-basics/style.jsonl"
 WIKIPEDIA = "descriptions/wikipedia.jsonl"
+STYLES = "records/styles.jsonl"
+TERMS = "records/terms.jsonl"
+AUTHORS = "records/authors.jsonl"
 
 
 @pytest.fixture
@@ -34,6 +37,18 @@ def replace_once(root, file, old, new):
     path.write_text(text.replace(old, new), encoding="utf-8")
     if file != "manifest.json":
         update_checksum(root, file)
+
+
+def edit_record(root, file, entry_id, path, content):
+    """Set the field at `path`, a list of keys, in the record of `entry_id`."""
+    rows = [json.loads(line) for line in (root / file).read_text(encoding="utf-8").splitlines()]
+    target = next(row for row in rows if row["id"] == entry_id)
+    for key in path[:-1]:
+        target = target[key]
+    assert target[path[-1]] != content
+    target[path[-1]] = content
+    (root / file).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    update_checksum(root, file)
 
 
 def test_load_entry_without_tag():
@@ -65,7 +80,7 @@ def test_load_with_network_blocked(monkeypatch):
 
     data = load(FIXTURE)
 
-    assert list(data.entries) == [f"ek-00000{n}" for n in range(1, 7)]
+    assert sorted(data.entries) == [*(f"ek-00000{n}" for n in range(1, 7)), *(f"ek-00010{n}" for n in range(1, 6))]
     assert data.entries["ek-000001"]["names"]["ja"]["value"] == "ジト目"
     assert data.entries["ek-000001"]["names"]["zh"]["original"] == "鄙视眼"
     assert data.entries["ek-000003"]["descriptions"]["en"] == {
@@ -77,8 +92,9 @@ def test_load_with_network_blocked(monkeypatch):
         "revision": 1000000001,
     }
     assert data.domain_entries == {
-        "visual-basics": {f"ek-00000{n}" for n in range(1, 7)},
+        "visual-basics": {*(f"ek-00000{n}" for n in range(1, 7)), *(f"ek-00010{n}" for n in range(1, 5))},
         "storyboard": {"ek-000004"},
+        "visual-authors": {"ek-000105"},
     }
     assert data.sources["wikipedia"]["licence"] == "CC BY-SA 4.0"
     assert data.excluded == {"inseki": "成人內容"}
@@ -108,7 +124,7 @@ def test_checksum_mismatch_is_named(dataset):
 @pytest.mark.parametrize(
     ("file", "old", "new"),
     [
-        pytest.param("manifest.json", '"schema_version": 1', '"schema_version": 2', id="unsupported-schema-version"),
+        pytest.param("manifest.json", '"schema_version": 2', '"schema_version": 3', id="unsupported-schema-version"),
         pytest.param(FACE, '{"id": "ek-000002"', '{"id" "ek-000002"', id="unreadable-json"),
         pytest.param("catalogue.json", FACE, "visual-basics/gone.jsonl", id="file-not-in-manifest"),
         pytest.param(FACE, '"id": "ek-000002"', '"id": "ek-000001"', id="duplicate-id"),
@@ -132,6 +148,11 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("sources.json", '"version": "1"', '"version": null', id="source-without-version-or-date"),
         pytest.param("storyboard/references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
         pytest.param("storyboard/references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
+        pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
+        pytest.param(TERMS, "ek-000104", "ek-000099", id="record-of-unknown-entry"),
+        pytest.param(TERMS, "ek-000104", "ek-000101", id="second-record"),
+        pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-author"),
+        pytest.param(AUTHORS, "ek-000105", "ek-000006", id="author-record-of-word"),
         pytest.param(WIKIPEDIA, "ek-000003", "ek-000099", id="description-of-unknown-entry"),
         pytest.param(WIKIPEDIA, '"confirmed_by": null', '"confirmed_by": "nobody"', id="description-confirmed-by-unknown"),
         pytest.param(WIKIPEDIA, '"ek-000003", "language": "en"', '"ek-000001", "language": "zh"', id="second-description"),
@@ -139,6 +160,59 @@ def test_checksum_mismatch_is_named(dataset):
 )
 def test_damaged_file_is_named(dataset, file, old, new):
     replace_once(dataset, file, old, new)
+
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+
+    assert caught.value.file == file
+
+
+def test_load_records():
+    data = load(FIXTURE)
+    camera = data.records["ek-000101"]
+
+    assert set(data.records) == {f"ek-00010{n}" for n in range(1, 6)}
+    assert data.families["photography"] == {"zh": "攝影", "en": "Photography"}
+    assert list(data.families) == ["photography", "film-tv", "animation", "drawing-painting", "print-graphic", "3d-games"]
+    assert camera["families"]["value"] == ["photography", "film-tv"]
+    assert camera["era"]["value"] == "analogue"
+    assert camera["conditions"]["en"]["value"] == ["frontal on-camera flash"]
+    assert camera["traits"]["en"]["verified_by"] == "ai"
+    assert camera["traits"]["en"]["references"][0] == {
+        "title": "Invented page on disposable-camera (ja)",
+        "url": "https://example.org/ja/disposable-camera",
+        "language": "ja",
+        "retrieved": "2026-12-24",
+    }
+
+
+def test_conditions_not_assessed_differ_from_none():
+    records = load(FIXTURE).records
+
+    assert records["ek-000102"]["conditions"] is None
+    assert records["ek-000103"]["conditions"]["zh"]["value"] == []
+
+
+@pytest.mark.parametrize(
+    ("file", "entry_id", "path", "content"),
+    [
+        pytest.param(STYLES, "ek-000101", ["common"], None, id="common-not-a-boolean"),
+        pytest.param(STYLES, "ek-000101", ["era", "value"], "modern", id="unknown-era"),
+        pytest.param(STYLES, "ek-000101", ["families", "value"], ["sculpture"], id="unknown-family"),
+        pytest.param(STYLES, "ek-000102", ["families", "value"], [], id="no-family"),
+        pytest.param(STYLES, "ek-000102", ["traits", "en"], None, id="no-trait-text"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "en", "value"], [" "], id="blank-condition"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
+        pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
+        pytest.param(TERMS, "ek-000104", ["traits", "en", "references"], [], id="ai-text-without-reference"),
+        pytest.param(TERMS, "ek-000104", ["traits", "en", "references", 0, "url"], "", id="reference-without-url"),
+        pytest.param(TERMS, "ek-000104", ["traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
+        pytest.param(TERMS, "ek-000104", ["traits", "en", "origin_language_note"], "", id="blank-note"),
+        pytest.param(AUTHORS, "ek-000105", ["traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+    ],
+)
+def test_damaged_record_is_named(dataset, file, entry_id, path, content):
+    edit_record(dataset, file, entry_id, path, content)
 
     with pytest.raises(DatasetError) as caught:
         load(dataset)

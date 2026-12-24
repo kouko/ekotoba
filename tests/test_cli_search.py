@@ -141,7 +141,7 @@ def test_unknown_domain_exit_2(search):
         "schema_version": 1,
         "error": "unknown_domain",
         "message": output_message(output),
-        "domains": ["visual-basics", "storyboard"],
+        "domains": ["visual-basics", "storyboard", "visual-authors"],
     }
 
 

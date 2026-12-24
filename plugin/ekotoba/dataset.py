@@ -4,9 +4,12 @@ All files are UTF-8. A `.jsonl` file holds one JSON object per line, each line
 ending in a newline; it may be empty. Paths are relative to the folder, with
 forward slashes.
 
-manifest.json     {"schema_version": 1, "files": {path: sha256 hex}}, covering
-                  every other file of the dataset
-catalogue.json    {"domains": [domain], "description_files": [path]}
+manifest.json     {"schema_version": 2, "files": {path: sha256 hex}}, covering
+                  every other file of the dataset. Version 1 is also read: it
+                  has no records, "record_files" or "families"
+catalogue.json    {"domains": [domain], "description_files": [path],
+                  "record_files": {"styles": path, "terms": path, "authors": path},
+                  "families": [{"id", "name": {"zh", "en"}}]}
     domain        {"id", "name": {"zh", "en"}, "categories": [category]}
     category      {"id", "name", "holds", "serves", "file",
                   "subcategories": [{"id", "name"} and optionally "holds"]}
@@ -23,6 +26,7 @@ sources.json      {source id: {"name", "url", "licence", "derived_from": [source
                   that entry's home domain; present for every domain
 descriptions/<source>.jsonl {"id", "language", **value}: a description kept
                   apart for its licence; the entry's own field is null
+records/<kind>.jsonl        one record per line, sorted by id
 excluded.jsonl    {"tag", "reason"}
 held.jsonl        {"tag"}: awaiting exclusion review
 retired.jsonl     {"id"}
@@ -41,6 +45,31 @@ A value is {"value", "source", "origin": "source" | "ai" | "manual",
 "confirmed_by": "ai" | "user" | null} and, where they apply, "original",
 "article_url" and "revision".
 
+A record holds what was researched or judged about an entry, apart from the
+entry and joined to it by "id". An entry has at most one. Records of the kind
+"authors" belong to entries of the domain "visual-authors", the others to
+entries of other domains. All fields of its kind are present:
+    id                            string, the id of the entry
+    traits                        {"zh", "en"}: record value holding what is
+                                  visible, or null; one language at least
+and in the kind "styles" only:
+    common                        boolean, true for a common style
+    families                      record value holding a list of family ids, never empty
+    era                           record value holding "analogue", "digital" or "both"
+    conditions                    null when not assessed, else {"zh", "en"}: record
+                                  value holding a list of texts, empty when the
+                                  style has no necessary condition
+    authors                       list of record values, each holding the id of an
+                                  entry of "visual-authors"
+
+A record value is {"value", "source", "origin": as in a value,
+"verified_by": "ai" | "user" | null, "references": [reference],
+"origin_language_note": text or null}. A null "verified_by" means unverified.
+"references" is never empty when "verified_by" is "ai", unless the value itself
+is an empty list. The note says why no source in the language of the subject's
+place of origin was usable. A reference is {"title", "url", "language",
+"retrieved"}, all texts: a language code such as "ja", and a date.
+
 The local Danbooru wiki file is not part of the folder. Its rows are
 {"tag", **value} with an English description. A value joined from it is not part
 of the dataset: it is unconfirmed and carries "local_only": true.
@@ -54,6 +83,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
+RECORD_LANGUAGES = ("zh", "en")
+AUTHOR_DOMAIN = "visual-authors"
 
 
 class DatasetError(Exception):
@@ -73,6 +104,8 @@ class Dataset:
     excluded: dict  # normalised tag -> reason
     held: set  # normalised tags
     retired: set  # ids
+    records: dict  # entry id -> its record; an entry without one is absent
+    families: dict  # family id -> its name, in catalogue order
 
 
 def normalise(text):
@@ -86,7 +119,7 @@ def load(root, local_wiki=None):
     `local_wiki` is the path of the optional local wiki file. It fills English
     descriptions that are empty; when it does not exist they stay empty.
     """
-    files = _read_verified(Path(root))
+    version, files = _read_verified(Path(root))
     with _blaming("sources.json"):
         sources = json.loads(files["sources.json"])
         for source in sources.values():
@@ -104,6 +137,11 @@ def load(root, local_wiki=None):
         }
         description_files = {path: files[path] for path in catalogue["description_files"]}
         category_ids = {domain["id"]: _category_ids(domain) for domain in catalogue["domains"]}
+        record_files, families = {}, {}
+        if version > 1:
+            record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "authors")}
+            record_texts = {kind: files[path] for kind, path in record_files.items()}
+            families = {family["id"]: family["name"] for family in catalogue["families"]}
 
     entries = {}
     domain_entries = {domain: set() for domain in reference_files}
@@ -131,6 +169,14 @@ def load(root, local_wiki=None):
                 _check_value(row, sources)
                 descriptions[language] = row
 
+    records = {}
+    for kind, path in record_files.items():
+        with _blaming(path):
+            for record in _rows(record_texts[kind]):
+                _check(record["id"] not in records, f"{record['id']} has two records")
+                _check_record(record, kind, entries, families, sources)
+                records[record["id"]] = record
+
     if local_wiki is not None and Path(local_wiki).exists():
         _join_local_wiki(Path(local_wiki), entries, sources)
 
@@ -140,7 +186,7 @@ def load(root, local_wiki=None):
         held = {normalise(row["tag"]) for row in _rows(files["held.jsonl"])}
     with _blaming("retired.jsonl"):
         retired = {row["id"] for row in _rows(files["retired.jsonl"])}
-    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired)
+    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired, records, families)
 
 
 @contextmanager
@@ -158,10 +204,11 @@ def _check(condition, reason):
 
 
 def _read_verified(root):
-    """Return {path: text} for every file in the manifest."""
+    """Return the schema version and {path: text} for every file in the manifest."""
     with _blaming("manifest.json"):
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-        _check(manifest["schema_version"] == 1, "unsupported schema version")
+        version = manifest["schema_version"]
+        _check(version in (1, 2), "unsupported schema version")
         checksums = dict(manifest["files"])
     texts = {}
     for path, checksum in checksums.items():
@@ -169,7 +216,7 @@ def _read_verified(root):
             content = (root / path).read_bytes()
             _check(hashlib.sha256(content).hexdigest() == checksum, "checksum mismatch")
             texts[path] = content.decode("utf-8")
-    return texts
+    return version, texts
 
 
 def _rows(text):
@@ -192,12 +239,19 @@ def _check_source(source):
 
 
 def _check_value(value, sources, kind=str):
-    content = value["value"]
+    _check_content(value["value"], kind)
+    _check_origin(value, sources)
+    _check(value["confirmed_by"] in ("ai", "user", None), "unknown confirmed_by")
+
+
+def _check_content(content, kind=str):
     _check(type(content) is kind, f"{content!r} is not of type {kind.__name__}")
     _check(kind is not str or content.strip(), "a value is blank")
+
+
+def _check_origin(value, sources):
     _check(value["source"] in sources, f"unknown source {value['source']!r}")
     _check(value["origin"] in ("source", "ai", "manual"), f"unknown origin {value['origin']!r}")
-    _check(value["confirmed_by"] in ("ai", "user", None), "unknown confirmed_by")
 
 
 def _check_entry(entry, domain, category, category_ids, sources):
@@ -224,6 +278,52 @@ def _check_entry(entry, domain, category, category_ids, sources):
     _check(entry["subcategory"]["value"] in subcategories, f"{entry_id} has an unknown subcategory")
     secondary = {value["value"] for value in entry["secondary_categories"]}
     _check(secondary <= category_ids, f"{entry_id} has an unknown secondary category")
+
+
+def _check_record(record, kind, entries, families, sources):
+    record_id = record["id"]
+    is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
+    _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
+    traits = [record["traits"][language] for language in RECORD_LANGUAGES]
+    _check(any(traits), f"{record_id} has no trait text in any language")
+    for value in traits:
+        if value is not None:
+            _check_record_value(value, sources)
+    if kind != "styles":
+        return
+
+    _check_content(record["common"], bool)
+    _check_record_value(record["families"], sources, kind=list)
+    family_ids = record["families"]["value"]
+    _check(family_ids, f"{record_id} has no family")
+    _check(set(family_ids) <= families.keys(), f"{record_id} has an unknown family")
+    _check_record_value(record["era"], sources)
+    _check(record["era"]["value"] in ("analogue", "digital", "both"), f"{record_id} has an unknown era")
+    if record["conditions"] is not None:
+        for language in RECORD_LANGUAGES:
+            _check_record_value(record["conditions"][language], sources, kind=list)
+    _check_content(record["authors"], list)
+    for author in record["authors"]:
+        _check_record_value(author, sources)
+        _check(entries[author["value"]]["domain"] == AUTHOR_DOMAIN, f"{author['value']} is no author entry")
+
+
+def _check_record_value(value, sources, kind=str):
+    """`kind` is str, or list for a list of texts."""
+    content, references = value["value"], value["references"]
+    _check_content(content, kind)
+    if kind is list:
+        for text in content:
+            _check_content(text)
+    _check_origin(value, sources)
+    _check(value["verified_by"] in ("ai", "user", None), "unknown verified_by")
+    _check_content(references, list)
+    for reference in references:
+        for field in ("title", "url", "language", "retrieved"):
+            _check_content(reference[field])
+    _check(value["verified_by"] != "ai" or references or content == [], "verified by AI without references")
+    if value["origin_language_note"] is not None:
+        _check_content(value["origin_language_note"])
 
 
 def _join_local_wiki(path, entries, sources):

@@ -147,8 +147,10 @@ def test_show_nothing(run, query, status, reason, text):
 def test_sources_listed(run):
     assert run("sources") == (0, """\
 boorutan\thttps://example.org/boorutan\tMIT\t版本 fixture-1
+comfyui-stylebook\thttps://example.org/comfyui-stylebook\tMIT\t版本 fixture-1
 danbooru-wiki\thttps://example.org/danbooru-wiki\tunstated; local use only\t取得日期 2026-12-23
 ekotoba\t（無資料）\t（無資料）\t版本 1
+ekotoba-research\t（無資料）\t（無資料）\t版本 fixture-1
 tagcomplete\thttps://example.org/tagcomplete\tMIT\t版本 fixture-1
 wangjue520\thttps://example.org/wangjue520\tMIT\t版本 fixture-1
 wikidata\thttps://example.org/wikidata\tCC0-1.0\t取得日期 2026-12-23
@@ -168,8 +170,10 @@ def test_sources_json(run):
         "schema_version": 1,
         "sources": [
             source("boorutan", "MIT", version="fixture-1"),
+            source("comfyui-stylebook", "MIT", version="fixture-1"),
             source("danbooru-wiki", "unstated; local use only", retrieved="2026-12-23"),
             source("ekotoba", None, version="1"),
+            source("ekotoba-research", None, version="fixture-1"),
             source("tagcomplete", "MIT", version="fixture-1"),
             source("wangjue520", "MIT", version="fixture-1"),
             source("wikidata", "CC0-1.0", retrieved="2026-12-23"),

@@ -61,6 +61,31 @@
                 "zh": "畫面效果",
                 "en": "Picture effects"
               }
+            },
+            {
+              "id": "style/look",
+              "name": {
+                "zh": "畫風與質感",
+                "en": "Overall look"
+              }
+            }
+          ]
+        },
+        {
+          "id": "light-colour",
+          "name": {
+            "zh": "光線與色彩",
+            "en": "Light and colour"
+          },
+          "holds": "light direction",
+          "file": "visual-basics/light-colour.jsonl",
+          "subcategories": [
+            {
+              "id": "light-colour/direction",
+              "name": {
+                "zh": "光線方向",
+                "en": "Light direction"
+              }
             }
           ]
         }
@@ -73,9 +98,85 @@
         "en": "Storyboard"
       },
       "categories": []
+    },
+    {
+      "id": "visual-authors",
+      "name": {
+        "zh": "作者",
+        "en": "Authors"
+      },
+      "categories": [
+        {
+          "id": "author",
+          "name": {
+            "zh": "作者",
+            "en": "Authors"
+          },
+          "holds": "authors by field",
+          "file": "visual-authors/author.jsonl",
+          "subcategories": [
+            {
+              "id": "author/animation",
+              "name": {
+                "zh": "動畫",
+                "en": "Animation"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "description_files": [
     "descriptions/wikipedia.jsonl"
+  ],
+  "record_files": {
+    "styles": "records/styles.jsonl",
+    "terms": "records/terms.jsonl",
+    "authors": "records/authors.jsonl"
+  },
+  "families": [
+    {
+      "id": "photography",
+      "name": {
+        "zh": "攝影",
+        "en": "Photography"
+      }
+    },
+    {
+      "id": "film-tv",
+      "name": {
+        "zh": "影視",
+        "en": "Film and television"
+      }
+    },
+    {
+      "id": "animation",
+      "name": {
+        "zh": "動畫",
+        "en": "Animation"
+      }
+    },
+    {
+      "id": "drawing-painting",
+      "name": {
+        "zh": "手繪與繪畫",
+        "en": "Drawing and painting"
+      }
+    },
+    {
+      "id": "print-graphic",
+      "name": {
+        "zh": "印刷與平面",
+        "en": "Print and graphic design"
+      }
+    },
+    {
+      "id": "3d-games",
+      "name": {
+        "zh": "3D 與遊戲",
+        "en": "3D and games"
+      }
+    }
   ]
 }
