@@ -10,7 +10,8 @@
 - A ban in the terms of a site holds for all its pages, and a ban on one page for every use of that page.
 - Terms that bar derivative works do not by themselves exclude a paraphrase. VICE, StudioBinder and Encyclopedia.com get
   none, because their terms also bar automated access. Their pages are cited by link only.
-- The terms of the hosts in the last section were never opened. They need a check before the dataset is published.
+- The terms of the hosts in the last section were never opened, but for eiga.com. They need a check before the dataset is
+  published.
   "Published" means that the repository or the dataset is made public. Both are private now.
 - To be settled before that: Sketchfab's terms limit scraping for publishing. Nobody may "collect, aggregate, mine,
   scrape, or otherwise use" its content "for the purposes of publishing", and one paraphrase (ek-009547) rests on a page
@@ -230,12 +231,71 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 
 ## Hosts whose terms were never opened
 
-347 hosts. Some also stand in the first table, where only a notice on the page was seen.
+The list at the end has 347 hosts; three sites stand there twice, with and without `www.`. Some also stand in the first
+table, where only a notice on the page was seen.
 
-Ten more hosts are cited but stand neither in the first table nor in the list below. Their terms were not opened either,
-and they belong to the same check before publishing: artmuseum.princeton.edu, designmodo.com, petapixel.com,
-pmc.ncbi.nlm.nih.gov, publish.fid-media.de, utsa.pressbooks.pub, www.adobe.com, www.ballstatedaily.com,
-www.theguardian.com and zokeifile.musabi.ac.jp.
+That list and the first table were drawn up from the pages with a row in `source_quotes`, so they missed hosts. On
+2026-12-25 a program took the host of every address in `plugin/data/records/*.jsonl`, in the `references` of every field
+as well as in the quotes and paraphrases, and of every address in `inputs/records/synonym-evidence.jsonl`. A host counts
+as covered when it, or the site it is a subdomain of, stands in the first table or in the list, whatever the `www.`. The
+three groups below are not covered. Their terms were not opened either, with the one exception named, and they belong to
+the same check before publishing.
+
+**Quoted, 10 hosts:** artmuseum.princeton.edu, designmodo.com, petapixel.com, pmc.ncbi.nlm.nih.gov,
+publish.fid-media.de, utsa.pressbooks.pub, www.adobe.com, www.ballstatedaily.com, www.theguardian.com and
+zokeifile.musabi.ac.jp.
+
+**Cited by link in the records, 28 hosts.** The dataset holds no quote and no paraphrase from them, and they support no
+background or trait text. "No condition" means that the page supports the statement that a style has no necessary
+condition. The last column names hosts of the same site that are covered or stand in this table; that does not settle the
+terms of the host itself.
+
+| Host | Supports only | Near match |
+|---|---|---|
+| ameblo.jp | techniques | |
+| americanart.si.edu | techniques | festival.si.edu in the list |
+| cockatrice.lochac.sca.org | techniques | |
+| dspace.zcu.cz | original name | |
+| eiga.com | techniques | anime.eiga.com in the first table; the terms opened for it stand on eiga.com |
+| es.wikipedia.org | techniques | other Wikipedias in the list |
+| finance.sina.cn | no condition, techniques | gameapp.sina.cn in the first table, not quoted |
+| getnavi.jp | no condition | |
+| hu.wikipedia.org | authors, original name | other Wikipedias in the list |
+| human.libretexts.org | techniques | |
+| jiaocheng.hxsd.com | families, techniques | |
+| ku.gamersky.com | families | |
+| libguides.usc.edu | families | scalar.usc.edu in the list |
+| lup.lub.lu.se | techniques | |
+| news.qq.com | techniques | gouhuo.qq.com in the list |
+| otocoto.jp | families, techniques | |
+| rar.design | techniques | |
+| scholar.kyobobook.co.kr | families | |
+| www.aisixiang.com | families | |
+| www.arte.gov.tw | families | ed.arte.gov.tw in the list |
+| www.framerated.co.uk | families, no condition | |
+| www.gizmodo.jp | families, techniques | |
+| www.kodakjapan.com | techniques | |
+| www.notebookcheck.net | techniques | |
+| www.ourstarblazers.com | techniques | |
+| www.pcgamer.com | families | |
+| www.tofugu.com | techniques | |
+| zh.moegirl.org.cn | families, techniques | |
+
+**Cited only as evidence for synonyms, 65 hosts.** They stand in `inputs/records/synonym-evidence.jsonl` with title and
+address, not in the plugin, and nothing is quoted from them: www.1111.com.tw, www.163.com, aboutphotography.blog,
+www.afpbb.com, www.alternativephotography.com, apjjf.org, applealmond.com, armycommunications.tpub.com,
+www.art-school.co.jp, www.azothbooks.com, www.beautimode.com, big5.sj33.cn, www.bilibili.com, blog.udn.com,
+breeze1985.pixnet.net, www.businesstoday.com.tw, canon.jp, chenmiaoxuan520.pixnet.net, clab.org.tw, class.tn.edu.tw,
+dictionary.archivists.org, www.digitalcameraworld.com, digitized-life.blogspot.com, en.wiktionary.org,
+www.epochtimes.com, family.tc.edu.tw, www.flickr.com, flipermag.com, fomu.be, www.fotobeginner.com, gamerant.com,
+gnn.gamer.com.tw, www.gvsu.edu, help.maxon.net, hojenjen.com, home-plus-art.com, www.imageforum.co.jp,
+insightnews.network, it-trend.jp, jj-photo.com, k.sina.cn, karapaia.com, library.dcview.com, lp.p.pia.jp,
+meisei.repo.nii.ac.jp, www.mgboom.com, www.mirrormedia.mg, www.moneyweekly.com.tw, news.pts.org.tw, newtalk.tw,
+www.photografan.com, porquebase.blogspot.com, www.sciencecompany.com, serai.jp, www.setn.com, sites.google.com,
+stillmemoir.com, www.storm.mg, taitung.news, www.tamron.com.hk, terms.naer.edu.tw, www.timeanddate.com,
+www.tokyoartbeat.com, udn.com and www.vakiodaily.com.
+
+`inputs/dropped-claims.jsonl` holds no web address.
 
 ```text
 24filmmag.com

@@ -97,7 +97,16 @@ not add facts about the person's life.
   `subcategory` and `secondary_categories` in `data/visual-basics/style.jsonl`.
 - A trait text is 已查證 only if `verified_by` is `ai`, and 人工修正 if it is `user`. Terms
   and authors have no `common`: look at `verified_by` in their `visual_traits`.
+- `conditions` null means 未整理, nobody assessed it. An empty list as the `value` in each
+  language means 無, there are none.
+- Any other field that is null, and an empty `techniques` or `authors`, is （無資料）.
+- 未確認 is `confirmed_by` null; 已確認 is `ai` or `user`. `origin` `ai` is AI 產生, and
+  `manual` is 人工修正.
 - `source_quotes` holds the quotes, and `source_paraphrase` the paraphrases. Each names
-  its `field` and `url`.
+  its `field` and `url`. Where `quote` is null, use the paraphrase with the same `url`; if
+  there is none, `reason` is the reason of （無原句：…）. A page in `references` that is in
+  neither list has no collected passage.
+- `origin_language_note`, when not null, says why no source in the language of origin
+  could be used.
 - A technique does not list the styles that use it: search for its `id` in
   `data/records/styles.jsonl`.
