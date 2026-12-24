@@ -132,6 +132,9 @@ def test_repeated_quote_shown_once_under_its_page(run, dataset):  # noqa: F811
     quote = "來源原句：手前の被写体は白く飛び、背景は暗く沈みます。"
     assert lines.count(quote) == 1
     assert "\thttps://example.org/ja/disposable-camera\t" in lines[lines.index(quote) - 1]
+    # One page is one source under the title seen first, here that of the families.
+    assert [line for line in lines if line.startswith("依據 ") and "/ja/disposable-camera\t" in line] == [
+        "依據 2：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24"]
 
 
 def test_paraphrase_shown_as_no_quote_under_its_page(run, dataset):  # noqa: F811

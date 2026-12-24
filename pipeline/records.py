@@ -69,7 +69,7 @@ corrections.jsonl   what the user decided: {"id", "field", "language", "value"} 
 required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the checked
                   terms, all of whose values must be verified, with traits, and for a
                   style conditions and historical background, in every language of
-                  RECORD_LANGUAGES. A term may lack the background and any entry the
+                  LANGUAGES. A term may lack the background and any entry the
                   original name, but what is there must be verified. So must every
                   link of a common style to a technique or author, but it may
                   have none. An author named by a common style is required
@@ -159,7 +159,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, RECORD_LANGUAGES, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
+    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
     normalise,
 )
 from pipeline.files import read_rows
@@ -185,9 +185,9 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 FAMILY, TECHNIQUES, AUTHORS = ("families", None), ("techniques", None), ("authors", None)
 LINKS = (TECHNIQUES, AUTHORS)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
-BACKGROUND = [("historical_background", language) for language in RECORD_LANGUAGES]
-TRAITS = [("visual_traits", language) for language in RECORD_LANGUAGES]
-CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
+BACKGROUND = [("historical_background", language) for language in LANGUAGES]
+TRAITS = [("visual_traits", language) for language in LANGUAGES]
+CONDITIONS = [("conditions", language) for language in LANGUAGES]
 SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LINKS]
 STYLE_SLOTS = {FAMILY, *CONDITIONS, *LINKS}
 
@@ -211,7 +211,7 @@ class Records:
 def slot_of(field, language):
     """Return the slot of the value that a row with this field and language gives, or None if there is none."""
     if field == "original_name":
-        is_foreign = _is_language(language) and _main_language(language) not in RECORD_LANGUAGES
+        is_foreign = _is_language(language) and _main_language(language) not in LANGUAGES
         return ORIGINAL_NAME if is_foreign else None
     return (field, language) if (field, language) in SLOTS else None
 
@@ -413,7 +413,7 @@ def _with_texts(record, slots):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):
-        background = dict.fromkeys(RECORD_LANGUAGES)
+        background = dict.fromkeys(LANGUAGES)
     return {
         **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "visual_traits": traits,
         "source_quotes": [], "source_paraphrase": [],  # filled once the record has all its fields
@@ -566,7 +566,7 @@ class _Files:
         for technique in techniques:
             self._check_link("techniques", row["id"], technique)
         if row["conditions"] is not None:
-            _check_fields(row["conditions"], *RECORD_LANGUAGES)
+            _check_fields(row["conditions"], *LANGUAGES)
             for texts in row["conditions"].values():
                 _check_value("conditions", texts)
 

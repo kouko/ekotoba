@@ -77,8 +77,7 @@ entries of other domains. All fields of its kind are present:
                                   most 300 characters. It is no quote and must be
                                   shown as a paraphrase. "source_quotes" holds an
                                   item with this field and url whose reason is "reuse
-                                  not allowed". Empty when nothing was collected; may
-                                  be absent in an older dataset
+                                  not allowed". Empty when nothing was collected
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
@@ -88,8 +87,7 @@ and in the kind "styles" only:
                                   condition, otherwise in none
     techniques                    list of record values, each holding the id of an
                                   entry in the group "technique", never that of the
-                                  record itself; may be absent in a dataset
-                                  without groups
+                                  record itself
     authors                       list of record values, each holding the id of an
                                   entry of "visual-authors"
 
@@ -114,7 +112,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
-RECORD_LANGUAGES = ("zh", "ja", "en")
 AUTHOR_DOMAIN = "visual-authors"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
@@ -343,12 +340,12 @@ def _check_record(record, kind, entries, families, groups, sources):
     record_id = record["id"]
     is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
     _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
-    traits = [record["visual_traits"][language] for language in RECORD_LANGUAGES]
+    traits = [record["visual_traits"][language] for language in LANGUAGES]
     _check(any(traits), f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:
             _check_record_value(value, sources)
-    backgrounds = [record["historical_background"][language] for language in RECORD_LANGUAGES]
+    backgrounds = [record["historical_background"][language] for language in LANGUAGES]
     if any(backgrounds):
         _check(all(backgrounds), f"{record_id} has a historical background in some languages only")
         for value in backgrounds:
@@ -357,7 +354,7 @@ def _check_record(record, kind, entries, families, groups, sources):
     if original_name is not None:
         _check_record_value(original_name, sources)
         _check_content(original_name["language"])
-        is_foreign = original_name["language"].split("-")[0] not in RECORD_LANGUAGES
+        is_foreign = original_name["language"].split("-")[0] not in LANGUAGES
         _check(is_foreign, f"{record_id} has an original name in a language of the names")
     _check_content(record["source_quotes"], list)
     for item in record["source_quotes"]:
@@ -372,13 +369,12 @@ def _check_record(record, kind, entries, families, groups, sources):
     _check(family_ids, f"{record_id} has no family")
     _check(set(family_ids) <= families.keys(), f"{record_id} has an unknown family")
     if record["conditions"] is not None:
-        for language in RECORD_LANGUAGES:
+        for language in LANGUAGES:
             _check_record_value(record["conditions"][language], sources, kind=list)
-        filled = {bool(record["conditions"][language]["value"]) for language in RECORD_LANGUAGES}
+        filled = {bool(record["conditions"][language]["value"]) for language in LANGUAGES}
         _check(len(filled) == 1, f"{record_id} has conditions in some languages only")
-    techniques = record["techniques"] if groups else record.get("techniques", [])
-    _check_content(techniques, list)
-    for technique in techniques:
+    _check_content(record["techniques"], list)
+    for technique in record["techniques"]:
         _check_record_value(technique, sources)
         technique_id = technique["value"]
         _check(technique_id != record_id, f"{record_id} is its own technique")
@@ -402,7 +398,7 @@ def _check_source_quote(item, record):
 
 
 def _check_paraphrases(record):
-    record_id, paraphrases = record["id"], record.get("source_paraphrase", [])
+    record_id, paraphrases = record["id"], record["source_paraphrase"]
     banned = {(item["field"], item["url"]) for item in record["source_quotes"] if item["reason"] == REUSE_BANNED}
     _check_content(paraphrases, list)
     for item in paraphrases:

@@ -140,7 +140,6 @@ from pathlib import Path
 from ekotoba.dataset import (
     AUTHOR_DOMAIN,
     LANGUAGES,
-    RECORD_LANGUAGES,
     REUSE_BANNED,
     DatasetError,
     entry_groups,
@@ -411,14 +410,14 @@ def _searched_record_values(record):
         if record["original_name"]:
             yield EXACT_SYNONYM, "original_name", record["original_name"]
         yield from _trait_values(record)
-        for language in RECORD_LANGUAGES:
+        for language in LANGUAGES:
             if record["historical_background"][language]:
                 yield DESCRIPTION, f"historical_background.{language}", record["historical_background"][language]
 
 
 def _trait_values(record):
     if record:
-        for language in RECORD_LANGUAGES:
+        for language in LANGUAGES:
             if record["visual_traits"][language]:
                 yield DESCRIPTION, f"visual_traits.{language}", record["visual_traits"][language]
 
@@ -679,7 +678,7 @@ def _record_details(record, entries):
     if record is None or "families" not in record:
         return record
     linked = {
-        field: [{**link, "names": _names(entries[link["value"]])} for link in record.get(field, [])]
+        field: [{**link, "names": _names(entries[link["value"]])} for link in record[field]]
         for field in ("techniques", "authors")
     }
     return {**record, **linked}
@@ -723,16 +722,19 @@ def _value_text(value, sources):
 
 def _record_text(record, groups, dataset):
     """Return the lines of a record; `groups` are those of its entry."""
-    references = []  # each page once, numbered in the order of first use
+    references = {}  # url -> its page as first cited; the order gives the numbers
 
     def line(label, text, value):
         notes = [f"來源：{dataset.sources[value['source']]['name']}"]
         if value["verified_by"] != "user":  # a correction by the user replaces what the AI wrote
             notes.append(ORIGIN_MARKS[value["origin"]])
         notes.append(VERIFICATIONS[value["verified_by"]])
-        references.extend(page for page in value["references"] if page not in references)
+        for page in value["references"]:
+            references.setdefault(page["url"], page)
         if value["references"]:
-            notes.append(f"依據 {'、'.join(str(references.index(page) + 1) for page in value['references'])}")
+            urls = list(references)
+            numbers = dict.fromkeys(urls.index(page["url"]) + 1 for page in value["references"])
+            notes.append(f"依據 {'、'.join(map(str, numbers))}")
         if value["origin_language_note"]:
             notes.append(f"沒有可用的原生語言來源：{value['origin_language_note']}")
         return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
@@ -747,7 +749,7 @@ def _record_text(record, groups, dataset):
         families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
         lines.append(line("畫風大類", families, record["families"]))
     for field, title in (("historical_background", "歷史背景"), ("visual_traits", "視覺特徵")):
-        for language in RECORD_LANGUAGES:
+        for language in LANGUAGES:
             label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
             lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
     if is_style:
@@ -755,7 +757,7 @@ def _record_text(record, groups, dataset):
         if conditions is None:
             lines.append("必要條件：未整理")
         else:
-            for language in RECORD_LANGUAGES:
+            for language in LANGUAGES:
                 value = conditions[language]
                 lines.append(line(f"{LANGUAGE_NAMES[language]}必要條件", "、".join(value["value"]) or "無", value))
         for field, label in (("techniques", "慣用技法"), ("authors", "相關作者")):
@@ -765,7 +767,7 @@ def _record_text(record, groups, dataset):
             if not record[field] and (field == "authors" or "style" in groups):
                 lines.append(f"{label}：{NO_DATA}")
     passages = {}  # url -> its lines, each once, also when it supports several fields
-    for item in record.get("source_paraphrase", []):
+    for item in record["source_paraphrase"]:
         passages.setdefault(item["url"], {})[f"來源改寫（非原文）：{item['text']}"] = None
     paraphrased = set(passages)
     for item in record["source_quotes"]:
@@ -776,7 +778,7 @@ def _record_text(record, groups, dataset):
         else:
             text = f"來源原句：{item['quote']}"
         passages.setdefault(item["url"], {})[text] = None
-    for number, page in enumerate(references, 1):
+    for number, page in enumerate(references.values(), 1):
         language = LANGUAGE_NAMES.get(page["language"], page["language"])
         lines.append(f"依據 {number}：{page['title']}\t{page['url']}\t{language}\t取得日期 {page['retrieved']}")
         lines.extend(passages.pop(page["url"], ()))

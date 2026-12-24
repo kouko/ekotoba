@@ -40,12 +40,12 @@ def replace_once(root, file, old, new):
 
 
 def edit_record(root, file, entry_id, path, content):
-    """Set the field at `path`, a list of keys, in the record of `entry_id`, which may lack only the paraphrases."""
+    """Set the field at `path`, a list of keys, in the record of `entry_id`."""
     rows = [json.loads(line) for line in (root / file).read_text(encoding="utf-8").splitlines()]
     target = next(row for row in rows if row["id"] == entry_id)
     for key in path[:-1]:
         target = target[key]
-    assert path == ["source_paraphrase"] or target[path[-1]] != content
+    assert target[path[-1]] != content
     target[path[-1]] = content
     (root / file).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
     update_checksum(root, file)
@@ -277,25 +277,17 @@ def test_technique_by_secondary_place_but_never_the_style_itself(dataset):
     assert caught.value.file == STYLES
 
 
-def test_techniques_may_be_absent_only_without_groups(dataset):
+@pytest.mark.parametrize("field", ["techniques", "source_paraphrase"])
+def test_style_record_without_a_field_is_named(dataset, field):
     path = dataset / STYLES
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     for row in rows:
-        del row["techniques"]
+        del row[field]
     path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     update_checksum(dataset, STYLES)
     with pytest.raises(DatasetError) as caught:
         load(dataset)
     assert caught.value.file == STYLES
-
-    path = dataset / "catalogue.json"
-    catalogue = json.loads(path.read_text(encoding="utf-8"))
-    for category in catalogue["domains"][0]["categories"]:
-        for subcategory in category["subcategories"]:
-            subcategory.pop("group", None)
-    path.write_text(json.dumps(catalogue), encoding="utf-8")
-    update_checksum(dataset, "catalogue.json")
-    assert "ek-000103" in load(dataset).records
 
 
 def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):
