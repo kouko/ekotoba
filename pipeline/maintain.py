@@ -96,6 +96,9 @@ items. Each item has "kind" and
                   its field cites the page: "id", "name" and "quote", the stored
                   row. Check the value, or change or delete the row in
                   records/source-quotes.jsonl
+    paraphrase    a paraphrase that is not on its record: "id", "name", "reason" and
+                  "paraphrase", the stored row. Have it checked, or change or delete
+                  the row in records/source-paraphrases.jsonl
     held          a tag awaiting exclusion review: "tag"
     candidate     a term the judge could not place: "key", "id", "reason"
 The last two are decided by a new verdict, see `pipeline.selection`.
@@ -147,7 +150,8 @@ COMMAND = "uv run python -m pipeline.maintain"
 USAGE = f"""\
 用法：{COMMAND} fetch
       {COMMAND} rebuild
-      {COMMAND} review [--kind core|record|category|correction|dropped|quote|held|candidate] [--json]
+      {COMMAND} review [--kind core|record|category|correction|dropped|quote|paraphrase|held|candidate]
+          [--json]
       {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
@@ -173,8 +177,15 @@ KINDS = {
     "correction": "詞彙已不存在的修正",
     "dropped": "來源已改變、不再有作用的捨棄項目",
     "quote": "沒有放進紀錄的原句，因為欄位中已查證的內容沒有引用它的頁面",
+    "paraphrase": "沒有放進紀錄的來源改寫",
     "held": "等待排除審查的標籤",
     "candidate": "無法判定的候選詞",
+}
+LEFT_OFF = {  # why a paraphrase is not on its record
+    "uncited": "欄位中已查證的內容沒有引用這個頁面",
+    "unchecked": "還沒有檢查",
+    "changed": "檢查之後改過，需要重新檢查",
+    "unsupported": "檢查沒有通過",
 }
 NO_DATA = "（無資料）"
 CONFIRMERS = {"ai": "AI", "user": "使用者"}
@@ -930,6 +941,12 @@ def _review_items(stage, result, claims):
         {"kind": "quote", "id": row["id"], "name": _name(entries[row["id"]]), "quote": row}
         for row in result.left_off_quotes
     ]
+    for left_off in result.left_off_paraphrases:
+        row, reason = left_off["paraphrase"], LEFT_OFF[left_off["reason"]]
+        if left_off["reason"] == "unsupported":
+            reason = f"{reason}：{row['check']['reason']}"
+        name = _name(entries[row["id"]])
+        items.append({"kind": "paraphrase", "id": row["id"], "name": name, "reason": reason, "paraphrase": row})
     items += [{"kind": "held", "tag": held[form]} for form in sorted(held)]
     items += [
         {"kind": "candidate", "key": row["key"], "id": row["id"], "reason": row["reason"]}
@@ -1228,6 +1245,9 @@ def _item_text(item):
         row = item["quote"]
         text = f"（無原句：{row['reason']}）" if row["quote"] is None else row["quote"]
         return f"  {item['id']} {item['name']} {row['field']} {row['url']}：{text}"
+    if kind == "paraphrase":
+        row = item["paraphrase"]
+        return f"  {item['id']} {item['name']} {row['field']} {row['url']}：{row['text']}\n    原因：{item['reason']}"
     if kind == "record":
         slot = " ".join(filter(None, [item["field"], item["language"]]))
         content = "、".join(_items(item)) or "無" if item["value"] is not None else ""

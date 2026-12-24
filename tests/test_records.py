@@ -6,7 +6,7 @@ import pytest
 
 from ekotoba.dataset import load
 from pipeline.build import BuildError, build
-from pipeline.records import research_hash
+from pipeline.records import paraphrase_hash, research_hash
 from test_build import CLAIMS, claim, contents, inputs, out  # noqa: F401 (inputs and out are fixtures)
 from test_build_changes import edit_json, remove_sources
 from test_build_decisions import add_rows
@@ -110,6 +110,20 @@ def source_quote(entry_id=TERM, **changes):
     }
 
 
+def banned_page(entry_id=TERM, **changes):
+    return source_quote(entry_id, **{"quote": None, "reason": "reuse not allowed", **changes})
+
+
+def source_paraphrase(entry_id=TERM, **changes):
+    """A paraphrase of the Japanese page, with a check that supports it unless `changes` holds another."""
+    row = {
+        "id": entry_id, "field": "visual_traits", "url": page("ja")["url"], "language": "ja",
+        "text": "光を受けた髪は明るい。", **changes,
+    }
+    passed = {"hash": paraphrase_hash(row), "result": "supported", "reason": None, "date": "2026-12-24"}
+    return {"check": passed, **row}
+
+
 def missing(entry_id, field, language=None):
     return {"id": entry_id, "field": field, "language": language}
 
@@ -165,6 +179,7 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
         "common": True,
         "original_name": None,
         "source_quotes": [],
+        "source_paraphrase": [],
         "historical_background": {
             "zh": verified("閃光燈緊貼鏡頭，只照亮近處。"),
             "ja": verified("発光部がレンズに近く、手前だけを照らす。"),
@@ -216,6 +231,45 @@ def test_quote_built_from_input(stored, out):  # noqa: F811
         {"field": "historical_background", **ja},
         {"field": "conditions", **ja, "quote": longest},
     ]
+
+
+def test_only_a_paraphrase_with_a_current_supporting_check_is_built(stored, out):  # noqa: F811
+    add_checked(stored, *camera_rows())
+    good, en = source_paraphrase(CAMERA), {"url": page("en")["url"], "language": "en"}
+    failed = {**good["check"], "result": "unsupported", "reason": "The wording is too close."}
+    unusable = {
+        "unchecked": source_paraphrase(CAMERA, field="historical_background", check=None),
+        "changed": source_paraphrase(CAMERA, field="conditions", text="別の文。", check=good["check"]),
+        "unsupported": source_paraphrase(CAMERA, **en, check={**failed, "hash": source_paraphrase(**en)["check"]["hash"]}),
+    }
+    fields = ("visual_traits", "historical_background", "conditions")
+    banned = [*(banned_page(CAMERA, field=field) for field in fields), banned_page(CAMERA, **en)]
+    add_rows(stored, "records/source-quotes.jsonl", *banned)
+    add_rows(stored, "records/source-paraphrases.jsonl", good, *unusable.values())
+
+    result = build(stored, RECORD_CLAIMS, out)
+
+    assert {item["reason"]: item["paraphrase"] for item in result.left_off_paraphrases} == unusable
+    record = load(out).records[CAMERA]
+    assert record["source_paraphrase"] == [
+        {"field": "visual_traits", "url": "https://ja.example.org/page", "language": "ja", "text": "光を受けた髪は明るい。"},
+    ]
+    assert len(record["source_quotes"]) == 4
+
+
+@pytest.mark.parametrize("changes", [
+    {"quote": "髪が明るく光る。", "reason": None}, {"reason": "page refuses automated reading"},
+    {"field": "conditions"}, {"language": "en"},
+])
+def test_paraphrase_of_a_page_without_a_ban_rejected(stored, out, changes):  # noqa: F811
+    add_checked(stored, *camera_rows())
+    add_rows(stored, "records/source-quotes.jsonl", banned_page(CAMERA, **changes))
+    add_rows(stored, "records/source-paraphrases.jsonl", source_paraphrase(CAMERA))
+
+    with pytest.raises(BuildError, match="source-paraphrases.jsonl row 1: .*reuse not allowed"):
+        build(stored, RECORD_CLAIMS, out)
+
+    assert not out.exists()
 
 
 @pytest.mark.parametrize(
@@ -432,6 +486,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "common": False,
             "original_name": None,
             "source_quotes": [],
+            "source_paraphrase": [],
             "historical_background": {"zh": None, "ja": None, "en": None},
             "families": unverified(["drawing-painting"], "ekotoba", "ai"),
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
@@ -443,6 +498,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "id": OTHER_AUTHOR,
             "original_name": None,
             "source_quotes": [],
+            "source_paraphrase": [],
             "historical_background": {"zh": None, "ja": None, "en": None},
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Long static shots.", "comfyui-stylebook", "source")},
         },
@@ -596,6 +652,13 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("source-quotes", source_quote(url="https://danbooru.donmai.us/wiki_pages/x"), "danbooru.donmai.us"),
         ("source-quotes", source_quote(url="https://github.com/x/visual-style-compendium/blob/main/README.md"),
          "visual-style-compendium"),
+        pytest.param("source-paraphrases", source_paraphrase(text="光" * 301), "300", id="paraphrase-over-300-characters"),
+        ("source-paraphrases", source_paraphrase(url="https://dic.pixiv.net/a/x"), "dic.pixiv.net"),
+        ("source-paraphrases", source_paraphrase(url="https://danbooru.donmai.us/wiki_pages/x"), "danbooru.donmai.us"),
+        ("source-paraphrases", source_paraphrase(url="https://github.com/x/visual-style-compendium"),
+         "visual-style-compendium"),
+        ("source-paraphrases", source_paraphrase(), "does not cite"),
+        ("source-paraphrases", source_paraphrase(check={"result": "supported"}), "hash"),
     ],
 )
 def test_malformed_row_is_named_with_its_file(stored, out, file, row, named):  # noqa: F811

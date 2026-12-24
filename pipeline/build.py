@@ -180,6 +180,7 @@ class Build:
     orphaned_corrections: list  # rows of corrections.jsonl whose entry does not exist
     unmatched_drops: list  # rows of dropped-claims.jsonl that match no claim
     left_off_quotes: list  # rows of records/source-quotes.jsonl whose page the record does not cite
+    left_off_paraphrases: list  # as in pipeline.records.Records
 
 
 def value_hash(value):
@@ -297,7 +298,7 @@ def build(inputs, claims, out):
     unmatched = [row for name, row in dropped.items() if name not in matched and row["source"] not in removed]
     return Build(
         entries, confirmable, unconfirmed, records.by_kind, records.unverified, uncategorised, newly_retired, orphans,
-        unmatched, records.left_off_quotes,
+        unmatched, records.left_off_quotes, records.left_off_paraphrases,
     )
 
 

@@ -40,12 +40,12 @@ def replace_once(root, file, old, new):
 
 
 def edit_record(root, file, entry_id, path, content):
-    """Set the field at `path`, a list of keys, in the record of `entry_id`."""
+    """Set the field at `path`, a list of keys, in the record of `entry_id`, which may lack only the paraphrases."""
     rows = [json.loads(line) for line in (root / file).read_text(encoding="utf-8").splitlines()]
     target = next(row for row in rows if row["id"] == entry_id)
     for key in path[:-1]:
         target = target[key]
-    assert target[path[-1]] != content
+    assert path == ["source_paraphrase"] or target[path[-1]] != content
     target[path[-1]] = content
     (root / file).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
     update_checksum(root, file)
@@ -248,6 +248,10 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "reason"], "Gone.", id="both-quote-and-reason"),
         pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "reason"], " ", id="blank-reason"),
         pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "language"], "", id="quote-without-language"),
+        # The record quotes this page.
+        pytest.param(STYLES, "ek-000101", ["source_paraphrase"],
+                     [{"field": "visual_traits", "url": "https://example.org/ja/disposable-camera", "language": "ja",
+                       "text": "手前が明るい。"}], id="paraphrase-beside-a-quote"),
     ],
 )
 def test_damaged_record_is_named(dataset, file, entry_id, path, content):

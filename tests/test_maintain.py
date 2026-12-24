@@ -13,7 +13,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.maintain import main
 from test_build import contents
-from test_records import check, page, research, source_quote
+from test_records import banned_page, check, page, research, source_paraphrase, source_quote
 from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
 
 # sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
@@ -350,7 +350,10 @@ def test_review_before_the_first_build(run, inputs, out):
     report = json.loads(text)
     assert code == 0 and report["schema_version"] == 1
     # The 13 fields of the core entry; its English synonyms and its aliases are two values each.
-    assert report["counts"] == {"core": 15, "record": 0, "category": 0, "correction": 1, "dropped": 1, "quote": 0, "held": 1, "candidate": 1}
+    assert report["counts"] == {
+        "core": 15, "record": 0, "category": 0, "correction": 1, "dropped": 1, "quote": 0, "paraphrase": 0, "held": 1,
+        "candidate": 1,
+    }
     assert report["total"] == len(report["items"]) == 19
     [name] = [item for item in report["items"] if (item.get("field"), item.get("language")) == ("names", "zh")]
     assert name == {
@@ -635,6 +638,34 @@ def test_quote_leaves_with_its_reference(run, recorded, inputs, out):
     assert report["items"] == [{"kind": "quote", "id": CATS, "name": "貓耳", "quote": quote}]
     text = run("review", "--kind", "quote")[1]
     assert "ek-000001 貓耳 visual_traits https://ja.example.org/page：髪が明るく光る。" in text
+
+
+def test_paraphrase_left_out_is_named_with_its_reason(run, recorded, inputs, out):
+    row = research(CATS, "visual_traits", "ja", "trait ja")
+    write(inputs / "records" / "research.jsonl", row)
+    write(inputs / "records" / "checks.jsonl", check(row))
+    write(inputs / "records" / "source-quotes.jsonl", banned_page(CATS))
+    path = inputs / "records" / "source-paraphrases.jsonl"
+
+    def left_out():
+        assert run("rebuild")[0] == 0
+        assert load(out).records[CATS]["source_paraphrase"] == []
+        [item] = json.loads(run("review", "--kind", "paraphrase", "--json")[1])["items"]
+        return item
+
+    unchecked = source_paraphrase(CATS, check=None)
+    write(path, unchecked)
+    assert left_out() == {
+        "kind": "paraphrase", "id": CATS, "name": "貓耳", "reason": "還沒有檢查", "paraphrase": unchecked,
+    }
+    text = run("review", "--kind", "paraphrase")[1]
+    assert "ek-000001 貓耳 visual_traits https://ja.example.org/page：光を受けた髪は明るい。\n    原因：還沒有檢查" in text
+
+    write(path, source_paraphrase(CATS))
+    assert run("rebuild")[0] == 0 and len(load(out).records[CATS]["source_paraphrase"]) == 1
+    trait = ("correct", "cat ears", "visual_traits", "--by", "user", "--language", "ja")
+    assert run(*trait, "--set", "頭に猫の耳がある。")[0] == 0  # the text of the user cites no page
+    assert left_out()["reason"] == "欄位中已查證的內容沒有引用這個頁面"
 
 
 def test_ai_cannot_replace_user_trait(run, recorded, inputs, out, tmp_path):

@@ -134,6 +134,19 @@ def test_repeated_quote_shown_once_under_its_page(run, dataset):  # noqa: F811
     assert "\thttps://example.org/ja/disposable-camera\t" in lines[lines.index(quote) - 1]
 
 
+def test_paraphrase_shown_as_no_quote_under_its_page(run, dataset):  # noqa: F811
+    page = {"field": "visual_traits", "url": "https://example.org/en/disposable-camera", "language": "en"}
+    edit_record(dataset, STYLES, "ek-000101", ["source_quotes", 1, "reason"], "reuse not allowed")
+    edit_record(dataset, STYLES, "ek-000101", ["source_paraphrase"], [{**page, "text": "What is near looks too bright."}])
+
+    output = run("show", "ek-000101", root=dataset)[1]
+
+    expected = CAMERA_RECORD.replace(
+        "（無原句：Invented reason: the page forbids reuse.）", "來源改寫（非原文）：What is near looks too bright.",
+    )
+    assert record_lines(output) == expected != CAMERA_RECORD
+
+
 def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
     judged = "［來源：ekotoba-research；AI 產生；未查證］"
 

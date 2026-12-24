@@ -92,6 +92,19 @@ source-quotes.jsonl   what a page says, as evidence for a field of a record:
                           or null when it cannot be read or reused
     "reason"              why there is no quote, else null
 
+source-paraphrases.jsonl   what a page that forbids quoting or reprinting says, reworded:
+    "id", "field", "url", "language"   as in the row of source-quotes.jsonl for that
+                          page, which must exist and have the reason REUSE_BANNED.
+                          A row of research.jsonl for the field must cite the page
+    "text"                the paraphrase in the language of the page, at most
+                          QUOTE_LIMIT characters
+    "check"               null until a second AI compared the text with the page, then
+        "hash"            `paraphrase_hash` of the row that was checked
+        "result"          "supported" when the text is faithful to the page and not too
+                          close to its wording, "unsupported" when either fails
+        "reason"          what failed; null when supported
+        "date"            the day of the check, like "2026-12-24"
+
 inputs/stylebook.jsonl, which `pipeline.stylebook` writes, holds the English
 texts as published: {"key", "kind": "style" | "author", "name", "traits"}. "key"
 is unique in the file. "traits" is null for an item without a text. Other fields
@@ -120,6 +133,8 @@ A quote is outside the hash: it adds evidence and changes no statement. It is on
 the record while a published value of its field, in any language, has the page in
 its references. A quote whose page left them, or whose values are all unverified,
 is left off, which does not fail the build; `Records.left_off_quotes` names it.
+The same holds for a paraphrase. It is also left off unless its check has its hash
+and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
@@ -140,7 +155,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from ekotoba.dataset import (
-    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, RECORD_LANGUAGES, STYLE_CATEGORY, entry_groups, normalise,
+    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, RECORD_LANGUAGES, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
+    normalise,
 )
 from pipeline.files import read_rows
 
@@ -184,6 +200,8 @@ class Records:
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
     left_off_quotes: list  # rows of source-quotes.jsonl whose page no published value of the field cites
+    left_off_paraphrases: list  # {"paraphrase": row of source-paraphrases.jsonl, "reason": "uncited", "unchecked",
+    #                              "changed" since its check, or "unsupported"}
 
 
 def slot_of(field, language):
@@ -199,6 +217,12 @@ def research_hash(row):
     value = sorted(row["value"]) if row["field"] == "families" else row["value"]
     references = sorted(json.dumps(reference, sort_keys=True) for reference in row["references"])
     content = json.dumps([value, references, row["origin_language"], row["origin_language_note"]])
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def paraphrase_hash(row):
+    """The hash that the check of this row of source-paraphrases.jsonl holds."""
+    content = json.dumps([row["url"], row["language"], row["text"]])
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -230,7 +254,9 @@ def read_records(inputs, entries, removed):
             record = _with_texts({"id": entry_id}, slots)
         if record:
             by_kind[kind].append(record)
-    left_off_quotes = _add_quotes(by_kind, [row for row in rows.quotes if row["id"] in rows.entries])
+    records = {record["id"]: record for kind in by_kind.values() for record in kind}
+    left_off_quotes = _add_quotes(records, _passages(rows.quotes, rows.entries))
+    left_off_paraphrases = _add_paraphrases(records, _passages(rows.paraphrases, rows.entries))
 
     unverified = [
         {"id": entry_id, "field": field, "language": language}
@@ -240,7 +266,7 @@ def read_records(inputs, entries, removed):
     unsettled = {
         (row["id"], row["language"], normalise(row["value"])) for row in rows.evidence if row["verdict"] == "unsettled"
     }
-    return Records(by_kind, required, techniques, unverified, unsettled, left_off_quotes)
+    return Records(by_kind, required, techniques, unverified, unsettled, left_off_quotes, left_off_paraphrases)
 
 
 # Joining the rows
@@ -388,7 +414,7 @@ def _with_texts(record, slots):
         background = dict.fromkeys(RECORD_LANGUAGES)
     return {
         **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "visual_traits": traits,
-        "source_quotes": [],  # `_add_quotes` fills it once the record has all its fields
+        "source_quotes": [], "source_paraphrase": [],  # filled once the record has all its fields
     }
 
 
@@ -405,17 +431,47 @@ def _style(entry_id, slots, common):
     }
 
 
-def _add_quotes(by_kind, rows):
+def _passages(rows, entries):
+    """Return the quotes or paraphrases that belong to `entries`, in the order of the dataset."""
+    kept = [row for row in rows if row["id"] in entries]
+    return sorted(kept, key=lambda row: (row["id"], QUOTED_FIELDS.index(row["field"]), row["url"]))
+
+
+def _is_cited(row, record):
+    """Return whether a published value of the field cites the page of this quote or paraphrase."""
+    values = (record.get(row["field"]) or {}).values()  # a term or author has no conditions
+    return any(page["url"] == row["url"] for value in values if value for page in value["references"])
+
+
+def _add_quotes(records, rows):
     """Put each quote on its record if the field there cites its page, and return the rows left off."""
-    records = {record["id"]: record for kind in by_kind.values() for record in kind}
     left_off = []
-    for row in sorted(rows, key=lambda row: (row["id"], QUOTED_FIELDS.index(row["field"]), row["url"])):
+    for row in rows:
         record = records.get(row["id"], {})
-        values = (record.get(row["field"]) or {}).values()  # a term or author has no conditions
-        if any(page["url"] == row["url"] for value in values if value for page in value["references"]):
+        if _is_cited(row, record):
             record["source_quotes"].append({name: content for name, content in row.items() if name != "id"})
         else:
             left_off.append(row)
+    return left_off
+
+
+def _add_paraphrases(records, rows):
+    """Put each usable paraphrase on its record, and return the others as `Records.left_off_paraphrases`."""
+    left_off = []
+    for row in rows:
+        record, check = records.get(row["id"], {}), row["check"]
+        if not _is_cited(row, record):
+            reason = "uncited"
+        elif check is None:
+            reason = "unchecked"
+        elif check["hash"] != paraphrase_hash(row):
+            reason = "changed"
+        elif check["result"] != "supported":
+            reason = "unsupported"
+        else:
+            record["source_paraphrase"].append({name: row[name] for name in ("field", "url", "language", "text")})
+            continue
+        left_off.append({"paraphrase": row, "reason": reason})
     return left_off
 
 
@@ -458,7 +514,11 @@ class _Files:
         self.corrections = _read(inputs, "records/corrections.jsonl", self._correction_key).values()
         self.required = _read(inputs, "records/required.jsonl", self._required_key).values()
         self.evidence = _read(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
-        self.quotes = _read(inputs, "records/source-quotes.jsonl", self._quote_key).values()
+        quotes = _read(inputs, "records/source-quotes.jsonl", self._quote_key)
+        self.quotes = quotes.values()
+        self._cited = {(row["id"], row["field"], page["url"]) for row in self.research for page in row["references"]}
+        self._banned = {(*place, row["language"]) for place, row in quotes.items() if row["reason"] == REUSE_BANNED}
+        self.paraphrases = _read(inputs, "records/source-paraphrases.jsonl", self._paraphrase_key).values()
 
     def _stylebook_key(self, row):
         _check(row["kind"] in ("style", "author"), f"unknown kind {row['kind']!r}")
@@ -535,12 +595,9 @@ class _Files:
     def _check_key(self, row):
         _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
         self._check_slot(row)
-        _check(re.fullmatch("[0-9a-f]{64}", row["hash"]), "hash is no SHA-256 in hex")
         _check(row["result"] in ("supported", "unsupported", "unreadable"), f"unknown result {row['result']!r}")
         _check_texts(row["independent"])
-        _check((row["reason"] is None) == (row["result"] == "supported"), "reason is for a value that is not supported")
-        if row["reason"] is not None:
-            _check_text(row["reason"])
+        _check_outcome(row)
         return row["id"], row["field"], row["language"], row["hash"]
 
     def _correction_key(self, row):
@@ -570,18 +627,39 @@ class _Files:
 
     def _quote_key(self, row):
         _check_fields(row, "id", "field", "url", "language", "quote", "reason")
-        field, url, quote, reason = row["field"], row["url"], row["quote"], row["reason"]
-        _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
+        quote, reason = row["quote"], row["reason"]
+        self._check_place(row, "quote")
+        _check((quote is None) != (reason is None), "a row needs either a quote or a reason")
+        _check_text(reason if quote is None else quote)
+        _check(quote is None or len(quote) <= QUOTE_LIMIT, f"the quote is over {QUOTE_LIMIT} characters")
+        return row["id"], row["field"], row["url"]
+
+    def _paraphrase_key(self, row):
+        _check_fields(row, "id", "field", "url", "language", "text", "check")
+        self._check_place(row, "paraphrase")
+        _check_text(row["text"])
+        _check(len(row["text"]) <= QUOTE_LIMIT, f"the paraphrase is over {QUOTE_LIMIT} characters")
+        check, place = row["check"], (row["id"], row["field"], row["url"])
+        if check is not None:
+            _check_fields(check, "hash", "result", "reason", "date")
+            _check(check["result"] in ("supported", "unsupported"), f"unknown result {check['result']!r}")
+            _check_outcome(check)
+            _check_date(check["date"])
+        _check(place in self._cited, f"research.jsonl does not cite {row['url']} for this field")
+        is_banned = (*place, row["language"]) in self._banned
+        _check(is_banned, f"source-quotes.jsonl has no {REUSE_BANNED!r} for this field, page and language")
+        return place
+
+    def _check_place(self, row, what):
+        """Check the entry, field, page and language of a quote or paraphrase."""
+        field, url = row["field"], row["url"]
+        _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
         self._check_entry(row["id"], is_author=False if field == "conditions" else None)
         _check_address(url)
         host = urlsplit(url).hostname
         is_forbidden = any(f".{host}".endswith(f".{name}") for name in FORBIDDEN_HOSTS)
-        _check(not is_forbidden and FORBIDDEN_PROJECT not in url.lower(), f"no quote may come from {url}")
+        _check(not is_forbidden and FORBIDDEN_PROJECT not in url.lower(), f"no {what} may come from {url}")
         _check_language(row["language"])
-        _check((quote is None) != (reason is None), "a row needs either a quote or a reason")
-        _check_text(reason if quote is None else quote)
-        _check(quote is None or len(quote) <= QUOTE_LIMIT, f"the quote is over {QUOTE_LIMIT} characters")
-        return row["id"], field, url
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
@@ -670,6 +748,20 @@ def _check_address(url):
     _check(address.scheme in ("http", "https") and address.hostname, f"{url!r} is no web address")
 
 
+def _check_outcome(check):
+    """Check the hash of a check, and that it has a reason exactly when it does not support the value."""
+    _check(re.fullmatch("[0-9a-f]{64}", check["hash"]), "hash is no SHA-256 in hex")
+    is_supported = check["result"] == "supported"
+    _check((check["reason"] is None) == is_supported, "reason is for a value that is not supported")
+    if not is_supported:
+        _check_text(check["reason"])
+
+
+def _check_date(content):
+    _check(re.fullmatch(r"\d{4}-\d\d-\d\d", content), f"{content!r} is no date")
+    date.fromisoformat(content)
+
+
 def _check_references(references):
     _check(type(references) is list, "references is no list")
     for reference in references:
@@ -677,7 +769,6 @@ def _check_references(references):
         _check_text(reference["title"])
         _check_address(reference["url"])
         _check_language(reference["language"])
-        _check(re.fullmatch(r"\d{4}-\d\d-\d\d", reference["retrieved"]), f"{reference['retrieved']!r} is no date")
-        date.fromisoformat(reference["retrieved"])
+        _check_date(reference["retrieved"])
     urls = [reference["url"] for reference in references]
     _check(len(set(urls)) == len(urls), "a page occurs twice in references")

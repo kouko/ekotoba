@@ -742,7 +742,12 @@ def _record_text(record, groups, dataset):
             if not record[field] and (field == "authors" or "style" in groups):
                 lines.append(f"{label}：{NO_DATA}")
     passages = {}  # url -> its lines, each once, also when it supports several fields
+    for item in record.get("source_paraphrase", []):
+        passages.setdefault(item["url"], {})[f"來源改寫（非原文）：{item['text']}"] = None
+    paraphrased = set(passages)
     for item in record["source_quotes"]:
+        if item["quote"] is None and item["url"] in paraphrased:
+            continue  # the paraphrase stands in for the quote
         text = f"（無原句：{item['reason']}）" if item["quote"] is None else f"來源原句：{item['quote']}"
         passages.setdefault(item["url"], {})[text] = None
     for number, page in enumerate(references, 1):

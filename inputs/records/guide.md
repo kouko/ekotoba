@@ -349,10 +349,28 @@ compare it with the source. The texts themselves stay in our own words.
   scope: from a page about one work, take no sentence that sounds general.
 - A quote counts only when a program finds it in the text of the downloaded page, because a
   passage repeated by a model may be altered.
-- No quote from a page that forbids reuse, nor from pixiv, Danbooru or 《画风图鉴》.
+- Quote a page that has only a general notice, such as "all rights reserved". Do not quote a
+  page that explicitly forbids quoting or reprinting. A ban in the terms of the site is one,
+  and so is a notice that reprinting needs permission, unless the terms allow lawful
+  quotation. The user decided this on 2026-12-24.
+- No quote from pixiv, Danbooru or 《画风图鉴》.
 - Without a quote, `quote` is null and `reason` says why: `page refuses automated reading`,
   `text not in the page source`, `page holds no supporting sentence` or `reuse not allowed`.
 - An empty list of conditions states nothing, so it gets no row.
+
+### Source paraphrases
+
+For a page whose quote is missing with the reason `reuse not allowed`, the file
+`source-paraphrases.jsonl` may restate the supporting passage. It is always shown as a
+paraphrase, never as a quote.
+
+- One or two sentences in the language of the page, at most 300 characters, with a sentence
+  structure of their own.
+- Keep numbers, dates, names, causes and hedges, and add nothing. Where that cannot be done
+  without loss, write no paraphrase: the link and the reason remain.
+- None from a site that forbids use by AI, nor from pixiv, Danbooru or 《画风图鉴》.
+- A second AI, not the writer, compares this exact text with the page. The text passes only
+  when it is faithful and not too close to the wording of the page.
 
 ### Languages
 
@@ -510,6 +528,22 @@ one of `quote` and `reason` is null.
 {"id": "ek-999001", "field": "visual_traits", "url": "https://archive.example/sample-film", "language": "en", "quote": "(invented) The sample film turns the whole picture purple.", "reason": null}
 {"id": "ek-999001", "field": "visual_traits", "url": "https://museum.example/ja/sample-film", "language": "ja", "quote": null, "reason": "reuse not allowed"}
 ```
+
+### `source-paraphrases.jsonl`, by whoever writes the paraphrases
+
+One row for each page and field. The row of `source-quotes.jsonl` for the same field, page
+and language must have the reason `reuse not allowed`. The writer sets `check` to `null` and
+the checker fills it: `result` is `supported` or `unsupported`, and `reason` says what failed,
+or is `null`. The build leaves out a text without a `supported` check of exactly this text;
+`uv run python -m pipeline.maintain review --kind paraphrase` lists those.
+
+```jsonl
+{"id": "ek-999001", "field": "visual_traits", "url": "https://museum.example/ja/sample-film", "language": "ja", "text": "（虛構範例）見本フィルムで撮ると、画面の全体が紫に寄る。", "check": null}
+{"id": "ek-999001", "field": "historical_background", "url": "https://museum.example/ja/sample-film", "language": "ja", "text": "（虛構範例）紫に寄るのは、感光層の配合による。", "check": {"hash": "76de6bd055562216944a6a04054f625d4770d17cacf0e00608767da62f363249", "result": "unsupported", "reason": "(invented) the page only suspects the layer", "date": "2026-12-24"}}
+```
+
+`hash` ties the check to the page, the language and the text. Never make it up: it is
+`paraphrase_hash(row)` of `pipeline.records`, run like `research_hash` above.
 
 ### `required.jsonl`, by the main agent
 

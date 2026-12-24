@@ -72,6 +72,13 @@ entries of other domains. All fields of its kind are present:
                                   the reason why there is none; the other is null.
                                   "url" is among the references of the field in some
                                   language. Empty when nothing was collected
+    source_paraphrase             list of {"field", "url", "language", "text"}: what a
+                                  page says, restated in the language of the page, at
+                                  most 300 characters. It is no quote and must be
+                                  shown as a paraphrase. "source_quotes" holds an
+                                  item with this field and url whose reason is "reuse
+                                  not allowed". Empty when nothing was collected; may
+                                  be absent in an older dataset
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
@@ -112,7 +119,8 @@ AUTHOR_DOMAIN = "visual-authors"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
-QUOTE_LIMIT = 300  # characters
+QUOTE_LIMIT = 300  # characters, also of a paraphrase
+REUSE_BANNED = "reuse not allowed"  # the reason of a missing quote that a paraphrase may stand in for
 
 
 class DatasetError(Exception):
@@ -354,6 +362,7 @@ def _check_record(record, kind, entries, families, groups, sources):
     _check_content(record["source_quotes"], list)
     for item in record["source_quotes"]:
         _check_source_quote(item, record)
+    _check_paraphrases(record)
     if kind != "styles":
         return
 
@@ -390,6 +399,18 @@ def _check_source_quote(item, record):
     _check((quote is None) != (reason is None), f"{record['id']} needs either a quote or a reason for {url}")
     _check_content(reason if quote is None else quote)
     _check(quote is None or len(quote) <= QUOTE_LIMIT, f"{record['id']} has a quote over {QUOTE_LIMIT} characters")
+
+
+def _check_paraphrases(record):
+    record_id, paraphrases = record["id"], record.get("source_paraphrase", [])
+    banned = {(item["field"], item["url"]) for item in record["source_quotes"] if item["reason"] == REUSE_BANNED}
+    _check_content(paraphrases, list)
+    for item in paraphrases:
+        url, text = item["url"], item["text"]
+        _check((item["field"], url) in banned, f"{record_id} has a paraphrase of {url}, but no {REUSE_BANNED!r} for it")
+        _check_content(item["language"])
+        _check_content(text)
+        _check(len(text) <= QUOTE_LIMIT, f"{record_id} has a paraphrase over {QUOTE_LIMIT} characters")
 
 
 def _check_record_value(value, sources, kind=str):
