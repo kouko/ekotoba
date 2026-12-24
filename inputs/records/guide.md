@@ -56,11 +56,21 @@ Neither is an object, such as a cassette box, nor one effect, such as film grain
 
 A condition is **necessary** when the look is not recognisable without it.
 Typical is not enough.
+At least one page must tie the condition to the look: say that the look comes from
+it, or is lost without it. "Mainly", "usually" or a counter-example in the sources
+means that it is typical. A reading format, such as a strip that is scrolled, counts
+as layout; it is necessary only if a single picture loses the look without it.
+Name typical but unnecessary light, framing or layout in the evidence file, not in
+a row.
+
+Leaving things undrawn, such as water shown by bare paper, is a way of drawing
+space. Where the blank area lies in the picture is layout.
 
 Example: 即可拍, the disposable camera. Its frontal flash is a necessary
 condition: the small built-in flash next to the lens lights the subject flat from
 the front. That a flash is built in is [N]; that the look needs it is the user's
-decision, and the row still needs references like any other. Written as conditions:
+decision. It is stored as a user correction and needs no research row or check.
+Written as conditions:
 zh `近距離的正面閃光`, ja `近距離からの正面フラッシュ`, en `frontal flash at close range`.
 Grain and softness are likely traits of the same style [K]. The bright subject before a
 dark background is a visible result of the flash and may stand in the trait text;
@@ -79,9 +89,7 @@ three languages.
 A common style, one of the list in part 7, must be judged: give `[]`, never
 leave the rows out.
 
-## 2. Families and era
-
-### Families
+## 2. Families
 
 A style belongs to every family in whose medium the sources show the look in
 use. Several families are normal. Being imitated once in another medium is not
@@ -100,20 +108,6 @@ these names; they must support the use that the rule describes.
 A comic drawn by hand is `drawing-painting`; add `print-graphic` when the way it
 was printed is part of the look. A 3D animated film is `animation` and
 `3d-games`.
-
-### Era
-
-Ask by which means the look itself is produced.
-
-| Value | Use it when |
-|---|---|
-| `analogue` | the look comes from chemistry, a hand on a physical material, a mechanical press or an analogue signal, such as VHS tape |
-| `digital` | the look comes from digital sensors, digital drawing, computer rendering or digital compression |
-| `both` | sources describe the same look as made in both ways, or its process mixes both |
-
-Imitation by a filter does not make an analogue look `both`; sources must treat
-the digital form as the same style. The year does not decide: a silver print
-made today is `analogue`. Families and era need references like any other value.
 
 ## 3. Sources
 
@@ -139,6 +133,34 @@ origin language is among the references.
 
 Every row carries its own references. The three language versions of one text may
 name the same pages.
+
+The rule holds for the row as a whole. Each single statement needs at least one page
+that says it, **at the same scope**:
+
+- What a page says of one work, one region, one period or one genre is not true of
+  the whole style. Leave it out, or name the limit: "in prints from Yangliuqing".
+  For an author, one picture or one film shows no habit.
+- A page about a neighbouring variant counts only if it says that the statement also
+  holds for this one.
+- Words of frequency and comparison, such as "often", "most", "above all" or
+  "richest", need a page that says exactly that.
+- A tutorial's advice does not show that a trait is common.
+- Language versions of one page may disagree. Then use neither.
+
+In the evidence file, mark every statement that rests on a single page with
+`single page`, so that the checker looks there first.
+
+**Names** are exempt from the rule on two languages. A name needs one page in its own
+language that uses it for this very item: for the look, not only for the device, the
+company or a whole game. A name that only Wikipedia gives needs a second page. For
+Chinese prefer a page from Taiwan. If sources name only the device or the process,
+use that; never invent a name for the style.
+
+**The original name** (`original_name`) is the item's name in its own language, when
+that is not Chinese, Japanese or English, such as Korean or French. It helps to find
+and check sources. It needs one page in that language that uses it for this very
+item. Copy it as the page writes it; never translate a name back into that language.
+If you find none, return no row and say what you searched.
 
 If you cannot meet the rule, do not lower it. Return no row for that value and say
 what you searched; the main agent then takes a spare from part 7.
@@ -191,17 +213,52 @@ another page.
   personal data in a request.
 - Give the date you opened the page in `retrieved`. Never cite a page you did not
   open.
+- A web tool may return a digest instead of the page. Ask it for the exact wording of
+  the passage, and distrust a digest that repeats your question. Prefer pages that
+  open without refusal, because the checker must open them too.
+- If a command guard blocks a command, use the web tool instead. Do not reword the
+  command until it passes.
 
 ## 4. Writing the texts
+
+There are two texts, in two fields. The **historical background** says how the look or
+the technique arose; the **trait text** says what one sees. Readers get the
+background first. Prompts for images use the traits alone, so neither text may lean
+on the other.
+
+### Historical background
+
+- Say what brought the look about: material, equipment, process, technical limit,
+  purpose, or the circumstances of a period or place.
+- Name the visible result of each cause. Leave out history without one, such as
+  founding dates, awards or sales.
+- The link between cause and result must stand on a page. Two facts side by side are
+  no proof that one led to the other. If sources disagree or only suppose it, say so.
+- Years, places and names of processes are allowed here; use only those that explain.
+- Composition and lighting terms: always look for it, such as who set down the rule,
+  which trade it comes from, or why the light was placed there. A technique may have
+  none: then return no rows and say what you searched. An explanation from optics or
+  perception is welcome if a page gives it.
+- Authors: only working methods, tools and influences that sources tie to the
+  pictures. No life story.
+- A common style must have it. If no source explains the look, report it; the main
+  agent then takes a spare.
+
+Languages and lengths are those of the table below.
+
+### Traits
 
 A trait text says what the picture looks like, so that a reader could tell the
 style from its neighbours.
 
-- Only visible traits. No history, no praise, no names of works, no year unless it
+- Only visible traits. No history (it has its own field), no praise, no names of works, no year unless it
   is part of the style's name.
 - Every statement must stand in the references. Leave out what you cannot support,
   even if you are sure.
 - Leave out the things that part 1 allows only as conditions.
+- How a picture was made is no trait. Say what one sees of it: not "backgrounds are
+  made with 3D software" but what such a background looks like, if a page tells.
+- Give a pattern or a shape only if a page describes it.
 - Avoid words that show nothing: beautiful, unique, nostalgic, high quality.
 - Say what separates it from its nearest confusion. Pairs known to be mixed up:
   film grain and video noise; tinting (the whole frame takes the colour) and
@@ -214,14 +271,16 @@ style from its neighbours.
 - Authors: what their pictures have in common. No works, no life. Here too light,
   framing and layout may be described.
 
-For the languages:
+### Languages
+
+For both texts:
 
 | | zh | ja | en |
 |---|---|---|---|
 | Form | Traditional Chinese, Taiwan wording: 底片, 軟體, 影片, 解析度 | plain form (である or noun endings), usual Japanese terms | plain present tense |
 | Length [K] | 60 to 140 characters | 80 to 180 characters | 35 to 80 words |
 
-The three texts state the same facts at about the same level of detail. Write each
+The three versions of a text state the same facts at about the same level of detail. Write each
 one from the sources, naturally for that language; do not translate one into the
 others. Taiwan and mainland terms differ, so check the usual Taiwan term. The
 official Taiwan term list is 樂詞網, `terms.naer.edu.tw` [N].
@@ -238,17 +297,22 @@ For each row:
    one. Do this for zh, ja and en separately, each in its own language: a
    sentence that is right in one language can be wrong in another.
 3. Compare each statement with the pages. "Similar" is not support: a page about
-   grain does not support fading.
+   grain does not support fading. Compare the scope too, as part 3 says; in the
+   trial most errors had a page behind them that spoke of one work or one region.
+   Start with the statements marked `single page`.
 4. Check the content rules of parts 1, 3 and 4: no condition in the trait text of a
    style, only necessary ones among the conditions, nothing copied, nothing private,
    nothing that sexualises minors. A breach makes the row `unsupported`.
-5. For `families`, check the rule of each family named. For `era`, check that the
-   pages place the look in that way of making. For `authors`, check that the pages
+   For `historical_background`, check the link between cause and visible result as a
+   statement of its own. For `original_name`, one page in that language that uses the
+   name for this item is enough; the rule in part 3 does not apply.
+5. For `families`, check the rule of each family named. For `authors`, check that the pages
    connect this author with this style.
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
-   the origin language if the original is unclear.
+   the origin language if the original is unclear. For a rejected row, list the
+   independent pages that you could read.
 7. Check that the independent pages still meet the rule in part 3. If not, the
    result is not `supported`.
 
@@ -261,7 +325,10 @@ For each row:
 If one page cannot be opened but the others are enough, the result is
 `supported`; leave the unread page out of `independent`.
 
-An empty list of conditions may have no references, and is then exempt from the
+Where this guide says that the user decided a condition, do not reject it because no
+page calls it necessary. Reject it if the pages do not show that it occurs.
+
+An empty list of conditions may have no references (`"references": []`), and is then exempt from the
 rule in part 3. Look at the pages of the trait text: if they show the look under
 different light, angles and framings, the result is `supported`. If you think a
 condition is necessary, the result is `unsupported`, and `reason` names it.
@@ -281,22 +348,26 @@ traits and the pages ending in `.example` do not exist. Never copy their content
 
 | `field` | `language` | `value` |
 |---|---|---|
-| `traits` | `zh`, `ja`, `en`: one row each | text |
+| `historical_background` | `zh`, `ja`, `en`: one row each, all three or none | text |
+| `visual_traits` | `zh`, `ja`, `en`: one row each | text |
+| `original_name` | code of the original language, such as `ko`; never `zh`, `ja` or `en` | text |
 | `conditions` | `zh`, `ja`, `en`: one row each, all three | list of texts, or `[]` |
 | `families` | `null` | list of family ids, at least one |
-| `era` | `null` | `analogue`, `digital` or `both` |
 | `authors` | `null` | id of one author entry; a row for each author |
 
-A style needs eight rows: three `traits`, three `conditions`, `families`, `era`; and
+A common style needs ten rows: three `historical_background`, three `visual_traits`,
+three `conditions` and `families`; and
 one `authors` row for each author that the sources connect with it, if that author
-has an entry. A term or an author needs only the three `traits` rows.
+has an entry. A term or an author needs the three `visual_traits` rows, and the three
+`historical_background` rows when sources explain it. Any item may have one
+`original_name` row.
 
 `derived_from` lists ids of `inputs/sources.json` that a value rests on. It is `[]`
 for everything written from pages, which is the normal case. A page address may
 occur only once in `references`.
 
 ```jsonl
-{"id": "ek-999001", "field": "traits", "language": "zh", "value": "（虛構範例）整張畫面偏紫，表面有粗大的方形顆粒，輪廓帶一圈白邊。", "derived_from": [], "origin_language": "ja", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}], "origin_language_note": null}
+{"id": "ek-999001", "field": "visual_traits", "language": "zh", "value": "（虛構範例）整張畫面偏紫，表面有粗大的方形顆粒，輪廓帶一圈白邊。", "derived_from": [], "origin_language": "ja", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}], "origin_language_note": null}
 {"id": "ek-999002", "field": "conditions", "language": "en", "value": ["(invented) light from a paper lantern"], "derived_from": [], "origin_language": "ko", "references": [{"title": "Sample lantern pictures", "url": "https://archive.example/lantern", "language": "en", "retrieved": "2026-12-24"}, {"title": "見本の灯籠写真", "url": "https://museum.example/ja/lantern", "language": "ja", "retrieved": "2026-12-24"}], "origin_language_note": "（虛構範例）搜尋兩個韓文名稱共 9 頁，都沒有描述畫面特徵"}
 ```
 
@@ -319,21 +390,21 @@ for row in map(json.loads, sys.stdin):
 ```
 
 ```jsonl
-{"id": "ek-999001", "field": "traits", "language": "zh", "hash": "7de935e07127c78f562edf89245d941e994f3cb578a297191f7da4934e821401", "result": "supported", "independent": ["https://museum.example/ja/sample-film", "https://archive.example/sample-film"], "reason": null}
+{"id": "ek-999001", "field": "visual_traits", "language": "zh", "hash": "7de935e07127c78f562edf89245d941e994f3cb578a297191f7da4934e821401", "result": "supported", "independent": ["https://museum.example/ja/sample-film", "https://archive.example/sample-film"], "reason": null}
 {"id": "ek-999002", "field": "conditions", "language": "en", "hash": "47206f9cf052c277f533e2494264cc1166b3199dca0ba259be2be2e830c2f67b", "result": "unsupported", "independent": ["https://archive.example/lantern"], "reason": "(invented) museum.example shows the same look without a lantern, so the condition is not necessary"}
 ```
 
 ### `stylebook-decisions.jsonl`, by whoever sorts the stylebook
 
 One row for each item of `inputs/stylebook.jsonl`: left out with a reason, or taken
-with the id of its entry. Families, era and conditions follow parts 1 and 2; they
+with the id of its entry. Families and conditions follow parts 1 and 2; they
 stay unverified. `derived_from` names the sources that the judgement rests on. For an
-author `families`, `era` and `conditions` are `null`.
+author `families` and `conditions` are `null`.
 
 ```jsonl
 {"key": "style:sample_box", "omitted": "(invented) an object, not a look"}
-{"key": "style:sample_film", "id": "ek-999001", "families": ["photography", "film-tv"], "era": "analogue", "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "author:sample_painter", "id": "ek-999003", "families": null, "era": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:sample_film", "id": "ek-999001", "families": ["photography", "film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "author:sample_painter", "id": "ek-999003", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 ```
 
 ### `synonym-evidence.jsonl`, by whoever checks a name or synonym
@@ -360,7 +431,7 @@ No agent writes a row here on its own. The value replaces the researched one. Fo
 `authors` it is the list of all author ids.
 
 ```jsonl
-{"id": "ek-999001", "field": "era", "language": null, "value": "both"}
+{"id": "ek-999001", "field": "families", "language": null, "value": ["photography"]}
 ```
 
 ## 7. Target lists
@@ -369,8 +440,8 @@ What to research is the judgement of the AI that wrote this guide **[K]**, under
 limits: 140 to 160 common styles, at least 15 in each family, both eras where a family
 has both, and Taiwan, Hong Kong, China, Japan and Korea represented.
 
-**Everything in these tables is a working assumption, not a fact.** Names, families,
-era and origin are there to start the search. If sources say otherwise, follow the
+**Everything in these tables is a working assumption, not a fact.** Names, families and
+origin are there to start the search. If sources say otherwise, follow the
 sources and report it. Working names are not verified names.
 
 Columns:
@@ -381,7 +452,8 @@ Columns:
   `-` if it has none.
 - **Families**: P `photography`, F `film-tv`, A `animation`, D `drawing-painting`,
   G `print-graphic`, T `3d-games`.
-- **Era**: a `analogue`, d `digital`, b `both`.
+- **Era**: a analogue, d digital, b both. It only keeps the list balanced; it is not
+  researched or stored.
 - **Origin**: origin language.
 - **Basis**: N if the research notes describe this look or a close one, K if the item
   rests on own knowledge alone. Even an N often rests on a search result or on the
