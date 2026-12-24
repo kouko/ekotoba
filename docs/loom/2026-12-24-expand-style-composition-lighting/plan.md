@@ -55,7 +55,12 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A6 positive: six-examples-placed; negative: no-entry-left-in-layout. A7 positive: ids-unchanged; negative: lost-id-is-named.
 - Risk: Reassigns 72 entries one by one (REQ-6). The guide holds family rules, source rules and output shapes for researchers and checkers. agent-decided: the common list, reported to the user at acceptance.
 
-**W2-02 Trial of research and check**  after: W2-01, W1-04  acceptance: 3, 4
+**W2-05 Causes and original names**  after: W2-01, W1-04  acceptance: 2, 3
+- Files: plugin/ekotoba/dataset.py, plugin/ekotoba/cli.py, pipeline/records.py, pipeline/build.py, pipeline/maintain.py, tests/fixtures/, tests/test_dataset.py, tests/test_cli_styles.py, tests/test_cli_entry.py, tests/test_records.py, tests/test_maintain.py
+- Test: A2 positive: cause-shown-before-traits; negative: common-style-without-cause-is-named. A3 positive: original-name-with-one-native-page-verified; boundary: missing-original-name-shown.
+- Risk: user-decided during the trial (REQ-2). Also counts record changes in the rebuild message. Existing cases in the named test files are preserved.
+
+**W2-02 Trial of research and check**  after: W2-05  acceptance: 3, 4
 - Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
 - Test: A3 positive: trial-records-build-verified; negative: unsupported-statement-not-verified. A4 positive: disposable-camera-needs-frontal-flash; boundary: style-without-conditions-is-empty.
 - Risk: Six styles, two terms and two authors, across origins. Writer and checker are separate agents. The guide is corrected before the volume work; repeated failure stops the wave.
@@ -113,7 +118,7 @@ the comparison of a real rebuild with it is expected to differ.
 ① — what — 「這就是你要的嗎？」
 ① — what — 「要照這個用法，並確認上一則的完整需求嗎？」
 ② — behaviour — 「以上就是你要的使用方式嗎？」
-② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」)
+② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」; 「原文名稱應該要加（作為查證用） 另外我發現特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.

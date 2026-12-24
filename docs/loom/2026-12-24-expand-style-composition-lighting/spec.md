@@ -1,12 +1,16 @@
 # Styles, composition and lighting in the shared vocabulary — spec
 intent: 2026-12-24-expand-style-composition-lighting@cf6e837
-confirmed-behavior: 2026-12-24 @f9439db
+confirmed-behavior: 2026-12-24 @c1e8e3a
 pre-build-review: required — image-prompt and later skills read the new style and author records, so their shape is a shared contract that is costly to change
 
 Terms: a **style** is an overall look: tone, material texture and way of drawing
 space. A **family** is one of the six groups a style is browsed by. A **trait
 text** says what is visible in a style, in an author's work, or when a
-composition or lighting term is used. It is **verified** when it was written from
+composition or lighting term is used. A **cause text** says why it looks that
+way: the materials, equipment, process, technical limits or historical
+circumstances behind the visible traits. An **original name** is the name in the
+language of the place of origin, when that is not Chinese, Japanese or English.
+A trait text is **verified** when it was written from
 at least two independent sources in at least two languages, the language of the
 subject's place of origin first, and then checked against them separately by AI;
 every other trait text is **unverified**. **Common styles** and **checked terms**
@@ -19,7 +23,7 @@ REQ-1 — Styles by family
   WHEN the user asks for the styles of 攝影、影視、動畫、手繪與繪畫、印刷與平面 or 3D 與遊戲, the lookup shall list the verified styles of that family and the number of unverified ones, or on request all of them with verified ones first, and shall list a style that belongs to several families under each of them → Acceptance #1
 
 REQ-2 — Traits and era of a style
-  WHEN the user opens a style, the lookup shall show its trait text, in Chinese, Japanese and English for a common style, and exactly one of 類比, 數位 or 兩者皆可 → Acceptance #2
+  WHEN the user opens a style, the lookup shall show its cause text and then its trait text, both in Chinese, Japanese and English for a common style, its original name where one is recorded, and exactly one of 類比, 數位 or 兩者皆可 → Acceptance #2
 
 REQ-3 — Verified or not, with sources
   WHEN the user opens a style, the lookup shall mark its trait text 已查證 or 未查證, and shall show for a verified text the title, URL, language and retrieval date of each source, and for an unverified text the dataset it came from → Acceptance #3
@@ -37,7 +41,7 @@ REQ-7 — Existing entries stay
   WHEN the expanded dataset is built, every entry id held before the change shall still open the same word, and every name, synonym and tag that found it before shall still find it, except a name or synonym corrected under REQ-10 → Acceptance #7
 
 REQ-8 — Common styles verified, the rest marked
-  The dataset shall hold between 140 and 160 common styles whose trait text, era, families, necessary conditions and named authors are all verified, and shall mark every other style 未查證; a missing Chinese or Japanese name shall be shown as （無資料） and the style shall still be found by its English name → Acceptance #8
+  The dataset shall hold between 140 and 160 common styles whose cause text, trait text, era, families, necessary conditions and named authors are all verified, and shall mark every other style 未查證; a missing Chinese or Japanese name shall be shown as （無資料） and the style shall still be found by its English name → Acceptance #8
 
 REQ-9 — Authors
   WHEN the user looks up an author by a recorded name in the author domain, the lookup shall find the author and show the trait text of the work with its 已查證 or 未查證 mark and sources; a search without a domain shall not mix authors into its results but shall say how many authors match; every author named in a common style shall be verified → Acceptance #9
@@ -52,9 +56,11 @@ REQ-10 — Corrected synonyms
 - 已確認 and 已查證 are separate facts. `confirmed` keeps covering entry fields only; `verified_by` exists only on record values and never changes `confirmed`. For an entry with a record, lists show the 已查證 or 未查證 mark of its trait text in place of the confirmation state; the detail view shows both, each beside its own value. A record value that the user corrected has `verified_by` `user`, needs no references or check, passes the build gate, and shows 人工修正 instead of the AI wording.
 - Core for the AI confirmation of entry fields: as before, except that entries in `style/look` count only when they are common styles; checked terms and authors named in common styles are added. Other new entries stay unconfirmed. This narrows the earlier rule that all style entries are confirmed, as the new Constraints ask for unverified styles. An unsettled synonym is listed in an authored file, stays unconfirmed, and is exempt from the build failure on unconfirmed core fields.
 - A value in a record is verified by AI only when the stored check matches a hash of the value together with its references, and its references include at least two independent sources in at least two languages and one in the origin language. When no usable source in the origin language exists, the check records the reason and the detail view shows it. A changed text or reference makes the value unverified. The `conditions` of a common style may not be null; an empty list needs a stored check but no references. The build fails while a common style, an author it names, or a checked term has an unverified record value.
-- What is checked for each value: `traits` and `conditions`, every statement; `era`, that sources place the look in that production method; `families`, that sources show the look used in that medium, mapped by a written rule per family; `authors`, that sources connect the author with the style. agent-decided: the six families are this project's grouping, so the sources support the use, not the label.
+- Causes are a field of their own, shown before the traits. user-decided that they are given (2026-12-24: 「特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」); agent-decided to keep them apart, because `image-prompt` writes the visible traits into a prompt and the history would only disturb it, while a person choosing a style reads both. Every cause names the visible trait it explains; general history without a visible result is left out. Common styles must have verified causes; terms and authors have them where sources explain the look, and for an author they cover working methods only. Unverified styles have none.
+- The original name serves research and checking, is shown, and is found by a search like a synonym. user-decided (2026-12-24: 「原文名稱應該要加（作為查證用）」). It is recorded only from a page in that language which uses it for this subject, never translated back by AI. agent-decided: that one page and a stored check suffice, since pages in a second language rarely show it; a missing one is shown as （無資料） and does not stop the build, an unverified one on a common style, a checked term or a named author does.
+- What is checked for each value: `traits`, `causes` and `conditions`, every statement, and that the page makes it at the same scope (one work, one region or period, or the whole style); `era`, that sources place the look in that production method; `families`, that sources show the look used in that medium, mapped by a written rule per family; `authors`, that sources connect the author with the style. agent-decided: the six families are this project's grouping, so the sources support the use, not the label.
 - Independence: language versions of one article that translate each other, and pages that copy one another, count as one source. A text that cannot meet the rule stays unverified with the reason recorded; a common style that fails is replaced by another. The rule itself is pinned by Constraints; the minimum of two is agent-decided and was told to the user.
-- Researched trait texts and conditions are written in Traditional Chinese, Japanese and English from the sources read, with no copied passages beyond names and terms, and every language version is checked against the sources. English is included because image prompts use it. user-decided for Japanese (2026-12-24: 「特徵敘述也加上日文版」); agent-decided that conditions follow. Unverified styles and authors keep their English original only.
+- Researched trait texts, causes and conditions are written in Traditional Chinese, Japanese and English from the sources read, with no copied passages beyond names and terms, and every language version is checked against the sources. English is included because image prompts use it. user-decided for Japanese (2026-12-24: 「特徵敘述也加上日文版」); agent-decided that conditions follow. Unverified styles and authors keep their English original only.
 - Research and check are separate agent runs. The checker receives the text and the URLs, not the writer's notes, and answers per statement: supported, unsupported or unreadable. A statement that is not supported is removed or rewritten and checked again. Results are stored as input files; the build makes no model call.
 - Unverified styles and authors come from comfyui-stylebook (MIT) at a pinned commit, English text as published. Its files are parsed as text, never imported or executed. Families, era and conditions for these styles are judged by AI and marked AI-made and unverified. Chinese and Japanese names are filled only from a source with a reviewed match, such as Wikidata (CC0). A stylebook style that fits no family, describes an object instead of a look, or duplicates another is left out and listed with its reason, so every style of that source is accounted for.
 - `handraw-style` is not used: it requires a displayed credit, and the common styles are researched anyway. 《画风图鉴》 supplies gap checks and search leads only; none of its text or prompts is stored, research records included, and a lead counts only after another source supports it. The second is pinned by Constraints.
@@ -83,6 +89,8 @@ their names in `families`. The manifest covers them.
 | `families` | styles | one record value holding a list of family ids | never empty |
 | `era` | styles | record value: `analogue`, `digital` or `both` | never null |
 | `traits.zh`, `traits.ja`, `traits.en` | all | record value holding text | null when no text; at least one is filled |
+| `causes.zh`, `causes.ja`, `causes.en` | all | record value holding text | null when no text; filled in all three languages or in none |
+| `original_name` | all | record value holding text, with one more field `language`, a code such as `ko` | null when the origin language is Chinese, Japanese or English, or none was found |
 | `conditions` | styles | object with `zh`, `ja` and `en`, each a record value holding a list of texts | null: not assessed; an empty list: none |
 | `authors` | styles | list of record values, each holding an author entry id | empty when none is named |
 
@@ -110,6 +118,8 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 ## Alternatives considered
 - Only the verified styles in this change — smaller, but the user chose to include both.
 - A separate domain for styles — contradicts the earlier placement in `visual-basics` and hides new styles from consumers limited to it.
+- Causes inside the trait text — one text to read, but every prompt would have to separate history from what is visible.
+- Full Korean, French and other language versions — mostly empty or AI-translated fields; one original name keeps the useful part.
 - Trait texts as entry descriptions — mixes AI-written text with source originals and entangles two kinds of check.
 - A tree of family, style and tweak — a style with several families would need copies.
 - Translating all unverified texts into Chinese in the dataset — about 650 AI translations nobody checked; the agent can explain a text in the chat and mark that as its own.
@@ -129,7 +139,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | case | what the user does | what they see |
 |---|---|---|
 | Success, a family | asks "有哪些攝影畫風" | verified styles first, each with name and one line of traits, then how many unverified ones there are |
-| Success, one style | asks "即可拍是什麼感覺" | traits, 類比 or 數位, necessary conditions, 已查證 or 未查證, sources |
+| Success, one style | asks "即可拍是什麼感覺" | why it looks that way, traits, 類比 or 數位, necessary conditions, 已查證 or 未查證, sources |
 | Success, unverified style | asks about one | the recorded English text, marked 未查證, with the agent's explanation in the user's language marked as its own |
 | Success, an author | asks "新海誠的畫面有什麼特徵" | the visible traits of the work, the mark and the sources |
 | Success, composition or light | asks "光從頭頂打下來叫什麼" | 頂光 with its Japanese and English names, what it looks like, the mark and the sources |
@@ -145,7 +155,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | Success, families | `ekotoba styles` | the six families, each with its number of verified and unverified styles; exit 0 |
 | Success, one family | `ekotoba styles 攝影` | the verified styles, one per line: id, Chinese name, Japanese name, English name, era, mark; then "另有 N 種未查證；加上 --all 可看全部"; exit 0 |
 | Success, whole family | `ekotoba styles 攝影 --all` | verified styles, then unverified ones; exit 0 |
-| Success, one style | `ekotoba show <id>` | all existing fields, then families, era, traits, necessary conditions ("無" when there are none, "未整理" when not assessed), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, and a note when no source in the origin language was usable; exit 0 |
+| Success, one style | `ekotoba show <id>` | all existing fields, then original name with its language, families, era, causes (成因), traits, necessary conditions ("無" when there are none, "未整理" when not assessed), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, and a note when no source in the origin language was usable; exit 0 |
 | Success, general search | `ekotoba search 水彩` | vocabulary and styles as today; when authors match too, "另有 N 位作者相符；加上 --domain visual-authors 可查看"; exit 0 |
 | Success, author | `ekotoba search 新海誠 --domain visual-authors` | the matching authors, one per line, with the mark; exit 0 |
 | Only authors match | `ekotoba search 新海誠` | no vocabulary result, and the line that says how to see the matching authors; exit 0 |
