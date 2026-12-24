@@ -31,7 +31,6 @@ AUTHORS = {
 }
 CAMERA_VALUES = [
     ("families", None, ["film-tv", "photography"]),
-    ("era", None, "analogue"),
     ("visual_traits", "zh", "前景過亮、背景很暗。"),
     ("visual_traits", "ja", "前景が明るく、背景が暗い。"),
     ("visual_traits", "en", "Bright foreground, dark background."),
@@ -48,10 +47,10 @@ STYLEBOOK = [
     {"key": "teapot", "kind": "style", "name": "teapot", "traits": "A teapot."},
 ]
 FOG_DECISION = {
-    "key": "fog", "id": FOG, "families": ["drawing-painting"], "era": "both", "conditions": None,
+    "key": "fog", "id": FOG, "families": ["drawing-painting"], "conditions": None,
     "derived_from": ["comfyui-stylebook"],
 }
-REN_DECISION = {**FOG_DECISION, "key": "ren", "id": OTHER_AUTHOR, "families": None, "era": None}
+REN_DECISION = {**FOG_DECISION, "key": "ren", "id": OTHER_AUTHOR, "families": None}
 TEAPOT_DECISION = {"key": "teapot", "omitted": "an object, not a look"}
 
 
@@ -161,7 +160,6 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
             "en": verified("The flash sits beside the lens and lights only what is near."),
         },
         "families": verified(["photography", "film-tv"]),
-        "era": verified("analogue"),
         "visual_traits": {
             "zh": verified("前景過亮、背景很暗。"),
             "ja": verified("前景が明るく、背景が暗い。"),
@@ -278,8 +276,8 @@ def test_background_of_a_required_term_must_be_verified(stored, out):  # noqa: F
 def test_unverified_common_style_blocks_publish_but_is_reviewable(stored, out):  # noqa: F811
     build(stored, RECORD_CLAIMS, out)
     before = contents(out)
-    families, era, zh, _, en, *_ = camera_rows()
-    add_checked(stored, families, era, zh)
+    families, zh, _, en, *_ = camera_rows()
+    add_checked(stored, families, zh)
     add_rows(stored, "records/research.jsonl", en)
     require(stored, CAMERA)
     require(stored, TERM, "term")
@@ -301,7 +299,7 @@ def test_unverified_common_style_blocks_publish_but_is_reviewable(stored, out): 
 @pytest.mark.parametrize("checked", [True, False])
 def test_style_without_conditions_needs_a_check_only(stored, out, checked):  # noqa: F811
     empty = [research(CAMERA, "conditions", language, [], references=[]) for language in ("zh", "ja", "en")]
-    add_checked(stored, *camera_rows()[:5], *camera_rows()[8:])
+    add_checked(stored, *camera_rows()[:4], *camera_rows()[7:])
     add_rows(stored, "records/research.jsonl", *empty)
     if checked:
         add_rows(stored, "records/checks.jsonl", *map(check, empty))
@@ -350,7 +348,6 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "original_name": None,
             "historical_background": {"zh": None, "ja": None, "en": None},
             "families": unverified(["drawing-painting"], "ekotoba", "ai"),
-            "era": unverified("both", "ekotoba", "ai"),
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
             "conditions": None,
             "authors": [],
@@ -366,7 +363,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
 
 def test_user_correction_is_verified_by_the_user(stored, out):  # noqa: F811
     add_checked(
-        stored, *camera_rows()[:4], *camera_rows()[5:-1], research(CAMERA, "authors", None, AUTHOR),
+        stored, *camera_rows()[:3], *camera_rows()[4:-1], research(CAMERA, "authors", None, AUTHOR),
         original_name(CAMERA),
     )
     require(stored, CAMERA)
@@ -450,7 +447,7 @@ def test_row_and_list_order_do_not_change_the_result(stored, out, tmp_path):  # 
 
     build(stored, RECORD_CLAIMS, tmp_path / "again")
 
-    assert load(out).records[CAMERA]["era"]["verified_by"] == "ai"
+    assert load(out).records[CAMERA]["families"]["verified_by"] == "ai"
     assert contents(tmp_path / "again") == contents(out)
 
 
@@ -473,9 +470,9 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("research", original_name(origin_language="fr"), "origin_language"),
         ("research", {**original_name(), "language": None}, "None"),
         ("research", research(CAMERA, "families", None, ["sculpture"]), "sculpture"),
-        ("research", research(CAMERA, "era", None, "old"), "old"),
+        ("research", research(CAMERA, "era", None, "both"), "'era'"),
         ("research", research(CAMERA, "authors", None, TERM), TERM),
-        ("research", research(AUTHOR, "era", None, "both"), AUTHOR),
+        ("research", research(AUTHOR, "families", None, ["film-tv"]), AUTHOR),
         ("checks", check(TRAIT, result="fine"), "fine"),
         ("checks", check(TRAIT, result="unreadable"), "reason"),
         ("checks", check(TRAIT, hash="abc"), "hash"),
@@ -483,6 +480,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("required", {"id": TERM, "kind": "author"}, "author"),
         ("required", {"id": AUTHOR, "kind": "style"}, AUTHOR),
         ("stylebook-decisions", {**FOG_DECISION, "key": "mist"}, "mist"),
+        ("stylebook-decisions", {**FOG_DECISION, "era": "both"}, "unknown field era"),
         ("stylebook-decisions", {**FOG_DECISION, "conditions": {"zh": [], "en": []}}, "no ja"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted", "references": []},
          "references"),
@@ -514,7 +512,7 @@ def test_broken_and_repeated_rows_are_named(stored, out):  # noqa: F811
         build(stored, RECORD_CLAIMS, out)
 
 
-@pytest.mark.parametrize(("left_out", "named"), [(1, "era"), (6, "conditions ja"), (9, "historical_background ja")])
+@pytest.mark.parametrize(("left_out", "named"), [(0, "families"), (5, "conditions ja"), (8, "historical_background ja")])
 def test_incomplete_style_is_named(stored, out, left_out, named):  # noqa: F811
     rows = camera_rows()
     del rows[left_out]

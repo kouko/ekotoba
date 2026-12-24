@@ -8,9 +8,9 @@ from test_cli_entry import run  # noqa: F401 (a fixture)
 from test_dataset import STYLES, dataset, edit_record, replace_once  # noqa: F401 (dataset is a fixture)
 
 FAMILIES = ["攝影", "影視", "動畫", "手繪與繪畫", "印刷與平面", "3D 與遊戲"]
-CAMERA = "ek-000101\t即可拍\t写ルンです風\tdisposable camera look\t類比\t已查證"
-VAPORWAVE = "ek-000102\t（無資料）\t（無資料）\tvaporwave\t數位\t未查證"
-CEL = "ek-000103\t賽璐珞動畫\tセルアニメ\tcel animation\t兩者皆可\t已查證"
+CAMERA = "ek-000101\t即可拍\t写ルンです風\tdisposable camera look\t已查證"
+VAPORWAVE = "ek-000102\t（無資料）\t（無資料）\tvaporwave\t未查證"
+CEL = "ek-000103\t賽璐珞動畫\tセルアニメ\tcel animation\t已查證"
 UNVERIFIED_LEFT = "另有 1 種未查證；加上 --all 可看全部"
 
 
@@ -53,7 +53,6 @@ def test_styles_json(run):  # noqa: F811
     assert json.loads(run("styles", "印刷與平面", "--all", "--json")[1]) == {**totals, "results": [{
         "id": "ek-000102",
         "names": {"zh": None, "ja": None, "en": "vaporwave"},
-        "era": "digital",
         "families": ["print-graphic"],
         "verified_by": None,
     }]}
@@ -87,7 +86,6 @@ CHECKED = "［來源：ekotoba-research；AI 產生；已查證（AI 依來源�
 CAMERA_RECORD = f"""\
 原文名稱：가상 필름 카메라（韓文）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1］
 畫風大類：攝影、影視{CHECKED}
-製作方式：類比{CHECKED}
 中文歷史背景：閃光燈緊貼鏡頭且只照亮近處，所以前景過亮。{CHECKED}
 日文歷史背景：発光部がレンズに近く手前しか照らさないため、手前が明るく飛ぶ。{CHECKED}
 英文歷史背景：The flash sits beside the lens and lights only what is near, so the foreground is too bright.{CHECKED}
@@ -124,7 +122,6 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
     assert record_lines(run("show", "ek-000102")[1]) == f"""\
 原文名稱：（無資料）
 畫風大類：印刷與平面{judged}
-製作方式：數位{judged}
 中文歷史背景：（無資料）
 日文歷史背景：（無資料）
 英文歷史背景：（無資料）
@@ -137,12 +134,12 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
 
 
 def test_user_correction_is_not_shown_as_checked_by_ai(run, dataset):  # noqa: F811
-    edit_record(dataset, STYLES, "ek-000103", ["era", "verified_by"], "user")
+    edit_record(dataset, STYLES, "ek-000103", ["families", "verified_by"], "user")
     lines = record_lines(run("show", "ek-000103", root=dataset)[1]).splitlines()
 
-    assert lines[2] == "製作方式：兩者皆可［來源：ekotoba-research；人工修正；依據 1、2］"
-    assert lines[6] == "中文視覺特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
-    assert lines[9:13] == [
+    assert lines[1] == "畫風大類：動畫［來源：ekotoba-research；人工修正；依據 1、2］"
+    assert lines[5] == "中文視覺特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
+    assert lines[8:12] == [
         "中文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "日文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "英文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",

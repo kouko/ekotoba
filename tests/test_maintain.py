@@ -510,7 +510,6 @@ def test_removing_the_wiki_source_removes_its_local_file(run, out, tmp_path):
 CATS, WATERCOLOUR, PERSON = "ek-000001", "ek-000002", "ek-000006"
 STYLE = {
     ("families", None): ["drawing-painting"],
-    ("era", None): "analogue",
     ("visual_traits", "zh"): "顏色輕而透明。",
     ("visual_traits", "ja"): "色が淡く透ける。",
     ("visual_traits", "en"): "Light, transparent colour.",
@@ -638,7 +637,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
         research(WATERCOLOUR, "visual_traits", "zh", "未檢查"),
         research(WATERCOLOUR, "visual_traits", "ja", "変更後"),
         research(WATERCOLOUR, "visual_traits", "en", "Unsupported."),
-        research(WATERCOLOUR, "era", None, "both", references=[page("ja")]),
+        research(WATERCOLOUR, "conditions", "en", ["visible grain"], references=[page("ja")]),
     )
     link = research(WATERCOLOUR, "authors", None, PERSON)
     name = research(WATERCOLOUR, "original_name", "ko", "가상 수채", origin_language="ko")
@@ -650,14 +649,14 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
     )
     write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
     write(inputs / "records" / "stylebook-decisions.jsonl", {
-        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "era": "both", "conditions": None,
-        "derived_from": ["comfyui-stylebook"],
+        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"],
+        "conditions": {"zh": ["紙紋"], "ja": ["紙の目"], "en": ["paper grain"]}, "derived_from": ["comfyui-stylebook"],
     })
     write(inputs / "records" / "required.jsonl", {"id": WATERCOLOUR, "kind": "style"})
 
     report = json.loads(run("review", "--kind", "record", "--json")[1])
 
-    assert report["counts"]["record"] == report["total"] == 15  # twelve of the style, three of its author
+    assert report["counts"]["record"] == report["total"] == 14  # eleven of the style, three of its author
     items = {(item["id"], item["field"], item["language"]): item for item in report["items"]}
     assert items[WATERCOLOUR, "visual_traits", "en"] == {
         "kind": "record", "id": WATERCOLOUR, "name": "水彩", "field": "visual_traits", "language": "en",
@@ -665,8 +664,8 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
         "reason": "檢查結果是 unsupported：No page says so.",
     }
     for slot, reason in {
-        ("families", None): "由 AI 判斷", ("era", None): "獨立來源不足", ("visual_traits", "zh"): "還沒有對照來源檢查",
-        ("visual_traits", "ja"): "檢查後已改變", ("conditions", "en"): "沒有這項內容",
+        ("families", None): "由 AI 判斷", ("conditions", "en"): "獨立來源不足", ("visual_traits", "zh"): "還沒有對照來源檢查",
+        ("visual_traits", "ja"): "檢查後已改變", ("conditions", "zh"): "由 AI 判斷",
         ("original_name", "ko"): "沒有以該語言寫成的頁面", ("historical_background", "ja"): "沒有這項內容",
     }.items():
         assert reason in items[WATERCOLOUR, *slot]["reason"]
@@ -683,7 +682,7 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
 
     code, text = run("correct", "--file", str(batch), "--by", "user")
 
-    assert code == 0 and "已儲存 9 項修正（使用者）" in text
+    assert code == 0 and "已儲存 8 項修正（使用者）" in text
     assert "已儲存 0 項" in run("correct", "--file", str(batch), "--by", "user")[1]
     families = ("correct", WATERCOLOUR, "families", "--by", "user")
     assert "新：photography、drawing-painting（人工修正）" in run(*families, "--add", "photography")[1]
@@ -709,18 +708,18 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
         ([WATERCOLOUR, "original_name", "--set", "x"], "--language"),
         ([WATERCOLOUR, "original_name", "--language", "ja", "--set", "x"], "--language"),
         ([CATS, "historical_background", "--language", "zh", "--set", "x"], "historical_background ja"),
-        ([WATERCOLOUR, "era", "--language", "zh", "--set", "both"], "--language"),
-        ([WATERCOLOUR, "era", "--set", "old"], "old"),
-        ([WATERCOLOUR, "era", "--empty"], "era"),
+        ([WATERCOLOUR, "families", "--language", "zh", "--add", "photography"], "--language"),
+        ([WATERCOLOUR, "era", "--set", "both"], "era"),
+        ([WATERCOLOUR, "visual_traits", "--language", "zh", "--empty"], "visual_traits"),
         ([WATERCOLOUR, "families", "--set", "photography"], "--add"),
         ([WATERCOLOUR, "families", "--remove", "photography"], "photography"),
         ([WATERCOLOUR, "authors", "--add", CATS], CATS),
         ([WATERCOLOUR, "authors", "--undo"], WATERCOLOUR),
-        (["ek-000099", "era", "--set", "both"], "ek-000099"),
-        ([CATS, "era", "--set", "both"], CATS),
+        (["ek-000099", "families", "--add", "photography"], "ek-000099"),
+        ([CATS, "families", "--add", "photography"], CATS),
     ],
     ids=["no-language", "original-name-without-language", "original-name-in-japanese", "half-a-background",
-         "needless-language", "unknown-era", "era-emptied", "list-set", "item-not-in-list",
+         "needless-language", "unknown-field", "text-emptied", "list-set", "item-not-in-list",
          "author-is-none", "nothing-to-undo", "unknown-id", "half-a-style"],
 )
 def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inputs, arguments, named):
@@ -736,7 +735,7 @@ def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inpu
 def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
     write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
     write(inputs / "records" / "stylebook-decisions.jsonl", {
-        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "era": "both", "conditions": None,
+        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "conditions": None,
         "derived_from": ["comfyui-stylebook"],
     })
     write(
@@ -748,8 +747,8 @@ def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
     before = contents(inputs), contents(out)
 
     code, text = run("remove-source", "comfyui-stylebook")
-    # Families, era and the trait of the style; one trait of the term.
-    assert code == 0 and "消失的紀錄內容：4 項" in text and "消失的紀錄：1 筆" in text
+    # Families and the trait of the style; one trait of the term.
+    assert code == 0 and "消失的紀錄內容：3 項" in text and "消失的紀錄：1 筆" in text
     assert (contents(inputs), contents(out)) == before
 
     assert run("remove-source", "comfyui-stylebook", "--apply")[0] == 0

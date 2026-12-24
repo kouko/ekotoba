@@ -35,7 +35,6 @@ research.jsonl    one researched value per row:
     "conditions"  "zh", "ja" or "en"     list of texts; [] when there are none.
                                          Needs a row for each language
     "families"    null                   list of ids of FAMILIES, one at least
-    "era"         null                   "analogue", "digital" or "both"
     "authors"     null                   id of one author entry; a row for each author
 
 checks.jsonl      the checker's result for one value of research.jsonl:
@@ -49,10 +48,10 @@ checks.jsonl      the checker's result for one value of research.jsonl:
 
 stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, either
     {"key", "omitted"}    left out, for the reason in "omitted", or
-    {"key", "id", "families", "era", "conditions", "derived_from"}
+    {"key", "id", "families", "conditions", "derived_from"}
                           what the AI judged; "conditions" is {"zh": [text],
                           "ja": [text], "en": [text]}, or null when not assessed.
-                          For an author "families", "era" and "conditions" are null
+                          For an author "families" and "conditions" are null
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
                   research.jsonl, except that the value of "authors" is the list of
@@ -81,7 +80,7 @@ are ignored here.
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. An entry gets a style record when it has a value that only
 styles have, is required as a style, or is in the subcategory "style/look". A
-style record needs families, an era and a trait text: a style with only some of
+style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
 a record when they have a trait text; one with other values only fails the build
 in the same way. So does historical background, or conditions, in some languages
@@ -96,7 +95,7 @@ own language. Any change to the value, its references, origin language or note
 changes the hash. An unverified value is published without its references.
 
 Removing a source removes its texts and every value with that id in
-"derived_from". A style that thereby loses its families, era or all trait texts
+"derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
 that lose a language count as not assessed, and historical background that loses
 one is left out in every language. Links to an author without an entry
@@ -119,7 +118,6 @@ RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
 STYLE_LOOK = "style/look"
-ERAS = ("analogue", "digital", "both")
 FAMILIES = [
     {"id": "photography", "name": {"zh": "攝影", "en": "Photography"}},
     {"id": "film-tv", "name": {"zh": "影視", "en": "Film and television"}},
@@ -132,13 +130,13 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
 # That of the original name is without its language, because an entry has only one.
-FAMILY, ERA, AUTHORS = ("families", None), ("era", None), ("authors", None)
+FAMILY, AUTHORS = ("families", None), ("authors", None)
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in RECORD_LANGUAGES]
 TRAITS = [("visual_traits", language) for language in RECORD_LANGUAGES]
 CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
-SLOTS = [ORIGINAL_NAME, FAMILY, ERA, *BACKGROUND, *TRAITS, *CONDITIONS, AUTHORS]
-STYLE_SLOTS = {FAMILY, ERA, *CONDITIONS, AUTHORS}
+SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, AUTHORS]
+STYLE_SLOTS = {FAMILY, *CONDITIONS, AUTHORS}
 
 
 class BuildError(Exception):
@@ -228,7 +226,6 @@ def _values(rows, removed):
             shortened.add(row["id"])
         elif row["families"] is not None:
             slots[FAMILY] = _value(_in_order(row["families"]), OWN_SOURCE, "ai")
-            slots[ERA] = _value(row["era"], OWN_SOURCE, "ai")
             for language, texts in (row["conditions"] or {}).items():
                 slots["conditions", language] = _value(texts, OWN_SOURCE, "ai")
 
@@ -309,7 +306,7 @@ def _main_language(code):
 
 def _unverified_slots(slots, is_style):
     """Return the (field, language) of the values that a required entry needs, but that are missing or unverified."""
-    needed = [FAMILY, ERA, *BACKGROUND, *TRAITS, *CONDITIONS] if is_style else TRAITS
+    needed = [FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS] if is_style else TRAITS
     if not is_style and all(slot in slots for slot in BACKGROUND):
         needed = [*BACKGROUND, *TRAITS]
     unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
@@ -322,7 +319,7 @@ def _unverified_slots(slots, is_style):
 
 
 def _check_complete(entry_id, slots, is_style):
-    absent = [slot for slot in (FAMILY, ERA) if is_style and slot not in slots]
+    absent = [FAMILY] if is_style and FAMILY not in slots else []
     if not any(slot in slots for slot in TRAITS):
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
@@ -348,9 +345,9 @@ def _with_texts(record, slots):
 
 def _style(entry_id, slots, common):
     """Return the record, or None when it lacks a part that a record needs."""
-    if FAMILY not in slots or ERA not in slots:
+    if FAMILY not in slots:
         return None
-    record = _with_texts({"id": entry_id, "common": common, "families": slots[FAMILY], "era": slots[ERA]}, slots)
+    record = _with_texts({"id": entry_id, "common": common, "families": slots[FAMILY]}, slots)
     assessed = all(slot in slots for slot in CONDITIONS)
     return record and {
         **record,
@@ -410,7 +407,7 @@ class _Files:
             _check_fields(row, "key", "omitted")
             _check_text(row["omitted"])
         else:
-            _check_fields(row, "key", "id", "families", "era", "conditions", "derived_from")
+            _check_fields(row, "key", "id", "families", "conditions", "derived_from")
             self._check_origins(row, STYLEBOOK_SOURCE)
             _check(row["id"] not in self._decided, f"{row['id']} is already the entry of another item")
             self._decided.add(row["id"])
@@ -426,11 +423,9 @@ class _Files:
 
     def _check_judgement(self, row, is_author):
         if is_author:
-            judged = [row[field] for field in ("families", "era", "conditions")]
-            _check(judged == [None] * 3, "an author has no families, era or conditions")
+            _check(row["families"] is None and row["conditions"] is None, "an author has no families or conditions")
             return
         _check_value("families", row["families"])
-        _check_value("era", row["era"])
         if row["conditions"] is not None:
             _check_fields(row["conditions"], *RECORD_LANGUAGES)
             for texts in row["conditions"].values():
@@ -541,8 +536,6 @@ def _check_texts(content):
 def _check_value(field, content):
     if field in ("visual_traits", "historical_background", "original_name"):
         _check_text(content)
-    elif field == "era":
-        _check(content in ERAS, f"unknown era {content!r}")
     else:
         _check_texts(content)
     if field == "families":

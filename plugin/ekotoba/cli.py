@@ -78,7 +78,6 @@ styles, with a family, given by its Chinese name or its id:
      "family": its id,
      "verified_total", "unverified_total",      also when fewer are listed
      "results": [{"id", "names",                as in a search result
-                  "era",                        "analogue", "digital" or "both"
                   "families",                   ids of all its families
                   "verified_by"}]}              as in a search result
 
@@ -151,7 +150,6 @@ LANGUAGE_NAMES = {  # another language is shown by its code
 ORIGIN_MARKS = {"source": None, "ai": "AI 產生", "manual": "人工修正"}
 CONFIRMATIONS = {None: "未確認", "ai": "已確認（AI）", "user": "已確認（使用者）"}
 VERIFICATIONS = {None: "未查證", "ai": "已查證（AI 依來源核對）", "user": "人工修正"}
-ERAS = {"analogue": "類比", "digital": "數位", "both": "兩者皆可"}
 NO_STYLES = "這份資料集還沒有畫風資料"
 
 
@@ -482,7 +480,6 @@ def _styles_of(family_id, dataset):
             style = {
                 "id": entry_id,
                 "names": _names(dataset.entries[entry_id]),
-                "era": record["era"]["value"],
                 "families": record["families"]["value"],
                 "verified_by": _trait_verifier(record),
             }
@@ -492,7 +489,7 @@ def _styles_of(family_id, dataset):
 
 def _style_line(style):
     names = [style["names"][language] or NO_DATA for language in LANGUAGES]
-    return "\t".join([style["id"], *names, ERAS[style["era"]], _verification_mark(style)])
+    return "\t".join([style["id"], *names, _verification_mark(style)])
 
 
 def _show(arguments, dataset):
@@ -634,7 +631,6 @@ def _record_text(record, dataset):
     if is_style:
         families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
         lines.append(line("畫風大類", families, record["families"]))
-        lines.append(line("製作方式", ERAS[record["era"]["value"]], record["era"]))
     for field, title in (("historical_background", "歷史背景"), ("visual_traits", "視覺特徵")):
         for language in RECORD_LANGUAGES:
             label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]

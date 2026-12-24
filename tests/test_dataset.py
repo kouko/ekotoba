@@ -177,7 +177,6 @@ def test_load_records():
     assert data.families["photography"] == {"zh": "攝影", "en": "Photography"}
     assert list(data.families) == ["photography", "film-tv", "animation", "drawing-painting", "print-graphic", "3d-games"]
     assert camera["families"]["value"] == ["photography", "film-tv"]
-    assert camera["era"]["value"] == "analogue"
     assert camera["conditions"]["en"]["value"] == ["frontal on-camera flash"]
     assert camera["visual_traits"]["ja"]["value"] == "手前が明るく飛び、背景は暗く沈む。色は暖かい。"
     assert camera["visual_traits"]["en"]["verified_by"] == "ai"
@@ -209,7 +208,6 @@ def test_conditions_not_assessed_differ_from_none():
     ("file", "entry_id", "path", "content"),
     [
         pytest.param(STYLES, "ek-000101", ["common"], None, id="common-not-a-boolean"),
-        pytest.param(STYLES, "ek-000101", ["era", "value"], "modern", id="unknown-era"),
         pytest.param(STYLES, "ek-000101", ["families", "value"], ["sculpture"], id="unknown-family"),
         pytest.param(STYLES, "ek-000102", ["families", "value"], [], id="no-family"),
         pytest.param(STYLES, "ek-000102", ["visual_traits", "en"], None, id="no-trait-text"),

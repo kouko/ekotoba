@@ -63,7 +63,6 @@ entries of other domains. All fields of its kind are present:
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
-    era                           record value holding "analogue", "digital" or "both"
     conditions                    null when not assessed, else {"zh", "ja", "en"}:
                                   record value holding a list of texts, empty in
                                   every language when the style has no necessary
@@ -317,8 +316,6 @@ def _check_record(record, kind, entries, families, sources):
     family_ids = record["families"]["value"]
     _check(family_ids, f"{record_id} has no family")
     _check(set(family_ids) <= families.keys(), f"{record_id} has an unknown family")
-    _check_record_value(record["era"], sources)
-    _check(record["era"]["value"] in ("analogue", "digital", "both"), f"{record_id} has an unknown era")
     if record["conditions"] is not None:
         for language in RECORD_LANGUAGES:
             _check_record_value(record["conditions"][language], sources, kind=list)

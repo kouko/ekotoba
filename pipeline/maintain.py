@@ -15,7 +15,7 @@
                the main category in front of its slash.
                The fields of a record are "visual_traits", "historical_background" and
                "conditions", with a language, "original_name", with the code of
-               its own language, such as ko, and "families", "era" and "authors",
+               its own language, such as ko, and "families" and "authors",
                without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
@@ -41,7 +41,7 @@ finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
 is for the fields of an entry only. "families", "conditions" and "authors" take
 --add, --remove and --empty, the others --set; an author is given by id. An entry
 has one original name, so a correction replaces it also in another language. A new
-style needs its families, era and a trait text at once, historical background must
+style needs its families and a trait text at once, historical background must
 be there in every language at once, and conditions must be there, or be none, in
 every language at once, so such changes come from a FILE.
 
