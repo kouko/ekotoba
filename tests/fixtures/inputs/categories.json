@@ -9,8 +9,8 @@
           "name": {"zh": "畫風與質感", "en": "Style and texture"},
           "holds": "medium, brushwork, colouring, picture effects",
           "subcategories": [
-            {"id": "style/medium", "name": {"zh": "媒材", "en": "Medium"}},
-            {"id": "style/brushwork", "name": {"zh": "筆觸", "en": "Brushwork"}}
+            {"id": "style/medium", "group": "technique", "name": {"zh": "媒材", "en": "Medium"}},
+            {"id": "style/brushwork", "group": "technique", "name": {"zh": "筆觸", "en": "Brushwork"}}
           ]
         },
         {

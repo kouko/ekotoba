@@ -142,20 +142,22 @@ def test_unconfirmed_core_blocks_publish_but_is_reviewable(inputs, out):
     assert list(out.parent.iterdir()) == [out]
 
 
-@pytest.mark.parametrize(("common", "core"), [(False, False), (True, True)])
-def test_look_is_core_only_as_a_common_style(inputs, out, common, core):
-    """The core flag of the entry does not count either; other entries of the style category stay core."""
-    path = inputs / "categories.json"
-    path.write_text(path.read_text(encoding="utf-8").replace("style/brushwork", "style/look"), encoding="utf-8")
-    edit_rows(inputs / "decisions.jsonl", "key", "wet-on-wet", subcategory="style/look")
+@pytest.mark.parametrize(
+    ("entry_id", "common", "core"),
+    [("ek-007517", False, True), ("ek-007518", False, False), ("ek-007518", True, True)],
+    ids=["held-before-records", "new", "new-and-common"],
+)
+def test_new_style_is_core_only_as_a_common_style(inputs, out, entry_id, common, core):
+    """The core flag of a new entry does not count either. An older one stays core wherever it is in the category."""
+    edit_rows(inputs / "selection.jsonl", "key", "wet-on-wet", id=entry_id)
     (inputs / "confirmations.jsonl").write_text("", encoding="utf-8")
     if common:
         (inputs / "records").mkdir()
-        add_rows(inputs, "records/required.jsonl", {"id": "ek-000002", "kind": "style"})
+        add_rows(inputs, "records/required.jsonl", {"id": entry_id, "kind": "style"})
 
     result = build(inputs, CLAIMS, out)
 
-    assert ("ek-000002" in result.core) == core
+    assert (entry_id in result.core) == core
     assert bool(result.unconfirmed_core) == core
 
 

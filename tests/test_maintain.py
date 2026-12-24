@@ -60,7 +60,7 @@ def run(inputs, cache, out, tmp_path, capsys):
     subcategories = [{"id": "any/thing", "name": {}}, {"id": "any/other", "name": {}}]
     categories = [
         {"id": "any", "name": {}, "holds": "", "subcategories": subcategories},
-        {"id": "style", "name": {}, "holds": "", "subcategories": [{"id": "style/medium", "name": {}}]},
+        {"id": "style", "name": {}, "holds": "", "subcategories": [{"id": "style/medium", "group": "technique", "name": {}}]},
     ]
     write(inputs / "categories.json", {"domains": [{"id": "visual-basics", "name": {}, "categories": categories}]})
     for entry_id, key, status in (
@@ -548,6 +548,10 @@ def recorded(run, inputs, tmp_path):
     return confirm_core
 
 
+def place_watercolour_in_style(inputs):
+    edit_rows(inputs / "decisions.jsonl", "key", "watercolor_(medium)", category="style", subcategory="style/medium")
+
+
 def style_rows(entry_id=WATERCOLOUR):
     return [{"id": entry_id, "field": field, "language": language, "value": value} for (field, language), value in STYLE.items()]
 
@@ -633,6 +637,8 @@ def test_ai_cannot_replace_user_trait(run, recorded, inputs, out, tmp_path):
 
 
 def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
+    place_watercolour_in_style(inputs)
+    assert run("correct", CATS, "secondary_categories", "--add", "style/medium", "--by", "user")[0] == 0
     unchecked, stale, failed, one_host = (
         research(WATERCOLOUR, "visual_traits", "zh", "未檢查"),
         research(WATERCOLOUR, "visual_traits", "ja", "変更後"),
@@ -651,12 +657,13 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
     write(inputs / "records" / "stylebook-decisions.jsonl", {
         "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"],
         "conditions": {"zh": ["紙紋"], "ja": ["紙の目"], "en": ["paper grain"]}, "derived_from": ["comfyui-stylebook"],
+        "techniques": [CATS],
     })
     write(inputs / "records" / "required.jsonl", {"id": WATERCOLOUR, "kind": "style"})
 
     report = json.loads(run("review", "--kind", "record", "--json")[1])
 
-    assert report["counts"]["record"] == report["total"] == 14  # eleven of the style, three of its author
+    assert report["counts"]["record"] == report["total"] == 15  # twelve of the style, three of its author
     items = {(item["id"], item["field"], item["language"]): item for item in report["items"]}
     assert items[WATERCOLOUR, "visual_traits", "en"] == {
         "kind": "record", "id": WATERCOLOUR, "name": "水彩", "field": "visual_traits", "language": "en",
@@ -666,6 +673,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
     for slot, reason in {
         ("families", None): "由 AI 判斷", ("conditions", "en"): "獨立來源不足", ("visual_traits", "zh"): "還沒有對照來源檢查",
         ("visual_traits", "ja"): "檢查後已改變", ("conditions", "zh"): "由 AI 判斷",
+        ("techniques", None): "由 AI 判斷",
         ("original_name", "ko"): "沒有以該語言寫成的頁面", ("historical_background", "ja"): "沒有這項內容",
     }.items():
         assert reason in items[WATERCOLOUR, *slot]["reason"]
@@ -693,11 +701,18 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
     assert "先前已經儲存" in run(*grain, "--empty")[1]
     assert run("correct", WATERCOLOUR, "authors", "--add", PERSON, "--by", "user")[0] == 0
+    techniques = ("correct", WATERCOLOUR, "techniques", "--by", "user")
+    code, text = run(*techniques, "--add", CATS)
+    assert code == 1 and f"{CATS} is no technique" in text
+    assert run("correct", CATS, "secondary_categories", "--add", "style/medium", "--by", "user")[0] == 0
+    assert f"新：{CATS}（人工修正）" in run(*techniques, "--add", CATS)[1]
     assert run("rebuild")[0] == 0
     data = load(out)
     record = data.records[WATERCOLOUR]
     assert record["families"]["value"] == ["photography"] and record["conditions"]["zh"]["value"] == []
     assert [link["value"] for link in record["authors"]] == [PERSON]
+    assert [link["value"] for link in record["techniques"]] == [CATS]
+    assert "新：（無資料）" in run(*techniques, "--empty")[1]
     assert data.entries[CATS]["names"]["ja"]["value"] == "ねこみみ"
 
 
@@ -733,6 +748,7 @@ def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inpu
 
 
 def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
+    place_watercolour_in_style(inputs)
     write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
     write(inputs / "records" / "stylebook-decisions.jsonl", {
         "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "conditions": None,
@@ -743,6 +759,7 @@ def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
         research(CATS, "visual_traits", "en", "Derived.", derived_from=["comfyui-stylebook"]),
         research(CATS, "visual_traits", "zh", "保留"),
     )
+    recorded()
     assert run("rebuild")[0] == 0
     before = contents(inputs), contents(out)
 

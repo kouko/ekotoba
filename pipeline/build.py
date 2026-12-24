@@ -27,7 +27,8 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
     priority      first source wins; fields are "names.zh", "descriptions.zh",
                   "anime_tag" and so on. "names.*" also ranks synonyms. A claim
                   whose source is not listed for its field fails the build
-categories.json   {"domains": [domain]} of the output format, without "file"
+categories.json   {"domains": [domain]} of the output format, without "file". Each
+                  subcategory of a category "style" names its "group"
 decisions.jsonl   {"key", "domain", "category", "subcategory",
                   "secondary_categories": [id], "source", "origin",
                   "derived_from": [source id]} and "exception_reason", required
@@ -99,10 +100,13 @@ usage count is confirmed like any other value, and so again after a source
 update changed it; search forms are derived and need no confirmation. The AI
 confirms core entries only: those with the core flag, those in the main category
 "style" of "visual-basics", and those whose record must be verified: the common
-styles, the checked terms and the authors that common styles name. An entry in
-the subcategory "style/look" is core only as a common style. A name or synonym
-that records/synonym-evidence.jsonl calls unsettled stays unconfirmed, whatever
-the AI confirmed, and does not hold back the dataset.
+styles, the checked terms and the authors that common styles name. An entry of
+that main category whose id is above LAST_ID_BEFORE_RECORDS, and so came with the
+style records, is core only as a common style or as a technique that one names,
+whatever its core flag. Every link of a common style must be verified, so in a
+published dataset each such technique is a verified one. A name or synonym that
+records/synonym-evidence.jsonl calls unsettled stays unconfirmed, whatever the AI
+confirmed, and does not hold back the dataset.
 
 To remove a source, move its id from "sources" and "priority" to "removed" and
 pass the claims of every source, those of the removed one included. Its claims
@@ -130,7 +134,7 @@ from opencc import OpenCC
 
 from ekotoba.dataset import LANGUAGES, load, normalise
 from pipeline.files import read_rows
-from pipeline.records import FAMILIES, STYLE_LOOK, BuildError, read_records
+from pipeline.records import FAMILIES, BuildError, read_records
 
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
@@ -142,6 +146,10 @@ DROP_FIELDS = ("key", "field", "language", "source", "hash", "reason")
 DROP_REASONS = ("minor", "wrong")
 CORRECTION_SOURCE = "ekotoba"
 STYLE_CATEGORY = ("visual-basics", "style")
+# The highest id given before styles got records. Ids only ever grow and stay with
+# their word, so this tells the older entries, which the AI confirmed all, from
+# the hundreds of unverified styles that came later.
+LAST_ID_BEFORE_RECORDS = "ek-007517"
 SCHEMA_VERSION = 2
 RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "authors")}
 
@@ -240,14 +248,12 @@ def build(inputs, claims, out):
     uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
     flagged = {row["id"] for row in selection if row.get("core")}
     records = read_records(inputs, categorised, removed)
-    looks = {entry["id"] for entry in categorised if entry["subcategory"]["value"] == STYLE_LOOK}
-    core = {
-        entry["id"]
-        for entry in entries
-        if entry["id"] in flagged
-        or (entry["category"] and (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY)
+    in_style = {
+        entry["id"] for entry in categorised if (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY
     }
-    core = core - looks | records.required
+    new_styles = {entry_id for entry_id in in_style if entry_id > LAST_ID_BEFORE_RECORDS}
+    core = (flagged | in_style) - (new_styles - records.techniques) | records.required
+    core &= {entry["id"] for entry in entries}
     # Without a category an entry may still belong to the core.
     confirmable = core.union(uncategorised)
     _confirm(entries, confirmations, confirmable, records.unsettled)

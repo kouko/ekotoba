@@ -35,6 +35,8 @@ research.jsonl    one researched value per row:
     "conditions"  "zh", "ja" or "en"     list of texts; [] when there are none.
                                          Needs a row for each language
     "families"    null                   list of ids of FAMILIES, one at least
+    "techniques"  null                   id of one entry in the group "technique" that the
+                                         style habitually uses; a row for each technique
     "authors"     null                   id of one author entry; a row for each author
 
 checks.jsonl      the checker's result for one value of research.jsonl:
@@ -48,14 +50,19 @@ checks.jsonl      the checker's result for one value of research.jsonl:
 
 stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, either
     {"key", "omitted"}    left out, for the reason in "omitted", or
-    {"key", "id", "families", "conditions", "derived_from"}
+    {"key", "id", "families", "conditions", "derived_from"} and optionally "techniques"
                           what the AI judged; "conditions" is {"zh": [text],
                           "ja": [text], "en": [text]}, or null when not assessed.
-                          For an author "families" and "conditions" are null
+                          "techniques" is the list of the ids of all techniques
+                          that the text names, [] when it is absent. For an
+                          author, and for an item whose entry is outside the
+                          category "style", such as an object or a work form,
+                          "families" and "conditions" are null and there are no
+                          techniques
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
-                  research.jsonl, except that the value of "authors" is the list of
-                  all author ids. A correction replaces the value of its field and
+                  research.jsonl, except that the value of "techniques" or "authors" is
+                  the list of all their ids. A correction replaces the value of its field and
                   language, or gives one that was missing. That of "original_name"
                   replaces the name in whatever language it was
 
@@ -63,8 +70,10 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
                   terms, all of whose values must be verified, with traits, and for a
                   style conditions and historical background, in every language of
                   RECORD_LANGUAGES. A term may lack the background and any entry the
-                  original name, but what is there must be verified. An author named
-                  by a common style is required without a row, like a term
+                  original name, but what is there must be verified. So must every
+                  link of a common style to a technique or author, but it may
+                  have none. An author named by a common style is required
+                  without a row, like a term; a technique is not
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
@@ -78,8 +87,10 @@ is unique in the file. "traits" is null for an item without a text. Other fields
 are ignored here.
 
 A value comes from the correction, else the research, else the stylebook and the
-decision about it. An entry gets a style record when it has a value that only
-styles have, is required as a style, or is in the subcategory "style/look". A
+decision about it. The links to techniques count as one value here, and so do
+those to authors: one row of research replaces all techniques of the decision.
+An entry gets a style record when it has a value that only styles have, is
+required as a style, or is in the main category "style", whatever its group. A
 style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
 a record when they have a trait text; one with other values only fails the build
@@ -98,8 +109,9 @@ Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
 that lose a language count as not assessed, and historical background that loses
-one is left out in every language. Links to an author without an entry
-are dropped. References are pages, not register sources.
+one is left out in every language. Links to a technique or author whose entry is
+gone are dropped; a link to an entry that is no technique, to the style itself or
+to an unknown id fails the build. References are pages, not register sources.
 """
 
 import hashlib
@@ -111,13 +123,12 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, RECORD_LANGUAGES, normalise
+from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, RECORD_LANGUAGES, STYLE_CATEGORY, entry_groups, normalise
 from pipeline.files import read_rows
 
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
-STYLE_LOOK = "style/look"
 FAMILIES = [
     {"id": "photography", "name": {"zh": "攝影", "en": "Photography"}},
     {"id": "film-tv", "name": {"zh": "影視", "en": "Film and television"}},
@@ -130,13 +141,14 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
 # That of the original name is without its language, because an entry has only one.
-FAMILY, AUTHORS = ("families", None), ("authors", None)
+FAMILY, TECHNIQUES, AUTHORS = ("families", None), ("techniques", None), ("authors", None)
+LINKS = (TECHNIQUES, AUTHORS)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in RECORD_LANGUAGES]
 TRAITS = [("visual_traits", language) for language in RECORD_LANGUAGES]
 CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
-SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, AUTHORS]
-STYLE_SLOTS = {FAMILY, *CONDITIONS, AUTHORS}
+SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LINKS]
+STYLE_SLOTS = {FAMILY, *CONDITIONS, *LINKS}
 
 
 class BuildError(Exception):
@@ -147,6 +159,7 @@ class BuildError(Exception):
 class Records:
     by_kind: dict  # "styles", "terms" and "authors" -> records by id
     required: set  # ids of the entries whose values must be verified, the named authors included
+    techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
 
@@ -173,16 +186,19 @@ def read_records(inputs, entries, removed):
     kinds = {row["id"]: row["kind"] for row in rows.required if row["id"] in rows.entries}
     values, shortened = _values(rows, removed)
     styles = {entry_id for entry_id, kind in kinds.items() if kind == "style"}
-    named = {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(AUTHORS, [])}
-    required = named.union(kinds)
-    styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["subcategory"]["value"] == STYLE_LOOK}
+    techniques, authors = (
+        {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(slot, [])} for slot in LINKS
+    )
+    required = authors.union(kinds)
+    styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["category"]["value"] == STYLE_CATEGORY}
     styles |= {entry_id for entry_id, slots in values.items() if slots.keys() & STYLE_SLOTS}
 
     by_kind = {"styles": [], "terms": [], "authors": []}
     for entry_id, slots in sorted(values.items()):
         is_style = entry_id in styles
         if is_style and kinds.get(entry_id) == "term":
-            raise BuildError(f"records/required.jsonl: {entry_id} is a term, but has style values or is in {STYLE_LOOK}")
+            reason = f"is a term, but has style values or is in the category {STYLE_CATEGORY}"
+            raise BuildError(f"records/required.jsonl: {entry_id} {reason}")
         if slots and entry_id not in shortened:
             _check_complete(entry_id, slots, is_style)
         if is_style:
@@ -201,14 +217,14 @@ def read_records(inputs, entries, removed):
     unsettled = {
         (row["id"], row["language"], normalise(row["value"])) for row in rows.evidence if row["verdict"] == "unsettled"
     }
-    return Records(by_kind, required, unverified, unsettled)
+    return Records(by_kind, required, techniques, unverified, unsettled)
 
 
 # Joining the rows
 
 
 def _values(rows, removed):
-    """Return {entry id: {slot: record value}}, with a list of them for AUTHORS, and the ids that lost a
+    """Return {entry id: {slot: record value}}, with a list of them for each of LINKS, and the ids that lost a
     value to a removed source.
     """
     values, shortened = defaultdict(dict), set()
@@ -228,7 +244,12 @@ def _values(rows, removed):
             slots[FAMILY] = _value(_in_order(row["families"]), OWN_SOURCE, "ai")
             for language, texts in (row["conditions"] or {}).items():
                 slots["conditions", language] = _value(texts, OWN_SOURCE, "ai")
+            slots[TECHNIQUES] = [
+                _value(technique, OWN_SOURCE, "ai")
+                for technique in row.get("techniques", []) if technique in rows.entries
+            ]
 
+    links = defaultdict(list)
     for row in rows.research:
         entry_id, slot = row["id"], slot_of(row["field"], row["language"])
         if entry_id not in rows.entries:
@@ -239,10 +260,15 @@ def _values(rows, removed):
         value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
-        if slot != AUTHORS:
+        if slot not in LINKS:
             values[entry_id][slot] = value
-        elif row["value"] in rows.entries:
-            values[entry_id].setdefault(AUTHORS, []).append(value)
+            continue
+        found = links[entry_id, slot]  # stays empty when no linked entry is left, and still replaces the decision
+        if row["value"] in rows.entries:
+            found.append(value)
+    for (entry_id, slot), found in links.items():
+        if found or slot in values[entry_id]:
+            values[entry_id][slot] = found
 
     for row in rows.corrections:
         if row["id"] not in rows.entries:
@@ -252,11 +278,11 @@ def _values(rows, removed):
             return _value(content, OWN_SOURCE, "manual", verified_by="user")
 
         content = row["value"]
-        if row["field"] == "authors":
-            content = [corrected(author) for author in content if author in rows.entries]
+        slot = slot_of(row["field"], row["language"])
+        if slot in LINKS:
+            content = [corrected(linked) for linked in content if linked in rows.entries]
         else:
             content = corrected(_in_order(content) if row["field"] == "families" else content)
-        slot = slot_of(row["field"], row["language"])
         if slot == ORIGINAL_NAME:
             content["language"] = row["language"]
         values[row["id"]][slot] = content
@@ -310,8 +336,7 @@ def _unverified_slots(slots, is_style):
     if not is_style and all(slot in slots for slot in BACKGROUND):
         needed = [*BACKGROUND, *TRAITS]
     unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
-    if not all(link["verified_by"] for link in slots.get(AUTHORS, [])):
-        unverified.append(AUTHORS)
+    unverified += [slot for slot in LINKS if not all(link["verified_by"] for link in slots.get(slot, []))]
     name = slots.get(ORIGINAL_NAME)
     if name and not name["verified_by"]:
         unverified.insert(0, ("original_name", name["language"]))
@@ -352,7 +377,7 @@ def _style(entry_id, slots, common):
     return record and {
         **record,
         "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
-        "authors": sorted(slots.get(AUTHORS, []), key=lambda link: link["value"]),
+        **{slot[0]: sorted(slots.get(slot, []), key=lambda link: link["value"]) for slot in LINKS},
     }
 
 
@@ -383,6 +408,7 @@ class _Files:
 
     def __init__(self, inputs, entries, removed):
         self.entries = {entry["id"]: entry for entry in entries}
+        self._groups = _groups(inputs)
         self._removed = removed
         self._sources = removed.union(json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"])
         self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
@@ -407,7 +433,7 @@ class _Files:
             _check_fields(row, "key", "omitted")
             _check_text(row["omitted"])
         else:
-            _check_fields(row, "key", "id", "families", "conditions", "derived_from")
+            _check_fields(row, "key", "id", "families", "conditions", "derived_from", optional=("techniques",))
             self._check_origins(row, STYLEBOOK_SOURCE)
             _check(row["id"] not in self._decided, f"{row['id']} is already the entry of another item")
             self._decided.add(row["id"])
@@ -422,10 +448,21 @@ class _Files:
         return key
 
     def _check_judgement(self, row, is_author):
+        entry, techniques = self.entries.get(row["id"]), row.get("techniques", [])
+        _check_texts(techniques)
+        judged = row["families"] is not None or row["conditions"] is not None or techniques
         if is_author:
-            _check(row["families"] is None and row["conditions"] is None, "an author has no families or conditions")
+            _check(not judged, "an author has no families, conditions or techniques")
             return
+        if entry and entry["category"]["value"] != STYLE_CATEGORY:
+            what = f"{row['id']} is outside the category {STYLE_CATEGORY}"
+            _check(not judged, f"{what}, so it has no families, conditions or techniques")
+            return
+        if entry is None and not judged:
+            return  # without the entry it is unknown whether the item is a style
         _check_value("families", row["families"])
+        for technique in techniques:
+            self._check_link("techniques", row["id"], technique)
         if row["conditions"] is not None:
             _check_fields(row["conditions"], *RECORD_LANGUAGES)
             for texts in row["conditions"].values():
@@ -437,9 +474,9 @@ class _Files:
             "origin_language_note",
         )
         self._check_slot(row)
-        is_link = row["field"] == "authors"
+        is_link = slot_of(row["field"], row["language"]) in LINKS
         if is_link:
-            self._check_entry(row["value"], is_author=True)
+            self._check_link(row["field"], row["id"], row["value"])
         else:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
@@ -471,9 +508,9 @@ class _Files:
         _check_fields(row, "id", "field", "language", "value")
         self._check_slot(row)
         _check_value(row["field"], row["value"])
-        if row["field"] == "authors":
-            for author in row["value"]:
-                self._check_entry(author, is_author=True)
+        if slot_of(row["field"], row["language"]) in LINKS:
+            for linked in row["value"]:
+                self._check_link(row["field"], row["id"], linked)
         return row["id"], *slot_of(row["field"], row["language"])
 
     def _required_key(self, row):
@@ -504,6 +541,16 @@ class _Files:
             in_domain = self.entries[entry_id]["domain"] == AUTHOR_DOMAIN
             _check(in_domain == is_author, f"{entry_id} is {'an' if in_domain else 'no'} author")
 
+    def _check_link(self, field, entry_id, linked):
+        """Check the id `linked` that the entry `entry_id` names as one of its techniques or authors."""
+        if field == "authors":
+            self._check_entry(linked, is_author=True)
+            return
+        self._check_entry(linked)
+        _check(linked != entry_id, f"{entry_id} is its own technique")
+        entry = self.entries.get(linked)
+        _check(entry is None or "technique" in entry_groups(entry, self._groups), f"{linked} is no technique")
+
     def _check_origins(self, row, source):
         _check(type(row["derived_from"]) is list, "derived_from is no list")
         unknown = sorted({source, *row["derived_from"]} - self._sources)
@@ -515,8 +562,20 @@ def _check(condition, reason):
         raise ValueError(reason)
 
 
-def _check_fields(row, *names):
-    absent, unknown = sorted(set(names) - row.keys()), sorted(row.keys() - set(names))
+def _groups(inputs):
+    """Return {id of each subcategory of the category "style": its group, None if it names none}."""
+    domains = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))["domains"]
+    return {
+        subcategory["id"]: subcategory.get("group")
+        for domain in domains
+        for category in domain["categories"]
+        if category["id"] == STYLE_CATEGORY
+        for subcategory in category["subcategories"]
+    }
+
+
+def _check_fields(row, *names, optional=()):
+    absent, unknown = sorted(set(names) - row.keys()), sorted(row.keys() - {*names, *optional})
     _check(not absent, f"no {', '.join(absent)}")
     _check(not unknown, f"unknown field {', '.join(unknown)}")
 
