@@ -132,6 +132,11 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing. A11 positive: three-groups-filled; boundary: word-in-two-groups-in-each.
 - Risk: The fixture records every old id, name, synonym and tag as hashes before the change (REQ-7). A real rebuild needs the cached snapshots.
 
+**W3-06 Sources behind retelling pages**  after: W3-04  acceptance: 3
+- Files: inputs/records/, inputs/confirmations.jsonl, plugin/data/, tests/test_inputs.py, tests/test_real_dataset.py
+- Test: A3 positive: traced-page-replaces-retelling; negative: changed-text-needs-new-check.
+- Risk: The user agreed (2026-12-24) to trace mainland Chinese pages cited for 21 foreign styles and terms to their originals. Rewritten texts need a fresh independent check (REQ-3).
+
 ### Wave 4 — skill and documents
 
 **W4-01 Skill, notices and documents**  after: W3-04  acceptance: 1, 9
