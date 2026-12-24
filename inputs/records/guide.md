@@ -371,6 +371,8 @@ paraphrase, never as a quote.
 - None from a site that forbids use by AI, nor from pixiv, Danbooru or 《画风图鉴》.
 - A second AI, not the writer, compares this exact text with the page. The text passes only
   when it is faithful and not too close to the wording of the page.
+- A paraphrase is too close, and fails, when it takes over a whole sentence word for word or
+  nearly so; the same order of facts alone is no fault (user, 2026-12-24).
 
 ### Languages
 

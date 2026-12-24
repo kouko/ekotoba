@@ -191,6 +191,11 @@
 {"id": "ek-007528", "language": "zh", "value": "遊戲貼圖", "verdict": "unsettled", "references": []}
 {"id": "ek-007528", "language": "zh", "value": "遊戲素材圖", "verdict": "unsettled", "references": []}
 {"id": "ek-007528", "language": "zh", "value": "像素圖", "verdict": "unsettled", "references": []}
+{"id": "ek-007716", "language": "zh", "value": "保羅‧塞尚", "verdict": "supported", "references": [{"title": "開箱「從印象派到現代主義—美國大都會博物館名作展」來台三大看點！", "url": "https://www.marieclaire.com.tw/lifestyle/art/86567", "language": "zh", "retrieved": "2026-12-24"}]}
+{"id": "ek-007716", "language": "ja", "value": "ポール・セザンヌ", "verdict": "supported", "references": [{"title": "セザンヌの名作はここにある。国内美術館で見られる代表作をピックアップ｜美術手帖", "url": "https://bijutsutecho.com/magazine/series/s57/26940", "language": "ja", "retrieved": "2026-12-24"}]}
+{"id": "ek-007716", "language": "en", "value": "Paul Cézanne", "verdict": "supported", "references": [{"title": "Paul Cézanne Paintings, Bio, Ideas | TheArtStory", "url": "https://www.theartstory.org/artist/cezanne-paul/", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-007716", "language": "en", "value": "Polʹ Sezann", "verdict": "unsettled", "references": []}
+{"id": "ek-007716", "language": "en", "value": "p. cezanne", "verdict": "unsettled", "references": []}
 {"id": "ek-007930", "language": "zh", "value": "喬治·赫雷爾", "verdict": "unsettled", "references": []}
 {"id": "ek-007930", "language": "ja", "value": "ジョージ・ハーレル", "verdict": "unsettled", "references": []}
 {"id": "ek-007930", "language": "en", "value": "George Edward Hurrell", "verdict": "unsettled", "references": []}

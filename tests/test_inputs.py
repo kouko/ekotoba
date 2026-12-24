@@ -7,6 +7,7 @@ test that compares the decisions with the real candidates needs the snapshots.
 import json
 import re
 import shutil
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -97,6 +98,7 @@ CHECKED_TERMS = (  # the ten that the specification requires
 NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
     "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
     "cubism": ["author:georges_braque", "author:picasso"],
+    "impressionism": ["author:cezan"],
     "ligne_claire": ["author:herge"],
     "pointillism": ["author:seurat"],
     "pop_art": ["author:lichtenstein"],
@@ -106,6 +108,9 @@ NAMED_AUTHORS = {  # common style -> the authors that its texts name as its make
     "style:hollywood_glamour_portrait": ["author:george_hurrell"],
     "style:silhouette_cutout_animation": ["author:lotte_reiniger"],
 }
+GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
+BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net"}  # they forbid reprinting
+NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
 DUPLICATE_AUTHOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
@@ -461,6 +466,22 @@ def test_named_authors_are_linked_and_verified(built, common_styles):
     for link in (link for of_style in links.values() for link in of_style):
         traits = {language: text["verified_by"] for language, text in records[link["value"]]["visual_traits"].items()}
         assert (link["verified_by"], traits) == ("ai", {"zh": "ai", "ja": "ai", "en": "ai"}), keys[link["value"]]
+
+
+def quotes_of(sites):
+    rows = [row for row in stored("records/source-quotes") if urlsplit(row["url"]).hostname in sites]
+    assert {urlsplit(row["url"]).hostname for row in rows} == sites
+    return rows
+
+
+def test_page_with_only_a_general_copyright_notice_is_quoted():
+    assert [row["url"] for row in quotes_of(GENERAL_NOTICE_SITES) if not row["quote"]] == []
+
+
+def test_site_that_forbids_reprinting_has_paraphrases_and_no_quote():
+    assert {(row["quote"], row["reason"]) for row in quotes_of({*BANNED_SITES, NO_AI_SITE})} == {(None, "reuse not allowed")}
+    paraphrased = {urlsplit(row["url"]).hostname for row in stored("records/source-paraphrases")}
+    assert BANNED_SITES <= paraphrased and NO_AI_SITE not in paraphrased
 
 
 def without_background(research, checks):

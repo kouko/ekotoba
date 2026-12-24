@@ -239,6 +239,10 @@
 {"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour cell bleeding"}
 {"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour clash"}
 {"id": "ek-007552", "field": "names", "language": "ja", "by": "ai", "value": "アラン・リー"}
+{"id": "ek-007716", "field": "names", "language": "zh", "by": "ai", "value": "保羅‧塞尚"}
+{"id": "ek-007716", "field": "synonyms", "language": "zh", "by": "ai", "add": "保羅·塞尚"}
+{"id": "ek-007716", "field": "names", "language": "en", "by": "ai", "value": "Paul Cézanne"}
+{"id": "ek-007716", "field": "synonyms", "language": "en", "by": "ai", "add": "Paul Cezanne"}
 {"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
 {"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
 {"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
