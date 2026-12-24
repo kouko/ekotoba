@@ -236,6 +236,10 @@ on the other.
   no proof that one led to the other. If sources disagree or only suppose it, say so.
   Do not join a cause from one page with a result from another, unless one of them
   states the link.
+  Leaving out the linking word does not help: a cause and a result placed next to
+  each other read as linked.
+- If a source marks a reconstruction as partly guessed, every step taken from it
+  carries that mark, such as "is thought to".
 - Years, places and names of processes are allowed here; use only those that explain.
 - Composition and lighting terms: always look for it, such as who set down the rule,
   which trade it comes from, or why the light was placed there. A technique may have
