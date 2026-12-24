@@ -35,10 +35,10 @@ search:
 "visual_traits.<language>" or "historical_background.<language>"; <language> is "zh",
 "ja" or "en". An original name counts like a synonym, the other texts of the
 record like descriptions. `matched_text` is the text stored there, also when the
-query matched its Simplified form. It is "search_forms", with the form itself,
-when the stored text behind a form cannot be determined. A text that is
-"local_only" comes from the local wiki file, as in an entry of `show`; it is
-unconfirmed and does not count for "confirmed".
+query matched its Simplified form or writes the dot inside a name differently. It
+is "search_forms", with the form itself, when the stored text behind a form cannot
+be determined. A text that is "local_only" comes from the local wiki file, as in an
+entry of `show`; it is unconfirmed and does not count for "confirmed".
 
 Without --domain, authors are counted but not listed. The exit code is 0 when
 "total" or "author_total" is above 0.
@@ -134,6 +134,7 @@ When the command could not be carried out (exit code 2):
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from ekotoba.dataset import (
@@ -164,6 +165,13 @@ LOCAL_ONLY = "僅存本機，不屬於資料集"
 
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, PARTIAL, DESCRIPTION = range(4)
+
+# The dot between the parts of a name, in the ways it is written. It touches a letter,
+# so tags such as •_• stay as they are. A full stop counts only between two letters
+# outside ASCII, so initials do too.
+MIDDLE_DOT = re.compile(
+    r"[·･‧•˙∙⋅ꞏ.．](?:(?<=[^\W_][^.．])|(?<=[^.．])(?=[^\W_])|(?<=[^\W\x00-\x7f].)(?=[^\W\x00-\x7f]))"
+)
 
 LANGUAGE_NAMES = {  # another language is shown by its code
     "zh": "中文", "ja": "日文", "en": "英文", "ko": "韓文", "fr": "法文", "de": "德文", "it": "義大利文",
@@ -238,7 +246,7 @@ def _parse(argv):
     )
     if arguments.command == "search":
         # Split after normalising, so film_grain and "film grain" are the same query.
-        arguments.words = normalise(" ".join(arguments.words)).split()
+        arguments.words = _search_form(" ".join(arguments.words)).split()
         if not arguments.words:
             parser.error("empty query")
     if arguments.command == "styles":
@@ -319,6 +327,14 @@ def _search(arguments, dataset):
     return 0, report, "\n".join(lines)
 
 
+def _search_form(text):
+    """Return `text` normalised for the search, with one sign for every dot inside a name.
+
+    The dots come first, because normalising would split U+02D9.
+    """
+    return normalise(MIDDLE_DOT.sub("・", text))
+
+
 def _match(entry, record, words):
     """Return (level, field, stored text) of the best match, or None."""
     query = " ".join(words)
@@ -341,12 +357,12 @@ def _searched_texts(entry, record):
     """Return (level of an exact match, field, stored text, its spellings) for each text."""
     texts = []
     for level, field, value in [*_searched_values(entry), *_searched_record_values(record)]:
-        spellings = {normalise(value["value"]), normalise(value.get("original") or value["value"])}
+        spellings = {_search_form(value["value"]), _search_form(value.get("original") or value["value"])}
         texts.append((level, field, value["value"], spellings))
 
     chinese = [text for text in texts if text[1] in ("names.zh", "synonyms.zh")]
     for form in entry["search_forms"]:
-        spelling = normalise(form)
+        spelling = _search_form(form)
         sources = _possible_sources(spelling, chinese)
         if len(sources) == 1:
             sources[0][3].add(spelling)
@@ -367,7 +383,7 @@ def _possible_sources(form, texts):
             return [text]
     shared = []
     for text in texts:
-        stored = normalise(text[2])
+        stored = _search_form(text[2])
         if len(stored) == len(form):
             shared.append((sum(a == b for a, b in zip(form, stored)), text))
     best = max((count for count, _ in shared), default=0)

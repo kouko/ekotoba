@@ -172,6 +172,7 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("喬治・赫瑞爾", "author:george_hurrell", None),
     ("ジョージ・ハレル", "author:george_hurrell", None),
     ("洛特・雷妮格", "author:lotte_reiniger", "ai"),
+    ("卡洛琳·利夫", "author:caroline_leaf", None),
     ("諾曼・麥克拉倫", "author:norman_mclaren", None),
     ("亞歷山大．彼得羅夫", "author:aleksandr_petrov", None),
     ("安娜．阿特金斯", "author:anna_atkins", "ai"),

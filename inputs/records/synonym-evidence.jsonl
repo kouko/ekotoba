@@ -581,4 +581,5 @@
 {"id": "ek-009587", "language": "en", "value": "Anna Atkins", "verdict": "supported", "references": [{"title": "Anna Atkins’s cyanotypes: The first book of photographs | Natural History Museum", "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs", "language": "en", "retrieved": "2026-12-24"}]}
 {"id": "ek-009587", "language": "zh", "value": "安娜·阿特金斯", "verdict": "unsettled", "references": []}
 {"id": "ek-009588", "language": "ja", "value": "キャロライン・リーフ", "verdict": "supported", "references": [{"title": "キャロライン・リーフ「ザムザ氏の変身」 - 週刊シネママガジン", "url": "http://static.cinema-magazine.com/new_kantoku/leaf.htm", "language": "ja", "retrieved": "2026-12-24"}]}
-{"id": "ek-009588", "language": "en", "value": "Caroline Leaf", "verdict": "supported", "references": [{"title": "Animating Under the Camera | Animation World Network", "url": "https://www.awn.com/animationworld/animating-under-camera", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-009588", "language": "zh", "value": "卡洛琳·利夫", "verdict": "unsettled", "references": []}
+{"id": "ek-009588", "language": "en", "value": "Caroline Leaf", "verdict": "supported","references": [{"title": "Animating Under the Camera | Animation World Network", "url": "https://www.awn.com/animationworld/animating-under-camera", "language": "en", "retrieved": "2026-12-24"}]}

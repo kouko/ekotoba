@@ -65,6 +65,25 @@ def test_search_three_languages(search, query):
     assert search(query) == (0, JITOME_LINE)
 
 
+@pytest.mark.parametrize("dot", "·・･．‧•˙∙")
+def test_name_is_found_with_any_middle_dot_and_shown_as_stored(search, dataset, dot):
+    stored = {f"ek-{number:06}": f"安娜{mark}範例" for number, mark in enumerate("·・．‧•˙", 10)}
+    for entry_id, name in stored.items():
+        add_entry(dataset, int(entry_id[3:]), name)
+
+    found = json.loads(search(f"安娜{dot}範例", "--json", root=dataset)[1])["results"]
+
+    assert {result["id"]: result["matched_text"] for result in found} == stored
+
+
+def test_dot_that_joins_no_two_words_stays_what_it_is(search, dataset):
+    add_entry(dataset, 10, None, en="V.R. sample", tag="._.")
+    add_entry(dataset, 11, None, en="V·R sample", tag="•_•")
+
+    for query, entry_id in [("v.r", "ek-000010"), ("v・r", "ek-000011"), ("._.", "ek-000010"), ("•_•", "ek-000011")]:
+        assert ids(search(query, root=dataset)[1])[0] == entry_id, query
+
+
 def test_json_reports_the_stored_text_that_matched(search):
     code, output = search("轻蔑的眼神", "--json")
 

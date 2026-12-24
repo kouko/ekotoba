@@ -127,7 +127,9 @@ category files are too large to read whole.
    description files, then in the other category files, then in the record files
    `data/records/styles.jsonl`, `data/records/terms.jsonl` and
    `data/records/authors.jsonl`. Each line is one JSON object. Try upper and lower
-   case, and spaces and underscores.
+   case, and spaces and underscores. The dot inside a name is written in several ways
+   (·, ・, ．, ‧, •): search for one part of the name, or use a pattern with `.` for the
+   dot, like `洛特.雷妮格`.
 3. A line in a description or record file has an `id` but not the names. Find its
    entry by that `id` in the category files. For styles and authors, follow the last
    section of [styles and authors](references/styles-and-authors.md).

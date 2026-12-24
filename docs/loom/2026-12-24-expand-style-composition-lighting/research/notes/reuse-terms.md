@@ -10,7 +10,7 @@
 - A ban in the terms of a site holds for all its pages, and a ban on one page for every use of that page.
 - Terms that bar derivative works do not by themselves exclude a paraphrase. VICE, StudioBinder and Encyclopedia.com get
   none, because their terms also bar automated access. Their pages are cited by link only.
-- The terms of the hosts in the last list were never opened. They need a check before the dataset is published.
+- The terms of the hosts in the last section were never opened. They need a check before the dataset is published.
   "Published" means that the repository or the dataset is made public. Both are private now.
 - To be settled before that: Sketchfab's terms limit scraping for publishing. Nobody may "collect, aggregate, mine,
   scrape, or otherwise use" its content "for the purposes of publishing", and one paraphrase (ek-009547) rests on a page
@@ -225,6 +225,11 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 ## Hosts whose terms were never opened
 
 344 hosts. Some also stand in the first table, where only a notice on the page was seen.
+
+Ten more hosts are cited but stand neither in the first table nor in the list below. Their terms were not opened either,
+and they belong to the same check before publishing: artmuseum.princeton.edu, designmodo.com, petapixel.com,
+pmc.ncbi.nlm.nih.gov, publish.fid-media.de, utsa.pressbooks.pub, www.adobe.com, www.ballstatedaily.com,
+www.theguardian.com and zokeifile.musabi.ac.jp.
 
 ```text
 24filmmag.com

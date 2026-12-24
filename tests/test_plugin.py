@@ -69,6 +69,13 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
     assert found["id"] in read_as_the_skill_says(text)
 
 
+def test_pattern_for_a_middle_dot_finds_the_name_without_scripts():
+    pattern = re.search(r"like `(\S+\.\S+)`", SKILL.read_text(encoding="utf-8")).group(1)
+    authors = (PLUGIN / "data" / "visual-authors" / "author.jsonl").read_text(encoding="utf-8").splitlines()
+
+    assert ["Lotte Reiniger"] == [json.loads(line)["names"]["en"]["value"] for line in authors if re.search(pattern, line)]
+
+
 def test_files_named_by_the_skill_exist():
     texts = [path.read_text(encoding="utf-8") for path in (SKILL, RECORDS_GUIDE)]
     named = set(re.findall(r"`(data/[\w./-]+)`", "\n".join(texts)))
