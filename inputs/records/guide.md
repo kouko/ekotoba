@@ -149,6 +149,11 @@ that says it, **at the same scope**:
   "richest", need a page that says exactly that.
 - A tutorial's advice does not show that a trait is common.
 - Language versions of one page may disagree. Then use neither.
+- When a usable source contradicts a statement, name the disagreement or leave the
+  statement out. A passage without a source of its own, such as one marked "citation
+  needed", contradicts nothing and supports nothing.
+- A contrast, such as "bold in the south, fine in the north", needs a page that makes
+  it. One page for each half is not enough.
 
 In the evidence file, mark every statement that rests on a single page with
 `single page`, so that the checker looks there first.
