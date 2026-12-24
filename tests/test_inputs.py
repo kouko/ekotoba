@@ -12,7 +12,7 @@ import pytest
 
 from ekotoba.cli import main
 from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
-from pipeline.build import build
+from pipeline.build import BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
@@ -82,6 +82,13 @@ TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
     "author:makoto_shinkai": ("author/animation", None),
     "author:qi_baishi": ("author/fine-art", None),
 }
+DUPLICATE_AUTHOR = "author:moebius_comics"
+SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
+ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
+NAMED_MOVEMENTS = {
+    "baroque", "impressionism", "ukiyo-e", "cubism", "style:dada", "style:bauhaus", "style:hudson_river_school",
+}
+FORMER_MOVEMENTS = {"science_fiction", "fantasy", "horror_(theme)", "cyberpunk", "steampunk"}
 REFUTED = {  # tag or term -> language -> the names of something else that the sources gave it
     "lens_flare": {"zh": {"漏光"}},  # light leak
     "blue_hour": {"zh": {"魔幻時刻"}},  # magic hour, of which the blue hour is one part
@@ -309,7 +316,7 @@ def test_the_five_style_groups_are_filled():
     assert places["watercolor_(medium)"] == "style/medium"
     assert places["impasto"] == "style/brushwork"
     assert places["cel_shading"] == "style/colouring"
-    assert places["retro_artstyle"] == "style/period"
+    assert places["1990s_(style)"] == "style/period"
     assert places["film_grain"] == "style/effects"
 
 
@@ -422,3 +429,78 @@ def test_no_kept_synonym_contains_a_refuted_one(built):
         entry_id, language = row["id"], row["language"]
         containing = {word for word in words(entries[entry_id], language) if normalise(row["value"]) in normalise(word)}
         assert {word for word in containing if (entry_id, language, word) not in supported} == set(), row["value"]
+
+
+def stylebook_decisions(kind):
+    """Return {key: decision} for the stylebook items of `kind`, after checking that none is missing."""
+    decisions = {row["key"]: row for row in stored("records/stylebook-decisions")}
+    keys = {row["key"] for row in stored("stylebook") if row["kind"] == kind}
+    assert keys and keys - decisions.keys() == set()
+    return {key: decisions[key] for key in keys}
+
+
+def test_kept_styles_have_families(built):
+    dataset = load(built[1])
+    ids = {row["id"] for row in stylebook_decisions("style").values() if "id" in row}
+    styles = {entry_id for entry_id in ids if dataset.entries[entry_id]["category"]["value"] == "style"}
+
+    assert len(styles) > 650
+    assert [entry_id for entry_id in styles if not dataset.records[entry_id]["families"]] == []
+
+
+def test_unknown_family_is_rejected(cache, tmp_path):
+    inputs = copied_inputs(tmp_path)
+    path = inputs / "records" / "stylebook-decisions.jsonl"
+    rows = read_rows(path)
+    [bauhaus] = [row for row in rows if row["key"] == "style:bauhaus"]
+    bauhaus["families"] = ["sculpture"]
+    write_rows(path, *rows)
+
+    with pytest.raises(BuildError, match="sculpture"):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+
+def test_every_stylebook_style_is_decided(built):
+    rows = stylebook_decisions("style").values()
+    ids = [row["id"] for row in rows if "id" in row]
+
+    assert len(ids) == len(set(ids)) == 809
+    assert set(ids) <= load(built[1]).entries.keys()
+
+
+def test_omitted_style_has_a_reason():
+    omitted = {key: row["omitted"] for key, row in stylebook_decisions("style").items() if "omitted" in row}
+
+    assert len(omitted) == 5
+    assert [key for key, reason in omitted.items() if not re.search("[\u4e00-\u9fff]", reason)] == []
+    assert not omitted.keys() & selected_keys()
+
+
+def test_every_author_has_a_field(built):
+    dataset, authors = load(built[1]), stylebook_decisions("author")
+    fields = {row["id"] for category in categories() if category["id"] == "author" for row in category["subcategories"]}
+    entries = [dataset.entries[row["id"]] for row in authors.values() if "id" in row]
+
+    assert {key for key, row in authors.items() if "omitted" in row} == {DUPLICATE_AUTHOR, *SEXUALISES_MINORS}
+    assert {entry["domain"] for entry in entries} == {AUTHOR_DOMAIN}
+    assert {entry["subcategory"]["value"] for entry in entries} == fields
+
+
+def test_biography_text_is_removed():
+    texts = {row["key"]: row["traits"] for row in stored("stylebook") if row["kind"] == "author"}
+
+    assert {key for key, text in texts.items() if text is None} == SEXUALISES_MINORS
+    assert [key for key, text in texts.items() for words in ABOUT_THE_PERSON if words in (text or "")] == []
+
+
+def test_named_movements_are_styles():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {places.get(key) for key in NAMED_MOVEMENTS} == {"style/movement"}
+
+
+def test_science_fiction_left_the_movements():
+    decisions = {row["key"]: row for row in stored("decisions")}
+
+    assert {decisions[key]["subcategory"] for key in FORMER_MOVEMENTS} == {"style/concept"}
+    assert not any("style/movement" in decisions[key]["secondary_categories"] for key in FORMER_MOVEMENTS)

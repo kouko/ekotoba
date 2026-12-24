@@ -20,6 +20,11 @@ is also the key of an entry made from the row. The texts are as published:
 or the "descriptor" of an author, and null if there is none. "aliases" may name
 a movement or theme, so they are no synonyms. "category" is the source's own
 grouping. Its negative prompts and other texts are left out.
+
+inputs/stylebook.jsonl was edited by hand after the extraction: words about the
+person rather than the work are gone from some author rows, and two authors whose
+texts sexualise minors have neither traits nor aliases. Extracting again undoes
+that, so repeat these edits.
 """
 
 import ast

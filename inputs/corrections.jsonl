@@ -172,3 +172,318 @@
 {"id": "ek-007525", "field": "names", "language": "ja", "by": "ai", "value": "ウェブトゥーン"}
 {"id": "ek-007525", "field": "names", "language": "zh", "by": "ai", "value": "韓國網路漫畫"}
 {"id": "ek-007525", "field": "synonyms", "language": "ja", "by": "ai", "add": "Webtoon"}
+{"id": "ek-007526", "field": "names", "language": "en", "by": "ai", "value": "Ben-Day dots"}
+{"id": "ek-007526", "field": "synonyms", "language": "en", "by": "ai", "add": "Ben Day dots"}
+{"id": "ek-007526", "field": "synonyms", "language": "en", "by": "ai", "add": "benday dots"}
+{"id": "ek-007527", "field": "names", "language": "en", "by": "ai", "value": "smear frame"}
+{"id": "ek-007527", "field": "synonyms", "language": "en", "by": "ai", "add": "animation smear"}
+{"id": "ek-007527", "field": "synonyms", "language": "en", "by": "ai", "add": "smear drawing"}
+{"id": "ek-007528", "field": "names", "language": "en", "by": "ai", "value": "sprite art"}
+{"id": "ek-007528", "field": "synonyms", "language": "en", "by": "ai", "add": "game sprites"}
+{"id": "ek-007528", "field": "synonyms", "language": "en", "by": "ai", "add": "sprite graphics"}
+{"id": "ek-007529", "field": "names", "language": "en", "by": "ai", "value": "2D effects overlay"}
+{"id": "ek-007529", "field": "synonyms", "language": "en", "by": "ai", "add": "2D effects over 3D"}
+{"id": "ek-007529", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-drawn effects overlay"}
+{"id": "ek-007530", "field": "names", "language": "en", "by": "ai", "value": "attribute clash"}
+{"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour cell bleeding"}
+{"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour clash"}
+{"id": "ek-007552", "field": "names", "language": "ja", "by": "ai", "value": "アラン・リー"}
+{"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
+{"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
+{"id": "ek-008216", "field": "names", "language": "zh", "by": "ai", "value": "李禹煥"}
+{"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
+{"id": "ek-008517", "field": "names", "language": "zh", "by": "ai", "value": "瑞安·丘奇"}
+{"id": "ek-008697", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョンソン"}
+{"id": "ek-008699", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョイス"}
+{"id": "ek-008738", "field": "names", "language": "en", "by": "ai", "value": "bamboo pen drawing"}
+{"id": "ek-008738", "field": "synonyms", "language": "en", "by": "ai", "add": "bamboo pen line"}
+{"id": "ek-008738", "field": "synonyms", "language": "en", "by": "ai", "add": "kalam drawing"}
+{"id": "ek-008739", "field": "names", "language": "en", "by": "ai", "value": "bevel and emboss"}
+{"id": "ek-008739", "field": "synonyms", "language": "en", "by": "ai", "add": "3D bevel"}
+{"id": "ek-008739", "field": "synonyms", "language": "en", "by": "ai", "add": "bevelled edge effect"}
+{"id": "ek-008740", "field": "names", "language": "en", "by": "ai", "value": "block graphics"}
+{"id": "ek-008740", "field": "synonyms", "language": "en", "by": "ai", "add": "block mosaic graphics"}
+{"id": "ek-008740", "field": "synonyms", "language": "en", "by": "ai", "add": "semigraphics"}
+{"id": "ek-008741", "field": "names", "language": "en", "by": "ai", "value": "blown pigment"}
+{"id": "ek-008741", "field": "synonyms", "language": "en", "by": "ai", "add": "mouth-blown paint"}
+{"id": "ek-008741", "field": "synonyms", "language": "en", "by": "ai", "add": "sprayed pigment"}
+{"id": "ek-008742", "field": "names", "language": "en", "by": "ai", "value": "broken colour"}
+{"id": "ek-008742", "field": "synonyms", "language": "en", "by": "ai", "add": "divided colour"}
+{"id": "ek-008742", "field": "synonyms", "language": "en", "by": "ai", "add": "unblended colour dabs"}
+{"id": "ek-008743", "field": "names", "language": "en", "by": "ai", "value": "brush inking"}
+{"id": "ek-008743", "field": "synonyms", "language": "en", "by": "ai", "add": "brush and ink linework"}
+{"id": "ek-008743", "field": "synonyms", "language": "en", "by": "ai", "add": "brush-inked linework"}
+{"id": "ek-008744", "field": "names", "language": "en", "by": "ai", "value": "calligraphic brushwork"}
+{"id": "ek-008744", "field": "synonyms", "language": "en", "by": "ai", "add": "calligraphic brushstrokes"}
+{"id": "ek-008744", "field": "synonyms", "language": "en", "by": "ai", "add": "calligraphic line"}
+{"id": "ek-008745", "field": "names", "language": "en", "by": "ai", "value": "cel animation"}
+{"id": "ek-008745", "field": "synonyms", "language": "en", "by": "ai", "add": "celluloid animation"}
+{"id": "ek-008745", "field": "synonyms", "language": "en", "by": "ai", "add": "traditional cel animation"}
+{"id": "ek-008746", "field": "names", "language": "en", "by": "ai", "value": "cel painting"}
+{"id": "ek-008746", "field": "synonyms", "language": "en", "by": "ai", "add": "cel paint"}
+{"id": "ek-008746", "field": "synonyms", "language": "en", "by": "ai", "add": "ink and paint"}
+{"id": "ek-008747", "field": "names", "language": "en", "by": "ai", "value": "chrome effect"}
+{"id": "ek-008747", "field": "synonyms", "language": "en", "by": "ai", "add": "chrome finish"}
+{"id": "ek-008747", "field": "synonyms", "language": "en", "by": "ai", "add": "liquid metal effect"}
+{"id": "ek-008748", "field": "names", "language": "en", "by": "ai", "value": "clean linework"}
+{"id": "ek-008748", "field": "synonyms", "language": "en", "by": "ai", "add": "clean line drawing"}
+{"id": "ek-008748", "field": "synonyms", "language": "en", "by": "ai", "add": "clean lines"}
+{"id": "ek-008749", "field": "names", "language": "en", "by": "ai", "value": "colour cycling"}
+{"id": "ek-008749", "field": "synonyms", "language": "en", "by": "ai", "add": "palette animation"}
+{"id": "ek-008749", "field": "synonyms", "language": "en", "by": "ai", "add": "palette cycling"}
+{"id": "ek-008750", "field": "names", "language": "en", "by": "ai", "value": "compression artefacts"}
+{"id": "ek-008750", "field": "synonyms", "language": "en", "by": "ai", "add": "JPEG artefacts"}
+{"id": "ek-008750", "field": "synonyms", "language": "en", "by": "ai", "add": "compression artifacts"}
+{"id": "ek-008751", "field": "names", "language": "en", "by": "ai", "value": "cutout animation"}
+{"id": "ek-008751", "field": "synonyms", "language": "en", "by": "ai", "add": "cut-out animation"}
+{"id": "ek-008751", "field": "synonyms", "language": "en", "by": "ai", "add": "paper cutout animation"}
+{"id": "ek-008752", "field": "names", "language": "en", "by": "ai", "value": "digital colouring"}
+{"id": "ek-008752", "field": "synonyms", "language": "en", "by": "ai", "add": "computer colouring"}
+{"id": "ek-008752", "field": "synonyms", "language": "en", "by": "ai", "add": "digital coloring"}
+{"id": "ek-008753", "field": "names", "language": "en", "by": "ai", "value": "digital compositing"}
+{"id": "ek-008753", "field": "synonyms", "language": "en", "by": "ai", "add": "digital composite"}
+{"id": "ek-008753", "field": "synonyms", "language": "en", "by": "ai", "add": "layer compositing"}
+{"id": "ek-008754", "field": "names", "language": "en", "by": "ai", "value": "dot painting"}
+{"id": "ek-008754", "field": "synonyms", "language": "en", "by": "ai", "add": "dotted painting"}
+{"id": "ek-008754", "field": "synonyms", "language": "en", "by": "ai", "add": "painted dotwork"}
+{"id": "ek-008755", "field": "names", "language": "en", "by": "ai", "value": "double outline"}
+{"id": "ek-008755", "field": "synonyms", "language": "en", "by": "ai", "add": "double contour line"}
+{"id": "ek-008755", "field": "synonyms", "language": "en", "by": "ai", "add": "double-line contour"}
+{"id": "ek-008756", "field": "names", "language": "en", "by": "ai", "value": "drip painting"}
+{"id": "ek-008756", "field": "synonyms", "language": "en", "by": "ai", "add": "dripped paint"}
+{"id": "ek-008756", "field": "synonyms", "language": "en", "by": "ai", "add": "paint dripping"}
+{"id": "ek-008757", "field": "names", "language": "en", "by": "ai", "value": "eggshell inlay"}
+{"id": "ek-008757", "field": "synonyms", "language": "en", "by": "ai", "add": "eggshell lacquer inlay"}
+{"id": "ek-008757", "field": "synonyms", "language": "en", "by": "ai", "add": "rankaku"}
+{"id": "ek-008758", "field": "names", "language": "en", "by": "ai", "value": "feathering"}
+{"id": "ek-008758", "field": "synonyms", "language": "en", "by": "ai", "add": "feathered inking"}
+{"id": "ek-008758", "field": "synonyms", "language": "en", "by": "ai", "add": "feathered shading"}
+{"id": "ek-008759", "field": "names", "language": "en", "by": "ai", "value": "film scratches"}
+{"id": "ek-008759", "field": "synonyms", "language": "en", "by": "ai", "add": "film damage"}
+{"id": "ek-008759", "field": "synonyms", "language": "en", "by": "ai", "add": "scratched film"}
+{"id": "ek-008760", "field": "names", "language": "en", "by": "ai", "value": "film tinting"}
+{"id": "ek-008760", "field": "synonyms", "language": "en", "by": "ai", "add": "tinted film"}
+{"id": "ek-008761", "field": "names", "language": "en", "by": "ai", "value": "fine linework"}
+{"id": "ek-008761", "field": "synonyms", "language": "en", "by": "ai", "add": "fine line drawing"}
+{"id": "ek-008761", "field": "synonyms", "language": "en", "by": "ai", "add": "hairline contour"}
+{"id": "ek-008762", "field": "names", "language": "en", "by": "ai", "value": "finger dotting"}
+{"id": "ek-008762", "field": "synonyms", "language": "en", "by": "ai", "add": "finger-pressed dots"}
+{"id": "ek-008762", "field": "synonyms", "language": "en", "by": "ai", "add": "fingertip dots"}
+{"id": "ek-008763", "field": "names", "language": "en", "by": "ai", "value": "flocking"}
+{"id": "ek-008763", "field": "synonyms", "language": "en", "by": "ai", "add": "flocked surface"}
+{"id": "ek-008763", "field": "synonyms", "language": "en", "by": "ai", "add": "velvet flocking"}
+{"id": "ek-008764", "field": "names", "language": "en", "by": "ai", "value": "fluorescent ink"}
+{"id": "ek-008764", "field": "synonyms", "language": "en", "by": "ai", "add": "Day-Glo ink"}
+{"id": "ek-008764", "field": "synonyms", "language": "en", "by": "ai", "add": "blacklight ink"}
+{"id": "ek-008765", "field": "names", "language": "en", "by": "ai", "value": "four-colour printing"}
+{"id": "ek-008765", "field": "synonyms", "language": "en", "by": "ai", "add": "CMYK printing"}
+{"id": "ek-008765", "field": "synonyms", "language": "en", "by": "ai", "add": "four-colour process printing"}
+{"id": "ek-008766", "field": "names", "language": "en", "by": "ai", "value": "gesso ground"}
+{"id": "ek-008766", "field": "synonyms", "language": "en", "by": "ai", "add": "chalk ground"}
+{"id": "ek-008766", "field": "synonyms", "language": "en", "by": "ai", "add": "white gesso ground"}
+{"id": "ek-008767", "field": "names", "language": "en", "by": "ai", "value": "gestural brushwork"}
+{"id": "ek-008767", "field": "synonyms", "language": "en", "by": "ai", "add": "gestural brushstrokes"}
+{"id": "ek-008767", "field": "synonyms", "language": "en", "by": "ai", "add": "gestural mark-making"}
+{"id": "ek-008768", "field": "names", "language": "en", "by": "ai", "value": "glass and stone inlay"}
+{"id": "ek-008768", "field": "synonyms", "language": "en", "by": "ai", "add": "gem-set inlay"}
+{"id": "ek-008768", "field": "synonyms", "language": "en", "by": "ai", "add": "glass gem inlay"}
+{"id": "ek-008769", "field": "names", "language": "en", "by": "ai", "value": "gofun"}
+{"id": "ek-008769", "field": "synonyms", "language": "en", "by": "ai", "add": "gofun white"}
+{"id": "ek-008769", "field": "synonyms", "language": "en", "by": "ai", "add": "shell white pigment"}
+{"id": "ek-008770", "field": "names", "language": "en", "by": "ai", "value": "gold ground"}
+{"id": "ek-008770", "field": "synonyms", "language": "en", "by": "ai", "add": "gold background"}
+{"id": "ek-008770", "field": "synonyms", "language": "en", "by": "ai", "add": "golden ground"}
+{"id": "ek-008771", "field": "names", "language": "en", "by": "ai", "value": "gold outline"}
+{"id": "ek-008771", "field": "synonyms", "language": "en", "by": "ai", "add": "gold contour line"}
+{"id": "ek-008771", "field": "synonyms", "language": "en", "by": "ai", "add": "gold linework"}
+{"id": "ek-008772", "field": "names", "language": "en", "by": "ai", "value": "gold punchwork"}
+{"id": "ek-008772", "field": "synonyms", "language": "en", "by": "ai", "add": "gold tooling"}
+{"id": "ek-008772", "field": "synonyms", "language": "en", "by": "ai", "add": "punched gold leaf"}
+{"id": "ek-008773", "field": "names", "language": "en", "by": "ai", "value": "gradient fill"}
+{"id": "ek-008773", "field": "synonyms", "language": "en", "by": "ai", "add": "colour gradient fill"}
+{"id": "ek-008773", "field": "synonyms", "language": "en", "by": "ai", "add": "gradient colouring"}
+{"id": "ek-008774", "field": "names", "language": "en", "by": "ai", "value": "hand block-printed textile"}
+{"id": "ek-008774", "field": "synonyms", "language": "en", "by": "ai", "add": "block-printed fabric"}
+{"id": "ek-008774", "field": "synonyms", "language": "en", "by": "ai", "add": "hand block printing on cloth"}
+{"id": "ek-008775", "field": "names", "language": "en", "by": "ai", "value": "hand-coloured print"}
+{"id": "ek-008775", "field": "synonyms", "language": "en", "by": "ai", "add": "hand colouring of prints"}
+{"id": "ek-008775", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-tinted print"}
+{"id": "ek-008776", "field": "names", "language": "en", "by": "ai", "value": "hand-drawn lettering"}
+{"id": "ek-008776", "field": "synonyms", "language": "en", "by": "ai", "add": "drawn lettering"}
+{"id": "ek-008776", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-lettered type"}
+{"id": "ek-008777", "field": "names", "language": "en", "by": "ai", "value": "hand painting"}
+{"id": "ek-008777", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-painted look"}
+{"id": "ek-008777", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-painted surface"}
+{"id": "ek-008778", "field": "names", "language": "en", "by": "ai", "value": "hand-rubbed printing"}
+{"id": "ek-008778", "field": "synonyms", "language": "en", "by": "ai", "add": "baren printing"}
+{"id": "ek-008778", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-burnished printing"}
+{"id": "ek-008779", "field": "names", "language": "en", "by": "ai", "value": "hand-thrown pottery"}
+{"id": "ek-008779", "field": "synonyms", "language": "en", "by": "ai", "add": "thrown ceramics"}
+{"id": "ek-008779", "field": "synonyms", "language": "en", "by": "ai", "add": "wheel-thrown pottery"}
+{"id": "ek-008780", "field": "names", "language": "en", "by": "ai", "value": "handweaving"}
+{"id": "ek-008780", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-loomed textile"}
+{"id": "ek-008780", "field": "synonyms", "language": "en", "by": "ai", "add": "handwoven cloth"}
+{"id": "ek-008781", "field": "names", "language": "en", "by": "ai", "value": "hard edges"}
+{"id": "ek-008781", "field": "synonyms", "language": "en", "by": "ai", "add": "crisp colour edges"}
+{"id": "ek-008781", "field": "synonyms", "language": "en", "by": "ai", "add": "hard-edged shapes"}
+{"id": "ek-008782", "field": "names", "language": "en", "by": "ai", "value": "HDR tone mapping"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "HDR effect"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "tone-mapped HDR"}
+{"id": "ek-008783", "field": "names", "language": "en", "by": "ai", "value": "highlight lines"}
+{"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "fine highlight strokes"}
+{"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "painted highlight strokes"}
+{"id": "ek-008784", "field": "names", "language": "en", "by": "ai", "value": "incised line"}
+{"id": "ek-008784", "field": "synonyms", "language": "en", "by": "ai", "add": "incised drawing"}
+{"id": "ek-008784", "field": "synonyms", "language": "en", "by": "ai", "add": "incising"}
+{"id": "ek-008785", "field": "names", "language": "en", "by": "ai", "value": "ink and colour on silk"}
+{"id": "ek-008785", "field": "synonyms", "language": "en", "by": "ai", "add": "painting on silk"}
+{"id": "ek-008785", "field": "synonyms", "language": "en", "by": "ai", "add": "silk-ground painting"}
+{"id": "ek-008786", "field": "names", "language": "en", "by": "ai", "value": "inking"}
+{"id": "ek-008786", "field": "synonyms", "language": "en", "by": "ai", "add": "hand inking"}
+{"id": "ek-008786", "field": "synonyms", "language": "en", "by": "ai", "add": "ink finishing"}
+{"id": "ek-008787", "field": "names", "language": "en", "by": "ai", "value": "interlacing artefacts"}
+{"id": "ek-008787", "field": "synonyms", "language": "en", "by": "ai", "add": "combing artefacts"}
+{"id": "ek-008787", "field": "synonyms", "language": "en", "by": "ai", "add": "interlaced video"}
+{"id": "ek-008788", "field": "names", "language": "en", "by": "ai", "value": "jump cut"}
+{"id": "ek-008788", "field": "synonyms", "language": "en", "by": "ai", "add": "jump-cut editing"}
+{"id": "ek-008789", "field": "names", "language": "en", "by": "ai", "value": "lacquer ground"}
+{"id": "ek-008789", "field": "synonyms", "language": "en", "by": "ai", "add": "black lacquer ground"}
+{"id": "ek-008789", "field": "synonyms", "language": "en", "by": "ai", "add": "lacquered ground"}
+{"id": "ek-008790", "field": "names", "language": "en", "by": "ai", "value": "laminate finish"}
+{"id": "ek-008790", "field": "synonyms", "language": "en", "by": "ai", "add": "laminated surface"}
+{"id": "ek-008790", "field": "synonyms", "language": "en", "by": "ai", "add": "plastic laminate"}
+{"id": "ek-008791", "field": "names", "language": "en", "by": "ai", "value": "limited animation"}
+{"id": "ek-008791", "field": "synonyms", "language": "en", "by": "ai", "add": "reduced animation"}
+{"id": "ek-008792", "field": "names", "language": "en", "by": "ai", "value": "mineral pigment"}
+{"id": "ek-008792", "field": "synonyms", "language": "en", "by": "ai", "add": "ground mineral colour"}
+{"id": "ek-008792", "field": "synonyms", "language": "en", "by": "ai", "add": "mineral paint"}
+{"id": "ek-008793", "field": "names", "language": "en", "by": "ai", "value": "mirror inlay"}
+{"id": "ek-008793", "field": "synonyms", "language": "en", "by": "ai", "add": "mirror work"}
+{"id": "ek-008793", "field": "synonyms", "language": "en", "by": "ai", "add": "reflective inlay"}
+{"id": "ek-008794", "field": "names", "language": "en", "by": "ai", "value": "multiplane camera effect"}
+{"id": "ek-008794", "field": "synonyms", "language": "en", "by": "ai", "add": "multiplane animation"}
+{"id": "ek-008794", "field": "synonyms", "language": "en", "by": "ai", "add": "multiplane layering"}
+{"id": "ek-008795", "field": "names", "language": "en", "by": "ai", "value": "natural dyeing"}
+{"id": "ek-008795", "field": "synonyms", "language": "en", "by": "ai", "add": "mordant dyeing"}
+{"id": "ek-008795", "field": "synonyms", "language": "en", "by": "ai", "add": "plant dyeing"}
+{"id": "ek-008796", "field": "names", "language": "en", "by": "ai", "value": "noise reduction smoothing"}
+{"id": "ek-008796", "field": "synonyms", "language": "en", "by": "ai", "add": "denoising smear"}
+{"id": "ek-008796", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolour-like denoising"}
+{"id": "ek-008797", "field": "names", "language": "en", "by": "ai", "value": "orthochromatic film"}
+{"id": "ek-008797", "field": "synonyms", "language": "en", "by": "ai", "add": "ortho film"}
+{"id": "ek-008797", "field": "synonyms", "language": "en", "by": "ai", "add": "orthochromatic photography"}
+{"id": "ek-008798", "field": "names", "language": "en", "by": "ai", "value": "over-sharpening"}
+{"id": "ek-008798", "field": "synonyms", "language": "en", "by": "ai", "add": "oversharpening"}
+{"id": "ek-008798", "field": "synonyms", "language": "en", "by": "ai", "add": "sharpening halos"}
+{"id": "ek-008799", "field": "names", "language": "en", "by": "ai", "value": "paint masking"}
+{"id": "ek-008799", "field": "synonyms", "language": "en", "by": "ai", "add": "masked edges"}
+{"id": "ek-008799", "field": "synonyms", "language": "en", "by": "ai", "add": "tape-masked painting"}
+{"id": "ek-008800", "field": "names", "language": "en", "by": "ai", "value": "paint pouring"}
+{"id": "ek-008800", "field": "synonyms", "language": "en", "by": "ai", "add": "pour painting"}
+{"id": "ek-008800", "field": "synonyms", "language": "en", "by": "ai", "add": "poured paint"}
+{"id": "ek-008801", "field": "names", "language": "en", "by": "ai", "value": "painted shadows"}
+{"id": "ek-008801", "field": "synonyms", "language": "en", "by": "ai", "add": "painted light and shadow"}
+{"id": "ek-008801", "field": "synonyms", "language": "en", "by": "ai", "add": "shadows painted on sets"}
+{"id": "ek-008802", "field": "names", "language": "en", "by": "ai", "value": "painterly rendering"}
+{"id": "ek-008802", "field": "synonyms", "language": "en", "by": "ai", "add": "painterly brushwork"}
+{"id": "ek-008802", "field": "synonyms", "language": "en", "by": "ai", "add": "painterly handling"}
+{"id": "ek-008803", "field": "names", "language": "en", "by": "ai", "value": "panel lining"}
+{"id": "ek-008803", "field": "synonyms", "language": "en", "by": "ai", "add": "panel line accents"}
+{"id": "ek-008803", "field": "synonyms", "language": "en", "by": "ai", "add": "panel lines"}
+{"id": "ek-008804", "field": "names", "language": "en", "by": "ai", "value": "pattern infill"}
+{"id": "ek-008804", "field": "synonyms", "language": "en", "by": "ai", "add": "pattern filling"}
+{"id": "ek-008804", "field": "synonyms", "language": "en", "by": "ai", "add": "patterned infill"}
+{"id": "ek-008805", "field": "names", "language": "en", "by": "ai", "value": "photo tracing"}
+{"id": "ek-008805", "field": "synonyms", "language": "en", "by": "ai", "add": "photo-traced linework"}
+{"id": "ek-008805", "field": "synonyms", "language": "en", "by": "ai", "add": "traced photograph"}
+{"id": "ek-008806", "field": "names", "language": "en", "by": "ai", "value": "photographic retouching"}
+{"id": "ek-008806", "field": "synonyms", "language": "en", "by": "ai", "add": "airbrushed retouching"}
+{"id": "ek-008806", "field": "synonyms", "language": "en", "by": "ai", "add": "photo retouching"}
+{"id": "ek-008807", "field": "names", "language": "en", "by": "ai", "value": "plasma effect"}
+{"id": "ek-008807", "field": "synonyms", "language": "en", "by": "ai", "add": "demoscene plasma"}
+{"id": "ek-008807", "field": "synonyms", "language": "en", "by": "ai", "add": "plasma fractal effect"}
+{"id": "ek-008808", "field": "names", "language": "en", "by": "ai", "value": "poster colour"}
+{"id": "ek-008808", "field": "synonyms", "language": "en", "by": "ai", "add": "poster color"}
+{"id": "ek-008808", "field": "synonyms", "language": "en", "by": "ai", "add": "poster paint"}
+{"id": "ek-008809", "field": "names", "language": "en", "by": "ai", "value": "puppetry"}
+{"id": "ek-008809", "field": "synonyms", "language": "en", "by": "ai", "add": "live-action puppetry"}
+{"id": "ek-008809", "field": "synonyms", "language": "en", "by": "ai", "add": "puppet performance"}
+{"id": "ek-008810", "field": "names", "language": "en", "by": "ai", "value": "raised gesso"}
+{"id": "ek-008810", "field": "synonyms", "language": "en", "by": "ai", "add": "gesso relief"}
+{"id": "ek-008810", "field": "synonyms", "language": "en", "by": "ai", "add": "pastiglia"}
+{"id": "ek-008811", "field": "names", "language": "en", "by": "ai", "value": "readymade"}
+{"id": "ek-008811", "field": "synonyms", "language": "en", "by": "ai", "add": "ready-made"}
+{"id": "ek-008811", "field": "synonyms", "language": "en", "by": "ai", "add": "readymade object"}
+{"id": "ek-008812", "field": "names", "language": "en", "by": "ai", "value": "rice-paste painting"}
+{"id": "ek-008812", "field": "synonyms", "language": "en", "by": "ai", "add": "rice paste drawing"}
+{"id": "ek-008812", "field": "synonyms", "language": "en", "by": "ai", "add": "white rice-paste figures"}
+{"id": "ek-008813", "field": "names", "language": "en", "by": "ai", "value": "rubbed charcoal"}
+{"id": "ek-008813", "field": "synonyms", "language": "en", "by": "ai", "add": "charcoal powder shading"}
+{"id": "ek-008813", "field": "synonyms", "language": "en", "by": "ai", "add": "rubbed charcoal shading"}
+{"id": "ek-008814", "field": "names", "language": "en", "by": "ai", "value": "sanding back"}
+{"id": "ek-008814", "field": "synonyms", "language": "en", "by": "ai", "add": "rubbed-back finish"}
+{"id": "ek-008814", "field": "synonyms", "language": "en", "by": "ai", "add": "sanded-back layers"}
+{"id": "ek-008815", "field": "names", "language": "en", "by": "ai", "value": "silver leaf"}
+{"id": "ek-008815", "field": "synonyms", "language": "en", "by": "ai", "add": "silver foil leaf"}
+{"id": "ek-008815", "field": "synonyms", "language": "en", "by": "ai", "add": "silver gilding"}
+{"id": "ek-008816", "field": "names", "language": "en", "by": "ai", "value": "single-stroke brushwork"}
+{"id": "ek-008816", "field": "synonyms", "language": "en", "by": "ai", "add": "one-stroke brushwork"}
+{"id": "ek-008816", "field": "synonyms", "language": "en", "by": "ai", "add": "one-stroke painting"}
+{"id": "ek-008817", "field": "names", "language": "en", "by": "ai", "value": "sketchy linework"}
+{"id": "ek-008817", "field": "synonyms", "language": "en", "by": "ai", "add": "loose linework"}
+{"id": "ek-008817", "field": "synonyms", "language": "en", "by": "ai", "add": "rough linework"}
+{"id": "ek-008818", "field": "names", "language": "en", "by": "ai", "value": "slip painting"}
+{"id": "ek-008818", "field": "synonyms", "language": "en", "by": "ai", "add": "slip decoration"}
+{"id": "ek-008818", "field": "synonyms", "language": "en", "by": "ai", "add": "slip-painted pottery"}
+{"id": "ek-008819", "field": "names", "language": "en", "by": "ai", "value": "smooth blending"}
+{"id": "ek-008819", "field": "synonyms", "language": "en", "by": "ai", "add": "invisible brushwork"}
+{"id": "ek-008819", "field": "synonyms", "language": "en", "by": "ai", "add": "seamless blending"}
+{"id": "ek-008820", "field": "names", "language": "en", "by": "ai", "value": "soak-stain painting"}
+{"id": "ek-008820", "field": "synonyms", "language": "en", "by": "ai", "add": "colour staining"}
+{"id": "ek-008820", "field": "synonyms", "language": "en", "by": "ai", "add": "stain painting"}
+{"id": "ek-008821", "field": "names", "language": "en", "by": "ai", "value": "soft shading"}
+{"id": "ek-008821", "field": "synonyms", "language": "en", "by": "ai", "add": "gentle shading"}
+{"id": "ek-008821", "field": "synonyms", "language": "en", "by": "ai", "add": "soft tonal shading"}
+{"id": "ek-008822", "field": "names", "language": "en", "by": "ai", "value": "sponging"}
+{"id": "ek-008822", "field": "synonyms", "language": "en", "by": "ai", "add": "sponge painting"}
+{"id": "ek-008822", "field": "synonyms", "language": "en", "by": "ai", "add": "sponged texture"}
+{"id": "ek-008823", "field": "names", "language": "en", "by": "ai", "value": "spot blacks"}
+{"id": "ek-008823", "field": "synonyms", "language": "en", "by": "ai", "add": "black spotting"}
+{"id": "ek-008823", "field": "synonyms", "language": "en", "by": "ai", "add": "spotted blacks"}
+{"id": "ek-008824", "field": "names", "language": "en", "by": "ai", "value": "squash and stretch"}
+{"id": "ek-008824", "field": "synonyms", "language": "en", "by": "ai", "add": "squash-and-stretch animation"}
+{"id": "ek-008825", "field": "names", "language": "en", "by": "ai", "value": "step printing"}
+{"id": "ek-008825", "field": "synonyms", "language": "en", "by": "ai", "add": "step-printed motion"}
+{"id": "ek-008825", "field": "synonyms", "language": "en", "by": "ai", "add": "step-printing"}
+{"id": "ek-008826", "field": "names", "language": "en", "by": "ai", "value": "stonecut"}
+{"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut print"}
+{"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut printmaking"}
+{"id": "ek-008828", "field": "names", "language": "ja", "by": "ai", "value": "スライド"}
+{"id": "ek-008974", "field": "names", "language": "ja", "by": "ai", "value": "アメリカの夜"}
+{"id": "ek-009114", "field": "names", "language": "zh", "by": "ai", "value": "同型圖"}
+{"id": "ek-009199", "field": "names", "language": "zh", "by": "ai", "value": "莫拉"}
+{"id": "ek-009201", "field": "names", "language": "ja", "by": "ai", "value": "モノタイプ"}
+{"id": "ek-009481", "field": "names", "language": "zh", "by": "ai", "value": "通緝令"}
+{"id": "ek-009522", "field": "names", "language": "en", "by": "ai", "value": "subdivision surface"}
+{"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision modelling"}
+{"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision surface modelling"}
+{"id": "ek-009523", "field": "names", "language": "en", "by": "ai", "value": "typewriting"}
+{"id": "ek-009523", "field": "synonyms", "language": "en", "by": "ai", "add": "typewriter lettering"}
+{"id": "ek-009523", "field": "synonyms", "language": "en", "by": "ai", "add": "typewritten text"}
+{"id": "ek-009524", "field": "names", "language": "en", "by": "ai", "value": "undercranking"}
+{"id": "ek-009524", "field": "synonyms", "language": "en", "by": "ai", "add": "fast-motion filming"}
+{"id": "ek-009524", "field": "synonyms", "language": "en", "by": "ai", "add": "undercranked footage"}
+{"id": "ek-009525", "field": "names", "language": "en", "by": "ai", "value": "uniform line weight"}
+{"id": "ek-009525", "field": "synonyms", "language": "en", "by": "ai", "add": "even line weight"}
+{"id": "ek-009525", "field": "synonyms", "language": "en", "by": "ai", "add": "monoline drawing"}
+{"id": "ek-009526", "field": "names", "language": "en", "by": "ai", "value": "varnish"}
+{"id": "ek-009526", "field": "synonyms", "language": "en", "by": "ai", "add": "clear lacquer coat"}
+{"id": "ek-009526", "field": "synonyms", "language": "en", "by": "ai", "add": "clear varnish"}
+{"id": "ek-009527", "field": "names", "language": "en", "by": "ai", "value": "visible gouge marks"}
+{"id": "ek-009527", "field": "synonyms", "language": "en", "by": "ai", "add": "carved gouge texture"}
+{"id": "ek-009527", "field": "synonyms", "language": "en", "by": "ai", "add": "self-carved block"}
+{"id": "ek-009528", "field": "names", "language": "en", "by": "ai", "value": "whip shading"}
+{"id": "ek-009528", "field": "synonyms", "language": "en", "by": "ai", "add": "whip-shaded tattooing"}
+{"id": "ek-009529", "field": "names", "language": "en", "by": "ai", "value": "x-ray style"}
+{"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray style painting"}
+{"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray view drawing"}

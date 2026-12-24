@@ -109,5 +109,8 @@ def test_stored_extract_holds_the_whole_pinned_version():
     # The counts were taken from the files of commit d7dad2ca with a separate script.
     assert Counter(row["kind"] for row in rows) == {"style": 814, "author": 1212}
     assert len({row["key"] for row in rows}) == len(rows)
-    assert all(row["name"].strip() and row["traits"].strip() for row in rows)
+    # The texts of two authors sexualise minors, so nothing but their names is kept.
+    emptied = [row for row in rows if row["traits"] is None]
+    assert [(row["key"], row["aliases"]) for row in emptied] == [("author:jock_sturges", []), ("author:larry_clark", [])]
+    assert all(row["name"].strip() and (row in emptied or row["traits"].strip()) for row in rows)
     assert not any("negative" in json.dumps(list(row)) for row in rows)
