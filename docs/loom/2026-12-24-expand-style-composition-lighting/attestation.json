@@ -1,14 +1,19 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-24-expand-style-composition-lighting",
-  "content_digest": "91bb0fc17446ca8b42acbce038fd157c654d81b8",
+  "content_digest": "5059f6052b57cac3a7a76279ebb9a21648840376",
   "executions": [
     {
       "kind": "package-tests",
       "command": "uv run pytest",
       "artifact": "",
       "result": "pass",
-      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8"
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "ba02842aa35b10da8c6e2d9a08379b16e0396f44",
+        "ran_at": "2026-12-24T16:38:29.367491+00:00",
+        "content_digest": "5059f6052b57cac3a7a76279ebb9a21648840376"
+      }
     },
     {
       "kind": "adversarial",
@@ -55,8 +60,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": "62d54fa0772ed4e63d80d801ce25907d51c857a8",
-  "tested_commit": "dbda4b1",
-  "reviewed_commit": "6dcf98baf7bb960aea6aa3a4aec69d140afb23f6",
+  "tested_commit": "ba02842",
+  "reviewed_commit": "ebf2c98504b196de60b3c65da83d9de772c1d7f2",
   "acceptance_status": [
     {
       "acceptance": 1,
