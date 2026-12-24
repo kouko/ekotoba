@@ -32,6 +32,9 @@
 {"id": "ek-002435", "field": "names", "language": "zh", "by": "ai", "value": "2000 年代日本數位上色動畫"}
 {"id": "ek-002435", "field": "synonyms", "language": "zh", "by": "ai", "add": "2000年代風格"}
 {"id": "ek-002435", "field": "names", "language": "ja", "by": "ai", "value": "2000年代の日本のデジタル彩色アニメ"}
+{"id": "ek-002650", "field": "names", "language": "ja", "by": "ai", "value": "サイド光"}
+{"id": "ek-002650", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイドライト"}
+{"id": "ek-002650", "field": "synonyms", "language": "en", "by": "ai", "add": "side lighting"}
 {"id": "ek-002709", "field": "names", "language": "zh", "by": "ai", "value": "80 年代日本賽璐珞動畫"}
 {"id": "ek-002709", "field": "synonyms", "language": "zh", "by": "ai", "add": "80年代畫風"}
 {"id": "ek-002709", "field": "names", "language": "ja", "by": "ai", "value": "1980年代の日本のセルアニメ"}
@@ -43,12 +46,14 @@
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
 {"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
+{"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
 {"id": "ek-005147", "field": "synonyms", "language": "zh", "by": "ai", "add": "蒸汽朋克"}
+{"id": "ek-006117", "field": "synonyms", "language": "ja", "by": "ai", "add": "ネガティブスペース"}
 {"id": "ek-006411", "field": "names", "language": "zh", "by": "ai", "value": "日本畫"}
 {"id": "ek-006411", "field": "names", "language": "en", "by": "ai", "value": "nihonga"}
 {"id": "ek-006448", "field": "names", "language": "ja", "by": "ai", "value": "書道"}
@@ -96,6 +101,7 @@
 {"id": "ek-006549", "field": "names", "language": "en", "by": "ai", "value": "butterfly lighting"}
 {"id": "ek-006549", "field": "names", "language": "ja", "by": "ai", "value": "バタフライライティング"}
 {"id": "ek-006549", "field": "names", "language": "zh", "by": "ai", "value": "蝴蝶光"}
+{"id": "ek-006549", "field": "synonyms", "language": "en", "by": "ai", "add": "Paramount lighting"}
 {"id": "ek-006551", "field": "names", "language": "ja", "by": "ai", "value": "月份牌"}
 {"id": "ek-006551", "field": "names", "language": "en", "by": "ai", "value": "calendar poster"}
 {"id": "ek-006558", "field": "synonyms", "language": "ja", "by": "ai", "add": "構成主義"}
@@ -117,6 +123,9 @@
 {"id": "ek-006587", "field": "names", "language": "en", "by": "ai", "value": "hard light"}
 {"id": "ek-006587", "field": "names", "language": "ja", "by": "ai", "value": "硬い光"}
 {"id": "ek-006587", "field": "names", "language": "zh", "by": "ai", "value": "硬光"}
+{"id": "ek-006588", "field": "synonyms", "language": "zh", "by": "ai", "add": "高調打光"}
+{"id": "ek-006588", "field": "synonyms", "language": "zh", "by": "ai", "add": "明調打光"}
+{"id": "ek-006588", "field": "names", "language": "ja", "by": "ai", "value": "ハイキー"}
 {"id": "ek-006589", "field": "names", "language": "en", "by": "ai", "value": "holographic foil"}
 {"id": "ek-006589", "field": "names", "language": "ja", "by": "ai", "value": "ホログラム箔"}
 {"id": "ek-006589", "field": "names", "language": "zh", "by": "ai", "value": "雷射箔"}
@@ -138,6 +147,9 @@
 {"id": "ek-006601", "field": "names", "language": "en", "by": "ai", "value": "low contrast"}
 {"id": "ek-006601", "field": "names", "language": "ja", "by": "ai", "value": "低コントラスト"}
 {"id": "ek-006601", "field": "names", "language": "zh", "by": "ai", "value": "低對比"}
+{"id": "ek-006602", "field": "synonyms", "language": "zh", "by": "ai", "add": "低調打光"}
+{"id": "ek-006602", "field": "synonyms", "language": "zh", "by": "ai", "add": "暗調打光"}
+{"id": "ek-006602", "field": "synonyms", "language": "ja", "by": "ai", "add": "ローキー"}
 {"id": "ek-006604", "field": "names", "language": "en", "by": "ai", "value": "matte finish"}
 {"id": "ek-006604", "field": "names", "language": "ja", "by": "ai", "value": "マット仕上げ"}
 {"id": "ek-006604", "field": "names", "language": "zh", "by": "ai", "value": "霧面"}
@@ -149,9 +161,13 @@
 {"id": "ek-006612", "field": "names", "language": "en", "by": "ai", "value": "pearlescent"}
 {"id": "ek-006612", "field": "names", "language": "ja", "by": "ai", "value": "パール調"}
 {"id": "ek-006612", "field": "names", "language": "zh", "by": "ai", "value": "珠光"}
+{"id": "ek-006617", "field": "names", "language": "zh", "by": "ai", "value": "林布蘭光"}
+{"id": "ek-006617", "field": "synonyms", "language": "zh", "by": "ai", "add": "林布蘭式照明"}
+{"id": "ek-006617", "field": "synonyms", "language": "ja", "by": "ai", "add": "レンブラントライト"}
 {"id": "ek-006620", "field": "names", "language": "en", "by": "ai", "value": "rim lighting"}
 {"id": "ek-006620", "field": "names", "language": "ja", "by": "ai", "value": "リムライト"}
 {"id": "ek-006620", "field": "names", "language": "zh", "by": "ai", "value": "輪廓光"}
+{"id": "ek-006620", "field": "synonyms", "language": "ja", "by": "ai", "add": "リムライティング"}
 {"id": "ek-006630", "field": "names", "language": "zh", "by": "ai", "value": "社會主義寫實主義"}
 {"id": "ek-006630", "field": "synonyms", "language": "zh", "by": "ai", "add": "社會主義的現實主義"}
 {"id": "ek-006631", "field": "names", "language": "en", "by": "ai", "value": "soft light"}
@@ -160,6 +176,8 @@
 {"id": "ek-006642", "field": "names", "language": "en", "by": "ai", "value": "texture strokes"}
 {"id": "ek-006642", "field": "names", "language": "ja", "by": "ai", "value": "皴法"}
 {"id": "ek-006642", "field": "names", "language": "zh", "by": "ai", "value": "皴法"}
+{"id": "ek-006644", "field": "names", "language": "zh", "by": "ai", "value": "三點打燈法"}
+{"id": "ek-006644", "field": "names", "language": "ja", "by": "ai", "value": "3点照明"}
 {"id": "ek-006649", "field": "names", "language": "zh", "by": "ai", "value": "溼畫法"}
 {"id": "ek-006652", "field": "names", "language": "en", "by": "ai", "value": "woodcut"}
 {"id": "ek-006652", "field": "synonyms", "language": "en", "by": "ai", "add": "woodcut process"}
@@ -699,3 +717,56 @@
 {"id": "ek-009568", "field": "names", "language": "zh", "by": "ai", "value": "橫濱寫真"}
 {"id": "ek-009568", "field": "names", "language": "ja", "by": "ai", "value": "横浜写真"}
 {"id": "ek-009568", "field": "names", "language": "en", "by": "ai", "value": "Yokohama photographs"}
+{"id": "ek-009569", "field": "names", "language": "zh", "by": "ai", "value": "底光"}
+{"id": "ek-009569", "field": "names", "language": "ja", "by": "ai", "value": "アンダーライト"}
+{"id": "ek-009569", "field": "names", "language": "en", "by": "ai", "value": "underlighting"}
+{"id": "ek-009570", "field": "names", "language": "zh", "by": "ai", "value": "側順光"}
+{"id": "ek-009570", "field": "names", "language": "ja", "by": "ai", "value": "斜光"}
+{"id": "ek-009570", "field": "synonyms", "language": "ja", "by": "ai", "add": "半順光"}
+{"id": "ek-009570", "field": "names", "language": "en", "by": "ai", "value": "three-quarter lighting"}
+{"id": "ek-009571", "field": "names", "language": "zh", "by": "ai", "value": "中央構圖"}
+{"id": "ek-009571", "field": "names", "language": "ja", "by": "ai", "value": "日の丸構図"}
+{"id": "ek-009571", "field": "names", "language": "en", "by": "ai", "value": "centered composition"}
+{"id": "ek-009571", "field": "synonyms", "language": "en", "by": "ai", "add": "central composition"}
+{"id": "ek-009572", "field": "names", "language": "ja", "by": "ai", "value": "クラムシェルライティング"}
+{"id": "ek-009572", "field": "synonyms", "language": "ja", "by": "ai", "add": "クラムシェル"}
+{"id": "ek-009572", "field": "names", "language": "en", "by": "ai", "value": "clamshell lighting"}
+{"id": "ek-009573", "field": "names", "language": "zh", "by": "ai", "value": "對角線構圖"}
+{"id": "ek-009573", "field": "names", "language": "ja", "by": "ai", "value": "対角線構図"}
+{"id": "ek-009573", "field": "names", "language": "en", "by": "ai", "value": "diagonal composition"}
+{"id": "ek-009574", "field": "names", "language": "zh", "by": "ai", "value": "機頂閃光燈直打"}
+{"id": "ek-009574", "field": "names", "language": "en", "by": "ai", "value": "direct on-camera flash"}
+{"id": "ek-009575", "field": "names", "language": "zh", "by": "ai", "value": "前中後景"}
+{"id": "ek-009575", "field": "synonyms", "language": "zh", "by": "ai", "add": "前景、中景與背景"}
+{"id": "ek-009575", "field": "names", "language": "ja", "by": "ai", "value": "前景・中景・後景"}
+{"id": "ek-009575", "field": "names", "language": "en", "by": "ai", "value": "foreground, middle ground, and background"}
+{"id": "ek-009576", "field": "names", "language": "zh", "by": "ai", "value": "框架式構圖"}
+{"id": "ek-009576", "field": "names", "language": "ja", "by": "ai", "value": "額縁構図"}
+{"id": "ek-009576", "field": "names", "language": "en", "by": "ai", "value": "frame within a frame"}
+{"id": "ek-009577", "field": "names", "language": "zh", "by": "ai", "value": "順光"}
+{"id": "ek-009577", "field": "names", "language": "ja", "by": "ai", "value": "順光"}
+{"id": "ek-009577", "field": "names", "language": "en", "by": "ai", "value": "front lighting"}
+{"id": "ek-009577", "field": "synonyms", "language": "en", "by": "ai", "add": "frontal lighting"}
+{"id": "ek-009578", "field": "names", "language": "zh", "by": "ai", "value": "黃金比例構圖"}
+{"id": "ek-009578", "field": "names", "language": "ja", "by": "ai", "value": "黄金分割"}
+{"id": "ek-009578", "field": "names", "language": "en", "by": "ai", "value": "golden ratio"}
+{"id": "ek-009579", "field": "names", "language": "zh", "by": "ai", "value": "引導線"}
+{"id": "ek-009579", "field": "names", "language": "ja", "by": "ai", "value": "リーディングライン"}
+{"id": "ek-009579", "field": "names", "language": "en", "by": "ai", "value": "leading lines"}
+{"id": "ek-009580", "field": "names", "language": "zh", "by": "ai", "value": "環路照明"}
+{"id": "ek-009580", "field": "names", "language": "ja", "by": "ai", "value": "ループライティング"}
+{"id": "ek-009580", "field": "names", "language": "en", "by": "ai", "value": "loop lighting"}
+{"id": "ek-009581", "field": "names", "language": "ja", "by": "ai", "value": "放射線構図"}
+{"id": "ek-009581", "field": "names", "language": "en", "by": "ai", "value": "radial composition"}
+{"id": "ek-009582", "field": "names", "language": "ja", "by": "ai", "value": "S字構図"}
+{"id": "ek-009582", "field": "names", "language": "en", "by": "ai", "value": "S-curve"}
+{"id": "ek-009583", "field": "names", "language": "zh", "by": "ai", "value": "分裂照明"}
+{"id": "ek-009583", "field": "synonyms", "language": "zh", "by": "ai", "add": "分割式布光"}
+{"id": "ek-009583", "field": "names", "language": "ja", "by": "ai", "value": "スプリットライティング"}
+{"id": "ek-009583", "field": "names", "language": "en", "by": "ai", "value": "split lighting"}
+{"id": "ek-009584", "field": "names", "language": "zh", "by": "ai", "value": "頂光"}
+{"id": "ek-009584", "field": "names", "language": "ja", "by": "ai", "value": "トップライト"}
+{"id": "ek-009584", "field": "names", "language": "en", "by": "ai", "value": "top lighting"}
+{"id": "ek-009585", "field": "names", "language": "zh", "by": "ai", "value": "三角形構圖"}
+{"id": "ek-009585", "field": "names", "language": "ja", "by": "ai", "value": "三角構図"}
+{"id": "ek-009585", "field": "names", "language": "en", "by": "ai", "value": "triangular composition"}

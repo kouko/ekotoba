@@ -8,6 +8,7 @@
 {"key": "1970s_shojo_manga"}
 {"key": "1980s_90s_hong_kong_neon_cinema"}
 {"key": "2d_effects_overlay"}
+{"key": "45_degree_lighting"}
 {"key": "abstract_expressionism"}
 {"key": "action_painting"}
 {"key": "airy_japanese_photography"}
@@ -1256,6 +1257,7 @@
 {"key": "cel_animation"}
 {"key": "cel_painting"}
 {"key": "cel_shading"}
+{"key": "centred_composition"}
 {"key": "chiaroscuro", "anime_tag": "chiaroscuro"}
 {"key": "chinese_3d_animation_guoman"}
 {"key": "chinese_painting"}
@@ -1264,6 +1266,7 @@
 {"key": "chinese_propaganda_poster"}
 {"key": "chinoiserie"}
 {"key": "chrome_effect"}
+{"key": "clamshell_lighting"}
 {"key": "clay_animation"}
 {"key": "clean_digital_cinema"}
 {"key": "clean_linework"}
@@ -1285,11 +1288,13 @@
 {"key": "cubism", "anime_tag": "cubism"}
 {"key": "cutout_animation"}
 {"key": "cyanotype"}
+{"key": "diagonal_composition"}
 {"key": "dieselpunk", "anime_tag": "dieselpunk"}
 {"key": "digital_colouring"}
 {"key": "digital_compositing"}
 {"key": "digital_film_emulation"}
 {"key": "digital_painting"}
+{"key": "direct_on_camera_flash"}
 {"key": "dot_painting"}
 {"key": "double_exposure", "anime_tag": "double_exposure"}
 {"key": "double_outline"}
@@ -1317,8 +1322,11 @@
 {"key": "flocking"}
 {"key": "fluorescent_ink"}
 {"key": "flying_white"}
+{"key": "foreground_middle_ground_and_background_layering"}
 {"key": "four_colour_printing"}
+{"key": "frame_within_a_frame"}
 {"key": "fresco"}
+{"key": "front_lighting"}
 {"key": "frutiger_aero", "anime_tag": "frutiger_aero"}
 {"key": "futurism"}
 {"key": "gaussian_blur"}
@@ -1334,6 +1342,7 @@
 {"key": "gold_outline"}
 {"key": "gold_punchwork"}
 {"key": "golden_hour", "anime_tag": "golden_hour"}
+{"key": "golden_ratio_composition"}
 {"key": "gongbi"}
 {"key": "gothic_art"}
 {"key": "gradient_fill"}
@@ -1377,6 +1386,7 @@
 {"key": "korean_realistic_online_game"}
 {"key": "lacquer_ground"}
 {"key": "laminate_finish"}
+{"key": "leading_lines"}
 {"key": "lianhuanhua"}
 {"key": "light_leak"}
 {"key": "light_novel_illustration"}
@@ -1386,6 +1396,7 @@
 {"key": "literati_painting"}
 {"key": "lithography"}
 {"key": "long_exposure"}
+{"key": "loop_lighting"}
 {"key": "low-key_lighting"}
 {"key": "low_contrast"}
 {"key": "low_poly", "anime_tag": "low_poly"}
@@ -1437,6 +1448,7 @@
 {"key": "puppet_stop_motion_animation"}
 {"key": "puppetry"}
 {"key": "purikura_photo"}
+{"key": "radial_composition"}
 {"key": "raised_gesso"}
 {"key": "readymade"}
 {"key": "realism_(art_movement)"}
@@ -1452,6 +1464,7 @@
 {"key": "rubber_hose_(style)", "anime_tag": "rubber_hose_(style)"}
 {"key": "rule_of_thirds"}
 {"key": "ruled-line_painting"}
+{"key": "s_curve_composition"}
 {"key": "sanding_back"}
 {"key": "scanlines", "anime_tag": "scanlines"}
 {"key": "scratchboard"}
@@ -1479,6 +1492,7 @@
 {"key": "solarpunk"}
 {"key": "specular_highlight"}
 {"key": "splashed_ink"}
+{"key": "split_lighting"}
 {"key": "sponging"}
 {"key": "spot_blacks"}
 {"key": "sprite_art", "anime_tag": "sprite_art"}
@@ -2204,10 +2218,13 @@
 {"key": "three-point_lighting"}
 {"key": "tilt-shift_photography"}
 {"key": "tinted_silent_film"}
+{"key": "top_lighting"}
+{"key": "triangular_composition"}
 {"key": "trompe_l'oeil", "anime_tag": "trompe_l'oeil"}
 {"key": "typewriting"}
 {"key": "ukiyo-e", "anime_tag": "ukiyo-e"}
 {"key": "undercranking"}
+{"key": "underlighting", "anime_tag": "underlighting"}
 {"key": "uniform_line_weight"}
 {"key": "vaporwave", "anime_tag": "vaporwave"}
 {"key": "varnish"}

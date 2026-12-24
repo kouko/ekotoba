@@ -90,6 +90,10 @@ ERAS = {  # family -> one common style made without a computer and one made with
     "print-graphic": ("etching", "flat_design"),
     "3d-games": (None, "style:voxel"),
 }
+CHECKED_TERMS = (  # the ten that the specification requires
+    "rule_of_thirds", "leading_lines", "diagonal_composition", "frame_within_a_frame", "negative_space",
+    "top_lighting", "underlighting", "backlighting", "sidelighting", "three-point_lighting",
+)
 DUPLICATE_AUTHOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
@@ -479,6 +483,37 @@ def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp
     found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
     assert found == [(style, *place) for place in named]
     assert not out.exists()
+
+
+def terms_without_a_name(result):
+    """Return (key, language) of each name that a checked term lacks in the Build `result`."""
+    entries = {entry["id"]: entry for entry in result.entries}
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    terms = [row["id"] for row in stored("records/required") if row["kind"] == "term"]
+    return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items() if not name]
+
+
+def test_checked_terms_have_three_names_and_verified_traits(built):
+    result, data = built
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    terms, records = {row["id"] for row in stored("records/required") if row["kind"] == "term"}, load(data).records
+
+    assert [key for key in CHECKED_TERMS if ids.get(key) not in terms] == []
+    assert terms_without_a_name(result) == []
+    for term in terms:
+        traits = {language: text["verified_by"] for language, text in records[term]["visual_traits"].items()}
+        assert traits == {"zh": "ai", "ja": "ai", "en": "ai"}, term
+
+
+def test_missing_japanese_name_of_a_checked_term_is_named(cache, tmp_path):
+    inputs, path = copied_inputs(tmp_path), tmp_path / "inputs" / "corrections.jsonl"
+    [term] = [row["id"] for row in stored("selection") if row["key"] == "sidelighting"]
+    rows = read_rows(path)
+    kept = [row for row in rows if (row["id"], row["language"]) != (term, "ja")]
+    assert len(kept) < len(rows)
+    write_rows(path, *kept)
+
+    assert terms_without_a_name(build(inputs, read_claims(inputs, cache), tmp_path / "data")) == [("sidelighting", "ja")]
 
 
 def words(entry, language):

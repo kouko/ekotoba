@@ -784,42 +784,43 @@ one of `print-graphic`; they are not part of the 147.
 
 ### Composition and lighting terms
 
-These are the checked terms. Each needs a name in zh, ja and en besides the three
-trait texts; "no ... name" says which are missing today. The first ten are required by
-the specification; the others are chosen [K].
+30 terms, all researched. Each checked term needs a name in zh, ja and en besides the
+three trait texts. The four marked "no ... name" lack one that a page supports, so they
+have a record but are not checked terms; 26 are. The first ten are required by the
+specification; the others are chosen [K]. The words in the table are working names.
 
 | zh | en | Entry | Place | Watch |
 |---|---|---|---|---|
-| 三分法 | rule of thirds | new | `composition/arrangement` | **trial** |
-| 引導線 | leading lines | new | `composition/arrangement` | not 強調線, the drawn emphasis lines of manga |
-| 對角線構圖 | diagonal composition | new | `composition/arrangement` | not dutch angle, a tilted camera |
-| 框架式構圖 | frame within a frame | new | `composition/arrangement` | not a drawn border |
+| 三分法 | rule of thirds | ek-007521 | `composition/arrangement` | **trial** |
+| 引導線 | leading lines | ek-009579 | `composition/arrangement` | not 強調線, the drawn emphasis lines of manga |
+| 對角線構圖 | diagonal composition | ek-009573 | `composition/arrangement` | not dutch angle, a tilted camera |
+| 框架式構圖 | frame within a frame | ek-009576 | `composition/arrangement` | not a drawn border |
 | 負空間 | negative space | ek-006117 | keeps its place | |
-| 頂光 | top lighting | new | `light-colour/direction` | |
-| 底光 | underlighting | new | `light-colour/direction` | |
+| 頂光 | top lighting | ek-009584 | `light-colour/direction` | |
+| 底光 | underlighting | ek-009569 | `light-colour/direction` | |
 | 逆光 | backlighting | ek-000856 | keeps its place | **trial** |
-| 側光 | sidelighting | ek-002650 | keeps its place | no ja name |
-| 三點式打光 | three-point lighting | ek-006644 | keeps its place | no zh or ja name |
+| 側光 | sidelighting | ek-002650 | keeps its place | |
+| 三點式打光 | three-point lighting | ek-006644 | keeps its place | |
 | 左右對稱 | symmetry | ek-004152 | keeps its place | |
-| 中央構圖 | centred composition | new | `composition/arrangement` | |
-| 三角形構圖 | triangular composition | new | `composition/arrangement` | |
-| S 形構圖 | S-curve composition | new | `composition/arrangement` | |
-| 放射線構圖 | radial composition | new | `composition/arrangement` | not 集中線, drawn lines |
-| 黃金比例構圖 | golden ratio composition | new | `composition/arrangement` | not the same as 三分法 |
-| 前中後景層次 | foreground, middle ground and background layering | new | `composition/arrangement` | |
-| 順光 | front lighting | new | `light-colour/direction` | |
-| 前側光 | 45-degree lighting | new | `light-colour/direction` | |
-| 分割光 | split lighting | new | `light-colour/direction` | half of the face dark [N] |
-| 環形光 | loop lighting | new | `light-colour/direction` | small nose shadow [N]; not a ring light |
-| 蚌殼光 | clamshell lighting | new | `light-colour/direction` | |
+| 中央構圖 | centred composition | ek-009571 | `composition/arrangement` | |
+| 三角形構圖 | triangular composition | ek-009585 | `composition/arrangement` | |
+| S 形構圖 | S-curve composition | ek-009582 | `composition/arrangement` | no zh name |
+| 放射線構圖 | radial composition | ek-009581 | `composition/arrangement` | no zh name; not 集中線, drawn lines |
+| 黃金比例構圖 | golden ratio composition | ek-009578 | `composition/arrangement` | not the same as 三分法 |
+| 前中後景層次 | foreground, middle ground and background layering | ek-009575 | `composition/arrangement` | |
+| 順光 | front lighting | ek-009577 | `light-colour/direction` | |
+| 前側光 | 45-degree lighting | ek-009570 | `light-colour/direction` | |
+| 分割光 | split lighting | ek-009583 | `light-colour/direction` | half of the face dark [N] |
+| 環形光 | loop lighting | ek-009580 | `light-colour/direction` | small nose shadow [N]; not a ring light |
+| 蚌殼光 | clamshell lighting | ek-009572 | `light-colour/direction` | no zh name |
 | 蝴蝶光 | butterfly lighting | ek-006549 | keeps its place | |
-| 林布蘭光 | Rembrandt lighting | ek-006617 | keeps its place | stored zh name is 林布蘭式照明 |
+| 林布蘭光 | Rembrandt lighting | ek-006617 | keeps its place | |
 | 輪廓光 | rim lighting | ek-006620 | keeps its place | |
 | 硬光 | hard light | ek-006587 | keeps its place | |
 | 柔光 | soft light | ek-006631 | keeps its place | |
-| 明調燈光 | high-key lighting | ek-006588 | keeps its place | no ja name; not overexposure [N] |
+| 明調燈光 | high-key lighting | ek-006588 | keeps its place | not overexposure [N] |
 | 暗調燈光 | low-key lighting | ek-006602 | keeps its place | not underexposure [N] |
-| 機頂直閃 | direct on-camera flash | new | `light-colour/source` | |
+| 機頂直閃 | direct on-camera flash | ek-009574 | `light-colour/source` | no ja name |
 
 ### Trial
 
