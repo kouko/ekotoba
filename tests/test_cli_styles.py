@@ -137,6 +137,7 @@ def test_repeated_quote_shown_once_under_its_page(run, dataset):  # noqa: F811
 def test_paraphrase_shown_as_no_quote_under_its_page(run, dataset):  # noqa: F811
     page = {"field": "visual_traits", "url": "https://example.org/en/disposable-camera", "language": "en"}
     edit_record(dataset, STYLES, "ek-000101", ["source_quotes", 1, "reason"], "reuse not allowed")
+    assert "\n（無原句：網頁禁止轉載）" in run("show", "ek-000101", root=dataset)[1]
     edit_record(dataset, STYLES, "ek-000101", ["source_paraphrase"], [{**page, "text": "What is near looks too bright."}])
 
     output = run("show", "ek-000101", root=dataset)[1]

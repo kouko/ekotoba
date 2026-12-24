@@ -97,16 +97,17 @@ so a text that sexualises minors is dropped, never removed by a correction.
 A confirmation holds the `value_hash` of what was checked. In a list field each
 item is confirmed by its own row, so a new item does not affect the others. A
 usage count is confirmed like any other value, and so again after a source
-update changed it; search forms are derived and need no confirmation. The AI
-confirms core entries only: those with the core flag, those in the main category
+update changed it; search forms are derived and need no confirmation. A name or
+synonym that records/synonym-evidence.jsonl calls supported is confirmed by the AI
+in any entry. Otherwise the AI confirms core entries only: those with the core flag, those in the main category
 "style" of "visual-basics", and those whose record must be verified: the common
 styles, the checked terms and the authors that common styles name. An entry of
 that main category whose id is above LAST_ID_BEFORE_RECORDS, and so came with the
 style records, is core only as a common style or as a technique that one names,
 whatever its core flag. Every link of a common style must be verified, so in a
 published dataset each such technique is a verified one. A name or synonym that
-records/synonym-evidence.jsonl calls unsettled stays unconfirmed, whatever the AI
-confirmed, and does not hold back the dataset.
+the same file calls unsettled stays unconfirmed, whatever the AI confirmed, and
+does not hold back the dataset.
 
 To remove a source, move its id from "sources" and "priority" to "removed" and
 pass the claims of every source, those of the removed one included. Its claims
@@ -258,7 +259,7 @@ def build(inputs, claims, out):
     core &= {entry["id"] for entry in entries}
     # Without a category an entry may still belong to the core.
     confirmable = core.union(uncategorised)
-    _confirm(entries, confirmations, confirmable, records.unsettled)
+    _confirm(entries, confirmations, confirmable, records.verdicts)
 
     files = {
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
@@ -285,7 +286,7 @@ def build(inputs, claims, out):
         "families": FAMILIES,
     })
 
-    unconfirmed = _unconfirmed(entries, core, records.unsettled)
+    unconfirmed = _unconfirmed(entries, core, records.verdicts)
     _replace(Path(out), files, only_check=bool(unconfirmed or records.unverified or uncategorised))
     existing = {entry["id"] for entry in entries}
     orphans = [
@@ -666,14 +667,16 @@ def _values(entry):
             yield field, language, content if field in LIST_FIELDS else [content] if content else []
 
 
-def _is_unsettled(entry, field, language, value, unsettled):
-    return field in ("names", "synonyms") and (entry["id"], language, normalise(value["value"])) in unsettled
+def _verdict(entry, field, language, value, verdicts):
+    """Return the verdict on a name or synonym, or None if there is none."""
+    return verdicts.get((entry["id"], language, normalise(value["value"]))) if field in ("names", "synonyms") else None
 
 
-def _confirm(entries, confirmations, core, unsettled):
+def _confirm(entries, confirmations, core, verdicts):
     """Set "confirmed_by" where a confirmation holds the hash of the present value.
 
-    An `unsettled` name or synonym takes that of the user only.
+    For a name or synonym with a verdict, "supported" confirms it in the name of
+    the AI, and "unsettled" leaves it to the user.
     """
     outside_core = {entry["id"] for entry in entries} - core
     confirmed_by = {}
@@ -688,18 +691,22 @@ def _confirm(entries, confirmations, core, unsettled):
             for value in values:
                 if value["confirmed_by"] is None:
                     by = confirmed_by.get((entry["id"], field, language, value_hash(value)))
-                    if by == "user" or not _is_unsettled(entry, field, language, value, unsettled):
-                        value["confirmed_by"] = by
+                    if by != "user":
+                        by = {"supported": "ai", "unsettled": None}.get(
+                            _verdict(entry, field, language, value, verdicts), by
+                        )
+                    value["confirmed_by"] = by
 
 
-def _unconfirmed(entries, core, unsettled):
+def _unconfirmed(entries, core, verdicts):
     return [
         {"id": entry["id"], "field": field, "language": language}
         for entry in entries
         if entry["id"] in core
         for field, language, values in _values(entry)
         if not all(
-            value["confirmed_by"] or _is_unsettled(entry, field, language, value, unsettled) for value in values
+            value["confirmed_by"] or _verdict(entry, field, language, value, verdicts) == "unsettled"
+            for value in values
         )
     ]
 

@@ -140,6 +140,7 @@ from ekotoba.dataset import (
     AUTHOR_DOMAIN,
     LANGUAGES,
     RECORD_LANGUAGES,
+    REUSE_BANNED,
     DatasetError,
     entry_groups,
     load,
@@ -171,6 +172,12 @@ LANGUAGE_NAMES = {  # another language is shown by its code
 ORIGIN_MARKS = {"source": None, "ai": "AI 產生", "manual": "人工修正"}
 CONFIRMATIONS = {None: "未確認", "ai": "已確認（AI）", "user": "已確認（使用者）"}
 VERIFICATIONS = {None: "未查證", "ai": "已查證（AI 依來源核對）", "user": "人工修正"}
+NO_QUOTE_REASONS = {  # another reason is shown as it is stored
+    REUSE_BANNED: "網頁禁止轉載",
+    "page refuses automated reading": "網頁拒絕自動讀取",
+    "page holds no supporting sentence": "網頁中沒有支持這段敘述的句子",
+    "text not in the page source": "網頁原始碼中沒有這段文字",
+}
 GROUP_NAMES = {"technique": "技法", "style": "風格", "concept": "概念"}
 NO_STYLES = "這份資料集還沒有畫風資料"
 
@@ -748,7 +755,10 @@ def _record_text(record, groups, dataset):
     for item in record["source_quotes"]:
         if item["quote"] is None and item["url"] in paraphrased:
             continue  # the paraphrase stands in for the quote
-        text = f"（無原句：{item['reason']}）" if item["quote"] is None else f"來源原句：{item['quote']}"
+        if item["quote"] is None:
+            text = f"（無原句：{NO_QUOTE_REASONS.get(item['reason'], item['reason'])}）"
+        else:
+            text = f"來源原句：{item['quote']}"
         passages.setdefault(item["url"], {})[text] = None
     for number, page in enumerate(references, 1):
         language = LANGUAGE_NAMES.get(page["language"], page["language"])

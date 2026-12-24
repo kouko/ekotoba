@@ -189,6 +189,23 @@ def test_unsettled_synonym_is_kept_unconfirmed(inputs, out):
     assert [item["confirmed_by"] for item in synonyms["zh"]] == ["ai", None]
 
 
+def test_supported_verdict_confirms_that_name_outside_the_core(inputs, out):
+    (inputs / "records").mkdir()
+    page = {"title": "Invented page", "url": "https://example.org/a", "language": "zh", "retrieved": "2026-12-24"}
+    evidence = {"id": "ek-000001", "language": "zh", "references": [page]}
+    add_rows(
+        inputs, "records/synonym-evidence.jsonl",
+        {**evidence, "value": "鄙視眼", "verdict": "supported"}, {**evidence, "value": "三白眼", "verdict": "refuted"},
+    )
+
+    build(inputs, CLAIMS, out)
+
+    entry = load(out).entries["ek-000001"]
+    assert entry["names"]["zh"]["confirmed_by"] == "ai"
+    others = [entry["names"]["ja"], *entry["synonyms"]["zh"], entry["category"], entry["anime_tag"]]
+    assert len(others) > 3 and {item["confirmed_by"] for item in others} == {None}
+
+
 def test_changed_value_becomes_unconfirmed(inputs, out):
     add_rows(inputs, "confirmations.jsonl", confirmation("names", "zh", JITOME_ZH_HASH, "user"))
     build(inputs, CLAIMS, out)

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from ekotoba.cli import DATA, main
+from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
 from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
 from test_build import contents
@@ -72,6 +72,12 @@ def texts(entry, *fields):
 def spelling(text):
     """The text without the marks in which spellings of a tag differ."""
     return re.sub(r"[\s_-]", "", normalise(text))
+
+
+def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
+    reasons = {row["reason"] for record in dataset.records.values() for row in record["source_quotes"]} - {None}
+
+    assert reasons and reasons <= NO_QUOTE_REASONS.keys()
 
 
 # Acceptance 8 of the first dataset

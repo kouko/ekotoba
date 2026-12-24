@@ -521,7 +521,8 @@ author `families` and `conditions` are `null`.
 ### `synonym-evidence.jsonl`, by whoever checks a name or synonym
 
 Whether a word names the entry. `supported` and `refuted` need references under the
-rule in part 3; `unsettled` may have none.
+rule in part 3; `unsettled` may have none. The build shows a `supported` word as confirmed by
+the AI and an `unsettled` one as unconfirmed.
 
 ```jsonl
 {"id": "ek-999001", "language": "zh", "value": "範例底片", "verdict": "supported", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}]}

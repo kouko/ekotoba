@@ -78,8 +78,9 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
                   "verdict" is "supported" or "refuted", which need references, or
-                  "unsettled": it is kept, the AI cannot confirm it, and it does
-                  not block the build
+                  "unsettled". A supported one counts as confirmed by the AI, in
+                  any entry. An unsettled one is kept, the AI cannot confirm it,
+                  and it does not block the build
 
 source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "id"
@@ -201,7 +202,7 @@ class Records:
     required: set  # ids of the entries whose values must be verified, the named authors included
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
-    unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
+    verdicts: dict  # (entry id, language, normalised text) of a name or synonym -> its verdict
     left_off_quotes: list  # rows of source-quotes.jsonl whose page no published value of the field cites
     left_off_paraphrases: list  # {"paraphrase": row of source-paraphrases.jsonl, "reason": "uncited", "unchecked",
     #                              "changed" since its check, or "unsupported"}
@@ -266,10 +267,8 @@ def read_records(inputs, entries, removed):
         for entry_id in sorted(required)
         for field, language in _unverified_slots(values.get(entry_id, {}), is_style=entry_id in styles)
     ]
-    unsettled = {
-        (row["id"], row["language"], normalise(row["value"])) for row in rows.evidence if row["verdict"] == "unsettled"
-    }
-    return Records(by_kind, required, techniques, unverified, unsettled, left_off_quotes, left_off_paraphrases)
+    verdicts = {(row["id"], row["language"], normalise(row["value"])): row["verdict"] for row in rows.evidence}
+    return Records(by_kind, required, techniques, unverified, verdicts, left_off_quotes, left_off_paraphrases)
 
 
 # Joining the rows
