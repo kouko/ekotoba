@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新的分類、畫風特徵與查證標示，目前的文件沒有定義這些內容
 evidence: [docs/loom/2026-12-24-expand-style-composition-lighting/research]
 status: confirmed 2026-12-24
-intent_confirmed_sha: 04169c9633664b310e91b241915983e998720731
+intent_confirmed_sha: 2e089207a4c617270806678b09172172e26baf78
 publication: automatic — authorized 2026-12-24 by kouko
 
 ## Problem
@@ -24,6 +24,7 @@ publication: automatic — authorized 2026-12-24 by kouko
 8. 約 150 種常用畫風的特徵都已查證；其餘收錄的畫風標為未查證，沒有中文或日文名稱時留空，仍可用英文查到。
 9. 可以用名稱查到作者與其作品看得見的特徵；作者與一般詞彙可以分開查詢，約 150 種常用畫風裡提到的作者，特徵已查證，其餘標為未查證。
 10. 鏡頭光暈、藍調時刻、黃金時刻、藍圖、藍曬法與石版印刷的同義詞都經過查證；錯誤的同義詞不再查到這些詞，正確的仍然可以查到。
+11. 可以分開取得技法、風格與概念的詞；風格可以查看慣用的技法，技法可以查看有哪些風格慣用它；常用畫風的慣用技法都已查證，查不到時留空。
 
 ## Constraints
 - user-decided — 在 `image-prompt` 之前完成。
@@ -35,6 +36,8 @@ publication: automatic — authorized 2026-12-24 by kouko
 - user-decided — 常用畫風（約 150 種）的特徵先查證，其餘畫風（約 650 種）也收錄，並標為未查證。
 - user-decided — 不收錄禁止商業使用的來源內容；《画风图鉴》只用來檢查缺了哪些畫風，以及提供查證時的搜尋線索；線索須由其他來源確認，不複製也不改寫它的文字、提示詞與圖片。
 - user-decided — 收錄作者名稱與特徵，與一般詞彙分檔存放；與常用畫風相關的作者先查證，其餘標為未查證。這取代原資料集「不收錄畫師名稱」的界線。
+- user-decided — 技法與風格分開，沿用美術界的大框架，細分不必照美術界；另加 `concept` 放題材與抽象概念。美術史上有名稱的流派一律歸風格。
+- user-decided — 慣用技法不區分必要與常見；現有的科幻、奇幻、恐怖、賽博龐克等詞移到 `concept`，編號與名稱不變。
 - 原有資料集的授權與未成年內容界線繼續適用。
 
 ## Value case
