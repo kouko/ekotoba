@@ -22,7 +22,7 @@ This records what the sites said on that date. It is not legal advice.
 
 ## Sites and decisions
 
-157 sites: 81 not quoted, 76 quoted. A wording in quotation marks is the site's own, cut to the decisive words; one in
+163 sites: 83 not quoted, 80 quoted. A wording in quotation marks is the site's own, cut to the decisive words; one in
 brackets is a remark. "on the page" means that the words stand on the cited page itself.
 
 | Site | Decision | Terms | Wording |
@@ -41,6 +41,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | bnext.com.tw | not quoted | on the page | "本網站內容未經允許，不得轉載" |
 | business.ntt-east.co.jp | not quoted | http://business.ntt-east.co.jp/requirements.html | "当社の許諾なしに、複製、公衆送信、翻訳・翻案、上映などの利用をすることを禁止します" |
 | camo.com | not quoted | https://camo.com/terms | "must not use any part of the content on our website for commercial purposes without obtaining a licence" |
+| cna.com.tw | not quoted | on the page | "非經授權，不得轉載、公開播送或公開傳輸及利用" |
 | community.wacom.com | not quoted | https://www.wacom.com/en-us/terms-of-use | "No Wacom Content may be used, copied, distributed, republished" |
 | creativebloq.com | not quoted | https://futureplc.com/terms-and-conditions-uk/ | "must not use any part of the content on our sites for commercial purposes without obtaining a licence" |
 | cssn.cn | not quoted | on the page | "中国社会科学杂志社版权所有，未经书面授权禁止使用" |
@@ -102,6 +103,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | thepaper.cn | not quoted | on the page | "澎湃新闻，未经授权不得转载" |
 | treccani.it | not quoted | https://www.treccani.it/enciclopedia/neorealismo_(Enciclopedia-del-Cinema)/ | "Riproduzione riservata" |
 | vice.com | not quoted | https://www.vice.com/en/terms/ | "by use any robot, scraper, or other data mining technology or process, frame, mask, extract data from, copy or distribute" |
+| virtualrm.spb.ru | not quoted | (site terms) | (personal non-commercial or educational use only) |
 | wallpaper.com | not quoted | https://futureplc.com/terms-and-conditions-uk/ | "must not use any part of the content on our sites for commercial purposes without obtaining a licence" (Future's terms cover this site and creativebloq.com) |
 | watch.impress.co.jp | not quoted | on the page | "無断転用・転載は著作権法違反となります" |
 | well-corp.jp | not quoted | https://www.well-corp.jp/solution/vaporwave/ | "無断転載及び複製等の行為はご遠慮ください" |
@@ -115,6 +117,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | animenewsnetwork.com | quoted | https://www.animenewsnetwork.com/copyright-policy | "However quoting an excerpt of an article is permitted" |
 | asianews.network | quoted | https://asianews.network/about-us/ | (no reuse terms on the page) |
 | atelier-light-and-shadow.com | quoted | - | (terms not seen) |
+| atlantis-press.com | quoted | on the page | "distributed under the CC BY-NC 4.0 license" (the licence leaves the right to quote as it is) |
 | avclub.com | quoted | https://www.avclub.com/copyright | "All rights not expressly granted are reserved" |
 | awarewomenartists.com | quoted | https://awarewomenartists.com/mentions-legales/ | (no reuse terms on the page) |
 | awn.com | quoted | on the page | "© 2026 AWN, Inc." (no terms page found) |
@@ -159,6 +162,8 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | popsci.com | quoted | https://www.ziffdavis.com/terms-of-use | "use that is expressly permitted by the United States Copyright Act of 1976" |
 | premiumbeat.com | quoted | https://www.premiumbeat.com/license | (terms not seen) |
 | publicdomainreview.org | quoted | on the page | "The text of this essay is published under a CC BY-SA license" |
+| publishingmuseum.net | quoted | (site terms) | (quoting with the source named is allowed) |
+| revistas.um.es | quoted | on the page | "Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0)" |
 | samsung.com | quoted | on the page | "Copyright© 1995-2026 Samsung. All rights reserved" |
 | scantips.com | quoted | on the page | "All rights are reserved" |
 | shootitwithfilm.com | quoted | https://shootitwithfilm.com/privacy-policy/ | (no ban on reprinting on this page or on its FAQ page) |
@@ -172,6 +177,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | universalis.fr | quoted | on the page | "Tous droits de propriété industrielle et intellectuelle réservés" |
 | uxmag.com | quoted | https://uxmag.com/terms-of-service | "unless and except as provided under “Fair Use” (as defined in U.S. law)" |
 | vam.ac.uk | quoted | https://www.vam.ac.uk/info/va-websites-terms-conditions | "Nothing in these terms restricts your right to use Content where the use is covered by a copyright exception" |
+| vokrugsveta.ru | quoted | https://www.vokrugsveta.ru/company/republish/ | "Предварительного согласия на перепечатку … не требуется" (a full link to the source is required) |
 | vpostrel.com | quoted | on the page | "Copyright 2026 Virginia Postrel. All commercial rights reserved" |
 | vsco.co | quoted | on the page | "Copyright 2026 Visual Supply Company. All rights reserved" |
 | weathernews.jp | quoted | https://weathernews.com/jp/c/terms/ | "目的上正当な範囲内で記事の一部を使用する場合" |
@@ -224,7 +230,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 
 ## Hosts whose terms were never opened
 
-344 hosts. Some also stand in the first table, where only a notice on the page was seen.
+347 hosts. Some also stand in the first table, where only a notice on the page was seen.
 
 Ten more hosts are cited but stand neither in the first table nor in the list below. Their terms were not opened either,
 and they belong to the same check before publishing: artmuseum.princeton.edu, designmodo.com, petapixel.com,
@@ -324,6 +330,7 @@ germanhistorydocs.org
 gigazine.net
 glim-re.repo.nii.ac.jp
 global.canon
+globaltimes.cn
 gnck.net
 gouhuo.qq.com
 govt.chinadaily.com.cn
@@ -369,6 +376,7 @@ meetsmore.com
 megacatstudios.com
 mobilephonemuseum.com
 moegamer.net
+monoskop.org
 movieplayer.it
 mrwuli.com
 msb.zjol.com.cn
@@ -395,6 +403,7 @@ phillipscollection.org
 pixelparmesan.com
 posterhouse.org
 projects.mcah.columbia.edu
+prtimes.jp
 psap.library.illinois.edu
 punchline.asia
 qiita.com
@@ -535,7 +544,6 @@ www.picturecorrect.com
 www.posterhouse.org
 www.premiumbeat.com
 www.profoto.com
-www.publishingmuseum.net
 www.ricoh-imaging.co.jp
 www.samsung.com
 www.samys.com
@@ -567,6 +575,7 @@ www.universalis.fr
 www.uxpin.com
 www.videomaker.com
 www.williamsemeraro.com
+www.wsws.org
 www.yamamotomasao.jp
 www.yesauc.com
 www.zinerstudio.com

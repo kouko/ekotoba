@@ -258,6 +258,7 @@
 {"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
 {"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
 {"id": "ek-008241", "field": "synonyms", "language": "zh", "by": "ai", "add": "洛特・雷妮格"}
+{"id": "ek-008343", "field": "synonyms", "language": "zh", "by": "ai", "add": "阿爾豐斯·穆夏"}
 {"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
 {"id": "ek-008372", "field": "synonyms", "language": "zh", "by": "ai", "add": "諾曼・麥克拉倫"}
 {"id": "ek-008421", "field": "names", "language": "zh", "by": "ai", "value": "畢卡索"}
@@ -807,3 +808,19 @@
 {"id": "ek-009588", "field": "names", "language": "ja", "by": "ai", "value": "キャロライン・リーフ"}
 {"id": "ek-009588", "field": "names", "language": "en", "by": "ai", "value": "Caroline Leaf"}
 {"id": "ek-009588", "field": "synonyms", "language": "zh", "by": "ai", "add": "卡洛琳·利夫"}
+{"id": "ek-009589", "field": "names", "language": "zh", "by": "ai", "value": "馬榮成"}
+{"id": "ek-009589", "field": "names", "language": "ja", "by": "ai", "value": "馬栄成"}
+{"id": "ek-009589", "field": "names", "language": "en", "by": "ai", "value": "Ma Wing-shing"}
+{"id": "ek-009590", "field": "names", "language": "zh", "by": "ai", "value": "出崎統"}
+{"id": "ek-009590", "field": "names", "language": "ja", "by": "ai", "value": "出﨑統"}
+{"id": "ek-009590", "field": "names", "language": "en", "by": "ai", "value": "Osamu Dezaki"}
+{"id": "ek-009590", "field": "synonyms", "language": "ja", "by": "ai", "add": "出崎統"}
+{"id": "ek-009591", "field": "names", "language": "zh", "by": "ai", "value": "池上遼一"}
+{"id": "ek-009591", "field": "names", "language": "ja", "by": "ai", "value": "池上遼一"}
+{"id": "ek-009591", "field": "names", "language": "en", "by": "ai", "value": "Ryoichi Ikegami"}
+{"id": "ek-009592", "field": "names", "language": "zh", "by": "ai", "value": "齊藤隆夫"}
+{"id": "ek-009592", "field": "names", "language": "ja", "by": "ai", "value": "さいとう・たかを"}
+{"id": "ek-009592", "field": "names", "language": "en", "by": "ai", "value": "Takao Saito"}
+{"id": "ek-009593", "field": "names", "language": "zh", "by": "ai", "value": "鄭曼陀"}
+{"id": "ek-009593", "field": "names", "language": "ja", "by": "ai", "value": "鄭曼陀"}
+{"id": "ek-009593", "field": "names", "language": "en", "by": "ai", "value": "Zheng Mantuo"}

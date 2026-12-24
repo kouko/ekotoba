@@ -97,8 +97,11 @@ CHECKED_TERMS = (  # the ten that the specification requires
 )
 NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
     "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
+    "art_nouveau": ["author:much_cover"],
+    "calendar_poster": ["author:zheng_mantuo"],
     "cubism": ["author:georges_braque", "author:picasso"],
     "cyanotype": ["author:anna_atkins"],
+    "gekiga": ["author:takao_saito"],
     "impressionism": ["author:cezan"],
     "ligne_claire": ["author:herge"],
     "pointillism": ["author:seurat"],
@@ -109,10 +112,13 @@ NAMED_AUTHORS = {  # common style -> the authors that its texts name as its make
     "style:giallo": ["author:mario_bava"],
     "style:hollywood_glamour_portrait": ["author:george_hurrell"],
     "style:paint_on_glass_animation": ["author:aleksandr_petrov", "author:caroline_leaf"],
+    "style:showa_retro_anime": ["author:osamu_dezaki"],
     "style:silhouette_cutout_animation": ["author:lotte_reiniger"],
+    "style:wuxia_manhua": ["author:ma_wing_shing"],
 }
 GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
-BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net"}  # they forbid reprinting
+# They forbid reprinting.
+BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp"}
 NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
 TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
     "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),

@@ -1141,6 +1141,7 @@
 {"key": "author:lyubov_popova", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:m_f_husain", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:m_m_paris", "domain": "visual-authors", "category": "author", "subcategory": "author/graphic-digital", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "author:ma_wing_shing", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:ma_yuan", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:maciej_kuciara", "domain": "visual-authors", "category": "author", "subcategory": "author/graphic-digital", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:magritte", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
@@ -1267,6 +1268,7 @@
 {"key": "author:olafur_eliasson", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:oliver_jeffers", "domain": "visual-authors", "category": "author", "subcategory": "author/illustration", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:orson_welles", "domain": "visual-authors", "category": "author", "subcategory": "author/film", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "author:osamu_dezaki", "domain": "visual-authors", "category": "author", "subcategory": "author/animation", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:osamu_tezuka", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:oscar_niemeyer", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:oskar_fischinger", "domain": "visual-authors", "category": "author", "subcategory": "author/animation", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
@@ -1404,6 +1406,7 @@
 {"key": "author:rufino_tamayo", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:rumiko_takahashi", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:ryan_church", "domain": "visual-authors", "category": "author", "subcategory": "author/graphic-digital", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "author:ryoichi_ikegami", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:s_h_raza", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:sakai_hoitsu", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:sally_mann", "domain": "visual-authors", "category": "author", "subcategory": "author/photography", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
@@ -1476,6 +1479,7 @@
 {"key": "author:tadanori_yokoo", "domain": "visual-authors", "category": "author", "subcategory": "author/graphic-digital", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:tadao_ando", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:taiyo_matsumoto", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "author:takao_saito", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:takashi_murakami", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:takato_yamamoto", "domain": "visual-authors", "category": "author", "subcategory": "author/illustration", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:takehiko_inoue", "domain": "visual-authors", "category": "author", "subcategory": "author/comics", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
@@ -1622,6 +1626,7 @@
 {"key": "author:zhang_kechun", "domain": "visual-authors", "category": "author", "subcategory": "author/photography", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:zhang_xiaogang", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:zhang_yimou", "domain": "visual-authors", "category": "author", "subcategory": "author/film", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "author:zheng_mantuo", "domain": "visual-authors", "category": "author", "subcategory": "author/illustration", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:zinaida_serebriakova", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "author:zurbaran", "domain": "visual-authors", "category": "author", "subcategory": "author/fine-art", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "autodesk_3ds_max_(medium)", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["amenorira", "wangjue520"]}

@@ -177,6 +177,9 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("亞歷山大．彼得羅夫", "author:aleksandr_petrov", None),
     ("安娜．阿特金斯", "author:anna_atkins", "ai"),
     ("キャロライン・リーフ", "author:caroline_leaf", "ai"),
+    ("出﨑統", "author:osamu_dezaki", None),
+    ("齊藤隆夫", "author:takao_saito", "ai"),
+    ("阿爾豐斯·穆夏", "author:much_cover", None),
 ])
 def test_author_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
     [author] = [row["id"] for row in stored("selection") if row["key"] == key]

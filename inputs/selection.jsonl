@@ -1192,6 +1192,7 @@
 {"id": "ek-008254", "key": "author:lyubov_popova", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008255", "key": "author:m_f_husain", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008256", "key": "author:m_m_paris", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009589", "key": "author:ma_wing_shing", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008257", "key": "author:ma_yuan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008258", "key": "author:maciej_kuciara", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008259", "key": "author:magritte", "status": "selected", "reason": null, "core": false}
@@ -1318,6 +1319,7 @@
 {"id": "ek-008379", "key": "author:olafur_eliasson", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008380", "key": "author:oliver_jeffers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008381", "key": "author:orson_welles", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009590", "key": "author:osamu_dezaki", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008382", "key": "author:osamu_tezuka", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008383", "key": "author:oscar_niemeyer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008384", "key": "author:oskar_fischinger", "status": "selected", "reason": null, "core": false}
@@ -1455,6 +1457,7 @@
 {"id": "ek-008515", "key": "author:rufino_tamayo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008516", "key": "author:rumiko_takahashi", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008517", "key": "author:ryan_church", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009591", "key": "author:ryoichi_ikegami", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008518", "key": "author:s_h_raza", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008519", "key": "author:sakai_hoitsu", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008520", "key": "author:sally_mann", "status": "selected", "reason": null, "core": false}
@@ -1527,6 +1530,7 @@
 {"id": "ek-008587", "key": "author:tadanori_yokoo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008588", "key": "author:tadao_ando", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008589", "key": "author:taiyo_matsumoto", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009592", "key": "author:takao_saito", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008590", "key": "author:takashi_murakami", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008591", "key": "author:takato_yamamoto", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008592", "key": "author:takehiko_inoue", "status": "selected", "reason": null, "core": false}
@@ -1673,6 +1677,7 @@
 {"id": "ek-008733", "key": "author:zhang_kechun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008734", "key": "author:zhang_xiaogang", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008735", "key": "author:zhang_yimou", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009593", "key": "author:zheng_mantuo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008736", "key": "author:zinaida_serebriakova", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008737", "key": "author:zurbaran", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "autobot", "status": "rejected", "reason": "作品中的陣營名稱", "core": false, "origin": "ai"}
