@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新的分類、畫風特徵與查證標示，目前的文件沒有定義這些內容
 evidence: [docs/loom/2026-12-24-expand-style-composition-lighting/research]
 status: confirmed 2026-12-24
-intent_confirmed_sha: de4f112af06641525eab2406520efb5e55797541
+intent_confirmed_sha: 62d54fa0772ed4e63d80d801ce25907d51c857a8
 publication: automatic — authorized 2026-12-24 by kouko
 
 ## Problem
@@ -16,7 +16,7 @@ publication: automatic — authorized 2026-12-24 by kouko
 ## Acceptance
 1. 可以依大類（攝影、影視、動畫、手繪與繪畫、印刷與平面、3D 與遊戲）取得該類的畫風；同一種畫風可以屬於多個大類。
 2. 每種畫風可以查看歷史背景與看得見的特徵。
-3. 每則特徵敘述可以分辨有沒有查證；查證過的可以查看來源，以及來源中支持敘述的原文短句；取不到原文時會標明。
+3. 每則特徵敘述可以分辨有沒有查證；查證過的可以查看來源，以及來源中支持敘述的原文短句；來源明文禁止轉載時，改看以原語言改寫、並標明「改寫，非原文」的短句；兩者都沒有時會標明原因。
 4. 有必要條件的畫風會標明那些條件，例如即可拍的正面閃光。
 5. 用中文、日文或英文都能查到常用的構圖方式與打光方向，例如三分法、引導線、對角線構圖、框架式構圖、頂光與底光。
 6. 描述畫面安排的詞與描述作品形式的詞分屬不同分類。
@@ -39,6 +39,7 @@ publication: automatic — authorized 2026-12-24 by kouko
 - user-decided — 技法與風格分開，沿用美術界的大框架，細分不必照美術界；另加 `concept` 放題材與抽象概念。美術史上有名稱的流派一律歸風格。
 - user-decided — 慣用技法不區分必要與常見；現有的科幻、奇幻、恐怖、賽博龐克等詞移到 `concept`，編號與名稱不變。
 - user-decided — 保存來源的關鍵原句（`source_quotes`），保留原語言、不翻譯，避免改寫或翻譯扭曲資訊；只摘短句，不保存全文。
+- user-decided — 只排除明文禁止引用或轉載的網頁；這些網頁改以原語言改寫，存於 `source_paraphrase`，另由一個 AI 對照原網頁檢查語意與寫法。明文禁止 AI 使用的網站不改寫，只留網址與原因。
 - 原有資料集的授權與未成年內容界線繼續適用。
 
 ## Value case
