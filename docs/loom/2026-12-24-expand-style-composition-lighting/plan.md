@@ -1,0 +1,117 @@
+# Styles, composition and lighting in the shared vocabulary — plan
+intent: 2026-12-24-expand-style-composition-lighting@cf6e837
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@e27ff61
+charter: 1.1
+
+## Task DAG
+
+Layout as before: `plugin/` ships, `pipeline/` builds, `inputs/` holds stored
+decisions. New inputs live in `inputs/records/`. New entries enter through the
+existing `inputs/style-terms.jsonl` and `pipeline.selection.record`. Their names
+come from the stylebook reader, Wikidata, or an AI correction backed by research.
+`inputs/records/required.jsonl` lists the common styles and checked terms that must
+be verified; it grows as items pass, so the inputs build after every task. The
+guide holds the full target lists. `plugin/data/` is rebuilt in W3-04; until then
+the comparison of a real rebuild with it is expected to differ.
+
+### Wave 0 — record format
+
+**W0-01 Records in the dataset loader**  after: none  acceptance: 2, 3, 4
+- Files: plugin/ekotoba/dataset.py, tests/test_dataset.py, tests/fixtures/dataset/
+- Test: A2 positive: style-record-loaded; negative: unknown-era-names-file. A3 positive: references-loaded; negative: ai-verified-without-reference-rejected. A4 positive: condition-list-loaded; boundary: null-and-empty-differ.
+- Risk: Entry `load(root)` attaches each record to its entry (record table of the spec). Existing cases in tests/test_dataset.py are preserved; the schema number widens to 2.
+
+### Wave 1 — lookup and build on small fixtures
+
+**W1-01 Styles command, record details and authors**  after: W0-01  acceptance: 1, 2, 3, 4, 9
+- Files: plugin/ekotoba/cli.py, tests/test_cli_styles.py, tests/test_cli_entry.py, tests/test_cli_search.py
+- Test: A1 positive: style-under-each-family; negative: unknown-family-exit-2. A2 positive: era-shown; boundary: missing-chinese-traits. A3 positive: sources-shown; negative: user-correction-not-ai-checked. A4 positive: conditions-shown; boundary: not-assessed-shown. A9 positive: author-found; negative: general-search-lists-no-author.
+- Risk: Entry `main(argv)` (REQ-1 to REQ-4, REQ-9). A search matching only authors exits 0. Existing cases in tests/test_cli_entry.py and tests/test_cli_search.py are preserved, except the version number and added fields.
+
+**W1-03 Records in the build**  after: W0-01  acceptance: 3, 8, 9, 10
+- Files: pipeline/records.py, pipeline/build.py, tests/test_records.py, tests/test_build_decisions.py, tests/fixtures/inputs/
+- Test: A3 positive: checked-text-is-verified; negative: changed-reference-becomes-unverified. A8 positive: verified-common-style-builds; negative: unverified-common-style-blocks. A9 positive: author-of-common-style-required; boundary: other-author-unverified. A10 positive: unsettled-synonym-exempt; negative: other-unconfirmed-synonym-blocks.
+- Risk: Entry `read_records(inputs, entries, removed)`, called by `build`. It hides joining, hashes and the two-source rule. Core rule changes for `style/look`; cases in tests/test_build_decisions.py are preserved, one widened.
+
+**W1-04 Upkeep of records**  after: W1-03  acceptance: 3
+- Files: pipeline/maintain.py, tests/test_maintain.py
+- Test: A3 positive: user-trait-correction-is-user-verified; negative: ai-cannot-replace-user-trait.
+- Risk: Covers `correct`, `review` and `remove-source` for record values (REQ-3, source removal). Existing cases in tests/test_maintain.py are preserved.
+
+**W1-05 Stylebook source and author domain**  after: W1-03  acceptance: 8, 9
+- Files: pipeline/stylebook.py, pipeline/sources.py, pipeline/selection.py, inputs/stylebook.jsonl, inputs/sources.json, tests/test_stylebook.py, tests/test_sources.py, tests/test_selection.py
+- Test: A8 positive: every-style-extracted; negative: executable-content-never-runs. A9 positive: author-selected-into-own-domain; boundary: author-without-traits-is-named.
+- Risk: Entry `extract(root)` parses literals from the pinned commit; a names reader joins `read_claims`. Selection derives the domain from the category; cases in tests/test_sources.py and tests/test_selection.py are preserved.
+
+### Wave 2 — decisions and a trial
+
+**W2-01 Categories, layout split and research guide**  after: W1-05  acceptance: 6, 7
+- Files: inputs/categories.json, inputs/decisions.jsonl, inputs/confirmations.jsonl, inputs/records/guide.md, tests/test_inputs.py
+- Test: A6 positive: six-examples-placed; negative: no-entry-left-in-layout. A7 positive: ids-unchanged; negative: lost-id-is-named.
+- Risk: Reassigns 72 entries one by one (REQ-6). The guide holds family rules, source rules and output shapes for researchers and checkers. agent-decided: the common list, reported to the user at acceptance.
+
+**W2-02 Trial of research and check**  after: W2-01, W1-04  acceptance: 3, 4
+- Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Test: A3 positive: trial-records-build-verified; negative: unsupported-statement-not-verified. A4 positive: disposable-camera-needs-frontal-flash; boundary: style-without-conditions-is-empty.
+- Risk: Six styles, two terms and two authors, across origins. Writer and checker are separate agents. The guide is corrected before the volume work; repeated failure stops the wave.
+
+**W2-03 Stylebook decisions**  after: W2-02  acceptance: 1, 8, 9
+- Files: inputs/records/stylebook-decisions.jsonl, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, tests/test_inputs.py
+- Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed.
+- Risk: AI judges family, era, conditions and matches to existing entries, marked unverified. Texts pass the minors rules first.
+
+**W2-04 Six suspect entries**  after: W2-02  acceptance: 10
+- Files: inputs/corrections.jsonl, inputs/confirmations.jsonl, inputs/records/synonym-evidence.jsonl, tests/test_inputs.py
+- Test: A10 positive: supported-synonym-finds-its-word; negative: refuted-synonym-is-gone; boundary: no-kept-synonym-contains-a-refuted-one.
+- Risk: Every name and synonym in three languages gets a verdict with sources (REQ-10). A change to a value the user confirmed stops for the user.
+
+### Wave 3 — volume research
+
+**W3-01 Common styles**  after: W2-03, W2-04  acceptance: 1, 2, 4, 8
+- Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Test: A1 positive: 15-per-family; boundary: both-eras. A2 positive: common-styles-have-era; negative: missing-era-is-named. A4 positive: conditions-assessed; boundary: empty-list-is-checked. A8 positive: 140-to-160-verified; negative: single-language-text-fails.
+- Risk: Batches by origin, one writer and one checker each. A style that cannot meet the source rule is replaced (REQ-8). Batches write separate files, merged by one agent.
+
+**W3-02 Composition and lighting terms**  after: W3-01  acceptance: 5
+- Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Test: A5 positive: checked-terms-have-three-names; negative: missing-japanese-name-is-named.
+- Risk: Existing entries such as 逆光 keep their ids and gain a record (REQ-5). Research may overlap W3-01; it follows only because both write the same inputs.
+
+**W3-03 Authors named in common styles**  after: W3-02  acceptance: 9
+- Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Test: A9 positive: named-authors-verified; negative: unverified-named-author-is-named.
+- Risk: Links from styles to authors are added here, so earlier builds are not blocked. Sources in the author's native language first (REQ-9). Texts cover the work only, never private facts.
+
+**W3-04 First expanded build, with boundary test for excluded content**  after: W1-01, W3-03  acceptance: 1, 7, 8, 10
+- Files: plugin/data/, tests/test_real_dataset.py, tests/fixtures/before-expansion.json
+- Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing.
+- Risk: The fixture records every old id, name, synonym and tag as hashes before the change (REQ-7). A real rebuild needs the cached snapshots.
+
+### Wave 4 — skill and documents
+
+**W4-01 Skill, notices and documents**  after: W3-04  acceptance: 1, 9
+- Files: plugin/skills/visual-vocabulary/SKILL.md, plugin/NOTICES.md, plugin/.claude-plugin/plugin.json, README.md, tests/test_plugin.py
+- Test: A1 positive: family-answer-without-scripts; negative: absent-style-is-not-invented. A9 positive: author-answer-names-its-mark; boundary: author-only-match-explained.
+- Risk: Fresh agents run the A1 and A9 cases, since code cannot test wording. The stylebook licence text is added to the notices.
+
+## Simplicity check
+- One evidence file instead of a second list of unsettled synonyms — taken
+- One list of items that must be verified, with a kind, instead of two — taken
+- Author search inside the styles command task — taken
+
+## Questions asked
+① — what — 「要不要先獨立做一項「擴充詞彙庫」的修改，包含畫風、構圖和打光，完成後再做 `image-prompt`？」
+① — what — 「需要你決定：第一批收多少？你想選 A、B 還是 C？」
+① — what — 「要不要收錄禁止商業使用的內容？你選 A 還是 B？」
+① — what — 「就採用 A，可以嗎？」
+① — what — 「要不要收錄作者與作品名稱？你想選 A、B 還是 C？」
+① — what — 「這就是你要的嗎？」
+① — what — 「要照這個用法，並確認上一則的完整需求嗎？」
+② — behaviour — 「以上就是你要的使用方式嗎？」
+② — behaviour — 「這些改動可以嗎？」
+
+## Risks
+1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.
+2. AI checks compare texts with sources but may still err. The marks say who checked, and each verified text shows its sources.
+3. Sources may be unreachable, or refuse automated reading. Such a page is not counted; a style without enough sources is replaced.
+4. No image is generated in this change, so whether a model follows a trait text stays unknown.
