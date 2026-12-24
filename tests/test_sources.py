@@ -59,6 +59,11 @@ def inputs(tmp_path, cache):
     folder.mkdir()
     for name in ("mappings.jsonl", "wikidata.jsonl", "wikipedia.jsonl"):
         shutil.copy(FIXTURES / name, folder)
+    write(
+        folder / "stylebook.jsonl",
+        {"key": "style:cat_ears", "kind": "style", "name": "Cat Ears", "aliases": ["not a synonym"], "traits": "Ears."},
+        {"key": "author:ren_sample", "kind": "author", "name": "Ren Sample", "aliases": [], "traits": None},
+    )
     shutil.copy(Path(__file__).parents[1] / "inputs" / "exclusion-rules.json", folder)
     snapshots = {
         source: [
@@ -169,6 +174,10 @@ READ = {
             {"article_url": "https://en.wikipedia.org/wiki/Invented_ears", "revision": 601},
         ),
     ],
+    "comfyui-stylebook": [
+        ("style:cat_ears", "names", "en", "Cat Ears", {}),
+        ("author:ren_sample", "names", "en", "Ren Sample", {}),
+    ],
 }
 
 
@@ -203,6 +212,7 @@ def test_register_pins_every_downloaded_file_to_its_source_version():
     pinned = {source: [file["url"] for file in files] for source, files in REGISTER["snapshots"].items()}
 
     assert {"tagcomplete", "wangjue520", "amenorira", "boorutan", "tagdb-updater", "danbooru-wiki"} == set(pinned)
+    assert REGISTER["sources"]["comfyui-stylebook"]["version"] == "d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8"
     for source, urls in pinned.items():
         version = REGISTER["sources"][source]["version"]
         assert len(version) == 40

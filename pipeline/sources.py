@@ -18,6 +18,10 @@ mappings.jsonl    {"key"} and optionally "wikidata": item and
                   "wikipedia": {language: title}. Only a mapped row becomes a
                   claim. "wikidata" is for style and texture terms only
 
+The optional extract stylebook.jsonl, which `pipeline.stylebook` describes, needs
+no mapping: an entry made from one of its rows has the key of that row, which no
+tag has. A row that belongs to an entry with another key names nothing here.
+
 The local wiki file holds English text of the Danbooru wiki, which has no reuse
 licence. It is private to this machine and never becomes a claim. It covers
 tags of every kind, adult ones too; the lookup joins only the rows of tags that
@@ -45,6 +49,7 @@ from urllib.request import Request, urlopen
 
 from ekotoba.dataset import LANGUAGES, normalise
 from pipeline.files import read_rows
+from pipeline.records import STYLEBOOK_SOURCE
 from pipeline.rules import finder, read_rules
 
 COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
@@ -124,6 +129,8 @@ def read_claims(inputs, cache):
     for source, read in EXTRACT_READERS.items():
         if source not in register.get("removed", []):
             claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
+    if STYLEBOOK_SOURCE not in register.get("removed", []):
+        claims += _named(STYLEBOOK_SOURCE, _read_stylebook(read_rows(Path(inputs, "stylebook.jsonl"), optional=True)))
     return claims
 
 
@@ -369,6 +376,11 @@ def _mapped(rows, mapping, wanted):
     if wanted not in rows:
         raise SourceError(f"{mapping['key']} is mapped to {wanted}, which is not in the extract")
     return rows[wanted]
+
+
+def _read_stylebook(rows):
+    for row in rows:
+        yield row["key"], "names", "en", row["name"]
 
 
 EXTRACT_READERS = {"wikidata": _read_wikidata, "wikipedia": _read_wikipedia}

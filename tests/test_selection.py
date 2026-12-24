@@ -344,3 +344,32 @@ def test_recorded_output_builds_and_loads(root):
     [domain] = dataset.catalogue["domains"]
     assert len(domain["categories"]) == 13
     assert sum(len(category["subcategories"]) for category in domain["categories"]) == 97
+
+
+def test_author_is_selected_into_the_domain_of_its_category(root):
+    """The stylebook gives the name; only a row of style-terms.jsonl makes a candidate of it."""
+    inputs = root / "inputs"
+    categories = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
+    film = {"id": "author/film", "name": {"zh": "電影", "en": "Film"}}
+    author = {"id": "author", "name": {}, "holds": "", "serves": {}, "subcategories": [film]}
+    other_domains = [domain for domain in categories["domains"] if domain["id"] != "visual-authors"]
+    domains = [*other_domains, {"id": "visual-authors", "name": {}, "categories": [author]}]
+    write_rows(inputs / "categories.json", {"domains": domains})
+    names = {"author:ren_sample": "Ren Sample", "author:aki_sample": "Aki Sample"}
+    write_rows(
+        inputs / "stylebook.jsonl",
+        *({"key": key, "kind": "author", "name": name, "traits": None} for key, name in names.items()),
+    )
+    write_rows(inputs / "style-terms.jsonl", {"key": "author:ren_sample"})
+    assert list(listed(root)) == [*LISTED, "author:ren_sample"]
+
+    ren = select("author:ren_sample", "author/film", derived_from=["comfyui-stylebook"])
+    with pytest.raises(SelectionError, match="face/look"):
+        save(root, {**ren, "secondary_categories": ["face/look"]}, partial=True)  # of the other domain
+    save(root, ren, select("grape"), partial=True)
+    build(inputs, read_claims(inputs, root / "cache"), root / "data")
+
+    entries = load(root / "data").entries.values()
+    assert {entry["names"]["en"]["value"]: entry["domain"] for entry in entries} == {
+        "grape": "visual-basics", "Ren Sample": "visual-authors",
+    }

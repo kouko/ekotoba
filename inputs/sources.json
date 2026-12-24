@@ -51,6 +51,13 @@
       "derived_from": [],
       "separate_descriptions": true
     },
+    "comfyui-stylebook": {
+      "name": "comfyui-stylebook",
+      "url": "https://github.com/EnragedAntelope/comfyui-stylebook",
+      "licence": "MIT",
+      "version": "d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8",
+      "derived_from": []
+    },
     "danbooru-wiki": {
       "name": "Danbooru wiki, from danbooru-db",
       "url": "https://huggingface.co/datasets/JackBinary/danbooru-db",
@@ -64,12 +71,19 @@
       "licence": null,
       "version": "1",
       "derived_from": []
+    },
+    "ekotoba-research": {
+      "name": "ekotoba-research",
+      "url": null,
+      "licence": null,
+      "version": "1",
+      "derived_from": []
     }
   },
   "priority": {
     "names.zh": ["wikidata", "wangjue520", "amenorira"],
     "names.ja": ["wikidata", "boorutan", "tagdb-updater"],
-    "names.en": ["wikidata", "tagcomplete"],
+    "names.en": ["comfyui-stylebook", "wikidata", "tagcomplete"],
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia"],
