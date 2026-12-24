@@ -96,6 +96,7 @@ def test_json_reports_the_stored_text_that_matched(search):
         ("怀疑", "descriptions.zh", "半閉著眼、帶有不屑或懷疑的眼神。"),
         ("scornful eyes", "tag_aliases", "scornful_eyes"),
         ("眼窩", "traits.zh", "頭頂與肩膀明亮，眼窩落在陰影裡。"),
+        ("目元", "traits.ja", "頭頂と肩が明るく、目元に影が落ちる。"),
         ("shadowed eye", "traits.en", "Bright hair and shoulders, shadowed eye sockets."),
     ],
 )

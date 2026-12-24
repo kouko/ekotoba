@@ -30,9 +30,9 @@ search:
                                                 part of the dataset
 
 `results` holds the first 10 matches, or all with --all. `matched_field` is
-"names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases" or
-"descriptions.<language>" or "traits.<language>", the last being a text of the
-record, and `matched_text` is the text stored there, also
+"names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases",
+"descriptions.<language>" or, for a text of the record, "traits.<language>";
+<language> is "zh", "ja" or "en". `matched_text` is the text stored there, also
 when the query matched its Simplified form. It is "search_forms", with the form
 itself, when the stored text behind a form cannot be determined. A text that is
 "local_only" comes from the local wiki file, as in an entry of `show`; it is
@@ -43,9 +43,9 @@ Without --domain, authors are counted but not listed. The exit code is 0 when
 
 "verified_by" is "ai" (checked against sources by AI), "user" (corrected by the
 user) or null (unverified, or no record). It is null when the trait text of one
-language is unverified; otherwise it is that of the Chinese text or, without
-one, of the English text. It is independent of "confirmed", which covers the
-fields of the entry only.
+language is unverified; otherwise it is that of the first text there is, in the
+order Chinese, Japanese, English. It is independent of "confirmed", which covers
+the fields of the entry only.
 
 show:
 
@@ -624,11 +624,9 @@ def _record_text(record, dataset):
         if conditions is None:
             lines.append("必要條件：未整理")
         else:
-            # A list that is empty in one language only lacks a text; it does not say that there is no condition.
-            empty = NO_DATA if any(value["value"] for value in conditions.values()) else "無"
             for language in RECORD_LANGUAGES:
                 value = conditions[language]
-                lines.append(line(f"{LANGUAGE_NAMES[language]}必要條件", "、".join(value["value"]) or empty, value))
+                lines.append(line(f"{LANGUAGE_NAMES[language]}必要條件", "、".join(value["value"]) or "無", value))
         for author in record["authors"]:
             name = next(filter(None, author["names"].values()))
             lines.append(line("相關作者", f"{name}（{author['value']}）", author))

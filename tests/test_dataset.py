@@ -149,6 +149,7 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("storyboard/references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
         pytest.param("storyboard/references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
         pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
+        pytest.param(TERMS, '"ja": {', '"jp": {', id="traits-without-japanese-field"),
         pytest.param(TERMS, "ek-000104", "ek-000099", id="record-of-unknown-entry"),
         pytest.param(TERMS, "ek-000104", "ek-000101", id="second-record"),
         pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-author"),
@@ -177,6 +178,7 @@ def test_load_records():
     assert camera["families"]["value"] == ["photography", "film-tv"]
     assert camera["era"]["value"] == "analogue"
     assert camera["conditions"]["en"]["value"] == ["frontal on-camera flash"]
+    assert camera["traits"]["ja"]["value"] == "手前が明るく飛び、背景は暗く沈む。色は暖かい。"
     assert camera["traits"]["en"]["verified_by"] == "ai"
     assert camera["traits"]["en"]["references"][0] == {
         "title": "Invented page on disposable-camera (ja)",
@@ -202,6 +204,7 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000102", ["families", "value"], [], id="no-family"),
         pytest.param(STYLES, "ek-000102", ["traits", "en"], None, id="no-trait-text"),
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "value"], [" "], id="blank-condition"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "ja", "value"], [], id="conditions-empty-in-one-language"),
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
         pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
         pytest.param(TERMS, "ek-000104", ["traits", "en", "references"], [], id="ai-text-without-reference"),

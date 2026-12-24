@@ -88,8 +88,10 @@ CAMERA_RECORD = f"""\
 大類：攝影、影視{CHECKED}
 製作方式：類比{CHECKED}
 中文特徵：前景過亮、背景很暗，顏色偏暖。{CHECKED}
+日文特徵：手前が明るく飛び、背景は暗く沈む。色は暖かい。{CHECKED}
 英文特徵：Bright foreground, dark background, warm colours.{CHECKED}
 中文必要條件：機身正面閃光{CHECKED}
+日文必要條件：カメラ正面からのフラッシュ{CHECKED}
 英文必要條件：frontal on-camera flash{CHECKED}
 相關作者：（無資料）
 依據 1：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
@@ -118,6 +120,7 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
 大類：印刷與平面{judged}
 製作方式：數位{judged}
 中文特徵：（無資料）
+日文特徵：（無資料）
 英文特徵：Pink and cyan gradients with classical busts.［來源：comfyui-stylebook；未查證］
 必要條件：未整理
 相關作者：（無資料）
@@ -130,8 +133,9 @@ def test_user_correction_is_not_shown_as_checked_by_ai(run, dataset):  # noqa: F
 
     assert lines[1] == "製作方式：兩者皆可［來源：ekotoba-research；人工修正；依據 1、2］"
     assert lines[2] == "中文特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
-    assert lines[4:7] == [
+    assert lines[5:9] == [
         "中文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
+        "日文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "英文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         f"相關作者：新海誠（ek-000105）{CHECKED}",
     ]
@@ -154,10 +158,11 @@ def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
     ("changes", "mark", "verified_by"),
     [
         pytest.param({}, "已查證", "user", id="user-corrected-chinese"),
-        pytest.param({"en": None}, "未查證", None, id="one-language-unverified"),
+        pytest.param({"ja": None}, "未查證", None, id="japanese-unverified"),
+        pytest.param({"en": None}, "未查證", None, id="english-unverified"),
     ],
 )
-def test_one_mark_for_the_traits_in_both_languages(run, dataset, changes, mark, verified_by):  # noqa: F811
+def test_one_mark_for_the_traits_in_all_languages(run, dataset, changes, mark, verified_by):  # noqa: F811
     for language, verifier in changes.items():
         edit_record(dataset, STYLES, "ek-000103", ["traits", language, "verified_by"], verifier)
 

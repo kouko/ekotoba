@@ -50,15 +50,16 @@ entry and joined to it by "id". An entry has at most one. Records of the kind
 "authors" belong to entries of the domain "visual-authors", the others to
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
-    traits                        {"zh", "en"}: record value holding what is
+    traits                        {"zh", "ja", "en"}: record value holding what is
                                   visible, or null; one language at least
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
     era                           record value holding "analogue", "digital" or "both"
-    conditions                    null when not assessed, else {"zh", "en"}: record
-                                  value holding a list of texts, empty when the
-                                  style has no necessary condition
+    conditions                    null when not assessed, else {"zh", "ja", "en"}:
+                                  record value holding a list of texts, empty in
+                                  every language when the style has no necessary
+                                  condition, otherwise in none
     authors                       list of record values, each holding the id of an
                                   entry of "visual-authors"
 
@@ -83,7 +84,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
-RECORD_LANGUAGES = ("zh", "en")
+RECORD_LANGUAGES = ("zh", "ja", "en")
 AUTHOR_DOMAIN = "visual-authors"
 
 
@@ -302,6 +303,8 @@ def _check_record(record, kind, entries, families, sources):
     if record["conditions"] is not None:
         for language in RECORD_LANGUAGES:
             _check_record_value(record["conditions"][language], sources, kind=list)
+        filled = {bool(record["conditions"][language]["value"]) for language in RECORD_LANGUAGES}
+        _check(len(filled) == 1, f"{record_id} has conditions in some languages only")
     _check_content(record["authors"], list)
     for author in record["authors"]:
         _check_record_value(author, sources)
