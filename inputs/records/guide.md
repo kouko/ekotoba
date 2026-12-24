@@ -149,6 +149,9 @@ that says it, **at the same scope**:
   "richest", need a page that says exactly that.
 - A tutorial's advice does not show that a trait is common.
 - Language versions of one page may disagree. Then use neither.
+- Before you hand in a row, compare each statement with every page cited in it, for
+  contradiction as well as support. Regional and period details fail most often; the
+  text needs none if the general traits tell the style.
 - When a usable source contradicts a statement, name the disagreement or leave the
   statement out. A passage without a source of its own, such as one marked "citation
   needed", contradicts nothing and supports nothing.
