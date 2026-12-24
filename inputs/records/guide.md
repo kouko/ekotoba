@@ -669,7 +669,7 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 | 超 8 家庭電影 | Super 8 home movie | ek-009409 | `super8_home_movie` | F | a | en | N |  |
 | 16 釐米膠卷 | 16mm film | ek-009530 | - | F | a | en | N |  |
 | 漂白略過 | bleach bypass | ek-006544 | - | F P | b | ja | N | no zh name |
-| 昭和特攝 | Showa tokusatsu | ek-009561 | - | F | a | ja | N | the look, not the heroes; the key `tokusatsu_henshin_hero` is a subject |
+| 昭和特攝 | Showa tokusatsu | ek-009561 | - | F | a | ja | N | the look of the effects films; the key `tokusatsu_henshin_hero` is a subject, the suited hero, and has its own entry ek-009446 |
 | 邵氏武俠片 | Shaw Brothers wuxia film | ek-009559 | - | F | a | zh-HK | K |  |
 | 港片霓虹 | 1980s-90s Hong Kong neon cinema | ek-009533 | - | F | a | zh-HK | K |  |
 | 臺灣新電影 | Taiwan New Cinema | ek-009563 | - | F | a | zh-TW | K |  |
@@ -738,7 +738,7 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 | 動畫上色 | anime colouring | ek-003118 | - | D A | d | ja | N |  |
 | 數位厚塗 | digital thick-paint illustration | ek-004024 | - | D | d | ja | N | digital painting, not impasto (ek-006481) |
 | 美少女遊戲上色 | bishojo game CG colouring | ek-009537 | - | D T | d | ja | N | describe the colouring only |
-| 韓國網漫 | Korean webtoon | ek-007525 | `webtoon` | D | d | ko | K | **trial**; the key `manhwa_colour` is a near duplicate |
+| 韓國網漫 | Korean webtoon | ek-007525 | `webtoon` | D | d | ko | K | **trial**; the comic form read by scrolling, often simply drawn; the key `manhwa_colour` is one glossy, polished rendering within it and has its own entry ek-009172 |
 | 輕小說插畫 | light novel illustration | ek-009551 | - | D | d | ja | N |  |
 | 數位繪畫 | digital painting | ek-006563 | - | D | d | en | K |  |
 | 企業孟菲斯 | Corporate Memphis | ek-006560 | `corporate_memphis` | D G | d | en | K |  |
@@ -772,7 +772,7 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 | 臺灣手繪電影看板 | Taiwanese hand-painted film billboard | ek-009564 | - | G D | a | zh-TW | K |  |
 | 蒸汽波 | vaporwave | ek-006479 | `vaporwave` | G | d | en | K |  |
 | 扁平化設計 | flat design | ek-006573 | `vector_flat` | G | d | en | K |  |
-| Y2K 美學 | Y2K aesthetic | ek-006654 | - | G | d | en | K | the key `y2k_chrome` covers a part of it |
+| Y2K 美學 | Y2K aesthetic | ek-006654 | - | G | d | en | K | the whole design style; the key `y2k_chrome` is only its liquid-metal look and has its own entry ek-009511 |
 | 亞麻油氈版畫 | linocut | ek-006597 | `linocut` | G | a | de | K |  |
 | 彩色石印 | chromolithography | ek-008934 | `chromolithograph` | G | a | de | K |  |
 

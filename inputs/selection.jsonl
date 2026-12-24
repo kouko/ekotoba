@@ -8220,7 +8220,7 @@
 {"id": "ek-008918", "key": "style:casein_painting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008919", "key": "style:cassette_jcard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008920", "key": "style:cctv_still", "status": "selected", "reason": null, "core": false}
-{"id": "ek-008921", "key": "style:cel_shaded_3d", "status": "selected", "reason": null, "core": false}
+{"id": "ek-008921", "key": "style:cel_shaded_3d", "status": "retired", "reason": "與 ek-006552 是同一個概念", "core": false}
 {"id": "ek-008922", "key": "style:celadon_glaze", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008923", "key": "style:celtic_art", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008924", "key": "style:ceramic_glazing", "status": "selected", "reason": null, "core": false}
@@ -8311,7 +8311,7 @@
 {"id": "ek-009008", "key": "style:enameling_cloisonne", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009009", "key": "style:encaustic", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009010", "key": "style:engraved_glass", "status": "selected", "reason": null, "core": false}
-{"id": "ek-009011", "key": "style:etching_intaglio", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009011", "key": "style:etching_intaglio", "status": "retired", "reason": "與 ek-006569 是同一個概念", "core": false}
 {"id": "ek-009012", "key": "style:ethiopian_icon", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009013", "key": "style:european_album", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009014", "key": "style:evangelion", "status": "selected", "reason": null, "core": false}

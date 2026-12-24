@@ -104,12 +104,14 @@
 {"id": "ek-006549", "field": "synonyms", "language": "en", "by": "ai", "add": "Paramount lighting"}
 {"id": "ek-006551", "field": "names", "language": "ja", "by": "ai", "value": "月份牌"}
 {"id": "ek-006551", "field": "names", "language": "en", "by": "ai", "value": "calendar poster"}
+{"id": "ek-006552", "field": "synonyms", "language": "en", "by": "ai", "add": "cel-shaded 3D"}
 {"id": "ek-006558", "field": "synonyms", "language": "ja", "by": "ai", "add": "構成主義"}
 {"id": "ek-006562", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイアノタイプ"}
 {"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "氰版"}
 {"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍曬"}
 {"id": "ek-006563", "field": "names", "language": "zh", "by": "ai", "value": "數位繪畫"}
 {"id": "ek-006563", "field": "synonyms", "language": "zh", "by": "ai", "add": "數字繪畫"}
+{"id": "ek-006569", "field": "synonyms", "language": "en", "by": "ai", "add": "acid etching"}
 {"id": "ek-006572", "field": "names", "language": "en", "by": "ai", "value": "analog photography"}
 {"id": "ek-006572", "field": "synonyms", "language": "en", "by": "ai", "add": "chemical photography"}
 {"id": "ek-006572", "field": "synonyms", "language": "ja", "by": "ai", "add": "アナログ写真"}
@@ -671,8 +673,7 @@
 {"id": "ek-009539", "field": "names", "language": "zh", "by": "ai", "value": "剪紙動畫"}
 {"id": "ek-009539", "field": "synonyms", "language": "zh", "by": "ai", "add": "剪紙片"}
 {"id": "ek-009539", "field": "names", "language": "ja", "by": "ai", "value": "切り絵アニメ"}
-{"id": "ek-009539", "field": "names", "language": "en", "by": "ai", "value": "cutout animation"}
-{"id": "ek-009539", "field": "synonyms", "language": "en", "by": "ai", "add": "paper-cutting film"}
+{"id": "ek-009539", "field": "names", "language": "en", "by": "ai", "value": "paper-cutting film"}
 {"id": "ek-009540", "field": "names", "language": "zh", "by": "ai", "value": "宣傳畫"}
 {"id": "ek-009540", "field": "names", "language": "ja", "by": "ai", "value": "革命宣伝画"}
 {"id": "ek-009540", "field": "names", "language": "en", "by": "ai", "value": "Chinese propaganda poster"}

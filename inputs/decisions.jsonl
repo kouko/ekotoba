@@ -7887,7 +7887,6 @@
 {"key": "style:casein_painting", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:cassette_jcard", "domain": "visual-basics", "category": "composition", "subcategory": "composition/work-form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:cctv_still", "domain": "visual-basics", "category": "style", "subcategory": "style/look", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
-{"key": "style:cel_shaded_3d", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": ["style/look"], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:celadon_glaze", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:celtic_art", "domain": "visual-basics", "category": "style", "subcategory": "style/movement", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:ceramic_glazing", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
@@ -7978,7 +7977,6 @@
 {"key": "style:enameling_cloisonne", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:encaustic", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:engraved_glass", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
-{"key": "style:etching_intaglio", "domain": "visual-basics", "category": "style", "subcategory": "style/medium", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:ethiopian_icon", "domain": "visual-basics", "category": "style", "subcategory": "style/movement", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:european_album", "domain": "visual-basics", "category": "style", "subcategory": "style/movement", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "style:evangelion", "domain": "visual-basics", "category": "style", "subcategory": "style/look", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}

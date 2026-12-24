@@ -23,6 +23,7 @@ replace earlier ones. Where a note and the dataset differ, the dataset wins.
   `t` composition and lighting terms, `a` authors, `trial` the trial styles. Files with the same code belong together;
   a check covers the writing notes with its code. Batch a02 has no check notes.
 - `ek-` numbers are entry ids. Ids that start with `new:` or `style:` were working ids; the index gives the final ones.
+  An `ek-` number in the third column of the index was retired: it named the same concept as the final one.
   "none" means that the item was left out of the dataset and has no entry.
 - "Single page" means that only one of the cited pages makes the statement. "Search refused" means that the search did
   not run, so it is not the same as "not found".
@@ -68,11 +69,13 @@ An id in the notes without a row here is only mentioned there, mostly as a techn
 | ek-006546 | blue-green landscape |  | s07: [writing](writing/chinese-painting-comics-and-hong-kong-film-s07.md), [check](checks/chinese-painting-comics-and-hong-kong-film-s07.md) |
 | ek-006549 | butterfly lighting |  | t03: [writing](writing/depth-layers-and-portrait-lighting-t03.md), [check](checks/depth-layers-and-portrait-lighting-t03.md) |
 | ek-006551 | calendar poster |  | s08: [history](history/taiwan-film-puppetry-and-chinese-posters-s08.md), [writing](writing/taiwan-film-puppetry-and-chinese-posters-s08.md), [check](checks/taiwan-film-puppetry-and-chinese-posters-s08.md) |
+| ek-006552 | cel shading | ek-008921 | s02: [writing](writing/cel-and-digital-anime-and-nihonga-s02.md), [check](checks/cel-and-digital-anime-and-nihonga-s02.md) |
 | ek-006555 | clay animation |  | s16: [writing](writing/flash-clay-sand-and-rotoscoped-animation-s16.md), [check](checks/flash-clay-sand-and-rotoscoped-animation-s16.md) |
 | ek-006558 | constructivism |  | s13: [writing](writing/european-film-early-photography-and-art-deco-s13.md), [check](checks/european-film-early-photography-and-art-deco-s13.md) |
 | ek-006560 | corporate memphis |  | s17: [writing](writing/drawing-film-noir-and-small-gauge-film-s17.md), [check](checks/drawing-film-noir-and-small-gauge-film-s17.md) |
 | ek-006562 | cyanotype |  | s19: [writing](writing/photographic-film-and-print-processes-s19.md), [check](checks/photographic-film-and-print-processes-s19.md) |
 | ek-006563 | digital painting |  | s17: [writing](writing/drawing-film-noir-and-small-gauge-film-s17.md), [check](checks/drawing-film-noir-and-small-gauge-film-s17.md) |
+| ek-006569 | etching | ek-009011 | s10: [history](history/lithography-bauhaus-and-swiss-style-s10.md), [writing](writing/printmaking-bauhaus-and-swiss-style-s10.md), [check](checks/printmaking-bauhaus-and-swiss-style-s10.md) |
 | ek-006573 | flat design |  | s21: [writing](writing/comics-pop-art-and-graphic-design-s21.md), [check](checks/comics-pop-art-and-graphic-design-s21.md) |
 | ek-006578 | gekiga |  | d03: [history](history/gekiga-shojo-bishojo-and-light-novel-d03.md), [writing](writing/gekiga-shojo-bishojo-and-light-novel-d03.md), [check](checks/gekiga-shojo-bishojo-and-light-novel-d03.md); s03: [writing](writing/manga-anime-colouring-and-bleach-bypass-s03.md), [check](checks/manga-anime-colouring-and-bleach-bypass-s03.md) |
 | ek-006582 | gongbi |  | s06: [history](history/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [writing](writing/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [check](checks/chinese-animation-3d-game-looks-and-ink-painting-s06.md) |
@@ -117,7 +120,6 @@ An id in the notes without a row here is only mentioned there, mostly as a techn
 | ek-008873 | Bauhaus |  | s10: [history](history/lithography-bauhaus-and-swiss-style-s10.md), [writing](writing/printmaking-bauhaus-and-swiss-style-s10.md), [check](checks/printmaking-bauhaus-and-swiss-style-s10.md) |
 | ek-008905 | CalArts style |  | s15: [writing](writing/clay-render-synthwave-and-american-cartoons-s15.md), [check](checks/clay-render-synthwave-and-american-cartoons-s15.md) |
 | ek-008920 | CCTV footage |  | s18: [writing](writing/broadcast-digital-and-instant-image-looks-s18.md), [check](checks/broadcast-digital-and-instant-image-looks-s18.md) |
-| ek-008921 | Cel-Shaded 3D |  | s02: [writing](writing/cel-and-digital-anime-and-nihonga-s02.md), [check](checks/cel-and-digital-anime-and-nihonga-s02.md) |
 | ek-008926 | CGA graphics |  | s14: [history](history/voxel-art-s14.md), [writing](writing/pc-and-console-graphics-s14.md), [check](checks/pc-and-console-graphics-s14.md) |
 | ek-008934 | Chromolithograph | `style:chromolithograph` | s10: [history](history/lithography-bauhaus-and-swiss-style-s10.md), [writing](writing/printmaking-bauhaus-and-swiss-style-s10.md), [check](checks/printmaking-bauhaus-and-swiss-style-s10.md) |
 | ek-008941 | Classic Disney Animation |  | s15: [writing](writing/clay-render-synthwave-and-american-cartoons-s15.md), [check](checks/clay-render-synthwave-and-american-cartoons-s15.md) |
@@ -125,7 +127,6 @@ An id in the notes without a row here is only mentioned there, mostly as a techn
 | ek-008963 | Cross-Processed Film |  | s19: [writing](writing/photographic-film-and-print-processes-s19.md), [check](checks/photographic-film-and-print-processes-s19.md) |
 | ek-008969 | Daguerreotype |  | s13: [writing](writing/european-film-early-photography-and-art-deco-s13.md), [check](checks/european-film-early-photography-and-art-deco-s13.md) |
 | ek-008990 | Direct-on-Film Animation |  | s16: [writing](writing/flash-clay-sand-and-rotoscoped-animation-s16.md), [check](checks/flash-clay-sand-and-rotoscoped-animation-s16.md) |
-| ek-009011 | Etching / Intaglio |  | s10: [history](history/lithography-bauhaus-and-swiss-style-s10.md), [writing](writing/printmaking-bauhaus-and-swiss-style-s10.md), [check](checks/printmaking-bauhaus-and-swiss-style-s10.md) |
 | ek-009028 | film noir |  | s17: [writing](writing/drawing-film-noir-and-small-gauge-film-s17.md), [check](checks/drawing-film-noir-and-small-gauge-film-s17.md) |
 | ek-009035 | Flash Web Cartoon |  | s16: [writing](writing/flash-clay-sand-and-rotoscoped-animation-s16.md), [check](checks/flash-clay-sand-and-rotoscoped-animation-s16.md) |
 | ek-009047 | French New Wave |  | s13: [writing](writing/european-film-early-photography-and-art-deco-s13.md), [check](checks/european-film-early-photography-and-art-deco-s13.md) |
@@ -178,7 +179,7 @@ An id in the notes without a row here is only mentioned there, mostly as a techn
 | ek-009536 | are-bure-boke | `new:are-bure-boke-provoke` | s04: [writing](writing/japanese-photography-tokusatsu-and-home-video-s04.md), [check](checks/japanese-photography-tokusatsu-and-home-video-s04.md) |
 | ek-009537 | CG painting | `new:bishojo-game-cg-colouring` | s03: [writing](writing/manga-anime-colouring-and-bleach-bypass-s03.md), [check](checks/manga-anime-colouring-and-bleach-bypass-s03.md) |
 | ek-009538 | chinese 3d animation guoman | `new:chinese-3d-animation-guoman` | s06: [history](history/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [writing](writing/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [check](checks/chinese-animation-3d-game-looks-and-ink-painting-s06.md) |
-| ek-009539 | cutout animation | `new:chinese-paper-cut-animation` | s06: [history](history/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [writing](writing/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [check](checks/chinese-animation-3d-game-looks-and-ink-painting-s06.md) |
+| ek-009539 | paper-cutting film | `new:chinese-paper-cut-animation` | s06: [history](history/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [writing](writing/chinese-animation-3d-game-looks-and-ink-painting-s06.md), [check](checks/chinese-animation-3d-game-looks-and-ink-painting-s06.md) |
 | ek-009540 | Chinese propaganda poster | `new:chinese-propaganda-poster` | s08: [history](history/taiwan-film-puppetry-and-chinese-posters-s08.md), [writing](writing/taiwan-film-puppetry-and-chinese-posters-s08.md), [check](checks/taiwan-film-puppetry-and-chinese-posters-s08.md) |
 | ek-009541 | clean digital cinema | `new:clean-digital-cinema` | s18: [writing](writing/broadcast-digital-and-instant-image-looks-s18.md), [check](checks/broadcast-digital-and-instant-image-looks-s18.md) |
 | ek-009542 | color negative film | `new:colour-negative-film` | s19: [writing](writing/photographic-film-and-print-processes-s19.md), [check](checks/photographic-film-and-print-processes-s19.md) |

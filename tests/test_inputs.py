@@ -13,7 +13,7 @@ import pytest
 
 from ekotoba.cli import main
 from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
-from pipeline.build import BuildError, build
+from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
@@ -674,6 +674,21 @@ def test_every_stylebook_style_is_decided(built):
 
     assert len(ids) == len(set(ids)) == 809
     assert set(ids) <= load(built[1]).entries.keys()
+
+
+def test_one_meaning_is_one_style_entry(built):
+    names = {}
+    for entry in built[0].entries:
+        if entry["category"]["value"] == "style" and entry["id"] > LAST_ID_BEFORE_RECORDS and entry["names"]["en"]:
+            names.setdefault(normalise(entry["names"]["en"]["value"]), []).append(entry["id"])
+    # Shown names only: two processes may share a synonym, as heat imaging and raised print do "thermography".
+    assert {name: ids for name, ids in names.items() if len(ids) > 1} == {}
+
+    guide = (INPUTS / "records" / "guide.md").read_text(encoding="utf-8")
+    paired = {f"style:{key}": entry_id for entry_id, key in re.findall(r"\| (ek-\d{6}) \| `(\w+)` \|", guide)}
+    decided = {key: row.get("id") for key, row in stylebook_decisions("style").items()}
+    assert len(paired) > 90
+    assert {key: (entry_id, decided[key]) for key, entry_id in paired.items() if decided[key] != entry_id} == {}
 
 
 def test_omitted_style_has_a_reason():

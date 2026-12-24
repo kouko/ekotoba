@@ -9919,12 +9919,11 @@
 {"id": "ek-009538", "field": "names", "language": "zh", "hash": "325a19fa3ae58cd413a2e434d0616b20a6d360592cd062fd420c35b60a6bd4bb", "confirmed_by": "ai"}
 {"id": "ek-009538", "field": "subcategory", "language": null, "hash": "4beafed0eaf473c35b22f73b74970c5c74daab88cba93544bfbb0627633b4a77", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "category", "language": null, "hash": "84f63f0520e90548557d27bd1c7f89f5425f9de1a22f568c88a3abe15dea8c24", "confirmed_by": "ai"}
-{"id": "ek-009539", "field": "names", "language": "en", "hash": "8bd50e021402925e1501bf9cdcbdd41432a34e5c7f4ee693fbf7b8f0ef4c732c", "confirmed_by": "ai"}
+{"id": "ek-009539", "field": "names", "language": "en", "hash": "2c8df9648e2668fb4887c3fb0a0d0b04fcae857085ceb2cd5a6ca02fd6deb1a8", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "names", "language": "ja", "hash": "c61fd6a02038722620e0572036a85e93fb4f5852b70ce46acb558ab4b92598ba", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "names", "language": "zh", "hash": "0ed9ef4b54a68ea1d4847df631a088ff4a62a0ad1a9f55cc901200dc3bc206ea", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "secondary_categories", "language": null, "hash": "4beafed0eaf473c35b22f73b74970c5c74daab88cba93544bfbb0627633b4a77", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "subcategory", "language": null, "hash": "36f3d5f2101a0d0171e9622662bd9ba8b2ef63b64de49e3c71bb108d256d72be", "confirmed_by": "ai"}
-{"id": "ek-009539", "field": "synonyms", "language": "en", "hash": "2c8df9648e2668fb4887c3fb0a0d0b04fcae857085ceb2cd5a6ca02fd6deb1a8", "confirmed_by": "ai"}
 {"id": "ek-009539", "field": "synonyms", "language": "zh", "hash": "853559437fddf152fdc7b361a108a8abb471eff6091d4cea4e423eaddba67563", "confirmed_by": "ai"}
 {"id": "ek-009540", "field": "category", "language": null, "hash": "84f63f0520e90548557d27bd1c7f89f5425f9de1a22f568c88a3abe15dea8c24", "confirmed_by": "ai"}
 {"id": "ek-009540", "field": "names", "language": "en", "hash": "1a9a133f4322f04afa9b344aa54046ad5c1bf56691555e70d0e08d66e476f7f9", "confirmed_by": "ai"}

@@ -1318,7 +1318,7 @@
 {"key": "style:casein_painting", "id": "ek-008918", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cassette_jcard", "id": "ek-008919", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cctv_still", "id": "ek-008920", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"]}
-{"key": "style:cel_shaded_3d", "id": "ek-008921", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:cel_shaded_3d", "id": "ek-006552", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:celadon_glaze", "id": "ek-008922", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:celtic_art", "id": "ek-008923", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006581"]}
 {"key": "style:ceramic_glazing", "id": "ek-008924", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1425,7 +1425,7 @@
 {"key": "style:enameling_cloisonne", "id": "ek-009008", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:encaustic", "id": "ek-009009", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:engraved_glass", "id": "ek-009010", "families": ["photography"], "conditions": {"zh": ["深色背景"], "ja": ["暗い背景"], "en": ["dark background"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:etching_intaglio", "id": "ek-009011", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:etching_intaglio", "id": "ek-006569", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:ethiopian_icon", "id": "ek-009012", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006641", "ek-006473", "ek-008766"]}
 {"key": "style:european_album", "id": "ek-009013", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006467"]}
 {"key": "style:evangelion", "id": "ek-009014", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
