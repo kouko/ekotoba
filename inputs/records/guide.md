@@ -63,6 +63,9 @@ as layout; it is necessary only if a single picture loses the look without it.
 Name typical but unnecessary light, framing or layout in the evidence file, not in
 a row.
 
+How panels, balloons and borders are placed is layout. How they are drawn, such as
+thin lines or none, is a trait.
+
 Leaving things undrawn, such as water shown by bare paper, is a way of drawing
 space. Where the blank area lies in the picture is layout.
 
@@ -154,7 +157,9 @@ In the evidence file, mark every statement that rests on a single page with
 language that uses it for this very item: for the look, not only for the device, the
 company or a whole game. A name that only Wikipedia gives needs a second page. For
 Chinese prefer a page from Taiwan. If sources name only the device or the process,
-use that; never invent a name for the style.
+use that; never invent a name for the style. A page that may be written by AI, or a
+promotional post under an invented persona, supports no name. A missing Chinese or
+Japanese name is allowed: leave it out and say what you searched.
 
 **The original name** (`original_name`) is the item's name in its own language, when
 that is not Chinese, Japanese or English, such as Korean or French. It helps to find
@@ -216,6 +221,8 @@ another page.
 - A web tool may return a digest instead of the page. Ask it for the exact wording of
   the passage, and distrust a digest that repeats your question. Prefer pages that
   open without refusal, because the checker must open them too.
+- The web tool may fail on a PDF. Then download it with `curl` to a literal path in a
+  new empty folder and read it with `pdftotext`.
 - If a command guard blocks a command, use the web tool instead. Do not reword the
   command until it passes.
 
