@@ -82,6 +82,12 @@ TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
     "author:makoto_shinkai": ("author/animation", None),
     "author:qi_baishi": ("author/fine-art", None),
 }
+REFUTED = {  # tag or term -> language -> the names of something else that the sources gave it
+    "lens_flare": {"zh": {"漏光"}},  # light leak
+    "blue_hour": {"zh": {"魔幻時刻"}},  # magic hour, of which the blue hour is one part
+    "blueprint_(medium)": {"ja": {"図面"}, "en": {"pellet print (positive)"}},  # any drawing; another process
+    "backlighting": {"zh": {"輪廓光"}},  # rim light
+}
 
 
 def categories():
@@ -381,3 +387,38 @@ def test_style_without_conditions_has_an_empty_checked_list(built):
     assert {language: (texts["value"], texts["verified_by"]) for language, texts in conditions.items()} == {
         "zh": ([], "ai"), "ja": ([], "ai"), "en": ([], "ai"),
     }
+
+
+def words(entry, language):
+    values = [entry["names"][language], *entry["synonyms"][language]]
+    return {value["value"] for value in values if value}
+
+
+def test_supported_synonym_finds_its_word(built, capsys):
+    code = main(["search", "藍調時刻"], root=built[1])
+
+    lines = capsys.readouterr().out.splitlines()
+    assert code == 0
+    assert [line.split("\t")[:2] for line in lines] == [["ek-006545", "藍色時刻"]]
+
+
+def test_refuted_synonym_is_gone(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+
+    for key, languages in REFUTED.items():
+        for language, refuted in languages.items():
+            assert not words(entries[ids[key]], language) & refuted, key
+
+
+def test_no_kept_synonym_contains_a_refuted_one(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    evidence = stored("records/synonym-evidence")
+    supported = {(row["id"], row["language"], row["value"]) for row in evidence if row["verdict"] == "supported"}
+    refuted = [row for row in evidence if row["verdict"] == "refuted"]
+
+    assert len(refuted) >= 5
+    for row in refuted:
+        entry_id, language = row["id"], row["language"]
+        containing = {word for word in words(entries[entry_id], language) if normalise(row["value"]) in normalise(word)}
+        assert {word for word in containing if (entry_id, language, word) not in supported} == set(), row["value"]

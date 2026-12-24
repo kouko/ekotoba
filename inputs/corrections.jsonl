@@ -18,7 +18,9 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
+{"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
@@ -44,6 +46,13 @@
 {"id": "ek-006472", "field": "synonyms", "language": "zh", "by": "ai", "add": "錄像帶偽影"}
 {"id": "ek-006473", "field": "names", "language": "ja", "by": "ai", "value": "太いアウトライン"}
 {"id": "ek-006479", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽波"}
+{"id": "ek-006488", "field": "synonyms", "language": "en", "by": "ai", "remove": "pellet print (positive)"}
+{"id": "ek-006488", "field": "synonyms", "language": "ja", "by": "ai", "remove": "図面"}
+{"id": "ek-006489", "field": "names", "language": "ja", "by": "ai", "value": "ゴールデンアワー"}
+{"id": "ek-006489", "field": "names", "language": "zh", "by": "ai", "value": "黃金時刻"}
+{"id": "ek-006489", "field": "synonyms", "language": "ja", "by": "ai", "add": "マジックアワー"}
+{"id": "ek-006489", "field": "synonyms", "language": "zh", "by": "ai", "add": "魔術光"}
+{"id": "ek-006489", "field": "synonyms", "language": "zh", "by": "ai", "add": "黃金時段"}
 {"id": "ek-006493", "field": "names", "language": "zh", "by": "ai", "value": "色階斷層"}
 {"id": "ek-006495", "field": "names", "language": "ja", "by": "ai", "value": "ネガ"}
 {"id": "ek-006501", "field": "names", "language": "en", "by": "ai", "value": "papercutting"}
@@ -62,9 +71,16 @@
 {"id": "ek-006519", "field": "synonyms", "language": "en", "by": "ai", "add": "stipple patterning"}
 {"id": "ek-006535", "field": "names", "language": "zh", "by": "ai", "value": "向量圖形"}
 {"id": "ek-006535", "field": "synonyms", "language": "zh", "by": "ai", "add": "矢量圖形"}
+{"id": "ek-006545", "field": "names", "language": "zh", "by": "ai", "value": "藍色時刻"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "華燈初上"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍調時刻"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "remove": "魔幻時刻"}
 {"id": "ek-006549", "field": "names", "language": "en", "by": "ai", "value": "butterfly lighting"}
 {"id": "ek-006549", "field": "names", "language": "ja", "by": "ai", "value": "バタフライライティング"}
 {"id": "ek-006549", "field": "names", "language": "zh", "by": "ai", "value": "蝴蝶光"}
+{"id": "ek-006562", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイアノタイプ"}
+{"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "氰版"}
+{"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍曬"}
 {"id": "ek-006563", "field": "names", "language": "zh", "by": "ai", "value": "數位繪畫"}
 {"id": "ek-006563", "field": "synonyms", "language": "zh", "by": "ai", "add": "數字繪畫"}
 {"id": "ek-006572", "field": "names", "language": "en", "by": "ai", "value": "analog photography"}
