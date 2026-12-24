@@ -1210,10 +1210,10 @@
 {"key": "author:zhang_yimou", "id": "ek-008735", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "author:zinaida_serebriakova", "id": "ek-008736", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "author:zurbaran", "id": "ek-008737", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:16bit_pixel", "id": "ek-008827", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001269", "ek-007528"]}
+{"key": "style:16bit_pixel", "id": "ek-008827", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001269", "ek-007528"]}
 {"key": "style:35mm_slide_mount", "id": "ek-008828", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:3d_matte_painting", "id": "ek-008829", "families": ["3d-games", "film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:8bit_pixel", "id": "ek-008830", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-005458", "ek-001269", "ek-007528"]}
+{"key": "style:8bit_pixel", "id": "ek-008830", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001269", "ek-001395", "ek-007528"]}
 {"key": "style:aboriginal_dot_painting", "id": "ek-008831", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-004754", "ek-008754"]}
 {"key": "style:abstract_expressionism", "id": "ek-006537", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002838", "ek-008756", "ek-008767"]}
 {"key": "style:academic_art", "id": "ek-008832", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006579", "ek-008819"]}
@@ -1249,7 +1249,7 @@
 {"key": "style:arnhem_land_bark_painting", "id": "ek-008857", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006450", "ek-008792", "ek-009529"]}
 {"key": "style:art_brut", "id": "ek-008858", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:art_deco", "id": "ek-006508", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:art_nouveau", "id": "ek-005348", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:art_nouveau", "id": "ek-005348", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006599"]}
 {"key": "style:arte_povera", "id": "ek-008859", "families": ["drawing-painting", "photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008862"]}
 {"key": "style:arts_and_crafts", "id": "ek-008860", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008774"]}
 {"key": "style:ascii_art", "id": "ek-006487", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1302,7 +1302,7 @@
 {"key": "style:byzantine", "id": "ek-008902", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006641", "ek-006581"]}
 {"key": "style:c_print", "id": "ek-008903", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cabinet_card", "id": "ek-008904", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:calarts_tv_cartoon", "id": "ek-008905", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-009525"]}
+{"key": "style:calarts_tv_cartoon", "id": "ek-008905", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:calligraphy_hand_lettering", "id": "ek-008906", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:calotype_talbotype", "id": "ek-008907", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:calvin_hobbes_watterson", "id": "ek-008908", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006647", "ek-001533", "ek-008743", "ek-008823"]}
@@ -1317,13 +1317,13 @@
 {"key": "style:carved_wood_figure", "id": "ek-008917", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:casein_painting", "id": "ek-008918", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cassette_jcard", "id": "ek-008919", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:cctv_still", "id": "ek-008920", "families": ["photography", "film-tv"], "conditions": {"zh": ["高處俯拍的廣角視點"], "ja": ["高所から見下ろす広角視点"], "en": ["high-mounted wide-angle view"]}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:cctv_still", "id": "ek-008920", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"]}
 {"key": "style:cel_shaded_3d", "id": "ek-008921", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:celadon_glaze", "id": "ek-008922", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:celtic_art", "id": "ek-008923", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006581"]}
 {"key": "style:ceramic_glazing", "id": "ek-008924", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cereal_box", "id": "ek-008925", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:cga_graphics", "id": "ek-008926", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-005458", "ek-001269"]}
+{"key": "style:cga_graphics", "id": "ek-008926", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001395"]}
 {"key": "style:chainsaw_man", "id": "ek-008927", "families": ["animation", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008817"]}
 {"key": "style:chalkboard_drawing", "id": "ek-008928", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:charcoal", "id": "ek-006514", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1333,16 +1333,16 @@
 {"key": "style:chibi_super_deformed", "id": "ek-008931", "families": ["drawing-painting", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006552", "ek-008748"]}
 {"key": "style:childrens_book", "id": "ek-008932", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:childs_crayon_drawing", "id": "ek-008933", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:chromolithograph", "id": "ek-008934", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:chromolithograph", "id": "ek-008934", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006519", "ek-006599"]}
 {"key": "style:chronophotography", "id": "ek-008935", "families": ["photography"], "conditions": {"zh": ["移動主體的連續重疊影像"], "ja": ["動く被写体の連続する重なった像"], "en": ["successive overlapping images of a moving subject"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cibachrome", "id": "ek-008936", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cigarette_card", "id": "ek-008937", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cinematic", "id": "ek-008938", "families": ["photography", "film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
 {"key": "style:circuit_board_sculpture", "id": "ek-008939", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:clamp_ornate", "id": "ek-008940", "families": ["drawing-painting", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:classic_disney_animation", "id": "ek-008941", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006491", "ek-008745", "ek-008746", "ek-008794"]}
-{"key": "style:clay_render", "id": "ek-008942", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:claymation", "id": "ek-006555", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:classic_disney_animation", "id": "ek-008941", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008745", "ek-008794"]}
+{"key": "style:clay_render", "id": "ek-008942", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365", "ek-008845"]}
+{"key": "style:claymation", "id": "ek-006555", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006524", "ek-009401"]}
 {"key": "style:cliche_verre", "id": "ek-008943", "families": ["photography", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cloisonnism", "id": "ek-008944", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-002115"]}
 {"key": "style:cloth_simulation", "id": "ek-008945", "families": ["3d-games"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1356,27 +1356,27 @@
 {"key": "style:commemorative_medal", "id": "ek-008952", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:concept_art", "id": "ek-002638", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:concert_ticket_stub", "id": "ek-008953", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:constructivism", "id": "ek-006558", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006613"]}
+{"key": "style:constructivism", "id": "ek-006558", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006613"]}
 {"key": "style:contact_sheet", "id": "ek-008954", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:continuous_single_line", "id": "ek-008955", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cooking_manga", "id": "ek-008956", "families": ["animation", "drawing-painting"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:coquille_board", "id": "ek-008957", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cordel_woodcut", "id": "ek-008958", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006652"]}
-{"key": "style:corporate_memphis", "id": "ek-006560", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006535"]}
+{"key": "style:corporate_memphis", "id": "ek-006560", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002115", "ek-006535"]}
 {"key": "style:courtroom_sketch", "id": "ek-008959", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cowboy_bebop", "id": "ek-008960", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008767"]}
 {"key": "style:crewelwork", "id": "ek-008961", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:crochet", "id": "ek-008962", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:cross_processed", "id": "ek-008963", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:cross_processed", "id": "ek-008963", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001559"]}
 {"key": "style:cross_stitch", "id": "ek-008964", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:crosshatching", "id": "ek-006450", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:cuban_silkscreen_poster", "id": "ek-008965", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008946", "ek-006626"]}
-{"key": "style:cubism", "id": "ek-006505", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:cyanotype", "id": "ek-006562", "families": ["print-graphic", "photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:cubism", "id": "ek-006505", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009253"]}
+{"key": "style:cyanotype", "id": "ek-006562", "families": ["photography", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009161"]}
 {"key": "style:cyberpunk_anime", "id": "ek-008966", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001113", "ek-003114"]}
 {"key": "style:cymatics", "id": "ek-008967", "families": ["photography"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:dada", "id": "ek-008968", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006613", "ek-008811"]}
-{"key": "style:daguerreotype", "id": "ek-008969", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:daguerreotype", "id": "ek-008969", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006586"]}
 {"key": "style:daguerreotype_case", "id": "ek-008970", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:damascus_steel", "id": "ek-008971", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:dark_fantasy_manga", "id": "ek-008972", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006450"]}
@@ -1398,7 +1398,7 @@
 {"key": "style:digital_oil_painting", "id": "ek-008987", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:digital_photomontage", "id": "ek-008988", "families": ["photography", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:diner_menu", "id": "ek-008989", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:direct_on_film_animation", "id": "ek-008990", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:direct_on_film_animation", "id": "ek-008990", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008777"]}
 {"key": "style:displacement_mapping", "id": "ek-008991", "families": ["3d-games"], "conditions": {"zh": ["側向掠射光"], "ja": ["斜めからの光"], "en": ["raking light"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:disposable_camera", "id": "ek-007522", "families": ["photography"], "conditions": {"zh": ["近距離的正面閃光"], "ja": ["近距離からの正面フラッシュ"], "en": ["frontal flash at close range"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:divisionism", "id": "ek-008992", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006380", "ek-008742"]}
@@ -1444,7 +1444,7 @@
 {"key": "style:figure_drawing", "id": "ek-009025", "families": ["drawing-painting"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:fileteado_porteno", "id": "ek-009026", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-008776", "ek-008783"]}
 {"key": "style:film_negative_strip", "id": "ek-009027", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:film_noir", "id": "ek-009028", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
+{"key": "style:film_noir", "id": "ek-009028", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:film_one_sheet", "id": "ek-009029", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:film_soup", "id": "ek-009030", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:film_strip_frame", "id": "ek-009031", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1452,7 +1452,7 @@
 {"key": "style:fine_art_nude", "id": "ek-009033", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:finger_painting", "id": "ek-009034", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:fisheye_lens", "id": "ek-002849", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:flash_web_cartoon", "id": "ek-009035", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006473", "ek-006535", "ek-008773"]}
+{"key": "style:flash_web_cartoon", "id": "ek-009035", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006535", "ek-008751"]}
 {"key": "style:flexography_package", "id": "ek-009036", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:floppy_disk_label", "id": "ek-009037", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:flow_field", "id": "ek-009038", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1464,11 +1464,11 @@
 {"key": "style:fractal_art_mandelbrot", "id": "ek-009044", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:fraktur_blackletter", "id": "ek-009045", "families": ["print-graphic"], "conditions": {"zh": ["畫面含文字"], "ja": ["文字を含む画面"], "en": ["lettering in the image"]}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-009147"]}
 {"key": "style:french_bd_noir", "id": "ek-009046", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006480"]}
-{"key": "style:french_new_wave", "id": "ek-009047", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559", "ek-008788"]}
+{"key": "style:french_new_wave", "id": "ek-009047", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008788"]}
 {"key": "style:fresco", "id": "ek-006575", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:frottage_grattage", "id": "ek-009048", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:fruit_crate_label", "id": "ek-009049", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:frutiger_aero", "id": "ek-006466", "families": ["3d-games", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006509"]}
+{"key": "style:frutiger_aero", "id": "ek-006466", "families": ["3d-games", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365", "ek-006580"]}
 {"key": "style:fumetti", "id": "ek-009050", "families": ["photography", "print-graphic"], "conditions": {"zh": ["漫畫分格與對話框"], "ja": ["漫画のコマ割りと吹き出し"], "en": ["comic panels with speech balloons"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:funko_pop", "id": "ek-009051", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:furniture_design_render", "omitted": "限定家具題材，畫面風格與產品設計渲染相同。"}
@@ -1476,11 +1476,11 @@
 {"key": "style:gag_cartoon", "id": "ek-009052", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gaspar_noe", "id": "ek-009053", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
 {"key": "style:gaussian_splat", "id": "ek-009054", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:gekiga_mature", "id": "ek-006578", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006450", "ek-008786"]}
-{"key": "style:gelatin_silver", "id": "ek-009055", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:gekiga_mature", "id": "ek-006578", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:gelatin_silver", "id": "ek-009055", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006572"]}
 {"key": "style:generative_ai_image", "id": "ek-009056", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:genga_sketch", "id": "ek-009057", "families": ["animation", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:german_expressionism", "id": "ek-009058", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008801"]}
+{"key": "style:german_expressionism", "id": "ek-009058", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008801"]}
 {"key": "style:gesture_drawing", "id": "ek-009059", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:ghibli_studio", "id": "ek-009060", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001533", "ek-008777"]}
 {"key": "style:ghost_in_the_shell", "id": "ek-009061", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1494,21 +1494,21 @@
 {"key": "style:goldsmithing_filigree", "id": "ek-009068", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:goldwork_embroidery", "id": "ek-009069", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gond_art", "id": "ek-009070", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-004754", "ek-006473", "ek-008804"]}
-{"key": "style:gongbi", "id": "ek-006582", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006647", "ek-008761", "ek-008792", "ek-008785"]}
+{"key": "style:gongbi", "id": "ek-006582", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006647", "ek-008761", "ek-008785"]}
 {"key": "style:googie", "id": "ek-009071", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gothic_aristocrat", "id": "ek-009072", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gouache", "id": "ek-006491", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:graphic_novel", "id": "ek-009073", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:graphite", "id": "ek-001876", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:graphite", "id": "ek-001876", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002347", "ek-006450"]}
 {"key": "style:gravure_rotogravure", "id": "ek-009074", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:greek_black_figure", "id": "ek-009075", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001378", "ek-008818", "ek-008784"]}
-{"key": "style:grindhouse", "id": "ek-009076", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559", "ek-008759"]}
+{"key": "style:grindhouse", "id": "ek-009076", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008759"]}
 {"key": "style:grisaille", "id": "ek-006584", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gum_bichromate", "id": "ek-009077", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:gutai", "id": "ek-009078", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002838", "ek-006481", "ek-008756", "ek-008800"]}
 {"key": "style:gyotaku", "id": "ek-009079", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:hand_tinted_trick_film", "id": "ek-009080", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:handheld_dot_matrix", "id": "ek-009081", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-000670", "ek-001269", "ek-007528"]}
+{"key": "style:handheld_dot_matrix", "id": "ek-009081", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001269", "ek-001395", "ek-007528"]}
 {"key": "style:handheld_shaky_cam", "id": "ek-009082", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:hard_edge_painting", "id": "ek-009083", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008781", "ek-008799"]}
 {"key": "style:harem_romcom", "id": "ek-009084", "families": ["animation", "drawing-painting"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1520,7 +1520,7 @@
 {"key": "style:high_speed", "id": "ek-009090", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:historical_fantasy_anime", "id": "ek-009091", "families": ["animation"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:hitchcockian", "id": "ek-009092", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:hollywood_glamour_portrait", "id": "ek-009093", "families": ["photography"], "conditions": {"zh": ["高位正面主光（蝴蝶光）", "輪廓光", "深色背景"], "ja": ["高い正面からのキーライト（バタフライ光）", "リムライト", "暗い背景"], "en": ["high frontal butterfly key light", "rim light", "dark background"]}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001421", "ek-008806"]}
+{"key": "style:hollywood_glamour_portrait", "id": "ek-009093", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001421", "ek-008806"]}
 {"key": "style:hologram_projection", "id": "ek-005511", "families": ["3d-games", "film-tv"], "conditions": {"zh": ["深色環境"], "ja": ["暗い環境"], "en": ["dark surroundings"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:holographic_sticker", "id": "ek-009094", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:hooked_rug", "id": "ek-009095", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1533,7 +1533,7 @@
 {"key": "style:illuminated_manuscript", "id": "ek-006590", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006641", "ek-002115", "ek-006581", "ek-002864"]}
 {"key": "style:image_transfer", "id": "ek-009102", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:impasto", "id": "ek-006481", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:impressionism", "id": "ek-006471", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006474", "ek-008742", "ek-009289"]}
+{"key": "style:impressionism", "id": "ek-006471", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006474", "ek-008742", "ek-009289"]}
 {"key": "style:independent_comic", "id": "ek-009103", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:industrial_design_sketch", "id": "ek-009104", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:inflatable_sculpture", "id": "ek-009105", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1547,7 +1547,7 @@
 {"key": "style:islamic_geometric", "id": "ek-009112", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008761"]}
 {"key": "style:isometric_pixel", "id": "ek-009113", "families": ["3d-games"], "conditions": {"zh": ["等角投影"], "ja": ["アイソメトリック投影"], "en": ["isometric projection"]}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001269"]}
 {"key": "style:isotype", "id": "ek-009114", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-001378"]}
-{"key": "style:italian_neorealism", "id": "ek-009115", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
+{"key": "style:italian_neorealism", "id": "ek-009115", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:iznik_ceramic", "id": "ek-009116", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:jasperware_relief", "id": "ek-009117", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:jewelry_design_board", "id": "ek-009118", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1584,23 +1584,23 @@
 {"key": "style:lens_flare", "id": "ek-000774", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:lenticular_print", "id": "ek-009146", "families": ["print-graphic", "photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:letterpress", "id": "ek-009147", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:lianhuanhua", "id": "ek-006595", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002347", "ek-008743", "ek-008823"]}
+{"key": "style:lianhuanhua", "id": "ek-006595", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001802"]}
 {"key": "style:light_box_transparency", "id": "ek-009148", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:light_painting", "id": "ek-009149", "families": ["photography"], "conditions": {"zh": ["黑暗環境"], "ja": ["暗い環境"], "en": ["dark environment"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:ligne_claire", "id": "ek-006451", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-009525"]}
+{"key": "style:ligne_claire", "id": "ek-006451", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-000670", "ek-002115", "ek-009525"]}
 {"key": "style:liminal_space", "id": "ek-009150", "families": ["photography"], "conditions": {"zh": ["空無一人的過渡空間", "一點透視的對稱構圖"], "ja": ["無人の通過空間", "一点透視の対称構図"], "en": ["deserted transitional space", "symmetrical one-point perspective"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:line_art", "id": "ek-001802", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:linen_postcard", "id": "ek-009151", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:linocut", "id": "ek-006597", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:linocut", "id": "ek-006597", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009152"]}
 {"key": "style:linocut_reduction", "id": "ek-009152", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:liquid_light_show", "id": "ek-009153", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:lith_print", "id": "ek-009154", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:litho_crayon_tusche", "omitted": "與石版畫項目是同一種畫面風格，保留較概括的一項。"}
 {"key": "style:lithograph_stone_print", "id": "ek-006599", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:lomography", "id": "ek-009155", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
+{"key": "style:lomography", "id": "ek-009155", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006457", "ek-008963"]}
 {"key": "style:long_exposure", "id": "ek-006600", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:looney_tunes", "id": "ek-009156", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-007527", "ek-001533", "ek-008745", "ek-008746", "ek-008748", "ek-001969", "ek-008824"]}
-{"key": "style:low_poly", "id": "ek-006460", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:low_poly", "id": "ek-006460", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"]}
 {"key": "style:lubok_print", "id": "ek-009157", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-006652", "ek-008775"]}
 {"key": "style:luggage_label", "id": "ek-009158", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:lumen_print", "id": "ek-009159", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1639,12 +1639,12 @@
 {"key": "style:millefiori", "id": "ek-009191", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:mimeograph", "id": "ek-009192", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:mingei", "id": "ek-009193", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008780", "ek-008779"]}
-{"key": "style:minhwa", "id": "ek-009194", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-002115", "ek-008792"]}
+{"key": "style:minhwa", "id": "ek-009194", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:miniature_forced_perspective", "id": "ek-009195", "families": ["film-tv"], "conditions": {"zh": ["低角度拍攝"], "ja": ["ローアングル撮影"], "en": ["low camera angle"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:minimalism", "id": "ek-006470", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:mixed_media_canvas", "id": "ek-009196", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:model_kit_sprue", "id": "ek-009197", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:modern_digital_anime", "id": "ek-009198", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-009467", "ek-008753"]}
+{"key": "style:modern_digital_anime", "id": "ek-009198", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008752", "ek-008753"]}
 {"key": "style:mola_applique", "id": "ek-009199", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:mongol_zurag", "id": "ek-009200", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006491", "ek-008761"]}
 {"key": "style:monotype_print", "id": "ek-009201", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1668,12 +1668,12 @@
 {"key": "style:netsuke_carving", "id": "ek-009216", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:neural_style_transfer", "id": "ek-009217", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:newspaper_comic", "id": "ek-009218", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:newspaper_halftone", "id": "ek-009219", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:nianhua_new_year_print", "id": "ek-006608", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:newspaper_halftone", "id": "ek-009219", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001642"]}
+{"key": "style:nianhua_new_year_print", "id": "ek-006608", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006651"]}
 {"key": "style:niello_inlay", "id": "ek-009220", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:night", "id": "ek-009221", "families": ["photography"], "conditions": {"zh": ["夜間環境", "人工光源"], "ja": ["夜の環境", "人工光源"], "en": ["night setting", "artificial light sources"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:nihonga", "id": "ek-006411", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006647", "ek-000670", "ek-006581", "ek-008769", "ek-008792", "ek-008815"]}
-{"key": "style:nineties_cel_anime", "id": "ek-009222", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006552", "ek-001559", "ek-006491", "ek-000670", "ek-008946", "ek-008745", "ek-008746"]}
+{"key": "style:nihonga", "id": "ek-006411", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-000670", "ek-006581", "ek-008769", "ek-008792", "ek-008815"]}
+{"key": "style:nineties_cel_anime", "id": "ek-009222", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-000670", "ek-008745", "ek-008746"]}
 {"key": "style:noir_comic", "id": "ek-009223", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-000759", "ek-008823"]}
 {"key": "style:nolan_imax", "id": "ek-009224", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:normal_pass", "id": "ek-009225", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1681,7 +1681,7 @@
 {"key": "style:northwest_coast_formline", "id": "ek-009227", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115"]}
 {"key": "style:npr_render", "id": "ek-009228", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:offset_lithography", "id": "ek-009229", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:oil_painting", "id": "ek-006380", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:oil_painting", "id": "ek-006380", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006481", "ek-006579", "ek-006649", "ek-009526"]}
 {"key": "style:oil_pastel", "id": "ek-009230", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:oil_print_bromoil", "id": "ek-009231", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:old_map_parchment", "id": "ek-009232", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1700,7 +1700,7 @@
 {"key": "style:packaging_label_design_mockup", "id": "ek-009244", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pad_printing", "id": "ek-009245", "families": ["print-graphic"], "conditions": {"zh": ["印在立體商品表面"], "ja": ["立体的な製品表面への印刷"], "en": ["print on a three-dimensional product surface"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:paint_by_number", "id": "ek-009246", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:paint_on_glass_animation", "id": "ek-009247", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:paint_on_glass_animation", "id": "ek-009247", "families": ["animation", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006380", "ek-009034"]}
 {"key": "style:pakistani_truck_art", "id": "ek-009248", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-009006", "ek-008777", "ek-008793"]}
 {"key": "style:palekh_lacquer_miniature", "id": "ek-009249", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008789", "ek-006641", "ek-008771"]}
 {"key": "style:paleolithic_cave_painting", "id": "ek-006527", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-006514", "ek-008741", "ek-008792"]}
@@ -1714,18 +1714,18 @@
 {"key": "style:particle_hair_fur", "id": "ek-009255", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:particle_system_render", "id": "ek-009256", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:passport_stamp_page", "id": "ek-009257", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:pastel_drawing", "id": "ek-006459", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:pastel_drawing", "id": "ek-006459", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002347"]}
 {"key": "style:patent_drawing", "id": "ek-009258", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:patinated_bronze", "id": "ek-009259", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pattachitra", "id": "ek-009260", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-000670", "ek-008792"]}
 {"key": "style:pavement_chalk_3d", "id": "ek-009261", "families": ["drawing-painting"], "conditions": {"zh": ["地面", "形成立體錯視的視角"], "ja": ["地面", "立体に見える視点"], "en": ["ground surface", "viewpoint that completes the illusion"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:pc98_pixel_art", "id": "ek-009262", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-005458", "ek-001269", "ek-008748"]}
+{"key": "style:pc98_pixel_art", "id": "ek-009262", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001269", "ek-001395", "ek-005458"]}
 {"key": "style:peanuts_schulz", "id": "ek-009263", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-002864"]}
 {"key": "style:pen_and_wash", "id": "ek-009264", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:penny_dreadful", "id": "ek-009265", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:perler_bead_art", "id": "ek-009266", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:persian_carpet_knotting", "id": "ek-009267", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:persian_miniature", "id": "ek-009268", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006581", "ek-008771", "ek-008792"]}
+{"key": "style:persian_miniature", "id": "ek-009268", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002115", "ek-008792"]}
 {"key": "style:petrykivka", "id": "ek-009269", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008762", "ek-008816"]}
 {"key": "style:photo_booth_strip", "id": "ek-009270", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:photobashing", "id": "ek-009271", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1736,7 +1736,7 @@
 {"key": "style:photogravure", "id": "ek-009276", "families": ["print-graphic", "photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:photomicrography", "id": "ek-009277", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:photomontage", "id": "ek-006613", "families": ["photography", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:photoreal_3d", "id": "ek-009278", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001365", "ek-001113", "ek-009322"]}
+{"key": "style:photoreal_3d", "id": "ek-009278", "families": ["3d-games", "film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365", "ek-009322"]}
 {"key": "style:photorealism", "id": "ek-006187", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006380", "ek-008819"]}
 {"key": "style:pichwai", "id": "ek-009279", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006581", "ek-000994"]}
 {"key": "style:pietra_dura", "id": "ek-009280", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1744,7 +1744,7 @@
 {"key": "style:pinhole", "id": "ek-009282", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pinscreen_animation", "id": "ek-009283", "families": ["animation"], "conditions": {"zh": ["側面斜射光"], "ja": ["斜めからのサイドライト"], "en": ["raking side light"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pinstriping", "id": "ek-009284", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:pixar_3d_animation", "id": "ek-009285", "families": ["animation", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001365", "ek-006486"]}
+{"key": "style:pixar_3d_animation", "id": "ek-009285", "families": ["animation", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365", "ek-006486"]}
 {"key": "style:pixel_art", "id": "ek-001269", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:plains_ledger_art", "id": "ek-009286", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002637", "ek-002864"]}
 {"key": "style:platinum_palladium", "id": "ek-009287", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1755,14 +1755,14 @@
 {"key": "style:pochoir", "id": "ek-009292", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pocket_watch", "id": "ek-002629", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:point_cloud", "id": "ek-009293", "families": ["3d-games"], "conditions": {"zh": ["黑色背景"], "ja": ["黒い背景"], "en": ["black background"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:pointillism", "id": "ek-006516", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:pointillism", "id": "ek-006516", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008742"]}
 {"key": "style:polaroid", "id": "ek-006593", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:polaroid_transfer_emulsion_lift", "id": "ek-009294", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:polish_school_poster", "id": "ek-009295", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-009253", "ek-006491"]}
 {"key": "style:political_cartoon", "id": "ek-009296", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:polymer_clay_sculpting", "id": "ek-009297", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pompeian_wall_painting", "id": "ek-009298", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006485", "ek-008767", "ek-008792"]}
-{"key": "style:pop_art", "id": "ek-006517", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-007526", "ek-002115", "ek-006626"]}
+{"key": "style:pop_art", "id": "ek-006517", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006626", "ek-007526"]}
 {"key": "style:pop_surrealism", "id": "ek-009299", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006380"]}
 {"key": "style:pop_up_book_spread", "id": "ek-009300", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:porcelain_figurine", "id": "ek-009301", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1775,11 +1775,11 @@
 {"key": "style:pre_columbian_codex", "id": "ek-009306", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-002115", "ek-008792"]}
 {"key": "style:precisionism", "id": "ek-009307", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:preraphaelite", "id": "ek-006615", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006579"]}
-{"key": "style:prerendered_cgi_1990s", "id": "ek-009308", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001365", "ek-005458", "ek-009322"]}
+{"key": "style:prerendered_cgi_1990s", "id": "ek-009308", "families": ["3d-games", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365"]}
 {"key": "style:press_flash", "id": "ek-009309", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:product_design_render", "id": "ek-009310", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:ps1_realtime", "id": "ek-007523", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:psychedelic_poster", "id": "ek-009311", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008776", "ek-006626"]}
+{"key": "style:ps1_realtime", "id": "ek-007523", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006460"]}
+{"key": "style:psychedelic_poster", "id": "ek-009311", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008776"]}
 {"key": "style:psychological_thriller_anime", "id": "ek-009312", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:pulp_comic", "id": "ek-009313", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:punk_collage", "id": "ek-009314", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-009253", "ek-009509", "ek-009321", "ek-000759"]}
@@ -1803,19 +1803,19 @@
 {"key": "style:reverse_glass", "id": "ek-009331", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:rigid_body_dynamics", "id": "ek-009332", "families": ["3d-games"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:rinpa_painting", "id": "ek-006621", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006581", "ek-006640", "ek-008792"]}
-{"key": "style:risograph", "id": "ek-009333", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:risograph", "id": "ek-009333", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001642", "ek-008764"]}
 {"key": "style:rococo", "id": "ek-006622", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:romance_comics", "id": "ek-009334", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-007526", "ek-008743", "ek-008758"]}
 {"key": "style:romanesque_fresco", "id": "ek-009335", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006575", "ek-006473"]}
 {"key": "style:romanticism", "id": "ek-006623", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:rosemaling", "id": "ek-009336", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006474", "ek-006579", "ek-009526"]}
-{"key": "style:rotoscoping", "id": "ek-009337", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:rotoscoping", "id": "ek-009337", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-000670"]}
 {"key": "style:royal_icing", "id": "ek-009338", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:rubber_hose_animation", "id": "ek-006534", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008746", "ek-001559", "ek-006473", "ek-008745", "ek-009525"]}
+{"key": "style:rubber_hose_animation", "id": "ek-006534", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008824"]}
 {"key": "style:rubber_stamp", "id": "ek-009339", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:sakuga_impact", "id": "ek-009340", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:salt_print", "id": "ek-009341", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:sand_animation", "id": "ek-009342", "families": ["animation"], "conditions": {"zh": ["下方透光"], "ja": ["下からの透過光"], "en": ["light from below"]}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:sand_animation", "id": "ek-009342", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009401"]}
 {"key": "style:sand_painting", "id": "ek-009343", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:sand_sculpture", "id": "ek-009344", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:sanguine_red_chalk", "id": "ek-009345", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1839,16 +1839,16 @@
 {"key": "style:sgraffito_pottery", "id": "ek-009361", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:shadow_box_frame", "id": "ek-009362", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:shan_shui", "id": "ek-009363", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006448", "ek-006564", "ek-006480", "ek-006642"]}
-{"key": "style:shanghai_calendar_poster", "id": "ek-006551", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006509", "ek-001533", "ek-006647", "ek-008813"]}
+{"key": "style:shanghai_calendar_poster", "id": "ek-006551", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001533", "ek-008813", "ek-008934", "ek-009229"]}
 {"key": "style:sheet_music_cover", "id": "ek-009364", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:shin_hanga", "id": "ek-006629", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006547", "ek-000670", "ek-006651"]}
+{"key": "style:shin_hanga", "id": "ek-006629", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006651", "ek-008778"]}
 {"key": "style:shou_sugi_ban", "id": "ek-009365", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:shoujo_takeuchi", "id": "ek-009366", "families": ["drawing-painting", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:showa_retro_anime", "id": "ek-009367", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006509", "ek-006552", "ek-008745", "ek-008746", "ek-008786", "ek-008808"]}
+{"key": "style:showa_retro_anime", "id": "ek-009367", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006509", "ek-008745", "ek-008746", "ek-008791", "ek-008817"]}
 {"key": "style:sideshow_banner", "id": "ek-009368", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:sign_painting", "id": "ek-009369", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:silent_film", "id": "ek-009370", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008760", "ek-008759", "ek-008797"]}
-{"key": "style:silhouette_cutout_animation", "id": "ek-009371", "families": ["animation"], "conditions": {"zh": ["背光"], "ja": ["逆光"], "en": ["backlight"]}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:silent_film", "id": "ek-009370", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008760", "ek-008797"]}
+{"key": "style:silhouette_cutout_animation", "id": "ek-009371", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001378", "ek-008751", "ek-009401"]}
 {"key": "style:silk_painting", "id": "ek-009372", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:silkscreen_serigraphy", "id": "ek-006626", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:silver_age", "id": "ek-009373", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-007526", "ek-001642", "ek-006473", "ek-002115"]}
@@ -1857,7 +1857,7 @@
 {"key": "style:sirkian_melodrama", "id": "ek-009376", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:slice_of_life_moe", "id": "ek-009377", "families": ["animation", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:slit_scan", "id": "ek-009378", "families": ["photography", "film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:smartphone_computational", "id": "ek-009379", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008782", "ek-008796", "ek-008798"]}
+{"key": "style:smartphone_computational", "id": "ek-009379", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008782", "ek-008796", "ek-008798"]}
 {"key": "style:sneaker_trainer_design", "id": "ek-000521", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:snorricam", "id": "ek-009380", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:snow_globe", "id": "ek-009381", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1873,7 +1873,7 @@
 {"key": "style:south_park", "id": "ek-009388", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008751"]}
 {"key": "style:soviet_montage", "id": "ek-009389", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:spaghetti_western", "id": "ek-009390", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001559"]}
-{"key": "style:spider_verse", "id": "ek-009391", "families": ["animation", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001365", "ek-006450", "ek-001642", "ek-000670", "ek-008946", "ek-008786"]}
+{"key": "style:spider_verse", "id": "ek-009391", "families": ["animation", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-000670", "ek-001365", "ek-001642", "ek-008786", "ek-008946"]}
 {"key": "style:spike_lee", "id": "ek-009392", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:spirograph_drawing", "id": "ek-009393", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:split_geode", "id": "ek-009394", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1894,17 +1894,17 @@
 {"key": "style:studio_packshot", "id": "ek-009406", "families": ["photography"], "conditions": {"zh": ["純白無縫背景"], "ja": ["白のシームレス背景"], "en": ["seamless white background"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:stumpwork_embroidery", "id": "ek-009407", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:subsurface_scattering", "id": "ek-006486", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:sumi_e_ink_painting", "id": "ek-006480", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:sumi_e_ink_painting", "id": "ek-006480", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006455", "ek-006548", "ek-006635"]}
 {"key": "style:sunday_funnies", "id": "ek-009408", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:super8_home_movie", "id": "ek-009409", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:super8_home_movie", "id": "ek-009409", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001559"]}
 {"key": "style:superflat", "id": "ek-006636", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-004754", "ek-002115"]}
 {"key": "style:suprematism", "id": "ek-009410", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008781"]}
-{"key": "style:surrealism", "id": "ek-006637", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:surrealism", "id": "ek-006637", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009017", "ek-009048", "ek-009253"]}
 {"key": "style:suzani_embroidery", "id": "ek-009411", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:swiss_style", "id": "ek-009412", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001421"]}
+{"key": "style:swiss_style", "id": "ek-009412", "families": ["print-graphic"], "conditions": {"zh": ["以網格編排的版面"], "ja": ["グリッドに基づく版面構成"], "en": ["layout organised on a grid"]}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001421"]}
 {"key": "style:symbolism", "id": "ek-006638", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:synchromism", "id": "ek-009413", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:synthwave", "id": "ek-006526", "families": ["3d-games", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001365", "ek-009497"]}
+{"key": "style:synthwave", "id": "ek-006526", "families": ["3d-games", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008747", "ek-009497"]}
 {"key": "style:tachisme", "id": "ek-009414", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002838", "ek-008756", "ek-008767"]}
 {"key": "style:talavera_ceramic", "id": "ek-009415", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:tang_sancai", "id": "ek-009416", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -1939,7 +1939,7 @@
 {"key": "style:tilt_shift", "id": "ek-006645", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:tin_litho_toy", "id": "ek-009441", "families": ["print-graphic", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:tingatinga", "id": "ek-009442", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006473", "ek-009006", "ek-002115"]}
-{"key": "style:tintype_ferrotype", "id": "ek-009443", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:tintype_ferrotype", "id": "ek-009443", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-009490"]}
 {"key": "style:tiny_planet_360", "id": "ek-009444", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:toile_de_jouy", "id": "ek-009445", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006568", "ek-006450"]}
 {"key": "style:tokusatsu_henshin_hero", "id": "ek-009446", "families": ["film-tv"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1956,16 +1956,16 @@
 {"key": "style:typographic_collage", "id": "ek-009456", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:underground_comix", "id": "ek-009457", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008776", "ek-009509"]}
 {"key": "style:underwater", "id": "ek-009458", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:upa_limited_animation", "id": "ek-009459", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008791"]}
+{"key": "style:upa_limited_animation", "id": "ek-009459", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002115", "ek-008791"]}
 {"key": "style:urasawa_monster", "id": "ek-009460", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001802", "ek-008821"]}
 {"key": "style:urban_sketching", "id": "ek-009461", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002864", "ek-001533"]}
 {"key": "style:uv_texture_layout", "id": "ek-009462", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:vagabond_inoue", "id": "ek-009463", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006450", "ek-006480", "ek-008767"]}
 {"key": "style:value_study", "id": "ek-009464", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:vanitas", "id": "ek-009465", "families": ["drawing-painting", "photography"], "conditions": null, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006579", "ek-006380"]}
-{"key": "style:vaporwave", "id": "ek-006479", "families": ["print-graphic", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006461", "ek-001113", "ek-008986", "ek-003114"]}
+{"key": "style:vaporwave", "id": "ek-006479", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-001365", "ek-003114", "ek-008773"]}
 {"key": "style:vector_arcade_display", "id": "ek-009466", "families": ["3d-games"], "conditions": {"zh": ["純黑背景"], "ja": ["黒一色の背景"], "en": ["pure black background"]}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006535", "ek-009497"]}
-{"key": "style:vector_flat", "id": "ek-006573", "families": ["print-graphic", "3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-006535"]}
+{"key": "style:vector_flat", "id": "ek-006573", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-002115"]}
 {"key": "style:vector_line_art", "id": "ek-009467", "families": ["drawing-painting", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:verdaccio", "id": "ek-009468", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:vhs_box_cover", "id": "ek-009469", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
@@ -1984,14 +1984,14 @@
 {"key": "style:warli", "id": "ek-009482", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008812"]}
 {"key": "style:washi_chiyogami", "id": "ek-009483", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:watch_horology_face", "id": "ek-009484", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:watercolor", "id": "ek-001533", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:watercolor", "id": "ek-001533", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006647"]}
 {"key": "style:wax_seal_on_letter", "id": "ek-009485", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:wayang_kulit", "id": "ek-009486", "families": ["drawing-painting"], "conditions": {"zh": ["背光"], "ja": ["逆光"], "en": ["backlight"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:webcam_frame", "id": "ek-009487", "families": ["film-tv", "photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006591", "ek-008750"]}
+{"key": "style:webcam_frame", "id": "ek-009487", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"]}
 {"key": "style:webcomic_infinite_canvas", "id": "ek-009488", "families": null, "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:webtoon", "id": "ek-007525", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:wes_anderson", "id": "ek-009489", "families": ["film-tv"], "conditions": {"zh": ["置中對稱構圖"], "ja": ["中央配置の左右対称構図"], "en": ["centred symmetrical composition"]}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:wet_plate", "id": "ek-009490", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
+{"key": "style:wet_plate", "id": "ek-009490", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008846", "ek-009443"]}
 {"key": "style:whip_pan", "id": "ek-009491", "families": ["film-tv"], "conditions": null, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:wiener_werkstatte", "id": "ek-009492", "families": ["print-graphic", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:wildlife_photography", "id": "ek-009493", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
@@ -2007,13 +2007,13 @@
 {"key": "style:woven_label_damask", "id": "ek-009503", "families": ["print-graphic"], "conditions": {"zh": ["織標版型"], "ja": ["織りネームの形"], "en": ["woven label format"]}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:woven_tapestry", "id": "ek-009504", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:wpa_poster", "id": "ek-009505", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-002115", "ek-008946", "ek-006626"]}
-{"key": "style:wuxia_manhua", "id": "ek-009506", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006480", "ek-008743", "ek-001969"]}
+{"key": "style:wuxia_manhua", "id": "ek-009506", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006480"]}
 {"key": "style:wuxia_wire_fu", "id": "ek-009507", "families": ["film-tv"], "conditions": {"zh": ["凌空飛躍的人物"], "ja": ["宙を舞う人物"], "en": ["figures airborne"]}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001753", "ek-009524"]}
 {"key": "style:wycinanki_papercut", "id": "ek-009508", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:xerox_art", "id": "ek-009509", "families": ["print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:xray_radiograph", "id": "ek-009510", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:y2k_chrome", "id": "ek-009511", "families": ["3d-games", "print-graphic"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-008739", "ek-008747", "ek-008773"]}
-{"key": "style:y2k_digicam", "id": "ek-009512", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-006591", "ek-008798"]}
+{"key": "style:y2k_digicam", "id": "ek-009512", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006591"]}
 {"key": "style:yaoi_bl_style", "id": "ek-009513", "families": ["drawing-painting", "animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:yarn_bombing", "id": "ek-009514", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:yba", "id": "ek-009515", "families": ["photography", "drawing-painting"], "conditions": null, "derived_from": ["comfyui-stylebook"]}

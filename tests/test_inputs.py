@@ -82,6 +82,14 @@ TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
     "author:makoto_shinkai": ("author/animation", None),
     "author:qi_baishi": ("author/fine-art", None),
 }
+ERAS = {  # family -> one common style made without a computer and one made with it, where the family has both
+    "photography": ("style:daguerreotype", "style:y2k_digicam"),
+    "film-tv": ("style:film_noir", "style:webcam_frame"),
+    "animation": ("clay_animation", "style:pixar_3d_animation"),
+    "drawing-painting": ("impressionism", "digital_painting"),
+    "print-graphic": ("etching", "flat_design"),
+    "3d-games": (None, "style:voxel"),
+}
 DUPLICATE_AUTHOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
@@ -394,6 +402,83 @@ def test_style_without_conditions_has_an_empty_checked_list(built):
     assert {language: (texts["value"], texts["verified_by"]) for language, texts in conditions.items()} == {
         "zh": ([], "ai"), "ja": ([], "ai"), "en": ([], "ai"),
     }
+
+
+@pytest.fixture(scope="module")
+def common_styles(built):
+    """The records of the common styles by the key of their entry."""
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    return {keys[record["id"]]: record for record in load(built[1]).records.values() if record.get("common")}
+
+
+def test_every_family_has_common_styles_of_both_eras(common_styles):
+    families = {key: record["families"]["value"] for key, record in common_styles.items()}
+    counts = {family: sum(family in listed for listed in families.values()) for family in ERAS}
+
+    assert {family: count for family, count in counts.items() if count < 15} == {}
+    for family, examples in ERAS.items():
+        assert [key for key in examples if key and family not in families.get(key, [])] == [], family
+
+
+def test_common_styles_are_verified(built, common_styles):
+    assert 140 <= len(common_styles) <= 160
+    assert built[0].unverified_required == []
+    for key, record in common_styles.items():
+        for field in ("visual_traits", "historical_background", "conditions"):
+            verified = {language: value["verified_by"] for language, value in record[field].items()}
+            assert verified.keys() == {"zh", "ja", "en"} and None not in verified.values(), (key, field)
+        assert record["families"]["verified_by"], key
+
+
+def test_techniques_of_common_styles_are_verified(common_styles):
+    linked = {key: record["techniques"] for key, record in common_styles.items() if record["techniques"]}
+
+    assert len(linked) > 100
+    assert [key for key, links in linked.items() if not all(link["verified_by"] for link in links)] == []
+
+
+def without_background(research, checks):
+    research[:] = [row for row in research if row["field"] != "historical_background"]
+
+
+def with_one_language(research, checks):
+    [text] = [row for row in research if (row["field"], row["language"]) == ("visual_traits", "ja")]
+    [check] = [row for row in checks if (row["field"], row["language"]) == ("visual_traits", "ja")]
+    check["independent"] = [page["url"] for page in text["references"] if page["language"] == "ja"]
+
+
+def without_condition_check(research, checks):
+    assert [row["value"] for row in research if row["field"] == "conditions"] == [[], [], []]
+    checks[:] = [row for row in checks if (row["field"], row["language"]) != ("conditions", "en")]
+
+
+def with_unsupported_techniques(research, checks):
+    for check in checks:
+        if check["field"] == "techniques":
+            check.update(result="unsupported", reason="no page names it")
+
+
+@pytest.mark.parametrize(("key", "change", "named"), [
+    ("style:bauhaus", without_background, [("historical_background", language) for language in ("zh", "ja", "en")]),
+    ("style:y2k_digicam", with_one_language, [("visual_traits", "ja")]),
+    ("style:bauhaus", without_condition_check, [("conditions", "en")]),
+    ("clay_animation", with_unsupported_techniques, [("techniques", None)]),
+])
+def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    [style] = [row["id"] for row in stored("selection") if row["key"] == key]
+    paths = [inputs / "records" / f"{name}.jsonl" for name in ("research", "checks")]
+    everything = [read_rows(path) for path in paths]
+    of_style = [[row for row in rows if row["id"] == style] for rows in everything]
+    change(*of_style)
+    for path, rows, changed in zip(paths, everything, of_style):
+        write_rows(path, *[row for row in rows if row["id"] != style], *changed)
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
+    assert found == [(style, *place) for place in named]
+    assert not out.exists()
 
 
 def words(entry, language):

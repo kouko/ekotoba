@@ -21,13 +21,27 @@
 {"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
+{"id": "ek-001533", "field": "names", "language": "en", "by": "ai", "value": "watercolour"}
+{"id": "ek-001533", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolor"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
+{"id": "ek-001876", "field": "names", "language": "ja", "by": "ai", "value": "鉛筆デッサン"}
+{"id": "ek-001876", "field": "names", "language": "en", "by": "ai", "value": "graphite drawing"}
+{"id": "ek-001876", "field": "synonyms", "language": "en", "by": "ai", "add": "graphite"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
+{"id": "ek-002435", "field": "names", "language": "zh", "by": "ai", "value": "2000 年代日本數位上色動畫"}
+{"id": "ek-002435", "field": "synonyms", "language": "zh", "by": "ai", "add": "2000年代風格"}
+{"id": "ek-002435", "field": "names", "language": "ja", "by": "ai", "value": "2000年代の日本のデジタル彩色アニメ"}
+{"id": "ek-002709", "field": "names", "language": "zh", "by": "ai", "value": "80 年代日本賽璐珞動畫"}
+{"id": "ek-002709", "field": "synonyms", "language": "zh", "by": "ai", "add": "80年代畫風"}
+{"id": "ek-002709", "field": "names", "language": "ja", "by": "ai", "value": "1980年代の日本のセルアニメ"}
+{"id": "ek-002709", "field": "synonyms", "language": "ja", "by": "ai", "add": "1980年代"}
 {"id": "ek-002864", "field": "names", "language": "zh", "by": "ai", "value": "鋼筆畫"}
 {"id": "ek-002864", "field": "synonyms", "language": "zh", "by": "ai", "add": "鋼筆繪製"}
+{"id": "ek-003118", "field": "synonyms", "language": "en", "by": "ai", "add": "anime-style coloring"}
 {"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
@@ -36,6 +50,7 @@
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
 {"id": "ek-005147", "field": "synonyms", "language": "zh", "by": "ai", "add": "蒸汽朋克"}
 {"id": "ek-006411", "field": "names", "language": "zh", "by": "ai", "value": "日本畫"}
+{"id": "ek-006411", "field": "names", "language": "en", "by": "ai", "value": "nihonga"}
 {"id": "ek-006448", "field": "names", "language": "ja", "by": "ai", "value": "書道"}
 {"id": "ek-006454", "field": "names", "language": "ja", "by": "ai", "value": "イリデッセンス"}
 {"id": "ek-006454", "field": "names", "language": "zh", "by": "ai", "value": "彩虹光澤"}
@@ -69,8 +84,11 @@
 {"id": "ek-006517", "field": "synonyms", "language": "zh", "by": "ai", "add": "波普藝術"}
 {"id": "ek-006519", "field": "names", "language": "en", "by": "ai", "value": "stippling"}
 {"id": "ek-006519", "field": "synonyms", "language": "en", "by": "ai", "add": "stipple patterning"}
+{"id": "ek-006534", "field": "synonyms", "language": "zh", "by": "ai", "add": "橡膠軟管動畫"}
 {"id": "ek-006535", "field": "names", "language": "zh", "by": "ai", "value": "向量圖形"}
 {"id": "ek-006535", "field": "synonyms", "language": "zh", "by": "ai", "add": "矢量圖形"}
+{"id": "ek-006544", "field": "synonyms", "language": "ja", "by": "ai", "add": "ブリーチバイパス"}
+{"id": "ek-006544", "field": "names", "language": "en", "by": "ai", "value": "bleach bypass"}
 {"id": "ek-006545", "field": "names", "language": "zh", "by": "ai", "value": "藍色時刻"}
 {"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "華燈初上"}
 {"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍調時刻"}
@@ -78,6 +96,9 @@
 {"id": "ek-006549", "field": "names", "language": "en", "by": "ai", "value": "butterfly lighting"}
 {"id": "ek-006549", "field": "names", "language": "ja", "by": "ai", "value": "バタフライライティング"}
 {"id": "ek-006549", "field": "names", "language": "zh", "by": "ai", "value": "蝴蝶光"}
+{"id": "ek-006551", "field": "names", "language": "ja", "by": "ai", "value": "月份牌"}
+{"id": "ek-006551", "field": "names", "language": "en", "by": "ai", "value": "calendar poster"}
+{"id": "ek-006558", "field": "synonyms", "language": "ja", "by": "ai", "add": "構成主義"}
 {"id": "ek-006562", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイアノタイプ"}
 {"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "氰版"}
 {"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍曬"}
@@ -99,8 +120,16 @@
 {"id": "ek-006589", "field": "names", "language": "en", "by": "ai", "value": "holographic foil"}
 {"id": "ek-006589", "field": "names", "language": "ja", "by": "ai", "value": "ホログラム箔"}
 {"id": "ek-006589", "field": "names", "language": "zh", "by": "ai", "value": "雷射箔"}
+{"id": "ek-006592", "field": "names", "language": "zh", "by": "ai", "value": "紅外線攝影"}
+{"id": "ek-006592", "field": "synonyms", "language": "zh", "by": "ai", "add": "紅外攝影"}
+{"id": "ek-006593", "field": "names", "language": "zh", "by": "ai", "value": "拍立得"}
+{"id": "ek-006593", "field": "synonyms", "language": "zh", "by": "ai", "add": "即時成像底片"}
+{"id": "ek-006593", "field": "synonyms", "language": "ja", "by": "ai", "add": "インスタント写真"}
 {"id": "ek-006597", "field": "names", "language": "en", "by": "ai", "value": "linocut"}
 {"id": "ek-006597", "field": "synonyms", "language": "en", "by": "ai", "add": "linocut technique"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "油氈版版畫"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "橡膠版畫"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "膠版畫"}
 {"id": "ek-006598", "field": "names", "language": "en", "by": "ai", "value": "literati painting"}
 {"id": "ek-006598", "field": "names", "language": "ja", "by": "ai", "value": "文人画"}
 {"id": "ek-006598", "field": "names", "language": "zh", "by": "ai", "value": "文人畫"}
@@ -134,6 +163,8 @@
 {"id": "ek-006649", "field": "names", "language": "zh", "by": "ai", "value": "溼畫法"}
 {"id": "ek-006652", "field": "names", "language": "en", "by": "ai", "value": "woodcut"}
 {"id": "ek-006652", "field": "synonyms", "language": "en", "by": "ai", "add": "woodcut process"}
+{"id": "ek-006654", "field": "names", "language": "en", "by": "ai", "value": "Y2K aesthetic"}
+{"id": "ek-006654", "field": "synonyms", "language": "en", "by": "ai", "add": "Y2K"}
 {"id": "ek-006667", "field": "names", "language": "ja", "by": "ai", "value": "ペニス"}
 {"id": "ek-006682", "field": "names", "language": "ja", "by": "ai", "value": "海苔修正"}
 {"id": "ek-006892", "field": "names", "language": "zh", "by": "ai", "value": "X光透視"}
@@ -329,6 +360,8 @@
 {"id": "ek-008782", "field": "names", "language": "en", "by": "ai", "value": "HDR tone mapping"}
 {"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "HDR effect"}
 {"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "tone-mapped HDR"}
+{"id": "ek-008782", "field": "names", "language": "zh", "by": "ai", "value": "色調對應"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "tone mapping"}
 {"id": "ek-008783", "field": "names", "language": "en", "by": "ai", "value": "highlight lines"}
 {"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "fine highlight strokes"}
 {"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "painted highlight strokes"}
@@ -459,11 +492,99 @@
 {"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut print"}
 {"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut printmaking"}
 {"id": "ek-008828", "field": "names", "language": "ja", "by": "ai", "value": "スライド"}
+{"id": "ek-008873", "field": "names", "language": "zh", "by": "ai", "value": "包浩斯"}
+{"id": "ek-008873", "field": "synonyms", "language": "zh", "by": "ai", "add": "包豪斯"}
+{"id": "ek-008905", "field": "names", "language": "en", "by": "ai", "value": "CalArts style"}
+{"id": "ek-008905", "field": "synonyms", "language": "en", "by": "ai", "add": "thin-line animation"}
+{"id": "ek-008905", "field": "synonyms", "language": "en", "by": "ai", "add": "CalArts TV Cartoon"}
+{"id": "ek-008920", "field": "names", "language": "zh", "by": "ai", "value": "監視器畫面"}
+{"id": "ek-008920", "field": "names", "language": "ja", "by": "ai", "value": "防犯カメラの映像"}
+{"id": "ek-008920", "field": "names", "language": "en", "by": "ai", "value": "CCTV footage"}
+{"id": "ek-008920", "field": "synonyms", "language": "en", "by": "ai", "add": "CCTV Still"}
+{"id": "ek-008926", "field": "names", "language": "zh", "by": "ai", "value": "CGA 四色顯示"}
+{"id": "ek-008926", "field": "names", "language": "en", "by": "ai", "value": "CGA graphics"}
+{"id": "ek-008926", "field": "synonyms", "language": "en", "by": "ai", "add": "CGA Four-Colour Graphics"}
+{"id": "ek-008934", "field": "names", "language": "zh", "by": "ai", "value": "彩色平版印刷"}
+{"id": "ek-008934", "field": "synonyms", "language": "zh", "by": "ai", "add": "多色平版印刷術"}
+{"id": "ek-008934", "field": "synonyms", "language": "zh", "by": "ai", "add": "彩色平版印刷術"}
+{"id": "ek-008934", "field": "synonyms", "language": "ja", "by": "ai", "add": "多色刷石版"}
+{"id": "ek-008941", "field": "names", "language": "zh", "by": "ai", "value": "完整動畫"}
+{"id": "ek-008941", "field": "synonyms", "language": "en", "by": "ai", "add": "full animation"}
+{"id": "ek-008942", "field": "names", "language": "zh", "by": "ai", "value": "白模渲染"}
+{"id": "ek-008942", "field": "synonyms", "language": "zh", "by": "ai", "add": "黏土渲染"}
+{"id": "ek-008942", "field": "names", "language": "ja", "by": "ai", "value": "クレイレンダー"}
+{"id": "ek-008942", "field": "synonyms", "language": "ja", "by": "ai", "add": "クレイレンダリング"}
+{"id": "ek-008942", "field": "names", "language": "en", "by": "ai", "value": "clay render"}
 {"id": "ek-008974", "field": "names", "language": "ja", "by": "ai", "value": "アメリカの夜"}
+{"id": "ek-009028", "field": "names", "language": "en", "by": "ai", "value": "film noir"}
+{"id": "ek-009058", "field": "names", "language": "zh", "by": "ai", "value": "德國表現主義電影"}
+{"id": "ek-009058", "field": "synonyms", "language": "zh", "by": "ai", "add": "德國表現主義"}
+{"id": "ek-009058", "field": "names", "language": "en", "by": "ai", "value": "German expressionist film"}
+{"id": "ek-009058", "field": "synonyms", "language": "en", "by": "ai", "add": "German Expressionism"}
+{"id": "ek-009076", "field": "names", "language": "en", "by": "ai", "value": "grindhouse movie"}
+{"id": "ek-009076", "field": "synonyms", "language": "en", "by": "ai", "add": "Grindhouse"}
+{"id": "ek-009081", "field": "names", "language": "ja", "by": "ai", "value": "ゲームボーイ風"}
+{"id": "ek-009093", "field": "synonyms", "language": "en", "by": "ai", "add": "Hollywood glamour photography"}
 {"id": "ek-009114", "field": "names", "language": "zh", "by": "ai", "value": "同型圖"}
+{"id": "ek-009147", "field": "names", "language": "zh", "by": "ai", "value": "活版印刷"}
+{"id": "ek-009147", "field": "synonyms", "language": "zh", "by": "ai", "add": "凸版印刷"}
+{"id": "ek-009147", "field": "names", "language": "en", "by": "ai", "value": "letterpress"}
+{"id": "ek-009155", "field": "names", "language": "zh", "by": "ai", "value": "LOMO"}
+{"id": "ek-009155", "field": "synonyms", "language": "zh", "by": "ai", "add": "玩具相機"}
+{"id": "ek-009155", "field": "synonyms", "language": "zh", "by": "ai", "add": "Lomography"}
+{"id": "ek-009155", "field": "synonyms", "language": "ja", "by": "ai", "add": "トイカメラ"}
+{"id": "ek-009155", "field": "names", "language": "en", "by": "ai", "value": "Lomography"}
+{"id": "ek-009155", "field": "synonyms", "language": "en", "by": "ai", "add": "Lomography Toy Camera"}
+{"id": "ek-009194", "field": "names", "language": "zh", "by": "ai", "value": "韓國民畫"}
+{"id": "ek-009194", "field": "synonyms", "language": "zh", "by": "ai", "add": "朝鮮民畫"}
+{"id": "ek-009194", "field": "names", "language": "en", "by": "ai", "value": "minhwa"}
+{"id": "ek-009194", "field": "synonyms", "language": "en", "by": "ai", "add": "Minhwa Folk Painting"}
+{"id": "ek-009198", "field": "names", "language": "zh", "by": "ai", "value": "現代日本數位動畫"}
+{"id": "ek-009198", "field": "names", "language": "ja", "by": "ai", "value": "現代の日本のデジタルアニメ"}
 {"id": "ek-009199", "field": "names", "language": "zh", "by": "ai", "value": "莫拉"}
 {"id": "ek-009201", "field": "names", "language": "ja", "by": "ai", "value": "モノタイプ"}
+{"id": "ek-009222", "field": "names", "language": "zh", "by": "ai", "value": "90 年代日本賽璐珞動畫"}
+{"id": "ek-009222", "field": "names", "language": "ja", "by": "ai", "value": "1990年代の日本のセルアニメ"}
+{"id": "ek-009247", "field": "names", "language": "zh", "by": "ai", "value": "畫玻璃動畫"}
+{"id": "ek-009247", "field": "synonyms", "language": "zh", "by": "ai", "add": "玻璃繪畫動畫"}
+{"id": "ek-009247", "field": "names", "language": "en", "by": "ai", "value": "paint-on-glass animation"}
+{"id": "ek-009268", "field": "names", "language": "en", "by": "ai", "value": "Persian miniature"}
+{"id": "ek-009278", "field": "names", "language": "ja", "by": "ai", "value": "フォトリアルCG"}
+{"id": "ek-009278", "field": "names", "language": "en", "by": "ai", "value": "photorealistic rendering"}
+{"id": "ek-009278", "field": "synonyms", "language": "en", "by": "ai", "add": "Photoreal 3D"}
+{"id": "ek-009311", "field": "names", "language": "en", "by": "ai", "value": "psychedelic poster"}
+{"id": "ek-009333", "field": "names", "language": "zh", "by": "ai", "value": "RISO 印刷"}
+{"id": "ek-009333", "field": "synonyms", "language": "zh", "by": "ai", "add": "Risograph 孔版印刷"}
+{"id": "ek-009333", "field": "names", "language": "ja", "by": "ai", "value": "リソグラフ"}
+{"id": "ek-009333", "field": "names", "language": "en", "by": "ai", "value": "risograph"}
+{"id": "ek-009342", "field": "synonyms", "language": "ja", "by": "ai", "add": "サンドアニメーション"}
+{"id": "ek-009367", "field": "names", "language": "zh", "by": "ai", "value": "70 年代日本電視動畫"}
+{"id": "ek-009367", "field": "names", "language": "ja", "by": "ai", "value": "1970年代の日本のテレビアニメ"}
+{"id": "ek-009371", "field": "names", "language": "zh", "by": "ai", "value": "剪影動畫"}
+{"id": "ek-009379", "field": "names", "language": "zh", "by": "ai", "value": "運算攝影"}
+{"id": "ek-009379", "field": "synonyms", "language": "zh", "by": "ai", "add": "計算攝影"}
+{"id": "ek-009379", "field": "names", "language": "ja", "by": "ai", "value": "コンピュテーショナル・フォトグラフィー"}
+{"id": "ek-009379", "field": "names", "language": "en", "by": "ai", "value": "Mobile Computational Photography"}
+{"id": "ek-009379", "field": "synonyms", "language": "en", "by": "ai", "add": "Smartphone Computational"}
+{"id": "ek-009409", "field": "synonyms", "language": "en", "by": "ai", "add": "Super 8"}
+{"id": "ek-009412", "field": "names", "language": "zh", "by": "ai", "value": "瑞士風格"}
+{"id": "ek-009412", "field": "synonyms", "language": "zh", "by": "ai", "add": "國際主義設計"}
+{"id": "ek-009412", "field": "synonyms", "language": "zh", "by": "ai", "add": "國際印刷風格"}
+{"id": "ek-009412", "field": "synonyms", "language": "ja", "by": "ai", "add": "スイス・スタイル"}
+{"id": "ek-009412", "field": "names", "language": "en", "by": "ai", "value": "Swiss Style"}
+{"id": "ek-009412", "field": "synonyms", "language": "en", "by": "ai", "add": "Swiss / International Typographic"}
+{"id": "ek-009459", "field": "names", "language": "en", "by": "ai", "value": "UPA style"}
+{"id": "ek-009459", "field": "synonyms", "language": "en", "by": "ai", "add": "UPA Limited Animation"}
+{"id": "ek-009480", "field": "names", "language": "zh", "by": "ai", "value": "體素藝術"}
+{"id": "ek-009480", "field": "names", "language": "ja", "by": "ai", "value": "ボクセルアート"}
+{"id": "ek-009480", "field": "names", "language": "en", "by": "ai", "value": "voxel art"}
 {"id": "ek-009481", "field": "names", "language": "zh", "by": "ai", "value": "通緝令"}
+{"id": "ek-009487", "field": "names", "language": "ja", "by": "ai", "value": "ウェブカメラ"}
+{"id": "ek-009487", "field": "synonyms", "language": "en", "by": "ai", "add": "webcam"}
+{"id": "ek-009512", "field": "names", "language": "zh", "by": "ai", "value": "CCD相機"}
+{"id": "ek-009512", "field": "names", "language": "ja", "by": "ai", "value": "オールドコンデジ"}
+{"id": "ek-009512", "field": "names", "language": "en", "by": "ai", "value": "digicam"}
+{"id": "ek-009512", "field": "synonyms", "language": "en", "by": "ai", "add": "Y2K Compact Digicam"}
 {"id": "ek-009522", "field": "names", "language": "en", "by": "ai", "value": "subdivision surface"}
 {"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision modelling"}
 {"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision surface modelling"}
@@ -487,3 +608,94 @@
 {"id": "ek-009529", "field": "names", "language": "en", "by": "ai", "value": "x-ray style"}
 {"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray style painting"}
 {"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray view drawing"}
+{"id": "ek-009530", "field": "names", "language": "zh", "by": "ai", "value": "16釐米膠卷"}
+{"id": "ek-009530", "field": "names", "language": "ja", "by": "ai", "value": "16ミリフィルム"}
+{"id": "ek-009530", "field": "names", "language": "en", "by": "ai", "value": "16mm film"}
+{"id": "ek-009531", "field": "names", "language": "zh", "by": "ai", "value": "60 年代日本黑白電視動畫"}
+{"id": "ek-009531", "field": "names", "language": "ja", "by": "ai", "value": "1960年代の日本の白黒テレビアニメ"}
+{"id": "ek-009531", "field": "synonyms", "language": "ja", "by": "ai", "add": "白黒アニメ"}
+{"id": "ek-009532", "field": "names", "language": "ja", "by": "ai", "value": "1970年代の少女漫画"}
+{"id": "ek-009532", "field": "names", "language": "en", "by": "ai", "value": "shōjo manga in the 1970s"}
+{"id": "ek-009533", "field": "names", "language": "en", "by": "ai", "value": "1980s-90s Hong Kong neon cinema"}
+{"id": "ek-009534", "field": "names", "language": "zh", "by": "ai", "value": "日系空氣感"}
+{"id": "ek-009534", "field": "names", "language": "ja", "by": "ai", "value": "エアリーフォト"}
+{"id": "ek-009534", "field": "synonyms", "language": "ja", "by": "ai", "add": "ゆるふわ写真"}
+{"id": "ek-009535", "field": "names", "language": "zh", "by": "ai", "value": "二次元3D遊戲"}
+{"id": "ek-009536", "field": "names", "language": "zh", "by": "ai", "value": "顆粒、模糊、失焦"}
+{"id": "ek-009536", "field": "names", "language": "ja", "by": "ai", "value": "アレ・ブレ・ボケ"}
+{"id": "ek-009536", "field": "names", "language": "en", "by": "ai", "value": "are-bure-boke"}
+{"id": "ek-009537", "field": "names", "language": "ja", "by": "ai", "value": "ギャルゲ塗り"}
+{"id": "ek-009537", "field": "synonyms", "language": "ja", "by": "ai", "add": "CG塗り"}
+{"id": "ek-009537", "field": "names", "language": "en", "by": "ai", "value": "CG painting"}
+{"id": "ek-009538", "field": "names", "language": "zh", "by": "ai", "value": "國產三維動畫"}
+{"id": "ek-009539", "field": "names", "language": "zh", "by": "ai", "value": "剪紙動畫"}
+{"id": "ek-009539", "field": "synonyms", "language": "zh", "by": "ai", "add": "剪紙片"}
+{"id": "ek-009539", "field": "names", "language": "ja", "by": "ai", "value": "切り絵アニメ"}
+{"id": "ek-009539", "field": "names", "language": "en", "by": "ai", "value": "cutout animation"}
+{"id": "ek-009539", "field": "synonyms", "language": "en", "by": "ai", "add": "paper-cutting film"}
+{"id": "ek-009540", "field": "names", "language": "zh", "by": "ai", "value": "宣傳畫"}
+{"id": "ek-009540", "field": "names", "language": "ja", "by": "ai", "value": "革命宣伝画"}
+{"id": "ek-009540", "field": "names", "language": "en", "by": "ai", "value": "Chinese propaganda poster"}
+{"id": "ek-009541", "field": "names", "language": "en", "by": "ai", "value": "clean digital cinema"}
+{"id": "ek-009542", "field": "names", "language": "zh", "by": "ai", "value": "彩色負片"}
+{"id": "ek-009542", "field": "names", "language": "ja", "by": "ai", "value": "カラーネガフィルム"}
+{"id": "ek-009542", "field": "names", "language": "en", "by": "ai", "value": "color negative film"}
+{"id": "ek-009543", "field": "names", "language": "zh", "by": "ai", "value": "彩色正片"}
+{"id": "ek-009543", "field": "synonyms", "language": "zh", "by": "ai", "add": "彩色反轉片"}
+{"id": "ek-009543", "field": "names", "language": "ja", "by": "ai", "value": "リバーサルフィルム"}
+{"id": "ek-009543", "field": "names", "language": "en", "by": "ai", "value": "color reversal film"}
+{"id": "ek-009543", "field": "synonyms", "language": "en", "by": "ai", "add": "slide film"}
+{"id": "ek-009544", "field": "names", "language": "zh", "by": "ai", "value": "底片模擬"}
+{"id": "ek-009544", "field": "names", "language": "ja", "by": "ai", "value": "フィルム風写真"}
+{"id": "ek-009544", "field": "names", "language": "en", "by": "ai", "value": "film emulation"}
+{"id": "ek-009545", "field": "names", "language": "en", "by": "ai", "value": "Instagram Faded Look"}
+{"id": "ek-009546", "field": "names", "language": "ja", "by": "ai", "value": "ガラケーの画質"}
+{"id": "ek-009546", "field": "names", "language": "en", "by": "ai", "value": "flip-phone photos"}
+{"id": "ek-009547", "field": "names", "language": "zh", "by": "ai", "value": "手繪貼圖"}
+{"id": "ek-009547", "field": "names", "language": "en", "by": "ai", "value": "hand-painted stylized"}
+{"id": "ek-009548", "field": "names", "language": "zh", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009548", "field": "names", "language": "ja", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009548", "field": "names", "language": "en", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009549", "field": "names", "language": "zh", "by": "ai", "value": "人生四格"}
+{"id": "ek-009549", "field": "names", "language": "ja", "by": "ai", "value": "人生4カット"}
+{"id": "ek-009549", "field": "names", "language": "en", "by": "ai", "value": "four-cut photo booth"}
+{"id": "ek-009550", "field": "names", "language": "zh", "by": "ai", "value": "韓式畫風"}
+{"id": "ek-009551", "field": "names", "language": "ja", "by": "ai", "value": "ライトノベルのイラスト"}
+{"id": "ek-009551", "field": "names", "language": "en", "by": "ai", "value": "light novel illustration"}
+{"id": "ek-009552", "field": "names", "language": "ja", "by": "ai", "value": "miniDV"}
+{"id": "ek-009552", "field": "names", "language": "en", "by": "ai", "value": "Mini DV"}
+{"id": "ek-009553", "field": "names", "language": "zh", "by": "ai", "value": "韓劇"}
+{"id": "ek-009553", "field": "names", "language": "ja", "by": "ai", "value": "韓国ドラマ"}
+{"id": "ek-009553", "field": "names", "language": "en", "by": "ai", "value": "K-drama"}
+{"id": "ek-009554", "field": "names", "language": "en", "by": "ai", "value": "muted streaming drama"}
+{"id": "ek-009555", "field": "names", "language": "ja", "by": "ai", "value": "ニューカラー"}
+{"id": "ek-009555", "field": "names", "language": "en", "by": "ai", "value": "new color photography"}
+{"id": "ek-009556", "field": "names", "language": "zh", "by": "ai", "value": "畫意攝影"}
+{"id": "ek-009556", "field": "names", "language": "en", "by": "ai", "value": "Pictorialism"}
+{"id": "ek-009557", "field": "names", "language": "zh", "by": "ai", "value": "偶動畫"}
+{"id": "ek-009557", "field": "names", "language": "ja", "by": "ai", "value": "人形アニメーション"}
+{"id": "ek-009557", "field": "synonyms", "language": "ja", "by": "ai", "add": "パペット・アニメーション"}
+{"id": "ek-009558", "field": "names", "language": "zh", "by": "ai", "value": "大頭貼"}
+{"id": "ek-009558", "field": "names", "language": "ja", "by": "ai", "value": "プリクラ"}
+{"id": "ek-009558", "field": "names", "language": "en", "by": "ai", "value": "purikura"}
+{"id": "ek-009559", "field": "names", "language": "zh", "by": "ai", "value": "邵氏武俠電影"}
+{"id": "ek-009560", "field": "names", "language": "ja", "by": "ai", "value": "昭和レトロ"}
+{"id": "ek-009561", "field": "names", "language": "en", "by": "ai", "value": "Showa tokusatsu"}
+{"id": "ek-009562", "field": "names", "language": "ja", "by": "ai", "value": "PS2風"}
+{"id": "ek-009562", "field": "names", "language": "en", "by": "ai", "value": "PS2 aesthetic"}
+{"id": "ek-009563", "field": "names", "language": "zh", "by": "ai", "value": "臺灣新電影"}
+{"id": "ek-009563", "field": "names", "language": "ja", "by": "ai", "value": "台湾ニューシネマ"}
+{"id": "ek-009563", "field": "names", "language": "en", "by": "ai", "value": "Taiwan New Cinema"}
+{"id": "ek-009564", "field": "names", "language": "zh", "by": "ai", "value": "手繪電影看板"}
+{"id": "ek-009564", "field": "names", "language": "ja", "by": "ai", "value": "手書き映画看板"}
+{"id": "ek-009564", "field": "names", "language": "en", "by": "ai", "value": "hand-painted movie billboard"}
+{"id": "ek-009565", "field": "names", "language": "zh", "by": "ai", "value": "電視布袋戲"}
+{"id": "ek-009565", "field": "names", "language": "ja", "by": "ai", "value": "テレビ布袋戯"}
+{"id": "ek-009566", "field": "names", "language": "ja", "by": "ai", "value": "染色"}
+{"id": "ek-009566", "field": "names", "language": "en", "by": "ai", "value": "tinting"}
+{"id": "ek-009567", "field": "names", "language": "zh", "by": "ai", "value": "VHS錄影帶"}
+{"id": "ek-009567", "field": "names", "language": "ja", "by": "ai", "value": "VHS"}
+{"id": "ek-009567", "field": "names", "language": "en", "by": "ai", "value": "VHS"}
+{"id": "ek-009568", "field": "names", "language": "zh", "by": "ai", "value": "橫濱寫真"}
+{"id": "ek-009568", "field": "names", "language": "ja", "by": "ai", "value": "横浜写真"}
+{"id": "ek-009568", "field": "names", "language": "en", "by": "ai", "value": "Yokohama photographs"}

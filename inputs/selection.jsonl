@@ -7,12 +7,16 @@
 {"id": "ek-000627", "key": "...", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005996", "key": "...?", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002043", "key": "0_0", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009530", "key": "16mm_film", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006531", "key": "1920s_(style)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006502", "key": "1930s_(style)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006512", "key": "1950s_(style)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006482", "key": "1960s_(style)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009531", "key": "1960s_black_and_white_tv_anime", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006447", "key": "1970s_(style)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009532", "key": "1970s_shojo_manga", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002709", "key": "1980s_(style)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009533", "key": "1980s_90s_hong_kong_neon_cinema", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002030", "key": "1990s_(style)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000020", "key": "1boy", "status": "selected", "reason": null, "core": true}
 {"id": "ek-000001", "key": "1girl", "status": "selected", "reason": null, "core": true}
@@ -166,6 +170,7 @@
 {"id": "ek-001261", "key": "aircraft", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001563", "key": "airplane", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006047", "key": "airship", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009534", "key": "airy_japanese_photography", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004844", "key": "ajirogasa", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005162", "key": "akanbe", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004575", "key": "akeome", "status": "selected", "reason": null, "core": false}
@@ -271,6 +276,7 @@
 {"id": "ek-005599", "key": "animal_slippers", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "animalization", "status": "review", "reason": "分類不明：角色被畫成動物，屬種族或動物未定", "core": false, "origin": "ai"}
 {"id": "ek-003118", "key": "anime_coloring", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009535", "key": "anime_style_real_time_3d_game", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "animification", "status": "rejected", "reason": "與原作畫風的比較", "core": false, "origin": "ai"}
 {"id": "ek-004854", "key": "ankh", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001368", "key": "ankle_boots", "status": "selected", "reason": null, "core": false}
@@ -338,6 +344,7 @@
 {"id": "ek-005505", "key": "arched_crown", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005365", "key": "archery", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001561", "key": "architecture", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009536", "key": "are_bure_boke_provoke", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006741", "key": "areola_slip", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002715", "key": "argyle_background", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001953", "key": "argyle_clothes", "status": "selected", "reason": null, "core": false}
@@ -1920,6 +1927,7 @@
 {"id": "ek-004261", "key": "birthmark", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003728", "key": "bisexual_female", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005064", "key": "bishamonten's_pagoda", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009537", "key": "bishojo_game_cg_colouring", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005705", "key": "bishop_(chess)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001290", "key": "bishounen", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007166", "key": "bit_gag", "status": "selected", "reason": null, "core": false}
@@ -2679,12 +2687,15 @@
 {"id": "ek-005207", "key": "chimney", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "chin_strap", "status": "review", "reason": "意思不明：沒有說明，可指帽盔繫帶或下巴鬍型", "core": false, "origin": "ai"}
 {"id": "ek-000588", "key": "china_dress", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009538", "key": "chinese_3d_animation_guoman", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000339", "key": "chinese_clothes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005422", "key": "chinese_hairpin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003261", "key": "chinese_knot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005370", "key": "chinese_new_year", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006553", "key": "chinese_painting", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009539", "key": "chinese_paper_cut_animation", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006532", "key": "chinese_paper-cut", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009540", "key": "chinese_propaganda_poster", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000988", "key": "chinese_text", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001482", "key": "chinese_zodiac", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006554", "key": "chinoiserie", "status": "selected", "reason": null, "core": false}
@@ -2729,6 +2740,7 @@
 {"id": "ek-000617", "key": "claws", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006524", "key": "clay_(medium)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006555", "key": "clay_animation", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009541", "key": "clean_digital_cinema", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008748", "key": "clean_linework", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004637", "key": "cleaning", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005411", "key": "clear_sky", "status": "selected", "reason": null, "core": false}
@@ -2840,6 +2852,8 @@
 {"id": "ek-002831", "key": "colored_tongue", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002679", "key": "colorful", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008749", "key": "colour_cycling", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009542", "key": "colour_negative_film", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009543", "key": "colour_reversal_slide_film", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004269", "key": "column", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004097", "key": "column_lineup", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003910", "key": "comb", "status": "selected", "reason": null, "core": false}
@@ -3234,6 +3248,7 @@
 {"id": null, "key": "digimon_(creature)", "status": "review", "reason": "作品專有：僅存在於單一作品的生物", "core": false, "origin": "ai"}
 {"id": "ek-008752", "key": "digital_colouring", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008753", "key": "digital_compositing", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009544", "key": "digital_film_emulation", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003089", "key": "digital_media_player", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006563", "key": "digital_painting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004273", "key": "digitigrade", "status": "selected", "reason": null, "core": false}
@@ -3556,6 +3571,7 @@
 {"id": "ek-003121", "key": "facing_to_the_side", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005948", "key": "facing_up", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000539", "key": "facing_viewer", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009545", "key": "faded_social_media_filter", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "failure", "status": "rejected", "reason": "沒有固定畫面形式的情境", "core": false, "origin": "ai"}
 {"id": "ek-001428", "key": "fairy", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001340", "key": "fairy_wings", "status": "selected", "reason": null, "core": false}
@@ -3611,6 +3627,7 @@
 {"id": "ek-000541", "key": "feathered_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008758", "key": "feathering", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000457", "key": "feathers", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009546", "key": "feature_phone_photo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002416", "key": "fedora", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002068", "key": "feeding", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000195", "key": "feet", "status": "selected", "reason": null, "core": true}
@@ -4442,6 +4459,7 @@
 {"id": "ek-005612", "key": "hand_on_wall", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006001", "key": "hand_over_eye", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003069", "key": "hand_over_own_mouth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009547", "key": "hand_painted_stylised_3d", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008777", "key": "hand_painting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004370", "key": "hand_puppet", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005293", "key": "hand_rest", "status": "selected", "reason": null, "core": false}
@@ -4539,6 +4557,7 @@
 {"id": "ek-005072", "key": "hauchiwa", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007172", "key": "have_to_pee", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004046", "key": "hawaiian_shirt", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009548", "key": "hd_2d", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008782", "key": "hdr_tone_mapping", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003417", "key": "head_back", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007194", "key": "head_between_breasts", "status": "selected", "reason": null, "core": false}
@@ -5182,6 +5201,8 @@
 {"id": "ek-006097", "key": "koishi_day", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004812", "key": "konohagakure_symbol", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003720", "key": "korean_clothes", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009549", "key": "korean_four_cut_photo_booth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009550", "key": "korean_realistic_online_game", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001073", "key": "korean_text", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002387", "key": "kotatsu", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002513", "key": "kote", "status": "selected", "reason": null, "core": false}
@@ -5353,6 +5374,7 @@
 {"id": "ek-001554", "key": "light_frown", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006596", "key": "light_leak", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005508", "key": "light_machine_gun", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009551", "key": "light_novel_illustration", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000606", "key": "light_particles", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001049", "key": "light_rays", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000471", "key": "light_smile", "status": "selected", "reason": null, "core": false}
@@ -5670,6 +5692,7 @@
 {"id": "ek-002573", "key": "mini_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004199", "key": "mini-hakkero", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002818", "key": "miniboy", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009552", "key": "minidv_camcorder_video", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001057", "key": "minigirl", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006470", "key": "minimalism", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000151", "key": "miniskirt", "status": "selected", "reason": null, "core": true}
@@ -5710,6 +5733,7 @@
 {"id": "ek-003264", "key": "mochi", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005842", "key": "mochi_trail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006497", "key": "model_kit_(medium)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009553", "key": "modern_korean_tv_drama", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003280", "key": "mohawk", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006605", "key": "moire_pattern", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000153", "key": "mole", "status": "selected", "reason": null, "core": true}
@@ -5847,6 +5871,7 @@
 {"id": "ek-000958", "key": "mustache", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003869", "key": "mustache_stubble", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002527", "key": "muted_color", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009554", "key": "muted_streaming_drama", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006008", "key": "mutual_hug", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006253", "key": "muzzle_flash", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004317", "key": "naginata", "status": "selected", "reason": null, "core": false}
@@ -5923,6 +5948,7 @@
 {"id": "ek-006046", "key": "net", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "netnavi", "status": "review", "reason": "作品專有：單一遊戲系列中的數位角色", "core": false, "origin": "ai"}
 {"id": null, "key": "netorare", "status": "rejected", "reason": "屬劇情題材與性癖，沒有固定的可見形式", "core": false, "origin": "ai"}
+{"id": "ek-009555", "key": "new_color_photography", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005021", "key": "new_school_swimsuit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001061", "key": "new_year", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006608", "key": "new_year_picture", "status": "selected", "reason": null, "core": false}
@@ -6452,6 +6478,7 @@
 {"id": "ek-005106", "key": "picnic", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004596", "key": "picnic_basket", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "picrew_(medium)", "status": "rejected", "reason": "網站服務名稱，未描述畫面外觀", "core": false, "origin": "ai"}
+{"id": "ek-009556", "key": "pictorialism", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001855", "key": "picture_frame", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004255", "key": "pie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005902", "key": "pier", "status": "selected", "reason": null, "core": false}
@@ -6819,9 +6846,11 @@
 {"id": "ek-002175", "key": "punching", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005861", "key": "punk", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003191", "key": "puppet", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009557", "key": "puppet_stop_motion_animation", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004983", "key": "puppet_strings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008809", "key": "puppetry", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006096", "key": "puppy", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009558", "key": "purikura_photo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006399", "key": "purple_armor", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004961", "key": "purple_ascot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000736", "key": "purple_background", "status": "selected", "reason": null, "core": false}
@@ -7391,6 +7420,7 @@
 {"id": "ek-000424", "key": "sharp_teeth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004946", "key": "sharp_toenails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003487", "key": "shaved_ice", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009559", "key": "shaw_brothers_wuxia_film", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001012", "key": "shawl", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000624", "key": "sheath", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001016", "key": "sheathed", "status": "selected", "reason": null, "core": false}
@@ -7490,6 +7520,8 @@
 {"id": "ek-001456", "key": "shoulder_tattoo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002031", "key": "shouting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003149", "key": "shovel", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009560", "key": "showa_retro_advertising_print", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009561", "key": "showa_tokusatsu", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004056", "key": "shower_(place)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003414", "key": "shower_head", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002901", "key": "showering", "status": "selected", "reason": null, "core": false}
@@ -7609,6 +7641,7 @@
 {"id": "ek-004202", "key": "sitting_on_stairs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005810", "key": "sitting_on_table", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002721", "key": "sitting_on_throne", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009562", "key": "sixth_generation_console_3d", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001207", "key": "size_difference", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004488", "key": "skateboard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002984", "key": "skates", "status": "selected", "reason": null, "core": false}
@@ -8896,6 +8929,9 @@
 {"id": "ek-003521", "key": "tailcoat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007423", "key": "taimanin_suit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006639", "key": "taisho_roman", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009563", "key": "taiwan_new_cinema", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009564", "key": "taiwanese_hand_painted_film_billboard", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009565", "key": "taiwanese_televised_glove_puppetry", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003970", "key": "taiyaki", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006954", "key": "take_your_pick", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002324", "key": "taking_picture", "status": "selected", "reason": null, "core": false}
@@ -9073,6 +9109,7 @@
 {"id": null, "key": "time_paradox", "status": "rejected", "reason": "劇情情境，沒有固定的可見形式", "core": false, "origin": "ai"}
 {"id": null, "key": "timestamp", "status": "rejected", "reason": "網站或檔案附帶的資訊，不是畫面內容", "core": false, "origin": "rule"}
 {"id": "ek-001141", "key": "tinted_eyewear", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009566", "key": "tinted_silent_film", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001691", "key": "tiptoes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004268", "key": "tissue", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002771", "key": "tissue_box", "status": "selected", "reason": null, "core": false}
@@ -9469,6 +9506,7 @@
 {"id": "ek-005502", "key": "very_wide_shot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000185", "key": "vest", "status": "selected", "reason": null, "core": true}
 {"id": "ek-006472", "key": "vhs_artifacts", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009567", "key": "vhs_video", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003842", "key": "vial", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006801", "key": "vibrator", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007314", "key": "vibrator_cord", "status": "selected", "reason": null, "core": false}
@@ -9886,6 +9924,7 @@
 {"id": "ek-005060", "key": "yin_yang_orb", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004987", "key": "yo-yo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003055", "key": "yoga_pants", "status": "selected", "reason": null, "core": false}
+{"id": "ek-009568", "key": "yokohama_photography_hand_coloured", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001274", "key": "yokozuwari", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "yordle", "status": "review", "reason": "作品專有：僅見於單一作品的種族", "core": false, "origin": "ai"}
 {"id": null, "key": "you_gonna_get_raped", "status": "rejected", "reason": "屬搞笑情境梗，沒有固定的可見形式", "core": false, "origin": "ai"}
