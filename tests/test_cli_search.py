@@ -11,7 +11,7 @@ import pytest
 
 from ekotoba.cli import main
 from test_cli_entry import run  # noqa: F401 (a fixture)
-from test_dataset import FACE, FIXTURE, dataset, update_checksum  # noqa: F401 (dataset is a fixture)
+from test_dataset import AUTHORS, FACE, FIXTURE, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
 PLUGIN = Path(__file__).parent.parent / "plugin"
 
@@ -98,6 +98,11 @@ def test_json_reports_the_stored_text_that_matched(search):
         ("眼窩", "traits.zh", "頭頂與肩膀明亮，眼窩落在陰影裡。"),
         ("目元", "traits.ja", "頭頂と肩が明るく、目元に影が落ちる。"),
         ("shadowed eye", "traits.en", "Bright hair and shoulders, shadowed eye sockets."),
+        ("가상 필름 카메라", "original_name", "가상 필름 카메라"),
+        ("緊貼鏡頭", "historical_background.zh", "閃光燈緊貼鏡頭且只照亮近處，所以前景過亮。"),
+        ("発光部", "historical_background.ja", "発光部がレンズに近く手前しか照らさないため、手前が明るく飛ぶ。"),
+        ("beside the lens", "historical_background.en",
+         "The flash sits beside the lens and lights only what is near, so the foreground is too bright."),
     ],
 )
 def test_matched_field_names_where_the_text_is_stored(search, query, field, text):
@@ -171,6 +176,29 @@ def test_trait_text_is_searched_at_the_level_of_descriptions(search, dataset):
 
     assert ids(output) == ["ek-000200", "ek-000010", "ek-000011", "ek-000104"]
     assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無動漫標籤\t無使用次數\t已查證"
+
+
+def test_original_name_is_searched_like_a_synonym_and_background_like_descriptions(search, dataset):
+    add_entry(dataset, 10, "가상 필름 카메라")
+    add_entry(dataset, 11, "乙", synonyms=["가상 필름 카메라"])
+    add_entry(dataset, 12, "大緊貼鏡頭")
+    add_entry(dataset, 200, "대형 가상 필름 카메라")
+    add_entry(dataset, 201, "丙", description="緊貼鏡頭")
+
+    names = search("가상 필름 카메라", root=dataset)[1]
+    assert ids(names) == ["ek-000010", "ek-000011", "ek-000101", "ek-000200"]
+    assert ids(search("緊貼鏡頭", root=dataset)[1]) == ["ek-000012", "ek-000101", "ek-000201"]
+
+
+def test_original_name_of_an_author_follows_the_rules_on_domains(search, dataset):
+    name = {
+        "value": "가상 감독", "source": "ekotoba", "origin": "manual", "verified_by": "user", "references": [],
+        "origin_language_note": None, "language": "ko",
+    }
+    edit_record(dataset, AUTHORS, "ek-000105", ["original_name"], name)
+
+    assert search("가상 감독", root=dataset) == (0, AUTHOR_LEFT)
+    assert search("가상 감독", "--domain", "visual-authors", root=dataset) == (0, SHINKAI)
 
 
 def test_unknown_domain_exit_2(search):

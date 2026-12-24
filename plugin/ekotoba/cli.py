@@ -31,10 +31,12 @@ search:
 
 `results` holds the first 10 matches, or all with --all. `matched_field` is
 "names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases",
-"descriptions.<language>" or, for a text of the record, "traits.<language>";
-<language> is "zh", "ja" or "en". `matched_text` is the text stored there, also
-when the query matched its Simplified form. It is "search_forms", with the form
-itself, when the stored text behind a form cannot be determined. A text that is
+"descriptions.<language>" or, for a text of the record, "original_name",
+"traits.<language>" or "historical_background.<language>"; <language> is "zh",
+"ja" or "en". An original name counts like a synonym, the other texts of the
+record like descriptions. `matched_text` is the text stored there, also when the
+query matched its Simplified form. It is "search_forms", with the form itself,
+when the stored text behind a form cannot be determined. A text that is
 "local_only" comes from the local wiki file, as in an entry of `show`; it is
 unconfirmed and does not count for "confirmed".
 
@@ -142,7 +144,10 @@ LOCAL_ONLY = "僅存本機，不屬於資料集"
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, PARTIAL, DESCRIPTION = range(4)
 
-LANGUAGE_NAMES = {"zh": "中文", "ja": "日文", "en": "英文"}
+LANGUAGE_NAMES = {  # another language is shown by its code
+    "zh": "中文", "ja": "日文", "en": "英文", "ko": "韓文", "fr": "法文", "de": "德文", "it": "義大利文",
+    "es": "西班牙文", "ru": "俄文", "nl": "荷蘭文", "cs": "捷克文", "fa": "波斯文",
+}
 ORIGIN_MARKS = {"source": None, "ai": "AI 產生", "manual": "人工修正"}
 CONFIRMATIONS = {None: "未確認", "ai": "已確認（AI）", "user": "已確認（使用者）"}
 VERIFICATIONS = {None: "未查證", "ai": "已查證（AI 依來源核對）", "user": "人工修正"}
@@ -297,7 +302,7 @@ def _match(entry, record, words):
 def _searched_texts(entry, record):
     """Return (level of an exact match, field, stored text, its spellings) for each text."""
     texts = []
-    for level, field, value in [*_searched_values(entry), *_trait_values(record)]:
+    for level, field, value in [*_searched_values(entry), *_searched_record_values(record)]:
         spellings = {normalise(value["value"]), normalise(value.get("original") or value["value"])}
         texts.append((level, field, value["value"], spellings))
 
@@ -345,6 +350,16 @@ def _searched_values(entry):
     for language in LANGUAGES:
         if entry["descriptions"][language]:
             yield DESCRIPTION, f"descriptions.{language}", entry["descriptions"][language]
+
+
+def _searched_record_values(record):
+    if record:
+        if record["original_name"]:
+            yield EXACT_SYNONYM, "original_name", record["original_name"]
+        yield from _trait_values(record)
+        for language in RECORD_LANGUAGES:
+            if record["historical_background"][language]:
+                yield DESCRIPTION, f"historical_background.{language}", record["historical_background"][language]
 
 
 def _trait_values(record):
@@ -611,14 +626,19 @@ def _record_text(record, dataset):
         return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
 
     is_style = "families" in record
-    lines = []
+    lines = [f"原文名稱：{NO_DATA}"]
+    original_name = record["original_name"]
+    if original_name:
+        language = LANGUAGE_NAMES.get(original_name["language"], original_name["language"])
+        lines = [line("原文名稱", f"{original_name['value']}（{language}）", original_name)]
     if is_style:
         families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
         lines.append(line("大類", families, record["families"]))
         lines.append(line("製作方式", ERAS[record["era"]["value"]], record["era"]))
-    for language in RECORD_LANGUAGES:
-        label, value = f"{LANGUAGE_NAMES[language]}特徵", record["traits"][language]
-        lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
+    for field, title in (("historical_background", "歷史背景"), ("traits", "特徵")):
+        for language in RECORD_LANGUAGES:
+            label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
+            lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
     if is_style:
         conditions = record["conditions"]
         if conditions is None:

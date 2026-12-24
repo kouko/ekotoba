@@ -52,6 +52,14 @@ entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
     traits                        {"zh", "ja", "en"}: record value holding what is
                                   visible, or null; one language at least
+    historical_background         {"zh", "ja", "en"}: record value holding why it
+                                  looks that way: the materials, equipment, process,
+                                  limits or circumstances behind the visible traits;
+                                  null in all languages or in none
+    original_name                 null, or a record value holding the name in the
+                                  language of the place of origin, with one more
+                                  field "language": its code, such as "ko", never
+                                  Chinese, Japanese or English
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
@@ -290,6 +298,17 @@ def _check_record(record, kind, entries, families, sources):
     for value in traits:
         if value is not None:
             _check_record_value(value, sources)
+    backgrounds = [record["historical_background"][language] for language in RECORD_LANGUAGES]
+    if any(backgrounds):
+        _check(all(backgrounds), f"{record_id} has a historical background in some languages only")
+        for value in backgrounds:
+            _check_record_value(value, sources)
+    original_name = record["original_name"]
+    if original_name is not None:
+        _check_record_value(original_name, sources)
+        _check_content(original_name["language"])
+        is_foreign = original_name["language"].split("-")[0] not in RECORD_LANGUAGES
+        _check(is_foreign, f"{record_id} has an original name in a language of the names")
     if kind != "styles":
         return
 

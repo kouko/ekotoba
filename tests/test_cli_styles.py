@@ -83,10 +83,14 @@ def test_dataset_without_records(run, dataset):  # noqa: F811
 
 # Acceptance 2 to 4
 
-CHECKED = "［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］"
+CHECKED = "［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 2、3］"
 CAMERA_RECORD = f"""\
+原文名稱：가상 필름 카메라（韓文）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1］
 大類：攝影、影視{CHECKED}
 製作方式：類比{CHECKED}
+中文歷史背景：閃光燈緊貼鏡頭且只照亮近處，所以前景過亮。{CHECKED}
+日文歷史背景：発光部がレンズに近く手前しか照らさないため、手前が明るく飛ぶ。{CHECKED}
+英文歷史背景：The flash sits beside the lens and lights only what is near, so the foreground is too bright.{CHECKED}
 中文特徵：前景過亮、背景很暗，顏色偏暖。{CHECKED}
 日文特徵：手前が明るく飛び、背景は暗く沈む。色は暖かい。{CHECKED}
 英文特徵：Bright foreground, dark background, warm colours.{CHECKED}
@@ -94,8 +98,9 @@ CAMERA_RECORD = f"""\
 日文必要條件：カメラ正面からのフラッシュ{CHECKED}
 英文必要條件：frontal on-camera flash{CHECKED}
 相關作者：（無資料）
-依據 1：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
-依據 2：Invented page on disposable-camera (en)\thttps://example.org/en/disposable-camera\t英文\t取得日期 2026-12-24
+依據 1：Invented page on disposable-camera (ko)\thttps://example.org/ko/disposable-camera\t韓文\t取得日期 2026-12-24
+依據 2：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
+依據 3：Invented page on disposable-camera (en)\thttps://example.org/en/disposable-camera\t英文\t取得日期 2026-12-24
 """
 
 
@@ -117,8 +122,12 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
     judged = "［來源：ekotoba-research；AI 產生；未查證］"
 
     assert record_lines(run("show", "ek-000102")[1]) == f"""\
+原文名稱：（無資料）
 大類：印刷與平面{judged}
 製作方式：數位{judged}
+中文歷史背景：（無資料）
+日文歷史背景：（無資料）
+英文歷史背景：（無資料）
 中文特徵：（無資料）
 日文特徵：（無資料）
 英文特徵：Pink and cyan gradients with classical busts.［來源：comfyui-stylebook；未查證］
@@ -131,13 +140,13 @@ def test_user_correction_is_not_shown_as_checked_by_ai(run, dataset):  # noqa: F
     edit_record(dataset, STYLES, "ek-000103", ["era", "verified_by"], "user")
     lines = record_lines(run("show", "ek-000103", root=dataset)[1]).splitlines()
 
-    assert lines[1] == "製作方式：兩者皆可［來源：ekotoba-research；人工修正；依據 1、2］"
-    assert lines[2] == "中文特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
-    assert lines[5:9] == [
+    assert lines[2] == "製作方式：兩者皆可［來源：ekotoba-research；人工修正；依據 1、2］"
+    assert lines[6] == "中文特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
+    assert lines[9:13] == [
         "中文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "日文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "英文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
-        f"相關作者：新海誠（ek-000105）{CHECKED}",
+        "相關作者：新海誠（ek-000105）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
     ]
 
 
@@ -147,11 +156,23 @@ def test_missing_origin_language_source_is_explained(run):  # noqa: F811
 
 
 def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
+    camera = json.loads(run("show", "ek-000101", "--json")[1])["record"]
+    assert camera == json.loads((dataset / STYLES).read_text(encoding="utf-8").splitlines()[0])
+    assert camera["original_name"]["language"] == "ko" and camera["historical_background"]["ja"]["verified_by"] == "ai"
+
     stored = [json.loads(line) for line in (dataset / STYLES).read_text(encoding="utf-8").splitlines()][2]
     [author] = stored["authors"]
     author["names"] = {"zh": "新海誠", "ja": "新海誠", "en": "Makoto Shinkai"}
 
     assert json.loads(run("show", "ek-000103", "--json")[1])["record"] == stored
+
+
+def test_mark_in_lists_is_that_of_the_traits_only(run, dataset):  # noqa: F811
+    edit_record(dataset, STYLES, "ek-000101", ["historical_background", "zh", "verified_by"], None)
+    edit_record(dataset, STYLES, "ek-000101", ["original_name", "verified_by"], None)
+
+    assert run("styles", "攝影", root=dataset) == (0, CAMERA + "\n")
+    assert "（韓文）［來源：ekotoba-research；AI 產生；未查證；依據 1］\n" in run("show", "ek-000101", root=dataset)[1]
 
 
 @pytest.mark.parametrize(
