@@ -13,6 +13,8 @@
                of that field, also for an entry that no longer exists.
                Chinese is given in Traditional. Setting "subcategory" also sets
                the main category in front of its slash.
+               The fields of a record are "traits" and "conditions", with a
+               language, and "families", "era" and "authors", without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
     drop --file FILE [--undo]
@@ -24,17 +26,28 @@
                changed after it was confirmed, or the rows of FILE.
     remove-source <source id> [--apply]
                Without --apply, only show what would disappear.
+               The rows of inputs/records/ stay and the build ignores what rests
+               on the source; inputs/stylebook.jsonl goes with its own source.
 
 --by of `correct` says who decided the change. What the AI corrected still needs
 a confirmation. The AI cannot replace or withdraw a correction of the user, nor
 change a value that the user confirmed.
 
+A correction of a record is always the user's, goes to records/corrections.jsonl
+and makes the value verified, also when it repeats the present text. What the AI
+finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
+is for the fields of an entry only. "traits" and "era" take --set, the other
+three --add, --remove and --empty; an author is given by id. A new style needs
+its families, era and a trait text at once, and conditions must be there, or be
+none, in every language at once, so such changes come from a FILE.
+
 The FILE of `correct` holds one {"id", "field", "language"} with "value", "add"
 or "remove" per line, as in corrections.jsonl of `pipeline.build`: "value": null
 empties the field, and a new main category needs its own line beside that of the
-subcategory. The FILE of `drop` holds one row of dropped-claims.jsonl per line:
-{"key", "field", "language", "source", "hash", "reason"}. Other fields are
-ignored and never stored. One line that cannot be applied refuses the whole
+subcategory. A line for a record field has "value" only, as in
+records/corrections.jsonl. The FILE of `drop` holds one row of
+dropped-claims.jsonl per line: {"key", "field", "language", "source", "hash",
+"reason"}. Other fields are ignored and never stored. One line that cannot be applied refuses the whole
 FILE; a correction or drop that is stored already is no error. A text with the
 reason "minor" is never given another one. The build must accept the inputs with
 the new rows, not without them, so `correct --file` can give a name to entries
@@ -61,6 +74,10 @@ items. Each item has "kind" and
                   source's own script, "source"}] with "article_url" and
                   "revision" where they apply. They are empty for a field that
                   is a list, because its items do not compete
+    record        a value that a common style, a checked term or an author named by
+                  a common style needs, but that is missing or unverified: "id",
+                  "name", "field", "language", "value" and "source", null when it
+                  is missing, and "reason", why it is unverified
     category      an entry that lost its category: "id", "name", "names",
                   "descriptions" and "candidates": the withdrawn decision, as
                   [{"value", "source", "derived_from"}]
@@ -105,6 +122,8 @@ from pipeline.build import (
     dropped_id, value_hash,
 )
 from pipeline.files import read_rows
+from pipeline.records import AUTHORS, RESEARCH_SOURCE, STYLEBOOK_SOURCE, research_hash
+from pipeline.records import SLOTS as RECORD_SLOTS
 from pipeline.sources import (
     COUNT_SOURCE, WIKI_SOURCE, SourceError, download, fetch, locked, read_claims, write_local_wiki,
 )
@@ -118,7 +137,7 @@ COMMAND = "uv run python -m pipeline.maintain"
 USAGE = f"""\
 用法：{COMMAND} fetch
       {COMMAND} rebuild
-      {COMMAND} review [--kind core|category|correction|dropped|held|candidate] [--json]
+      {COMMAND} review [--kind core|record|category|correction|dropped|held|candidate] [--json]
       {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
@@ -134,8 +153,12 @@ OWN_SOURCE = "ekotoba"
 OPTIONAL_FILES = ("corrections.jsonl", "confirmations.jsonl", "references.jsonl", "dropped-claims.jsonl")
 SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
 SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
+RECORD_CORRECTIONS = "records/corrections.jsonl"
+RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
+RECORD_LISTS = ("families", "conditions", "authors")
 KINDS = {
     "core": "未確認的重點內容",
+    "record": "未查證的必要紀錄內容",
     "category": "沒有分類的詞彙",
     "correction": "詞彙已不存在的修正",
     "dropped": "來源已改變、不再有作用的捨棄項目",
@@ -327,6 +350,8 @@ def _review(arguments, places):
 def _correct(arguments, places):
     if arguments.file is not None:
         return _correct_from_file(arguments, places)
+    if arguments.field in RECORD_FIELDS:
+        return _correct_record(arguments, places)
     field, language = arguments.field, arguments.language
     _check_slot(field, language)
     with _staged(places.inputs) as stage:
@@ -356,6 +381,61 @@ def _correct(arguments, places):
     _print_dropped(dropped)
     print(f"{'已撤回修正' if arguments.undo else '已儲存修正'}，重建後生效：{COMMAND} rebuild")
     return 0
+
+
+def _correct_record(arguments, places):
+    slot = field, language = arguments.field, arguments.language
+    _check_record_slot(field, language, arguments.by)
+    with _staged(places.inputs) as stage:
+        claims = read_claims(places.inputs, places.cache)
+        before, dropped = _merge(stage, claims)
+        path = stage / RECORD_CORRECTIONS
+        stored = read_rows(path, optional=True)
+        entry = _find(before.entries, arguments.name, required=not arguments.undo)
+        entry_id = entry["id"] if entry else arguments.name
+        old = _record_values(_records(before).get(entry_id), *slot)
+        rows = [row for row in stored if (row["id"], *_slot(row)) != (entry_id, *slot)]
+        if not arguments.undo:
+            content = _corrected_record_value(arguments, old)
+            rows.append({"id": entry_id, "field": field, "language": language, "value": content})
+        elif len(rows) == len(stored):
+            raise Refused(f"沒有儲存 {entry_id} 這個欄位的修正")
+        if sorted(map(_json, rows)) == sorted(map(_json, stored)):
+            print("這項修正先前已經儲存")
+            return 0
+        _write_rows(path, sorted(rows, key=_json))
+        after, dropped_later = _merge(stage, claims)
+        dropped += dropped_later
+        new = _record_values(_records(after).get(entry_id), *slot)
+        if new == old and not arguments.undo:
+            raise Refused("修正後的內容和現在相同")
+        _replace_files(_stored_files(stage, places.inputs, RECORD_CORRECTIONS, dropped))
+    print(" ".join([entry_id, *filter(None, slot)]))
+    print(f"  舊：{_record_text(old)}\n  新：{_record_text(new)}")
+    _print_dropped(dropped)
+    print(f"{'已撤回修正' if arguments.undo else '已儲存修正'}，重建後生效：{COMMAND} rebuild")
+    return 0
+
+
+def _corrected_record_value(arguments, values):
+    """Return the whole new value of a record field that now has these `values`."""
+    field = arguments.field
+    if field not in RECORD_LISTS:
+        if arguments.set is None:
+            raise Refused(f"{field} 只能用 --set 修正")
+        return arguments.set
+    if arguments.empty:
+        return []
+    if arguments.set is not None:
+        raise Refused(f"{field} 是清單，要用 --add、--remove 或 --empty 修正")
+    present = [item for value in values for item in _items(value)]
+    changed = arguments.remove if arguments.add is None else arguments.add
+    kept = [item for item in present if normalise(item) != normalise(changed)]
+    if arguments.add is not None:
+        return [*kept, changed]
+    if kept == present:
+        raise Refused(f"清單中沒有這個項目：{changed}")
+    return kept
 
 
 def _corrected_rows(arguments, stored, entry_id, entry):
@@ -450,16 +530,22 @@ def _correct_from_file(arguments, places):
         path = stage / "corrections.jsonl"
         stored = read_rows(path)
         known = {json.dumps(row, sort_keys=True) for row in stored}
-        rows = []
+        rows, record_rows = [], []
         for row in read_rows(Path(arguments.file)):
             if row.get("by", by) != by:
                 raise Refused(f"{row['id']} 的修正在檔案中寫明不是由{CONFIRMERS[by]}決定")
+            if row["field"] in RECORD_FIELDS:
+                _check_record_slot(*_slot(row), by)
+                field, language = _slot(row)
+                record_rows.append({"id": row["id"], "field": field, "language": language, "value": row["value"]})
+                continue
             facts = {"id": row["id"], "field": row["field"], "language": row.get("language"), "by": by}
             facts.update((name, row[name]) for name in CHANGES if name in row)
             rows.append(facts)
         # Every row decides what is replaced, or a stored item would go with the list that the file empties.
         kept = _without_replaced(stored, rows, by)
         new = [row for row in rows if json.dumps(row, sort_keys=True) not in known]
+        new_records = _add_record_corrections(stage / RECORD_CORRECTIONS, record_rows)
 
         dropped = []
         if by == "ai":
@@ -475,7 +561,7 @@ def _correct_from_file(arguments, places):
         result, dropped_later = _merge(stage, claims)
         dropped += dropped_later
         entries = {entry["id"]: entry for entry in result.entries}
-        unknown = sorted({row["id"] for row in new} - entries.keys())
+        unknown = sorted({row["id"] for row in new + new_records} - entries.keys())
         if unknown:
             raise Refused(f"找不到這些詞彙：{'、'.join(unknown)}（檔案中只接受編號）")
         for row in removals:
@@ -487,11 +573,25 @@ def _correct_from_file(arguments, places):
             dropped += dropped_later
         if by == "ai":
             _check_confirmed_stay(before, result, by)
-        _replace_files(_stored_files(stage, places.inputs, "corrections.jsonl", dropped))
+        files = _stored_files(stage, places.inputs, "corrections.jsonl", dropped)
+        if new_records:
+            files.update(_stored_files(stage, places.inputs, RECORD_CORRECTIONS, []))
+        _replace_files(files)
     _print_dropped(dropped)
-    print(f"已儲存 {len(new)} 項修正（{CONFIRMERS[by]}），重建後生效：{COMMAND} rebuild")
+    print(f"已儲存 {len(new) + len(new_records)} 項修正（{CONFIRMERS[by]}），重建後生效：{COMMAND} rebuild")
     _print_incomplete(result)
     return 0
+
+
+def _add_record_corrections(path, rows):
+    """Put `rows` in place of the stored corrections of the same values, and return those that are new."""
+    stored = read_rows(path, optional=True)
+    replaced = {(row["id"], *_slot(row)) for row in rows}
+    kept = [row for row in stored if (row["id"], *_slot(row)) not in replaced]
+    new = [row for row in rows if row not in stored]
+    if new:
+        _write_rows(path, sorted(kept + rows, key=_json))
+    return new
 
 
 def _drop(arguments, places):
@@ -579,6 +679,8 @@ def _remove_source(arguments, places):
         before, dropped = _merge(stage, claims)
         name = register["sources"][source]["name"]
         _write_register_without(source, register, stage)
+        if source == STYLEBOOK_SOURCE:
+            (stage / "stylebook.jsonl").unlink(missing_ok=True)
         after, dropped_later = _merge(stage, claims)
         dropped += dropped_later
         _retire(stage, set(after.newly_retired), f"no name left after {source} was removed")
@@ -586,11 +688,16 @@ def _remove_source(arguments, places):
         remaining = [name for name, facts in register["sources"].items() if source in facts["derived_from"]]
         lost = _contents(before.entries) - _contents(after.entries)
         gone = {entry["id"] for entry in before.entries} - {entry["id"] for entry in after.entries}
+        lost_values = _record_contents(before) - _record_contents(after)
+        gone_records = _records(before).keys() - _records(after).keys()
         uncategorised = set(after.uncategorised) - set(before.uncategorised)
         print(f"移除來源 {source}（{name}）{'' if arguments.apply else '的預覽'}")
         print(f"消失的內容：{len(lost)} 項")
         print(f"消失的詞彙：{len(gone)} 筆")
         print(f"失去分類的詞彙：{len(uncategorised)} 筆")
+        if lost_values:
+            print(f"消失的紀錄內容：{len(lost_values)} 項")
+            print(f"消失的紀錄：{len(gone_records)} 筆")
         print(f"由它衍生、仍會保留的來源：{'、'.join(remaining) or '（沒有）'}")
         if source == WIKI_SOURCE:
             print("本機的 Danbooru wiki 檔案也會刪除")
@@ -608,6 +715,8 @@ def _remove_source(arguments, places):
         files.update(_stored_files(stage, places.inputs, "selection.jsonl", []))
         if source == WIKI_SOURCE:
             files[places.local_wiki] = None
+        if source == STYLEBOOK_SOURCE:
+            files[places.inputs / "stylebook.jsonl"] = None
         # The retired ids are stored, so the claims of the removed source are no longer needed.
         claims = [claim for claim in claims if claim["source"] != source]
         result = _replace_files(files, then=lambda: build(stage, claims, places.out))
@@ -628,6 +737,7 @@ def _staged(inputs):
     """Yield a copy of the inputs folder, with an empty file for decisions nobody has made yet."""
     with tempfile.TemporaryDirectory() as folder:
         stage = Path(shutil.copytree(inputs, Path(folder, "inputs")))
+        (stage / "records").mkdir(exist_ok=True)
         for name in OPTIONAL_FILES:
             (stage / name).touch()
         try:
@@ -675,7 +785,7 @@ def _previous_entries(out):
 
 
 def _is_incomplete(result):
-    return bool(result.unconfirmed_core or result.uncategorised)
+    return bool(result.unconfirmed_core or result.unverified_required or result.uncategorised)
 
 
 def _slot(row):
@@ -687,8 +797,39 @@ def _check_slot(field, language):
         return
     fields = list(dict.fromkeys(name for name, _ in SLOTS))
     if field not in fields:
-        raise Refused(f"沒有這個欄位：{field}。可用的欄位：{'、'.join(fields)}")
+        raise Refused(
+            f"沒有這個欄位：{field}。可用的欄位：{'、'.join(fields)}；"
+            f"紀錄的欄位，只能用 correct 修正：{'、'.join(RECORD_FIELDS)}"
+        )
     raise Refused(f"{field} {'需要' if field in TEXT_FIELDS else '不能有'} --language")
+
+
+def _check_record_slot(field, language, by):
+    if (field, language) not in RECORD_SLOTS:
+        raise Refused(f"{field} {'不能有' if (field, None) in RECORD_SLOTS else '需要'} --language")
+    if by != "user":
+        raise Refused(
+            f"{field} 是紀錄的內容，只有使用者能修正或撤回；AI 查到的內容要寫入 records/research.jsonl，再另外檢查"
+        )
+
+
+def _records(result):
+    """Return every record of the Build by id."""
+    return {record["id"]: record for records in result.records.values() for record in records}
+
+
+def _record_values(record, field, language):
+    """Return the record values of a field as a list: one for each author, else one or none."""
+    content = (record or {}).get(field)
+    if language:
+        content = (content or {}).get(language)
+    if (field, language) == AUTHORS:
+        return content or []
+    return [content] if content else []
+
+
+def _items(value):
+    return value["value"] if type(value["value"]) is list else [value["value"]]
 
 
 def _values(entry, field, language):
@@ -748,6 +889,7 @@ def _review_items(stage, result, claims):
             for value in _values(entry, field, language)
             if value["confirmed_by"] is None
         ]
+    items += _unverified_items(stage, result, entries)
     for entry_id in result.uncategorised:
         entry, decision = entries[entry_id], decisions[normalise(keys[entry_id])]
         withdrawn = {
@@ -765,6 +907,49 @@ def _review_items(stage, result, claims):
         for row in sorted(selection, key=lambda row: normalise(row["key"]))
         if row["status"] == "review" and normalise(row["key"]) not in unusable
     ]
+    return items
+
+
+def _unverified_items(stage, result, entries):
+    records = _records(result)
+    research = {}
+    for row in read_rows(stage / "records/research.jsonl", optional=True):
+        research.setdefault((row["id"], *_slot(row)), []).append(row)
+    checks = {}
+    for row in read_rows(stage / "records/checks.jsonl", optional=True):
+        checks.setdefault((row["id"], *_slot(row)), {})[row["hash"]] = row
+
+    def reason(slot, value):
+        if value is None:
+            return "目前的紀錄沒有這項內容"
+        if value["source"] != RESEARCH_SOURCE:
+            origin = "由 AI 判斷" if value["origin"] == "ai" else f"取自 {value['source']}"
+            return f"{origin}，還沒有查證"
+        rows = research[slot]
+        if slot[1:] == AUTHORS:
+            rows = [row for row in rows if row["value"] == value["value"]]
+        checked = checks.get(slot, {})
+        check = checked.get(research_hash(rows[0]))
+        if check is None:
+            # The checks of several authors stand side by side, so another one's tells nothing.
+            is_stale = checked and slot[1:] != AUTHORS
+            return "內容或來源在檢查後已改變，要重新檢查" if is_stale else "還沒有對照來源檢查"
+        if check["result"] != "supported":
+            return f"檢查結果是 {check['result']}：{check['reason']}"
+        return "獨立來源不足：至少要兩個網站、兩種語言，並包含來源地的語言，或註明沒有的原因"
+
+    items = []
+    for row in result.unverified_required:
+        slot = row["id"], *_slot(row)
+        values = [value for value in _record_values(records.get(row["id"]), *slot[1:]) if not value["verified_by"]]
+        items += [
+            {
+                "kind": "record", "id": row["id"], "name": _name(entries[row["id"]]), "field": row["field"],
+                "language": row["language"], "value": value and value["value"], "source": value and value["source"],
+                "reason": reason(slot, value),
+            }
+            for value in values or [None]
+        ]
     return items
 
 
@@ -787,6 +972,8 @@ def _targets_of_file(file, entries):
 
 def _target_value(arguments, entry):
     field, language = arguments.field, arguments.language
+    if field in RECORD_FIELDS:
+        raise Refused(f"{field} 是紀錄的內容，不能用 confirm 確認；使用者可以用 correct 修正，也可以重述現在的內容")
     _check_slot(field, language)
     values = _values(entry, field, language)
     if arguments.hash is None and arguments.value is None:
@@ -888,6 +1075,16 @@ def _contents(entries):
     }
 
 
+def _record_contents(result):
+    """Return what the records say, as `_contents` does for the entries."""
+    return {
+        (entry_id, field, language, _json(value["value"]))
+        for entry_id, record in _records(result).items()
+        for field, language in RECORD_SLOTS
+        for value in _record_values(record, field, language)
+    }
+
+
 # Files
 
 
@@ -920,6 +1117,7 @@ def _replace_files(files, then=lambda: None):
     try:
         for path, content in files.items():
             if content is not None:
+                path.parent.mkdir(exist_ok=True)  # inputs/records/ is optional
                 _part(path).write_bytes(content)
         for path, content in files.items():
             replaced.append(path)
@@ -976,6 +1174,14 @@ def _values_text(entry, field, language):
     return "、".join(map(_value_text, _values(entry, field, language))) or NO_DATA if entry else NO_DATA
 
 
+def _record_text(values):
+    """Return the text of the `_record_values` of one field."""
+    if not values:
+        return NO_DATA
+    mark = {"ai": "已查證，AI 依來源核對", "user": "人工修正", None: "未查證"}
+    return "、".join(f"{'、'.join(_items(value)) or '無'}（{mark[value['verified_by']]}）" for value in values)
+
+
 def _item_text(item):
     kind = item["kind"]
     if kind == "held":
@@ -986,6 +1192,11 @@ def _item_text(item):
         return f"  {item['id']} {item['key'] or ''}：{_json(item['correction'])}"
     if kind == "dropped":
         return _drop_text(item)
+    if kind == "record":
+        slot = " ".join(filter(None, [item["field"], item["language"]]))
+        content = "、".join(_items(item)) or "無" if item["value"] is not None else ""
+        shown = f"{content}（未查證）" if content else NO_DATA
+        return f"  {item['id']} {item['name']} {slot}：{shown}\n    原因：{item['reason']}"
     others = "、".join(f"{other['value']}（{other['source']}）" for other in item["candidates"])
     if kind == "category":
         return f"  {item['id']} {item['name']}\n    已撤回的分類：{others}"
@@ -1002,6 +1213,9 @@ def _drop_text(row):
 def _print_incomplete(result):
     if result.unconfirmed_core:
         print(f"未確認的重點內容：{len(result.unconfirmed_core)} 個欄位，查看：{COMMAND} review --kind core")
+    if result.unverified_required:
+        count = len(result.unverified_required)
+        print(f"未查證的必要紀錄內容：{count} 個欄位，查看：{COMMAND} review --kind record")
     if result.uncategorised:
         print(f"沒有分類的詞彙：{len(result.uncategorised)} 筆，查看：{COMMAND} review --kind category")
 

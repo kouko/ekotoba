@@ -13,6 +13,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.maintain import main
 from test_build import contents
+from test_records import check, page, research
 from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
 
 # sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
@@ -349,7 +350,7 @@ def test_review_before_the_first_build(run, inputs, out):
     report = json.loads(text)
     assert code == 0 and report["schema_version"] == 1
     # The 13 fields of the core entry; its English synonyms and its aliases are two values each.
-    assert report["counts"] == {"core": 15, "category": 0, "correction": 1, "dropped": 1, "held": 1, "candidate": 1}
+    assert report["counts"] == {"core": 15, "record": 0, "category": 0, "correction": 1, "dropped": 1, "held": 1, "candidate": 1}
     assert report["total"] == len(report["items"]) == 19
     [name] = [item for item in report["items"] if (item.get("field"), item.get("language")) == ("names", "zh")]
     assert name == {
@@ -504,6 +505,234 @@ def test_removing_the_wiki_source_removes_its_local_file(run, out, tmp_path):
     assert not wiki.exists()
     assert run("fetch")[0] == 0
     assert load(out, wiki).entries["ek-000003"]["descriptions"]["en"] is None
+
+
+CATS, WATERCOLOUR, PERSON = "ek-000001", "ek-000002", "ek-000006"
+STYLE = {
+    ("families", None): ["drawing-painting"],
+    ("era", None): "analogue",
+    ("traits", "zh"): "顏色輕而透明。",
+    ("traits", "ja"): "色が淡く透ける。",
+    ("traits", "en"): "Light, transparent colour.",
+    ("conditions", "zh"): ["看得見紙紋"],
+    ("conditions", "ja"): ["紙の目が見える"],
+    ("conditions", "en"): ["visible paper grain"],
+}
+
+
+@pytest.fixture
+def recorded(run, inputs, tmp_path):
+    """`run` with the sources of records, one author, and a way to confirm every entry value of the core."""
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    for name in ("ekotoba-research", "comfyui-stylebook"):
+        register["sources"].setdefault(name, {**register["sources"]["ekotoba"], "name": name})
+    (inputs / "sources.json").write_text(json.dumps(register), encoding="utf-8")
+    categories = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
+    place = {"id": "author", "name": {}, "holds": "", "subcategories": [{"id": "author/film", "name": {}}]}
+    categories["domains"].append({"id": "visual-authors", "name": {}, "categories": [place]})
+    write(inputs / "categories.json", categories)
+    row = {"id": PERSON, "key": "aoi example", "status": "selected", "reason": None, "core": False}
+    add_rows(inputs / "selection.jsonl", row)
+    add_rows(inputs / "decisions.jsonl", {
+        "key": "aoi example", "domain": "visual-authors", "category": "author", "subcategory": "author/film",
+        "source": "ekotoba", "origin": "ai", "derived_from": [],
+    })
+    name = {"id": PERSON, "field": "names", "language": "en", "by": "user", "value": "Aoi Example"}
+    add_rows(inputs / "corrections.jsonl", name)
+    (inputs / "records").mkdir()
+
+    def confirm_core():
+        batch = tmp_path / "core.jsonl"
+        write(batch, *json.loads(run("review", "--kind", "core", "--json")[1])["items"])
+        assert run("confirm", "--file", str(batch), "--by", "ai")[0] == 0
+
+    return confirm_core
+
+
+def style_rows(entry_id=WATERCOLOUR):
+    return [{"id": entry_id, "field": field, "language": language, "value": value} for (field, language), value in STYLE.items()]
+
+
+def test_user_trait_correction_is_user_verified(run, recorded, inputs, out):
+    run("rebuild")
+    before = contents(out)
+    zh, ja, en = (research(CATS, "traits", language, f"trait {language}") for language in ("zh", "ja", "en"))
+    write(inputs / "records" / "research.jsonl", zh, ja, en)
+    write(inputs / "records" / "checks.jsonl", check(ja))
+    write(inputs / "records" / "required.jsonl", {"id": CATS, "kind": "term"})
+    recorded()
+
+    code, text = run("rebuild")
+    assert code == 1 and "未查證的必要紀錄內容：2 個欄位" in text and "review --kind record" in text
+    assert contents(out) == before
+
+    trait = ("correct", "cat ears", "traits", "--by", "user", "--language")
+    code, text = run(*trait, "zh", "--set", "頭上有貓耳。")
+    assert code == 0 and "舊：trait zh（未查證）" in text and "新：頭上有貓耳。（人工修正）" in text
+    assert run(*trait, "en", "--set", "trait en")[0] == 0  # accepting a text as it stands is a decision too
+    assert "先前已經儲存" in run(*trait, "en", "--set", "trait en")[1]
+    assert run("rebuild")[0] == 0
+    traits = load(out).records[CATS]["traits"]
+    assert {language: (value["value"], value["verified_by"]) for language, value in traits.items()} == {
+        "zh": ("頭上有貓耳。", "user"), "ja": ("trait ja", "ai"), "en": ("trait en", "user"),
+    }
+
+    assert "新：trait en（未查證）" in run(*trait, "en", "--undo")[1]
+    assert rows_in(inputs / "records" / "corrections.jsonl") == [
+        {"id": CATS, "field": "traits", "language": "zh", "value": "頭上有貓耳。"}
+    ]
+
+
+def test_ai_cannot_replace_user_trait(run, recorded, inputs, out, tmp_path):
+    trait = (CATS, "traits", "--language", "zh")
+    assert run("correct", *trait, "--set", "頭上有貓耳。", "--by", "user")[0] == 0
+    batch = tmp_path / "batch.jsonl"
+    write(batch, {"id": CATS, "field": "traits", "language": "zh", "value": "AI"})
+    before = contents(inputs)
+
+    for command in (
+        ["correct", *trait, "--set", "AI"], ["correct", *trait, "--undo"], ["correct", "--file", str(batch)],
+        ["confirm", *trait, "--value", "頭上有貓耳。"],
+    ):
+        code, text = run(*command, "--by", "ai")
+        assert code == 1 and "traits" in text and "紀錄" in text
+        assert contents(inputs) == before
+
+    row = research(CATS, "traits", "zh", "AI")
+    write(inputs / "records" / "research.jsonl", row)
+    write(inputs / "records" / "checks.jsonl", check(row))
+    assert run("rebuild")[0] == 0
+    trait = load(out).records[CATS]["traits"]["zh"]
+    assert (trait["value"], trait["verified_by"]) == ("頭上有貓耳。", "user")
+
+
+def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
+    unchecked, stale, failed, one_host = (
+        research(WATERCOLOUR, "traits", "zh", "未檢查"),
+        research(WATERCOLOUR, "traits", "ja", "変更後"),
+        research(WATERCOLOUR, "traits", "en", "Unsupported."),
+        research(WATERCOLOUR, "era", None, "both", references=[page("ja")]),
+    )
+    link = research(WATERCOLOUR, "authors", None, PERSON)
+    write(inputs / "records" / "research.jsonl", unchecked, stale, failed, one_host, link)
+    write(
+        inputs / "records" / "checks.jsonl", check({**stale, "value": "変更前"}),
+        check(failed, result="unsupported", reason="No page says so."), check(one_host), check(link),
+    )
+    write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
+    write(inputs / "records" / "stylebook-decisions.jsonl", {
+        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "era": "both", "conditions": None,
+        "derived_from": ["comfyui-stylebook"],
+    })
+    write(inputs / "records" / "required.jsonl", {"id": WATERCOLOUR, "kind": "style"})
+
+    report = json.loads(run("review", "--kind", "record", "--json")[1])
+
+    assert report["counts"]["record"] == report["total"] == 11  # eight of the style, three of its author
+    items = {(item["id"], item["field"], item["language"]): item for item in report["items"]}
+    assert items[WATERCOLOUR, "traits", "en"] == {
+        "kind": "record", "id": WATERCOLOUR, "name": "水彩", "field": "traits", "language": "en",
+        "value": "Unsupported.", "source": "ekotoba-research",
+        "reason": "檢查結果是 unsupported：No page says so.",
+    }
+    for slot, reason in {
+        ("families", None): "由 AI 判斷", ("era", None): "獨立來源不足", ("traits", "zh"): "還沒有對照來源檢查",
+        ("traits", "ja"): "檢查後已改變", ("conditions", "en"): "沒有這項內容",
+    }.items():
+        assert reason in items[WATERCOLOUR, *slot]["reason"]
+    assert items[PERSON, "traits", "ja"]["value"] is None
+
+    text = run("review", "--kind", "record")[1]
+    assert "ek-000002 水彩 traits en：Unsupported.（未查證）\n    原因：檢查結果是 unsupported" in text
+
+
+def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, tmp_path):
+    batch = tmp_path / "batch.jsonl"
+    name = {"id": CATS, "field": "names", "language": "ja", "value": "ねこみみ"}
+    write(batch, name, *({**row, "note": "ignored"} for row in style_rows()))
+
+    code, text = run("correct", "--file", str(batch), "--by", "user")
+
+    assert code == 0 and "已儲存 9 項修正（使用者）" in text
+    assert "已儲存 0 項" in run("correct", "--file", str(batch), "--by", "user")[1]
+    families = ("correct", WATERCOLOUR, "families", "--by", "user")
+    assert "新：photography、drawing-painting（人工修正）" in run(*families, "--add", "photography")[1]
+    assert "新：photography（人工修正）" in run(*families, "--remove", "drawing-painting")[1]
+    grain = ("correct", WATERCOLOUR, "conditions", "--language", "zh", "--by", "user")
+    assert "新：看得見紙紋、水痕（人工修正）" in run(*grain, "--add", "水痕")[1]
+    write(batch, *({**row, "value": []} for row in style_rows() if row["field"] == "conditions"))
+    assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
+    assert "先前已經儲存" in run(*grain, "--empty")[1]
+    assert run("correct", WATERCOLOUR, "authors", "--add", PERSON, "--by", "user")[0] == 0
+    assert run("rebuild")[0] == 0
+    data = load(out)
+    record = data.records[WATERCOLOUR]
+    assert record["families"]["value"] == ["photography"] and record["conditions"]["zh"]["value"] == []
+    assert [link["value"] for link in record["authors"]] == [PERSON]
+    assert data.entries[CATS]["names"]["ja"]["value"] == "ねこみみ"
+
+
+@pytest.mark.parametrize(
+    ("arguments", "named"),
+    [
+        ([WATERCOLOUR, "traits", "--set", "x"], "--language"),
+        ([WATERCOLOUR, "era", "--language", "zh", "--set", "both"], "--language"),
+        ([WATERCOLOUR, "era", "--set", "old"], "old"),
+        ([WATERCOLOUR, "era", "--empty"], "era"),
+        ([WATERCOLOUR, "families", "--set", "photography"], "--add"),
+        ([WATERCOLOUR, "families", "--remove", "photography"], "photography"),
+        ([WATERCOLOUR, "authors", "--add", CATS], CATS),
+        ([WATERCOLOUR, "authors", "--undo"], WATERCOLOUR),
+        (["ek-000099", "era", "--set", "both"], "ek-000099"),
+        ([CATS, "era", "--set", "both"], CATS),
+    ],
+    ids=["no-language", "needless-language", "unknown-era", "era-emptied", "list-set", "item-not-in-list",
+         "author-is-none", "nothing-to-undo", "unknown-id", "half-a-style"],
+)
+def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inputs, arguments, named):
+    write(inputs / "records" / "corrections.jsonl", *style_rows())
+    before = contents(inputs)
+
+    code, text = run("correct", *arguments, "--by", "user")
+
+    assert code == 1 and named in text
+    assert contents(inputs) == before
+
+
+def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
+    write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
+    write(inputs / "records" / "stylebook-decisions.jsonl", {
+        "key": "wash", "id": WATERCOLOUR, "families": ["drawing-painting"], "era": "both", "conditions": None,
+        "derived_from": ["comfyui-stylebook"],
+    })
+    write(
+        inputs / "records" / "research.jsonl",
+        research(CATS, "traits", "en", "Derived.", derived_from=["comfyui-stylebook"]),
+        research(CATS, "traits", "zh", "保留"),
+    )
+    assert run("rebuild")[0] == 0
+    before = contents(inputs), contents(out)
+
+    code, text = run("remove-source", "comfyui-stylebook")
+    # Families, era and the trait of the style; one trait of the term.
+    assert code == 0 and "消失的紀錄內容：4 項" in text and "消失的紀錄：1 筆" in text
+    assert (contents(inputs), contents(out)) == before
+
+    assert run("remove-source", "comfyui-stylebook", "--apply")[0] == 0
+    assert not (inputs / "stylebook.jsonl").exists()
+    records = load(out).records
+    assert records.keys() == {CATS} and records[CATS]["traits"]["en"] is None
+    assert run("rebuild")[0] == 0
+
+
+def test_failed_removal_restores_the_stylebook(run, recorded, inputs, out):
+    write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
+    write(inputs / "records" / "stylebook-decisions.jsonl", {"key": "wash", "omitted": "a technique"})
+    out.parent.write_text("a file in the place of the folder", encoding="utf-8")
+    before = contents(inputs)
+
+    assert run("remove-source", "comfyui-stylebook", "--apply")[0] == 1
+    assert contents(inputs) == before
 
 
 def test_failed_download_keeps_dataset(run, cache, out):
