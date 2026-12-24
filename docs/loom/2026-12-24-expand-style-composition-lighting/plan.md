@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — plan
-intent: 2026-12-24-expand-style-composition-lighting@b3dc0db
-spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@11e0b0d
+intent: 2026-12-24-expand-style-composition-lighting@7e38cca
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@fa1a2a6
 charter: 1.1
 
 ## Task DAG
@@ -70,10 +70,20 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A3 positive: trial-records-build-verified; negative: unsupported-statement-not-verified. A4 positive: disposable-camera-needs-frontal-flash; boundary: style-without-conditions-is-empty.
 - Risk: Six styles, two terms and two authors, across origins. Writer and checker are separate agents. The guide is corrected before the volume work; repeated failure stops the wave.
 
-**W2-03 Stylebook decisions**  after: W2-02  acceptance: 1, 8, 9
+**W2-07 Groups and techniques in the lookup**  after: W2-02  acceptance: 11
+- Files: plugin/ekotoba/dataset.py, plugin/ekotoba/cli.py, tests/fixtures/dataset/, tests/test_dataset.py, tests/test_cli_styles.py, tests/test_cli_entry.py
+- Test: A11 positive: technique-lists-its-styles; negative: unknown-group-exit-2; boundary: style-without-techniques-shown.
+- Risk: user-decided after W2-02 landed (REQ-11). Existing cases in the named test files are preserved. `used_by` is derived, never stored.
+
+**W2-08 Groups and techniques in the build**  after: W2-07  acceptance: 11
+- Files: pipeline/records.py, pipeline/build.py, pipeline/maintain.py, inputs/categories.json, tests/fixtures/inputs/, tests/test_records.py, tests/test_build_decisions.py, tests/test_maintain.py
+- Test: A11 positive: technique-link-built; negative: link-to-a-style-rejected; boundary: unverified-link-of-common-style-is-named.
+- Risk: The core rule for entries of `style` widens from `style/look` (REQ-11). Decisions accept words that need a term record. Existing cases in the named test files are preserved.
+
+**W2-03 Stylebook decisions**  after: W2-08  acceptance: 1, 8, 9, 11
 - Files: inputs/records/stylebook-decisions.jsonl, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, tests/test_inputs.py
-- Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed.
-- Risk: AI judges family, conditions and matches to existing entries, marked unverified. Texts pass the minors rules first.
+- Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed. A11 positive: named-movements-are-styles; negative: science-fiction-left-movement.
+- Risk: AI judges group, place, family, conditions, techniques and matches, marked unverified; two judges per word, a third where they differ. Also places the 278 older `style` entries again. Texts pass the minors rules first.
 
 **W2-04 Six suspect entries**  after: W2-02  acceptance: 10
 - Files: inputs/corrections.jsonl, inputs/confirmations.jsonl, inputs/records/synonym-evidence.jsonl, tests/test_inputs.py
@@ -82,9 +92,9 @@ the comparison of a real rebuild with it is expected to differ.
 
 ### Wave 3 — volume research
 
-**W3-01 Common styles**  after: W2-03, W2-04  acceptance: 1, 2, 4, 8
+**W3-01 Common styles**  after: W2-03, W2-04  acceptance: 1, 2, 4, 8, 11
 - Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
-- Test: A1 positive: 15-per-family; boundary: analogue-and-digital-covered. A2 positive: common-styles-have-background; negative: missing-background-is-named. A4 positive: conditions-assessed; boundary: empty-list-is-checked. A8 positive: 140-to-160-verified; negative: single-language-text-fails.
+- Test: A1 positive: 15-per-family; boundary: analogue-and-digital-covered. A2 positive: common-styles-have-background; negative: missing-background-is-named. A4 positive: conditions-assessed; boundary: empty-list-is-checked. A8 positive: 140-to-160-verified; negative: single-language-text-fails. A11 positive: common-style-techniques-verified; negative: unverified-technique-is-named.
 - Risk: Batches by origin, one writer and one checker each. A style that cannot meet the source rule is replaced (REQ-8). Batches write separate files, merged by one agent.
 
 **W3-02 Composition and lighting terms**  after: W3-01  acceptance: 5
@@ -97,9 +107,9 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A9 positive: named-authors-verified; negative: unverified-named-author-is-named.
 - Risk: Links from styles to authors are added here, so earlier builds are not blocked. Sources in the author's native language first (REQ-9). Texts cover the work only, never private facts.
 
-**W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-03  acceptance: 1, 7, 8, 10
+**W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-03  acceptance: 1, 7, 8, 10, 11
 - Files: plugin/data/, tests/test_real_dataset.py, tests/fixtures/before-expansion.json
-- Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing.
+- Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing. A11 positive: three-groups-filled; boundary: word-in-two-groups-in-each.
 - Risk: The fixture records every old id, name, synonym and tag as hashes before the change (REQ-7). A real rebuild needs the cached snapshots.
 
 ### Wave 4 — skill and documents
@@ -123,7 +133,8 @@ the comparison of a real rebuild with it is expected to differ.
 ① — what — 「這就是你要的嗎？」
 ① — what — 「要照這個用法，並確認上一則的完整需求嗎？」
 ② — behaviour — 「以上就是你要的使用方式嗎？」
-② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」; 「原文名稱應該要加（作為查證用） 另外我發現特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」; 「同意，刪除 analogue_digital 並修改驗收條件」)
+② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」; 「原文名稱應該要加（作為查證用） 另外我發現特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」; 「同意，刪除 analogue_digital 並修改驗收條件」; 「特定風格會慣用特定的技法組合 但是特定技法並不見得只會綁定單一風格使用」)
+② — behaviour — 「你同意這個版本和三點調整嗎？」 (answer: 「同意，更新規格並開始套用」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.
