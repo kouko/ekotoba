@@ -92,6 +92,10 @@ items. Each item has "kind" and
                   fields of the stored row. The source changed the text, and the
                   new one is in use; review it and withdraw the row with
                   `drop --undo`, whose FILE can hold this item
+    quote         a quote that is not on its record, because no verified value of
+                  its field cites the page: "id", "name" and "quote", the stored
+                  row. Check the value, or change or delete the row in
+                  records/source-quotes.jsonl
     held          a tag awaiting exclusion review: "tag"
     candidate     a term the judge could not place: "key", "id", "reason"
 The last two are decided by a new verdict, see `pipeline.selection`.
@@ -143,7 +147,7 @@ COMMAND = "uv run python -m pipeline.maintain"
 USAGE = f"""\
 用法：{COMMAND} fetch
       {COMMAND} rebuild
-      {COMMAND} review [--kind core|record|category|correction|dropped|held|candidate] [--json]
+      {COMMAND} review [--kind core|record|category|correction|dropped|quote|held|candidate] [--json]
       {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
@@ -168,6 +172,7 @@ KINDS = {
     "category": "沒有分類的詞彙",
     "correction": "詞彙已不存在的修正",
     "dropped": "來源已改變、不再有作用的捨棄項目",
+    "quote": "沒有放進紀錄的原句，因為欄位中已查證的內容沒有引用它的頁面",
     "held": "等待排除審查的標籤",
     "candidate": "無法判定的候選詞",
 }
@@ -921,6 +926,10 @@ def _review_items(stage, result, claims):
     for row in result.orphaned_corrections:
         items.append({"kind": "correction", "id": row["id"], "key": keys.get(row["id"]), "correction": row})
     items += [{"kind": "dropped", **row} for row in result.unmatched_drops]
+    items += [
+        {"kind": "quote", "id": row["id"], "name": _name(entries[row["id"]]), "quote": row}
+        for row in result.left_off_quotes
+    ]
     items += [{"kind": "held", "tag": held[form]} for form in sorted(held)]
     items += [
         {"kind": "candidate", "key": row["key"], "id": row["id"], "reason": row["reason"]}
@@ -1215,6 +1224,10 @@ def _item_text(item):
         return f"  {item['id']} {item['key'] or ''}：{_json(item['correction'])}"
     if kind == "dropped":
         return _drop_text(item)
+    if kind == "quote":
+        row = item["quote"]
+        text = f"（無原句：{row['reason']}）" if row["quote"] is None else row["quote"]
+        return f"  {item['id']} {item['name']} {row['field']} {row['url']}：{text}"
     if kind == "record":
         slot = " ".join(filter(None, [item["field"], item["language"]]))
         content = "、".join(_items(item)) or "無" if item["value"] is not None else ""

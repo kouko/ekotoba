@@ -103,6 +103,13 @@ def add_stylebook(inputs):
     add_rows(inputs, "records/stylebook-decisions.jsonl", FOG_DECISION, REN_DECISION, TEAPOT_DECISION)
 
 
+def source_quote(entry_id=TERM, **changes):
+    return {
+        "id": entry_id, "field": "visual_traits", "url": page("ja")["url"], "language": "ja", "quote": "髪が明るく光る。",
+        "reason": None, **changes,
+    }
+
+
 def missing(entry_id, field, language=None):
     return {"id": entry_id, "field": field, "language": language}
 
@@ -184,6 +191,30 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
     }
     assert [family["name"]["zh"] for family in catalogue["families"]] == [
         "攝影", "影視", "動畫", "手繪與繪畫", "印刷與平面", "3D 與遊戲",
+    ]
+
+
+def test_quote_built_from_input(stored, out):  # noqa: F811
+    add_checked(stored, *camera_rows())
+    refused = {"url": page("en")["url"], "language": "en", "quote": None, "reason": "The site forbids reuse."}
+    longest = "光" * 300
+    add_rows(
+        stored, "records/source-quotes.jsonl",
+        source_quote(CAMERA, field="conditions", quote=longest), source_quote(CAMERA, field="historical_background"),
+        source_quote(CAMERA), source_quote(CAMERA, **refused),
+    )
+
+    assert build(stored, RECORD_CLAIMS, out).left_off_quotes == []
+
+    ja = {"url": "https://ja.example.org/page", "language": "ja", "quote": "髪が明るく光る。", "reason": None}
+    assert load(out).records[CAMERA]["source_quotes"] == [
+        {
+            "field": "visual_traits", "url": "https://en.example.org/page", "language": "en", "quote": None,
+            "reason": "The site forbids reuse.",
+        },
+        {"field": "visual_traits", **ja},
+        {"field": "historical_background", **ja},
+        {"field": "conditions", **ja, "quote": longest},
     ]
 
 
@@ -497,6 +528,8 @@ def test_row_and_list_order_do_not_change_the_result(stored, out, tmp_path):  # 
     add_stylebook(stored)
     links = [research(CAMERA, "authors", None, author) for author in (AUTHOR, OTHER_AUTHOR)]
     add_checked(stored, *camera_rows(), *links)
+    quotes = [source_quote(CAMERA, url=page(language)["url"], language=language) for language in ("ja", "en")]
+    add_rows(stored, "records/source-quotes.jsonl", *quotes)
     build(stored, RECORD_CLAIMS, out)
     for path in (stored / "records").iterdir():
         write(path, *reversed(rows_in(path)))
@@ -555,6 +588,14 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("stylebook-decisions", {**REN_DECISION, "techniques": [FLASH]}, "author"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted", "references": []},
          "references"),
+        pytest.param("source-quotes", source_quote(quote="光" * 301), "300", id="quote-over-300-characters-rejected"),
+        ("source-quotes", source_quote(reason="The site forbids reuse."), "either a quote or a reason"),
+        ("source-quotes", source_quote(quote=None), "either a quote or a reason"),
+        ("source-quotes", source_quote(field="families"), "families"),
+        ("source-quotes", source_quote(url="https://dic.pixiv.net/a/x"), "dic.pixiv.net"),
+        ("source-quotes", source_quote(url="https://danbooru.donmai.us/wiki_pages/x"), "danbooru.donmai.us"),
+        ("source-quotes", source_quote(url="https://github.com/x/visual-style-compendium/blob/main/README.md"),
+         "visual-style-compendium"),
     ],
 )
 def test_malformed_row_is_named_with_its_file(stored, out, file, row, named):  # noqa: F811
@@ -576,6 +617,11 @@ def test_broken_and_repeated_rows_are_named(stored, out):  # noqa: F811
 
     write(stored / "records" / "research.jsonl", original_name(), original_name(language="fr"))
     with pytest.raises(BuildError, match="research.jsonl row 2: .*twice"):
+        build(stored, RECORD_CLAIMS, out)
+
+    write(stored / "records" / "source-quotes.jsonl", source_quote(), source_quote(quote="別の文。"))
+    write(stored / "records" / "research.jsonl")
+    with pytest.raises(BuildError, match="source-quotes.jsonl row 2: .*twice"):
         build(stored, RECORD_CLAIMS, out)
 
     (stored / "records" / "research.jsonl").write_text("{", encoding="utf-8")

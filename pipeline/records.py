@@ -81,6 +81,17 @@ synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: 
                   "unsettled": it is kept, the AI cannot confirm it, and it does
                   not block the build
 
+source-quotes.jsonl   what a page says, as evidence for a field of a record:
+    "id"
+    "field"               "visual_traits", "historical_background" or "conditions"
+    "url"                 the page, as in the references of that field. One row for
+                          each page and field; none for a page of FORBIDDEN_HOSTS
+                          or FORBIDDEN_PROJECT
+    "language"            language of the page
+    "quote"               the passage word for word, at most QUOTE_LIMIT characters,
+                          or null when it cannot be read or reused
+    "reason"              why there is no quote, else null
+
 inputs/stylebook.jsonl, which `pipeline.stylebook` writes, holds the English
 texts as published: {"key", "kind": "style" | "author", "name", "traits"}. "key"
 is unique in the file. "traits" is null for an item without a text. Other fields
@@ -105,6 +116,11 @@ check only, and an original name the check and one independent reference in its
 own language. Any change to the value, its references, origin language or note
 changes the hash. An unverified value is published without its references.
 
+A quote is outside the hash: it adds evidence and changes no statement. It is on
+the record while a published value of its field, in any language, has the page in
+its references. A quote whose page left them, or whose values are all unverified,
+is left off, which does not fail the build; `Records.left_off_quotes` names it.
+
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
@@ -123,12 +139,17 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, RECORD_LANGUAGES, STYLE_CATEGORY, entry_groups, normalise
+from ekotoba.dataset import (
+    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, RECORD_LANGUAGES, STYLE_CATEGORY, entry_groups, normalise,
+)
 from pipeline.files import read_rows
 
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
+# No text of these may be stored: their hosts, subdomains included, and the repository of 《画风图鉴》.
+FORBIDDEN_HOSTS = ("pixiv.net", "donmai.us")
+FORBIDDEN_PROJECT = "visual-style-compendium"
 FAMILIES = [
     {"id": "photography", "name": {"zh": "攝影", "en": "Photography"}},
     {"id": "film-tv", "name": {"zh": "影視", "en": "Film and television"}},
@@ -162,6 +183,7 @@ class Records:
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
+    left_off_quotes: list  # rows of source-quotes.jsonl whose page no published value of the field cites
 
 
 def slot_of(field, language):
@@ -208,6 +230,7 @@ def read_records(inputs, entries, removed):
             record = _with_texts({"id": entry_id}, slots)
         if record:
             by_kind[kind].append(record)
+    left_off_quotes = _add_quotes(by_kind, [row for row in rows.quotes if row["id"] in rows.entries])
 
     unverified = [
         {"id": entry_id, "field": field, "language": language}
@@ -217,7 +240,7 @@ def read_records(inputs, entries, removed):
     unsettled = {
         (row["id"], row["language"], normalise(row["value"])) for row in rows.evidence if row["verdict"] == "unsettled"
     }
-    return Records(by_kind, required, techniques, unverified, unsettled)
+    return Records(by_kind, required, techniques, unverified, unsettled, left_off_quotes)
 
 
 # Joining the rows
@@ -365,7 +388,7 @@ def _with_texts(record, slots):
         background = dict.fromkeys(RECORD_LANGUAGES)
     return {
         **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "visual_traits": traits,
-        "source_quotes": [],  # no input holds quotes yet
+        "source_quotes": [],  # `_add_quotes` fills it once the record has all its fields
     }
 
 
@@ -380,6 +403,20 @@ def _style(entry_id, slots, common):
         "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
         **{slot[0]: sorted(slots.get(slot, []), key=lambda link: link["value"]) for slot in LINKS},
     }
+
+
+def _add_quotes(by_kind, rows):
+    """Put each quote on its record if the field there cites its page, and return the rows left off."""
+    records = {record["id"]: record for kind in by_kind.values() for record in kind}
+    left_off = []
+    for row in sorted(rows, key=lambda row: (row["id"], QUOTED_FIELDS.index(row["field"]), row["url"])):
+        record = records.get(row["id"], {})
+        values = (record.get(row["field"]) or {}).values()  # a term or author has no conditions
+        if any(page["url"] == row["url"] for value in values if value for page in value["references"]):
+            record["source_quotes"].append({name: content for name, content in row.items() if name != "id"})
+        else:
+            left_off.append(row)
+    return left_off
 
 
 # Reading and checking the files
@@ -421,6 +458,7 @@ class _Files:
         self.corrections = _read(inputs, "records/corrections.jsonl", self._correction_key).values()
         self.required = _read(inputs, "records/required.jsonl", self._required_key).values()
         self.evidence = _read(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
+        self.quotes = _read(inputs, "records/source-quotes.jsonl", self._quote_key).values()
 
     def _stylebook_key(self, row):
         _check(row["kind"] in ("style", "author"), f"unknown kind {row['kind']!r}")
@@ -530,6 +568,21 @@ class _Files:
         _check(row["references"] or row["verdict"] == "unsettled", f"{row['verdict']} without references")
         return row["id"], row["language"], normalise(row["value"])
 
+    def _quote_key(self, row):
+        _check_fields(row, "id", "field", "url", "language", "quote", "reason")
+        field, url, quote, reason = row["field"], row["url"], row["quote"], row["reason"]
+        _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
+        self._check_entry(row["id"], is_author=False if field == "conditions" else None)
+        _check_address(url)
+        host = urlsplit(url).hostname
+        is_forbidden = any(f".{host}".endswith(f".{name}") for name in FORBIDDEN_HOSTS)
+        _check(not is_forbidden and FORBIDDEN_PROJECT not in url.lower(), f"no quote may come from {url}")
+        _check_language(row["language"])
+        _check((quote is None) != (reason is None), "a row needs either a quote or a reason")
+        _check_text(reason if quote is None else quote)
+        _check(quote is None or len(quote) <= QUOTE_LIMIT, f"the quote is over {QUOTE_LIMIT} characters")
+        return row["id"], field, url
+
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
         _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
@@ -612,13 +665,17 @@ def _check_language(code):
     _check(_is_language(code), f"{code!r} is no language code")
 
 
+def _check_address(url):
+    address = urlsplit(url)
+    _check(address.scheme in ("http", "https") and address.hostname, f"{url!r} is no web address")
+
+
 def _check_references(references):
     _check(type(references) is list, "references is no list")
     for reference in references:
         _check_fields(reference, "title", "url", "language", "retrieved")
         _check_text(reference["title"])
-        address = urlsplit(reference["url"])
-        _check(address.scheme in ("http", "https") and address.hostname, f"{reference['url']!r} is no web address")
+        _check_address(reference["url"])
         _check_language(reference["language"])
         _check(re.fullmatch(r"\d{4}-\d\d-\d\d", reference["retrieved"]), f"{reference['retrieved']!r} is no date")
         date.fromisoformat(reference["retrieved"])
