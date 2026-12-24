@@ -111,6 +111,12 @@ NAMED_AUTHORS = {  # common style -> the authors that its texts name as its make
 GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
 BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net"}  # they forbid reprinting
 NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
+TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
+    "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),
+    "style:ps1_realtime": ("www.gcores.com", "www.copetti.org"),
+    "style:silhouette_cutout_animation": ("www.chinawriter.com.cn", "jeunepublic.veocinemas.fr"),
+    "anime_coloring": ("zh.moegirl.org.cn", "ja.wikipedia.org"),
+}
 DUPLICATE_AUTHOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
@@ -482,6 +488,40 @@ def test_site_that_forbids_reprinting_has_paraphrases_and_no_quote():
     assert {(row["quote"], row["reason"]) for row in quotes_of({*BANNED_SITES, NO_AI_SITE})} == {(None, "reuse not allowed")}
     paraphrased = {urlsplit(row["url"]).hostname for row in stored("records/source-paraphrases")}
     assert BANNED_SITES <= paraphrased and NO_AI_SITE not in paraphrased
+
+
+def test_page_that_retells_foreign_material_is_replaced_by_its_source():
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    pages = [(row["id"], page["url"]) for row in stored("records/research")
+             if row["field"] == "visual_traits" for page in row["references"]]
+    quoted = [(row["id"], row["url"]) for row in stored("records/source-quotes") if row["field"] == "visual_traits"]
+    for key, (retelling, source) in TRACED.items():
+        for rows in (pages, quoted):
+            hosts = {urlsplit(url).hostname for entry_id, url in rows if entry_id == ids[key]}
+            assert source in hosts and retelling not in hosts, key
+
+
+def test_changed_text_needs_a_new_check(cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    path = inputs / "records" / "research.jsonl"
+    [style] = [row["id"] for row in stored("selection") if row["key"] == next(iter(TRACED))]
+    rows = read_rows(path)
+    [text] = [row for row in rows if (row["id"], row["field"], row["language"]) == (style, "visual_traits", "ja")]
+    text["value"] += "夜の街も多い。"
+    write_rows(path, *rows)
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    assert result.unverified_required == [{"id": style, "field": "visual_traits", "language": "ja"}]
+    assert not out.exists()
+
+
+def test_each_page_behind_a_verified_text_has_a_quote_or_a_reason():
+    cited = {
+        (row["id"], row["field"], page["url"]) for row in stored("records/research") for page in row["references"]
+        if row["value"] and row["field"] in ("visual_traits", "historical_background", "conditions")
+    }
+    assert cited - {(row["id"], row["field"], row["url"]) for row in stored("records/source-quotes")} == set()
 
 
 def without_background(research, checks):
