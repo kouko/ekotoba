@@ -100,7 +100,9 @@ CAMERA_RECORD = f"""\
 相關作者：（無資料）
 依據 1：Invented page on disposable-camera (ko)\thttps://example.org/ko/disposable-camera\t韓文\t取得日期 2026-12-24
 依據 2：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
+來源原句：手前の被写体は白く飛び、背景は暗く沈みます。
 依據 3：Invented page on disposable-camera (en)\thttps://example.org/en/disposable-camera\t英文\t取得日期 2026-12-24
+（無原句：Invented reason: the page forbids reuse.）
 """
 
 
@@ -116,6 +118,20 @@ def test_style_shown_with_its_record_and_sources(run):  # noqa: F811
     assert output.startswith("ek-000101\t無動漫標籤\t未確認\n")
     assert "中文名稱：即可拍［來源：wikidata；未確認］\n" in output
     assert record_lines(output) == CAMERA_RECORD
+
+
+def test_repeated_quote_shown_once_under_its_page(run, dataset):  # noqa: F811
+    path = ["historical_background", "zh", "references", 0, "title"]
+    edit_record(dataset, STYLES, "ek-000101", path, "Another title of the same page")
+    traits, reason = json.loads(run("show", "ek-000101", "--json")[1])["record"]["source_quotes"]
+    background = {**traits, "field": "historical_background"}
+    edit_record(dataset, STYLES, "ek-000101", ["source_quotes"], [traits, reason, background])
+
+    lines = run("show", "ek-000101", root=dataset)[1].splitlines()
+
+    quote = "來源原句：手前の被写体は白く飛び、背景は暗く沈みます。"
+    assert lines.count(quote) == 1
+    assert "\thttps://example.org/ja/disposable-camera\t" in lines[lines.index(quote) - 1]
 
 
 def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811

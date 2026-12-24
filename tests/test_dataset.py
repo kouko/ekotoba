@@ -153,6 +153,7 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
         pytest.param(TERMS, '"ja": {"value": "頭頂と', '"jp": {"value": "頭頂と', id="traits-without-japanese-field"),
         pytest.param(TERMS, '"original_name": null, ', "", id="record-without-original-name-field"),
+        pytest.param(AUTHORS, ', "source_quotes": []', "", id="record-without-source-quotes-field"),
         pytest.param(TERMS, "ek-000104", "ek-000099", id="record-of-unknown-entry"),
         pytest.param(TERMS, "ek-000104", "ek-000101", id="second-record"),
         pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-author"),
@@ -199,6 +200,15 @@ def test_load_historical_background_and_original_name():
     assert (cel["historical_background"], cel["original_name"]) == ({"zh": None, "ja": None, "en": None}, None)
 
 
+def test_quote_for_a_page_cited_in_one_language_only(dataset):
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "zh", "references"], [])
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "zh", "verified_by"], None)
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "ja"], None)
+    edit_record(dataset, STYLES, "ek-000101", ["source_quotes", 0, "quote"], "あ" * 300)
+
+    assert load(dataset).records["ek-000101"]["source_quotes"][0]["quote"] == "あ" * 300
+
+
 def test_conditions_not_assessed_differ_from_none():
     records = load(FIXTURE).records
 
@@ -229,6 +239,15 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "origin_language_note"], "", id="blank-note"),
         pytest.param(AUTHORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+        # The Korean page is cited by the original name only.
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "url"], "https://example.org/ko/disposable-camera",
+                     id="quote-for-an-uncited-page"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "field"], "families", id="quote-for-another-field"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "quote"], "あ" * 301, id="quote-over-300-characters"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "quote"], None, id="neither-quote-nor-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "reason"], "Gone.", id="both-quote-and-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "reason"], " ", id="blank-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "language"], "", id="quote-without-language"),
     ],
 )
 def test_damaged_record_is_named(dataset, file, entry_id, path, content):

@@ -741,9 +741,14 @@ def _record_text(record, groups, dataset):
             # A technique or concept is not expected to have techniques, so none is no gap there.
             if not record[field] and (field == "authors" or "style" in groups):
                 lines.append(f"{label}：{NO_DATA}")
+    passages = {}  # url -> its lines, each once, also when it supports several fields
+    for item in record["source_quotes"]:
+        text = f"（無原句：{item['reason']}）" if item["quote"] is None else f"來源原句：{item['quote']}"
+        passages.setdefault(item["url"], {})[text] = None
     for number, page in enumerate(references, 1):
         language = LANGUAGE_NAMES.get(page["language"], page["language"])
         lines.append(f"依據 {number}：{page['title']}\t{page['url']}\t{language}\t取得日期 {page['retrieved']}")
+        lines.extend(passages.pop(page["url"], ()))
     return "\n".join(lines)
 
 

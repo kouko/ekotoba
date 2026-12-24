@@ -64,6 +64,14 @@ entries of other domains. All fields of its kind are present:
                                   language of the place of origin, with one more
                                   field "language": its code, such as "ko", never
                                   Chinese, Japanese or English
+    source_quotes                 list of {"field": "visual_traits",
+                                  "historical_background" or "conditions", "url",
+                                  "language", "quote", "reason"}: the passage of a
+                                  page that supports the field, word for word in the
+                                  language of the page, at most 300 characters, or
+                                  the reason why there is none; the other is null.
+                                  "url" is among the references of the field in some
+                                  language. Empty when nothing was collected
 and in the kind "styles" only:
     common                        boolean, true for a common style
     families                      record value holding a list of family ids, never empty
@@ -103,6 +111,8 @@ RECORD_LANGUAGES = ("zh", "ja", "en")
 AUTHOR_DOMAIN = "visual-authors"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
+QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
+QUOTE_LIMIT = 300  # characters
 
 
 class DatasetError(Exception):
@@ -341,6 +351,9 @@ def _check_record(record, kind, entries, families, groups, sources):
         _check_content(original_name["language"])
         is_foreign = original_name["language"].split("-")[0] not in RECORD_LANGUAGES
         _check(is_foreign, f"{record_id} has an original name in a language of the names")
+    _check_content(record["source_quotes"], list)
+    for item in record["source_quotes"]:
+        _check_source_quote(item, record)
     if kind != "styles":
         return
 
@@ -365,6 +378,18 @@ def _check_record(record, kind, entries, families, groups, sources):
     for author in record["authors"]:
         _check_record_value(author, sources)
         _check(entries[author["value"]]["domain"] == AUTHOR_DOMAIN, f"{author['value']} is no author entry")
+
+
+def _check_source_quote(item, record):
+    field, url, quote, reason = item["field"], item["url"], item["quote"], item["reason"]
+    _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
+    values = (record.get(field) or {}).values()  # a term or author has no conditions
+    cited = {page["url"] for value in values if value for page in value["references"]}
+    _check(url in cited, f"{record['id']} has a quote from {url}, which its {field} does not cite")
+    _check_content(item["language"])
+    _check((quote is None) != (reason is None), f"{record['id']} needs either a quote or a reason for {url}")
+    _check_content(reason if quote is None else quote)
+    _check(quote is None or len(quote) <= QUOTE_LIMIT, f"{record['id']} has a quote over {QUOTE_LIMIT} characters")
 
 
 def _check_record_value(value, sources, kind=str):

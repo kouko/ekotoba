@@ -365,6 +365,7 @@ def _with_texts(record, slots):
         background = dict.fromkeys(RECORD_LANGUAGES)
     return {
         **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "visual_traits": traits,
+        "source_quotes": [],  # no input holds quotes yet
     }
 
 

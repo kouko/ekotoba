@@ -157,6 +157,7 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
         "id": CAMERA,
         "common": True,
         "original_name": None,
+        "source_quotes": [],
         "historical_background": {
             "zh": verified("閃光燈緊貼鏡頭，只照亮近處。"),
             "ja": verified("発光部がレンズに近く、手前だけを照らす。"),
@@ -399,6 +400,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "id": FOG,
             "common": False,
             "original_name": None,
+            "source_quotes": [],
             "historical_background": {"zh": None, "ja": None, "en": None},
             "families": unverified(["drawing-painting"], "ekotoba", "ai"),
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
@@ -409,6 +411,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
         OTHER_AUTHOR: {
             "id": OTHER_AUTHOR,
             "original_name": None,
+            "source_quotes": [],
             "historical_background": {"zh": None, "ja": None, "en": None},
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Long static shots.", "comfyui-stylebook", "source")},
         },
