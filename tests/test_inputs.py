@@ -516,6 +516,17 @@ def test_missing_japanese_name_of_a_checked_term_is_named(cache, tmp_path):
     assert terms_without_a_name(build(inputs, read_claims(inputs, cache), tmp_path / "data")) == [("sidelighting", "ja")]
 
 
+def test_word_without_a_source_finds_its_term_unconfirmed(built, capsys):
+    result, data = built
+    [term] = [row["id"] for row in stored("selection") if row["key"] == "three-point_lighting"]
+    [entry] = [entry for entry in result.entries if entry["id"] == term]
+
+    assert main(["search", "三點式打光"], root=data) == 0
+    assert capsys.readouterr().out.startswith(term)
+    confirmed = {value["value"]: value["confirmed_by"] for value in entry["synonyms"]["zh"]}
+    assert (confirmed["三點式打光"], confirmed["三點打光"]) == (None, "ai")
+
+
 def words(entry, language):
     values = [entry["names"][language], *entry["synonyms"][language]]
     return {value["value"] for value in values if value}

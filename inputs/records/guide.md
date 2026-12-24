@@ -785,8 +785,8 @@ one of `print-graphic`; they are not part of the 147.
 ### Composition and lighting terms
 
 30 terms, all researched. Each checked term needs a name in zh, ja and en besides the
-three trait texts. The four marked "no ... name" lack one that a page supports, so they
-have a record but are not checked terms; 26 are. The first ten are required by the
+three trait texts. The two marked "no ... name" lack one that a page supports, so they
+have a record but are not checked terms; 28 are. The first ten are required by the
 specification; the others are chosen [K]. The words in the table are working names.
 
 | zh | en | Entry | Place | Watch |
@@ -804,8 +804,8 @@ specification; the others are chosen [K]. The words in the table are working nam
 | 左右對稱 | symmetry | ek-004152 | keeps its place | |
 | 中央構圖 | centred composition | ek-009571 | `composition/arrangement` | |
 | 三角形構圖 | triangular composition | ek-009585 | `composition/arrangement` | |
-| S 形構圖 | S-curve composition | ek-009582 | `composition/arrangement` | no zh name |
-| 放射線構圖 | radial composition | ek-009581 | `composition/arrangement` | no zh name; not 集中線, drawn lines |
+| S 形構圖 | S-curve composition | ek-009582 | `composition/arrangement` | |
+| 放射線構圖 | radial composition | ek-009581 | `composition/arrangement` | not 集中線, drawn lines |
 | 黃金比例構圖 | golden ratio composition | ek-009578 | `composition/arrangement` | not the same as 三分法 |
 | 前中後景層次 | foreground, middle ground and background layering | ek-009575 | `composition/arrangement` | |
 | 順光 | front lighting | ek-009577 | `light-colour/direction` | |

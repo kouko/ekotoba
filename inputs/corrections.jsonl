@@ -178,6 +178,8 @@
 {"id": "ek-006642", "field": "names", "language": "zh", "by": "ai", "value": "皴法"}
 {"id": "ek-006644", "field": "names", "language": "zh", "by": "ai", "value": "三點打燈法"}
 {"id": "ek-006644", "field": "names", "language": "ja", "by": "ai", "value": "3点照明"}
+{"id": "ek-006644", "field": "synonyms", "language": "zh", "by": "ai", "add": "三點打光"}
+{"id": "ek-006644", "field": "synonyms", "language": "zh", "by": "ai", "add": "三點式打光"}
 {"id": "ek-006649", "field": "names", "language": "zh", "by": "ai", "value": "溼畫法"}
 {"id": "ek-006652", "field": "names", "language": "en", "by": "ai", "value": "woodcut"}
 {"id": "ek-006652", "field": "synonyms", "language": "en", "by": "ai", "add": "woodcut process"}
@@ -758,8 +760,12 @@
 {"id": "ek-009580", "field": "names", "language": "en", "by": "ai", "value": "loop lighting"}
 {"id": "ek-009581", "field": "names", "language": "ja", "by": "ai", "value": "放射線構図"}
 {"id": "ek-009581", "field": "names", "language": "en", "by": "ai", "value": "radial composition"}
+{"id": "ek-009581", "field": "names", "language": "zh", "by": "ai", "value": "放射式構圖"}
+{"id": "ek-009581", "field": "synonyms", "language": "zh", "by": "ai", "add": "放射線構圖"}
 {"id": "ek-009582", "field": "names", "language": "ja", "by": "ai", "value": "S字構図"}
 {"id": "ek-009582", "field": "names", "language": "en", "by": "ai", "value": "S-curve"}
+{"id": "ek-009582", "field": "names", "language": "zh", "by": "ai", "value": "S型構圖"}
+{"id": "ek-009582", "field": "synonyms", "language": "zh", "by": "ai", "add": "S形構圖"}
 {"id": "ek-009583", "field": "names", "language": "zh", "by": "ai", "value": "分裂照明"}
 {"id": "ek-009583", "field": "synonyms", "language": "zh", "by": "ai", "add": "分割式布光"}
 {"id": "ek-009583", "field": "names", "language": "ja", "by": "ai", "value": "スプリットライティング"}
