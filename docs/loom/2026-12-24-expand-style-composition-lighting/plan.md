@@ -28,6 +28,11 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A1 positive: style-under-each-family; negative: unknown-family-exit-2. A2 positive: era-shown; boundary: missing-chinese-traits. A3 positive: sources-shown; negative: user-correction-not-ai-checked. A4 positive: conditions-shown; boundary: not-assessed-shown. A9 positive: author-found; negative: general-search-lists-no-author.
 - Risk: Entry `main(argv)` (REQ-1 to REQ-4, REQ-9). A search matching only authors exits 0. Existing cases in tests/test_cli_entry.py and tests/test_cli_search.py are preserved, except the version number and added fields.
 
+**W1-02 Japanese record texts**  after: W1-01  acceptance: 2, 4
+- Files: plugin/ekotoba/dataset.py, plugin/ekotoba/cli.py, tests/fixtures/dataset/, tests/test_dataset.py, tests/test_cli_styles.py, tests/test_cli_entry.py
+- Test: A2 positive: japanese-trait-found; boundary: missing-japanese-trait-shown. A4 positive: japanese-conditions-shown; negative: conditions-filled-in-one-language-rejected.
+- Risk: user-decided after W1-01 landed (REQ-2). Existing cases in tests/test_dataset.py and tests/test_cli_styles.py are preserved. W1-03 reads the same language constant.
+
 **W1-03 Records in the build**  after: W0-01  acceptance: 3, 8, 9, 10
 - Files: pipeline/records.py, pipeline/build.py, tests/test_records.py, tests/test_build_decisions.py, tests/fixtures/inputs/
 - Test: A3 positive: checked-text-is-verified; negative: changed-reference-becomes-unverified. A8 positive: verified-common-style-builds; negative: unverified-common-style-blocks. A9 positive: author-of-common-style-required; boundary: other-author-unverified. A10 positive: unsettled-synonym-exempt; negative: other-unconfirmed-synonym-blocks.
@@ -82,7 +87,7 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A9 positive: named-authors-verified; negative: unverified-named-author-is-named.
 - Risk: Links from styles to authors are added here, so earlier builds are not blocked. Sources in the author's native language first (REQ-9). Texts cover the work only, never private facts.
 
-**W3-04 First expanded build, with boundary test for excluded content**  after: W1-01, W3-03  acceptance: 1, 7, 8, 10
+**W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-03  acceptance: 1, 7, 8, 10
 - Files: plugin/data/, tests/test_real_dataset.py, tests/fixtures/before-expansion.json
 - Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing.
 - Risk: The fixture records every old id, name, synonym and tag as hashes before the change (REQ-7). A real rebuild needs the cached snapshots.
@@ -108,7 +113,7 @@ the comparison of a real rebuild with it is expected to differ.
 ① — what — 「這就是你要的嗎？」
 ① — what — 「要照這個用法，並確認上一則的完整需求嗎？」
 ② — behaviour — 「以上就是你要的使用方式嗎？」
-② — behaviour — 「這些改動可以嗎？」
+② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.

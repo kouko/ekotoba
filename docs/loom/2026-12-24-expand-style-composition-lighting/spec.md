@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — spec
 intent: 2026-12-24-expand-style-composition-lighting@cf6e837
-confirmed-behavior: 2026-12-24 @bf26491
+confirmed-behavior: 2026-12-24 @f9439db
 pre-build-review: required — image-prompt and later skills read the new style and author records, so their shape is a shared contract that is costly to change
 
 Terms: a **style** is an overall look: tone, material texture and way of drawing
@@ -19,7 +19,7 @@ REQ-1 — Styles by family
   WHEN the user asks for the styles of 攝影、影視、動畫、手繪與繪畫、印刷與平面 or 3D 與遊戲, the lookup shall list the verified styles of that family and the number of unverified ones, or on request all of them with verified ones first, and shall list a style that belongs to several families under each of them → Acceptance #1
 
 REQ-2 — Traits and era of a style
-  WHEN the user opens a style, the lookup shall show its trait text and exactly one of 類比, 數位 or 兩者皆可 → Acceptance #2
+  WHEN the user opens a style, the lookup shall show its trait text, in Chinese, Japanese and English for a common style, and exactly one of 類比, 數位 or 兩者皆可 → Acceptance #2
 
 REQ-3 — Verified or not, with sources
   WHEN the user opens a style, the lookup shall mark its trait text 已查證 or 未查證, and shall show for a verified text the title, URL, language and retrieval date of each source, and for an unverified text the dataset it came from → Acceptance #3
@@ -28,7 +28,7 @@ REQ-4 — Necessary conditions
   WHERE a style has conditions without which the look is lost, the lookup shall show them under 必要條件 with the same 已查證 or 未查證 mark, and shall tell a style without such conditions (無) from one that was not assessed (未整理); the disposable-camera style shall show frontal on-camera flash → Acceptance #4
 
 REQ-5 — Composition and lighting terms
-  WHEN the user looks up a checked term by its Chinese, Japanese or English name, the lookup shall find its entry, which shall have a name in all three languages and a verified trait text; the checked terms shall include 三分法, 引導線, 對角線構圖, 框架式構圖, 負空間, 頂光, 底光, 逆光, 側光 and 三點式打光 → Acceptance #5
+  WHEN the user looks up a checked term by its Chinese, Japanese or English name, the lookup shall find its entry, which shall have a name and a verified trait text in all three languages; the checked terms shall include 三分法, 引導線, 對角線構圖, 框架式構圖, 負空間, 頂光, 底光, 逆光, 側光 and 三點式打光 → Acceptance #5
 
 REQ-6 — Arrangement apart from work form
   The dataset shall keep words for how things are placed in the picture and words for the kind of work the picture is in two different subcategories: 三分法, 負空間 and 左右對稱 shall be in the first, and 封面, 四格漫畫 and 海報 in the second → Acceptance #6
@@ -54,7 +54,7 @@ REQ-10 — Corrected synonyms
 - A value in a record is verified by AI only when the stored check matches a hash of the value together with its references, and its references include at least two independent sources in at least two languages and one in the origin language. When no usable source in the origin language exists, the check records the reason and the detail view shows it. A changed text or reference makes the value unverified. The `conditions` of a common style may not be null; an empty list needs a stored check but no references. The build fails while a common style, an author it names, or a checked term has an unverified record value.
 - What is checked for each value: `traits` and `conditions`, every statement; `era`, that sources place the look in that production method; `families`, that sources show the look used in that medium, mapped by a written rule per family; `authors`, that sources connect the author with the style. agent-decided: the six families are this project's grouping, so the sources support the use, not the label.
 - Independence: language versions of one article that translate each other, and pages that copy one another, count as one source. A text that cannot meet the rule stays unverified with the reason recorded; a common style that fails is replaced by another. The rule itself is pinned by Constraints; the minimum of two is agent-decided and was told to the user.
-- Researched trait texts are written in Traditional Chinese and in English from the sources read, with no copied passages beyond names and terms. English is included because image prompts use it.
+- Researched trait texts and conditions are written in Traditional Chinese, Japanese and English from the sources read, with no copied passages beyond names and terms, and every language version is checked against the sources. English is included because image prompts use it. user-decided for Japanese (2026-12-24: 「特徵敘述也加上日文版」); agent-decided that conditions follow. Unverified styles and authors keep their English original only.
 - Research and check are separate agent runs. The checker receives the text and the URLs, not the writer's notes, and answers per statement: supported, unsupported or unreadable. A statement that is not supported is removed or rewritten and checked again. Results are stored as input files; the build makes no model call.
 - Unverified styles and authors come from comfyui-stylebook (MIT) at a pinned commit, English text as published. Its files are parsed as text, never imported or executed. Families, era and conditions for these styles are judged by AI and marked AI-made and unverified. Chinese and Japanese names are filled only from a source with a reviewed match, such as Wikidata (CC0). A stylebook style that fits no family, describes an object instead of a look, or duplicates another is left out and listed with its reason, so every style of that source is accounted for.
 - `handraw-style` is not used: it requires a displayed credit, and the common styles are researched anyway. 《画风图鉴》 supplies gap checks and search leads only; none of its text or prompts is stored, research records included, and a lead counts only after another source supports it. The second is pinned by Constraints.
@@ -82,8 +82,8 @@ their names in `families`. The manifest covers them.
 | `common` | styles | boolean, true for a common style | never null |
 | `families` | styles | one record value holding a list of family ids | never empty |
 | `era` | styles | record value: `analogue`, `digital` or `both` | never null |
-| `traits.zh`, `traits.en` | all | record value holding text | null when no text; at least one is filled |
-| `conditions` | styles | object with `zh` and `en`, each a record value holding a list of texts | null: not assessed; an empty list: none |
+| `traits.zh`, `traits.ja`, `traits.en` | all | record value holding text | null when no text; at least one is filled |
+| `conditions` | styles | object with `zh`, `ja` and `en`, each a record value holding a list of texts | null: not assessed; an empty list: none |
 | `authors` | styles | list of record values, each holding an author entry id | empty when none is named |
 
 A **record value** holds `value`, `source`, `origin` (`source`, `ai` or
