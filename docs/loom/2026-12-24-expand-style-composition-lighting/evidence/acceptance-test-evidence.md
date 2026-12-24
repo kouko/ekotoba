@@ -311,3 +311,18 @@ Points for the user, checked again:
 - Adobe supports `families` and `techniques` of ek-008830 and ek-008827, `techniques` of ek-006526 and `families` of
   ek-009480. moegirl and chinawriter as before.
 - An altered quote in the copy still passes the rebuild and is shown. The altered file was restored.
+
+## Re-run on 2026-12-25, at dbda4b1
+
+Full sha `dbda4b1dfe5f50e296ace91bddd204a39708f1b5`. `git diff ba02842 dbda4b1` touches three files: the acceptance report, this
+file, and the `status:` line of the intent. No Acceptance line differs. `plugin/`, `pipeline/`, `inputs/`, `tests/` and
+`.claude-plugin/` have the same Git tree ids at both commits, so program, data and tests are identical.
+
+Run again, in a new clone at dbda4b1: the isolated install as in the README succeeded (installed version dbda4b1dfe5f). With
+the installed command: `search 即可拍` ek-007522; `search "rule of thirds"` ek-007521; `search 出崎統 --domain visual-authors`
+ek-009590; `show ek-007522` with families, traits, condition 近距離的正面閃光 and sources; `styles` with the same six counts as at
+ba02842; `search 量子糾纏` 找不到相符的詞, exit 1. The files-only pattern gave 27 and 127 for 攝影. No tests were run here. The
+newest suite-run record I found is the pass at ba02842; there was none for dbda4b1.
+
+- 1 to 11, flow A and flow B: carried over — program, data and Acceptance lines are identical to ba02842, where every row was
+  re-tested in full. The short check above tried parts of 1, 2, 4, 5 and 9 and of both flows, and nothing differed.
