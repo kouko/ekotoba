@@ -9154,6 +9154,8 @@
 {"id": "ek-008276", "field": "names", "language": "en", "hash": "ce8a193f139cc37c0285d9fbadb435de545ac00c4b1da343e901d900a621b762", "confirmed_by": "ai"}
 {"id": "ek-008276", "field": "names", "language": "ja", "hash": "42cddbae36756e2c3b9b0f46f777aa2d680131f71b46e3421c497469b6d72246", "confirmed_by": "ai"}
 {"id": "ek-008276", "field": "subcategory", "language": null, "hash": "f1357b2ad891a2f71c5789c6750bf1e33fa55924d74066a8dea11f31c37a6035", "confirmed_by": "ai"}
+{"id": "ek-008372", "field": "category", "language": null, "hash": "f57845a247cde3753367c1ff3120f6ff3a399e40e07dc9d1e34a84638ab37bd8", "confirmed_by": "ai"}
+{"id": "ek-008372", "field": "subcategory", "language": null, "hash": "0d29cf212766dbb7fba22680de82977f96d71904d01f32d8c6875029111960d8", "confirmed_by": "ai"}
 {"id": "ek-008421", "field": "category", "language": null, "hash": "f57845a247cde3753367c1ff3120f6ff3a399e40e07dc9d1e34a84638ab37bd8", "confirmed_by": "ai"}
 {"id": "ek-008421", "field": "names", "language": "en", "hash": "f5e0336fd192ae0c79a9dd7bce15ab04a81516a01587db88b8c7e05e5e4aa551", "confirmed_by": "ai"}
 {"id": "ek-008421", "field": "names", "language": "ja", "hash": "19c36babe262b9d698e2daa83df2e2119a98802dc215ddb55ff192c64b24c756", "confirmed_by": "ai"}
@@ -10135,3 +10137,9 @@
 {"id": "ek-009585", "field": "names", "language": "ja", "hash": "dd3d3308329a7981a59b404f3ed481e45b53c3318ff7728acacc133463fdbe35", "confirmed_by": "ai"}
 {"id": "ek-009585", "field": "names", "language": "zh", "hash": "f092c9358ebf86984ca9e8fd94a0ecc309f03c153d88324d6c70aaaa69ea6b5b", "confirmed_by": "ai"}
 {"id": "ek-009585", "field": "subcategory", "language": null, "hash": "ac78e5d326b167a09b28a648ce2f4e5b199541de69a5ab94cbbc4a76ea968a66", "confirmed_by": "ai"}
+{"id": "ek-009586", "field": "category", "language": null, "hash": "f57845a247cde3753367c1ff3120f6ff3a399e40e07dc9d1e34a84638ab37bd8", "confirmed_by": "ai"}
+{"id": "ek-009586", "field": "subcategory", "language": null, "hash": "0d29cf212766dbb7fba22680de82977f96d71904d01f32d8c6875029111960d8", "confirmed_by": "ai"}
+{"id": "ek-009587", "field": "category", "language": null, "hash": "f57845a247cde3753367c1ff3120f6ff3a399e40e07dc9d1e34a84638ab37bd8", "confirmed_by": "ai"}
+{"id": "ek-009587", "field": "subcategory", "language": null, "hash": "33d9212f923efd34518a612133b425bcf8f7a66be55c489fbac43fa9f3b2417c", "confirmed_by": "ai"}
+{"id": "ek-009588", "field": "category", "language": null, "hash": "f57845a247cde3753367c1ff3120f6ff3a399e40e07dc9d1e34a84638ab37bd8", "confirmed_by": "ai"}
+{"id": "ek-009588", "field": "subcategory", "language": null, "hash": "0d29cf212766dbb7fba22680de82977f96d71904d01f32d8c6875029111960d8", "confirmed_by": "ai"}

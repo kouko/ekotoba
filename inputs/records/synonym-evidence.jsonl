@@ -199,6 +199,8 @@
 {"id": "ek-007930", "language": "zh", "value": "喬治·赫雷爾", "verdict": "unsettled", "references": []}
 {"id": "ek-007930", "language": "ja", "value": "ジョージ・ハーレル", "verdict": "unsettled", "references": []}
 {"id": "ek-007930", "language": "en", "value": "George Edward Hurrell", "verdict": "unsettled", "references": []}
+{"id": "ek-007930", "language": "zh", "value": "喬治・赫瑞爾", "verdict": "unsettled", "references": []}
+{"id": "ek-007930", "language": "ja", "value": "ジョージ・ハレル", "verdict": "unsettled", "references": []}
 {"id": "ek-007932", "language": "zh", "value": "布拉克", "verdict": "supported", "references": [{"title": "藝術百寶箱＞馬內、馬諦斯、畢卡索名畫現身北美館 - 理財周刊", "url": "https://www.moneyweekly.com.tw/_Article?AID=13721", "language": "zh", "retrieved": "2026-12-24"}]}
 {"id": "ek-007932", "language": "ja", "value": "ジョルジュ・ブラック", "verdict": "supported", "references": [{"title": "ポーラ史上最大規模の企画展。ポーラ美術館「モネからリヒターへ―新収蔵作品を中心に」レポート｜Tokyo Art Beat", "url": "https://www.tokyoartbeat.com/articles/-/pola-museum-of-art-20th-anniversary-exhibition-from-monet-to-richter-new", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-007932", "language": "zh", "value": "喬治·布拉克", "verdict": "unsettled", "references": []}
@@ -213,6 +215,7 @@
 {"id": "ek-008008", "language": "zh", "value": "埃爾熱", "verdict": "unsettled", "references": []}
 {"id": "ek-008008", "language": "ja", "value": "ジョルジュ・プロスペル・レミ", "verdict": "unsettled", "references": []}
 {"id": "ek-008008", "language": "ja", "value": "ジョルジュ・レミ", "verdict": "unsettled", "references": []}
+{"id": "ek-008008", "language": "zh", "value": "艾爾吉", "verdict": "unsettled", "references": []}
 {"id": "ek-008100", "language": "ja", "value": "イジー・トルンカ", "verdict": "supported", "references": [{"title": "“さらば東のディズニー” イジー・トルンカ ラスト上映会 ～チェコアニメの巨匠が日本を去る2週間～の作品情報・あらすじ・キャスト - ぴあ映画", "url": "https://lp.p.pia.jp/event/movie/82881/index.html", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-008100", "language": "zh", "value": "伊裡·特恩卡", "verdict": "unsettled", "references": []}
 {"id": "ek-008100", "language": "zh", "value": "吉里·特恩卡", "verdict": "unsettled", "references": []}
@@ -248,9 +251,18 @@
 {"id": "ek-008241", "language": "en", "value": "Charlotte Koch-Reiniger", "verdict": "unsettled", "references": []}
 {"id": "ek-008241", "language": "en", "value": "Charlotte Reiniger", "verdict": "unsettled", "references": []}
 {"id": "ek-008241", "language": "en", "value": "Lotte Koch-Reiniger", "verdict": "unsettled", "references": []}
+{"id": "ek-008241", "language": "zh", "value": "洛特・雷妮格", "verdict": "supported", "references": [{"title": "米歇尔·欧斯洛的剪纸剪影动画：翩翩起舞的剪纸--报刊--中国作家网", "url": "http://www.chinawriter.com.cn/n1/2017/0120/c405176-29037143.html", "language": "zh", "retrieved": "2026-12-24"}]}
 {"id": "ek-008276", "language": "ja", "value": "マリオ・バーヴァ", "verdict": "supported", "references": [{"title": "リドリー・スコットやデヴィッド・リンチなど後世の巨匠たちにも影響を与えたマリオ・バーヴァの作品の中から3本をピックアップ : 人間食べ食べカエル テラー小屋 - 映画.com", "url": "https://eiga.com/extra/horror/22/", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-008276", "language": "zh", "value": "馬裡奧·巴瓦", "verdict": "unsettled", "references": []}
 {"id": "ek-008276", "language": "zh", "value": "馬里奧·巴瓦", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "ja", "value": "ノーマン・マクラレン", "verdict": "supported", "references": [{"title": "作品紹介 ｜ ノーマン・マクラレン作品集 カンヌ国際映画祭セレクション", "url": "http://www.imageforum.co.jp/mclaren/films.html", "language": "ja", "retrieved": "2026-12-24"}]}
+{"id": "ek-008372", "language": "en", "value": "Norman McLaren", "verdict": "supported", "references": [{"title": "Norman McLaren: Hands-on Animation - NFB", "url": "https://www.nfb.ca/playlist/mclaren/", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-008372", "language": "zh", "value": "諾曼・麥克拉倫", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "zh", "value": "諾曼·麥克拉倫", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "zh", "value": "諾曼‧麥克拉倫", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "en", "value": "Norman MacLaren", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "en", "value": "William N. McLaren", "verdict": "unsettled", "references": []}
+{"id": "ek-008372", "language": "en", "value": "William Norman McLaren", "verdict": "unsettled", "references": []}
 {"id": "ek-008421", "language": "zh", "value": "畢卡索", "verdict": "supported", "references": [{"title": "如何看懂畢卡索？P.118 - 今周刊", "url": "https://www.businesstoday.com.tw/article/category/80732/post/199812100024/", "language": "zh", "retrieved": "2026-12-24"}]}
 {"id": "ek-008421", "language": "ja", "value": "パブロ・ピカソ", "verdict": "supported", "references": [{"title": "ポーラ史上最大規模の企画展。ポーラ美術館「モネからリヒターへ―新収蔵作品を中心に」レポート｜Tokyo Art Beat", "url": "https://www.tokyoartbeat.com/articles/-/pola-museum-of-art-20th-anniversary-exhibition-from-monet-to-richter-new", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-008421", "language": "zh", "value": "巴勃羅·魯伊斯·畢卡索", "verdict": "unsettled", "references": []}
@@ -559,3 +571,14 @@
 {"id": "ek-009585", "language": "zh", "value": "三角形構圖", "verdict": "supported", "references": [{"title": "《療癒羅浮宮》：拉斐爾跟莫札特一樣是模仿天才，英年早逝據傳是「縱慾過度」 - TNL The News Lens 關鍵評論網", "url": "https://www.thenewslens.com/article/137866", "language": "zh-TW", "retrieved": "2026-12-24"}, {"title": "岩間聖母 - 維基百科，自由的百科全書", "url": "https://zh.wikipedia.org/zh-tw/岩間聖母", "language": "zh-TW", "retrieved": "2026-12-24"}]}
 {"id": "ek-009585", "language": "ja", "value": "三角構図", "verdict": "supported", "references": [{"title": "Lesson12：写真がより良くなるフレーミングと構図 | カメラレッスン | 学ぶ | ニコン", "url": "https://nij.nikon.com/learn/phototech/cameralesson/lesson12.html", "language": "ja", "retrieved": "2026-12-24"}, {"title": "写真の基本の構図10選！撮影時のポイントを覚えて上手くなろう | Samsung Japan 公式", "url": "https://www.samsung.com/jp/explore/special/smartphone-tips-49-composition/", "language": "ja", "retrieved": "2026-12-24"}, {"title": "もう画角に迷わない！ プロが教える、写真が見違えるほど良くなる構図8選 - ITをもっと身近に。ソフトバンクニュース", "url": "https://www.softbank.jp/sbnews/entry/20231129_03", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-009585", "language": "en", "value": "triangular composition", "verdict": "supported", "references": [{"title": "Rebirth: Composition – The Eclectic Light Company", "url": "https://eclecticlight.co/2021/05/03/rebirth-composition/", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-009586", "language": "zh", "value": "亞歷山大．彼得羅夫", "verdict": "unsettled", "references": []}
+{"id": "ek-009586", "language": "ja", "value": "アレクサンドル・ペトロフ", "verdict": "supported", "references": [{"title": "映画『春のめざめ』公式サイト - アレクサンドル・ペトロフのアニメーション作法", "url": "https://www.ghibli-museum.jp/mezame/technique/003531.html", "language": "ja", "retrieved": "2026-12-24"}]}
+{"id": "ek-009586", "language": "en", "value": "Aleksandr Petrov", "verdict": "unsettled", "references": []}
+{"id": "ek-009586", "language": "zh", "value": "亞歷山大·彼得羅夫", "verdict": "unsettled", "references": []}
+{"id": "ek-009586", "language": "en", "value": "Alexander Petrov", "verdict": "supported", "references": [{"title": "Animating Under the Camera | Animation World Network", "url": "https://www.awn.com/animationworld/animating-under-camera", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-009587", "language": "zh", "value": "安娜．阿特金斯", "verdict": "supported", "references": [{"title": "安娜．阿特金斯 - 漫遊者書店 Azothbooks", "url": "https://www.azothbooks.com/book-author/anna-atkins", "language": "zh-TW", "retrieved": "2026-12-24"}]}
+{"id": "ek-009587", "language": "ja", "value": "アンナ・アトキンス", "verdict": "supported", "references": [{"title": "タカザワケンジ：第11回　PHOTOBOOK HISTORY（前編）：Photo & Culture, Tokyo", "url": "https://photoandculture-tokyo.com/contents.php?i=3484", "language": "ja", "retrieved": "2026-12-24"}]}
+{"id": "ek-009587", "language": "en", "value": "Anna Atkins", "verdict": "supported", "references": [{"title": "Anna Atkins’s cyanotypes: The first book of photographs | Natural History Museum", "url": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-009587", "language": "zh", "value": "安娜·阿特金斯", "verdict": "unsettled", "references": []}
+{"id": "ek-009588", "language": "ja", "value": "キャロライン・リーフ", "verdict": "supported", "references": [{"title": "キャロライン・リーフ「ザムザ氏の変身」 - 週刊シネママガジン", "url": "http://static.cinema-magazine.com/new_kantoku/leaf.htm", "language": "ja", "retrieved": "2026-12-24"}]}
+{"id": "ek-009588", "language": "en", "value": "Caroline Leaf", "verdict": "supported", "references": [{"title": "Animating Under the Camera | Animation World Network", "url": "https://www.awn.com/animationworld/animating-under-camera", "language": "en", "retrieved": "2026-12-24"}]}

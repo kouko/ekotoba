@@ -22,7 +22,7 @@ This records what the sites said on that date. It is not legal advice.
 
 ## Sites and decisions
 
-144 sites: 77 not quoted, 67 quoted. A wording in quotation marks is the site's own, cut to the decisive words; one in
+157 sites: 81 not quoted, 76 quoted. A wording in quotation marks is the site's own, cut to the decisive words; one in
 brackets is a remark. "on the page" means that the words stand on the cited page itself.
 
 | Site | Decision | Terms | Wording |
@@ -60,6 +60,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | gamevu.co.kr | not quoted | on the page | "무단전재 및 재배포 금지" |
 | garagefarm.net | not quoted | https://garagefarm.net/terms-of-service | "Use, reproduction, modification, distribution … is expressly prohibited without prior written permission" |
 | gcores.com | not quoted | https://www.gcores.com/terms | "如需对作品进行修改或用于商业目的，第三方应单独联系用户，获得授权" |
+| ghibli-museum.jp | not quoted | https://www.ghibli-museum.jp/copyright/ | "了解を得ずにソフトウェア等いかなる媒体への複製や、放送、有線送信などに使用することは著作権法で禁じられています" |
 | ifanr.com | not quoted | https://www.ifanr.com/886832 | "转载请联系邮箱" |
 | incgmedia.com | not quoted | https://www.incgmedia.com/all-articles/rubber-hose-animation | "如需轉載請聯絡原作者" |
 | industrynews.co.kr | not quoted | on the page | "무단 전재와 복사, 배포 등을 금합니다" |
@@ -76,11 +77,13 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | marieclaire.com.tw | not quoted | https://www.marieclaire.com.tw/privacy/membership | "不得擅自使用、修改、複製、傳播、變更、散佈、發行或發表相關內容" |
 | meiji.ac.jp | not quoted | https://www.meiji.ac.jp/koho/termsofuse/ | "このサイトの内容を無断で複写複製することは、著作権等の知的所有権侵害となります" |
 | museum.or.jp | not quoted | https://www.museum.or.jp/term | "文書による本事務局の事前承諾がない限り、いかなる方法、目的においてもご利用 … になることはできません" |
+| nfb.ca | not quoted | https://help.nfb.ca/terms/ | "Any use, reproduction, alteration … is prohibited without the express written permission of the NFB" |
 | nownews.com | not quoted | on the page | "非經授權，不許轉載本網站內容" |
 | nybooks.com | not quoted | https://www.nybooks.com/about/terms-of-service/ | "Copying or storing of any Online Material for other than noncommercial personal use by you is expressly prohibited" |
 | painterartist.com | not quoted | https://www.corel.com/en/terms-of-use/ | "solely for personal, non-commercial and informational use and will not be copied or posted" |
 | paper.people.com.cn | not quoted | on the page | "未 经 书 面 授 权 禁 止 使 用" |
 | pcgamesn.com | not quoted | https://www.networknmedia.com/terms | "you cannot otherwise copy, edit, vary, reproduce, publish … without Our express permission" |
+| photoandculture-tokyo.com | not quoted | https://photoandculture-tokyo.com/terms.php | "複製・転用・転載・電磁的加工・送信・頒布・その他これらに類するすべての行為も含め、一切お断りいたします" |
 | pikuma.com | not quoted | https://pikuma.com/terms | "modify or copy the materials" |
 | provideocoalition.com | not quoted | https://www.provideocoalition.com/terms-of-service | "you may not: modify or copy the materials" |
 | roots.gov.sg | not quoted | https://www.roots.gov.sg/terms-of-use | "No part of the Contents of this Website shall be reproduced, copied, published, adapted" |
@@ -88,6 +91,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | sfmoma.org | not quoted | on the page | "its contents may not be reproduced without permission" |
 | sketchfab.com | not quoted | https://sketchfab.com/terms | "you may not reproduce, distribute, adapt, modify, translate, create derivative works from, publish" |
 | slashfilm.com | not quoted | https://www.static.com/terms | "solely for your personal, noncommercial use" |
+| smolgazeta.ru | not quoted | https://smolgazeta.ru/about/ | "Любое использование … возможно только с согласия правообладателя" |
 | sspai.com | not quoted | https://sspai.com/post/77064 | "未经少数派许可，不得转载使用" |
 | studiobinder.com | not quoted | https://www.studiobinder.com/tos/ | "You agree not to license, create derivative works from, transfer, sell or re-sell any information" |
 | substack.com | not quoted | https://substack.com/tos | "Don’t copy, reproduce, modify, translate, publish" |
@@ -112,6 +116,8 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | asianews.network | quoted | https://asianews.network/about-us/ | (no reuse terms on the page) |
 | atelier-light-and-shadow.com | quoted | - | (terms not seen) |
 | avclub.com | quoted | https://www.avclub.com/copyright | "All rights not expressly granted are reserved" |
+| awarewomenartists.com | quoted | https://awarewomenartists.com/mentions-legales/ | (no reuse terms on the page) |
+| awn.com | quoted | on the page | "© 2026 AWN, Inc." (no terms page found) |
 | berliner-zeitung.de | quoted | https://www.berliner-zeitung.de/allgemeine-nutzungsbedingungen | "außerhalb der engen gesetzlichen Grenzen des Urheberrechts ist unzulässig" |
 | blog.sina.com.cn | quoted | https://www.sina.com.cn/intro/copyright.shtml | (terms not seen) |
 | bunka.go.jp | quoted | https://www.bunka.go.jp/prmagazine/about_hp/index.html | (no reuse terms on the page) |
@@ -123,7 +129,9 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | domusweb.it | quoted | http://www.edidomus.it/policy/disclaimer.html | (terms not seen) |
 | eomanabo.com | quoted | - | (terms not seen) |
 | exposure.software | quoted | - | (terms not seen) |
+| getty.edu | quoted | https://www.getty.edu/legal/terms-of-use/ | "or for fair use as defined in the United States copyright laws" |
 | govt.chinadaily.com.cn | quoted | on the page | "Copyright©2026 China Daily. All rights reserved" |
+| harvardfilmarchive.org | quoted | on the page | "Copyright © 2019 President and Fellows of Harvard College" (no terms page found) |
 | harvardmagazine.com | quoted | https://www.harvardmagazine.com/customerservice | "a very brief excerpt of the text may be included" |
 | hk01.com | quoted | https://www.hk01.com/terms | (terms not seen) |
 | hnoc.org | quoted | https://hnoc.org/terms-of-service | "for fair use as defined in the United States copyright laws" |
@@ -144,21 +152,26 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | nazology.kusuguru.co.jp | quoted | https://nazology.kusuguru.co.jp/guideline | "記事の転載については、「ナゾロジーからの引用である」と明記していただき" |
 | neomodern.com | quoted | on the page | "© 2024 M.H. Rubin. All Rights Reserved" |
 | news.mynavi.jp | quoted | https://news.mynavi.jp/top/notice/rights/ | "掲載記事を引用するには、以下の条件を満たしている必要があります" |
+| nhm.ac.uk | quoted | https://www.nhm.ac.uk/about-us/website-terms-conditions.html | "the law permits some limited uses of Information without the need for authorisation from the rights owner" |
 | nngroup.com | quoted | https://www.nngroup.com/copyright-and-reprint-info/ | "you can quote a few words or lines from any of our published articles without special permission" |
 | pc-koubou.jp | quoted | https://www.pc-koubou.jp/magazine/terms | "私的使用等の範囲を超えて、無断で複製、転用、改変、公衆送信、販売などの行為を行うことはできません" |
 | pixune.com | quoted | https://pixune.com/terms-of-service/ | (no wording on copying or quoting the site's text) |
 | popsci.com | quoted | https://www.ziffdavis.com/terms-of-use | "use that is expressly permitted by the United States Copyright Act of 1976" |
 | premiumbeat.com | quoted | https://www.premiumbeat.com/license | (terms not seen) |
+| publicdomainreview.org | quoted | on the page | "The text of this essay is published under a CC BY-SA license" |
 | samsung.com | quoted | on the page | "Copyright© 1995-2026 Samsung. All rights reserved" |
 | scantips.com | quoted | on the page | "All rights are reserved" |
 | shootitwithfilm.com | quoted | https://shootitwithfilm.com/privacy-policy/ | (no ban on reprinting on this page or on its FAQ page) |
 | spar-c.com | quoted | on the page | "Copyright Sparc All Rights Reserved" |
 | tcj.com | quoted | on the page | "© 2026 Fantagraphics Books Inc., All rights reserved" |
 | tedium.co | quoted | - | (terms not seen) |
+| theconversation.com | quoted | https://theconversation.com/uk/republishing-guidelines | "you can quote authors provided you include a link back to the article URL" |
 | thesis.lib.ncku.edu.tw | quoted | - | (terms not seen) |
 | uk.news.yahoo.com | quoted | - | (terms not seen) |
+| umontreal.scholaris.ca | quoted | on the page | "Creative Commons Attribution-ShareAlike 4.0 International" |
 | universalis.fr | quoted | on the page | "Tous droits de propriété industrielle et intellectuelle réservés" |
 | uxmag.com | quoted | https://uxmag.com/terms-of-service | "unless and except as provided under “Fair Use” (as defined in U.S. law)" |
+| vam.ac.uk | quoted | https://www.vam.ac.uk/info/va-websites-terms-conditions | "Nothing in these terms restricts your right to use Content where the use is covered by a copyright exception" |
 | vpostrel.com | quoted | on the page | "Copyright 2026 Virginia Postrel. All commercial rights reserved" |
 | vsco.co | quoted | on the page | "Copyright 2026 Visual Supply Company. All rights reserved" |
 | weathernews.jp | quoted | https://weathernews.com/jp/c/terms/ | "目的上正当な範囲内で記事の一部を使用する場合" |
@@ -174,7 +187,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 
 ## Sites that ban use by AI
 
-29 sites. Bans on scraping and on text and data mining are counted here too.
+30 sites. Bans on scraping and on text and data mining are counted here too.
 
 | Site | Where the ban stands | Wording | Entry ids |
 |---|---|---|---|
@@ -189,7 +202,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | lex.dk | in the terms | "dog ikke til tekst og datamining" | ek-006451, ek-007524 |
 | japannakama.co.uk | in the terms | "scraping content automatically" | ek-006629 |
 | format.com | in the terms | "for the purposes of developing, training or operating artificial intelligence" | ek-006479 |
-| kotobank.jp | in the terms | "データの複製、蓄積、AIの開発・学習利用" | ek-006558, ek-009219 |
+| kotobank.jp | in the terms | "データの複製、蓄積、AIの開発・学習利用" | ek-006558, ek-008372, ek-008990, ek-009219 |
 | community.wacom.com | in the terms | "access the Wacom Services with any bot, spider, crawler, or other automated system" | ek-006563 |
 | uxmag.com | in the terms | "use any robot, spider, rover, scraper, or any other data mining technology" | ek-006573 |
 | creativebloq.com | in the terms | "any text or data mining or web scraping in relation to our sites" | ek-006573, ek-009285 |
@@ -202,6 +215,7 @@ brackets is a remark. "on the page" means that the words stand on the cited page
 | studiobinder.com | in the terms | "access, the Service through any automated means" | ek-002650, ek-006549, ek-006588, ek-006617, ek-006620, ek-009576, ek-009579, ek-009580, ek-009583, ek-009584 |
 | vice.com | in the terms | "any robot, scraper, or other data mining technology or process" | ek-006460, ek-006479, ek-009554 |
 | wallpaper.com | in the terms | "NO TEXT OR DATA MINING, OR WEB SCRAPING" | ek-009557 |
+| theconversation.com | in the terms | "You cannot use our articles for training artificial intelligence or machine learning models" | ek-008372, ek-008990 |
 | cnc.fr | machine-readable tag only | `<meta name="tdm-reservation" content="1">` | ek-008865, ek-009566 |
 | larousse.fr | machine-readable tag only | `<meta name="tdm-reservation" content="1" />` | ek-006451, ek-006459, ek-006471, ek-006505, ek-006516, ek-006637, ek-007932, ek-008008, ek-008540 |
 | animehunch.com | machine-readable tag only | `<meta name="robots" content="noai, noimageai">` | ek-009222 |
@@ -223,6 +237,7 @@ aichiu.repo.nii.ac.jp
 albertina.at
 alittlebithuman.com
 amt-lab.org
+animateducated.blogspot.com
 animehunch.com
 animestyle.jp
 animetics.net
@@ -253,6 +268,7 @@ cart.ntua.edu.tw
 ccsx.tw
 cg-studio.jp
 chineseposters.net
+cinemacanada.athabascau.ca
 code.tutsplus.com
 collections.libraries.indiana.edu
 confluence.gallatin.nyu.edu
@@ -308,6 +324,7 @@ gouhuo.qq.com
 govt.chinadaily.com.cn
 grail.cs.washington.edu
 handmadecinema.com
+harvardfilmarchive.org
 hendigi.com
 hn-g.jp
 ichi-up.net
@@ -390,6 +407,7 @@ skillbox.ru
 snowpavilion.co.uk
 spar-c.com
 src-h.slav.hokudai.ac.jp
+static.cinema-magazine.com
 suac.repo.nii.ac.jp
 submit.haematologica.org
 tcmb.culture.tw
@@ -457,8 +475,6 @@ www.fujifilm.com
 www.fujiya-camera.co.jp
 www.fxguide.com
 www.gamemeca.com
-www.getty.edu
-www.ghibli-museum.jp
 www.gigazine.net
 www.goethe.de
 www.gutenberg.org
@@ -504,7 +520,6 @@ www.nb.admin.ch
 www.nedcc.org
 www.neomodern.com
 www.ngv.vic.gov.au
-www.nhm.ac.uk
 www.nintendo.co.jp
 www.nippon.com
 www.oldphotosjapan.com
@@ -545,7 +560,6 @@ www.tup.tsinghua.edu.cn
 www.twreporter.org
 www.universalis.fr
 www.uxpin.com
-www.vam.ac.uk
 www.videomaker.com
 www.williamsemeraro.com
 www.yamamotomasao.jp

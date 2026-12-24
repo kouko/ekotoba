@@ -167,6 +167,32 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
             assert entry["id"] in [result["id"] for result in report["results"]], query
 
 
+@pytest.mark.parametrize(("name", "key", "confirmed_by"), [
+    ("艾爾吉", "author:herge", None),
+    ("喬治・赫瑞爾", "author:george_hurrell", None),
+    ("ジョージ・ハレル", "author:george_hurrell", None),
+    ("洛特・雷妮格", "author:lotte_reiniger", "ai"),
+    ("諾曼・麥克拉倫", "author:norman_mclaren", None),
+    ("亞歷山大．彼得羅夫", "author:aleksandr_petrov", None),
+    ("安娜．阿特金斯", "author:anna_atkins", "ai"),
+    ("キャロライン・リーフ", "author:caroline_leaf", "ai"),
+])
+def test_author_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
+    [author] = [row["id"] for row in stored("selection") if row["key"] == key]
+    [found] = lookup("search", name, "--domain", AUTHOR_DOMAIN, "--all")[1]["results"]
+    entry = dataset.entries[author]
+    values = [*filter(None, entry["names"].values()), *sum(entry["synonyms"].values(), [])]
+
+    assert found["id"] == author
+    assert [value["confirmed_by"] for value in values if value["value"] == name] == [confirmed_by]
+
+
+def test_author_without_a_sourced_chinese_name_has_none(dataset):
+    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
+
+    assert dataset.entries[author]["names"]["zh"] is None
+
+
 @pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
 def test_known_bad_names_absent(lookup, tag, name):
     assert lookup("check", tag)[1]["status"] == "in_dataset"

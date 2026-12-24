@@ -98,14 +98,17 @@ CHECKED_TERMS = (  # the ten that the specification requires
 NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
     "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
     "cubism": ["author:georges_braque", "author:picasso"],
+    "cyanotype": ["author:anna_atkins"],
     "impressionism": ["author:cezan"],
     "ligne_claire": ["author:herge"],
     "pointillism": ["author:seurat"],
     "pop_art": ["author:lichtenstein"],
     "puppet_stop_motion_animation": ["author:jiri_trnka"],
     "style:bauhaus": ["author:laszlo_moholy_nagy"],
+    "style:direct_on_film_animation": ["author:norman_mclaren"],
     "style:giallo": ["author:mario_bava"],
     "style:hollywood_glamour_portrait": ["author:george_hurrell"],
+    "style:paint_on_glass_animation": ["author:aleksandr_petrov", "author:caroline_leaf"],
     "style:silhouette_cutout_animation": ["author:lotte_reiniger"],
 }
 GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting

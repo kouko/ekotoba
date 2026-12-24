@@ -244,8 +244,11 @@
 {"id": "ek-007716", "field": "names", "language": "en", "by": "ai", "value": "Paul Cézanne"}
 {"id": "ek-007716", "field": "synonyms", "language": "en", "by": "ai", "add": "Paul Cezanne"}
 {"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
+{"id": "ek-007930", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治・赫瑞爾"}
+{"id": "ek-007930", "field": "synonyms", "language": "ja", "by": "ai", "add": "ジョージ・ハレル"}
 {"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
 {"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
+{"id": "ek-008008", "field": "synonyms", "language": "zh", "by": "ai", "add": "艾爾吉"}
 {"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
 {"id": "ek-008205", "field": "names", "language": "zh", "by": "ai", "value": "拉斯洛．莫侯利－納吉"}
 {"id": "ek-008205", "field": "synonyms", "language": "zh", "by": "ai", "add": "莫霍利-納吉·拉斯洛"}
@@ -254,7 +257,9 @@
 {"id": "ek-008216", "field": "names", "language": "zh", "by": "ai", "value": "李禹煥"}
 {"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
 {"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
+{"id": "ek-008241", "field": "synonyms", "language": "zh", "by": "ai", "add": "洛特・雷妮格"}
 {"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
+{"id": "ek-008372", "field": "synonyms", "language": "zh", "by": "ai", "add": "諾曼・麥克拉倫"}
 {"id": "ek-008421", "field": "names", "language": "zh", "by": "ai", "value": "畢卡索"}
 {"id": "ek-008421", "field": "synonyms", "language": "zh", "by": "ai", "add": "巴勃羅·魯伊斯·畢卡索"}
 {"id": "ek-008517", "field": "names", "language": "zh", "by": "ai", "value": "瑞安·丘奇"}
@@ -790,3 +795,14 @@
 {"id": "ek-009585", "field": "names", "language": "zh", "by": "ai", "value": "三角形構圖"}
 {"id": "ek-009585", "field": "names", "language": "ja", "by": "ai", "value": "三角構図"}
 {"id": "ek-009585", "field": "names", "language": "en", "by": "ai", "value": "triangular composition"}
+{"id": "ek-009586", "field": "names", "language": "zh", "by": "ai", "value": "亞歷山大．彼得羅夫"}
+{"id": "ek-009586", "field": "names", "language": "ja", "by": "ai", "value": "アレクサンドル・ペトロフ"}
+{"id": "ek-009586", "field": "names", "language": "en", "by": "ai", "value": "Aleksandr Petrov"}
+{"id": "ek-009586", "field": "synonyms", "language": "zh", "by": "ai", "add": "亞歷山大·彼得羅夫"}
+{"id": "ek-009586", "field": "synonyms", "language": "en", "by": "ai", "add": "Alexander Petrov"}
+{"id": "ek-009587", "field": "names", "language": "zh", "by": "ai", "value": "安娜．阿特金斯"}
+{"id": "ek-009587", "field": "names", "language": "ja", "by": "ai", "value": "アンナ・アトキンス"}
+{"id": "ek-009587", "field": "names", "language": "en", "by": "ai", "value": "Anna Atkins"}
+{"id": "ek-009587", "field": "synonyms", "language": "zh", "by": "ai", "add": "安娜·阿特金斯"}
+{"id": "ek-009588", "field": "names", "language": "ja", "by": "ai", "value": "キャロライン・リーフ"}
+{"id": "ek-009588", "field": "names", "language": "en", "by": "ai", "value": "Caroline Leaf"}
