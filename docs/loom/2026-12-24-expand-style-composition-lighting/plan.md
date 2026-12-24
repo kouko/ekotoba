@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — plan
 intent: 2026-12-24-expand-style-composition-lighting@7e38cca
-spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@fa1a2a6
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@7601e92
 charter: 1.1
 
 ## Task DAG
@@ -83,7 +83,7 @@ the comparison of a real rebuild with it is expected to differ.
 **W2-03 Stylebook decisions**  after: W2-08  acceptance: 1, 8, 9, 11
 - Files: inputs/records/stylebook-decisions.jsonl, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, tests/test_inputs.py
 - Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed. A11 positive: named-movements-are-styles; negative: science-fiction-left-movement.
-- Risk: AI judges group, place, family, conditions, techniques and matches, marked unverified; two judges per word, a third where they differ. Also places the 278 older `style` entries again. Texts pass the minors rules first.
+- Risk: AI judges group, place, family, conditions, techniques and matches, marked unverified; two judges per word, a third where they differ. Also places the 278 older `style` entries again and adds the missing techniques the texts name. Texts pass the minors rules first.
 
 **W2-04 Six suspect entries**  after: W2-02  acceptance: 10
 - Files: inputs/corrections.jsonl, inputs/confirmations.jsonl, inputs/records/synonym-evidence.jsonl, tests/test_inputs.py
