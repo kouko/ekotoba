@@ -23,6 +23,14 @@ research.jsonl    one researched value per row:
 
     field         language               value
     "traits"      "zh", "ja" or "en"     text
+    "historical_background"
+                  "zh", "ja" or "en"     text: why it looks that way. Needs a row
+                                         for each language
+    "original_name"
+                  the original one       the name in the language of the place of
+                                         origin: a code such as "ko", never Chinese,
+                                         Japanese or English, and the same language
+                                         as "origin_language". One row for an entry
     "conditions"  "zh", "ja" or "en"     list of texts; [] when there are none.
                                          Needs a row for each language
     "families"    null                   list of ids of FAMILIES, one at least
@@ -48,12 +56,15 @@ stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, eit
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
                   research.jsonl, except that the value of "authors" is the list of
                   all author ids. A correction replaces the value of its field and
-                  language, or gives one that was missing
+                  language, or gives one that was missing. That of "original_name"
+                  replaces the name in whatever language it was
 
 required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the checked
                   terms, all of whose values must be verified, with traits, and for a
-                  style conditions, in every language of RECORD_LANGUAGES. An author
-                  named by a common style is required without a row
+                  style conditions and historical background, in every language of
+                  RECORD_LANGUAGES. A term may lack the background and any entry the
+                  original name, but what is there must be verified. An author named
+                  by a common style is required without a row, like a term
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
@@ -71,19 +82,23 @@ decision about it. An entry gets a style record when it has a value that only
 styles have, is required as a style, or is in the subcategory "style/look". A
 style record needs families, an era and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
-a record when they have a trait text.
+a record when they have a trait text; one with other values only fails the build
+in the same way. So does historical background, or conditions, in some languages
+only.
 
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
 languages at least, and one is in the origin language or the note says why not.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
-check only. Any change to the value, its references, origin language or note
+check only, and an original name the check and one independent reference in its
+own language. Any change to the value, its references, origin language or note
 changes the hash. An unverified value is published without its references.
 
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families, era or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
-that lose a language count as not assessed. Links to an author without an entry
+that lose a language count as not assessed, and historical background that loses
+one is left out in every language. Links to an author without an entry
 are dropped. References are pages, not register sources.
 """
 
@@ -115,10 +130,14 @@ FAMILIES = [
 FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
+# That of the original name is without its language, because an entry has only one.
 FAMILY, ERA, AUTHORS = ("families", None), ("era", None), ("authors", None)
+ORIGINAL_NAME = ("original_name", None)
+BACKGROUND = [("historical_background", language) for language in RECORD_LANGUAGES]
 TRAITS = [("traits", language) for language in RECORD_LANGUAGES]
 CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
-SLOTS = [FAMILY, ERA, *TRAITS, *CONDITIONS, AUTHORS]
+SLOTS = [ORIGINAL_NAME, FAMILY, ERA, *BACKGROUND, *TRAITS, *CONDITIONS, AUTHORS]
+STYLE_SLOTS = {FAMILY, ERA, *CONDITIONS, AUTHORS}
 
 
 class BuildError(Exception):
@@ -131,6 +150,14 @@ class Records:
     required: set  # ids of the entries whose values must be verified, the named authors included
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
+
+
+def slot_of(field, language):
+    """Return the slot of the value that a row with this field and language gives, or None if there is none."""
+    if field == "original_name":
+        is_foreign = _is_language(language) and _main_language(language) not in RECORD_LANGUAGES
+        return ORIGINAL_NAME if is_foreign else None
+    return (field, language) if (field, language) in SLOTS else None
 
 
 def research_hash(row):
@@ -150,19 +177,20 @@ def read_records(inputs, entries, removed):
     named = {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(AUTHORS, [])}
     required = named.union(kinds)
     styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["subcategory"]["value"] == STYLE_LOOK}
-    styles |= {entry_id for entry_id, slots in values.items() if slots.keys() - set(TRAITS)}
+    styles |= {entry_id for entry_id, slots in values.items() if slots.keys() & STYLE_SLOTS}
 
     by_kind = {"styles": [], "terms": [], "authors": []}
     for entry_id, slots in sorted(values.items()):
-        if entry_id in styles:
-            if kinds.get(entry_id) == "term":
-                raise BuildError(f"records/required.jsonl: {entry_id} is a term, but has style values or is in {STYLE_LOOK}")
-            if slots and entry_id not in shortened:
-                _check_complete(entry_id, slots)
+        is_style = entry_id in styles
+        if is_style and kinds.get(entry_id) == "term":
+            raise BuildError(f"records/required.jsonl: {entry_id} is a term, but has style values or is in {STYLE_LOOK}")
+        if slots and entry_id not in shortened:
+            _check_complete(entry_id, slots, is_style)
+        if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
         else:
             kind = "authors" if rows.entries[entry_id]["domain"] == AUTHOR_DOMAIN else "terms"
-            record = _with_traits({"id": entry_id}, slots)
+            record = _with_texts({"id": entry_id}, slots)
         if record:
             by_kind[kind].append(record)
 
@@ -204,13 +232,15 @@ def _values(rows, removed):
                 slots["conditions", language] = _value(texts, OWN_SOURCE, "ai")
 
     for row in rows.research:
-        entry_id, slot = row["id"], (row["field"], row["language"])
+        entry_id, slot = row["id"], slot_of(row["field"], row["language"])
         if entry_id not in rows.entries:
             continue
         if removed.intersection([RESEARCH_SOURCE, *row["derived_from"]]):
             shortened.add(entry_id)
             continue
-        value = _researched(row, rows.checks.get((entry_id, *slot, research_hash(row))))
+        value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
+        if slot == ORIGINAL_NAME:
+            value["language"] = row["language"]
         if slot != AUTHORS:
             values[entry_id][slot] = value
         elif row["value"] in rows.entries:
@@ -228,7 +258,10 @@ def _values(rows, removed):
             content = [corrected(author) for author in content if author in rows.entries]
         else:
             content = corrected(_in_order(content) if row["field"] == "families" else content)
-        values[row["id"]][row["field"], row["language"]] = content
+        slot = slot_of(row["field"], row["language"])
+        if slot == ORIGINAL_NAME:
+            content["language"] = row["language"]
+        values[row["id"]][slot] = content
     return values, shortened
 
 
@@ -259,10 +292,12 @@ def _is_verified(row, check):
         return False
     if row["value"] == []:
         return True
-    # With two hosts and two languages, some two pages differ in both.
     pages = [reference for reference in row["references"] if reference["url"] in check["independent"]]
-    hosts = {urlsplit(page["url"]).hostname.removeprefix("www.") for page in pages}
     languages = {_main_language(page["language"]) for page in pages}
+    if row["field"] == "original_name":
+        return _main_language(row["language"]) in languages
+    # With two hosts and two languages, some two pages differ in both.
+    hosts = {urlsplit(page["url"]).hostname.removeprefix("www.") for page in pages}
     origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
     return len(hosts) > 1 and len(languages) > 1 and origin_settled
 
@@ -272,36 +307,49 @@ def _main_language(code):
 
 
 def _unverified_slots(slots, is_style):
-    """Return the slots that a required entry needs, but that are missing or unverified."""
-    needed = [FAMILY, ERA, *TRAITS, *CONDITIONS] if is_style else TRAITS
+    """Return the (field, language) of the values that a required entry needs, but that are missing or unverified."""
+    needed = [FAMILY, ERA, *BACKGROUND, *TRAITS, *CONDITIONS] if is_style else TRAITS
+    if not is_style and all(slot in slots for slot in BACKGROUND):
+        needed = [*BACKGROUND, *TRAITS]
     unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
     if not all(link["verified_by"] for link in slots.get(AUTHORS, [])):
         unverified.append(AUTHORS)
+    name = slots.get(ORIGINAL_NAME)
+    if name and not name["verified_by"]:
+        unverified.insert(0, ("original_name", name["language"]))
     return unverified
 
 
-def _check_complete(entry_id, slots):
-    absent = [slot for slot in (FAMILY, ERA) if slot not in slots]
+def _check_complete(entry_id, slots, is_style):
+    absent = [slot for slot in (FAMILY, ERA) if is_style and slot not in slots]
     if not any(slot in slots for slot in TRAITS):
         absent.append(("traits", None))
-    if any(slot in slots for slot in CONDITIONS):
-        absent += [slot for slot in CONDITIONS if slot not in slots]
+    for group in (BACKGROUND, CONDITIONS):
+        if any(slot in slots for slot in group):
+            absent += [slot for slot in group if slot not in slots]
     names = ", ".join(" ".join(filter(None, slot)) for slot in absent)
     if absent:
-        raise BuildError(f"records/: the style {entry_id} has some values, but lacks {names}")
+        raise BuildError(f"records/: {'the style ' if is_style else ''}{entry_id} has some values, but lacks {names}")
 
 
-def _with_traits(record, slots):
-    """Return the record with its trait texts, or None when there is none."""
+def _with_texts(record, slots):
+    """Return the record with the fields that every kind has, or None when there is no trait text."""
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    return {**record, "traits": traits} if any(traits.values()) else None
+    if not any(traits.values()):
+        return None
+    background = {language: slots.get((field, language)) for field, language in BACKGROUND}
+    if not all(background.values()):
+        background = dict.fromkeys(RECORD_LANGUAGES)
+    return {
+        **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "traits": traits,
+    }
 
 
 def _style(entry_id, slots, common):
     """Return the record, or None when it lacks a part that a record needs."""
     if FAMILY not in slots or ERA not in slots:
         return None
-    record = _with_traits({"id": entry_id, "common": common, "families": slots[FAMILY], "era": slots[ERA]}, slots)
+    record = _with_texts({"id": entry_id, "common": common, "families": slots[FAMILY], "era": slots[ERA]}, slots)
     assessed = all(slot in slots for slot in CONDITIONS)
     return record and {
         **record,
@@ -406,7 +454,11 @@ class _Files:
             languages = {_main_language(reference["language"]) for reference in row["references"]}
             has_origin = _main_language(row["origin_language"]) in languages
             _check(not has_origin, "origin_language_note stands beside a page in the origin language")
-        return row["id"], row["field"], row["language"], row["value"] if is_link else None
+        slot = slot_of(row["field"], row["language"])
+        if slot == ORIGINAL_NAME:
+            is_same = _main_language(row["origin_language"]) == _main_language(row["language"])
+            _check(is_same, "an original name is in another language than origin_language")
+        return row["id"], *slot, row["value"] if is_link else None
 
     def _check_key(self, row):
         _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
@@ -426,7 +478,7 @@ class _Files:
         if row["field"] == "authors":
             for author in row["value"]:
                 self._check_entry(author, is_author=True)
-        return row["id"], row["field"], row["language"]
+        return row["id"], *slot_of(row["field"], row["language"])
 
     def _required_key(self, row):
         _check_fields(row, "id", "kind")
@@ -445,9 +497,9 @@ class _Files:
         return row["id"], row["language"], normalise(row["value"])
 
     def _check_slot(self, row):
-        slot = row["field"], row["language"]
-        _check(slot in SLOTS, f"unknown field {row['field']!r} with language {row['language']!r}")
-        self._check_entry(row["id"], is_author=None if slot in TRAITS else False)
+        slot = slot_of(row["field"], row["language"])
+        _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
+        self._check_entry(row["id"], is_author=False if slot in STYLE_SLOTS else None)
 
     def _check_entry(self, entry_id, is_author=None):
         """Check that the id was given once and, unless `is_author` is None, whether the entry is an author."""
@@ -486,7 +538,7 @@ def _check_texts(content):
 
 
 def _check_value(field, content):
-    if field == "traits":
+    if field in ("traits", "historical_background", "original_name"):
         _check_text(content)
     elif field == "era":
         _check(content in ERAS, f"unknown era {content!r}")
@@ -498,8 +550,12 @@ def _check_value(field, content):
         _check(not unknown, f"unknown family {', '.join(unknown)}")
 
 
+def _is_language(code):
+    return type(code) is str and re.fullmatch("[a-z]{2,3}(-[A-Za-z0-9]+)*", code) is not None
+
+
 def _check_language(code):
-    _check(re.fullmatch("[a-z]{2,3}(-[A-Za-z0-9]+)*", code), f"{code!r} is no language code")
+    _check(_is_language(code), f"{code!r} is no language code")
 
 
 def _check_references(references):

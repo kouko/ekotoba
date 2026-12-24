@@ -577,10 +577,37 @@ def test_user_trait_correction_is_user_verified(run, recorded, inputs, out):
         "zh": ("頭上有貓耳。", "user"), "ja": ("trait ja", "ai"), "en": ("trait en", "user"),
     }
 
+    code, text = run(*trait, "zh", "--set", "貓耳立著。")
+    assert code == 0 and "變更 0 筆、移除 0 筆；紀錄新增 0 筆、變更 1 筆、移除 0 筆" in run("rebuild")[1]
+    assert run(*trait, "zh", "--set", "頭上有貓耳。")[0] == 0
+
     assert "新：trait en（未查證）" in run(*trait, "en", "--undo")[1]
     assert rows_in(inputs / "records" / "corrections.jsonl") == [
         {"id": CATS, "field": "traits", "language": "zh", "value": "頭上有貓耳。"}
     ]
+
+
+def test_correction_of_background_and_original_name(run, recorded, inputs, out, tmp_path):
+    batch = tmp_path / "batch.jsonl"
+    texts = [(field, language) for field in ("traits", "historical_background") for language in ("zh", "ja", "en")]
+    write(batch, *(
+        {"id": CATS, "field": field, "language": language, "value": f"{field} {language}"} for field, language in texts
+    ))
+    assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
+    name = ("correct", "cat ears", "original_name", "--by", "user", "--language")
+    assert "新：가상 귀（人工修正）" in run(*name, "ko", "--set", "가상 귀")[1]
+    code, text = run(*name, "fr", "--set", "Oreilles inventées")  # an entry has one original name
+    assert code == 0 and "舊：가상 귀（人工修正）" in text
+    write(batch, {"id": CATS, "field": "original_name", "language": "fr", "value": "Oreilles"})
+    assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
+    assert run("rebuild")[0] == 0
+
+    record = load(out).records[CATS]
+    assert record["historical_background"]["ja"]["value"] == "historical_background ja"
+    assert (record["original_name"]["value"], record["original_name"]["language"]) == ("Oreilles", "fr")
+
+    assert "新：（無資料）" in run(*name, "fr", "--undo")[1]
+    assert run("rebuild")[0] == 0 and load(out).records[CATS]["original_name"] is None
 
 
 def test_ai_cannot_replace_user_trait(run, recorded, inputs, out, tmp_path):
@@ -614,10 +641,12 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
         research(WATERCOLOUR, "era", None, "both", references=[page("ja")]),
     )
     link = research(WATERCOLOUR, "authors", None, PERSON)
-    write(inputs / "records" / "research.jsonl", unchecked, stale, failed, one_host, link)
+    name = research(WATERCOLOUR, "original_name", "ko", "가상 수채", origin_language="ko")
+    write(inputs / "records" / "research.jsonl", unchecked, stale, failed, one_host, link, name)
     write(
         inputs / "records" / "checks.jsonl", check({**stale, "value": "変更前"}),
         check(failed, result="unsupported", reason="No page says so."), check(one_host), check(link),
+        check(name),
     )
     write(inputs / "stylebook.jsonl", {"key": "wash", "kind": "style", "name": "wash", "traits": "Washes."})
     write(inputs / "records" / "stylebook-decisions.jsonl", {
@@ -628,7 +657,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
 
     report = json.loads(run("review", "--kind", "record", "--json")[1])
 
-    assert report["counts"]["record"] == report["total"] == 11  # eight of the style, three of its author
+    assert report["counts"]["record"] == report["total"] == 15  # twelve of the style, three of its author
     items = {(item["id"], item["field"], item["language"]): item for item in report["items"]}
     assert items[WATERCOLOUR, "traits", "en"] == {
         "kind": "record", "id": WATERCOLOUR, "name": "水彩", "field": "traits", "language": "en",
@@ -638,6 +667,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
     for slot, reason in {
         ("families", None): "由 AI 判斷", ("era", None): "獨立來源不足", ("traits", "zh"): "還沒有對照來源檢查",
         ("traits", "ja"): "檢查後已改變", ("conditions", "en"): "沒有這項內容",
+        ("original_name", "ko"): "沒有以該語言寫成的頁面", ("historical_background", "ja"): "沒有這項內容",
     }.items():
         assert reason in items[WATERCOLOUR, *slot]["reason"]
     assert items[PERSON, "traits", "ja"]["value"] is None
@@ -676,6 +706,9 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     ("arguments", "named"),
     [
         ([WATERCOLOUR, "traits", "--set", "x"], "--language"),
+        ([WATERCOLOUR, "original_name", "--set", "x"], "--language"),
+        ([WATERCOLOUR, "original_name", "--language", "ja", "--set", "x"], "--language"),
+        ([CATS, "historical_background", "--language", "zh", "--set", "x"], "historical_background ja"),
         ([WATERCOLOUR, "era", "--language", "zh", "--set", "both"], "--language"),
         ([WATERCOLOUR, "era", "--set", "old"], "old"),
         ([WATERCOLOUR, "era", "--empty"], "era"),
@@ -686,7 +719,8 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
         (["ek-000099", "era", "--set", "both"], "ek-000099"),
         ([CATS, "era", "--set", "both"], CATS),
     ],
-    ids=["no-language", "needless-language", "unknown-era", "era-emptied", "list-set", "item-not-in-list",
+    ids=["no-language", "original-name-without-language", "original-name-in-japanese", "half-a-background",
+         "needless-language", "unknown-era", "era-emptied", "list-set", "item-not-in-list",
          "author-is-none", "nothing-to-undo", "unknown-id", "half-a-style"],
 )
 def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inputs, arguments, named):

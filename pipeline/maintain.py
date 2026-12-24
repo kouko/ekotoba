@@ -13,8 +13,10 @@
                of that field, also for an entry that no longer exists.
                Chinese is given in Traditional. Setting "subcategory" also sets
                the main category in front of its slash.
-               The fields of a record are "traits" and "conditions", with a
-               language, and "families", "era" and "authors", without one.
+               The fields of a record are "traits", "historical_background" and
+               "conditions", with a language, "original_name", with the code of
+               its own language, such as ko, and "families", "era" and "authors",
+               without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
     drop --file FILE [--undo]
@@ -36,10 +38,12 @@ change a value that the user confirmed.
 A correction of a record is always the user's, goes to records/corrections.jsonl
 and makes the value verified, also when it repeats the present text. What the AI
 finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
-is for the fields of an entry only. "traits" and "era" take --set, the other
-three --add, --remove and --empty; an author is given by id. A new style needs
-its families, era and a trait text at once, and conditions must be there, or be
-none, in every language at once, so such changes come from a FILE.
+is for the fields of an entry only. "families", "conditions" and "authors" take
+--add, --remove and --empty, the others --set; an author is given by id. An entry
+has one original name, so a correction replaces it also in another language. A new
+style needs its families, era and a trait text at once, historical background must
+be there in every language at once, and conditions must be there, or be none, in
+every language at once, so such changes come from a FILE.
 
 The FILE of `correct` holds one {"id", "field", "language"} with "value", "add"
 or "remove" per line, as in corrections.jsonl of `pipeline.build`: "value": null
@@ -124,6 +128,7 @@ from pipeline.build import (
 from pipeline.files import read_rows
 from pipeline.records import AUTHORS, RESEARCH_SOURCE, STYLEBOOK_SOURCE, research_hash
 from pipeline.records import SLOTS as RECORD_SLOTS
+from pipeline.records import slot_of as record_slot_of
 from pipeline.sources import (
     COUNT_SOURCE, WIKI_SOURCE, SourceError, download, fetch, locked, read_claims, write_local_wiki,
 )
@@ -138,7 +143,7 @@ USAGE = f"""\
 用法：{COMMAND} fetch
       {COMMAND} rebuild
       {COMMAND} review [--kind core|record|category|correction|dropped|held|candidate] [--json]
-      {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en]
+      {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
       {COMMAND} drop --file <檔案> [--undo]
@@ -238,7 +243,7 @@ def _parse(argv):
     correct = add_command("correct", _correct, f"未接受這項修正：{unchanged}")
     correct.add_argument("name", nargs="?")
     correct.add_argument("field", nargs="?")
-    correct.add_argument("--language", choices=LANGUAGES)
+    correct.add_argument("--language")
     correct.add_argument("--by", choices=CONFIRMERS, required=True)
     change = correct.add_mutually_exclusive_group(required=True)
     for option in ("--set", "--add", "--remove", "--file"):
@@ -277,6 +282,8 @@ def _parse(argv):
         one_value = arguments.field is not None
         if (arguments.file is None) != one_value or (not one_value and (arguments.name or arguments.language)):
             parser.error("which value to correct is unclear")
+        if arguments.language not in (None, *LANGUAGES) and arguments.field != "original_name":
+            parser.error("unknown language")
     if arguments.command == "confirm":
         subjects = [arguments.name is not None, arguments.usage_counts, arguments.file is not None]
         one_value = arguments.field is not None
@@ -309,7 +316,7 @@ def _rebuild(arguments, places):
         _step("讀取來源")
         claims = read_claims(places.inputs, places.cache)
         _step("讀取先前的資料集")
-        previous, problem = _previous_entries(places.out)
+        previous, problem = _previous_dataset(places.out)
         _step("合併、檢查並寫入資料集")
         result = build(stage, claims, places.out)
         if _is_incomplete(result):
@@ -317,14 +324,20 @@ def _rebuild(arguments, places):
             _print_incomplete(result)
             return 1
         waiting = len(_review_items(stage, result, claims))
-    entries = load(places.out).entries
+    present = load(places.out)
     if problem:
         print(problem)
-    changed = sum(entries[entry_id] != previous[entry_id] for entry_id in entries.keys() & previous.keys())
-    added, removed = len(entries.keys() - previous.keys()), len(previous.keys() - entries.keys())
-    print(f"資料集已重建，共 {len(entries)} 筆：新增 {added} 筆、變更 {changed} 筆、移除 {removed} 筆")
+    entry_changes = _changes_text(previous.entries if previous else {}, present.entries)
+    record_changes = _changes_text(previous.records if previous else {}, present.records)
+    print(f"資料集已重建，共 {len(present.entries)} 筆：{entry_changes}；紀錄{record_changes}")
     print(f"需要你決定：{waiting} 項" + (f"，查看：{COMMAND} review" if waiting else ""))
     return 0
+
+
+def _changes_text(before, after):
+    changed = sum(after[name] != before[name] for name in after.keys() & before.keys())
+    added, removed = len(after.keys() - before.keys()), len(before.keys() - after.keys())
+    return f"新增 {added} 筆、變更 {changed} 筆、移除 {removed} 筆"
 
 
 def _review(arguments, places):
@@ -394,7 +407,8 @@ def _correct_record(arguments, places):
         entry = _find(before.entries, arguments.name, required=not arguments.undo)
         entry_id = entry["id"] if entry else arguments.name
         old = _record_values(_records(before).get(entry_id), *slot)
-        rows = [row for row in stored if (row["id"], *_slot(row)) != (entry_id, *slot)]
+        place = entry_id, record_slot_of(*slot)
+        rows = [row for row in stored if (row["id"], record_slot_of(*_slot(row))) != place]
         if not arguments.undo:
             content = _corrected_record_value(arguments, old)
             rows.append({"id": entry_id, "field": field, "language": language, "value": content})
@@ -586,8 +600,8 @@ def _correct_from_file(arguments, places):
 def _add_record_corrections(path, rows):
     """Put `rows` in place of the stored corrections of the same values, and return those that are new."""
     stored = read_rows(path, optional=True)
-    replaced = {(row["id"], *_slot(row)) for row in rows}
-    kept = [row for row in stored if (row["id"], *_slot(row)) not in replaced]
+    replaced = {(row["id"], record_slot_of(*_slot(row))) for row in rows}
+    kept = [row for row in stored if (row["id"], record_slot_of(*_slot(row))) not in replaced]
     new = [row for row in rows if row not in stored]
     if new:
         _write_rows(path, sorted(kept + rows, key=_json))
@@ -774,14 +788,14 @@ def _merge(stage, claims):
         return _build_aside(stage, claims), dropped
 
 
-def _previous_entries(out):
-    """Return the entries of the present dataset, and why there are none to compare with."""
+def _previous_dataset(out):
+    """Return the present dataset, or None and why there is none to compare with."""
     if not out.exists():
-        return {}, "沒有先前的資料集，全部算作新增"
+        return None, "沒有先前的資料集，全部算作新增"
     try:
-        return load(out).entries, None
+        return load(out), None
     except DatasetError as error:
-        return {}, f"先前的資料集無法讀取（{error}），全部算作新增"
+        return None, f"先前的資料集無法讀取（{error}），全部算作新增"
 
 
 def _is_incomplete(result):
@@ -805,7 +819,9 @@ def _check_slot(field, language):
 
 
 def _check_record_slot(field, language, by):
-    if (field, language) not in RECORD_SLOTS:
+    if record_slot_of(field, language) is None:
+        if field == "original_name":
+            raise Refused(f"{field} 需要 --language，而且是中文、日文、英文以外的語言代碼，例如 ko")
         raise Refused(f"{field} {'不能有' if (field, None) in RECORD_SLOTS else '需要'} --language")
     if by != "user":
         raise Refused(
@@ -819,9 +835,12 @@ def _records(result):
 
 
 def _record_values(record, field, language):
-    """Return the record values of a field as a list: one for each author, else one or none."""
+    """Return the record values of a field as a list: one for each author, else one or none.
+
+    An entry has one original name, which is returned whatever the `language`.
+    """
     content = (record or {}).get(field)
-    if language:
+    if language and field != "original_name":
         content = (content or {}).get(language)
     if (field, language) == AUTHORS:
         return content or []
@@ -936,6 +955,8 @@ def _unverified_items(stage, result, entries):
             return "內容或來源在檢查後已改變，要重新檢查" if is_stale else "還沒有對照來源檢查"
         if check["result"] != "supported":
             return f"檢查結果是 {check['result']}：{check['reason']}"
+        if slot[1] == "original_name":
+            return "可用的來源中，沒有以該語言寫成的頁面"
         return "獨立來源不足：至少要兩個網站、兩種語言，並包含來源地的語言，或註明沒有的原因"
 
     items = []
@@ -1015,10 +1036,11 @@ def _target_counts(arguments, result, stored, out):
         changed = [entry for entry in changed if entry["id"] in result.core]
         if outside:
             print(f"不在重點範圍，只能由使用者確認：{'、'.join(outside)}")
-    previous, _ = _previous_entries(out)
+    previous, _ = _previous_dataset(out)
+    old_entries = previous.entries if previous else {}
     lines = []
     for entry in changed:
-        old = previous.get(entry["id"], {}).get("usage_count")
+        old = old_entries.get(entry["id"], {}).get("usage_count")
         lines.append(f"  {_title(entry)}：{old['value'] if old else '（舊值不明）'} → {entry['usage_count']['value']}")
     pending = [(entry["id"], "usage_count", None, entry["usage_count"]) for entry in changed]
     return _reviewed_set(arguments, "改變過的使用次數", pending, lines)
