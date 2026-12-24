@@ -54,6 +54,7 @@ def test_styles_json(run):  # noqa: F811
         "id": "ek-000102",
         "names": {"zh": None, "ja": None, "en": "vaporwave"},
         "families": ["print-graphic"],
+        "has_record": True,
         "verified_by": None,
     }]}
 
@@ -212,6 +213,11 @@ def test_technique_lists_its_styles(run, dataset):  # noqa: F811
     ]
     assert json.loads(run("show", "ek-000103", "--json", root=dataset)[1])["used_by"] is None
 
+    edit_record(dataset, STYLE, "ek-000102", ["subcategory", "value"], "style/concept")
+    edit_record(dataset, STYLE, "ek-000103", ["subcategory", "value"], "style/medium")
+    used_by = json.loads(run("show", "ek-000005", "--json", root=dataset)[1])["used_by"]
+    assert [user["id"] for user in used_by] == ["ek-000102"]
+
 
 @pytest.mark.parametrize(
     ("subcategory", "shows_techniques", "shows_users"),
@@ -235,9 +241,15 @@ def test_styles_of_one_group(run, dataset):  # noqa: F811
         code, output = run("styles", *argv, root=dataset)
         return code, output.splitlines()
 
-    assert styles("--group", "技法") == styles("--group", "Technique") == (0, [CAMERA])
-    assert styles("攝影", "--group", "技法") == styles("--group", "技法", "攝影") == (0, [CAMERA])
-    assert styles("動畫", "--group=技法") == (1, ["這個畫風大類還沒有這個分組的詞"])
+    # The other four techniques, ek-000003 to ek-000006, have no record.
+    without_family = "另有 4 個詞沒有畫風大類；用 --group 技法 --all 可看全部"
+    assert styles("--group", "技法") == styles("--group", "Technique") == (
+        0, [CAMERA, "另有 4 種未查證；加上 --all 可看全部"])
+    code, lines = styles("--group", "技法", "--all")
+    assert (code, len(lines), lines[:2]) == (0, 5, [CAMERA, "ek-000003\t水彩\t水彩\twatercolor\t未查證"])
+    assert styles("攝影", "--group", "技法") == styles("--group", "技法", "攝影") == (0, [CAMERA, without_family])
+    assert styles("動畫", "--group=技法") == (1, ["這個畫風大類還沒有這個分組的詞", without_family])
+    assert styles("動畫", "--group", "風格") == (0, [CEL])
     assert styles("--group", "風格") == (0, [CAMERA, CEL, UNVERIFIED_LEFT])
     assert styles("--all", "--group", "風格") == (0, [CAMERA, CEL, VAPORWAVE])
     assert styles("--group", "概念") == (0, [UNVERIFIED_LEFT])
@@ -246,7 +258,13 @@ def test_styles_of_one_group(run, dataset):  # noqa: F811
     assert [style["id"] for style in report.pop("results")] == ["ek-000102"]
     assert report == {
         "schema_version": 2, "group": "concept", "family": None, "verified_total": 0, "unverified_total": 1}
-    assert json.loads(run("styles", "攝影", "--group", "技法", "--json", root=dataset)[1])["group"] == "technique"
+    report = json.loads(run("styles", "--group", "技法", "--all", "--json", root=dataset)[1])
+    assert (report["verified_total"], report["unverified_total"]) == (1, 4)
+    assert report["results"][1] == {
+        "id": "ek-000003", "names": {"zh": "水彩", "ja": "水彩", "en": "watercolor"},
+        "families": [], "has_record": False, "verified_by": None}
+    report = json.loads(run("styles", "攝影", "--group", "技法", "--json", root=dataset)[1])
+    assert (report["group"], report["without_family"]) == ("technique", 4)
 
 
 def test_unknown_group_exit_2(run):  # noqa: F811

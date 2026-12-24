@@ -56,8 +56,9 @@ show:
      "reason": why the tag is excluded, else null,
      "entry": null unless found,
      "record": null unless the entry has one,
-     "used_by": [{"id", "names",                the entries whose record names this
-                  "verified_by"}]}              technique, and the mark of that link;
+     "used_by": [{"id", "names",                the styles and concepts whose record
+                  "verified_by"}]}              names this technique, and the mark of
+                                                that link;
                                                 null unless the entry is a technique
 
 `entry` is the entry record described in `ekotoba.dataset`, without
@@ -68,7 +69,8 @@ the local wiki file and does not count for "confirmed".
 
 `record` is the record described in `ekotoba.dataset`, as stored, except that
 each item of "authors" and "techniques" also has the "names" of that entry, as in
-a search result. "used_by" is computed from the records of all styles.
+a search result. "used_by" is computed from all records; a technique that names another
+is left out of it.
 
 styles, without a family or a group:
 
@@ -82,14 +84,17 @@ styles, with a family or a group, each given by its Chinese name or its id:
      "group": its id,                           only with --group
      "family": its id, or null for the words of all families,
      "verified_total", "unverified_total",      also when fewer are listed
+     "without_family":                          only with both a family and --group:
+                                                number of words of the group that
+                                                are in no family, so not counted here
      "results": [{"id", "names",                as in a search result
                   "families",                   ids of all its families
-                  "verified_by"}]}              as in a search result
+                  "has_record", "verified_by"}]}   as in a search result
 
 `results` holds the verified styles or, with --all, also the unverified ones
 after them. A style counts as verified when its "verified_by" is not null. A word
-in several groups is listed in each; one without a style record is in no family
-and is not listed. The exit code is 1 when there is nothing to list even with
+in several groups is listed in each. One without a record is unverified and in no
+family, so it is listed only for its group without a family. The exit code is 1 when there is nothing to list even with
 --all, and without a family or a group when the dataset has no families, as in
 version 1 of its format.
 
@@ -486,13 +491,18 @@ def _styles(arguments, dataset):
         "unverified_total": len(unverified),
         "results": listed,
     }
+    lines = [_style_line(style) for style in listed]
     if not verified and not unverified:
         place = "這個畫風大類" if family_id else ""
-        return 1, report, f"{place}還沒有{'這個分組的詞' if group else '畫風'}"
-    lines = [_style_line(style) for style in listed]
-    if unverified and not arguments.all:
+        lines.append(f"{place}還沒有{'這個分組的詞' if group else '畫風'}")
+    elif unverified and not arguments.all:
         lines.append(f"另有 {len(unverified)} 種未查證；加上 --all 可看全部")
-    return 0, report, "\n".join(lines)
+    if family_id and group:
+        count = sum(not style["families"] for styles in _styles_of(None, group, dataset) for style in styles)
+        report["without_family"] = count
+        if count:
+            lines.append(f"另有 {count} 個詞沒有畫風大類；用 --group {GROUP_NAMES[group]} --all 可看全部")
+    return 0 if verified or unverified else 1, report, "\n".join(lines)
 
 
 def _id_named(query, names):
@@ -518,19 +528,20 @@ def _family_overview(names, dataset):
 def _styles_of(family_id, group, dataset):
     """Return the verified and the unverified styles, each sorted by id.
 
-    A family or group that is None does not limit them.
+    A family or group that is None does not limit them. An entry without a record
+    is unverified and in no family.
     """
     verified, unverified = [], []
-    for entry_id, record in sorted(dataset.records.items()):
-        if "families" not in record:
-            continue
-        entry = dataset.entries[entry_id]
-        in_family = family_id is None or family_id in record["families"]["value"]
+    for entry_id, entry in sorted(dataset.entries.items()):
+        record = dataset.records.get(entry_id)
+        families = record["families"]["value"] if record and "families" in record else []
+        in_family = family_id is None or family_id in families
         if in_family and (group is None or group in entry_groups(entry, dataset.groups)):
             style = {
                 "id": entry_id,
                 "names": _names(entry),
-                "families": record["families"]["value"],
+                "families": families,
+                "has_record": record is not None,
                 "verified_by": _trait_verifier(record),
             }
             (verified if style["verified_by"] else unverified).append(style)
@@ -578,6 +589,7 @@ def _users_of(technique_id, dataset):
         for entry_id, record in sorted(dataset.records.items())
         for link in record.get("techniques", [])
         if link["value"] == technique_id
+        and entry_groups(dataset.entries[entry_id], dataset.groups) & {"style", "concept"}
     ]
 
 
