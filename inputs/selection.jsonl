@@ -453,6 +453,8 @@
 {"id": "ek-005402", "key": "audience", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001664", "key": "aura", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005808", "key": "aurora", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007518", "key": "author:makoto_shinkai", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007519", "key": "author:qi_baishi", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "autobot", "status": "rejected", "reason": "作品中的陣營名稱", "core": false, "origin": "ai"}
 {"id": "ek-006496", "key": "autodesk_3ds_max_(medium)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002365", "key": "autumn", "status": "selected", "reason": null, "core": false}
@@ -3744,6 +3746,7 @@
 {"id": "ek-004156", "key": "ink", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006530", "key": "ink_splatter", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005477", "key": "ink_tank_(splatoon)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007520", "key": "ink_wash_animation", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006480", "key": "ink_wash_painting", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "inkling", "status": "review", "reason": "作品專有：單一作品的種族", "core": false, "origin": "ai"}
 {"id": "ek-005208", "key": "inkwell", "status": "selected", "reason": null, "core": false}
@@ -5912,6 +5915,7 @@
 {"id": "ek-005270", "key": "ruffling_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003602", "key": "rug", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001836", "key": "ruins", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007521", "key": "rule_of_thirds", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006624", "key": "ruled-line_painting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005177", "key": "ruler", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004909", "key": "runes", "status": "selected", "reason": null, "core": false}
@@ -6766,6 +6770,10 @@
 {"id": "ek-000415", "key": "stuffed_toy", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006021", "key": "stuffed_winged_unicorn", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "style_parody", "status": "rejected", "reason": "與他人畫風比較的用語", "core": false, "origin": "ai"}
+{"id": "ek-007522", "key": "style:disposable_camera", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007523", "key": "style:ps1_realtime", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007524", "key": "style:technicolor", "status": "selected", "reason": null, "core": false}
+{"id": "ek-007525", "key": "style:webtoon", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003027", "key": "stylus", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001976", "key": "submachine_gun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003271", "key": "submerged", "status": "selected", "reason": null, "core": false}

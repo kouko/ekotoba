@@ -18,6 +18,7 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
@@ -95,6 +96,8 @@
 {"id": "ek-006604", "field": "names", "language": "en", "by": "ai", "value": "matte finish"}
 {"id": "ek-006604", "field": "names", "language": "ja", "by": "ai", "value": "マット仕上げ"}
 {"id": "ek-006604", "field": "names", "language": "zh", "by": "ai", "value": "霧面"}
+{"id": "ek-006608", "field": "synonyms", "language": "en", "by": "ai", "add": "New Year's print"}
+{"id": "ek-006608", "field": "synonyms", "language": "en", "by": "ai", "add": "nianhua"}
 {"id": "ek-006610", "field": "names", "language": "ja", "by": "ai", "value": "マーブリング"}
 {"id": "ek-006610", "field": "synonyms", "language": "ja", "by": "ai", "add": "墨流し"}
 {"id": "ek-006611", "field": "names", "language": "zh", "by": "ai", "value": "銅綠"}
@@ -118,3 +121,38 @@
 {"id": "ek-006667", "field": "names", "language": "ja", "by": "ai", "value": "ペニス"}
 {"id": "ek-006682", "field": "names", "language": "ja", "by": "ai", "value": "海苔修正"}
 {"id": "ek-006892", "field": "names", "language": "zh", "by": "ai", "value": "X光透視"}
+{"id": "ek-007518", "field": "names", "language": "en", "by": "ai", "value": "Makoto Shinkai"}
+{"id": "ek-007518", "field": "names", "language": "ja", "by": "ai", "value": "新海誠"}
+{"id": "ek-007518", "field": "names", "language": "zh", "by": "ai", "value": "新海誠"}
+{"id": "ek-007519", "field": "names", "language": "en", "by": "ai", "value": "Qi Baishi"}
+{"id": "ek-007519", "field": "names", "language": "ja", "by": "ai", "value": "斉白石"}
+{"id": "ek-007519", "field": "names", "language": "zh", "by": "ai", "value": "齊白石"}
+{"id": "ek-007520", "field": "names", "language": "en", "by": "ai", "value": "ink wash animation"}
+{"id": "ek-007520", "field": "names", "language": "ja", "by": "ai", "value": "水墨画アニメーション"}
+{"id": "ek-007520", "field": "names", "language": "zh", "by": "ai", "value": "水墨動畫"}
+{"id": "ek-007520", "field": "synonyms", "language": "en", "by": "ai", "add": "ink painting animation"}
+{"id": "ek-007520", "field": "synonyms", "language": "ja", "by": "ai", "add": "水墨アニメ"}
+{"id": "ek-007520", "field": "synonyms", "language": "zh", "by": "ai", "add": "水墨動畫片"}
+{"id": "ek-007521", "field": "names", "language": "en", "by": "ai", "value": "rule of thirds"}
+{"id": "ek-007521", "field": "names", "language": "ja", "by": "ai", "value": "三分割法"}
+{"id": "ek-007521", "field": "names", "language": "zh", "by": "ai", "value": "三分法"}
+{"id": "ek-007521", "field": "synonyms", "language": "ja", "by": "ai", "add": "三分割構図"}
+{"id": "ek-007521", "field": "synonyms", "language": "zh", "by": "ai", "add": "三分法構圖"}
+{"id": "ek-007521", "field": "synonyms", "language": "zh", "by": "ai", "add": "井字構圖法"}
+{"id": "ek-007522", "field": "names", "language": "en", "by": "ai", "value": "disposable camera"}
+{"id": "ek-007522", "field": "names", "language": "ja", "by": "ai", "value": "レンズ付きフィルム"}
+{"id": "ek-007522", "field": "names", "language": "zh", "by": "ai", "value": "即可拍"}
+{"id": "ek-007522", "field": "synonyms", "language": "en", "by": "ai", "add": "single-use camera"}
+{"id": "ek-007522", "field": "synonyms", "language": "ja", "by": "ai", "add": "使い捨てカメラ"}
+{"id": "ek-007522", "field": "synonyms", "language": "zh", "by": "ai", "add": "一次性底片相機"}
+{"id": "ek-007523", "field": "names", "language": "en", "by": "ai", "value": "PS1 graphics"}
+{"id": "ek-007523", "field": "names", "language": "ja", "by": "ai", "value": "PS1風ローポリ"}
+{"id": "ek-007523", "field": "synonyms", "language": "en", "by": "ai", "add": "PS1-style"}
+{"id": "ek-007524", "field": "names", "language": "en", "by": "ai", "value": "Technicolor"}
+{"id": "ek-007524", "field": "names", "language": "ja", "by": "ai", "value": "テクニカラー"}
+{"id": "ek-007524", "field": "names", "language": "zh", "by": "ai", "value": "特藝彩色"}
+{"id": "ek-007524", "field": "synonyms", "language": "zh", "by": "ai", "add": "特藝七彩"}
+{"id": "ek-007525", "field": "names", "language": "en", "by": "ai", "value": "webtoon"}
+{"id": "ek-007525", "field": "names", "language": "ja", "by": "ai", "value": "ウェブトゥーン"}
+{"id": "ek-007525", "field": "names", "language": "zh", "by": "ai", "value": "韓國網路漫畫"}
+{"id": "ek-007525", "field": "synonyms", "language": "ja", "by": "ai", "add": "Webtoon"}

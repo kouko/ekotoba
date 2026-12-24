@@ -10,7 +10,8 @@ import shutil
 
 import pytest
 
-from ekotoba.dataset import load, normalise
+from ekotoba.cli import main
+from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
 from pipeline.build import build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
@@ -67,6 +68,19 @@ WRONG_SENSES = {  # tag or term -> the item and article that its name leads to, 
     "halation": ("Q4774373", "Anti-halation backing"),  # the film layer that prevents it
     "spot_color": ("Q1751288", "Spot color"),  # a printing ink
     "synthwave": ("Q19938910", "Synthwave"),  # the music
+}
+
+TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
+    "style:disposable_camera": ("style/look", "style"),
+    "style:technicolor": ("style/look", "style"),
+    "ink_wash_animation": ("style/look", "style"),
+    "style:webtoon": ("style/look", "style"),
+    "new_year_picture": ("style/movement", "style"),
+    "style:ps1_realtime": ("style/look", "style"),
+    "backlighting": ("light-colour/direction", "term"),
+    "rule_of_thirds": ("composition/arrangement", "term"),
+    "author:makoto_shinkai": ("author/animation", None),
+    "author:qi_baishi": ("author/fine-art", None),
 }
 
 
@@ -297,18 +311,73 @@ def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
 
 
-@pytest.fixture
-def inputs(tmp_path):
-    folder = shutil.copytree(INPUTS, tmp_path / "inputs")
-    (folder / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
-    return folder
+def copied_inputs(folder):
+    inputs = shutil.copytree(INPUTS, folder / "inputs")
+    (inputs / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
+    return inputs
 
 
-def test_every_filled_core_field_is_confirmed(inputs, cache, tmp_path):
-    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
+@pytest.fixture(scope="module")
+def built(cache, tmp_path_factory):
+    """The Build of the committed inputs and the folder that it wrote."""
+    folder = tmp_path_factory.mktemp("built")
+    return build(copied_inputs(folder), read_claims(INPUTS, cache), folder / "data"), folder / "data"
+
+
+def test_every_filled_core_field_is_confirmed(built):
+    result, _ = built
 
     assert result.unconfirmed_core == []
     [watercolor] = [
         entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
     ]
     assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}
+
+
+def trial_ids():
+    ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    return {key: ids.get(key) for key in TRIAL}
+
+
+def test_trial_records_build_verified(built):
+    result, data = built
+    ids, dataset = trial_ids(), load(data)
+    kinds = {row["id"]: row["kind"] for row in stored("records/required")}
+
+    assert result.unverified_required == []
+    for key, (place, kind) in TRIAL.items():
+        entry, record = dataset.entries[ids[key]], dataset.records[ids[key]]
+        texts = [*record["visual_traits"].values(), *record["historical_background"].values()]
+        assert (entry["subcategory"]["value"], kinds.get(ids[key])) == (place, kind), key
+        assert (entry["domain"] == AUTHOR_DOMAIN) == key.startswith("author:"), key
+        assert [text["verified_by"] for text in texts] == ["ai"] * 6, key
+
+
+def test_unsupported_statement_is_not_verified(cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    path, camera = inputs / "records" / "checks.jsonl", trial_ids()["style:disposable_camera"]
+    rows = read_rows(path)
+    [check] = [row for row in rows if (row["id"], row["field"], row["language"]) == (camera, "visual_traits", "zh")]
+    check.update(result="unsupported", reason="no page mentions grain")
+    write_rows(path, *rows)
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    assert result.unverified_required == [{"id": camera, "field": "visual_traits", "language": "zh"}]
+    assert not out.exists()
+
+
+def test_disposable_camera_needs_frontal_flash(built, capsys):
+    code = main(["show", trial_ids()["style:disposable_camera"]], root=built[1])
+
+    lines = [line for line in capsys.readouterr().out.splitlines() if "近距離的正面閃光" in line]
+    assert code == 0 and len(lines) == 1
+    assert "必要條件" in lines[0] and "人工修正" in lines[0] and "AI" not in lines[0]
+
+
+def test_style_without_conditions_has_an_empty_checked_list(built):
+    conditions = load(built[1]).records[trial_ids()["style:technicolor"]]["conditions"]
+
+    assert {language: (texts["value"], texts["verified_by"]) for language, texts in conditions.items()} == {
+        "zh": ([], "ai"), "ja": ([], "ai"), "en": ([], "ai"),
+    }

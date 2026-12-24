@@ -10,6 +10,8 @@
 {"key": "ancient_egyptian_art"}
 {"key": "art_deco", "anime_tag": "art_deco"}
 {"key": "ascii_art", "anime_tag": "ascii_art"}
+{"key": "author:makoto_shinkai"}
+{"key": "author:qi_baishi"}
 {"key": "baimiao"}
 {"key": "baroque"}
 {"key": "bird-and-flower_painting"}
@@ -84,6 +86,7 @@
 {"key": "impressionism", "anime_tag": "impressionism"}
 {"key": "infrared_photography"}
 {"key": "ink_splatter", "anime_tag": "ink_splatter"}
+{"key": "ink_wash_animation"}
 {"key": "ink_wash_painting", "anime_tag": "ink_wash_painting"}
 {"key": "instant_film"}
 {"key": "inverted_colors", "anime_tag": "inverted_colors"}
@@ -132,6 +135,7 @@
 {"key": "rococo"}
 {"key": "romanticism"}
 {"key": "rubber_hose_(style)", "anime_tag": "rubber_hose_(style)"}
+{"key": "rule_of_thirds"}
 {"key": "ruled-line_painting"}
 {"key": "scanlines", "anime_tag": "scanlines"}
 {"key": "scratchboard"}
@@ -148,6 +152,10 @@
 {"key": "specular_highlight"}
 {"key": "splashed_ink"}
 {"key": "stippling_(texture)", "anime_tag": "stippling_(texture)"}
+{"key": "style:disposable_camera"}
+{"key": "style:ps1_realtime"}
+{"key": "style:technicolor"}
+{"key": "style:webtoon"}
 {"key": "subsurface_scattering", "anime_tag": "subsurface_scattering"}
 {"key": "superflat"}
 {"key": "surrealism"}
