@@ -54,6 +54,8 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
                   accepts only null, which drops everything the sources gave
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
+records/          optional, with stylebook.jsonl: the records of styles, terms and
+                  authors. `pipeline.records` describes the files
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
@@ -95,8 +97,12 @@ A confirmation holds the `value_hash` of what was checked. In a list field each
 item is confirmed by its own row, so a new item does not affect the others. A
 usage count is confirmed like any other value, and so again after a source
 update changed it; search forms are derived and need no confirmation. The AI
-confirms core entries only: those with the core flag and those in the main
-category "style" of "visual-basics".
+confirms core entries only: those with the core flag, those in the main category
+"style" of "visual-basics", and those whose record must be verified: the common
+styles, the checked terms and the authors that common styles name. An entry in
+the subcategory "style/look" is core only as a common style. A name or synonym
+that records/synonym-evidence.jsonl calls unsettled stays unconfirmed, whatever
+the AI confirmed, and does not hold back the dataset.
 
 To remove a source, move its id from "sources" and "priority" to "removed" and
 pass the claims of every source, those of the removed one included. Its claims
@@ -124,6 +130,7 @@ from opencc import OpenCC
 
 from ekotoba.dataset import LANGUAGES, load, normalise
 from pipeline.files import read_rows
+from pipeline.records import FAMILIES, STYLE_LOOK, BuildError, read_records
 
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
@@ -135,6 +142,8 @@ DROP_FIELDS = ("key", "field", "language", "source", "hash", "reason")
 DROP_REASONS = ("minor", "wrong")
 CORRECTION_SOURCE = "ekotoba"
 STYLE_CATEGORY = ("visual-basics", "style")
+SCHEMA_VERSION = 2
+RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "authors")}
 
 # Script and character variants only; the "p" configurations also replace words.
 # Configurations: https://github.com/BYVoid/OpenCC
@@ -151,15 +160,13 @@ _KIND_QUALIFIER = re.compile(
 )
 
 
-class BuildError(Exception):
-    """The inputs or claims contradict each other or are incomplete."""
-
-
 @dataclass(frozen=True)
 class Build:
     entries: list  # merged entries by id, all descriptions included
     core: set  # ids that the AI may confirm: the core, and the entries whose lost category may belong to it
     unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
+    records: dict  # "styles", "terms" and "authors" -> records by id, of the entries that have a category
+    unverified_required: list  # {"id", "field", "language"} in records; when not empty, `out` was not replaced
     uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
     newly_retired: list  # ids that lost their last name, retired in `out` only
     orphaned_corrections: list  # rows of corrections.jsonl whose entry does not exist
@@ -191,8 +198,8 @@ def build(inputs, claims, out):
     """Write the dataset folder `out` and return a Build.
 
     `out` stays as it was when the inputs are invalid, which raises, and when a
-    core entry has an unconfirmed field or an entry lost its category, which the
-    Build reports for review.
+    core entry has an unconfirmed field, a required record value is missing or
+    unverified, or an entry lost its category, which the Build reports for review.
     """
     inputs = Path(inputs)
     register = _read_json(inputs / "sources.json")
@@ -232,15 +239,18 @@ def build(inputs, claims, out):
     categorised = [entry for entry in entries if entry["category"] and entry["subcategory"]]
     uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
     flagged = {row["id"] for row in selection if row.get("core")}
+    records = read_records(inputs, categorised, removed)
+    looks = {entry["id"] for entry in categorised if entry["subcategory"]["value"] == STYLE_LOOK}
     core = {
         entry["id"]
         for entry in entries
         if entry["id"] in flagged
         or (entry["category"] and (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY)
     }
+    core = core - looks | records.required
     # Without a category an entry may still belong to the core.
     confirmable = core.union(uncategorised)
-    _confirm(entries, confirmations, confirmable)
+    _confirm(entries, confirmations, confirmable, records.unsettled)
 
     files = {
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
@@ -259,10 +269,16 @@ def build(inputs, claims, out):
     files.update(description_files)
     files.update(_category_files(stored_entries, catalogue))
     files.update(_reference_files(references, categorised, catalogue))
-    files["catalogue.json"] = _document({**catalogue, "description_files": sorted(description_files)})
+    files.update((path, _lines(records.by_kind[kind])) for kind, path in RECORD_FILES.items())
+    files["catalogue.json"] = _document({
+        **catalogue,
+        "description_files": sorted(description_files),
+        "record_files": RECORD_FILES,
+        "families": FAMILIES,
+    })
 
-    unconfirmed = _unconfirmed(entries, core)
-    _replace(Path(out), files, only_check=bool(unconfirmed or uncategorised))
+    unconfirmed = _unconfirmed(entries, core, records.unsettled)
+    _replace(Path(out), files, only_check=bool(unconfirmed or records.unverified or uncategorised))
     existing = {entry["id"] for entry in entries}
     orphans = [
         row
@@ -272,7 +288,10 @@ def build(inputs, claims, out):
         for row in rows
     ]
     unmatched = [row for name, row in dropped.items() if name not in matched and row["source"] not in removed]
-    return Build(entries, confirmable, unconfirmed, uncategorised, newly_retired, orphans, unmatched)
+    return Build(
+        entries, confirmable, unconfirmed, records.by_kind, records.unverified, uncategorised, newly_retired, orphans,
+        unmatched,
+    )
 
 
 # Reading the inputs
@@ -639,8 +658,15 @@ def _values(entry):
             yield field, language, content if field in LIST_FIELDS else [content] if content else []
 
 
-def _confirm(entries, confirmations, core):
-    """Set "confirmed_by" where a confirmation holds the hash of the present value."""
+def _is_unsettled(entry, field, language, value, unsettled):
+    return field in ("names", "synonyms") and (entry["id"], language, normalise(value["value"])) in unsettled
+
+
+def _confirm(entries, confirmations, core, unsettled):
+    """Set "confirmed_by" where a confirmation holds the hash of the present value.
+
+    An `unsettled` name or synonym takes that of the user only.
+    """
     outside_core = {entry["id"] for entry in entries} - core
     confirmed_by = {}
     for row in confirmations:
@@ -653,16 +679,20 @@ def _confirm(entries, confirmations, core):
         for field, language, values in _values(entry):
             for value in values:
                 if value["confirmed_by"] is None:
-                    value["confirmed_by"] = confirmed_by.get((entry["id"], field, language, value_hash(value)))
+                    by = confirmed_by.get((entry["id"], field, language, value_hash(value)))
+                    if by == "user" or not _is_unsettled(entry, field, language, value, unsettled):
+                        value["confirmed_by"] = by
 
 
-def _unconfirmed(entries, core):
+def _unconfirmed(entries, core, unsettled):
     return [
         {"id": entry["id"], "field": field, "language": language}
         for entry in entries
         if entry["id"] in core
         for field, language, values in _values(entry)
-        if not all(value["confirmed_by"] for value in values)
+        if not all(
+            value["confirmed_by"] or _is_unsettled(entry, field, language, value, unsettled) for value in values
+        )
     ]
 
 
@@ -730,7 +760,7 @@ def _replace(out, files, only_check):
             checksums[path] = hashlib.sha256(content).hexdigest()
             (new / path).parent.mkdir(parents=True, exist_ok=True)
             (new / path).write_bytes(content)
-        (new / "manifest.json").write_bytes(_document({"schema_version": 1, "files": checksums}).encode("utf-8"))
+        (new / "manifest.json").write_bytes(_document({"schema_version": SCHEMA_VERSION, "files": checksums}).encode("utf-8"))
         load(new)
         if only_check:
             return

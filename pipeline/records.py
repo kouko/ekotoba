@@ -1,0 +1,516 @@
+"""Read the stored research, checks and decisions about styles, terms and authors into records.
+
+`read_records` does all of it; `pipeline.build` writes the result into the
+dataset, whose record format is in `ekotoba.dataset`. Nothing here reads a page
+or calls a model: what a person or an agent found is stored in the files below.
+
+All files are JSON Lines in inputs/records/ and optional. A row has exactly the
+fields shown, null where nothing applies. Rows name an entry by its "id" of
+selection.jsonl; an id that was never given fails the build, and a row whose
+entry is not selected any more is ignored. The order of rows never matters.
+
+research.jsonl    one researched value per row:
+    "id"
+    "field", "language", "value"   what the value is, see below
+    "derived_from"        [source id] of sources.json that the value rests on;
+                          [] when it rests on the pages in "references" alone
+    "origin_language"     language of the subject's place of origin, or the
+                          native language of an author, such as "ja"
+    "references"          [{"title", "url", "language", "retrieved"}], the pages
+                          read; "retrieved" is a date like "2026-12-24"
+    "origin_language_note"  why no page in the origin language was usable, else null.
+                          It cannot stand beside a page in that language
+
+    field         language               value
+    "traits"      "zh", "ja" or "en"     text
+    "conditions"  "zh", "ja" or "en"     list of texts; [] when there are none.
+                                         Needs a row for each language
+    "families"    null                   list of ids of FAMILIES, one at least
+    "era"         null                   "analogue", "digital" or "both"
+    "authors"     null                   id of one author entry; a row for each author
+
+checks.jsonl      the checker's result for one value of research.jsonl:
+    "id", "field", "language"   as in the row that was checked
+    "hash"                `research_hash` of that row
+    "result"              "supported" when the pages support every statement of the
+                          value; "unsupported" or "unreadable" when any fails
+    "independent"         [url] of the references that could be read, support the
+                          value, and neither copy nor translate one another
+    "reason"              which statement failed and why; null when supported
+
+stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, either
+    {"key", "omitted"}    left out, for the reason in "omitted", or
+    {"key", "id", "families", "era", "conditions", "derived_from"}
+                          what the AI judged; "conditions" is {"zh": [text],
+                          "ja": [text], "en": [text]}, or null when not assessed.
+                          For an author "families", "era" and "conditions" are null
+
+corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
+                  research.jsonl, except that the value of "authors" is the list of
+                  all author ids. A correction replaces the value of its field and
+                  language, or gives one that was missing
+
+required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the checked
+                  terms, all of whose values must be verified, with traits, and for a
+                  style conditions, in every language of RECORD_LANGUAGES. An author
+                  named by a common style is required without a row
+
+synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
+                  name or synonym, given as the dataset shows it, names the entry.
+                  "verdict" is "supported" or "refuted", which need references, or
+                  "unsettled": it is kept, the AI cannot confirm it, and it does
+                  not block the build
+
+inputs/stylebook.jsonl, which `pipeline.stylebook` writes, holds the English
+texts as published: {"key", "kind": "style" | "author", "name", "traits"}. "key"
+is unique in the file. "traits" is null for an item without a text. Other fields
+are ignored here.
+
+A value comes from the correction, else the research, else the stylebook and the
+decision about it. An entry gets a style record when it has a value that only
+styles have, is required as a style, or is in the subcategory "style/look". A
+style record needs families, an era and a trait text: a style with only some of
+them fails the build, unless a removed source took the others. Other entries get
+a record when they have a trait text.
+
+Research counts as verified by the AI when a check with its hash says
+"supported" and the independent references are on two hosts at least, in two
+languages at least, and one is in the origin language or the note says why not.
+"zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
+check only. Any change to the value, its references, origin language or note
+changes the hash. An unverified value is published without its references.
+
+Removing a source removes its texts and every value with that id in
+"derived_from". A style that thereby loses its families, era or all trait texts
+loses its record, and so does any other entry without a trait text. Conditions
+that lose a language count as not assessed. Links to an author without an entry
+are dropped. References are pages, not register sources.
+"""
+
+import hashlib
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, RECORD_LANGUAGES, normalise
+from pipeline.files import read_rows
+
+RESEARCH_SOURCE = "ekotoba-research"
+STYLEBOOK_SOURCE = "comfyui-stylebook"
+OWN_SOURCE = "ekotoba"
+STYLE_LOOK = "style/look"
+ERAS = ("analogue", "digital", "both")
+FAMILIES = [
+    {"id": "photography", "name": {"zh": "攝影", "en": "Photography"}},
+    {"id": "film-tv", "name": {"zh": "影視", "en": "Film and television"}},
+    {"id": "animation", "name": {"zh": "動畫", "en": "Animation"}},
+    {"id": "drawing-painting", "name": {"zh": "手繪與繪畫", "en": "Drawing and painting"}},
+    {"id": "print-graphic", "name": {"zh": "印刷與平面", "en": "Print and graphic design"}},
+    {"id": "3d-games", "name": {"zh": "3D 與遊戲", "en": "3D and games"}},
+]
+FAMILY_IDS = [family["id"] for family in FAMILIES]
+
+# A slot is the (field, language) of a value; SLOTS is also the order of reports.
+FAMILY, ERA, AUTHORS = ("families", None), ("era", None), ("authors", None)
+TRAITS = [("traits", language) for language in RECORD_LANGUAGES]
+CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
+SLOTS = [FAMILY, ERA, *TRAITS, *CONDITIONS, AUTHORS]
+
+
+class BuildError(Exception):
+    """The inputs or claims contradict each other or are incomplete."""
+
+
+@dataclass(frozen=True)
+class Records:
+    by_kind: dict  # "styles", "terms" and "authors" -> records by id
+    required: set  # ids of the entries whose values must be verified, the named authors included
+    unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
+    unsettled: set  # (entry id, language, normalised text) of the unsettled names and synonyms
+
+
+def research_hash(row):
+    """The hash that a check of this row of research.jsonl holds; the order of families and references is ignored."""
+    value = sorted(row["value"]) if row["field"] == "families" else row["value"]
+    references = sorted(json.dumps(reference, sort_keys=True) for reference in row["references"])
+    content = json.dumps([value, references, row["origin_language"], row["origin_language_note"]])
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def read_records(inputs, entries, removed):
+    """Return the Records of `entries`, the merged entries that have a category, without the `removed` sources."""
+    rows = _Files(Path(inputs), entries, removed)
+    kinds = {row["id"]: row["kind"] for row in rows.required if row["id"] in rows.entries}
+    values, shortened = _values(rows, removed)
+    styles = {entry_id for entry_id, kind in kinds.items() if kind == "style"}
+    named = {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(AUTHORS, [])}
+    required = named.union(kinds)
+    styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["subcategory"]["value"] == STYLE_LOOK}
+    styles |= {entry_id for entry_id, slots in values.items() if slots.keys() - set(TRAITS)}
+
+    by_kind = {"styles": [], "terms": [], "authors": []}
+    for entry_id, slots in sorted(values.items()):
+        if entry_id in styles:
+            if kinds.get(entry_id) == "term":
+                raise BuildError(f"records/required.jsonl: {entry_id} is a term, but has style values or is in {STYLE_LOOK}")
+            if slots and entry_id not in shortened:
+                _check_complete(entry_id, slots)
+            kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
+        else:
+            kind = "authors" if rows.entries[entry_id]["domain"] == AUTHOR_DOMAIN else "terms"
+            record = _with_traits({"id": entry_id}, slots)
+        if record:
+            by_kind[kind].append(record)
+
+    unverified = [
+        {"id": entry_id, "field": field, "language": language}
+        for entry_id in sorted(required)
+        for field, language in _unverified_slots(values.get(entry_id, {}), is_style=entry_id in styles)
+    ]
+    unsettled = {
+        (row["id"], row["language"], normalise(row["value"])) for row in rows.evidence if row["verdict"] == "unsettled"
+    }
+    return Records(by_kind, required, unverified, unsettled)
+
+
+# Joining the rows
+
+
+def _values(rows, removed):
+    """Return {entry id: {slot: record value}}, with a list of them for AUTHORS, and the ids that lost a
+    value to a removed source.
+    """
+    values, shortened = defaultdict(dict), set()
+    for row in rows.decisions:
+        if "omitted" in row or row["id"] not in rows.entries:
+            continue
+        if STYLEBOOK_SOURCE in removed:
+            shortened.add(row["id"])
+            continue
+        slots = values[row["id"]]
+        text = rows.stylebook[row["key"]]["traits"]
+        if text is not None:
+            slots["traits", "en"] = _value(text, STYLEBOOK_SOURCE, "source")
+        if removed.intersection(row["derived_from"]):
+            shortened.add(row["id"])
+        elif row["families"] is not None:
+            slots[FAMILY] = _value(_in_order(row["families"]), OWN_SOURCE, "ai")
+            slots[ERA] = _value(row["era"], OWN_SOURCE, "ai")
+            for language, texts in (row["conditions"] or {}).items():
+                slots["conditions", language] = _value(texts, OWN_SOURCE, "ai")
+
+    for row in rows.research:
+        entry_id, slot = row["id"], (row["field"], row["language"])
+        if entry_id not in rows.entries:
+            continue
+        if removed.intersection([RESEARCH_SOURCE, *row["derived_from"]]):
+            shortened.add(entry_id)
+            continue
+        value = _researched(row, rows.checks.get((entry_id, *slot, research_hash(row))))
+        if slot != AUTHORS:
+            values[entry_id][slot] = value
+        elif row["value"] in rows.entries:
+            values[entry_id].setdefault(AUTHORS, []).append(value)
+
+    for row in rows.corrections:
+        if row["id"] not in rows.entries:
+            continue
+
+        def corrected(content):
+            return _value(content, OWN_SOURCE, "manual", verified_by="user")
+
+        content = row["value"]
+        if row["field"] == "authors":
+            content = [corrected(author) for author in content if author in rows.entries]
+        else:
+            content = corrected(_in_order(content) if row["field"] == "families" else content)
+        values[row["id"]][row["field"], row["language"]] = content
+    return values, shortened
+
+
+def _value(content, source, origin, verified_by=None, references=(), note=None):
+    return {
+        "value": content, "source": source, "origin": origin, "verified_by": verified_by,
+        "references": list(references), "origin_language_note": note,
+    }
+
+
+def _in_order(families):
+    return sorted(families, key=FAMILY_IDS.index)
+
+
+def _researched(row, check):
+    content = _in_order(row["value"]) if row["field"] == "families" else row["value"]
+    if not _is_verified(row, check):
+        return _value(content, RESEARCH_SOURCE, "ai")
+    origin = _main_language(row["origin_language"])
+    references = sorted(
+        row["references"], key=lambda page: (_main_language(page["language"]) != origin, page["language"], page["url"])
+    )
+    return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
+
+
+def _is_verified(row, check):
+    if check is None or check["result"] != "supported":
+        return False
+    if row["value"] == []:
+        return True
+    # With two hosts and two languages, some two pages differ in both.
+    pages = [reference for reference in row["references"] if reference["url"] in check["independent"]]
+    hosts = {urlsplit(page["url"]).hostname.removeprefix("www.") for page in pages}
+    languages = {_main_language(page["language"]) for page in pages}
+    origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
+    return len(hosts) > 1 and len(languages) > 1 and origin_settled
+
+
+def _main_language(code):
+    return code.split("-")[0]
+
+
+def _unverified_slots(slots, is_style):
+    """Return the slots that a required entry needs, but that are missing or unverified."""
+    needed = [FAMILY, ERA, *TRAITS, *CONDITIONS] if is_style else TRAITS
+    unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
+    if not all(link["verified_by"] for link in slots.get(AUTHORS, [])):
+        unverified.append(AUTHORS)
+    return unverified
+
+
+def _check_complete(entry_id, slots):
+    absent = [slot for slot in (FAMILY, ERA) if slot not in slots]
+    if not any(slot in slots for slot in TRAITS):
+        absent.append(("traits", None))
+    if any(slot in slots for slot in CONDITIONS):
+        absent += [slot for slot in CONDITIONS if slot not in slots]
+    names = ", ".join(" ".join(filter(None, slot)) for slot in absent)
+    if absent:
+        raise BuildError(f"records/: the style {entry_id} has some values, but lacks {names}")
+
+
+def _with_traits(record, slots):
+    """Return the record with its trait texts, or None when there is none."""
+    traits = {language: slots.get((field, language)) for field, language in TRAITS}
+    return {**record, "traits": traits} if any(traits.values()) else None
+
+
+def _style(entry_id, slots, common):
+    """Return the record, or None when it lacks a part that a record needs."""
+    if FAMILY not in slots or ERA not in slots:
+        return None
+    record = _with_traits({"id": entry_id, "common": common, "families": slots[FAMILY], "era": slots[ERA]}, slots)
+    assessed = all(slot in slots for slot in CONDITIONS)
+    return record and {
+        **record,
+        "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
+        "authors": sorted(slots.get(AUTHORS, []), key=lambda link: link["value"]),
+    }
+
+
+# Reading and checking the files
+
+
+def _read(inputs, name, key_of):
+    """Return {key: row} of an optional file. `key_of` checks a row and returns its key."""
+    path, rows = inputs / name, {}
+    if not path.exists():
+        return rows
+    # Not splitlines(): it also splits at U+2028, which JSON strings may contain.
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            key = key_of(row)
+            _check(key not in rows, f"{key} occurs twice")
+        except (LookupError, TypeError, AttributeError, ValueError) as error:
+            raise BuildError(f"{name} row {number}: {type(error).__name__}: {error}") from error
+        rows[key] = row
+    return rows
+
+
+class _Files:
+    """The checked rows of every file, and the entries by id."""
+
+    def __init__(self, inputs, entries, removed):
+        self.entries = {entry["id"]: entry for entry in entries}
+        self._removed = removed
+        self._sources = removed.union(json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"])
+        self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
+        self._decided = set()
+        self.stylebook = _read(inputs, "stylebook.jsonl", self._stylebook_key)
+        self.decisions = _read(inputs, "records/stylebook-decisions.jsonl", self._decision_key).values()
+        self.research = _read(inputs, "records/research.jsonl", self._research_key).values()
+        self.checks = _read(inputs, "records/checks.jsonl", self._check_key)
+        self.corrections = _read(inputs, "records/corrections.jsonl", self._correction_key).values()
+        self.required = _read(inputs, "records/required.jsonl", self._required_key).values()
+        self.evidence = _read(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
+
+    def _stylebook_key(self, row):
+        _check(row["kind"] in ("style", "author"), f"unknown kind {row['kind']!r}")
+        if row["traits"] is not None:
+            _check_text(row["traits"])
+        return row["key"]
+
+    def _decision_key(self, row):
+        key, is_omitted = row["key"], "omitted" in row
+        if is_omitted:
+            _check_fields(row, "key", "omitted")
+            _check_text(row["omitted"])
+        else:
+            _check_fields(row, "key", "id", "families", "era", "conditions", "derived_from")
+            self._check_origins(row, STYLEBOOK_SOURCE)
+            _check(row["id"] not in self._decided, f"{row['id']} is already the entry of another item")
+            self._decided.add(row["id"])
+        # The texts may be gone together with their source.
+        if STYLEBOOK_SOURCE in self._removed:
+            return key
+        _check(key in self.stylebook, f"{key!r} is not in stylebook.jsonl")
+        if not is_omitted:
+            is_author = self.stylebook[key]["kind"] == "author"
+            self._check_entry(row["id"], is_author)
+            self._check_judgement(row, is_author)
+        return key
+
+    def _check_judgement(self, row, is_author):
+        if is_author:
+            judged = [row[field] for field in ("families", "era", "conditions")]
+            _check(judged == [None] * 3, "an author has no families, era or conditions")
+            return
+        _check_value("families", row["families"])
+        _check_value("era", row["era"])
+        if row["conditions"] is not None:
+            _check_fields(row["conditions"], *RECORD_LANGUAGES)
+            for texts in row["conditions"].values():
+                _check_value("conditions", texts)
+
+    def _research_key(self, row):
+        _check_fields(
+            row, "id", "field", "language", "value", "derived_from", "origin_language", "references",
+            "origin_language_note",
+        )
+        self._check_slot(row)
+        is_link = row["field"] == "authors"
+        if is_link:
+            self._check_entry(row["value"], is_author=True)
+        else:
+            _check_value(row["field"], row["value"])
+        self._check_origins(row, RESEARCH_SOURCE)
+        _check_language(row["origin_language"])
+        _check_references(row["references"])
+        if row["origin_language_note"] is not None:
+            _check_text(row["origin_language_note"])
+            languages = {_main_language(reference["language"]) for reference in row["references"]}
+            has_origin = _main_language(row["origin_language"]) in languages
+            _check(not has_origin, "origin_language_note stands beside a page in the origin language")
+        return row["id"], row["field"], row["language"], row["value"] if is_link else None
+
+    def _check_key(self, row):
+        _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
+        self._check_slot(row)
+        _check(re.fullmatch("[0-9a-f]{64}", row["hash"]), "hash is no SHA-256 in hex")
+        _check(row["result"] in ("supported", "unsupported", "unreadable"), f"unknown result {row['result']!r}")
+        _check_texts(row["independent"])
+        _check((row["reason"] is None) == (row["result"] == "supported"), "reason is for a value that is not supported")
+        if row["reason"] is not None:
+            _check_text(row["reason"])
+        return row["id"], row["field"], row["language"], row["hash"]
+
+    def _correction_key(self, row):
+        _check_fields(row, "id", "field", "language", "value")
+        self._check_slot(row)
+        _check_value(row["field"], row["value"])
+        if row["field"] == "authors":
+            for author in row["value"]:
+                self._check_entry(author, is_author=True)
+        return row["id"], row["field"], row["language"]
+
+    def _required_key(self, row):
+        _check_fields(row, "id", "kind")
+        _check(row["kind"] in ("style", "term"), f"unknown kind {row['kind']!r}")
+        self._check_entry(row["id"], is_author=False)
+        return row["id"]
+
+    def _evidence_key(self, row):
+        _check_fields(row, "id", "language", "value", "verdict", "references")
+        self._check_entry(row["id"])
+        _check(row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
+        _check_text(row["value"])
+        _check(row["verdict"] in ("supported", "refuted", "unsettled"), f"unknown verdict {row['verdict']!r}")
+        _check_references(row["references"])
+        _check(row["references"] or row["verdict"] == "unsettled", f"{row['verdict']} without references")
+        return row["id"], row["language"], normalise(row["value"])
+
+    def _check_slot(self, row):
+        slot = row["field"], row["language"]
+        _check(slot in SLOTS, f"unknown field {row['field']!r} with language {row['language']!r}")
+        self._check_entry(row["id"], is_author=None if slot in TRAITS else False)
+
+    def _check_entry(self, entry_id, is_author=None):
+        """Check that the id was given once and, unless `is_author` is None, whether the entry is an author."""
+        _check(entry_id in self._ids, f"unknown id {entry_id!r}")
+        if is_author is not None and entry_id in self.entries:
+            in_domain = self.entries[entry_id]["domain"] == AUTHOR_DOMAIN
+            _check(in_domain == is_author, f"{entry_id} is {'an' if in_domain else 'no'} author")
+
+    def _check_origins(self, row, source):
+        _check(type(row["derived_from"]) is list, "derived_from is no list")
+        unknown = sorted({source, *row["derived_from"]} - self._sources)
+        _check(not unknown, f"sources.json lacks {', '.join(unknown)}")
+
+
+def _check(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def _check_fields(row, *names):
+    absent, unknown = sorted(set(names) - row.keys()), sorted(row.keys() - set(names))
+    _check(not absent, f"no {', '.join(absent)}")
+    _check(not unknown, f"unknown field {', '.join(unknown)}")
+
+
+def _check_text(content):
+    _check(type(content) is str, f"{content!r} is no text")
+    _check(content.strip(), "a text is blank")
+
+
+def _check_texts(content):
+    _check(type(content) is list, f"{content!r} is no list")
+    for text in content:
+        _check_text(text)
+    _check(len(set(content)) == len(content), "a text occurs twice in a list")
+
+
+def _check_value(field, content):
+    if field == "traits":
+        _check_text(content)
+    elif field == "era":
+        _check(content in ERAS, f"unknown era {content!r}")
+    else:
+        _check_texts(content)
+    if field == "families":
+        _check(content, "no family")
+        unknown = [family for family in content if family not in FAMILY_IDS]
+        _check(not unknown, f"unknown family {', '.join(unknown)}")
+
+
+def _check_language(code):
+    _check(re.fullmatch("[a-z]{2,3}(-[A-Za-z0-9]+)*", code), f"{code!r} is no language code")
+
+
+def _check_references(references):
+    _check(type(references) is list, "references is no list")
+    for reference in references:
+        _check_fields(reference, "title", "url", "language", "retrieved")
+        _check_text(reference["title"])
+        address = urlsplit(reference["url"])
+        _check(address.scheme in ("http", "https") and address.hostname, f"{reference['url']!r} is no web address")
+        _check_language(reference["language"])
+        _check(re.fullmatch(r"\d{4}-\d\d-\d\d", reference["retrieved"]), f"{reference['retrieved']!r} is no date")
+        date.fromisoformat(reference["retrieved"])
+    urls = [reference["url"] for reference in references]
+    _check(len(set(urls)) == len(urls), "a page occurs twice in references")
