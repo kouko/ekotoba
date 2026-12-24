@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — plan
 intent: 2026-12-24-expand-style-composition-lighting@7e38cca
-spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@ecfeae6
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@1617bf7
 charter: 1.1
 
 ## Task DAG
@@ -90,6 +90,11 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A3 positive: quote-built-from-input; negative: quote-over-300-characters-rejected; boundary: quote-leaves-with-its-reference.
 - Risk: Input `inputs/records/source-quotes.jsonl` (REQ-3). Quotes stay outside `research_hash`, so stored checks remain valid. Existing cases in the named test files are preserved.
 
+**W2-11 Paraphrases in the lookup and the build**  after: W2-10  acceptance: 3
+- Files: plugin/ekotoba/dataset.py, plugin/ekotoba/cli.py, pipeline/records.py, pipeline/build.py, pipeline/maintain.py, tests/, inputs/records/guide.md
+- Test: A3 positive: paraphrase-shown-as-paraphrase; negative: paraphrase-beside-a-quote-rejected, unchecked-paraphrase-left-out; boundary: neither-shows-reason.
+- Risk: Input `inputs/records/source-paraphrases.jsonl` with its check (REQ-3). Added after W3-03 at the user's request; stored quotes and checks stay valid. Existing cases in the test files are preserved.
+
 **W2-03 Stylebook decisions**  after: W2-08  acceptance: 1, 8, 9, 11
 - Files: inputs/records/stylebook-decisions.jsonl, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, tests/test_inputs.py
 - Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed. A11 positive: named-movements-are-styles; negative: science-fiction-left-movement.
@@ -117,7 +122,12 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A9 positive: named-authors-verified; negative: unverified-named-author-is-named.
 - Risk: Links from styles to authors are added here, so earlier builds are not blocked. Sources in the author's native language first (REQ-9). Texts cover the work only, never private facts.
 
-**W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-03  acceptance: 1, 7, 8, 10, 11
+**W3-05 Quotes and paraphrases after the reuse check**  after: W2-11, W3-03  acceptance: 3, 9
+- Files: inputs/records/, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Test: A3 positive: general-notice-page-quoted; negative: banned-site-has-no-quote. A9 positive: cezanne-verified.
+- Risk: Replaces stored quote rows by the site decisions, adds checked paraphrases and the author missed in W3-03 (REQ-3, REQ-9).
+
+**W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-05  acceptance: 1, 7, 8, 10, 11
 - Files: plugin/data/, tests/test_real_dataset.py, tests/fixtures/before-expansion.json
 - Test: A1 positive: six-families-filled; boundary: shared-style-in-each-family. A7 positive: old-words-still-found; negative: only-listed-corrections-differ. A8 positive: english-name-finds-unverified-style; negative: no-minor-sexualising-text. A10 positive: blue-hour-synonyms; negative: refuted-synonym-finds-nothing. A11 positive: three-groups-filled; boundary: word-in-two-groups-in-each.
 - Risk: The fixture records every old id, name, synonym and tag as hashes before the change (REQ-7). A real rebuild needs the cached snapshots.
@@ -146,6 +156,8 @@ the comparison of a real rebuild with it is expected to differ.
 ② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」; 「原文名稱應該要加（作為查證用） 另外我發現特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」; 「同意，刪除 analogue_digital 並修改驗收條件」; 「特定風格會慣用特定的技法組合 但是特定技法並不見得只會綁定單一風格使用」)
 ② — behaviour — 「你同意這個版本和三點調整嗎？」 (answer: 「同意，更新規格並開始套用」)
 ② — behaviour — 「要新增 `source_quotes`，保存關鍵原句嗎？」 (answer: 「好 新增 source_quotes」)
+② — behaviour — 「只寫『版權所有』的網頁，要不要收錄原句？」 (answer: 「收錄，只排除明文禁止引用的網頁」)
+② — behaviour — 「要照這個方式加進這一輪嗎？」 (paraphrases in `source_paraphrase`; answer: 「同意，加進這一輪，新增 source_paraphrase」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.
