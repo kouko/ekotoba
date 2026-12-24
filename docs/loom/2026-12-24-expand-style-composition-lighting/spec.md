@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — spec
-intent: 2026-12-24-expand-style-composition-lighting@7e38cca
-confirmed-behavior: 2026-12-24 @67e8a30
+intent: 2026-12-24-expand-style-composition-lighting@e797629
+confirmed-behavior: 2026-12-24 @bb5fcf4
 pre-build-review: required — image-prompt and later skills read the new style and author records, so their shape is a shared contract that is costly to change
 
 Terms: a **style** is an overall look: tone, material texture and way of drawing
@@ -30,7 +30,7 @@ REQ-2 — Historical background and traits of a style
   WHEN the user opens a style, the lookup shall show its historical background and then its trait text, both in Chinese, Japanese and English for a common style, and its original name where one is recorded → Acceptance #2
 
 REQ-3 — Verified or not, with sources
-  WHEN the user opens a style, the lookup shall mark its trait text 已查證 or 未查證, and shall show for a verified text the title, URL, language and retrieval date of each source, and for an unverified text the dataset it came from → Acceptance #3
+  WHEN the user opens a style, the lookup shall mark its trait text 已查證 or 未查證, and shall show for a verified text the title, URL, language and retrieval date of each source with the short passage in the original language that supports the text, or a note that no passage could be kept, and for an unverified text the dataset it came from → Acceptance #3
 
 REQ-4 — Necessary conditions
   WHERE a style has conditions without which the look is lost, the lookup shall show them under 必要條件 with the same 已查證 or 未查證 mark, and shall tell a style without such conditions (無) from one that was not assessed (未整理); the disposable-camera style shall show frontal on-camera flash → Acceptance #4
@@ -74,6 +74,7 @@ REQ-11 — Techniques, styles and concepts
 - What is checked for each value: `visual_traits`, `historical_background` and `conditions`, every statement, and that the page makes it at the same scope (one work, one region or period, or the whole style); `families`, that sources show the look used in that medium, mapped by a written rule per family; `authors`, that sources connect the author with the style. agent-decided: the six families are this project's grouping, so the sources support the use, not the label.
 - Independence: language versions of one article that translate each other, and pages that copy one another, count as one source. A text that cannot meet the rule stays unverified with the reason recorded; a common style that fails is replaced by another. The rule itself is pinned by Constraints; the minimum of two is agent-decided and was told to the user.
 - Researched trait texts, historical backgrounds and conditions are written in Traditional Chinese, Japanese and English from the sources read, with no copied passages beyond names and terms, and every language version is checked against the sources. English is included because image prompts use it. user-decided for Japanese (2026-12-24: 「特徵敘述也加上日文版」); agent-decided that conditions follow. Unverified styles and authors keep their English original only.
+- `source_quotes` keeps, for each page behind the traits, historical background or conditions, the one or two sentences that support them, in the language of the page and never translated. user-decided (2026-12-24: 「我怕翻譯會造成資訊被扭曲」, 「好 新增 source_quotes」). The written texts stay as they are and are what a prompt uses; a quote is evidence. agent-decided: a quote is at most 300 characters and is stored only when a program finds it word for word in the text of the page, because quotes repeated by a model may be altered; a page that cannot be read so, or forbids reuse, keeps its link with a reason instead, and this does not stop the build. No quote comes from pixiv, the Danbooru wiki or 《画风图鉴》. Quotes stand outside the hash of a check, since they add evidence and change no statement.
 - Research and check are separate agent runs. The checker receives the text and the URLs, not the writer's notes, and answers per statement: supported, unsupported or unreadable. A statement that is not supported is removed or rewritten and checked again. Results are stored as input files; the build makes no model call.
 - Unverified styles and authors come from comfyui-stylebook (MIT) at a pinned commit, English text as published. Its files are parsed as text, never imported or executed. Families and conditions for these styles are judged by AI and marked AI-made and unverified. Chinese and Japanese names are filled only from a source with a reviewed match, such as Wikidata (CC0). A stylebook style that names a theme goes to `style/concept`; one that names an object, garment, scene, camera device or light goes to the category that fits it, as an ordinary word with a term record; one that has an entry already is matched to it. Only duplicates and excluded content are left out and listed with the reason, so every style of that source is accounted for. user-decided (2026-12-24: 「有些詞彙比較像是抽象概念 不是直接的畫風區分 但是我認為還是有用處」).
 - `handraw-style` is not used: it requires a displayed credit, and the common styles are researched anyway. 《画风图鉴》 supplies gap checks and search leads only; none of its text or prompts is stored, research records included, and a lead counts only after another source supports it. The second is pinned by Constraints.
@@ -106,6 +107,7 @@ their names in `families`; each subcategory of `style` names its `group`. The ma
 | `conditions` | styles | object with `zh`, `ja` and `en`, each a record value holding a list of texts | null: not assessed; an empty list: none |
 | `techniques` | styles | list of record values, each holding the entry id of a technique | empty when none is recorded |
 | `authors` | styles | list of record values, each holding an author entry id | empty when none is named |
+| `source_quotes` | all | list of objects with `field` (`visual_traits`, `historical_background` or `conditions`), `url`, `language`, `quote` and `reason`; `url` is among the references of that field | empty when nothing was collected; exactly one of `quote` and `reason` is null |
 
 A **record value** holds `value`, `source`, `origin` (`source`, `ai` or
 `manual`), `verified_by` (`ai`, `user` or null; null means unverified),
@@ -173,7 +175,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | Success, whole family | `ekotoba styles 攝影 --all` | verified styles, then unverified ones; exit 0 |
 | Success, one group | `ekotoba styles 攝影 --group 技法` | only the techniques of that family; `--group` takes 技法, 風格 or 概念 or their ids, and works without a family too, then covering words without a family; exit 0 |
 | Success, a technique | `ekotoba show <id>` | as for a style, and 慣用此技法的風格 with id and name of each; exit 0 |
-| Success, one style | `ekotoba show <id>` | all existing fields, then original name with its language, families (畫風大類), historical background (歷史背景), traits (視覺特徵), necessary conditions ("無" when there are none, "未整理" when not assessed), usual techniques (慣用技法), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, and a note when no source in the origin language was usable; exit 0 |
+| Success, one style | `ekotoba show <id>` | all existing fields, then original name with its language, families (畫風大類), historical background (歷史背景), traits (視覺特徵), necessary conditions ("無" when there are none, "未整理" when not assessed), usual techniques (慣用技法), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, each with its passage under 來源原句 or "（無原句：reason）", and a note when no source in the origin language was usable; exit 0 |
 | Success, general search | `ekotoba search 水彩` | vocabulary and styles as today; when authors match too, "另有 N 位作者相符；加上 --domain visual-authors 可查看"; exit 0 |
 | Success, author | `ekotoba search 新海誠 --domain visual-authors` | the matching authors, one per line, with the mark; exit 0 |
 | Only authors match | `ekotoba search 新海誠` | no vocabulary result, and the line that says how to see the matching authors; exit 0 |
