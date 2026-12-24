@@ -1,0 +1,1129 @@
+# 設計詞彙候選清單
+
+共 1018 個新詞，其中 215 個建議優先查證。四組原本列出 1094 個，合併跨領域重複的詞、補上 3 個漏詞，並依使用者決定（2026-12-25）刪除 H-line、I-line、plain weave、twill 後得到這份清單。†的詞查證時找不到可靠來源就不收。
+
+- 括號內是中文與日文名稱；沒有括號或只有一種語言，表示還沒找到有出處的名稱。名稱照來源原樣列出，還沒有查證。
+- `†` 表示目前的現成資料集裡找不到這個詞；查證時要先確認確實有人這樣使用。
+- 「也屬於」表示同一筆也能從另一個分類找到。
+- 詞庫已經有的詞，例如 Art Deco、Bauhaus、mingei，不列在這裡。
+
+| 分類 | 內容 | 全部 | 優先查證 | 無中文 | 無日文 | † |
+|---|---|---|---|---|---|---|
+| `design/architecture-style` | 建築風格 | 115 | 30 | 12 | 17 | 3 |
+| `design/interior-style` | 室內風格 | 51 | 23 | 29 | 48 | 23 |
+| `design/product-style` | 產品風格 | 30 | 6 | 14 | 30 | 14 |
+| `design/fashion-style` | 時尚風格 | 96 | 24 | 52 | 52 | 42 |
+| `design/form` | 造型與輪廓 | 98 | 20 | 59 | 84 | 51 |
+| `design/material` | 材質 | 132 | 22 | 34 | 110 | 14 |
+| `design/finish` | 表面處理與製作痕跡 | 77 | 18 | 39 | 70 | 31 |
+| `scene/city` | 建築類型與外部構件 | 182 | 33 | 22 | 21 | 7 |
+| `scene/indoors` | 房間與室內構件 | 82 | 14 | 26 | 48 | 10 |
+| `objects/household` | 燈具與室內照明 | 26 | 6 | 13 | 22 | 6 |
+| `clothing/pattern-fabric` | 布料與花紋 | 129 | 19 | 48 | 64 | 37 |
+| 合計 | | 1018 | 215 | 348 | 566 | 238 |
+
+## `design/architecture-style` 建築風格
+
+**優先查證**
+
+- Classical Greek architecture（古希臘建築 / ギリシア建築）
+- Ancient Roman architecture（古羅馬建築 / ローマ建築）
+- ancient Egyptian architecture（古埃及建築 / 古代エジプト建築）
+- Byzantine architecture（拜占庭式建築 / ビザンティン建築）
+- Romanesque architecture（羅馬式 / ロマネスク建築）
+- Gothic architecture（哥德式 / ゴシック建築）
+- Renaissance architecture（文藝復興建築 / ルネサンス建築）
+- Victorian style（維多利亞式 / ヴィクトリア建築）；也屬於 `design/interior-style`, `design/product-style`
+- Prairie School（草原風格 / プレーリー派）
+- Streamline Moderne（現代流線 / ストリームライン・モダン）；也屬於 `design/interior-style`, `design/product-style`
+- Modernist architecture（現代主義建築 / モダニズム建築）
+- Brutalist architecture（粗野主義 / ブルータリズム）
+- Metabolist architecture（代謝派 / メタボリズム）
+- postmodern design（後現代主義建築 / ポストモダン建築）；也屬於 `design/interior-style`
+- Deconstructivist architecture（解構主義建築 / 脱構築主義建築）
+- Imperial Crown Style（帝冠樣式 / 帝冠様式）
+- Giyofu architecture（擬洋風建築 / 擬洋風）
+- Shinmei-zukuri（神明造 / 神明造）
+- Shoin-zukuri（書院造 / 書院造り）；也屬於 `design/interior-style`
+- Sukiya-zukuri（數寄屋 / 数寄屋造り）；也屬於 `design/interior-style`
+- Gassho-zukuri（合掌造民居 / 合掌造り）
+- Huizhou architecture（徽派建築）
+- Minnan architecture（閩南建築）
+- Japanese colonial architecture in Taiwan †
+- Korean architecture（朝鮮半島建築 / 朝鮮半島の建築）
+- Mughal style（莫臥兒建築 / ムガル建築）；也屬於 `design/product-style`
+- Khmer architecture（高棉建築 / クメール王朝の建築）
+- Islamic architecture（伊斯蘭建築 / イスラーム建築）
+- Maya architecture（瑪雅建築物 / マヤ建築）
+- Sudano-Sahelian architecture（蘇達諾-撒赫利安式建築 / スーダーン様式）
+
+**其餘**
+
+- Greek Revival（希臘復興式 / グリーク・リヴァイヴァル様式）
+- Palladian architecture（帕拉第奧式建築 / パッラーディオ建築）
+- Georgian style（喬治式建築 / ジョージアン様式）；也屬於 `design/interior-style`, `design/product-style`
+- Queen Anne style architecture（安妮女王風格 / クイーン・アン）
+- Gothic Revival（哥德復興式 / ゴシック・リヴァイヴァル建築）；也屬於 `design/interior-style`
+- Romanesque Revival（新羅馬風格建築 / ロマネスク・リヴァイヴァル建築）
+- Renaissance Revival（新文藝復興建築 / ネオルネッサンス建築）
+- Baroque Revival（新巴洛克式建築 / ネオ・バロック様式）
+- Second Empire style（第二帝國風格 / 第二帝政期建築）；也屬於 `design/product-style`
+- Italianate（義大利風格 / イタリアネイト様式）
+- Beaux-Arts architecture（布雜藝術 / ボザール様式）
+- Tudor style（都鐸式 / チューダー様式）；也屬於 `design/interior-style`
+- American colonial architecture（美國殖民風格建築 / アメリカ植民地リバイバル様式）
+- Spanish Colonial architecture（西班牙殖民建築 / スペイン植民地建築）
+- Dutch Colonial architecture（オランダ植民地様式）
+- Mission Revival（傳教復興風格建築 / ミッション・リヴァイヴァル建築）
+- Mediterranean Revival（地中海式建築 / 地中海リヴァイヴァル建築）
+- Pueblo Revival（普韋布洛復興風格建築 / プエブロ復活建築）；也屬於 `design/interior-style`
+- Cape Cod house（鱈魚角式）
+- Shingle Style（木板式 / シングルスタイル建築）
+- Craftsman style（美國工匠式建築 / アメリカン・クラフツマン）；也屬於 `design/interior-style`
+- Chicago School（芝加哥學派 / シカゴ派）
+- Vienna Secession（維也納分離派 / ウィーン分離派）；也屬於 `design/interior-style`, `design/product-style`
+- Catalan Modernisme（加泰隆尼亞現代主義 / モデルニスモ）
+- Amsterdam School（アムステルダム派）
+- Expressionist architecture（表現主義建築 / 表現主義）
+- International Style（國際式 / インターナショナル・スタイル）
+- Constructivist architecture（結構主義建築 / 構成主義建築）
+- Stalinist architecture（史達林式建築 / スターリン様式）
+- organic design（有機建築 / 有機的建築）；也屬於 `design/product-style`
+- high-tech style（高技建築 / ハイテク建築）；也屬於 `design/interior-style`
+- Neo-futurist architecture（ネオフューチャリズム）
+- Parametric architecture
+- Blobitecture（流體建築）
+- Sustainable green architecture（永續建築 / サステナブル建築）
+- Tropical modernism（熱帶現代主義）
+- Taisha-zukuri（大社造 / 大社造）
+- Sumiyoshi-zukuri（住吉造 / 住吉造）
+- Nagare-zukuri（流造 / 流造り）
+- Kasuga-zukuri（春日造 / 春日造り）
+- Hachiman-zukuri（八幡造 / 八幡造り）
+- Gongen-zukuri（權現造 / 権現造）
+- Hiyoshi-zukuri（日吉造 / 日吉造）
+- Shinden-zukuri（寢殿造 / 寝殿造）
+- Wayo temple style（和樣 / 和様）
+- Daibutsuyo (Great Buddha style)（大佛樣 / 大仏様）
+- Zenshuyo (Zen temple style)（禪宗樣 / 禅宗様）
+- Japanese architecture（日本建築 / 日本の建築）
+- Chinese architecture（中國建築 / 中国の建築）
+- Lingnan architecture（嶺南建築）
+- Jiangnan water-town architecture †
+- Tibetan architecture（西藏建築 / チベットの建築）
+- Indian architecture（印度建築 / インドの建築）；也屬於 `design/interior-style`
+- Indo-Saracenic architecture（印度撒拉遜復興建築 / インド・サラセン建築）
+- Dravidian architecture（達羅毗荼建築風格）
+- Nagara architecture
+- Thai architecture（泰國建築 / タイの建築）
+- Balinese style（峇里島風格建築）；也屬於 `design/interior-style`
+- Burmese architecture（緬甸建築 / ミャンマーの建築）
+- Indonesian vernacular architecture（印尼建築 / インドネシアの建築）
+- Sino-Portuguese architecture（中葡式建築 / 中葡建築）
+- Moorish style（摩爾式建築 / ムーア建築）；也屬於 `design/product-style`
+- Mudejar architecture（穆德哈爾式 / ムデハル様式）
+- Ottoman architecture（奧斯曼建築 / オスマン建築）
+- Persian architecture（波斯建築 / ペルシア建築）
+- Moorish Revival（摩爾復興風格 / ムーリッシュ・リヴァイヴァル様式）
+- Russian Revival architecture（俄國復興建築 / ロシア・リバイバル）
+- Aztec architecture（阿茲特克建築 / アステカの建築）
+- Inca architecture（インカの建築）
+- Ethiopian architecture（衣索匹亞建築 / エチオピアの建築）
+- Swahili architecture
+- Cycladic architecture †
+- Swiss chalet style（シャレー様式）
+- Churrigueresque（丘里格利風格 / チュリゲレスク）
+- Manueline（曼紐林式 / マヌエル様式）
+- Plateresque（銀匠式 / プラテレスケ）
+- Flamboyant Gothic（火焰式）
+- Venetian Gothic（威尼斯哥特建築 / ベネチア・ゴシック建築）
+- Perpendicular Gothic（垂直哥德式建築）
+- Mesopotamian architecture（美索不達米亞建築 / メソポタミアの建築）
+- Newar architecture
+- Cape Dutch architecture（開普荷蘭式建築 / ケープ・オランダ）
+- Spanish Colonial Revival（西班牙殖民復興式 / スパニッシュ・コロニアル・リバイバル）；也屬於 `design/interior-style`
+- National Romantic architecture（民族浪漫風格 / ナショナル・ロマンティック様式）
+- Futurist architecture（未來主義建築 / 未来派建築）
+
+## `design/interior-style` 室內風格
+
+**優先查證**
+
+- wabi-sabi（侘寂 / わびさび）；也屬於 `design/product-style`
+- Japandi †
+- mid-century modern（世紀中期現代主義 / ミッドセンチュリー・モダン）；也屬於 `design/architecture-style`, `design/product-style`
+- Scandinavian design（北歐現代式）；也屬於 `design/product-style`
+- industrial style（工業風格）；也屬於 `design/product-style`
+- maximalism †
+- bohemian style †
+- rustic style（鄉土風格）；也屬於 `design/product-style`
+- shabby chic
+- farmhouse style †
+- Mediterranean style †
+- Hollywood Regency
+- Louis XV style（路易十五世風格）；也屬於 `design/product-style`
+- Biedermeier（比德邁風格）；也屬於 `design/product-style`
+- Shaker style；也屬於 `design/product-style`
+- Space Age design（太空時代）；也屬於 `design/product-style`
+- Showa retro †；也屬於 `design/product-style`
+- Japanese traditional style †
+- new Chinese style（新中式）；也屬於 `design/fashion-style`
+- traditional Chinese interior †
+- Moroccan style（摩洛哥風格）
+- biophilic design（親自然設計）
+- loft style †
+
+**其餘**
+
+- coastal style †
+- French country style †
+- English country house style †
+- Edwardian style（愛德華式樣）；也屬於 `design/product-style`
+- Regency style（攝政時期）；也屬於 `design/product-style`
+- Louis XIV style（路易十四世風格）；也屬於 `design/product-style`
+- Louis XVI style（路易十六世風格）；也屬於 `design/product-style`
+- Empire style（帝國風格）；也屬於 `design/product-style`
+- Gustavian style †；也屬於 `design/product-style`
+- Egyptian Revival（埃及復興風格）；也屬於 `design/product-style`
+- Japonisme（日本主義）；也屬於 `design/product-style`
+- Federal style（聯邦式）；也屬於 `design/product-style`
+- Santa Fe style（聖塔菲風格）
+- Atomic Age design †；也屬於 `design/product-style`
+- retro style
+- Japanese modern †；也屬於 `design/product-style`
+- wayo setchu（和洋折衷）
+- Peranakan style；也屬於 `design/product-style`
+- tropical style †
+- Mexican style †
+- Danish modern †；也屬於 `design/product-style`
+- organic modern †
+- hygge interior（休格）
+- urban jungle style †
+- grandmillennial style †
+- cream style †
+- kitsch style（媚俗）
+- Soviet-era interior †
+
+## `design/product-style` 產品風格
+
+**優先查證**
+
+- skeuomorphism（設計擬物主義）
+- neumorphism †
+- glassmorphism †
+- Ming-style furniture †
+- Joseon furniture †
+- kawaii †
+
+**其餘**
+
+- Populuxe †
+- Directoire style（執政內閣時期風格）
+- Queen Anne style（安妮女王時代式樣的）
+- Chippendale（齊本德耳式）
+- Hepplewhite（海普懷特）
+- Sheraton style（雪里頓式）
+- William and Mary style（威廉瑪麗風格）
+- Jacobean（雅克賓風格）
+- Mission style（佈道院風格）
+- Italian radical design †
+- Ulm School †
+- atompunk †
+- cassette futurism †
+- Machine Age style †
+- Raygun Gothic †
+- Qing-style furniture †
+- Anglo-Japanese style †
+- folk art（民間藝術）
+- Adam style（亞當式）
+- Aesthetic Movement（唯美主義運動）
+- Glasgow style（格拉斯哥風格）
+- Rococo Revival（洛可可復興風格）
+- Louis-Philippe style（路易腓力式）
+- functionalism（功能主義）
+
+## `design/fashion-style` 時尚風格
+
+**優先查證**
+
+- New Look（ニュー・ルック）
+- haute couture（オート・クチュール）
+- gorpcore（戶外風）
+- cottagecore †；也屬於 `design/interior-style`
+- normcore（ノームコア）
+- athleisure（運動休閒風 / アスレジャー）
+- techwear †
+- preppy（學院風 / プレッピー）
+- Ivy style（常春藤聯盟風格 / アイビールック）
+- grunge fashion（垃圾時尚 / グランジ・ファッション）
+- boho-chic †
+- flapper（飛來波女郎 / フラッパー）
+- Victorian fashion（維多利亞時代潮流 / ヴィクトリア朝の服飾）
+- dark academia（暗黑學院風 / ダーク・アカデミア）；也屬於 `design/interior-style`
+- ganguro（黑膚辣妹 / ガングロ）
+- decora †
+- Harajuku fashion †
+- mori girl（森林系女孩 / 森ガール）
+- wamodan fashion（和洋折衷 / 和洋折衷）
+- moga（新時代女性 / モガ）
+- classic lolita（古典蘿莉）
+- Korean street fashion †
+- Taiwanese club style（台客 / 台客）
+- guochao（國潮）
+
+**其餘**
+
+- American casual（アメリカンカジュアル）
+- hippie fashion（嬉皮 / ヒッピー）
+- hip hop fashion（嘻哈時裝 / ヒップホップ系ファッション）
+- mod（摩斯族 / モッズ）
+- rockabilly fashion（洛卡比里 / ロカビリー）
+- Teddy Boy（泰迪男孩 / テッズ）
+- dandy style（丹第主義 / ダンディズム）
+- Edwardian fashion（愛德華式樣）
+- Regency fashion（攝政時期）
+- Belle Époque fashion（美好時代 / ベル・エポック）
+- disco fashion（迪斯可 / ディスコ）
+- military style †
+- marine style（マリンルック）
+- safari style †
+- western wear（西方服飾）
+- workwear（工作服）
+- surfer style †
+- skater style †
+- biker style †
+- minimalist fashion †
+- maximalist fashion †
+- avant-garde fashion（前衛）
+- deconstruction fashion †
+- light academia †
+- coquette †
+- balletcore †
+- barbiecore †
+- quiet luxury †
+- mob wife aesthetic †
+- cyber fashion（數位歌德 / サイバーゴス）
+- fairycore †
+- goblincore †
+- clowncore †
+- emo fashion †
+- scene fashion
+- indie sleaze †
+- e-girl e-boy style（E女孩和E男孩 / eガール）
+- afrofuturist fashion（黑人未來主義 / アフロフューチャリズム）
+- space age fashion（太空時代）
+- glam rock fashion（華麗搖滾 / グラム・ロック）
+- zoot suit style（Zoot套裝 / ズートスーツ）
+- pin-up style †
+- vintage style（復古 / ヴィンテージ）
+- Ura-Harajuku style（裡原宿 / 裏原宿）
+- angura kei †
+- fairy kei †
+- yami kawaii †
+- ryosangata style †
+- Shibuya casual †
+- DC brand boom（DCブランド）
+- salon style（サロン系）
+- onee kei（御姊 / お姉系）
+- Akiba-kei（秋葉原系 / 秋葉系）
+- bosozoku style（暴走族 / 暴走族）
+- ulzzang style（臉讚 / オルチャン）
+- Korean minimal style †
+- airport fashion †
+- modern hanbok †
+- artsy youth style †
+- Republican-era style †
+- Shanghai style †
+- retro Hong Kong style †
+- Indo-Western fashion（インド洋服）
+- sapeur style †
+- folk style †
+- romantic style †
+- unisex fashion（中性服裝 / ユニセックス）
+- modest fashion（保守時尚 / モデスト・ファッション）
+- upcycled fashion（升級再造 / アップサイクリング）
+- power dressing（權力穿搭 / パワー・ドレッシング）
+- body-conscious fashion（ボディコン）
+- lagenlook †
+
+## `design/form` 造型與輪廓
+
+**優先查證**
+
+- unibody †
+- faceted（刻面）
+- chamfered（倒稜）
+- tubular（管狀的）
+- bentwood（彎木）
+- cantilevered（懸臂 / カンチレバー）；也屬於 `scene/city`
+- tapered †
+- scalloped（扇形）
+- fluted（柱身凹槽）
+- openwork（透雕 / 透かし彫り）
+- modular †
+- cabriole leg
+- A-line（A字型 / Aライン）
+- O-line †
+- princess line（公主線 / プリンセスライン）
+- empire silhouette（帝政風格服裝）
+- mermaid line（マーメイドライン）
+- bustle silhouette（裙撐 / バッスル）
+- crinoline silhouette（克里諾林裙襯 / クリノリン）
+- oversized silhouette
+
+**其餘**
+
+- monocoque †
+- monolithic †
+- beveled（斜角面）
+- squircle †
+- capsule shape †
+- teardrop shape †
+- wedge-shaped †
+- hemispherical（半球形的）
+- cylindrical（圓柱形的）
+- conical（圓錐形的 / 円錐形）
+- pyramidal（角錐形的）
+- toroidal †
+- ovoid †
+- disc-shaped †
+- flared †
+- bulbous †
+- hourglass shape †
+- baluster shape †
+- gourd shape †
+- meiping
+- bell-shaped（鐘形的）
+- trumpet-shaped †
+- pear-shaped bottle †
+- tripod †
+- foliate rim †
+- lobed †
+- serrated †
+- reeded（小凸嵌線腳）
+- ribbed †
+- corrugated †
+- louvered（百葉式開口）
+- slatted †
+- honeycomb structure（蜂巢結構）
+- skeletonized †
+- stackable †
+- nesting †
+- folding（摺疊式）
+- clamshell †
+- inflatable（可充氣的）
+- flat-pack †
+- biomorphic form（生物形態抽象）
+- asymmetrical（不對稱）
+- spiral（螺線）
+- twisted form †
+- stepped †
+- tiered †
+- undulating（波狀起伏的）
+- ogee curve †
+- octagonal（八角形的）
+- saber leg
+- hairpin legs †
+- pedestal base（基座 / 台座）
+- claw-and-ball foot（球爪形腳座）
+- bun foot（髻形腳座）
+- pebble shape †
+- boxy †
+- X-line †
+- Y-line †
+- V-line †
+- trapeze line †
+- sheath silhouette（鞘型 / シース・ドレス）
+- trumpet silhouette（喇叭裙）
+- ball gown silhouette †
+- bell silhouette（鐘形的）
+- tulip silhouette †
+- hourglass silhouette †
+- S-bend silhouette †
+- pannier silhouette（パニエ）
+- farthingale silhouette（鯨骨圓環 / ファージンゲール）
+- fit-and-flare
+- drop waist
+- high waist（高腰褲）
+- tapered silhouette †
+- boxy silhouette †
+- barrel silhouette †
+- asymmetrical silhouette（不對稱 / 非対称）
+- bias cut（斜裁 / バイアスカット）
+- draped silhouette †
+
+## `design/material` 材質
+
+**優先查證**
+
+- hinoki（檜）
+- oak（橡木）
+- walnut wood（胡桃木）
+- huanghuali
+- rattan（藤）
+- plywood（合板）
+- marble（大理石）
+- granite（花崗岩 / 花崗岩）
+- travertine（石灰華）
+- jade（玉石 / 翡翠）
+- porcelain（瓷）
+- terracotta（赤陶）
+- rammed earth（夯土）
+- shikkui plaster（漆喰）
+- exposed concrete（混凝土 / 打放しコンクリート）；也屬於 `scene/city`
+- glass（玻璃）
+- acrylic（壓克力）
+- carbon fiber（碳纖維）
+- stainless steel（不銹鋼）
+- weathering steel（耐候鋼）
+- copper
+- brass（黃銅）
+
+**其餘**
+
+- sugi（杉）
+- keyaki（ケヤキ）
+- paulownia wood（桐）
+- camphorwood（樟木 / クスノキ）
+- Taiwan hinoki †
+- pine wood（松（木材） / 松）
+- cedar wood（雪松）
+- maple wood（楓樹（木材））
+- cherry wood（櫻桃（木材））
+- birch wood（樺木）
+- elm wood（榆木）
+- teak（柚木）
+- mahogany（桃花心木）
+- rosewood（紫檀）
+- ebony（烏木）
+- zitan †
+- sandalwood（檀香木）
+- burl wood（樹瘤）
+- driftwood
+- tree bark（樹皮）
+- smoked bamboo †
+- wicker（柳條編織）
+- cork（軟木）
+- laminated wood（集成材）
+- cross-laminated timber
+- medium-density fiberboard
+- particleboard（塑合板）
+- oriented strand board
+- wood veneer（薄板）
+- straw（禾稈 / 藁）
+- igusa rush（燈心草）
+- reed（蘆葦 / ヨシ）
+- xuan paper（宣紙）
+- hanji †
+- papyrus（莎草紙）
+- cardboard（硬紙板）
+- papier-mâché（混凝紙）
+- parchment（羊皮紙）
+- suede（麂皮 / スエード）；也屬於 `clothing/pattern-fabric`
+- shagreen（綠皮（皮革））
+- limestone（石灰岩）
+- sandstone（砂岩 / 砂岩）
+- slate（板岩）
+- basalt（玄武岩 / 玄武岩）
+- tuff（凝灰岩 / 凝灰岩）
+- Oya stone †
+- coral limestone（珊瑚石灰岩）
+- soapstone（皂石）
+- alabaster（雪花石膏）
+- onyx（縞瑪瑙）
+- pebbles（小礫石）
+- cobblestone（卵石）
+- agate（瑪瑙）
+- amber（琥珀）
+- malachite（孔雀石）
+- lapis lazuli（青金岩）
+- turquoise stone（土耳其玉）
+- obsidian（黑曜岩 / 黒曜石）
+- mother-of-pearl（珠母層）
+- ivory
+- animal horn（角（動物材料））
+- tortoiseshell（龜甲）
+- antler
+- bone china（骨瓷）
+- stoneware（炻器）
+- earthenware（陶器）
+- adobe（土坯磚）
+- encaustic tile
+- cement tile †
+- zellige †
+- majolica tile †
+- glazed roof tile
+- kawara roof tile †
+- plaster（灰泥）
+- stucco（灰墁 / 漆喰壁）；也屬於 `scene/city`
+- earthen wall plaster（土壁）
+- tadelakt †
+- asphalt（瀝青）
+- gypsum board（石膏板）
+- glass block（玻璃磚）；也屬於 `scene/indoors`
+- wired glass（夾絲玻璃）
+- lead crystal glass（鉛玻璃）
+- polycarbonate（聚碳酸酯）
+- Bakelite（電木）
+- celluloid（賽璐珞）
+- rubber（橡膠）
+- polyurethane foam（聚胺基甲酸乙酯泡沫塑膠）
+- fiberglass（玻璃纖維）
+- linoleum（亞麻油地氈）
+- ETFE membrane †
+- steel（鋼）
+- cast iron（鑄鐵 / 鋳鉄）
+- wrought iron（熟鐵 / 錬鉄）
+- galvanized steel（鍍鋅鋼）
+- aluminium
+- titanium（鈦）
+- bronze（青銅 / 青銅）
+- pewter（白鑞）
+- tin（錫）
+- zinc（鋅）
+- nickel silver（鎳銀）
+- gold
+- silver
+- shakudo
+- shibuichi †
+- ormolu（仿金銅箔）
+- sheet metal（金屬板）
+- wire mesh（[鋼]線網）
+- bamboo (material) †
+- bone (material) †
+
+## `design/finish` 表面處理與製作痕跡
+
+**優先查證**
+
+- anodized（陽極處理）
+- hairline finish †
+- mirror polish †
+- sandblasted（噴砂）
+- powder coating（粉末塗料）
+- gilding（鍍金）
+- rust（鏽）
+- hammered finish（錘鍛 / 鎚起）
+- knurling（滾紋法）
+- raden（螺鈿）
+- carved lacquer †
+- crackle glaze（碎紋瓷）
+- tenmoku glaze †
+- sometsuke（染付）
+- frosted glass（磨砂玻璃）
+- cut glass（刻花玻璃）
+- tool marks
+- kumiko †
+
+**其餘**
+
+- satin finish †
+- electroplating（電鍍）
+- kirikane（貼金）
+- bluing †
+- heat tint（回火色）
+- chasing（鑄件表面加工）
+- engraving（雕刻）
+- perforation（穿孔）
+- chinkin（沈金）
+- negoro lacquer †
+- qiangjin †
+- japanning（塗亮漆）
+- champlevé（填塗搪瓷法）
+- damascening（達馬新法）
+- mokume-gane（木目金）
+- parquetry（拼鑲木工）
+- fumed wood †
+- wood stain（著色劑）
+- oil finish †
+- French polish †
+- limewash（刷白料）
+- distressed finish †
+- oribe glaze †
+- shino glaze（志野陶）
+- raku（樂燒燒陶法）
+- salt glaze（鹽釉）
+- ash glaze（灰釉）
+- overglaze enamel（釉上彩 / 色絵）
+- tin glaze
+- lustreware（虹彩陶瓷器 / ラスター彩）
+- flambé glaze †
+- sgraffito（刮痕法）
+- hakeme †
+- mishima inlay †
+- tobikanna †
+- burnished（磨光）
+- terra sigillata（印形裝飾赤陶）
+- etched glass †
+- metallic paint（金屬油漆）
+- soft-touch finish †
+- brush marks（刷痕）
+- naguri adzed finish †
+- saw marks †
+- bush-hammered †
+- honed finish
+- flamed stone †
+- exposed aggregate（曝露粒料）
+- board-formed concrete †
+- trowel marks †
+- araidashi †
+- weld seam †
+- rivets（鉚釘）
+- saddle stitching †
+- dovetail joint（鳩尾接點）
+- exposed mortise and tenon（卯榫接點）
+- 3D printing layer lines †
+- casting texture †
+- crystalline glaze
+- nashiji（梨子地）
+
+## `scene/city` 建築類型與外部構件
+
+**優先查證**
+
+- machiya（町屋 / 町家）
+- kura storehouse（倉 / 土蔵）
+- chashitsu (tea house, tea room)（茶室 / 茶室）；也屬於 `scene/indoors`
+- Japanese castle tenshu（天守 / 天守）
+- five-storied pagoda（五重塔）
+- karahafu gable（唐破風 / 唐破風）
+- shachihoko roof ornament（鯱 / 鯱）
+- onigawara ridge tile（鬼瓦 / 鬼瓦）
+- thatched roof（草頂房 / 茅葺き屋根）；也屬於 `design/material`
+- dougong bracket set（枓栱 / 斗栱）
+- siheyuan courtyard house（四合院 / 四合院）
+- tulou earthen building（福建土樓 / 福建土楼）
+- shikumen lane house（石庫門 / 石庫門）
+- stilt house（干欄屋 / 高床式住居）
+- moon gate（月亮門 / 月亮門）；也屬於 `scene/indoors`
+- swallowtail ridge †
+- arcade walkway qilou †
+- shophouse（店屋 / ショップハウス）
+- hanok（韓屋 / 韓屋）；也屬於 `design/interior-style`
+- yurt（蒙古包 / ゲル）
+- dome（圓頂 / ドーム）
+- onion dome（洋蔥圓頂 / 玉ねぎ型ドーム）
+- muqarnas（鐘乳石簷口 / ムカルナス）；也屬於 `scene/indoors`
+- flying buttress（飛扶壁 / フライング・バットレス）
+- rose window（圓花窗 / バラ窓）
+- bay window（凸窗）；也屬於 `scene/indoors`
+- French doors（法蘭西式門）；也屬於 `scene/indoors`
+- pediment（三角楣飾 / ペディメント）
+- cornice（簷口 / コーニス）
+- Corinthian order（柯林斯柱式 / コリント式）
+- mansard roof（馬薩式屋頂 / マンサード屋根）
+- curtain wall（帷幕牆 / カーテンウォール）
+- pilotis（底層架空柱 / ピロティ）
+
+**其餘**
+
+- buke-yashiki samurai residence（武家宅邸 / 武家屋敷）
+- Hakka walled village（圍龍屋 / 囲龍屋）
+- stave church（木構教堂 / 樽板教会）
+- minka（民家 / 民家）
+- nagaya row house（長屋 / 長屋）
+- Buddhist temple（佛寺 / 仏教寺院）
+- shoro bell tower（日式鐘樓 / 鐘楼）
+- sanmon temple gate（三門 / 山門）
+- karamon gate（唐門 / 唐門）
+- temizuya water pavilion（手水舍 / 手水舎）
+- komainu guardian dogs（狛犬 / 狛犬）
+- Noh stage（能舞台）
+- gazebo（觀景亭 / ガゼボ）
+- irimoya hip-and-gable roof（歇山頂 / 入母屋造）
+- chidori-hafu gable（千鳥破風）
+- chigi roof finials（千木 / 千木）
+- gegyo gable pendant（懸魚）
+- namako wall（海鼠壁 / なまこ壁）
+- koshi lattice（格子）
+- ishigaki stone wall（石牆 / 石垣）
+- moat（壕溝 / 堀）
+- hutong alley（胡同 / 胡同）
+- yaodong cave dwelling（窯洞 / 窰洞）
+- paifang archway（牌坊 / 牌坊）
+- Chinese pavilion（亭 / 亭）
+- Chinese garden（中國園林 / 中国庭園）
+- spirit screen wall（影壁）
+- horse-head wall †
+- sanheyuan house（三合院）
+- Korean palace pavilion †
+- tipi（圓錐帳篷 / ティピー）
+- igloo（冰屋 / イグルー）
+- longhouse（長屋 / 長屋）
+- trullo（石頂圓屋 / トルッロ）
+- log cabin（原木小屋 / ログハウス）
+- bungalow（平房 / バンガロー）
+- villa（別墅 / ヴィラ）
+- mansion（宅邸 / 邸宅）
+- terraced townhouse（連棟住宅 / タウンハウス）
+- cottage（鄉間小屋 / コテジ）
+- barn（穀倉 / 納屋）
+- watermill（水車 / 水車小屋）
+- water tower（水塔 / 給水塔）
+- minaret（宣禮塔 / ミナレット）
+- mosque（清真寺 / モスク）
+- cathedral（主教堂 / 大聖堂）
+- monastery（修道院 / 僧院）
+- cloister（迴廊 / 回廊）
+- synagogue（猶太教堂 / シナゴーグ）
+- Hindu temple（印度教神廟 / ヒンドゥー教寺院）
+- stupa（窣堵坡 / ストゥーパ）
+- gopuram（哥普蘭門塔 / ゴープラム）
+- pyramid（金字塔 / ピラミッド）
+- ziggurat（廟塔 / ジッグラト）
+- obelisk（方尖碑 / オベリスク）
+- amphitheatre（圓形劇場 / アンフィテアトルム）
+- aqueduct（輸水道 / 用水路）
+- triumphal arch（凱旋門 / 凱旋門）
+- Roman bath（古羅馬大浴場 / 古代ローマの公衆浴場）
+- watchtower（瞭望塔 / 物見櫓）
+- city wall（城牆 / 城壁）
+- drawbridge（釣橋 / 跳ね橋）
+- palace（宮殿 / 宮殿）
+- covered shopping arcade（拱廊購物商場 / 商店街）
+- factory building（工廠 / 工場）
+- greenhouse（溫室 / 温室）
+- suspension bridge（吊橋 / 吊り橋）
+- arch bridge（拱橋 / アーチ橋）
+- moon bridge（円月橋）
+- pergola（藤架 / パーゴラ）
+- dry landscape garden（枯山水 / 枯山水）
+- Japanese garden（日本庭園 / 日本庭園）
+- courtyard（中庭 / 中庭）
+- facade（立面 / ファサード）
+- cupola（圓頂塔 / キューポラ）
+- barrel vault（筒形拱頂 / バレル・ヴォールト）；也屬於 `scene/indoors`
+- rib vault（肋架拱頂 / リブボールト）
+- fan vault（扇形拱頂）；也屬於 `scene/indoors`
+- pointed arch（尖形拱門 / 尖頭アーチ）
+- horseshoe arch（馬蹄形拱）
+- mashrabiya（マシュラビーヤ）；也屬於 `scene/indoors`
+- iwan（伊旺 / イーワーン）；也屬於 `scene/indoors`
+- windcatcher（捕風者 / バードギール）
+- buttress（扶壁 / 控え壁）
+- spire（尖頂 / 尖塔）
+- finial（圓頂飾 / フィニアル）
+- gargoyle（滴水嘴 / ガーゴイル）
+- window tracery（鏤空窗格 / トレサリー窓）
+- lancet window（尖頂窗 / ランセット窓）
+- oculus（眼洞窗 / オクルス）；也屬於 `scene/indoors`
+- dormer（屋頂窗 / ドーマー窓）
+- skylight（天窗 / 天窓）；也屬於 `scene/indoors`
+- clerestory（高側窗 / クリアストーリー）；也屬於 `scene/indoors`
+- sash window（框格窗 / 上げ下げ窓）
+- window shutter（百葉窗 / シャッター）
+- awning（遮篷）
+- loggia（涼廊 / ロッジア）
+- portico（門廊 / ポルチコ）
+- colonnade（列柱 / コロネード）
+- arcade（拱廊 / アーケード）
+- peristyle（列柱廊 / ペリスタイル）
+- entablature（柱頂楣構 / エンタブラチュア）
+- frieze（簷壁飾帶 / フリーズ）；也屬於 `scene/indoors`
+- column capital（柱頭 / 柱頭）
+- Doric order（多利克柱式 / ドーリア式）
+- Ionic order（愛奧尼柱式 / イオニア式）
+- caryatid（女像柱 / カリアティード）
+- pilaster（壁柱 / 付柱）；也屬於 `scene/indoors`
+- keystone（拱心石）
+- corbel（梁托 / 持ち送り）
+- rustication（毛石砌 / 粗面積み）
+- quoins（隅石）
+- parapet（女兒牆 / 胸壁）
+- crenellated battlement（垛口）
+- turret（角塔）
+- gable（山牆 / 破風）
+- stepped gable（梯形山牆 / 階段型破風）
+- eaves（屋簷 / 軒先）
+- upturned eaves †
+- gable roof（山形屋頂 / 切妻屋根）
+- hip roof（四坡屋頂 / 寄棟屋根）
+- flat roof（平屋頂 / 陸屋根）
+- gambrel roof（復斜屋頂）
+- butterfly roof（蝶形屋頂）
+- sawtooth roof（鋸齒形屋頂 / のこぎり屋根）
+- green roof（綠化屋頂 / 屋上緑化）
+- weathervane（風向標 / 風見鶏）
+- glass facade ribbon window（帶形窗 / 水平連続窓）
+- brise-soleil（遮陽板）
+- atrium（中庭 / アトリウム）；也屬於 `scene/indoors`
+- spiral staircase（螺旋梯 / 螺旋階段）；也屬於 `scene/indoors`
+- fire escape（太平梯 / 避難階段）
+- rainwater chain（鎖樋）
+- half-timbered wall（ハーフティンバーの壁）
+- weatherboard siding（下見板）
+- shingle roofing（屋瓦 / 板葺き）
+- roof tile（屋面瓦 / 屋根瓦）
+- ridge beast figures †
+- chiwen roof ornament（螭吻 / 蚩吻）
+- drum tower（鼓樓 / 鼓楼）
+- Chinese palace（中國宮殿 / 中国の宮殿）
+- ancestral hall（祠 / 祠堂）
+- Taiwanese folk temple †
+- udatsu firewall（うだつ）
+- katomado（花頭窓）；也屬於 `scene/indoors`
+- giboshi post cap（擬寶珠 / 擬宝珠）
+- mokoshi skirt roof（裳階）
+- sorin pagoda finial（相輪）
+- azekura storehouse（校倉造り）
+
+## `scene/indoors` 房間與室內構件
+
+**優先查證**
+
+- tokonoma（壁龕 / 床の間）
+- ranma（楣窗 / 欄間）
+- fusuma（襖 / 襖）
+- genkan（玄関 / 玄関）
+- irori（圍爐裏 / 囲炉裏）
+- washitsu（和室 / 和室）
+- caisson ceiling †
+- wainscoting（護牆版 / 羽目板）
+- crown molding（頂冠裝飾板條）
+- coffered ceiling（花格天花板 / 格天井）
+- vaulted ceiling（拱形天花板 / ボールト）
+- exposed beams †
+- parquet floor（拼花地板 / 寄木張り）
+- living room（客廳 / リビングルーム）
+
+**其餘**
+
+- chigaidana（日式嵌壁格架 / 違い棚）
+- tokobashira（床柱）
+- mairado（舞良戶 / 舞良戸）
+- doma（土間）
+- hidana（火棚）
+- kamado（灶台 / カマド）
+- kamidana（神棚）
+- zashiki（座敷）
+- noren（暖簾 / のれん）
+- public bathhouse（公共浴室 / 銭湯）
+- rotenburo（露天風呂）
+- nightingale floor（鶯張り）
+- kang（炕）
+- ondol floor（暖炕 / オンドル）
+- daecheongmaru †
+- sarangbang †
+- majlis †
+- mihrab（米哈拉布）
+- minbar（講經台）
+- hammam（伊斯蘭公共浴池）
+- chair rail（靠椅護壁板）
+- picture rail（掛鏡線）
+- ceiling medallion †
+- boiserie（細木護壁板）
+- wood paneling
+- niche
+- alcove（凹室）
+- inglenook（壁爐牆角）
+- mantelpiece（壁爐架 / マントルピース）
+- tiled stove
+- hammerbeam roof（托臂梁屋頂）
+- window seat（窗邊座椅）
+- pocket door（滑軌式隱藏門）
+- Dutch door（荷蘭式門）
+- folding partition（隔屏）
+- floating stairs（懸浮樓梯）
+- mezzanine（夾層）
+- attic room（閣樓 / 屋根裏）
+- wine cellar（酒窖）
+- conversation pit †
+- kitchen island †
+- open-plan kitchen †
+- breakfast nook（便餐角落）
+- pantry（備餐室）
+- dining room（餐廳 / ダイニングルーム）
+- study room（書房）
+- drawing room
+- sunroom
+- conservatory（玻璃陽光房 / コンサバトリー）
+- entrance hall（門廳）
+- lobby
+- waiting room（等候室 / 待合室）
+- ballroom（舞廳 / ボールルーム）
+- great hall
+- hall of mirrors
+- throne room（覲見室 / 謁見室）
+- banquet hall（宴會廳）
+- reading room（閱覽室）
+- artist's studio
+- workshop（工作坊）
+- laboratory（實驗室 / 研究室）
+- courtroom（法庭 / 法廷）
+- iconostasis（聖像屏）
+- nave（中殿）
+- apse（後殿）
+- crypt（地窟）
+- capsule hotel room †
+- karaoke box（卡拉OK包廂 / カラオケボックス）
+
+## `objects/household` 燈具與室內照明
+
+**優先查證**
+
+- floor lamp（落地燈）
+- table lamp
+- wall lamp（壁燈）
+- indirect lighting（間接照明）
+- andon（行燈 / 行燈）
+- candelabrum
+
+**其餘**
+
+- cove lighting（內凹照明）
+- downlight（下照燈）
+- uplight（上照燈）
+- track lighting
+- string lights（燈串 / ストリングライト）
+- oil lamp（油燈）
+- kerosene lamp（煤油燈）
+- bonbori †
+- hanging temple lantern（釣灯籠）
+- Akari lamp（光之雕塑系列紙燈）
+- Chinese palace lantern †
+- cheongsachorong †
+- fanous †
+- diya †
+- Tiffany lamp（蒂芬妮燈）
+- banker's lamp †
+- gooseneck lamp
+- torchiere
+- lava lamp（熔岩燈 / ラバライト）
+- fluorescent tube light
+
+## `clothing/pattern-fabric` 布料與花紋
+
+**優先查證**
+
+- tweed（粗花呢 / ツイード）
+- chiffon（雪紡綢 / シフォン）
+- paisley（佩斯利花紋狀 / ペイズリー）
+- Nishijin brocade（西陣織 / 西陣織）
+- bingata（紅型 / 紅型）
+- yuzen（友禪 / 友禅）
+- damask（花緞 / ダマスク織）
+- brocade（錦緞 / 錦）
+- yunjin（雲錦）
+- Taiwanese floral cloth（台灣花布）
+- saekdong stripes †
+- bojagi patchwork（ポジャギ）
+- chintz（印花棉布 / 更紗）
+- herringbone（人字紋 / ヘリンボーン）
+- velvet（天鵝絨 / ベルベット）
+- corduroy（燈芯絨 / コーデュロイ）
+- tulle（絹紗 / チュール布）
+- Aran knit †
+- asanoha †
+
+**其餘**
+
+- Oshima tsumugi（大島紬 / 大島紬）
+- Yuki tsumugi（結城綢 / 結城紬）
+- tsumugi（紬 / 紬）
+- chirimen（縐布 / ちりめん）
+- ro gauze（橫羅 / 絽）
+- Hakata-ori（博多織）
+- Kurume kasuri（久留米絣）
+- bashofu（芭蕉布 / 芭蕉布）
+- jofu ramie（越後上布）
+- Edo komon（江戶小紋 / 小紋）
+- aizome indigo dyeing（藍染 / 藍染め）
+- tsutsugaki（筒描き）
+- kogin-zashi（こぎん刺し）
+- shippo pattern †
+- kikko pattern †
+- uroko pattern（鱗文様）
+- tatewaku pattern †
+- kanoko dapple †
+- karakusa arabesque（唐草紋 / 唐草模様）
+- kiku chrysanthemum pattern †
+- shochikubai motif（歲寒三友 / 松竹梅）
+- arabesque（阿拉伯式圖案設計）
+- girih（綺理 / ギリフ）
+- Shu brocade（蜀錦 / 蜀錦）
+- kesi tapestry（緙絲）
+- xiangyunsha（香雲紗）
+- Su embroidery（蘇繡）
+- Xiang embroidery（湘繡）
+- blue calico（藍印花布）
+- auspicious cloud motif †
+- ruyi motif †
+- longevity character motif †
+- crane motif †
+- phoenix motif †
+- cracked ice pattern †
+- Atayal weaving †
+- nubi quilting †
+- songket（ソンケット）
+- piña cloth（鳳梨纖維布）
+- Thai silk †
+- jamdani（堅達尼 / ジャムダニ）
+- muslin（平紋細布 / モスリン）
+- madras check（馬德拉斯平紋棉布 / マドラス）
+- ajrak †
+- bandhani †
+- phulkari †
+- kantha †
+- chikankari †
+- khadi（カディ）
+- atlas silk ikat（艾德萊斯綢）
+- aso oke †
+- African wax print（非洲蠟印 / アフリカン・プリント）；也屬於 `design/fashion-style`
+- kanga cloth（肯加衣裙）
+- serape †
+- gingham（格子布 / ギンガム）
+- glen check（格琳方格呢）
+- windowpane check †
+- tattersall（塔特紗爾花格子毛料）
+- buffalo check †
+- jacquard（提花 / ジャカード）
+- chenille（雪尼爾花式線 / シェニール織物）
+- terrycloth（毛巾布 / タオル地）
+- flannel（法藍絨 / フランネル）
+- fleece（抓毛絨 / フリース）
+- bouclé †
+- gabardine（華達呢 / ギャバジン）
+- seersucker（泡泡紗 / サッカー）
+- organza（透明硬紗）
+- organdy（蟬翼紗 / オーガンジー）
+- georgette（喬琪縐紗）
+- crepe de chine（雙縐）
+- taffeta（塔夫塔綢 / タフタ）
+- lamé（金銀錦緞）
+- sequined fabric（亮片 / スパンコール）
+- jersey knit（平針織物）
+- rib knit（稜紋針織 / リブ）
+- Fair Isle knit（フェアアイル）
+- Nordic knit pattern †
+- openwork mesh（網眼布）
+- eyelet lace（細剪孔繡）
+- Chantilly lace †
+- patent leather（漆革）
+- shearling（綿羊皮）
+- faux fur（仿真毛皮 / フェイクファー）
+- faux leather（人造革 / 人造皮革）
+- neoprene（氯丁橡膠）
+- PVC vinyl（聚氯乙烯 / ビニール）
+- silk（絲綢）
+- linen（亞麻布 / リネン）
+- wool（羊毛 / 毛織物）
+- cotton cloth（棉布 / 綿織物）
+- cashmere（喀什米爾羊毛）
+- appliqué（貼花 / アップリケ）
+- smocking（縮褶繡 / スモッキング）
+- pleating（定形褶 / プリーツ）
+- ombré（漸層）
+- block print（紡織品上的木刻印刷）
+- Liberty floral †
+- botanical print †
+- geometric pattern（幾何紋 / 幾何学模様）
+- chevron（シェヴロン）
+- fleur-de-lis（鳶尾花紋樣 / フルール・ド・リス）
+- Greek palmette（棕櫚葉飾 / 忍冬文）
+- acanthus motif（爵床葉飾 / アカンサス）
+- zebra print †
+- snakeskin print †
+- marble print †
+- awning stripe †
+- Breton stripe †
+- regimental stripe †
