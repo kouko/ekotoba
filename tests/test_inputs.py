@@ -7,11 +7,13 @@ test that compares the decisions with the real candidates needs the snapshots.
 import json
 import re
 import shutil
+from urllib.parse import urlsplit
 
 import pytest
 
-from ekotoba.dataset import normalise
-from pipeline.build import build
+from ekotoba.cli import main
+from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
+from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
@@ -22,6 +24,7 @@ MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
     "light-colour", "style", "symbols",
 ]
+AUTHOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -33,6 +36,14 @@ PLACED = {  # the examples of the spec for words that combine two parts
     "nurse": "subject/occupation",
     "lens_flare": "light-colour/effects",
     "film_grain": "style/effects",
+}
+FORMER_LAYOUT = {  # the examples of the spec that are entries already; "rule of thirds" is not one yet
+    "negative_space": "composition/arrangement",
+    "symmetry": "composition/arrangement",
+    "cover": "composition/work-form",
+    "4koma": "composition/work-form",
+    "poster_(medium)": "composition/work-form",
+    "cropped_head": "composition/framing",
 }
 EXPLICIT = {
     "sex": "pose/sexual-acts",
@@ -60,10 +71,79 @@ WRONG_SENSES = {  # tag or term -> the item and article that its name leads to, 
     "synthwave": ("Q19938910", "Synthwave"),  # the music
 }
 
+TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
+    "style:disposable_camera": ("style/look", "style"),
+    "style:technicolor": ("style/look", "style"),
+    "ink_wash_animation": ("style/look", "style"),
+    "style:webtoon": ("style/look", "style"),
+    "new_year_picture": ("style/movement", "style"),
+    "style:ps1_realtime": ("style/look", "style"),
+    "backlighting": ("light-colour/direction", "term"),
+    "rule_of_thirds": ("composition/arrangement", "term"),
+    "author:makoto_shinkai": ("author/animation", None),
+    "author:qi_baishi": ("author/fine-art", None),
+}
+ERAS = {  # family -> one common style made without a computer and one made with it, where the family has both
+    "photography": ("style:daguerreotype", "style:y2k_digicam"),
+    "film-tv": ("style:film_noir", "style:webcam_frame"),
+    "animation": ("clay_animation", "style:pixar_3d_animation"),
+    "drawing-painting": ("impressionism", "digital_painting"),
+    "print-graphic": ("etching", "flat_design"),
+    "3d-games": (None, "style:voxel"),
+}
+CHECKED_TERMS = (  # the ten that the specification requires
+    "rule_of_thirds", "leading_lines", "diagonal_composition", "frame_within_a_frame", "negative_space",
+    "top_lighting", "underlighting", "backlighting", "sidelighting", "three-point_lighting",
+)
+NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
+    "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
+    "art_nouveau": ["author:much_cover"],
+    "calendar_poster": ["author:zheng_mantuo"],
+    "cubism": ["author:georges_braque", "author:picasso"],
+    "cyanotype": ["author:anna_atkins"],
+    "gekiga": ["author:takao_saito"],
+    "impressionism": ["author:cezan"],
+    "ligne_claire": ["author:herge"],
+    "pointillism": ["author:seurat"],
+    "pop_art": ["author:lichtenstein"],
+    "puppet_stop_motion_animation": ["author:jiri_trnka"],
+    "style:bauhaus": ["author:laszlo_moholy_nagy"],
+    "style:direct_on_film_animation": ["author:norman_mclaren"],
+    "style:giallo": ["author:mario_bava"],
+    "style:hollywood_glamour_portrait": ["author:george_hurrell"],
+    "style:paint_on_glass_animation": ["author:aleksandr_petrov", "author:caroline_leaf"],
+    "style:showa_retro_anime": ["author:osamu_dezaki"],
+    "style:silhouette_cutout_animation": ["author:lotte_reiniger"],
+    "style:wuxia_manhua": ["author:ma_wing_shing"],
+}
+GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
+# They forbid reprinting.
+BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp"}
+NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
+TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
+    "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),
+    "style:ps1_realtime": ("www.gcores.com", "www.copetti.org"),
+    "style:silhouette_cutout_animation": ("www.chinawriter.com.cn", "jeunepublic.veocinemas.fr"),
+    "anime_coloring": ("zh.moegirl.org.cn", "ja.wikipedia.org"),
+}
+DUPLICATE_AUTHOR = "author:moebius_comics"
+SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
+ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
+NAMED_MOVEMENTS = {
+    "baroque", "impressionism", "ukiyo-e", "cubism", "style:dada", "style:bauhaus", "style:hudson_river_school",
+}
+FORMER_MOVEMENTS = {"science_fiction", "fantasy", "horror_(theme)", "cyberpunk", "steampunk"}
+REFUTED = {  # tag or term -> language -> the names of something else that the sources gave it
+    "lens_flare": {"zh": {"漏光"}},  # light leak
+    "blue_hour": {"zh": {"魔幻時刻"}},  # magic hour, of which the blue hour is one part
+    "blueprint_(medium)": {"ja": {"図面"}, "en": {"pellet print (positive)"}},  # any drawing; another process
+    "backlighting": {"zh": {"輪廓光"}},  # rim light
+}
+
 
 def categories():
-    [domain] = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
-    return domain["categories"]
+    domains = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
+    return [category for domain in domains for category in domain["categories"]]
 
 
 def tag(name):
@@ -73,7 +153,9 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == MAIN_CATEGORIES
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "author"]
+    assert [name for name in ids if name.startswith("author/")] == [f"author/{field}" for field in AUTHOR_FIELDS]
+    assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():
         for subcategory in category["subcategories"]:
@@ -211,6 +293,22 @@ def test_every_selected_id_has_a_category():
         assert row["origin"] == "ai"
 
 
+def test_arrangement_and_work_form_are_apart():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in FORMER_LAYOUT} == FORMER_LAYOUT
+    assert [key for key, place in places.items() if place == "composition/layout"] == []
+
+
+def test_every_published_id_keeps_its_word():
+    selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
+    published = load(INPUTS.parent / "plugin" / "data").entries.values()
+    tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
+
+    assert {entry["id"] for entry in published} - selected.keys() == set()
+    assert {entry_id: selected[entry_id] for entry_id in tags} == tags
+
+
 def test_unplaced_tag_goes_to_review():
     review = {row["key"]: row for row in stored("selection") if row["status"] == "review"}
 
@@ -262,7 +360,7 @@ def test_the_five_style_groups_are_filled():
     assert places["watercolor_(medium)"] == "style/medium"
     assert places["impasto"] == "style/brushwork"
     assert places["cel_shading"] == "style/colouring"
-    assert places["retro_artstyle"] == "style/period"
+    assert places["1990s_(style)"] == "style/period"
     assert places["film_grain"] == "style/effects"
 
 
@@ -270,18 +368,362 @@ def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
 
 
-@pytest.fixture
-def inputs(tmp_path):
-    folder = shutil.copytree(INPUTS, tmp_path / "inputs")
-    (folder / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
-    return folder
+def copied_inputs(folder):
+    inputs = shutil.copytree(INPUTS, folder / "inputs")
+    (inputs / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
+    return inputs
 
 
-def test_every_filled_core_field_is_confirmed(inputs, cache, tmp_path):
-    result = build(inputs, read_claims(inputs, cache), tmp_path / "data")
+@pytest.fixture(scope="module")
+def built(cache, tmp_path_factory):
+    """The Build of the committed inputs and the folder that it wrote."""
+    folder = tmp_path_factory.mktemp("built")
+    return build(copied_inputs(folder), read_claims(INPUTS, cache), folder / "data"), folder / "data"
+
+
+def test_every_filled_core_field_is_confirmed(built):
+    result, _ = built
 
     assert result.unconfirmed_core == []
     [watercolor] = [
         entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
     ]
     assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}
+
+
+def trial_ids():
+    ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    return {key: ids.get(key) for key in TRIAL}
+
+
+def test_trial_records_build_verified(built):
+    result, data = built
+    ids, dataset = trial_ids(), load(data)
+    kinds = {row["id"]: row["kind"] for row in stored("records/required")}
+
+    assert result.unverified_required == []
+    for key, (place, kind) in TRIAL.items():
+        entry, record = dataset.entries[ids[key]], dataset.records[ids[key]]
+        texts = [*record["visual_traits"].values(), *record["historical_background"].values()]
+        assert (entry["subcategory"]["value"], kinds.get(ids[key])) == (place, kind), key
+        assert (entry["domain"] == AUTHOR_DOMAIN) == key.startswith("author:"), key
+        assert [text["verified_by"] for text in texts] == ["ai"] * 6, key
+
+
+def test_disposable_camera_needs_frontal_flash(built, capsys):
+    code = main(["show", trial_ids()["style:disposable_camera"]], root=built[1])
+
+    lines = [line for line in capsys.readouterr().out.splitlines() if "近距離的正面閃光" in line]
+    assert code == 0 and len(lines) == 1
+    assert "必要條件" in lines[0] and "人工修正" in lines[0] and "AI" not in lines[0]
+
+
+def test_style_without_conditions_has_an_empty_checked_list(built):
+    conditions = load(built[1]).records[trial_ids()["style:technicolor"]]["conditions"]
+
+    assert {language: (texts["value"], texts["verified_by"]) for language, texts in conditions.items()} == {
+        "zh": ([], "ai"), "ja": ([], "ai"), "en": ([], "ai"),
+    }
+
+
+@pytest.fixture(scope="module")
+def common_styles(built):
+    """The records of the common styles by the key of their entry."""
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    return {keys[record["id"]]: record for record in load(built[1]).records.values() if record.get("common")}
+
+
+def test_every_family_has_common_styles_of_both_eras(common_styles):
+    families = {key: record["families"]["value"] for key, record in common_styles.items()}
+    counts = {family: sum(family in listed for listed in families.values()) for family in ERAS}
+
+    assert {family: count for family, count in counts.items() if count < 15} == {}
+    for family, examples in ERAS.items():
+        assert [key for key in examples if key and family not in families.get(key, [])] == [], family
+
+
+def test_common_styles_are_verified(built, common_styles):
+    assert 140 <= len(common_styles) <= 160
+    assert built[0].unverified_required == []
+    for key, record in common_styles.items():
+        for field in ("visual_traits", "historical_background", "conditions"):
+            verified = {language: value["verified_by"] for language, value in record[field].items()}
+            assert verified.keys() == {"zh", "ja", "en"} and None not in verified.values(), (key, field)
+        assert record["families"]["verified_by"], key
+
+
+def test_techniques_of_common_styles_are_verified(common_styles):
+    linked = {key: record["techniques"] for key, record in common_styles.items() if record["techniques"]}
+
+    assert len(linked) > 100
+    assert [key for key, links in linked.items() if not all(link["verified_by"] for link in links)] == []
+
+
+def test_named_authors_are_linked_and_verified(built, common_styles):
+    keys, records = {row["id"]: row["key"] for row in stored("selection")}, load(built[1]).records
+    links = {key: record["authors"] for key, record in common_styles.items() if record["authors"]}
+
+    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_AUTHORS
+    for link in (link for of_style in links.values() for link in of_style):
+        traits = {language: text["verified_by"] for language, text in records[link["value"]]["visual_traits"].items()}
+        assert (link["verified_by"], traits) == ("ai", {"zh": "ai", "ja": "ai", "en": "ai"}), keys[link["value"]]
+
+
+def quotes_of(sites):
+    rows = [row for row in stored("records/source-quotes") if urlsplit(row["url"]).hostname in sites]
+    assert {urlsplit(row["url"]).hostname for row in rows} == sites
+    return rows
+
+
+def test_page_with_only_a_general_copyright_notice_is_quoted():
+    assert [row["url"] for row in quotes_of(GENERAL_NOTICE_SITES) if not row["quote"]] == []
+
+
+def test_site_that_forbids_reprinting_has_paraphrases_and_no_quote():
+    assert {(row["quote"], row["reason"]) for row in quotes_of({*BANNED_SITES, NO_AI_SITE})} == {(None, "reuse not allowed")}
+    paraphrased = {urlsplit(row["url"]).hostname for row in stored("records/source-paraphrases")}
+    assert BANNED_SITES <= paraphrased and NO_AI_SITE not in paraphrased
+
+
+def test_page_that_retells_foreign_material_is_replaced_by_its_source():
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    pages = [(row["id"], page["url"]) for row in stored("records/research")
+             if row["field"] == "visual_traits" for page in row["references"]]
+    quoted = [(row["id"], row["url"]) for row in stored("records/source-quotes") if row["field"] == "visual_traits"]
+    for key, (retelling, source) in TRACED.items():
+        for rows in (pages, quoted):
+            hosts = {urlsplit(url).hostname for entry_id, url in rows if entry_id == ids[key]}
+            assert source in hosts and retelling not in hosts, key
+
+
+def test_each_page_behind_a_verified_text_has_a_quote_or_a_reason():
+    cited = {
+        (row["id"], row["field"], page["url"]) for row in stored("records/research") for page in row["references"]
+        if row["value"] and row["field"] in ("visual_traits", "historical_background", "conditions")
+    }
+    assert cited - {(row["id"], row["field"], row["url"]) for row in stored("records/source-quotes")} == set()
+
+
+def without_background(research, checks):
+    research[:] = [row for row in research if row["field"] != "historical_background"]
+
+
+def with_one_language(research, checks):
+    [text] = [row for row in research if (row["field"], row["language"]) == ("visual_traits", "ja")]
+    [check] = [row for row in checks if (row["field"], row["language"]) == ("visual_traits", "ja")]
+    check["independent"] = [page["url"] for page in text["references"] if page["language"] == "ja"]
+
+
+def without_condition_check(research, checks):
+    assert [row["value"] for row in research if row["field"] == "conditions"] == [[], [], []]
+    checks[:] = [row for row in checks if (row["field"], row["language"]) != ("conditions", "en")]
+
+
+def with_unsupported_techniques(research, checks):
+    for check in checks:
+        if check["field"] == "techniques":
+            check.update(result="unsupported", reason="no page names it")
+
+
+@pytest.mark.parametrize(("key", "change", "named"), [
+    ("style:bauhaus", without_background, [("historical_background", language) for language in ("zh", "ja", "en")]),
+    ("style:y2k_digicam", with_one_language, [("visual_traits", "ja")]),
+    ("style:bauhaus", without_condition_check, [("conditions", "en")]),
+    ("clay_animation", with_unsupported_techniques, [("techniques", None)]),
+])
+def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    [style] = [row["id"] for row in stored("selection") if row["key"] == key]
+    paths = [inputs / "records" / f"{name}.jsonl" for name in ("research", "checks")]
+    everything = [read_rows(path) for path in paths]
+    of_style = [[row for row in rows if row["id"] == style] for rows in everything]
+    change(*of_style)
+    for path, rows, changed in zip(paths, everything, of_style):
+        write_rows(path, *[row for row in rows if row["id"] != style], *changed)
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
+    assert found == [(style, *place) for place in named]
+    assert not out.exists()
+
+
+def test_unverified_named_author_is_named(cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
+    path = inputs / "records" / "checks.jsonl"
+    dropped, rows = (author, "visual_traits", "ja"), read_rows(path)
+    write_rows(path, *[row for row in rows if (row["id"], row["field"], row["language"]) != dropped])
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
+    assert found == [dropped]
+    assert not out.exists()
+
+
+def terms_without_a_name(result):
+    """Return (key, language) of each name that a checked term lacks in the Build `result`."""
+    entries = {entry["id"]: entry for entry in result.entries}
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    terms = [row["id"] for row in stored("records/required") if row["kind"] == "term"]
+    return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items() if not name]
+
+
+def test_checked_terms_have_three_names_and_verified_traits(built):
+    result, data = built
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    terms, records = {row["id"] for row in stored("records/required") if row["kind"] == "term"}, load(data).records
+
+    assert [key for key in CHECKED_TERMS if ids.get(key) not in terms] == []
+    assert terms_without_a_name(result) == []
+    for term in terms:
+        traits = {language: text["verified_by"] for language, text in records[term]["visual_traits"].items()}
+        assert traits == {"zh": "ai", "ja": "ai", "en": "ai"}, term
+
+
+def test_missing_japanese_name_of_a_checked_term_is_named(cache, tmp_path):
+    inputs, path = copied_inputs(tmp_path), tmp_path / "inputs" / "corrections.jsonl"
+    [term] = [row["id"] for row in stored("selection") if row["key"] == "sidelighting"]
+    rows = read_rows(path)
+    kept = [row for row in rows if (row["id"], row["language"]) != (term, "ja")]
+    assert len(kept) < len(rows)
+    write_rows(path, *kept)
+
+    assert terms_without_a_name(build(inputs, read_claims(inputs, cache), tmp_path / "data")) == [("sidelighting", "ja")]
+
+
+def test_word_without_a_source_finds_its_term_unconfirmed(built, capsys):
+    result, data = built
+    [term] = [row["id"] for row in stored("selection") if row["key"] == "three-point_lighting"]
+    [entry] = [entry for entry in result.entries if entry["id"] == term]
+
+    assert main(["search", "三點式打光"], root=data) == 0
+    assert capsys.readouterr().out.startswith(term)
+    confirmed = {value["value"]: value["confirmed_by"] for value in entry["synonyms"]["zh"]}
+    assert (confirmed["三點式打光"], confirmed["三點打光"]) == (None, "ai")
+
+
+def words(entry, language):
+    values = [entry["names"][language], *entry["synonyms"][language]]
+    return {value["value"] for value in values if value}
+
+
+def test_supported_synonym_finds_its_word(built, capsys):
+    code = main(["search", "藍調時刻"], root=built[1])
+
+    lines = capsys.readouterr().out.splitlines()
+    assert code == 0
+    assert [line.split("\t")[:2] for line in lines] == [["ek-006545", "藍色時刻"]]
+
+
+def test_refuted_synonym_is_gone(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+
+    for key, languages in REFUTED.items():
+        for language, refuted in languages.items():
+            assert not words(entries[ids[key]], language) & refuted, key
+
+
+def test_no_kept_synonym_contains_a_refuted_one(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    evidence = stored("records/synonym-evidence")
+    supported = {(row["id"], row["language"], row["value"]) for row in evidence if row["verdict"] == "supported"}
+    refuted = [row for row in evidence if row["verdict"] == "refuted"]
+
+    assert len(refuted) >= 5
+    for row in refuted:
+        entry_id, language = row["id"], row["language"]
+        containing = {word for word in words(entries[entry_id], language) if normalise(row["value"]) in normalise(word)}
+        assert {word for word in containing if (entry_id, language, word) not in supported} == set(), row["value"]
+
+
+def stylebook_decisions(kind):
+    """Return {key: decision} for the stylebook items of `kind`, after checking that none is missing."""
+    decisions = {row["key"]: row for row in stored("records/stylebook-decisions")}
+    keys = {row["key"] for row in stored("stylebook") if row["kind"] == kind}
+    assert keys and keys - decisions.keys() == set()
+    return {key: decisions[key] for key in keys}
+
+
+def test_kept_styles_have_families(built):
+    dataset = load(built[1])
+    ids = {row["id"] for row in stylebook_decisions("style").values() if "id" in row}
+    styles = {entry_id for entry_id in ids if dataset.entries[entry_id]["category"]["value"] == "style"}
+
+    assert len(styles) > 650
+    assert [entry_id for entry_id in styles if not dataset.records[entry_id]["families"]] == []
+
+
+def test_unknown_family_is_rejected(cache, tmp_path):
+    inputs = copied_inputs(tmp_path)
+    path = inputs / "records" / "stylebook-decisions.jsonl"
+    rows = read_rows(path)
+    [bauhaus] = [row for row in rows if row["key"] == "style:bauhaus"]
+    bauhaus["families"] = ["sculpture"]
+    write_rows(path, *rows)
+
+    with pytest.raises(BuildError, match="sculpture"):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+
+def test_every_stylebook_style_is_decided(built):
+    rows = stylebook_decisions("style").values()
+    ids = [row["id"] for row in rows if "id" in row]
+
+    assert len(ids) == len(set(ids)) == 809
+    assert set(ids) <= load(built[1]).entries.keys()
+
+
+def test_one_meaning_is_one_style_entry(built):
+    names = {}
+    for entry in built[0].entries:
+        if entry["category"]["value"] == "style" and entry["id"] > LAST_ID_BEFORE_RECORDS and entry["names"]["en"]:
+            names.setdefault(normalise(entry["names"]["en"]["value"]), []).append(entry["id"])
+    # Shown names only: two processes may share a synonym, as heat imaging and raised print do "thermography".
+    assert {name: ids for name, ids in names.items() if len(ids) > 1} == {}
+
+    guide = (INPUTS / "records" / "guide.md").read_text(encoding="utf-8")
+    paired = {f"style:{key}": entry_id for entry_id, key in re.findall(r"\| (ek-\d{6}) \| `(\w+)` \|", guide)}
+    decided = {key: row.get("id") for key, row in stylebook_decisions("style").items()}
+    assert len(paired) > 90
+    assert {key: (entry_id, decided[key]) for key, entry_id in paired.items() if decided[key] != entry_id} == {}
+
+
+def test_omitted_style_has_a_reason():
+    omitted = {key: row["omitted"] for key, row in stylebook_decisions("style").items() if "omitted" in row}
+
+    assert len(omitted) == 5
+    assert [key for key, reason in omitted.items() if not re.search("[\u4e00-\u9fff]", reason)] == []
+    assert not omitted.keys() & selected_keys()
+
+
+def test_every_author_has_a_field(built):
+    dataset, authors = load(built[1]), stylebook_decisions("author")
+    fields = {row["id"] for category in categories() if category["id"] == "author" for row in category["subcategories"]}
+    entries = [dataset.entries[row["id"]] for row in authors.values() if "id" in row]
+
+    assert {key for key, row in authors.items() if "omitted" in row} == {DUPLICATE_AUTHOR, *SEXUALISES_MINORS}
+    assert {entry["domain"] for entry in entries} == {AUTHOR_DOMAIN}
+    assert {entry["subcategory"]["value"] for entry in entries} == fields
+
+
+def test_biography_text_is_removed():
+    texts = {row["key"]: row["traits"] for row in stored("stylebook") if row["kind"] == "author"}
+
+    assert {key for key, text in texts.items() if text is None} == SEXUALISES_MINORS
+    assert [key for key, text in texts.items() for words in ABOUT_THE_PERSON if words in (text or "")] == []
+
+
+def test_named_movements_are_styles():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {places.get(key) for key in NAMED_MOVEMENTS} == {"style/movement"}
+
+
+def test_science_fiction_left_the_movements():
+    decisions = {row["key"]: row for row in stored("decisions")}
+
+    assert {decisions[key]["subcategory"] for key in FORMER_MOVEMENTS} == {"style/concept"}
+    assert not any("style/movement" in decisions[key]["secondary_categories"] for key in FORMER_MOVEMENTS)

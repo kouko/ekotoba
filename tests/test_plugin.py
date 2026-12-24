@@ -12,10 +12,12 @@ from pathlib import Path
 import pytest
 
 from ekotoba.cli import PLUGIN, main
+from ekotoba.dataset import load
 from test_sources import rows_in
 
 ROOT = PLUGIN.parent
 SKILL = PLUGIN / "skills" / "visual-vocabulary" / "SKILL.md"
+RECORDS_GUIDE = SKILL.parent / "references" / "styles-and-authors.md"
 SOURCES = json.loads((PLUGIN / "data" / "sources.json").read_text(encoding="utf-8"))
 
 
@@ -40,7 +42,7 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "show", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {"search", "show", "styles", "check", "sources"}
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN))) == PLUGIN / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
@@ -67,11 +69,69 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
     assert found["id"] in read_as_the_skill_says(text)
 
 
-def test_files_named_by_the_skill_exist():
-    named = set(re.findall(r"`(data/[\w./-]+)`", SKILL.read_text(encoding="utf-8")))
+def test_pattern_for_a_middle_dot_finds_the_name_without_scripts():
+    pattern = re.search(r"like `(\S+\.\S+)`", SKILL.read_text(encoding="utf-8")).group(1)
+    authors = (PLUGIN / "data" / "visual-authors" / "author.jsonl").read_text(encoding="utf-8").splitlines()
 
+    assert ["Lotte Reiniger"] == [json.loads(line)["names"]["en"]["value"] for line in authors if re.search(pattern, line)]
+
+
+def test_files_named_by_the_skill_exist():
+    texts = [path.read_text(encoding="utf-8") for path in (SKILL, RECORDS_GUIDE)]
+    named = set(re.findall(r"`(data/[\w./-]+)`", "\n".join(texts)))
+
+    assert f"({RECORDS_GUIDE.relative_to(SKILL.parent)})" in texts[0]
     assert {"data/catalogue.json", "data/excluded.jsonl", "data/held.jsonl"} <= named
+    assert {f"data/records/{name}.jsonl" for name in ("styles", "terms", "authors")} <= named
     assert [path for path in sorted(named) if not (PLUGIN / path).exists()] == []
+
+
+# Acceptance 1 and 9 of the expansion
+
+
+@pytest.mark.parametrize("family", ["photography", "3d-games"])
+def test_pattern_for_a_family_finds_its_verified_styles_without_scripts(capsys, tmp_path, family):
+    main(["styles", family, "--json"], local_wiki=tmp_path / "absent.jsonl")
+    listed = {style["id"] for style in json.loads(capsys.readouterr().out)["results"]}
+    [pattern] = re.findall(r"```regex\n(.*)\n```", RECORDS_GUIDE.read_text(encoding="utf-8"))
+    lines = (PLUGIN / "data" / "records" / "styles.jsonl").read_text(encoding="utf-8").splitlines()
+
+    assert listed
+    assert {json.loads(line)["id"] for line in lines if re.search(pattern.replace("FAMILY", family), line)} == listed
+
+
+def test_author_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_path):
+    [domain] = set(re.findall(r"Search with `--domain ([\w-]+)`", SKILL.read_text(encoding="utf-8")))
+
+    def search(*options):
+        assert main(["search", "新海誠", *options, "--json"], local_wiki=tmp_path / "absent.jsonl") == 0
+        return json.loads(capsys.readouterr().out)
+
+    [author] = search("--domain", domain)["results"]
+    assert (author["names"]["ja"], author["verified_by"]) == ("新海誠", "ai")
+    assert (search()["results"], search()["author_total"]) == ([], 1)
+    assert author["id"] in read_as_the_skill_says("新海誠")
+
+
+def test_readme_counts_are_those_of_the_dataset():
+    dataset = load(PLUGIN / "data")
+    records = {kind: rows_in(PLUGIN / "data" / "records" / f"{kind}.jsonl") for kind in ("styles", "terms", "authors")}
+    words, authors = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-authors"))
+    common = sum(record["common"] for record in records["styles"])
+    verified = {
+        kind: sum(record["visual_traits"]["zh"] is not None and all(
+            text and text["verified_by"] for text in record["visual_traits"].values()
+        ) for record in rows)
+        for kind, rows in records.items()
+    }
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert verified["styles"] == common
+    for text in (
+        f"共 {words:,} 筆詞彙", f"共 {authors:,} 位作者", f"{len(records['styles'])} 筆畫風紀錄",
+        f"其中 {common} 種常用畫風", f"{verified['terms']} 個構圖、打光", f"{verified['authors']} 位作者已查證",
+    ):
+        assert text in readme, text
 
 
 # Acceptance 12

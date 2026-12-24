@@ -48,7 +48,8 @@ style-terms.jsonl     optional: {"key"} and, if the term has an anime tag,
                   names from claims and corrections
 
 categories.json may give a subcategory its own "holds", and a main category
-"serves": {skill: use}.
+"serves": {skill: use}. The id of a main category occurs in one domain only, so
+the category of a verdict also says in which domain the entry is.
 
 Rows of exclusions.jsonl, and rejected or review rows of selection.jsonl, also
 have "origin": "rule" or "ai". What a rule decided is decided again on every run.
@@ -72,7 +73,6 @@ from pipeline.sources import COUNT_SOURCE, META, locked, read_claims, read_regis
 THRESHOLD = 1000
 MEDIUM_ENDINGS = ("(medium)", " media")
 CORE_SIZE = 300
-DOMAIN = "visual-basics"
 OWN_SOURCE = "ekotoba"
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
 
@@ -159,7 +159,7 @@ def _record(inputs, cache, verdicts, partial, choose_core):
     exclusions, held = _blocked_rows(candidates, outcomes, stored)
     _write_all(inputs, {
         "selection.jsonl": _selection_rows(outcomes, ids, core, stored),
-        "decisions.jsonl": [_decision(selected[key]) for key in sorted(selected)],
+        "decisions.jsonl": [_decision(selected[key], places) for key in sorted(selected)],
         "exclusions.jsonl": exclusions,
         "held.jsonl": held,
     })
@@ -281,13 +281,14 @@ def _parts(candidate):
 
 
 def _places(inputs):
-    """Return {main category id: its subcategory ids}."""
+    """Return {main category id: (its domain id, its subcategory ids)}."""
     content = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
-    [domain] = [domain for domain in content["domains"] if domain["id"] == DOMAIN]
-    return {
-        category["id"]: {subcategory["id"] for subcategory in category["subcategories"]}
-        for category in domain["categories"]
-    }
+    places = {}
+    for domain in content["domains"]:
+        for category in domain["categories"]:
+            _check(category["id"] not in places, f"the category {category['id']!r} is in two domains")
+            places[category["id"]] = domain["id"], {subcategory["id"] for subcategory in category["subcategories"]}
+    return places
 
 
 def _check_verdicts(verdicts, candidates):
@@ -316,9 +317,11 @@ def _check_verdicts(verdicts, candidates):
 def _check_place(outcome, places):
     key, category, subcategory = outcome["key"], outcome["category"], outcome["subcategory"]
     _check(category in places, f"{key} has the unknown category {category!r}")
-    _check(subcategory in places[category], f"{key}: {category!r} has no subcategory {subcategory!r}")
+    domain, subcategories = places[category]
+    _check(subcategory in subcategories, f"{key}: {category!r} has no subcategory {subcategory!r}")
+    in_domain = {name: inside for name, (home, inside) in places.items() if home == domain}
     secondary = outcome.get("secondary_categories", [])
-    unknown = set(secondary) - places.keys() - set().union(*places.values())
+    unknown = set(secondary) - in_domain.keys() - set().union(*in_domain.values())
     _check(not unknown, f"{key} has the unknown secondary category {', '.join(sorted(unknown))}")
     _check(len({category, subcategory, *secondary}) == len(secondary) + 2, f"{key} names a category twice")
     _check(len(secondary) <= 2 or outcome.get("exception_reason"), f"{key} has over two secondary categories, no reason")
@@ -444,10 +447,11 @@ def _selection_rows(outcomes, ids, core, stored):
     return rows
 
 
-def _decision(outcome):
+def _decision(outcome, places):
+    domain, _ = places[outcome["category"]]
     row = {
         "key": outcome["key"],
-        "domain": DOMAIN,
+        "domain": domain,
         "category": outcome["category"],
         "subcategory": outcome["subcategory"],
         "secondary_categories": sorted(outcome.get("secondary_categories", [])),

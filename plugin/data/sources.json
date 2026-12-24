@@ -13,6 +13,13 @@
     "url": "https://github.com/boorutan/booru-japanese-tag",
     "version": "cec5f7eefbe5c3addd8fb9338d11435518ae8ccf"
   },
+  "comfyui-stylebook": {
+    "derived_from": [],
+    "licence": "MIT",
+    "name": "comfyui-stylebook",
+    "url": "https://github.com/EnragedAntelope/comfyui-stylebook",
+    "version": "d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8"
+  },
   "danbooru-wiki": {
     "derived_from": [],
     "licence": "no reuse licence stated; local use only",
@@ -24,6 +31,13 @@
     "derived_from": [],
     "licence": null,
     "name": "ekotoba",
+    "url": null,
+    "version": "1"
+  },
+  "ekotoba-research": {
+    "derived_from": [],
+    "licence": null,
+    "name": "ekotoba-research",
     "url": null,
     "version": "1"
   },

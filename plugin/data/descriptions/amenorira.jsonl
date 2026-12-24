@@ -842,7 +842,7 @@
 {"id": "ek-000853", "language": "zh", "value": "單手插進一個口袋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单手插进一个口袋"}
 {"id": "ek-000854", "language": "zh", "value": "手插進自己的頭髮裡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手插进自己的头发里"}
 {"id": "ek-000855", "language": "zh", "value": "顏色為綠色的襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为绿色的衬衫"}
-{"id": "ek-000856", "language": "zh", "value": "光源在主體背後、邊緣發亮的逆光", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "光源在主体背后、边缘发亮的逆光"}
+{"id": "ek-000856", "language": "zh", "value": "光源在主體背後、邊緣發亮的逆光", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "光源在主体背后、边缘发亮的逆光"}
 {"id": "ek-000857", "language": "zh", "value": "用來束髮的白色髮箍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用来束发的白色发箍"}
 {"id": "ek-000858", "language": "zh", "value": "站立時雙腿分開的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "站立时双腿分开的姿势"}
 {"id": "ek-000859", "language": "zh", "value": "棕色裙子，含短裙與半身裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "棕色裙子，含短裙与半身裙"}
@@ -1144,7 +1144,7 @@
 {"id": "ek-001160", "language": "zh", "value": "藍色的連體緊身衣，腿部裸露", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝色的连体紧身衣，腿部裸露"}
 {"id": "ek-001161", "language": "zh", "value": "貼頭保暖的針織毛線帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "贴头保暖的针织毛线帽"}
 {"id": "ek-001162", "language": "zh", "value": "夾克披在肩上而不穿袖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "夹克披在肩上而不穿袖"}
-{"id": "ek-001163", "language": "zh", "value": "以等身抱枕圖案形式投稿的插畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以等身抱枕图案形式投稿的插画"}
+{"id": "ek-001163", "language": "zh", "value": "以等身抱枕圖案形式投稿的插畫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以等身抱枕图案形式投稿的插画"}
 {"id": "ek-001164", "language": "zh", "value": "以人類角色為造型的人偶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以人类角色为造型的人偶"}
 {"id": "ek-001165", "language": "zh", "value": "佩戴在頭、臉或頸部的布或布條", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "佩戴在头、脸或颈部的布或布条"}
 {"id": "ek-001166", "language": "zh", "value": "繞頭頂編成像髮箍或王冠的辮子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "绕头顶编成像发箍或王冠的辫子"}
@@ -2592,7 +2592,7 @@
 {"id": "ek-002635", "language": "zh", "value": "用來鎖住門或容器的鎖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用来锁住门或容器的锁"}
 {"id": "ek-002636", "language": "zh", "value": "橙色的領結，繫於襯衫領口", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "橙色的领结，系于衬衫领口"}
 {"id": "ek-002637", "language": "zh", "value": "用彩色鉛筆繪製的作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用彩色铅笔绘制的作品"}
-{"id": "ek-002638", "language": "zh", "value": "作品投入製作前傳達角色或作品設計、構想的美術圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "作品投入制作前传达角色或作品设计、构想的美术图"}
+{"id": "ek-002638", "language": "zh", "value": "作品投入製作前傳達角色或作品設計、構想的美術圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "作品投入制作前传达角色或作品设计、构想的美术图"}
 {"id": "ek-002639", "language": "zh", "value": "彈幕射擊遊戲中鋪滿屏幕的密集彈幕", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "弹幕射击游戏中铺满屏幕的密集弹幕"}
 {"id": "ek-002640", "language": "zh", "value": "腰線偏高的高腰短褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "腰线偏高的高腰短裤"}
 {"id": "ek-002641", "language": "zh", "value": "兩人手臂互相勾住的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两人手臂互相勾住的姿势"}
@@ -2604,7 +2604,7 @@
 {"id": "ek-002647", "language": "zh", "value": "把膝蓋收攏貼近胸口的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把膝盖收拢贴近胸口的姿势"}
 {"id": "ek-002648", "language": "zh", "value": "顏色為灰色的光環", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的光环"}
 {"id": "ek-002649", "language": "zh", "value": "商務人員常穿的上下同色西服套裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "商务人员常穿的上下同色西服套装"}
-{"id": "ek-002650", "language": "zh", "value": "光源從畫面側面照來的打光", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "光源从画面侧面照来的打光"}
+{"id": "ek-002650", "language": "zh", "value": "光源從畫面側面照來的打光", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "光源从画面侧面照来的打光"}
 {"id": "ek-002651", "language": "zh", "value": "靴口帶毛皮鑲邊的靴子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "靴口带毛皮镶边的靴子"}
 {"id": "ek-002652", "language": "zh", "value": "夾在腳趾間的Y形帶人字拖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "夹在脚趾间的Y形带人字拖"}
 {"id": "ek-002653", "language": "zh", "value": "呈紅色的繩子，可作束縛或裝飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "呈红色的绳子，可作束缚或装饰"}
@@ -4080,7 +4080,7 @@
 {"id": "ek-004149", "language": "zh", "value": "印有草莓圖案的衣物或物品", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "印有草莓图案的衣物或物品"}
 {"id": "ek-004150", "language": "zh", "value": "物體或身體部位夾在大腿之間", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "物体或身体部位夹在大腿之间"}
 {"id": "ek-004151", "language": "zh", "value": "粉綠白三色的糰子串，又稱花見糰子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "粉绿白三色的团子串，又称花见团子"}
-{"id": "ek-004152", "language": "zh", "value": "通過左右翻轉、旋轉等方式形成對稱的畫面構圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "通过左右翻转、旋转等方式形成对称的画面构图"}
+{"id": "ek-004152", "language": "zh", "value": "通過左右翻轉、旋轉等方式形成對稱的畫面構圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "通过左右翻转、旋转等方式形成对称的画面构图"}
 {"id": "ek-004153", "language": "zh", "value": "橙子的切片，包括切開的一片或果皮內的瓣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "橙子的切片，包括切开的一片或果皮内的瓣"}
 {"id": "ek-004154", "language": "zh", "value": "水色（藍綠色）的夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "水色（蓝绿色）的夹克"}
 {"id": "ek-004155", "language": "zh", "value": "生成並操控電流的能力", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "生成并操控电流的能力"}
@@ -5399,7 +5399,7 @@
 {"id": "ek-005508", "language": "zh", "value": "可由單人操作的輕機槍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "可由单人操作的轻机枪"}
 {"id": "ek-005509", "language": "zh", "value": "豎吹的木管樂器豎笛，學校常見塑料製高音豎笛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "竖吹的木管乐器竖笛，学校常见塑料制高音竖笛"}
 {"id": "ek-005510", "language": "zh", "value": "神情堅定、意志堅決", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "神情坚定、意志坚决"}
-{"id": "ek-005511", "language": "zh", "value": "懸浮在空中呈現的立體影像", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "悬浮在空中呈现的立体影像"}
+{"id": "ek-005511", "language": "zh", "value": "懸浮在空中呈現的立體影像", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "悬浮在空中呈现的立体影像"}
 {"id": "ek-005512", "language": "zh", "value": "單獨佩戴的紫色項圈，不屬於襯衫領子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单独佩戴的紫色项圈，不属于衬衫领子"}
 {"id": "ek-005513", "language": "zh", "value": "生活在寒帶和山地的馴鹿", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "生活在寒带和山地的驯鹿"}
 {"id": "ek-005514", "language": "zh", "value": "由兩個三角形交疊成的六角星，猶太教象徵", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由两个三角形交叠成的六角星，犹太教象征"}
@@ -5986,7 +5986,7 @@
 {"id": "ek-006114", "language": "zh", "value": "公共廁所中隔出單個馬桶的小隔間", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "公共厕所中隔出单个马桶的小隔间"}
 {"id": "ek-006115", "language": "zh", "value": "吸滿水的毛巾，裹在身上時常呈半透明", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "吸满水的毛巾，裹在身上时常呈半透明"}
 {"id": "ek-006116", "language": "zh", "value": "呈綠色、前襟開扣的開衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "呈绿色、前襟开扣的开衫"}
-{"id": "ek-006117", "language": "zh", "value": "畫面中刻意留白、沒有物體的區域", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "画面中刻意留白、没有物体的区域"}
+{"id": "ek-006117", "language": "zh", "value": "畫面中刻意留白、沒有物體的區域", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画面中刻意留白、没有物体的区域"}
 {"id": "ek-006118", "language": "zh", "value": "地面出現裂縫的場景", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "地面出现裂缝的场景"}
 {"id": "ek-006119", "language": "zh", "value": "帶圓點圖案的絲帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带圆点图案的丝带"}
 {"id": "ek-006120", "language": "zh", "value": "3月14日情人節收到禮物後回禮的白色情人節", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "3月14日情人节收到礼物后回礼的白色情人节"}
@@ -6349,7 +6349,7 @@
 {"id": "ek-006485", "language": "zh", "value": "畫在牆壁或天花板等永久表面上的大型繪畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画在墙壁或天花板等永久表面上的大型绘画"}
 {"id": "ek-006486", "language": "zh", "value": "光線穿透半透明物體內部散射的效果", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "光线穿透半透明物体内部散射的效果"}
 {"id": "ek-006487", "language": "zh", "value": "用字符與符號拼成圖像的ASCII藝術", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用字符与符号拼成图像的ASCII艺术"}
-{"id": "ek-006488", "language": "zh", "value": "以藍圖風格繪製的圖像，常見機體或載具的多角度視圖或機械細節", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以蓝图风格绘制的图像，常见机体或载具的多角度视图或机械细节"}
+{"id": "ek-006488", "language": "zh", "value": "以藍圖風格繪製的圖像，常見機體或載具的多角度視圖或機械細節", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以蓝图风格绘制的图像，常见机体或载具的多角度视图或机械细节"}
 {"id": "ek-006489", "language": "zh", "value": "日出後或日落前色調偏暖的時段", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日出后或日落前色调偏暖的时段"}
 {"id": "ek-006490", "language": "zh", "value": "用樂高積木拼出的作品或像素畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用乐高积木拼出的作品或像素画"}
 {"id": "ek-006491", "language": "zh", "value": "用水粉顏料繪製的作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用水粉颜料绘制的作品"}
@@ -6392,7 +6392,7 @@
 {"id": "ek-006532", "language": "zh", "value": "中國傳統的剪紙藝術", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "中国传统的剪纸艺术"}
 {"id": "ek-006533", "language": "zh", "value": "做成明信片樣式的圖片", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "做成明信片样式的图片"}
 {"id": "ek-006535", "language": "zh", "value": "由點線曲線等幾何形狀直接生成的矢量圖形", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "由点线曲线等几何形状直接生成的矢量图形"}
-{"id": "ek-006536", "language": "zh", "value": "把部分區域壓成純黑以突出受光部位的強烈明暗對比畫法", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把部分区域压成纯黑以突出受光部位的强烈明暗对比画法"}
+{"id": "ek-006536", "language": "zh", "value": "把部分區域壓成純黑以突出受光部位的強烈明暗對比畫法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "把部分区域压成纯黑以突出受光部位的强烈明暗对比画法"}
 {"id": "ek-006557", "language": "zh", "value": "以冷暖對比為主、色彩強烈對照的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以冷暖对比为主、色彩强烈对照的画面"}
 {"id": "ek-006619", "language": "zh", "value": "以過去人們想像的未來為主題的復古未來主義", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以过去人们想象的未来为主题的复古未来主义"}
 {"id": "ek-006633", "language": "zh", "value": "強調可持續、環保與樂觀未來的科幻流派", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "强调可持续、环保与乐观未来的科幻流派"}
@@ -7241,3 +7241,7 @@
 {"id": "ek-007514", "language": "zh", "value": "附在乳頭穿孔飾品上的鏈子，常連接兩側", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "附在乳头穿孔饰品上的链子，常连接两侧"}
 {"id": "ek-007516", "language": "zh", "value": "雙方均不用手或手臂觸碰乳房的乳交", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双方均不用手或手臂触碰乳房的乳交"}
 {"id": "ek-007517", "language": "zh", "value": "女性在上，對方雙腿折向胸前或抬起張開的體位", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "女性在上，对方双腿折向胸前或抬起张开的体位"}
+{"id": "ek-007526", "language": "zh", "value": "大小一致、等距排列的本戴網點", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "大小一致、等距排列的本戴网点"}
+{"id": "ek-007527", "language": "zh", "value": "用拖影般的形變表現高速運動的動畫技法", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用拖影般的形变表现高速运动的动画技法"}
+{"id": "ek-007528", "language": "zh", "value": "遊戲中使用的像素風圖素素材", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "游戏中使用的像素风图素素材"}
+{"id": "ek-009569", "language": "zh", "value": "光源從被攝對象下方照來，常營造恐怖氣氛", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "光源从被摄对象下方照来，常营造恐怖气氛"}

@@ -11,7 +11,7 @@ import pytest
 
 from ekotoba.cli import main
 from test_cli_entry import run  # noqa: F401 (a fixture)
-from test_dataset import FACE, FIXTURE, dataset, update_checksum  # noqa: F401 (dataset is a fixture)
+from test_dataset import AUTHORS, FACE, FIXTURE, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
 PLUGIN = Path(__file__).parent.parent / "plugin"
 
@@ -65,13 +65,33 @@ def test_search_three_languages(search, query):
     assert search(query) == (0, JITOME_LINE)
 
 
+@pytest.mark.parametrize("dot", "·・･．‧•˙∙")
+def test_name_is_found_with_any_middle_dot_and_shown_as_stored(search, dataset, dot):
+    stored = {f"ek-{number:06}": f"安娜{mark}範例" for number, mark in enumerate("·・．‧•˙", 10)}
+    for entry_id, name in stored.items():
+        add_entry(dataset, int(entry_id[3:]), name)
+
+    found = json.loads(search(f"安娜{dot}範例", "--json", root=dataset)[1])["results"]
+
+    assert {result["id"]: result["matched_text"] for result in found} == stored
+
+
+def test_dot_that_joins_no_two_words_stays_what_it_is(search, dataset):
+    add_entry(dataset, 10, None, en="V.R. sample", tag="._.")
+    add_entry(dataset, 11, None, en="V·R sample", tag="•_•")
+
+    for query, entry_id in [("v.r", "ek-000010"), ("v・r", "ek-000011"), ("._.", "ek-000010"), ("•_•", "ek-000011")]:
+        assert ids(search(query, root=dataset)[1])[0] == entry_id, query
+
+
 def test_json_reports_the_stored_text_that_matched(search):
     code, output = search("轻蔑的眼神", "--json")
 
     assert code == 0
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "total": 1,
+        "author_total": 0,
         "results": [
             {
                 "id": "ek-000001",
@@ -79,6 +99,8 @@ def test_json_reports_the_stored_text_that_matched(search):
                 "anime_tag": "jitome",
                 "usage_count": 20000,
                 "confirmed": False,
+                "has_record": False,
+                "verified_by": None,
                 "matched_field": "synonyms.zh",
                 "matched_text": "輕蔑的眼神",
             }
@@ -92,6 +114,14 @@ def test_json_reports_the_stored_text_that_matched(search):
         ("鄙视眼", "names.zh", "鄙視眼"),
         ("怀疑", "descriptions.zh", "半閉著眼、帶有不屑或懷疑的眼神。"),
         ("scornful eyes", "tag_aliases", "scornful_eyes"),
+        ("眼窩", "visual_traits.zh", "頭頂與肩膀明亮，眼窩落在陰影裡。"),
+        ("目元", "visual_traits.ja", "頭頂と肩が明るく、目元に影が落ちる。"),
+        ("shadowed eye", "visual_traits.en", "Bright hair and shoulders, shadowed eye sockets."),
+        ("가상 필름 카메라", "original_name", "가상 필름 카메라"),
+        ("緊貼鏡頭", "historical_background.zh", "閃光燈緊貼鏡頭且只照亮近處，所以前景過亮。"),
+        ("発光部", "historical_background.ja", "発光部がレンズに近く手前しか照らさないため、手前が明るく飛ぶ。"),
+        ("beside the lens", "historical_background.en",
+         "The flash sits beside the lens and lights only what is near, so the foreground is too bright."),
     ],
 )
 def test_matched_field_names_where_the_text_is_stored(search, query, field, text):
@@ -129,6 +159,67 @@ def test_domain_filters_results(search):
     assert search("微笑", "--domain", "storyboard")[0] == 1
 
 
+# Acceptance 9 of the styles change
+
+SHINKAI = "ek-000105\t新海誠\t新海誠\t無動漫標籤\t無使用次數\t已查證\n"
+AUTHOR_LEFT = "另有 1 位作者相符；加上 --domain visual-authors 可查看\n"
+
+
+def test_author_found_in_the_author_domain(search):
+    for query in ("新海誠", "新海诚", "makoto shinkai", "天空"):
+        assert search(query, "--domain", "visual-authors") == (0, SHINKAI)
+
+    report = json.loads(search("新海誠", "--domain", "visual-authors", "--json")[1])
+    [author] = report["results"]
+    assert report["author_total"] == 0
+    assert (author["has_record"], author["verified_by"], author["confirmed"]) == (True, "ai", False)
+
+
+def test_general_search_counts_authors_and_lists_none(search, dataset):
+    assert search("新海誠") == (0, AUTHOR_LEFT)
+    code, output = search("新海誠", "--json")
+    assert (code, json.loads(output)) == (0, {"schema_version": 2, "total": 0, "author_total": 1, "results": []})
+
+    add_entry(dataset, 10, "天空", confirmed_by="ai")
+    sky = "ek-000010\t天空\t（無資料）\t無動漫標籤\t無使用次數\t已確認\n"
+    assert search("天空", root=dataset) == (0, sky + AUTHOR_LEFT)
+    assert search("天空", "--domain", "visual-basics", root=dataset) == (0, sky)
+
+
+def test_trait_text_is_searched_at_the_level_of_descriptions(search, dataset):
+    add_entry(dataset, 10, "甲", description="眼窩", count=5)
+    add_entry(dataset, 11, "乙", description="眼窩")
+    add_entry(dataset, 200, "大眼窩")
+
+    code, output = search("眼窩", root=dataset)
+
+    assert ids(output) == ["ek-000200", "ek-000010", "ek-000011", "ek-000104"]
+    assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無動漫標籤\t無使用次數\t已查證"
+
+
+def test_original_name_is_searched_like_a_synonym_and_background_like_descriptions(search, dataset):
+    add_entry(dataset, 10, "가상 필름 카메라")
+    add_entry(dataset, 11, "乙", synonyms=["가상 필름 카메라"])
+    add_entry(dataset, 12, "大緊貼鏡頭")
+    add_entry(dataset, 200, "대형 가상 필름 카메라")
+    add_entry(dataset, 201, "丙", description="緊貼鏡頭")
+
+    names = search("가상 필름 카메라", root=dataset)[1]
+    assert ids(names) == ["ek-000010", "ek-000011", "ek-000101", "ek-000200"]
+    assert ids(search("緊貼鏡頭", root=dataset)[1]) == ["ek-000012", "ek-000101", "ek-000201"]
+
+
+def test_original_name_of_an_author_follows_the_rules_on_domains(search, dataset):
+    name = {
+        "value": "가상 감독", "source": "ekotoba", "origin": "manual", "verified_by": "user", "references": [],
+        "origin_language_note": None, "language": "ko",
+    }
+    edit_record(dataset, AUTHORS, "ek-000105", ["original_name"], name)
+
+    assert search("가상 감독", root=dataset) == (0, AUTHOR_LEFT)
+    assert search("가상 감독", "--domain", "visual-authors", root=dataset) == (0, SHINKAI)
+
+
 def test_unknown_domain_exit_2(search):
     code, output = search("微笑", "--domain", "manga")
     assert code == 2
@@ -138,10 +229,10 @@ def test_unknown_domain_exit_2(search):
     code, output = search("微笑", "--domain", "manga", "--json")
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "unknown_domain",
         "message": output_message(output),
-        "domains": ["visual-basics", "storyboard"],
+        "domains": ["visual-basics", "storyboard", "visual-authors"],
     }
 
 
@@ -235,25 +326,25 @@ def test_no_match(search, query):
 
     code, output = search(query, "--json")
     assert code == 1
-    assert json.loads(output) == {"schema_version": 1, "total": 0, "results": []}
+    assert json.loads(output) == {"schema_version": 2, "total": 0, "author_total": 0, "results": []}
 
 
 @pytest.mark.parametrize(
     "argv",
     [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
      ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
-     ["check", "jitome", "--all"], ["sources", "extra"], ["sources", "-_-"],
+     ["check", "jitome", "--all"], ["sources", "extra"], ["styles", " "], ["sources", "-_-"],
      ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
 def test_incomplete_command(capsys, tmp_path, argv):
     # The dataset is missing, so reading it would give another message.
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
-    assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "sources", "check"))
+    assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out
-    assert json.loads(output) == {"schema_version": 1, "error": "usage", "message": output_message(output)}
+    assert json.loads(output) == {"schema_version": 2, "error": "usage", "message": output_message(output)}
 
 
 def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
@@ -275,7 +366,7 @@ def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
     code, output = search("眼", "--json", root=dataset)
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "dataset_unusable",
         "message": output_message(output),
         "file": FACE,
@@ -297,7 +388,7 @@ def test_damaged_local_wiki_names_the_fetch_command(search, dataset, tmp_path):
     code, output = search("眼", "--json", root=dataset, local_wiki=wiki)
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "dataset_unusable",
         "message": output_message(output),
         "file": str(wiki),

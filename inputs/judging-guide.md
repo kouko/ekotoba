@@ -120,7 +120,7 @@ subcategory. If it is only open whose body is meant, one's own or another's, ste
 4 names the place.
 
 A theme that covers people, clothes and places at once, with none in front, goes
-to `style/movement` if it is a genre or an aesthetic, such as `cyberpunk` or
+to `style/concept` if it is a genre or an aesthetic, such as `cyberpunk` or
 `fantasy`. Else it is `分類不明`.
 
 ## Step 4: the place
@@ -169,6 +169,13 @@ Words that combine two parts:
   `clothing/wearing-state`. The row for an object worn or carried is for words
   that add to an object how or where it is worn or carried.
 - Words that are written in the picture go to `symbols/speech-text`.
+- A style named in art history goes to `style/movement`, the style of a time to
+  `style/period`. A recognisable overall look that is neither goes to
+  `style/look`. A theme, genre, idea or feeling that can be shown in clearly
+  different looks goes to `style/concept`.
+- A technique that shows only when the picture moves, such as a jump cut, goes to
+  `style/motion`. A making process visible in one still picture, such as stop
+  motion, goes to `style/medium`.
 
 **Underwear, bare skin and adult content.** The first table goes before the
 second, and both go before the table above. A row says where the principle

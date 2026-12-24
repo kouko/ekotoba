@@ -8,7 +8,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.build import BuildError, build
 from test_build import CLAIMS, claim, contents, inputs, out, value  # noqa: F401 (inputs and out are fixtures)
-from test_sources import edit_rows
+from test_sources import edit_rows, rows_in, write
 
 # sha256 of the UTF-8 text ["鄙視眼", "鄙视眼"], made with shasum
 JITOME_ZH_HASH = "b5f17f459714c4f86003dae7990c478367c0331efefa0f24a5f613e0246cdb46"
@@ -140,6 +140,70 @@ def test_unconfirmed_core_blocks_publish_but_is_reviewable(inputs, out):
     assert result.entries[1]["descriptions"]["en"]["value"] == "A painting technique."
     assert contents(out) == before
     assert list(out.parent.iterdir()) == [out]
+
+
+@pytest.mark.parametrize(
+    ("entry_id", "common", "core"),
+    [("ek-007517", False, True), ("ek-007518", False, False), ("ek-007518", True, True)],
+    ids=["held-before-records", "new", "new-and-common"],
+)
+def test_new_style_is_core_only_as_a_common_style(inputs, out, entry_id, common, core):
+    """The core flag of a new entry does not count either. An older one stays core wherever it is in the category."""
+    edit_rows(inputs / "selection.jsonl", "key", "wet-on-wet", id=entry_id)
+    (inputs / "confirmations.jsonl").write_text("", encoding="utf-8")
+    if common:
+        (inputs / "records").mkdir()
+        add_rows(inputs, "records/required.jsonl", {"id": entry_id, "kind": "style"})
+
+    result = build(inputs, CLAIMS, out)
+
+    assert (entry_id in result.core) == core
+    assert bool(result.unconfirmed_core) == core
+
+
+def test_unsettled_synonym_is_kept_unconfirmed(inputs, out):
+    make_jitome_core(inputs)
+    confirm_jitome(inputs)
+    add_rows(
+        inputs, "corrections.jsonl",
+        correction("synonyms", "en", by="ai", add="glower"), correction("synonyms", "en", by="ai", add="scowl"),
+    )
+    (inputs / "records").mkdir()
+    evidence = {"id": "ek-000001", "references": []}
+    add_rows(
+        inputs, "records/synonym-evidence.jsonl",
+        {**evidence, "language": "en", "value": "Glower", "verdict": "unsettled"},
+        {**evidence, "language": "zh", "value": "三白眼", "verdict": "unsettled"},
+    )
+
+    # The other synonym still blocks.
+    unconfirmed = [{"id": "ek-000001", "field": "synonyms", "language": "en"}]
+    assert build(inputs, CLAIMS, out).unconfirmed_core == unconfirmed
+
+    rows = [row for row in rows_in(inputs / "corrections.jsonl") if row["add"] != "scowl"]
+    write(inputs / "corrections.jsonl", *rows)
+    assert build(inputs, CLAIMS, out).unconfirmed_core == []
+    synonyms = load(out).entries["ek-000001"]["synonyms"]
+    assert synonyms["en"] == [value("glower", "ekotoba", "ai")]
+    # An older confirmation by the AI does not settle it.
+    assert [item["confirmed_by"] for item in synonyms["zh"]] == ["ai", None]
+
+
+def test_supported_verdict_confirms_that_name_outside_the_core(inputs, out):
+    (inputs / "records").mkdir()
+    page = {"title": "Invented page", "url": "https://example.org/a", "language": "zh", "retrieved": "2026-12-24"}
+    evidence = {"id": "ek-000001", "language": "zh", "references": [page]}
+    add_rows(
+        inputs, "records/synonym-evidence.jsonl",
+        {**evidence, "value": "鄙視眼", "verdict": "supported"}, {**evidence, "value": "三白眼", "verdict": "refuted"},
+    )
+
+    build(inputs, CLAIMS, out)
+
+    entry = load(out).entries["ek-000001"]
+    assert entry["names"]["zh"]["confirmed_by"] == "ai"
+    others = [entry["names"]["ja"], *entry["synonyms"]["zh"], entry["category"], entry["anime_tag"]]
+    assert len(others) > 3 and {item["confirmed_by"] for item in others} == {None}
 
 
 def test_changed_value_becomes_unconfirmed(inputs, out):

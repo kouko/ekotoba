@@ -14,6 +14,9 @@ FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
 FACE = "visual-basics/face.jsonl"
 STYLE = "visual-basics/style.jsonl"
 WIKIPEDIA = "descriptions/wikipedia.jsonl"
+STYLES = "records/styles.jsonl"
+TERMS = "records/terms.jsonl"
+AUTHORS = "records/authors.jsonl"
 
 
 @pytest.fixture
@@ -34,6 +37,18 @@ def replace_once(root, file, old, new):
     path.write_text(text.replace(old, new), encoding="utf-8")
     if file != "manifest.json":
         update_checksum(root, file)
+
+
+def edit_record(root, file, entry_id, path, content):
+    """Set the field at `path`, a list of keys, in the record of `entry_id`."""
+    rows = [json.loads(line) for line in (root / file).read_text(encoding="utf-8").splitlines()]
+    target = next(row for row in rows if row["id"] == entry_id)
+    for key in path[:-1]:
+        target = target[key]
+    assert target[path[-1]] != content
+    target[path[-1]] = content
+    (root / file).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    update_checksum(root, file)
 
 
 def test_load_entry_without_tag():
@@ -65,7 +80,7 @@ def test_load_with_network_blocked(monkeypatch):
 
     data = load(FIXTURE)
 
-    assert list(data.entries) == [f"ek-00000{n}" for n in range(1, 7)]
+    assert sorted(data.entries) == [*(f"ek-00000{n}" for n in range(1, 7)), *(f"ek-00010{n}" for n in range(1, 6))]
     assert data.entries["ek-000001"]["names"]["ja"]["value"] == "ジト目"
     assert data.entries["ek-000001"]["names"]["zh"]["original"] == "鄙视眼"
     assert data.entries["ek-000003"]["descriptions"]["en"] == {
@@ -77,8 +92,9 @@ def test_load_with_network_blocked(monkeypatch):
         "revision": 1000000001,
     }
     assert data.domain_entries == {
-        "visual-basics": {f"ek-00000{n}" for n in range(1, 7)},
+        "visual-basics": {*(f"ek-00000{n}" for n in range(1, 7)), *(f"ek-00010{n}" for n in range(1, 5))},
         "storyboard": {"ek-000004"},
+        "visual-authors": {"ek-000105"},
     }
     assert data.sources["wikipedia"]["licence"] == "CC BY-SA 4.0"
     assert data.excluded == {"inseki": "成人內容"}
@@ -108,7 +124,7 @@ def test_checksum_mismatch_is_named(dataset):
 @pytest.mark.parametrize(
     ("file", "old", "new"),
     [
-        pytest.param("manifest.json", '"schema_version": 1', '"schema_version": 2', id="unsupported-schema-version"),
+        pytest.param("manifest.json", '"schema_version": 2', '"schema_version": 3', id="unsupported-schema-version"),
         pytest.param(FACE, '{"id": "ek-000002"', '{"id" "ek-000002"', id="unreadable-json"),
         pytest.param("catalogue.json", FACE, "visual-basics/gone.jsonl", id="file-not-in-manifest"),
         pytest.param(FACE, '"id": "ek-000002"', '"id": "ek-000001"', id="duplicate-id"),
@@ -132,6 +148,16 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("sources.json", '"version": "1"', '"version": null', id="source-without-version-or-date"),
         pytest.param("storyboard/references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
         pytest.param("storyboard/references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
+        pytest.param("catalogue.json", '"group": "concept"', '"group": "theme"', id="unknown-group"),
+        pytest.param("catalogue.json", '"group": "concept"', '"holds": "themes"', id="subcategory-without-group"),
+        pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
+        pytest.param(TERMS, '"ja": {"value": "頭頂と', '"jp": {"value": "頭頂と', id="traits-without-japanese-field"),
+        pytest.param(TERMS, '"original_name": null, ', "", id="record-without-original-name-field"),
+        pytest.param(AUTHORS, ', "source_quotes": []', "", id="record-without-source-quotes-field"),
+        pytest.param(TERMS, "ek-000104", "ek-000099", id="record-of-unknown-entry"),
+        pytest.param(TERMS, "ek-000104", "ek-000101", id="second-record"),
+        pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-author"),
+        pytest.param(AUTHORS, "ek-000105", "ek-000006", id="author-record-of-word"),
         pytest.param(WIKIPEDIA, "ek-000003", "ek-000099", id="description-of-unknown-entry"),
         pytest.param(WIKIPEDIA, '"confirmed_by": null', '"confirmed_by": "nobody"', id="description-confirmed-by-unknown"),
         pytest.param(WIKIPEDIA, '"ek-000003", "language": "en"', '"ek-000001", "language": "zh"', id="second-description"),
@@ -144,6 +170,124 @@ def test_damaged_file_is_named(dataset, file, old, new):
         load(dataset)
 
     assert caught.value.file == file
+
+
+def test_load_records():
+    data = load(FIXTURE)
+    camera = data.records["ek-000101"]
+
+    assert set(data.records) == {f"ek-00010{n}" for n in range(1, 6)}
+    assert data.families["photography"] == {"zh": "攝影", "en": "Photography"}
+    assert list(data.families) == ["photography", "film-tv", "animation", "drawing-painting", "print-graphic", "3d-games"]
+    assert camera["families"]["value"] == ["photography", "film-tv"]
+    assert camera["conditions"]["en"]["value"] == ["frontal on-camera flash"]
+    assert camera["visual_traits"]["ja"]["value"] == "手前が明るく飛び、背景は暗く沈む。色は暖かい。"
+    assert camera["visual_traits"]["en"]["verified_by"] == "ai"
+    assert camera["visual_traits"]["en"]["references"][0] == {
+        "title": "Invented page on disposable-camera (ja)",
+        "url": "https://example.org/ja/disposable-camera",
+        "language": "ja",
+        "retrieved": "2026-12-24",
+    }
+
+
+def test_load_historical_background_and_original_name():
+    records = load(FIXTURE).records
+    camera, cel = records["ek-000101"], records["ek-000103"]
+
+    assert camera["historical_background"]["zh"]["value"] == "閃光燈緊貼鏡頭且只照亮近處，所以前景過亮。"
+    assert (camera["original_name"]["value"], camera["original_name"]["language"]) == ("가상 필름 카메라", "ko")
+    assert (cel["historical_background"], cel["original_name"]) == ({"zh": None, "ja": None, "en": None}, None)
+
+
+def test_quote_for_a_page_cited_in_one_language_only(dataset):
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "zh", "references"], [])
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "zh", "verified_by"], None)
+    edit_record(dataset, STYLES, "ek-000101", ["visual_traits", "ja"], None)
+    edit_record(dataset, STYLES, "ek-000101", ["source_quotes", 0, "quote"], "あ" * 300)
+
+    assert load(dataset).records["ek-000101"]["source_quotes"][0]["quote"] == "あ" * 300
+
+
+def test_conditions_not_assessed_differ_from_none():
+    records = load(FIXTURE).records
+
+    assert records["ek-000102"]["conditions"] is None
+    assert records["ek-000103"]["conditions"]["zh"]["value"] == []
+
+
+@pytest.mark.parametrize(
+    ("file", "entry_id", "path", "content"),
+    [
+        pytest.param(STYLES, "ek-000101", ["common"], None, id="common-not-a-boolean"),
+        pytest.param(STYLES, "ek-000101", ["families", "value"], ["sculpture"], id="unknown-family"),
+        pytest.param(STYLES, "ek-000102", ["families", "value"], [], id="no-family"),
+        pytest.param(STYLES, "ek-000102", ["visual_traits", "en"], None, id="no-trait-text"),
+        pytest.param(STYLES, "ek-000101", ["historical_background", "ja"], None, id="background-missing-in-one-language"),
+        pytest.param(STYLES, "ek-000101", ["historical_background", "en", "value"], " ", id="blank-background"),
+        pytest.param(STYLES, "ek-000101", ["original_name", "language"], "zh-TW", id="original-name-in-chinese"),
+        pytest.param(STYLES, "ek-000101", ["original_name", "references"], [], id="ai-original-name-without-reference"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "en", "value"], [" "], id="blank-condition"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "ja", "value"], [], id="conditions-empty-in-one-language"),
+        pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
+        pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
+        pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000101", id="technique-is-a-style"),
+        pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000099", id="technique-is-no-entry"),
+        pytest.param(STYLES, "ek-000101", ["techniques"], None, id="techniques-not-a-list"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references"], [], id="ai-text-without-reference"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references", 0, "url"], "", id="reference-without-url"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "origin_language_note"], "", id="blank-note"),
+        pytest.param(AUTHORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+        # The Korean page is cited by the original name only.
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "url"], "https://example.org/ko/disposable-camera",
+                     id="quote-for-an-uncited-page"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "field"], "families", id="quote-for-another-field"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "quote"], "あ" * 301, id="quote-over-300-characters"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "quote"], None, id="neither-quote-nor-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "reason"], "Gone.", id="both-quote-and-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "reason"], " ", id="blank-reason"),
+        pytest.param(STYLES, "ek-000101", ["source_quotes", 1, "language"], "", id="quote-without-language"),
+        # The record quotes this page.
+        pytest.param(STYLES, "ek-000101", ["source_paraphrase"],
+                     [{"field": "visual_traits", "url": "https://example.org/ja/disposable-camera", "language": "ja",
+                       "text": "手前が明るい。"}], id="paraphrase-beside-a-quote"),
+    ],
+)
+def test_damaged_record_is_named(dataset, file, entry_id, path, content):
+    edit_record(dataset, file, entry_id, path, content)
+
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+
+    assert caught.value.file == file
+
+
+def test_technique_by_secondary_place_but_never_the_style_itself(dataset):
+    place = {"value": "style/medium", "source": "ekotoba", "origin": "ai", "confirmed_by": None}
+    edit_record(dataset, STYLE, "ek-000103", ["secondary_categories"], [place])
+    link = {"value": "ek-000103", "source": "ekotoba", "origin": "ai", "verified_by": None,
+            "references": [], "origin_language_note": None}
+    edit_record(dataset, STYLES, "ek-000102", ["techniques"], [link])
+    assert load(dataset).records["ek-000102"]["techniques"] == [link]
+
+    edit_record(dataset, STYLES, "ek-000103", ["techniques"], [link])
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+    assert caught.value.file == STYLES
+
+
+@pytest.mark.parametrize("field", ["techniques", "source_paraphrase"])
+def test_style_record_without_a_field_is_named(dataset, field):
+    path = dataset / STYLES
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        del row[field]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    update_checksum(dataset, STYLES)
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+    assert caught.value.file == STYLES
 
 
 def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):

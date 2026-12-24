@@ -2,20 +2,31 @@
 
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message.
+
+fixtures/before-expansion.json holds the dataset before styles, composition and
+lighting were added (commit c122cdf): for each id the hash of its tag and of
+every spelling that found it. Never make it again from a later dataset.
 """
 
 import hashlib
 import json
 import re
 import shutil
+from pathlib import Path
 
 import pytest
 
-from ekotoba.cli import DATA, main
-from ekotoba.dataset import LANGUAGES, load, normalise
+from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
+from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
 from test_build import contents
-from test_inputs import cache, stored  # noqa: F401 (cache is a fixture)
+from test_inputs import (  # noqa: F401 (cache is a fixture)
+    ERAS,
+    REFUTED,
+    SEXUALISES_MINORS,
+    cache,
+    stored,
+)
 from test_selection import INPUTS, read_rows, write_rows
 
 KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrongly calls it
@@ -26,6 +37,9 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
     ("backlighting", "リムライティング"),
     ("jitome", "三白眼"),
 ]
+BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
+SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}}  # search forms of REFUTED names
+WORDS_FOR_MINORS = ("ロリ(?!ポップ)", "ショタ", "幼女", "蘿莉", "萝莉", "正太")
 
 
 @pytest.fixture(scope="module")
@@ -60,7 +74,13 @@ def spelling(text):
     return re.sub(r"[\s_-]", "", normalise(text))
 
 
-# Acceptance 8
+def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
+    reasons = {row["reason"] for record in dataset.records.values() for row in record["source_quotes"]} - {None}
+
+    assert reasons and reasons <= NO_QUOTE_REASONS.keys()
+
+
+# Acceptance 8 of the first dataset
 
 
 def test_entries_hold_no_excluded_tag(dataset, lookup):
@@ -101,7 +121,27 @@ def test_exclusion_list_holds_name_and_reason_only():
     assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
 
 
-# Acceptance 1
+def test_records_and_authors_hold_nothing_that_sexualises_minors(dataset):
+    tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
+    forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
+
+    found = [
+        entry_id
+        for entry_id, record in dataset.records.items()
+        if forbidden.search(normalise(json.dumps(record, ensure_ascii=False)))
+    ]
+    named = [
+        entry_id
+        for entry_id, entry in dataset.entries.items()
+        if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
+    ]
+
+    assert len(names) == 2 and dataset.records
+    assert (found, named) == ([], [])
+
+
+# Acceptance 1 of the first dataset
 
 
 @pytest.mark.parametrize("query", ["ジト目", "輕蔑眼神", "轻蔑眼神", "jitome"])
@@ -121,8 +161,40 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     for entry in named[:: len(named) // 4]:
         value = (entry[field][language] if field == "synonyms" else [entry[field][language]])[-1]
         for query in {value["value"], value.get("original", value["value"])}:
-            _, report = lookup("search", query, "--all")
+            # A search without a domain counts the authors but does not list them.
+            place = ["--domain", AUTHOR_DOMAIN] if entry["domain"] == AUTHOR_DOMAIN else []
+            _, report = lookup("search", query, "--all", *place)
             assert entry["id"] in [result["id"] for result in report["results"]], query
+
+
+@pytest.mark.parametrize(("name", "key", "confirmed_by"), [
+    ("艾爾吉", "author:herge", None),
+    ("喬治・赫瑞爾", "author:george_hurrell", None),
+    ("ジョージ・ハレル", "author:george_hurrell", None),
+    ("洛特・雷妮格", "author:lotte_reiniger", "ai"),
+    ("卡洛琳·利夫", "author:caroline_leaf", None),
+    ("諾曼・麥克拉倫", "author:norman_mclaren", None),
+    ("亞歷山大．彼得羅夫", "author:aleksandr_petrov", None),
+    ("安娜．阿特金斯", "author:anna_atkins", "ai"),
+    ("キャロライン・リーフ", "author:caroline_leaf", "ai"),
+    ("出﨑統", "author:osamu_dezaki", None),
+    ("齊藤隆夫", "author:takao_saito", "ai"),
+    ("阿爾豐斯·穆夏", "author:much_cover", None),
+])
+def test_author_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
+    [author] = [row["id"] for row in stored("selection") if row["key"] == key]
+    [found] = lookup("search", name, "--domain", AUTHOR_DOMAIN, "--all")[1]["results"]
+    entry = dataset.entries[author]
+    values = [*filter(None, entry["names"].values()), *sum(entry["synonyms"].values(), [])]
+
+    assert found["id"] == author
+    assert [value["confirmed_by"] for value in values if value["value"] == name] == [confirmed_by]
+
+
+def test_author_without_a_sourced_chinese_name_has_none(dataset):
+    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
+
+    assert dataset.entries[author]["names"]["zh"] is None
 
 
 @pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
@@ -131,7 +203,111 @@ def test_known_bad_names_absent(lookup, tag, name):
     assert tag not in [result["anime_tag"] for result in lookup("search", name, "--all")[1]["results"]]
 
 
-# Acceptance 9
+# Acceptance 1 of the expansion
+
+
+def test_all_six_families_are_filled(lookup):
+    code, report = lookup("styles")
+
+    assert (code, {family["id"] for family in report["families"]}) == (0, set(ERAS))
+    assert [family["id"] for family in report["families"] if family["verified_total"] < 15] == []
+
+
+def test_style_of_several_families_is_listed_in_each(lookup):
+    listed = {family: lookup("styles", family, "--all")[1]["results"] for family in ERAS}
+    shared = {style["id"]: style["families"] for styles in listed.values() for style in styles if style["families"][1:]}
+
+    assert shared
+    for family, styles in listed.items():
+        assert {key for key, families in shared.items() if family in families} <= {style["id"] for style in styles}
+
+
+# Acceptance 7
+
+
+def spelling_hash(text):
+    return hashlib.sha256(normalise(text).encode("utf-8")).hexdigest()[:8]
+
+
+def spellings(entry):
+    return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "anime_tag")}
+
+
+def test_former_entries_keep_id_and_tag(dataset):
+    before = json.loads(BEFORE.read_text(encoding="utf-8"))
+    tags = {
+        key: entry["anime_tag"] and spelling_hash(entry["anime_tag"]["value"]) for key, entry in dataset.entries.items()
+    }
+
+    assert len(before) == 7517 and len(dataset.entries) > len(before)
+    assert [key for key, row in before.items() if tags.get(key, "gone") != row["tag"]] == []
+
+
+def test_former_words_are_found_except_the_refuted_ones(dataset):
+    before = json.loads(BEFORE.read_text(encoding="utf-8"))
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    corrected = {ids[key]: set().union(*names.values()) for key, names in REFUTED.items()}
+    for key, names in SIMPLIFIED_REFUTED.items():
+        corrected[ids[key]] |= names
+
+    lost = {
+        key: words
+        for key, row in before.items()
+        if (words := set(row["words"]) - {spelling_hash(text) for text in spellings(dataset.entries[key])})
+    }
+
+    assert lost == {key: {spelling_hash(name) for name in names} for key, names in corrected.items()}
+
+
+# Acceptance 8
+
+
+def test_unverified_style_without_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
+    _, report = lookup("search", "solarization", "--all")
+    [style] = [result for result in report["results"] if result["matched_text"] == "solarization"]
+
+    assert (style["names"]["zh"], style["verified_by"], style["has_record"]) == (None, None, True)
+    main(["show", style["id"]], local_wiki=tmp_path / "absent.jsonl")
+    shown = capsys.readouterr().out
+    assert "（無資料）" in shown and "未查證" in shown
+
+
+# Acceptance 10
+
+
+def test_supported_synonym_finds_blue_hour(lookup):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == "blue_hour"]
+
+    assert [result["id"] for result in lookup("search", "藍調時刻")[1]["results"]] == [entry_id]
+
+
+@pytest.mark.parametrize(
+    ("key", "name"), [(key, name) for key, names in REFUTED.items() for name in sorted(set().union(*names.values()))]
+)
+def test_refuted_synonym_no_longer_finds_its_entry(lookup, key, name):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
+    matched = {result["id"]: result["matched_field"] for result in lookup("search", name, "--all")[1]["results"]}
+
+    # A text that describes the entry may still mention the word.
+    assert matched.get(entry_id, "").split(".")[0] in ("", "descriptions", "visual_traits", "historical_background")
+
+
+# Acceptance 11
+
+
+def test_techniques_styles_and_concepts_are_listed_apart(dataset, lookup):
+    groups = {key: entry_groups(entry, dataset.groups) for key, entry in dataset.entries.items()}
+    listed = {
+        group: {result["id"] for result in lookup("styles", "--group", group, "--all")[1]["results"]}
+        for group in ("technique", "style", "concept")
+    }
+
+    assert listed == {group: {key for key, of_entry in groups.items() if group in of_entry} for group in listed}
+    assert all(listed.values())
+    assert listed["technique"] & listed["style"]  # a word in two groups is in both lists
+
+
+# Acceptance 9 of the first dataset
 
 
 def rebuilt(inputs, cache, tmp_path):

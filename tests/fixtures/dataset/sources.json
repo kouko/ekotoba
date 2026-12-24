@@ -6,6 +6,13 @@
     "version": "fixture-1",
     "derived_from": []
   },
+  "comfyui-stylebook": {
+    "name": "comfyui-stylebook",
+    "url": "https://example.org/comfyui-stylebook",
+    "licence": "MIT",
+    "version": "fixture-1",
+    "derived_from": []
+  },
   "danbooru-wiki": {
     "name": "danbooru-wiki",
     "url": "https://example.org/danbooru-wiki",
@@ -18,6 +25,13 @@
     "url": null,
     "licence": null,
     "version": "1",
+    "derived_from": []
+  },
+  "ekotoba-research": {
+    "name": "ekotoba-research",
+    "url": null,
+    "licence": null,
+    "version": "fixture-1",
     "derived_from": []
   },
   "tagcomplete": {

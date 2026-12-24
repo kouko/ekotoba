@@ -168,6 +168,40 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## comfyui-stylebook
+
+- Name: comfyui-stylebook
+- URL: https://github.com/EnragedAntelope/comfyui-stylebook
+- Version: d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8
+- Licence: MIT
+
+Used for English names and trait texts of styles, terms and authors, taken from
+`inputs/stylebook.jsonl` in the repository, which holds only a part of each item.
+
+```text
+MIT License
+
+Copyright (c) 2026 EnragedAntelope
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## danbooru-wiki
 
 - Name: Danbooru wiki, from danbooru-db
@@ -184,8 +218,26 @@ on the machine of the user, and the lookup marks them as local.
 - Name: ekotoba
 - Version: 1
 
-The project's own content: categories, corrections, and some names and synonyms,
-marked as made by AI or by hand. No licence is stated for it.
+The project's own content: categories, corrections, some names and synonyms, and
+those families, necessary conditions and technique links of styles that were not
+researched, marked as made by AI or by hand. No licence is stated for it.
+
+## ekotoba-research
+
+- Name: ekotoba-research
+- Version: 1
+
+The project's own texts about styles, terms and authors in `data/records/`, written
+and checked by AI. Each names the web pages that support it. No licence is stated
+for these texts.
+
+A record can also hold a short quote from such a page, in `source_quotes`, with the
+address of the page. A quote is not the project's own text; the rights stay with
+its author.
+
+For a page whose site does not allow reprinting, a record can hold a paraphrase
+instead, in `source_paraphrase`, with the address of the page. It was written by AI in
+the language of the page and is shown as 來源改寫（非原文）, never as a quote.
 
 ## tagcomplete
 
@@ -331,8 +383,8 @@ NSFW-API Danbooru wiki dump.
 - Version: revision per item, shown with each value
 - Licence: CC0-1.0
 
-Used for names and synonyms of style and texture terms. The structured data of
-Wikidata is dedicated to the public domain under CC0 1.0:
+Used for names and synonyms of authors, of style and texture terms and of some other
+words. The structured data of Wikidata is dedicated to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 
 ## wikipedia
@@ -342,9 +394,10 @@ https://creativecommons.org/publicdomain/zero/1.0/
 - Version: revision per article, shown with each value
 - Licence: CC BY-SA 4.0
 
-Used for descriptions, all in `data/descriptions/wikipedia.jsonl`. The texts are
-by the contributors of the Wikipedia articles. Each one is stored and shown with
-its article URL and revision number, which lead to the article and its authors.
+Used for descriptions, in `data/descriptions/wikipedia.jsonl`, and for the short
+quotations described at the end of this section. The descriptions are by the
+contributors of the Wikipedia articles. Each one is stored and shown with its
+article URL and revision number, which lead to the article and its authors.
 
 Licence: Creative Commons Attribution-ShareAlike 4.0 International,
 https://creativecommons.org/licenses/by-sa/4.0/
@@ -352,3 +405,10 @@ https://creativecommons.org/licenses/by-sa/4.0/
 Changed: the texts were shortened to the introduction of the article, and
 Chinese texts were converted to Traditional Chinese. The adapted texts in that file remain
 under CC BY-SA 4.0.
+
+Word-for-word passages of Wikipedia articles also stand in `data/records/*.jsonl`, as
+`source_quotes` of the researched texts. They are not in the file above and are
+unchanged. Each has the address of its article in `url`, without a revision number;
+the date on which the article was read stands with the same address in `references`.
+They are used as short quotations, of at most 300 characters each, that let a reader
+compare a text with its source. The rights stay with the contributors of the articles.

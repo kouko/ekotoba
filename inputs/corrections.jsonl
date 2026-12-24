@@ -18,21 +18,44 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
+{"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
+{"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
+{"id": "ek-001533", "field": "names", "language": "en", "by": "ai", "value": "watercolour"}
+{"id": "ek-001533", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolor"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
+{"id": "ek-001876", "field": "names", "language": "ja", "by": "ai", "value": "鉛筆デッサン"}
+{"id": "ek-001876", "field": "names", "language": "en", "by": "ai", "value": "graphite drawing"}
+{"id": "ek-001876", "field": "synonyms", "language": "en", "by": "ai", "add": "graphite"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
+{"id": "ek-002435", "field": "names", "language": "zh", "by": "ai", "value": "2000 年代日本數位上色動畫"}
+{"id": "ek-002435", "field": "synonyms", "language": "zh", "by": "ai", "add": "2000年代風格"}
+{"id": "ek-002435", "field": "names", "language": "ja", "by": "ai", "value": "2000年代の日本のデジタル彩色アニメ"}
+{"id": "ek-002650", "field": "names", "language": "ja", "by": "ai", "value": "サイド光"}
+{"id": "ek-002650", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイドライト"}
+{"id": "ek-002650", "field": "synonyms", "language": "en", "by": "ai", "add": "side lighting"}
+{"id": "ek-002709", "field": "names", "language": "zh", "by": "ai", "value": "80 年代日本賽璐珞動畫"}
+{"id": "ek-002709", "field": "synonyms", "language": "zh", "by": "ai", "add": "80年代畫風"}
+{"id": "ek-002709", "field": "names", "language": "ja", "by": "ai", "value": "1980年代の日本のセルアニメ"}
+{"id": "ek-002709", "field": "synonyms", "language": "ja", "by": "ai", "add": "1980年代"}
 {"id": "ek-002864", "field": "names", "language": "zh", "by": "ai", "value": "鋼筆畫"}
 {"id": "ek-002864", "field": "synonyms", "language": "zh", "by": "ai", "add": "鋼筆繪製"}
+{"id": "ek-003118", "field": "synonyms", "language": "en", "by": "ai", "add": "anime-style coloring"}
 {"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
+{"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
 {"id": "ek-005147", "field": "synonyms", "language": "zh", "by": "ai", "add": "蒸汽朋克"}
+{"id": "ek-006117", "field": "synonyms", "language": "ja", "by": "ai", "add": "ネガティブスペース"}
 {"id": "ek-006411", "field": "names", "language": "zh", "by": "ai", "value": "日本畫"}
+{"id": "ek-006411", "field": "names", "language": "en", "by": "ai", "value": "nihonga"}
 {"id": "ek-006448", "field": "names", "language": "ja", "by": "ai", "value": "書道"}
 {"id": "ek-006454", "field": "names", "language": "ja", "by": "ai", "value": "イリデッセンス"}
 {"id": "ek-006454", "field": "names", "language": "zh", "by": "ai", "value": "彩虹光澤"}
@@ -43,6 +66,13 @@
 {"id": "ek-006472", "field": "synonyms", "language": "zh", "by": "ai", "add": "錄像帶偽影"}
 {"id": "ek-006473", "field": "names", "language": "ja", "by": "ai", "value": "太いアウトライン"}
 {"id": "ek-006479", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽波"}
+{"id": "ek-006488", "field": "synonyms", "language": "en", "by": "ai", "remove": "pellet print (positive)"}
+{"id": "ek-006488", "field": "synonyms", "language": "ja", "by": "ai", "remove": "図面"}
+{"id": "ek-006489", "field": "names", "language": "ja", "by": "ai", "value": "ゴールデンアワー"}
+{"id": "ek-006489", "field": "names", "language": "zh", "by": "ai", "value": "黃金時刻"}
+{"id": "ek-006489", "field": "synonyms", "language": "ja", "by": "ai", "add": "マジックアワー"}
+{"id": "ek-006489", "field": "synonyms", "language": "zh", "by": "ai", "add": "魔術光"}
+{"id": "ek-006489", "field": "synonyms", "language": "zh", "by": "ai", "add": "黃金時段"}
 {"id": "ek-006493", "field": "names", "language": "zh", "by": "ai", "value": "色階斷層"}
 {"id": "ek-006495", "field": "names", "language": "ja", "by": "ai", "value": "ネガ"}
 {"id": "ek-006501", "field": "names", "language": "en", "by": "ai", "value": "papercutting"}
@@ -59,13 +89,29 @@
 {"id": "ek-006517", "field": "synonyms", "language": "zh", "by": "ai", "add": "波普藝術"}
 {"id": "ek-006519", "field": "names", "language": "en", "by": "ai", "value": "stippling"}
 {"id": "ek-006519", "field": "synonyms", "language": "en", "by": "ai", "add": "stipple patterning"}
+{"id": "ek-006534", "field": "synonyms", "language": "zh", "by": "ai", "add": "橡膠軟管動畫"}
 {"id": "ek-006535", "field": "names", "language": "zh", "by": "ai", "value": "向量圖形"}
 {"id": "ek-006535", "field": "synonyms", "language": "zh", "by": "ai", "add": "矢量圖形"}
+{"id": "ek-006544", "field": "synonyms", "language": "ja", "by": "ai", "add": "ブリーチバイパス"}
+{"id": "ek-006544", "field": "names", "language": "en", "by": "ai", "value": "bleach bypass"}
+{"id": "ek-006545", "field": "names", "language": "zh", "by": "ai", "value": "藍色時刻"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "華燈初上"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍調時刻"}
+{"id": "ek-006545", "field": "synonyms", "language": "zh", "by": "ai", "remove": "魔幻時刻"}
 {"id": "ek-006549", "field": "names", "language": "en", "by": "ai", "value": "butterfly lighting"}
 {"id": "ek-006549", "field": "names", "language": "ja", "by": "ai", "value": "バタフライライティング"}
 {"id": "ek-006549", "field": "names", "language": "zh", "by": "ai", "value": "蝴蝶光"}
+{"id": "ek-006549", "field": "synonyms", "language": "en", "by": "ai", "add": "Paramount lighting"}
+{"id": "ek-006551", "field": "names", "language": "ja", "by": "ai", "value": "月份牌"}
+{"id": "ek-006551", "field": "names", "language": "en", "by": "ai", "value": "calendar poster"}
+{"id": "ek-006552", "field": "synonyms", "language": "en", "by": "ai", "add": "cel-shaded 3D"}
+{"id": "ek-006558", "field": "synonyms", "language": "ja", "by": "ai", "add": "構成主義"}
+{"id": "ek-006562", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイアノタイプ"}
+{"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "氰版"}
+{"id": "ek-006562", "field": "synonyms", "language": "zh", "by": "ai", "add": "藍曬"}
 {"id": "ek-006563", "field": "names", "language": "zh", "by": "ai", "value": "數位繪畫"}
 {"id": "ek-006563", "field": "synonyms", "language": "zh", "by": "ai", "add": "數字繪畫"}
+{"id": "ek-006569", "field": "synonyms", "language": "en", "by": "ai", "add": "acid etching"}
 {"id": "ek-006572", "field": "names", "language": "en", "by": "ai", "value": "analog photography"}
 {"id": "ek-006572", "field": "synonyms", "language": "en", "by": "ai", "add": "chemical photography"}
 {"id": "ek-006572", "field": "synonyms", "language": "ja", "by": "ai", "add": "アナログ写真"}
@@ -79,11 +125,22 @@
 {"id": "ek-006587", "field": "names", "language": "en", "by": "ai", "value": "hard light"}
 {"id": "ek-006587", "field": "names", "language": "ja", "by": "ai", "value": "硬い光"}
 {"id": "ek-006587", "field": "names", "language": "zh", "by": "ai", "value": "硬光"}
+{"id": "ek-006588", "field": "synonyms", "language": "zh", "by": "ai", "add": "高調打光"}
+{"id": "ek-006588", "field": "synonyms", "language": "zh", "by": "ai", "add": "明調打光"}
+{"id": "ek-006588", "field": "names", "language": "ja", "by": "ai", "value": "ハイキー"}
 {"id": "ek-006589", "field": "names", "language": "en", "by": "ai", "value": "holographic foil"}
 {"id": "ek-006589", "field": "names", "language": "ja", "by": "ai", "value": "ホログラム箔"}
 {"id": "ek-006589", "field": "names", "language": "zh", "by": "ai", "value": "雷射箔"}
+{"id": "ek-006592", "field": "names", "language": "zh", "by": "ai", "value": "紅外線攝影"}
+{"id": "ek-006592", "field": "synonyms", "language": "zh", "by": "ai", "add": "紅外攝影"}
+{"id": "ek-006593", "field": "names", "language": "zh", "by": "ai", "value": "拍立得"}
+{"id": "ek-006593", "field": "synonyms", "language": "zh", "by": "ai", "add": "即時成像底片"}
+{"id": "ek-006593", "field": "synonyms", "language": "ja", "by": "ai", "add": "インスタント写真"}
 {"id": "ek-006597", "field": "names", "language": "en", "by": "ai", "value": "linocut"}
 {"id": "ek-006597", "field": "synonyms", "language": "en", "by": "ai", "add": "linocut technique"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "油氈版版畫"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "橡膠版畫"}
+{"id": "ek-006597", "field": "synonyms", "language": "zh", "by": "ai", "add": "膠版畫"}
 {"id": "ek-006598", "field": "names", "language": "en", "by": "ai", "value": "literati painting"}
 {"id": "ek-006598", "field": "names", "language": "ja", "by": "ai", "value": "文人画"}
 {"id": "ek-006598", "field": "names", "language": "zh", "by": "ai", "value": "文人畫"}
@@ -92,18 +149,27 @@
 {"id": "ek-006601", "field": "names", "language": "en", "by": "ai", "value": "low contrast"}
 {"id": "ek-006601", "field": "names", "language": "ja", "by": "ai", "value": "低コントラスト"}
 {"id": "ek-006601", "field": "names", "language": "zh", "by": "ai", "value": "低對比"}
+{"id": "ek-006602", "field": "synonyms", "language": "zh", "by": "ai", "add": "低調打光"}
+{"id": "ek-006602", "field": "synonyms", "language": "zh", "by": "ai", "add": "暗調打光"}
+{"id": "ek-006602", "field": "synonyms", "language": "ja", "by": "ai", "add": "ローキー"}
 {"id": "ek-006604", "field": "names", "language": "en", "by": "ai", "value": "matte finish"}
 {"id": "ek-006604", "field": "names", "language": "ja", "by": "ai", "value": "マット仕上げ"}
 {"id": "ek-006604", "field": "names", "language": "zh", "by": "ai", "value": "霧面"}
+{"id": "ek-006608", "field": "synonyms", "language": "en", "by": "ai", "add": "New Year's print"}
+{"id": "ek-006608", "field": "synonyms", "language": "en", "by": "ai", "add": "nianhua"}
 {"id": "ek-006610", "field": "names", "language": "ja", "by": "ai", "value": "マーブリング"}
 {"id": "ek-006610", "field": "synonyms", "language": "ja", "by": "ai", "add": "墨流し"}
 {"id": "ek-006611", "field": "names", "language": "zh", "by": "ai", "value": "銅綠"}
 {"id": "ek-006612", "field": "names", "language": "en", "by": "ai", "value": "pearlescent"}
 {"id": "ek-006612", "field": "names", "language": "ja", "by": "ai", "value": "パール調"}
 {"id": "ek-006612", "field": "names", "language": "zh", "by": "ai", "value": "珠光"}
+{"id": "ek-006617", "field": "names", "language": "zh", "by": "ai", "value": "林布蘭光"}
+{"id": "ek-006617", "field": "synonyms", "language": "zh", "by": "ai", "add": "林布蘭式照明"}
+{"id": "ek-006617", "field": "synonyms", "language": "ja", "by": "ai", "add": "レンブラントライト"}
 {"id": "ek-006620", "field": "names", "language": "en", "by": "ai", "value": "rim lighting"}
 {"id": "ek-006620", "field": "names", "language": "ja", "by": "ai", "value": "リムライト"}
 {"id": "ek-006620", "field": "names", "language": "zh", "by": "ai", "value": "輪廓光"}
+{"id": "ek-006620", "field": "synonyms", "language": "ja", "by": "ai", "add": "リムライティング"}
 {"id": "ek-006630", "field": "names", "language": "zh", "by": "ai", "value": "社會主義寫實主義"}
 {"id": "ek-006630", "field": "synonyms", "language": "zh", "by": "ai", "add": "社會主義的現實主義"}
 {"id": "ek-006631", "field": "names", "language": "en", "by": "ai", "value": "soft light"}
@@ -112,9 +178,650 @@
 {"id": "ek-006642", "field": "names", "language": "en", "by": "ai", "value": "texture strokes"}
 {"id": "ek-006642", "field": "names", "language": "ja", "by": "ai", "value": "皴法"}
 {"id": "ek-006642", "field": "names", "language": "zh", "by": "ai", "value": "皴法"}
+{"id": "ek-006644", "field": "names", "language": "zh", "by": "ai", "value": "三點打燈法"}
+{"id": "ek-006644", "field": "names", "language": "ja", "by": "ai", "value": "3点照明"}
+{"id": "ek-006644", "field": "synonyms", "language": "zh", "by": "ai", "add": "三點打光"}
+{"id": "ek-006644", "field": "synonyms", "language": "zh", "by": "ai", "add": "三點式打光"}
 {"id": "ek-006649", "field": "names", "language": "zh", "by": "ai", "value": "溼畫法"}
 {"id": "ek-006652", "field": "names", "language": "en", "by": "ai", "value": "woodcut"}
 {"id": "ek-006652", "field": "synonyms", "language": "en", "by": "ai", "add": "woodcut process"}
+{"id": "ek-006654", "field": "names", "language": "en", "by": "ai", "value": "Y2K aesthetic"}
+{"id": "ek-006654", "field": "synonyms", "language": "en", "by": "ai", "add": "Y2K"}
 {"id": "ek-006667", "field": "names", "language": "ja", "by": "ai", "value": "ペニス"}
 {"id": "ek-006682", "field": "names", "language": "ja", "by": "ai", "value": "海苔修正"}
 {"id": "ek-006892", "field": "names", "language": "zh", "by": "ai", "value": "X光透視"}
+{"id": "ek-007518", "field": "names", "language": "en", "by": "ai", "value": "Makoto Shinkai"}
+{"id": "ek-007518", "field": "names", "language": "ja", "by": "ai", "value": "新海誠"}
+{"id": "ek-007518", "field": "names", "language": "zh", "by": "ai", "value": "新海誠"}
+{"id": "ek-007519", "field": "names", "language": "en", "by": "ai", "value": "Qi Baishi"}
+{"id": "ek-007519", "field": "names", "language": "ja", "by": "ai", "value": "斉白石"}
+{"id": "ek-007519", "field": "names", "language": "zh", "by": "ai", "value": "齊白石"}
+{"id": "ek-007520", "field": "names", "language": "en", "by": "ai", "value": "ink wash animation"}
+{"id": "ek-007520", "field": "names", "language": "ja", "by": "ai", "value": "水墨画アニメーション"}
+{"id": "ek-007520", "field": "names", "language": "zh", "by": "ai", "value": "水墨動畫"}
+{"id": "ek-007520", "field": "synonyms", "language": "en", "by": "ai", "add": "ink painting animation"}
+{"id": "ek-007520", "field": "synonyms", "language": "ja", "by": "ai", "add": "水墨アニメ"}
+{"id": "ek-007520", "field": "synonyms", "language": "zh", "by": "ai", "add": "水墨動畫片"}
+{"id": "ek-007521", "field": "names", "language": "en", "by": "ai", "value": "rule of thirds"}
+{"id": "ek-007521", "field": "names", "language": "ja", "by": "ai", "value": "三分割法"}
+{"id": "ek-007521", "field": "names", "language": "zh", "by": "ai", "value": "三分法"}
+{"id": "ek-007521", "field": "synonyms", "language": "ja", "by": "ai", "add": "三分割構図"}
+{"id": "ek-007521", "field": "synonyms", "language": "zh", "by": "ai", "add": "三分法構圖"}
+{"id": "ek-007521", "field": "synonyms", "language": "zh", "by": "ai", "add": "井字構圖法"}
+{"id": "ek-007522", "field": "names", "language": "en", "by": "ai", "value": "disposable camera"}
+{"id": "ek-007522", "field": "names", "language": "ja", "by": "ai", "value": "レンズ付きフィルム"}
+{"id": "ek-007522", "field": "names", "language": "zh", "by": "ai", "value": "即可拍"}
+{"id": "ek-007522", "field": "synonyms", "language": "en", "by": "ai", "add": "single-use camera"}
+{"id": "ek-007522", "field": "synonyms", "language": "ja", "by": "ai", "add": "使い捨てカメラ"}
+{"id": "ek-007522", "field": "synonyms", "language": "zh", "by": "ai", "add": "一次性底片相機"}
+{"id": "ek-007523", "field": "names", "language": "en", "by": "ai", "value": "PS1 graphics"}
+{"id": "ek-007523", "field": "names", "language": "ja", "by": "ai", "value": "PS1風ローポリ"}
+{"id": "ek-007523", "field": "synonyms", "language": "en", "by": "ai", "add": "PS1-style"}
+{"id": "ek-007524", "field": "names", "language": "en", "by": "ai", "value": "Technicolor"}
+{"id": "ek-007524", "field": "names", "language": "ja", "by": "ai", "value": "テクニカラー"}
+{"id": "ek-007524", "field": "names", "language": "zh", "by": "ai", "value": "特藝彩色"}
+{"id": "ek-007524", "field": "synonyms", "language": "zh", "by": "ai", "add": "特藝七彩"}
+{"id": "ek-007525", "field": "names", "language": "en", "by": "ai", "value": "webtoon"}
+{"id": "ek-007525", "field": "names", "language": "ja", "by": "ai", "value": "ウェブトゥーン"}
+{"id": "ek-007525", "field": "names", "language": "zh", "by": "ai", "value": "韓國網路漫畫"}
+{"id": "ek-007525", "field": "synonyms", "language": "ja", "by": "ai", "add": "Webtoon"}
+{"id": "ek-007526", "field": "names", "language": "en", "by": "ai", "value": "Ben-Day dots"}
+{"id": "ek-007526", "field": "synonyms", "language": "en", "by": "ai", "add": "Ben Day dots"}
+{"id": "ek-007526", "field": "synonyms", "language": "en", "by": "ai", "add": "benday dots"}
+{"id": "ek-007527", "field": "names", "language": "en", "by": "ai", "value": "smear frame"}
+{"id": "ek-007527", "field": "synonyms", "language": "en", "by": "ai", "add": "animation smear"}
+{"id": "ek-007527", "field": "synonyms", "language": "en", "by": "ai", "add": "smear drawing"}
+{"id": "ek-007528", "field": "names", "language": "en", "by": "ai", "value": "sprite art"}
+{"id": "ek-007528", "field": "synonyms", "language": "en", "by": "ai", "add": "game sprites"}
+{"id": "ek-007528", "field": "synonyms", "language": "en", "by": "ai", "add": "sprite graphics"}
+{"id": "ek-007529", "field": "names", "language": "en", "by": "ai", "value": "2D effects overlay"}
+{"id": "ek-007529", "field": "synonyms", "language": "en", "by": "ai", "add": "2D effects over 3D"}
+{"id": "ek-007529", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-drawn effects overlay"}
+{"id": "ek-007530", "field": "names", "language": "en", "by": "ai", "value": "attribute clash"}
+{"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour cell bleeding"}
+{"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour clash"}
+{"id": "ek-007552", "field": "names", "language": "ja", "by": "ai", "value": "アラン・リー"}
+{"id": "ek-007716", "field": "names", "language": "zh", "by": "ai", "value": "保羅‧塞尚"}
+{"id": "ek-007716", "field": "synonyms", "language": "zh", "by": "ai", "add": "保羅·塞尚"}
+{"id": "ek-007716", "field": "names", "language": "en", "by": "ai", "value": "Paul Cézanne"}
+{"id": "ek-007716", "field": "synonyms", "language": "en", "by": "ai", "add": "Paul Cezanne"}
+{"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
+{"id": "ek-007930", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治・赫瑞爾"}
+{"id": "ek-007930", "field": "synonyms", "language": "ja", "by": "ai", "add": "ジョージ・ハレル"}
+{"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
+{"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
+{"id": "ek-008008", "field": "synonyms", "language": "zh", "by": "ai", "add": "艾爾吉"}
+{"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
+{"id": "ek-008205", "field": "names", "language": "zh", "by": "ai", "value": "拉斯洛．莫侯利－納吉"}
+{"id": "ek-008205", "field": "synonyms", "language": "zh", "by": "ai", "add": "莫霍利-納吉·拉斯洛"}
+{"id": "ek-008205", "field": "names", "language": "ja", "by": "ai", "value": "モホイ＝ナジ・ラースロー"}
+{"id": "ek-008205", "field": "synonyms", "language": "ja", "by": "ai", "add": "モホリ＝ナジ・ラースロー"}
+{"id": "ek-008216", "field": "names", "language": "zh", "by": "ai", "value": "李禹煥"}
+{"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
+{"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
+{"id": "ek-008241", "field": "synonyms", "language": "zh", "by": "ai", "add": "洛特・雷妮格"}
+{"id": "ek-008343", "field": "synonyms", "language": "zh", "by": "ai", "add": "阿爾豐斯·穆夏"}
+{"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
+{"id": "ek-008372", "field": "synonyms", "language": "zh", "by": "ai", "add": "諾曼・麥克拉倫"}
+{"id": "ek-008421", "field": "names", "language": "zh", "by": "ai", "value": "畢卡索"}
+{"id": "ek-008421", "field": "synonyms", "language": "zh", "by": "ai", "add": "巴勃羅·魯伊斯·畢卡索"}
+{"id": "ek-008517", "field": "names", "language": "zh", "by": "ai", "value": "瑞安·丘奇"}
+{"id": "ek-008697", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョンソン"}
+{"id": "ek-008699", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョイス"}
+{"id": "ek-008738", "field": "names", "language": "en", "by": "ai", "value": "bamboo pen drawing"}
+{"id": "ek-008738", "field": "synonyms", "language": "en", "by": "ai", "add": "bamboo pen line"}
+{"id": "ek-008738", "field": "synonyms", "language": "en", "by": "ai", "add": "kalam drawing"}
+{"id": "ek-008739", "field": "names", "language": "en", "by": "ai", "value": "bevel and emboss"}
+{"id": "ek-008739", "field": "synonyms", "language": "en", "by": "ai", "add": "3D bevel"}
+{"id": "ek-008739", "field": "synonyms", "language": "en", "by": "ai", "add": "bevelled edge effect"}
+{"id": "ek-008740", "field": "names", "language": "en", "by": "ai", "value": "block graphics"}
+{"id": "ek-008740", "field": "synonyms", "language": "en", "by": "ai", "add": "block mosaic graphics"}
+{"id": "ek-008740", "field": "synonyms", "language": "en", "by": "ai", "add": "semigraphics"}
+{"id": "ek-008741", "field": "names", "language": "en", "by": "ai", "value": "blown pigment"}
+{"id": "ek-008741", "field": "synonyms", "language": "en", "by": "ai", "add": "mouth-blown paint"}
+{"id": "ek-008741", "field": "synonyms", "language": "en", "by": "ai", "add": "sprayed pigment"}
+{"id": "ek-008742", "field": "names", "language": "en", "by": "ai", "value": "broken colour"}
+{"id": "ek-008742", "field": "synonyms", "language": "en", "by": "ai", "add": "divided colour"}
+{"id": "ek-008742", "field": "synonyms", "language": "en", "by": "ai", "add": "unblended colour dabs"}
+{"id": "ek-008743", "field": "names", "language": "en", "by": "ai", "value": "brush inking"}
+{"id": "ek-008743", "field": "synonyms", "language": "en", "by": "ai", "add": "brush and ink linework"}
+{"id": "ek-008743", "field": "synonyms", "language": "en", "by": "ai", "add": "brush-inked linework"}
+{"id": "ek-008744", "field": "names", "language": "en", "by": "ai", "value": "calligraphic brushwork"}
+{"id": "ek-008744", "field": "synonyms", "language": "en", "by": "ai", "add": "calligraphic brushstrokes"}
+{"id": "ek-008744", "field": "synonyms", "language": "en", "by": "ai", "add": "calligraphic line"}
+{"id": "ek-008745", "field": "names", "language": "en", "by": "ai", "value": "cel animation"}
+{"id": "ek-008745", "field": "synonyms", "language": "en", "by": "ai", "add": "celluloid animation"}
+{"id": "ek-008745", "field": "synonyms", "language": "en", "by": "ai", "add": "traditional cel animation"}
+{"id": "ek-008746", "field": "names", "language": "en", "by": "ai", "value": "cel painting"}
+{"id": "ek-008746", "field": "synonyms", "language": "en", "by": "ai", "add": "cel paint"}
+{"id": "ek-008746", "field": "synonyms", "language": "en", "by": "ai", "add": "ink and paint"}
+{"id": "ek-008747", "field": "names", "language": "en", "by": "ai", "value": "chrome effect"}
+{"id": "ek-008747", "field": "synonyms", "language": "en", "by": "ai", "add": "chrome finish"}
+{"id": "ek-008747", "field": "synonyms", "language": "en", "by": "ai", "add": "liquid metal effect"}
+{"id": "ek-008748", "field": "names", "language": "en", "by": "ai", "value": "clean linework"}
+{"id": "ek-008748", "field": "synonyms", "language": "en", "by": "ai", "add": "clean line drawing"}
+{"id": "ek-008748", "field": "synonyms", "language": "en", "by": "ai", "add": "clean lines"}
+{"id": "ek-008749", "field": "names", "language": "en", "by": "ai", "value": "colour cycling"}
+{"id": "ek-008749", "field": "synonyms", "language": "en", "by": "ai", "add": "palette animation"}
+{"id": "ek-008749", "field": "synonyms", "language": "en", "by": "ai", "add": "palette cycling"}
+{"id": "ek-008750", "field": "names", "language": "en", "by": "ai", "value": "compression artefacts"}
+{"id": "ek-008750", "field": "synonyms", "language": "en", "by": "ai", "add": "JPEG artefacts"}
+{"id": "ek-008750", "field": "synonyms", "language": "en", "by": "ai", "add": "compression artifacts"}
+{"id": "ek-008751", "field": "names", "language": "en", "by": "ai", "value": "cutout animation"}
+{"id": "ek-008751", "field": "synonyms", "language": "en", "by": "ai", "add": "cut-out animation"}
+{"id": "ek-008751", "field": "synonyms", "language": "en", "by": "ai", "add": "paper cutout animation"}
+{"id": "ek-008752", "field": "names", "language": "en", "by": "ai", "value": "digital colouring"}
+{"id": "ek-008752", "field": "synonyms", "language": "en", "by": "ai", "add": "computer colouring"}
+{"id": "ek-008752", "field": "synonyms", "language": "en", "by": "ai", "add": "digital coloring"}
+{"id": "ek-008753", "field": "names", "language": "en", "by": "ai", "value": "digital compositing"}
+{"id": "ek-008753", "field": "synonyms", "language": "en", "by": "ai", "add": "digital composite"}
+{"id": "ek-008753", "field": "synonyms", "language": "en", "by": "ai", "add": "layer compositing"}
+{"id": "ek-008754", "field": "names", "language": "en", "by": "ai", "value": "dot painting"}
+{"id": "ek-008754", "field": "synonyms", "language": "en", "by": "ai", "add": "dotted painting"}
+{"id": "ek-008754", "field": "synonyms", "language": "en", "by": "ai", "add": "painted dotwork"}
+{"id": "ek-008755", "field": "names", "language": "en", "by": "ai", "value": "double outline"}
+{"id": "ek-008755", "field": "synonyms", "language": "en", "by": "ai", "add": "double contour line"}
+{"id": "ek-008755", "field": "synonyms", "language": "en", "by": "ai", "add": "double-line contour"}
+{"id": "ek-008756", "field": "names", "language": "en", "by": "ai", "value": "drip painting"}
+{"id": "ek-008756", "field": "synonyms", "language": "en", "by": "ai", "add": "dripped paint"}
+{"id": "ek-008756", "field": "synonyms", "language": "en", "by": "ai", "add": "paint dripping"}
+{"id": "ek-008757", "field": "names", "language": "en", "by": "ai", "value": "eggshell inlay"}
+{"id": "ek-008757", "field": "synonyms", "language": "en", "by": "ai", "add": "eggshell lacquer inlay"}
+{"id": "ek-008757", "field": "synonyms", "language": "en", "by": "ai", "add": "rankaku"}
+{"id": "ek-008758", "field": "names", "language": "en", "by": "ai", "value": "feathering"}
+{"id": "ek-008758", "field": "synonyms", "language": "en", "by": "ai", "add": "feathered inking"}
+{"id": "ek-008758", "field": "synonyms", "language": "en", "by": "ai", "add": "feathered shading"}
+{"id": "ek-008759", "field": "names", "language": "en", "by": "ai", "value": "film scratches"}
+{"id": "ek-008759", "field": "synonyms", "language": "en", "by": "ai", "add": "film damage"}
+{"id": "ek-008759", "field": "synonyms", "language": "en", "by": "ai", "add": "scratched film"}
+{"id": "ek-008760", "field": "names", "language": "en", "by": "ai", "value": "film tinting"}
+{"id": "ek-008760", "field": "synonyms", "language": "en", "by": "ai", "add": "tinted film"}
+{"id": "ek-008761", "field": "names", "language": "en", "by": "ai", "value": "fine linework"}
+{"id": "ek-008761", "field": "synonyms", "language": "en", "by": "ai", "add": "fine line drawing"}
+{"id": "ek-008761", "field": "synonyms", "language": "en", "by": "ai", "add": "hairline contour"}
+{"id": "ek-008762", "field": "names", "language": "en", "by": "ai", "value": "finger dotting"}
+{"id": "ek-008762", "field": "synonyms", "language": "en", "by": "ai", "add": "finger-pressed dots"}
+{"id": "ek-008762", "field": "synonyms", "language": "en", "by": "ai", "add": "fingertip dots"}
+{"id": "ek-008763", "field": "names", "language": "en", "by": "ai", "value": "flocking"}
+{"id": "ek-008763", "field": "synonyms", "language": "en", "by": "ai", "add": "flocked surface"}
+{"id": "ek-008763", "field": "synonyms", "language": "en", "by": "ai", "add": "velvet flocking"}
+{"id": "ek-008764", "field": "names", "language": "en", "by": "ai", "value": "fluorescent ink"}
+{"id": "ek-008764", "field": "synonyms", "language": "en", "by": "ai", "add": "Day-Glo ink"}
+{"id": "ek-008764", "field": "synonyms", "language": "en", "by": "ai", "add": "blacklight ink"}
+{"id": "ek-008765", "field": "names", "language": "en", "by": "ai", "value": "four-colour printing"}
+{"id": "ek-008765", "field": "synonyms", "language": "en", "by": "ai", "add": "CMYK printing"}
+{"id": "ek-008765", "field": "synonyms", "language": "en", "by": "ai", "add": "four-colour process printing"}
+{"id": "ek-008766", "field": "names", "language": "en", "by": "ai", "value": "gesso ground"}
+{"id": "ek-008766", "field": "synonyms", "language": "en", "by": "ai", "add": "chalk ground"}
+{"id": "ek-008766", "field": "synonyms", "language": "en", "by": "ai", "add": "white gesso ground"}
+{"id": "ek-008767", "field": "names", "language": "en", "by": "ai", "value": "gestural brushwork"}
+{"id": "ek-008767", "field": "synonyms", "language": "en", "by": "ai", "add": "gestural brushstrokes"}
+{"id": "ek-008767", "field": "synonyms", "language": "en", "by": "ai", "add": "gestural mark-making"}
+{"id": "ek-008768", "field": "names", "language": "en", "by": "ai", "value": "glass and stone inlay"}
+{"id": "ek-008768", "field": "synonyms", "language": "en", "by": "ai", "add": "gem-set inlay"}
+{"id": "ek-008768", "field": "synonyms", "language": "en", "by": "ai", "add": "glass gem inlay"}
+{"id": "ek-008769", "field": "names", "language": "en", "by": "ai", "value": "gofun"}
+{"id": "ek-008769", "field": "synonyms", "language": "en", "by": "ai", "add": "gofun white"}
+{"id": "ek-008769", "field": "synonyms", "language": "en", "by": "ai", "add": "shell white pigment"}
+{"id": "ek-008770", "field": "names", "language": "en", "by": "ai", "value": "gold ground"}
+{"id": "ek-008770", "field": "synonyms", "language": "en", "by": "ai", "add": "gold background"}
+{"id": "ek-008770", "field": "synonyms", "language": "en", "by": "ai", "add": "golden ground"}
+{"id": "ek-008771", "field": "names", "language": "en", "by": "ai", "value": "gold outline"}
+{"id": "ek-008771", "field": "synonyms", "language": "en", "by": "ai", "add": "gold contour line"}
+{"id": "ek-008771", "field": "synonyms", "language": "en", "by": "ai", "add": "gold linework"}
+{"id": "ek-008772", "field": "names", "language": "en", "by": "ai", "value": "gold punchwork"}
+{"id": "ek-008772", "field": "synonyms", "language": "en", "by": "ai", "add": "gold tooling"}
+{"id": "ek-008772", "field": "synonyms", "language": "en", "by": "ai", "add": "punched gold leaf"}
+{"id": "ek-008773", "field": "names", "language": "en", "by": "ai", "value": "gradient fill"}
+{"id": "ek-008773", "field": "synonyms", "language": "en", "by": "ai", "add": "colour gradient fill"}
+{"id": "ek-008773", "field": "synonyms", "language": "en", "by": "ai", "add": "gradient colouring"}
+{"id": "ek-008774", "field": "names", "language": "en", "by": "ai", "value": "hand block-printed textile"}
+{"id": "ek-008774", "field": "synonyms", "language": "en", "by": "ai", "add": "block-printed fabric"}
+{"id": "ek-008774", "field": "synonyms", "language": "en", "by": "ai", "add": "hand block printing on cloth"}
+{"id": "ek-008775", "field": "names", "language": "en", "by": "ai", "value": "hand-coloured print"}
+{"id": "ek-008775", "field": "synonyms", "language": "en", "by": "ai", "add": "hand colouring of prints"}
+{"id": "ek-008775", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-tinted print"}
+{"id": "ek-008776", "field": "names", "language": "en", "by": "ai", "value": "hand-drawn lettering"}
+{"id": "ek-008776", "field": "synonyms", "language": "en", "by": "ai", "add": "drawn lettering"}
+{"id": "ek-008776", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-lettered type"}
+{"id": "ek-008777", "field": "names", "language": "en", "by": "ai", "value": "hand painting"}
+{"id": "ek-008777", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-painted look"}
+{"id": "ek-008777", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-painted surface"}
+{"id": "ek-008778", "field": "names", "language": "en", "by": "ai", "value": "hand-rubbed printing"}
+{"id": "ek-008778", "field": "synonyms", "language": "en", "by": "ai", "add": "baren printing"}
+{"id": "ek-008778", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-burnished printing"}
+{"id": "ek-008779", "field": "names", "language": "en", "by": "ai", "value": "hand-thrown pottery"}
+{"id": "ek-008779", "field": "synonyms", "language": "en", "by": "ai", "add": "thrown ceramics"}
+{"id": "ek-008779", "field": "synonyms", "language": "en", "by": "ai", "add": "wheel-thrown pottery"}
+{"id": "ek-008780", "field": "names", "language": "en", "by": "ai", "value": "handweaving"}
+{"id": "ek-008780", "field": "synonyms", "language": "en", "by": "ai", "add": "hand-loomed textile"}
+{"id": "ek-008780", "field": "synonyms", "language": "en", "by": "ai", "add": "handwoven cloth"}
+{"id": "ek-008781", "field": "names", "language": "en", "by": "ai", "value": "hard edges"}
+{"id": "ek-008781", "field": "synonyms", "language": "en", "by": "ai", "add": "crisp colour edges"}
+{"id": "ek-008781", "field": "synonyms", "language": "en", "by": "ai", "add": "hard-edged shapes"}
+{"id": "ek-008782", "field": "names", "language": "en", "by": "ai", "value": "HDR tone mapping"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "HDR effect"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "tone-mapped HDR"}
+{"id": "ek-008782", "field": "names", "language": "zh", "by": "ai", "value": "色調對應"}
+{"id": "ek-008782", "field": "synonyms", "language": "en", "by": "ai", "add": "tone mapping"}
+{"id": "ek-008783", "field": "names", "language": "en", "by": "ai", "value": "highlight lines"}
+{"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "fine highlight strokes"}
+{"id": "ek-008783", "field": "synonyms", "language": "en", "by": "ai", "add": "painted highlight strokes"}
+{"id": "ek-008784", "field": "names", "language": "en", "by": "ai", "value": "incised line"}
+{"id": "ek-008784", "field": "synonyms", "language": "en", "by": "ai", "add": "incised drawing"}
+{"id": "ek-008784", "field": "synonyms", "language": "en", "by": "ai", "add": "incising"}
+{"id": "ek-008785", "field": "names", "language": "en", "by": "ai", "value": "ink and colour on silk"}
+{"id": "ek-008785", "field": "synonyms", "language": "en", "by": "ai", "add": "painting on silk"}
+{"id": "ek-008785", "field": "synonyms", "language": "en", "by": "ai", "add": "silk-ground painting"}
+{"id": "ek-008786", "field": "names", "language": "en", "by": "ai", "value": "inking"}
+{"id": "ek-008786", "field": "synonyms", "language": "en", "by": "ai", "add": "hand inking"}
+{"id": "ek-008786", "field": "synonyms", "language": "en", "by": "ai", "add": "ink finishing"}
+{"id": "ek-008787", "field": "names", "language": "en", "by": "ai", "value": "interlacing artefacts"}
+{"id": "ek-008787", "field": "synonyms", "language": "en", "by": "ai", "add": "combing artefacts"}
+{"id": "ek-008787", "field": "synonyms", "language": "en", "by": "ai", "add": "interlaced video"}
+{"id": "ek-008788", "field": "names", "language": "en", "by": "ai", "value": "jump cut"}
+{"id": "ek-008788", "field": "synonyms", "language": "en", "by": "ai", "add": "jump-cut editing"}
+{"id": "ek-008789", "field": "names", "language": "en", "by": "ai", "value": "lacquer ground"}
+{"id": "ek-008789", "field": "synonyms", "language": "en", "by": "ai", "add": "black lacquer ground"}
+{"id": "ek-008789", "field": "synonyms", "language": "en", "by": "ai", "add": "lacquered ground"}
+{"id": "ek-008790", "field": "names", "language": "en", "by": "ai", "value": "laminate finish"}
+{"id": "ek-008790", "field": "synonyms", "language": "en", "by": "ai", "add": "laminated surface"}
+{"id": "ek-008790", "field": "synonyms", "language": "en", "by": "ai", "add": "plastic laminate"}
+{"id": "ek-008791", "field": "names", "language": "en", "by": "ai", "value": "limited animation"}
+{"id": "ek-008791", "field": "synonyms", "language": "en", "by": "ai", "add": "reduced animation"}
+{"id": "ek-008792", "field": "names", "language": "en", "by": "ai", "value": "mineral pigment"}
+{"id": "ek-008792", "field": "synonyms", "language": "en", "by": "ai", "add": "ground mineral colour"}
+{"id": "ek-008792", "field": "synonyms", "language": "en", "by": "ai", "add": "mineral paint"}
+{"id": "ek-008793", "field": "names", "language": "en", "by": "ai", "value": "mirror inlay"}
+{"id": "ek-008793", "field": "synonyms", "language": "en", "by": "ai", "add": "mirror work"}
+{"id": "ek-008793", "field": "synonyms", "language": "en", "by": "ai", "add": "reflective inlay"}
+{"id": "ek-008794", "field": "names", "language": "en", "by": "ai", "value": "multiplane camera effect"}
+{"id": "ek-008794", "field": "synonyms", "language": "en", "by": "ai", "add": "multiplane animation"}
+{"id": "ek-008794", "field": "synonyms", "language": "en", "by": "ai", "add": "multiplane layering"}
+{"id": "ek-008795", "field": "names", "language": "en", "by": "ai", "value": "natural dyeing"}
+{"id": "ek-008795", "field": "synonyms", "language": "en", "by": "ai", "add": "mordant dyeing"}
+{"id": "ek-008795", "field": "synonyms", "language": "en", "by": "ai", "add": "plant dyeing"}
+{"id": "ek-008796", "field": "names", "language": "en", "by": "ai", "value": "noise reduction smoothing"}
+{"id": "ek-008796", "field": "synonyms", "language": "en", "by": "ai", "add": "denoising smear"}
+{"id": "ek-008796", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolour-like denoising"}
+{"id": "ek-008797", "field": "names", "language": "en", "by": "ai", "value": "orthochromatic film"}
+{"id": "ek-008797", "field": "synonyms", "language": "en", "by": "ai", "add": "ortho film"}
+{"id": "ek-008797", "field": "synonyms", "language": "en", "by": "ai", "add": "orthochromatic photography"}
+{"id": "ek-008798", "field": "names", "language": "en", "by": "ai", "value": "over-sharpening"}
+{"id": "ek-008798", "field": "synonyms", "language": "en", "by": "ai", "add": "oversharpening"}
+{"id": "ek-008798", "field": "synonyms", "language": "en", "by": "ai", "add": "sharpening halos"}
+{"id": "ek-008799", "field": "names", "language": "en", "by": "ai", "value": "paint masking"}
+{"id": "ek-008799", "field": "synonyms", "language": "en", "by": "ai", "add": "masked edges"}
+{"id": "ek-008799", "field": "synonyms", "language": "en", "by": "ai", "add": "tape-masked painting"}
+{"id": "ek-008800", "field": "names", "language": "en", "by": "ai", "value": "paint pouring"}
+{"id": "ek-008800", "field": "synonyms", "language": "en", "by": "ai", "add": "pour painting"}
+{"id": "ek-008800", "field": "synonyms", "language": "en", "by": "ai", "add": "poured paint"}
+{"id": "ek-008801", "field": "names", "language": "en", "by": "ai", "value": "painted shadows"}
+{"id": "ek-008801", "field": "synonyms", "language": "en", "by": "ai", "add": "painted light and shadow"}
+{"id": "ek-008801", "field": "synonyms", "language": "en", "by": "ai", "add": "shadows painted on sets"}
+{"id": "ek-008802", "field": "names", "language": "en", "by": "ai", "value": "painterly rendering"}
+{"id": "ek-008802", "field": "synonyms", "language": "en", "by": "ai", "add": "painterly brushwork"}
+{"id": "ek-008802", "field": "synonyms", "language": "en", "by": "ai", "add": "painterly handling"}
+{"id": "ek-008803", "field": "names", "language": "en", "by": "ai", "value": "panel lining"}
+{"id": "ek-008803", "field": "synonyms", "language": "en", "by": "ai", "add": "panel line accents"}
+{"id": "ek-008803", "field": "synonyms", "language": "en", "by": "ai", "add": "panel lines"}
+{"id": "ek-008804", "field": "names", "language": "en", "by": "ai", "value": "pattern infill"}
+{"id": "ek-008804", "field": "synonyms", "language": "en", "by": "ai", "add": "pattern filling"}
+{"id": "ek-008804", "field": "synonyms", "language": "en", "by": "ai", "add": "patterned infill"}
+{"id": "ek-008805", "field": "names", "language": "en", "by": "ai", "value": "photo tracing"}
+{"id": "ek-008805", "field": "synonyms", "language": "en", "by": "ai", "add": "photo-traced linework"}
+{"id": "ek-008805", "field": "synonyms", "language": "en", "by": "ai", "add": "traced photograph"}
+{"id": "ek-008806", "field": "names", "language": "en", "by": "ai", "value": "photographic retouching"}
+{"id": "ek-008806", "field": "synonyms", "language": "en", "by": "ai", "add": "airbrushed retouching"}
+{"id": "ek-008806", "field": "synonyms", "language": "en", "by": "ai", "add": "photo retouching"}
+{"id": "ek-008807", "field": "names", "language": "en", "by": "ai", "value": "plasma effect"}
+{"id": "ek-008807", "field": "synonyms", "language": "en", "by": "ai", "add": "demoscene plasma"}
+{"id": "ek-008807", "field": "synonyms", "language": "en", "by": "ai", "add": "plasma fractal effect"}
+{"id": "ek-008808", "field": "names", "language": "en", "by": "ai", "value": "poster colour"}
+{"id": "ek-008808", "field": "synonyms", "language": "en", "by": "ai", "add": "poster color"}
+{"id": "ek-008808", "field": "synonyms", "language": "en", "by": "ai", "add": "poster paint"}
+{"id": "ek-008809", "field": "names", "language": "en", "by": "ai", "value": "puppetry"}
+{"id": "ek-008809", "field": "synonyms", "language": "en", "by": "ai", "add": "live-action puppetry"}
+{"id": "ek-008809", "field": "synonyms", "language": "en", "by": "ai", "add": "puppet performance"}
+{"id": "ek-008810", "field": "names", "language": "en", "by": "ai", "value": "raised gesso"}
+{"id": "ek-008810", "field": "synonyms", "language": "en", "by": "ai", "add": "gesso relief"}
+{"id": "ek-008810", "field": "synonyms", "language": "en", "by": "ai", "add": "pastiglia"}
+{"id": "ek-008811", "field": "names", "language": "en", "by": "ai", "value": "readymade"}
+{"id": "ek-008811", "field": "synonyms", "language": "en", "by": "ai", "add": "ready-made"}
+{"id": "ek-008811", "field": "synonyms", "language": "en", "by": "ai", "add": "readymade object"}
+{"id": "ek-008812", "field": "names", "language": "en", "by": "ai", "value": "rice-paste painting"}
+{"id": "ek-008812", "field": "synonyms", "language": "en", "by": "ai", "add": "rice paste drawing"}
+{"id": "ek-008812", "field": "synonyms", "language": "en", "by": "ai", "add": "white rice-paste figures"}
+{"id": "ek-008813", "field": "names", "language": "en", "by": "ai", "value": "rubbed charcoal"}
+{"id": "ek-008813", "field": "synonyms", "language": "en", "by": "ai", "add": "charcoal powder shading"}
+{"id": "ek-008813", "field": "synonyms", "language": "en", "by": "ai", "add": "rubbed charcoal shading"}
+{"id": "ek-008814", "field": "names", "language": "en", "by": "ai", "value": "sanding back"}
+{"id": "ek-008814", "field": "synonyms", "language": "en", "by": "ai", "add": "rubbed-back finish"}
+{"id": "ek-008814", "field": "synonyms", "language": "en", "by": "ai", "add": "sanded-back layers"}
+{"id": "ek-008815", "field": "names", "language": "en", "by": "ai", "value": "silver leaf"}
+{"id": "ek-008815", "field": "synonyms", "language": "en", "by": "ai", "add": "silver foil leaf"}
+{"id": "ek-008815", "field": "synonyms", "language": "en", "by": "ai", "add": "silver gilding"}
+{"id": "ek-008816", "field": "names", "language": "en", "by": "ai", "value": "single-stroke brushwork"}
+{"id": "ek-008816", "field": "synonyms", "language": "en", "by": "ai", "add": "one-stroke brushwork"}
+{"id": "ek-008816", "field": "synonyms", "language": "en", "by": "ai", "add": "one-stroke painting"}
+{"id": "ek-008817", "field": "names", "language": "en", "by": "ai", "value": "sketchy linework"}
+{"id": "ek-008817", "field": "synonyms", "language": "en", "by": "ai", "add": "loose linework"}
+{"id": "ek-008817", "field": "synonyms", "language": "en", "by": "ai", "add": "rough linework"}
+{"id": "ek-008818", "field": "names", "language": "en", "by": "ai", "value": "slip painting"}
+{"id": "ek-008818", "field": "synonyms", "language": "en", "by": "ai", "add": "slip decoration"}
+{"id": "ek-008818", "field": "synonyms", "language": "en", "by": "ai", "add": "slip-painted pottery"}
+{"id": "ek-008819", "field": "names", "language": "en", "by": "ai", "value": "smooth blending"}
+{"id": "ek-008819", "field": "synonyms", "language": "en", "by": "ai", "add": "invisible brushwork"}
+{"id": "ek-008819", "field": "synonyms", "language": "en", "by": "ai", "add": "seamless blending"}
+{"id": "ek-008820", "field": "names", "language": "en", "by": "ai", "value": "soak-stain painting"}
+{"id": "ek-008820", "field": "synonyms", "language": "en", "by": "ai", "add": "colour staining"}
+{"id": "ek-008820", "field": "synonyms", "language": "en", "by": "ai", "add": "stain painting"}
+{"id": "ek-008821", "field": "names", "language": "en", "by": "ai", "value": "soft shading"}
+{"id": "ek-008821", "field": "synonyms", "language": "en", "by": "ai", "add": "gentle shading"}
+{"id": "ek-008821", "field": "synonyms", "language": "en", "by": "ai", "add": "soft tonal shading"}
+{"id": "ek-008822", "field": "names", "language": "en", "by": "ai", "value": "sponging"}
+{"id": "ek-008822", "field": "synonyms", "language": "en", "by": "ai", "add": "sponge painting"}
+{"id": "ek-008822", "field": "synonyms", "language": "en", "by": "ai", "add": "sponged texture"}
+{"id": "ek-008823", "field": "names", "language": "en", "by": "ai", "value": "spot blacks"}
+{"id": "ek-008823", "field": "synonyms", "language": "en", "by": "ai", "add": "black spotting"}
+{"id": "ek-008823", "field": "synonyms", "language": "en", "by": "ai", "add": "spotted blacks"}
+{"id": "ek-008824", "field": "names", "language": "en", "by": "ai", "value": "squash and stretch"}
+{"id": "ek-008824", "field": "synonyms", "language": "en", "by": "ai", "add": "squash-and-stretch animation"}
+{"id": "ek-008825", "field": "names", "language": "en", "by": "ai", "value": "step printing"}
+{"id": "ek-008825", "field": "synonyms", "language": "en", "by": "ai", "add": "step-printed motion"}
+{"id": "ek-008825", "field": "synonyms", "language": "en", "by": "ai", "add": "step-printing"}
+{"id": "ek-008826", "field": "names", "language": "en", "by": "ai", "value": "stonecut"}
+{"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut print"}
+{"id": "ek-008826", "field": "synonyms", "language": "en", "by": "ai", "add": "stonecut printmaking"}
+{"id": "ek-008828", "field": "names", "language": "ja", "by": "ai", "value": "スライド"}
+{"id": "ek-008873", "field": "names", "language": "zh", "by": "ai", "value": "包浩斯"}
+{"id": "ek-008873", "field": "synonyms", "language": "zh", "by": "ai", "add": "包豪斯"}
+{"id": "ek-008905", "field": "names", "language": "en", "by": "ai", "value": "CalArts style"}
+{"id": "ek-008905", "field": "synonyms", "language": "en", "by": "ai", "add": "thin-line animation"}
+{"id": "ek-008905", "field": "synonyms", "language": "en", "by": "ai", "add": "CalArts TV Cartoon"}
+{"id": "ek-008920", "field": "names", "language": "zh", "by": "ai", "value": "監視器畫面"}
+{"id": "ek-008920", "field": "names", "language": "ja", "by": "ai", "value": "防犯カメラの映像"}
+{"id": "ek-008920", "field": "names", "language": "en", "by": "ai", "value": "CCTV footage"}
+{"id": "ek-008920", "field": "synonyms", "language": "en", "by": "ai", "add": "CCTV Still"}
+{"id": "ek-008926", "field": "names", "language": "zh", "by": "ai", "value": "CGA 四色顯示"}
+{"id": "ek-008926", "field": "names", "language": "en", "by": "ai", "value": "CGA graphics"}
+{"id": "ek-008926", "field": "synonyms", "language": "en", "by": "ai", "add": "CGA Four-Colour Graphics"}
+{"id": "ek-008934", "field": "names", "language": "zh", "by": "ai", "value": "彩色平版印刷"}
+{"id": "ek-008934", "field": "synonyms", "language": "zh", "by": "ai", "add": "多色平版印刷術"}
+{"id": "ek-008934", "field": "synonyms", "language": "zh", "by": "ai", "add": "彩色平版印刷術"}
+{"id": "ek-008934", "field": "synonyms", "language": "ja", "by": "ai", "add": "多色刷石版"}
+{"id": "ek-008941", "field": "names", "language": "zh", "by": "ai", "value": "完整動畫"}
+{"id": "ek-008941", "field": "synonyms", "language": "en", "by": "ai", "add": "full animation"}
+{"id": "ek-008942", "field": "names", "language": "zh", "by": "ai", "value": "白模渲染"}
+{"id": "ek-008942", "field": "synonyms", "language": "zh", "by": "ai", "add": "黏土渲染"}
+{"id": "ek-008942", "field": "names", "language": "ja", "by": "ai", "value": "クレイレンダー"}
+{"id": "ek-008942", "field": "synonyms", "language": "ja", "by": "ai", "add": "クレイレンダリング"}
+{"id": "ek-008942", "field": "names", "language": "en", "by": "ai", "value": "clay render"}
+{"id": "ek-008974", "field": "names", "language": "ja", "by": "ai", "value": "アメリカの夜"}
+{"id": "ek-009028", "field": "names", "language": "en", "by": "ai", "value": "film noir"}
+{"id": "ek-009058", "field": "names", "language": "zh", "by": "ai", "value": "德國表現主義電影"}
+{"id": "ek-009058", "field": "synonyms", "language": "zh", "by": "ai", "add": "德國表現主義"}
+{"id": "ek-009058", "field": "names", "language": "en", "by": "ai", "value": "German expressionist film"}
+{"id": "ek-009058", "field": "synonyms", "language": "en", "by": "ai", "add": "German Expressionism"}
+{"id": "ek-009076", "field": "names", "language": "en", "by": "ai", "value": "grindhouse movie"}
+{"id": "ek-009076", "field": "synonyms", "language": "en", "by": "ai", "add": "Grindhouse"}
+{"id": "ek-009081", "field": "names", "language": "ja", "by": "ai", "value": "ゲームボーイ風"}
+{"id": "ek-009093", "field": "synonyms", "language": "en", "by": "ai", "add": "Hollywood glamour photography"}
+{"id": "ek-009114", "field": "names", "language": "zh", "by": "ai", "value": "同型圖"}
+{"id": "ek-009147", "field": "names", "language": "zh", "by": "ai", "value": "活版印刷"}
+{"id": "ek-009147", "field": "synonyms", "language": "zh", "by": "ai", "add": "凸版印刷"}
+{"id": "ek-009147", "field": "names", "language": "en", "by": "ai", "value": "letterpress"}
+{"id": "ek-009155", "field": "names", "language": "zh", "by": "ai", "value": "LOMO"}
+{"id": "ek-009155", "field": "synonyms", "language": "zh", "by": "ai", "add": "玩具相機"}
+{"id": "ek-009155", "field": "synonyms", "language": "zh", "by": "ai", "add": "Lomography"}
+{"id": "ek-009155", "field": "synonyms", "language": "ja", "by": "ai", "add": "トイカメラ"}
+{"id": "ek-009155", "field": "names", "language": "en", "by": "ai", "value": "Lomography"}
+{"id": "ek-009155", "field": "synonyms", "language": "en", "by": "ai", "add": "Lomography Toy Camera"}
+{"id": "ek-009194", "field": "names", "language": "zh", "by": "ai", "value": "韓國民畫"}
+{"id": "ek-009194", "field": "synonyms", "language": "zh", "by": "ai", "add": "朝鮮民畫"}
+{"id": "ek-009194", "field": "names", "language": "en", "by": "ai", "value": "minhwa"}
+{"id": "ek-009194", "field": "synonyms", "language": "en", "by": "ai", "add": "Minhwa Folk Painting"}
+{"id": "ek-009198", "field": "names", "language": "zh", "by": "ai", "value": "現代日本數位動畫"}
+{"id": "ek-009198", "field": "names", "language": "ja", "by": "ai", "value": "現代の日本のデジタルアニメ"}
+{"id": "ek-009199", "field": "names", "language": "zh", "by": "ai", "value": "莫拉"}
+{"id": "ek-009201", "field": "names", "language": "ja", "by": "ai", "value": "モノタイプ"}
+{"id": "ek-009222", "field": "names", "language": "zh", "by": "ai", "value": "90 年代日本賽璐珞動畫"}
+{"id": "ek-009222", "field": "names", "language": "ja", "by": "ai", "value": "1990年代の日本のセルアニメ"}
+{"id": "ek-009247", "field": "names", "language": "zh", "by": "ai", "value": "畫玻璃動畫"}
+{"id": "ek-009247", "field": "synonyms", "language": "zh", "by": "ai", "add": "玻璃繪畫動畫"}
+{"id": "ek-009247", "field": "names", "language": "en", "by": "ai", "value": "paint-on-glass animation"}
+{"id": "ek-009268", "field": "names", "language": "en", "by": "ai", "value": "Persian miniature"}
+{"id": "ek-009278", "field": "names", "language": "ja", "by": "ai", "value": "フォトリアルCG"}
+{"id": "ek-009278", "field": "names", "language": "en", "by": "ai", "value": "photorealistic rendering"}
+{"id": "ek-009278", "field": "synonyms", "language": "en", "by": "ai", "add": "Photoreal 3D"}
+{"id": "ek-009311", "field": "names", "language": "en", "by": "ai", "value": "psychedelic poster"}
+{"id": "ek-009333", "field": "names", "language": "zh", "by": "ai", "value": "RISO 印刷"}
+{"id": "ek-009333", "field": "synonyms", "language": "zh", "by": "ai", "add": "Risograph 孔版印刷"}
+{"id": "ek-009333", "field": "names", "language": "ja", "by": "ai", "value": "リソグラフ"}
+{"id": "ek-009333", "field": "names", "language": "en", "by": "ai", "value": "risograph"}
+{"id": "ek-009342", "field": "synonyms", "language": "ja", "by": "ai", "add": "サンドアニメーション"}
+{"id": "ek-009367", "field": "names", "language": "zh", "by": "ai", "value": "70 年代日本電視動畫"}
+{"id": "ek-009367", "field": "names", "language": "ja", "by": "ai", "value": "1970年代の日本のテレビアニメ"}
+{"id": "ek-009371", "field": "names", "language": "zh", "by": "ai", "value": "剪影動畫"}
+{"id": "ek-009379", "field": "names", "language": "zh", "by": "ai", "value": "運算攝影"}
+{"id": "ek-009379", "field": "synonyms", "language": "zh", "by": "ai", "add": "計算攝影"}
+{"id": "ek-009379", "field": "names", "language": "ja", "by": "ai", "value": "コンピュテーショナル・フォトグラフィー"}
+{"id": "ek-009379", "field": "names", "language": "en", "by": "ai", "value": "Mobile Computational Photography"}
+{"id": "ek-009379", "field": "synonyms", "language": "en", "by": "ai", "add": "Smartphone Computational"}
+{"id": "ek-009409", "field": "synonyms", "language": "en", "by": "ai", "add": "Super 8"}
+{"id": "ek-009412", "field": "names", "language": "zh", "by": "ai", "value": "瑞士風格"}
+{"id": "ek-009412", "field": "synonyms", "language": "zh", "by": "ai", "add": "國際主義設計"}
+{"id": "ek-009412", "field": "synonyms", "language": "zh", "by": "ai", "add": "國際印刷風格"}
+{"id": "ek-009412", "field": "synonyms", "language": "ja", "by": "ai", "add": "スイス・スタイル"}
+{"id": "ek-009412", "field": "names", "language": "en", "by": "ai", "value": "Swiss Style"}
+{"id": "ek-009412", "field": "synonyms", "language": "en", "by": "ai", "add": "Swiss / International Typographic"}
+{"id": "ek-009459", "field": "names", "language": "en", "by": "ai", "value": "UPA style"}
+{"id": "ek-009459", "field": "synonyms", "language": "en", "by": "ai", "add": "UPA Limited Animation"}
+{"id": "ek-009480", "field": "names", "language": "zh", "by": "ai", "value": "體素藝術"}
+{"id": "ek-009480", "field": "names", "language": "ja", "by": "ai", "value": "ボクセルアート"}
+{"id": "ek-009480", "field": "names", "language": "en", "by": "ai", "value": "voxel art"}
+{"id": "ek-009481", "field": "names", "language": "zh", "by": "ai", "value": "通緝令"}
+{"id": "ek-009487", "field": "names", "language": "ja", "by": "ai", "value": "ウェブカメラ"}
+{"id": "ek-009487", "field": "synonyms", "language": "en", "by": "ai", "add": "webcam"}
+{"id": "ek-009512", "field": "names", "language": "zh", "by": "ai", "value": "CCD相機"}
+{"id": "ek-009512", "field": "names", "language": "ja", "by": "ai", "value": "オールドコンデジ"}
+{"id": "ek-009512", "field": "names", "language": "en", "by": "ai", "value": "digicam"}
+{"id": "ek-009512", "field": "synonyms", "language": "en", "by": "ai", "add": "Y2K Compact Digicam"}
+{"id": "ek-009522", "field": "names", "language": "en", "by": "ai", "value": "subdivision surface"}
+{"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision modelling"}
+{"id": "ek-009522", "field": "synonyms", "language": "en", "by": "ai", "add": "subdivision surface modelling"}
+{"id": "ek-009523", "field": "names", "language": "en", "by": "ai", "value": "typewriting"}
+{"id": "ek-009523", "field": "synonyms", "language": "en", "by": "ai", "add": "typewriter lettering"}
+{"id": "ek-009523", "field": "synonyms", "language": "en", "by": "ai", "add": "typewritten text"}
+{"id": "ek-009524", "field": "names", "language": "en", "by": "ai", "value": "undercranking"}
+{"id": "ek-009524", "field": "synonyms", "language": "en", "by": "ai", "add": "fast-motion filming"}
+{"id": "ek-009524", "field": "synonyms", "language": "en", "by": "ai", "add": "undercranked footage"}
+{"id": "ek-009525", "field": "names", "language": "en", "by": "ai", "value": "uniform line weight"}
+{"id": "ek-009525", "field": "synonyms", "language": "en", "by": "ai", "add": "even line weight"}
+{"id": "ek-009525", "field": "synonyms", "language": "en", "by": "ai", "add": "monoline drawing"}
+{"id": "ek-009526", "field": "names", "language": "en", "by": "ai", "value": "varnish"}
+{"id": "ek-009526", "field": "synonyms", "language": "en", "by": "ai", "add": "clear lacquer coat"}
+{"id": "ek-009526", "field": "synonyms", "language": "en", "by": "ai", "add": "clear varnish"}
+{"id": "ek-009527", "field": "names", "language": "en", "by": "ai", "value": "visible gouge marks"}
+{"id": "ek-009527", "field": "synonyms", "language": "en", "by": "ai", "add": "carved gouge texture"}
+{"id": "ek-009527", "field": "synonyms", "language": "en", "by": "ai", "add": "self-carved block"}
+{"id": "ek-009528", "field": "names", "language": "en", "by": "ai", "value": "whip shading"}
+{"id": "ek-009528", "field": "synonyms", "language": "en", "by": "ai", "add": "whip-shaded tattooing"}
+{"id": "ek-009529", "field": "names", "language": "en", "by": "ai", "value": "x-ray style"}
+{"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray style painting"}
+{"id": "ek-009529", "field": "synonyms", "language": "en", "by": "ai", "add": "x-ray view drawing"}
+{"id": "ek-009530", "field": "names", "language": "zh", "by": "ai", "value": "16釐米膠卷"}
+{"id": "ek-009530", "field": "names", "language": "ja", "by": "ai", "value": "16ミリフィルム"}
+{"id": "ek-009530", "field": "names", "language": "en", "by": "ai", "value": "16mm film"}
+{"id": "ek-009531", "field": "names", "language": "zh", "by": "ai", "value": "60 年代日本黑白電視動畫"}
+{"id": "ek-009531", "field": "names", "language": "ja", "by": "ai", "value": "1960年代の日本の白黒テレビアニメ"}
+{"id": "ek-009531", "field": "synonyms", "language": "ja", "by": "ai", "add": "白黒アニメ"}
+{"id": "ek-009532", "field": "names", "language": "ja", "by": "ai", "value": "1970年代の少女漫画"}
+{"id": "ek-009532", "field": "names", "language": "en", "by": "ai", "value": "shōjo manga in the 1970s"}
+{"id": "ek-009533", "field": "names", "language": "en", "by": "ai", "value": "1980s-90s Hong Kong neon cinema"}
+{"id": "ek-009534", "field": "names", "language": "zh", "by": "ai", "value": "日系空氣感"}
+{"id": "ek-009534", "field": "names", "language": "ja", "by": "ai", "value": "エアリーフォト"}
+{"id": "ek-009534", "field": "synonyms", "language": "ja", "by": "ai", "add": "ゆるふわ写真"}
+{"id": "ek-009535", "field": "names", "language": "zh", "by": "ai", "value": "二次元3D遊戲"}
+{"id": "ek-009536", "field": "names", "language": "zh", "by": "ai", "value": "顆粒、模糊、失焦"}
+{"id": "ek-009536", "field": "names", "language": "ja", "by": "ai", "value": "アレ・ブレ・ボケ"}
+{"id": "ek-009536", "field": "names", "language": "en", "by": "ai", "value": "are-bure-boke"}
+{"id": "ek-009537", "field": "names", "language": "ja", "by": "ai", "value": "ギャルゲ塗り"}
+{"id": "ek-009537", "field": "synonyms", "language": "ja", "by": "ai", "add": "CG塗り"}
+{"id": "ek-009537", "field": "names", "language": "en", "by": "ai", "value": "CG painting"}
+{"id": "ek-009538", "field": "names", "language": "zh", "by": "ai", "value": "國產三維動畫"}
+{"id": "ek-009539", "field": "names", "language": "zh", "by": "ai", "value": "剪紙動畫"}
+{"id": "ek-009539", "field": "synonyms", "language": "zh", "by": "ai", "add": "剪紙片"}
+{"id": "ek-009539", "field": "names", "language": "ja", "by": "ai", "value": "切り絵アニメ"}
+{"id": "ek-009539", "field": "names", "language": "en", "by": "ai", "value": "paper-cutting film"}
+{"id": "ek-009540", "field": "names", "language": "zh", "by": "ai", "value": "宣傳畫"}
+{"id": "ek-009540", "field": "names", "language": "ja", "by": "ai", "value": "革命宣伝画"}
+{"id": "ek-009540", "field": "names", "language": "en", "by": "ai", "value": "Chinese propaganda poster"}
+{"id": "ek-009541", "field": "names", "language": "en", "by": "ai", "value": "clean digital cinema"}
+{"id": "ek-009542", "field": "names", "language": "zh", "by": "ai", "value": "彩色負片"}
+{"id": "ek-009542", "field": "names", "language": "ja", "by": "ai", "value": "カラーネガフィルム"}
+{"id": "ek-009542", "field": "names", "language": "en", "by": "ai", "value": "color negative film"}
+{"id": "ek-009543", "field": "names", "language": "zh", "by": "ai", "value": "彩色正片"}
+{"id": "ek-009543", "field": "synonyms", "language": "zh", "by": "ai", "add": "彩色反轉片"}
+{"id": "ek-009543", "field": "names", "language": "ja", "by": "ai", "value": "リバーサルフィルム"}
+{"id": "ek-009543", "field": "names", "language": "en", "by": "ai", "value": "color reversal film"}
+{"id": "ek-009543", "field": "synonyms", "language": "en", "by": "ai", "add": "slide film"}
+{"id": "ek-009544", "field": "names", "language": "zh", "by": "ai", "value": "底片模擬"}
+{"id": "ek-009544", "field": "names", "language": "ja", "by": "ai", "value": "フィルム風写真"}
+{"id": "ek-009544", "field": "names", "language": "en", "by": "ai", "value": "film emulation"}
+{"id": "ek-009545", "field": "names", "language": "en", "by": "ai", "value": "Instagram Faded Look"}
+{"id": "ek-009546", "field": "names", "language": "ja", "by": "ai", "value": "ガラケーの画質"}
+{"id": "ek-009546", "field": "names", "language": "en", "by": "ai", "value": "flip-phone photos"}
+{"id": "ek-009547", "field": "names", "language": "zh", "by": "ai", "value": "手繪貼圖"}
+{"id": "ek-009547", "field": "names", "language": "en", "by": "ai", "value": "hand-painted stylized"}
+{"id": "ek-009548", "field": "names", "language": "zh", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009548", "field": "names", "language": "ja", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009548", "field": "names", "language": "en", "by": "ai", "value": "HD-2D"}
+{"id": "ek-009549", "field": "names", "language": "zh", "by": "ai", "value": "人生四格"}
+{"id": "ek-009549", "field": "names", "language": "ja", "by": "ai", "value": "人生4カット"}
+{"id": "ek-009549", "field": "names", "language": "en", "by": "ai", "value": "four-cut photo booth"}
+{"id": "ek-009550", "field": "names", "language": "zh", "by": "ai", "value": "韓式畫風"}
+{"id": "ek-009551", "field": "names", "language": "ja", "by": "ai", "value": "ライトノベルのイラスト"}
+{"id": "ek-009551", "field": "names", "language": "en", "by": "ai", "value": "light novel illustration"}
+{"id": "ek-009552", "field": "names", "language": "ja", "by": "ai", "value": "miniDV"}
+{"id": "ek-009552", "field": "names", "language": "en", "by": "ai", "value": "Mini DV"}
+{"id": "ek-009553", "field": "names", "language": "zh", "by": "ai", "value": "韓劇"}
+{"id": "ek-009553", "field": "names", "language": "ja", "by": "ai", "value": "韓国ドラマ"}
+{"id": "ek-009553", "field": "names", "language": "en", "by": "ai", "value": "K-drama"}
+{"id": "ek-009554", "field": "names", "language": "en", "by": "ai", "value": "muted streaming drama"}
+{"id": "ek-009555", "field": "names", "language": "ja", "by": "ai", "value": "ニューカラー"}
+{"id": "ek-009555", "field": "names", "language": "en", "by": "ai", "value": "new color photography"}
+{"id": "ek-009556", "field": "names", "language": "zh", "by": "ai", "value": "畫意攝影"}
+{"id": "ek-009556", "field": "names", "language": "en", "by": "ai", "value": "Pictorialism"}
+{"id": "ek-009557", "field": "names", "language": "zh", "by": "ai", "value": "偶動畫"}
+{"id": "ek-009557", "field": "names", "language": "ja", "by": "ai", "value": "人形アニメーション"}
+{"id": "ek-009557", "field": "synonyms", "language": "ja", "by": "ai", "add": "パペット・アニメーション"}
+{"id": "ek-009558", "field": "names", "language": "zh", "by": "ai", "value": "大頭貼"}
+{"id": "ek-009558", "field": "names", "language": "ja", "by": "ai", "value": "プリクラ"}
+{"id": "ek-009558", "field": "names", "language": "en", "by": "ai", "value": "purikura"}
+{"id": "ek-009559", "field": "names", "language": "zh", "by": "ai", "value": "邵氏武俠電影"}
+{"id": "ek-009560", "field": "names", "language": "ja", "by": "ai", "value": "昭和レトロ"}
+{"id": "ek-009561", "field": "names", "language": "en", "by": "ai", "value": "Showa tokusatsu"}
+{"id": "ek-009562", "field": "names", "language": "ja", "by": "ai", "value": "PS2風"}
+{"id": "ek-009562", "field": "names", "language": "en", "by": "ai", "value": "PS2 aesthetic"}
+{"id": "ek-009563", "field": "names", "language": "zh", "by": "ai", "value": "臺灣新電影"}
+{"id": "ek-009563", "field": "names", "language": "ja", "by": "ai", "value": "台湾ニューシネマ"}
+{"id": "ek-009563", "field": "names", "language": "en", "by": "ai", "value": "Taiwan New Cinema"}
+{"id": "ek-009564", "field": "names", "language": "zh", "by": "ai", "value": "手繪電影看板"}
+{"id": "ek-009564", "field": "names", "language": "ja", "by": "ai", "value": "手書き映画看板"}
+{"id": "ek-009564", "field": "names", "language": "en", "by": "ai", "value": "hand-painted movie billboard"}
+{"id": "ek-009565", "field": "names", "language": "zh", "by": "ai", "value": "電視布袋戲"}
+{"id": "ek-009565", "field": "names", "language": "ja", "by": "ai", "value": "テレビ布袋戯"}
+{"id": "ek-009566", "field": "names", "language": "ja", "by": "ai", "value": "染色"}
+{"id": "ek-009566", "field": "names", "language": "en", "by": "ai", "value": "tinting"}
+{"id": "ek-009567", "field": "names", "language": "zh", "by": "ai", "value": "VHS錄影帶"}
+{"id": "ek-009567", "field": "names", "language": "ja", "by": "ai", "value": "VHS"}
+{"id": "ek-009567", "field": "names", "language": "en", "by": "ai", "value": "VHS"}
+{"id": "ek-009568", "field": "names", "language": "zh", "by": "ai", "value": "橫濱寫真"}
+{"id": "ek-009568", "field": "names", "language": "ja", "by": "ai", "value": "横浜写真"}
+{"id": "ek-009568", "field": "names", "language": "en", "by": "ai", "value": "Yokohama photographs"}
+{"id": "ek-009569", "field": "names", "language": "zh", "by": "ai", "value": "底光"}
+{"id": "ek-009569", "field": "names", "language": "ja", "by": "ai", "value": "アンダーライト"}
+{"id": "ek-009569", "field": "names", "language": "en", "by": "ai", "value": "underlighting"}
+{"id": "ek-009570", "field": "names", "language": "zh", "by": "ai", "value": "側順光"}
+{"id": "ek-009570", "field": "names", "language": "ja", "by": "ai", "value": "斜光"}
+{"id": "ek-009570", "field": "synonyms", "language": "ja", "by": "ai", "add": "半順光"}
+{"id": "ek-009570", "field": "names", "language": "en", "by": "ai", "value": "three-quarter lighting"}
+{"id": "ek-009571", "field": "names", "language": "zh", "by": "ai", "value": "中央構圖"}
+{"id": "ek-009571", "field": "names", "language": "ja", "by": "ai", "value": "日の丸構図"}
+{"id": "ek-009571", "field": "names", "language": "en", "by": "ai", "value": "centered composition"}
+{"id": "ek-009571", "field": "synonyms", "language": "en", "by": "ai", "add": "central composition"}
+{"id": "ek-009572", "field": "names", "language": "ja", "by": "ai", "value": "クラムシェルライティング"}
+{"id": "ek-009572", "field": "synonyms", "language": "ja", "by": "ai", "add": "クラムシェル"}
+{"id": "ek-009572", "field": "names", "language": "en", "by": "ai", "value": "clamshell lighting"}
+{"id": "ek-009573", "field": "names", "language": "zh", "by": "ai", "value": "對角線構圖"}
+{"id": "ek-009573", "field": "names", "language": "ja", "by": "ai", "value": "対角線構図"}
+{"id": "ek-009573", "field": "names", "language": "en", "by": "ai", "value": "diagonal composition"}
+{"id": "ek-009574", "field": "names", "language": "zh", "by": "ai", "value": "機頂閃光燈直打"}
+{"id": "ek-009574", "field": "names", "language": "en", "by": "ai", "value": "direct on-camera flash"}
+{"id": "ek-009575", "field": "names", "language": "zh", "by": "ai", "value": "前中後景"}
+{"id": "ek-009575", "field": "synonyms", "language": "zh", "by": "ai", "add": "前景、中景與背景"}
+{"id": "ek-009575", "field": "names", "language": "ja", "by": "ai", "value": "前景・中景・後景"}
+{"id": "ek-009575", "field": "names", "language": "en", "by": "ai", "value": "foreground, middle ground, and background"}
+{"id": "ek-009576", "field": "names", "language": "zh", "by": "ai", "value": "框架式構圖"}
+{"id": "ek-009576", "field": "names", "language": "ja", "by": "ai", "value": "額縁構図"}
+{"id": "ek-009576", "field": "names", "language": "en", "by": "ai", "value": "frame within a frame"}
+{"id": "ek-009577", "field": "names", "language": "zh", "by": "ai", "value": "順光"}
+{"id": "ek-009577", "field": "names", "language": "ja", "by": "ai", "value": "順光"}
+{"id": "ek-009577", "field": "names", "language": "en", "by": "ai", "value": "front lighting"}
+{"id": "ek-009577", "field": "synonyms", "language": "en", "by": "ai", "add": "frontal lighting"}
+{"id": "ek-009578", "field": "names", "language": "zh", "by": "ai", "value": "黃金比例構圖"}
+{"id": "ek-009578", "field": "names", "language": "ja", "by": "ai", "value": "黄金分割"}
+{"id": "ek-009578", "field": "names", "language": "en", "by": "ai", "value": "golden ratio"}
+{"id": "ek-009579", "field": "names", "language": "zh", "by": "ai", "value": "引導線"}
+{"id": "ek-009579", "field": "names", "language": "ja", "by": "ai", "value": "リーディングライン"}
+{"id": "ek-009579", "field": "names", "language": "en", "by": "ai", "value": "leading lines"}
+{"id": "ek-009580", "field": "names", "language": "zh", "by": "ai", "value": "環路照明"}
+{"id": "ek-009580", "field": "names", "language": "ja", "by": "ai", "value": "ループライティング"}
+{"id": "ek-009580", "field": "names", "language": "en", "by": "ai", "value": "loop lighting"}
+{"id": "ek-009581", "field": "names", "language": "ja", "by": "ai", "value": "放射線構図"}
+{"id": "ek-009581", "field": "names", "language": "en", "by": "ai", "value": "radial composition"}
+{"id": "ek-009581", "field": "names", "language": "zh", "by": "ai", "value": "放射式構圖"}
+{"id": "ek-009581", "field": "synonyms", "language": "zh", "by": "ai", "add": "放射線構圖"}
+{"id": "ek-009582", "field": "names", "language": "ja", "by": "ai", "value": "S字構図"}
+{"id": "ek-009582", "field": "names", "language": "en", "by": "ai", "value": "S-curve"}
+{"id": "ek-009582", "field": "names", "language": "zh", "by": "ai", "value": "S型構圖"}
+{"id": "ek-009582", "field": "synonyms", "language": "zh", "by": "ai", "add": "S形構圖"}
+{"id": "ek-009583", "field": "names", "language": "zh", "by": "ai", "value": "分裂照明"}
+{"id": "ek-009583", "field": "synonyms", "language": "zh", "by": "ai", "add": "分割式布光"}
+{"id": "ek-009583", "field": "names", "language": "ja", "by": "ai", "value": "スプリットライティング"}
+{"id": "ek-009583", "field": "names", "language": "en", "by": "ai", "value": "split lighting"}
+{"id": "ek-009584", "field": "names", "language": "zh", "by": "ai", "value": "頂光"}
+{"id": "ek-009584", "field": "names", "language": "ja", "by": "ai", "value": "トップライト"}
+{"id": "ek-009584", "field": "names", "language": "en", "by": "ai", "value": "top lighting"}
+{"id": "ek-009585", "field": "names", "language": "zh", "by": "ai", "value": "三角形構圖"}
+{"id": "ek-009585", "field": "names", "language": "ja", "by": "ai", "value": "三角構図"}
+{"id": "ek-009585", "field": "names", "language": "en", "by": "ai", "value": "triangular composition"}
+{"id": "ek-009586", "field": "names", "language": "zh", "by": "ai", "value": "亞歷山大．彼得羅夫"}
+{"id": "ek-009586", "field": "names", "language": "ja", "by": "ai", "value": "アレクサンドル・ペトロフ"}
+{"id": "ek-009586", "field": "names", "language": "en", "by": "ai", "value": "Aleksandr Petrov"}
+{"id": "ek-009586", "field": "synonyms", "language": "zh", "by": "ai", "add": "亞歷山大·彼得羅夫"}
+{"id": "ek-009586", "field": "synonyms", "language": "en", "by": "ai", "add": "Alexander Petrov"}
+{"id": "ek-009587", "field": "names", "language": "zh", "by": "ai", "value": "安娜．阿特金斯"}
+{"id": "ek-009587", "field": "names", "language": "ja", "by": "ai", "value": "アンナ・アトキンス"}
+{"id": "ek-009587", "field": "names", "language": "en", "by": "ai", "value": "Anna Atkins"}
+{"id": "ek-009587", "field": "synonyms", "language": "zh", "by": "ai", "add": "安娜·阿特金斯"}
+{"id": "ek-009588", "field": "names", "language": "ja", "by": "ai", "value": "キャロライン・リーフ"}
+{"id": "ek-009588", "field": "names", "language": "en", "by": "ai", "value": "Caroline Leaf"}
+{"id": "ek-009588", "field": "synonyms", "language": "zh", "by": "ai", "add": "卡洛琳·利夫"}
+{"id": "ek-009589", "field": "names", "language": "zh", "by": "ai", "value": "馬榮成"}
+{"id": "ek-009589", "field": "names", "language": "ja", "by": "ai", "value": "馬栄成"}
+{"id": "ek-009589", "field": "names", "language": "en", "by": "ai", "value": "Ma Wing-shing"}
+{"id": "ek-009590", "field": "names", "language": "zh", "by": "ai", "value": "出崎統"}
+{"id": "ek-009590", "field": "names", "language": "ja", "by": "ai", "value": "出﨑統"}
+{"id": "ek-009590", "field": "names", "language": "en", "by": "ai", "value": "Osamu Dezaki"}
+{"id": "ek-009590", "field": "synonyms", "language": "ja", "by": "ai", "add": "出崎統"}
+{"id": "ek-009591", "field": "names", "language": "zh", "by": "ai", "value": "池上遼一"}
+{"id": "ek-009591", "field": "names", "language": "ja", "by": "ai", "value": "池上遼一"}
+{"id": "ek-009591", "field": "names", "language": "en", "by": "ai", "value": "Ryoichi Ikegami"}
+{"id": "ek-009592", "field": "names", "language": "zh", "by": "ai", "value": "齊藤隆夫"}
+{"id": "ek-009592", "field": "names", "language": "ja", "by": "ai", "value": "さいとう・たかを"}
+{"id": "ek-009592", "field": "names", "language": "en", "by": "ai", "value": "Takao Saito"}
+{"id": "ek-009593", "field": "names", "language": "zh", "by": "ai", "value": "鄭曼陀"}
+{"id": "ek-009593", "field": "names", "language": "ja", "by": "ai", "value": "鄭曼陀"}
+{"id": "ek-009593", "field": "names", "language": "en", "by": "ai", "value": "Zheng Mantuo"}

@@ -1,15 +1,21 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "files": {
-    "catalogue.json": "88fd60dd14b13b057b07f459e3fb659ef4e884bb76f36829d2e734608ad6f5e4",
+    "catalogue.json": "3f10c0df47de323dfd034ce82aa7e8b8fec51b98b913a5f5430d5e9d3a72c012",
     "descriptions/wikipedia.jsonl": "b6fc9376c899fbe655183782f9fa90df90fcb30e8b824847b2265f34dedfa3b6",
     "excluded.jsonl": "2c1370f0967201f99b25ab0becef7ba17a1f9620d3256c1377432ac2935916a0",
     "held.jsonl": "2e1bbc849a317abd5246ed5865faaf7bd5fd5bfe64144285613fa0ecfeb5a66d",
+    "records/authors.jsonl": "8dd6a091014c7aa0fee2dd99787539396cf281e604ba45bcc17095c4a4017673",
+    "records/styles.jsonl": "26697bfda52391750b6e8469e005b4aa7341a2da62b61871d0eb82f949b346d2",
+    "records/terms.jsonl": "6bf79690f3d04dafecdbb84043530d4120bd4e907887705412222b20cf59a641",
     "retired.jsonl": "1bcd4922002986647c949d6b9e105d6ef0543126d11c19a19406db5104172279",
-    "sources.json": "261196d9e8186cd048097d6f222173b369d72d119741151b9b53a776e63414a4",
+    "sources.json": "94ce0ac5e06f1908eb621df70e8bed6dc0f2d80f486037d3c9e3c99f20a916e3",
     "storyboard/references.jsonl": "ad00a29262a2d28d2af1c2efdbae11a7abc6987c9db065281b2d4ae232b4b6b2",
+    "visual-authors/author.jsonl": "91812dcdcabcdab3e965593a0ebf2b6cb0abcfe8810e80050d1979ba71e3661e",
+    "visual-authors/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "visual-basics/face.jsonl": "ca850b30d7d271fb6ac403b0487607ff3e338ccd1616035f3cf5720154dd7695",
+    "visual-basics/light-colour.jsonl": "f6e036f4c218856508360ad82fd060ea6931646c1670445caa88a492c25bf5da",
     "visual-basics/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "visual-basics/style.jsonl": "dbaeda8c70c4cbc892c00d8acdee176692ce6e22744ece9c68d2085e2978e081"
+    "visual-basics/style.jsonl": "717320f5dbfc2bb93ec2838fedc86abc6fee34f3809f8d31dc5e83ca8bbb84a7"
   }
 }

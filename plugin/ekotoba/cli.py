@@ -2,6 +2,7 @@
 
     ekotoba search <words...> [--domain DOMAIN] [--all] [--json]
     ekotoba show <id | anime tag | tag alias> [--json]
+    ekotoba styles [family] [--group GROUP] [--all] [--json]
     ekotoba sources [--json]
     ekotoba check <tag> [--json]
 
@@ -13,30 +14,52 @@ stated otherwise.
 
 search:
 
-    {"schema_version": 1,
+    {"schema_version": 2,
      "total": number of matches, also when fewer are listed,
+     "author_total": number of matching authors left out of "total" and
+                     "results"; 0 when the search is limited to a domain,
      "results": [{"id",
                   "names": {"zh", "ja", "en"},  text or null
                   "anime_tag", "usage_count",   null when there is none
                   "confirmed",                  true when every filled field is
+                  "has_record",                 false when nothing was researched
+                                                or judged about the entry
+                  "verified_by",                of the trait text, see below
                   "matched_field", "matched_text",
                   "local_only": true}]}         only when "matched_text" is not
                                                 part of the dataset
 
 `results` holds the first 10 matches, or all with --all. `matched_field` is
-"names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases" or
-"descriptions.<language>", and `matched_text` is the text stored there, also
-when the query matched its Simplified form. It is "search_forms", with the form
-itself, when the stored text behind a form cannot be determined. A text that is
-"local_only" comes from the local wiki file, as in an entry of `show`; it is
-unconfirmed and does not count for "confirmed".
+"names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases",
+"descriptions.<language>" or, for a text of the record, "original_name",
+"visual_traits.<language>" or "historical_background.<language>"; <language> is "zh",
+"ja" or "en". An original name counts like a synonym, the other texts of the
+record like descriptions. `matched_text` is the text stored there, also when the
+query matched its Simplified form or writes the dot inside a name differently. It
+is "search_forms", with the form itself, when the stored text behind a form cannot
+be determined. A text that is "local_only" comes from the local wiki file, as in an
+entry of `show`; it is unconfirmed and does not count for "confirmed".
+
+Without --domain, authors are counted but not listed. The exit code is 0 when
+"total" or "author_total" is above 0.
+
+"verified_by" is "ai" (checked against sources by AI), "user" (corrected by the
+user) or null (unverified, or no record). It is null when the trait text of one
+language is unverified; otherwise it is that of the first text there is, in the
+order Chinese, Japanese, English. It is independent of "confirmed", which covers
+the fields of the entry only.
 
 show:
 
-    {"schema_version": 1,
+    {"schema_version": 2,
      "status": "found" | "not_found" | "retired" | "excluded",
      "reason": why the tag is excluded, else null,
-     "entry": null unless found}
+     "entry": null unless found,
+     "record": null unless the entry has one,
+     "used_by": [{"id", "names",                the styles and concepts whose record
+                  "verified_by"}]}              names this technique, and the mark of
+                                                that link;
+                                                null unless the entry is a technique
 
 `entry` is the entry record described in `ekotoba.dataset`, without
 "search_forms" and with "confirmed" as in a search result, "domain_name", and
@@ -44,9 +67,40 @@ a "name" in every category value; both names are Chinese. A value with
 "original" was converted from Simplified. One with "local_only": true comes from
 the local wiki file and does not count for "confirmed".
 
+`record` is the record described in `ekotoba.dataset`, as stored, except that
+each item of "authors" and "techniques" also has the "names" of that entry, as in
+a search result. "used_by" is computed from all records; a technique that names another
+is left out of it.
+
+styles, without a family or a group:
+
+    {"schema_version": 2,
+     "families": [{"id", "name",                in Chinese
+                   "verified_total", "unverified_total"}]}
+
+styles, with a family or a group, each given by its Chinese name or its id:
+
+    {"schema_version": 2,
+     "group": its id,                           only with --group
+     "family": its id, or null for the words of all families,
+     "verified_total", "unverified_total",      also when fewer are listed
+     "without_family":                          only with both a family and --group:
+                                                number of words of the group that
+                                                are in no family, so not counted here
+     "results": [{"id", "names",                as in a search result
+                  "families",                   ids of all its families
+                  "has_record", "verified_by"}]}   as in a search result
+
+`results` holds the verified styles or, with --all, also the unverified ones
+after them. A style counts as verified when its "verified_by" is not null. A word
+in several groups is listed in each. One without a record is unverified and in no
+family, so it is listed only for its group without a family. The exit code is 1 when there is nothing to list even with
+--all, and without a family or a group when the dataset has no families, as in
+version 1 of its format.
+
 sources:
 
-    {"schema_version": 1,
+    {"schema_version": 2,
      "sources": [{"id", "name", "url", "licence", "version", "retrieved"}]}
 
 "url" and "licence" are null for the project's own content; one of "version" and
@@ -54,7 +108,7 @@ sources:
 
 check:
 
-    {"schema_version": 1,
+    {"schema_version": 2,
      "status": "in_dataset" | "excluded" | "not_in_dataset",
      "canonical_tag": the stored tag, also for an alias; null unless in_dataset,
      "reason": why the tag is excluded, else null,
@@ -66,10 +120,13 @@ held tags again, with hyphens as spaces, so that the reason is shown.
 
 When the command could not be carried out (exit code 2):
 
-    {"schema_version": 1, "error", "message": text for display}
+    {"schema_version": 2, "error", "message": text for display}
 
     error "usage"
     error "unknown_domain"      adds "domains": [available domain ids]
+    error "unknown_family"      adds "families": [{"id", "name"}], empty when the
+                                dataset has none
+    error "unknown_group"       adds "groups": [{"id", "name"}]
     error "dataset_unusable"    adds "file" and
                                 "recovery": "rebuild" | "reinstall_or_update",
                                 or "fetch" for the local wiki file
@@ -77,19 +134,29 @@ When the command could not be carried out (exit code 2):
 
 import argparse
 import json
+import re
 from pathlib import Path
 
-from ekotoba.dataset import LANGUAGES, DatasetError, load, normalise
+from ekotoba.dataset import (
+    AUTHOR_DOMAIN,
+    LANGUAGES,
+    REUSE_BANNED,
+    DatasetError,
+    entry_groups,
+    load,
+    normalise,
+)
 
 PLUGIN = Path(__file__).resolve().parent.parent
 DATA = PLUGIN / "data"
 LOCAL_WIKI = PLUGIN.parent / ".local" / "danbooru-wiki.jsonl"
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SHOWN = 10
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
+      ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤> [--json]"""
 NO_DATA = "（無資料）"
@@ -98,9 +165,28 @@ LOCAL_ONLY = "僅存本機，不屬於資料集"
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, PARTIAL, DESCRIPTION = range(4)
 
-LANGUAGE_NAMES = {"zh": "中文", "ja": "日文", "en": "英文"}
+# The dot between the parts of a name, in the ways it is written. It touches a letter,
+# so tags such as •_• stay as they are. A full stop counts only between two letters
+# outside ASCII, so initials do too.
+MIDDLE_DOT = re.compile(
+    r"[·･‧•˙∙⋅ꞏ.．](?:(?<=[^\W_][^.．])|(?<=[^.．])(?=[^\W_])|(?<=[^\W\x00-\x7f].)(?=[^\W\x00-\x7f]))"
+)
+
+LANGUAGE_NAMES = {  # another language is shown by its code
+    "zh": "中文", "ja": "日文", "en": "英文", "ko": "韓文", "fr": "法文", "de": "德文", "it": "義大利文",
+    "es": "西班牙文", "ru": "俄文", "nl": "荷蘭文", "cs": "捷克文", "fa": "波斯文",
+}
 ORIGIN_MARKS = {"source": None, "ai": "AI 產生", "manual": "人工修正"}
 CONFIRMATIONS = {None: "未確認", "ai": "已確認（AI）", "user": "已確認（使用者）"}
+VERIFICATIONS = {None: "未查證", "ai": "已查證（AI 依來源核對）", "user": "人工修正"}
+NO_QUOTE_REASONS = {  # another reason is shown as it is stored
+    REUSE_BANNED: "網頁禁止轉載",
+    "page refuses automated reading": "網頁拒絕自動讀取",
+    "page holds no supporting sentence": "網頁中沒有支持這段敘述的句子",
+    "text not in the page source": "網頁原始碼中沒有這段文字",
+}
+GROUP_NAMES = {"technique": "技法", "style": "風格", "concept": "概念"}
+NO_STYLES = "這份資料集還沒有畫風資料"
 
 
 class CommandError(Exception):
@@ -144,8 +230,14 @@ def _parse(argv):
     search.add_argument("--domain")
     search.add_argument("--all", action="store_true")
     add_command("show", _show).add_argument("query", type=_query)
+    styles = add_command("styles", _styles)
+    styles.add_argument("family", nargs="*")
+    styles.add_argument("--group", type=_query)
+    styles.add_argument("--all", action="store_true")
     add_command("sources", _sources)
     add_command("check", _check).add_argument("query", type=_query)
+    if argv[:1] == ["styles"]:
+        argv = _options_last(argv)
     # Every option starts with two hyphens. A leading space, which normalise()
     # removes, keeps argparse from taking a tag such as -_- for an option.
     arguments = parser.parse_args(
@@ -153,10 +245,26 @@ def _parse(argv):
     )
     if arguments.command == "search":
         # Split after normalising, so film_grain and "film grain" are the same query.
-        arguments.words = normalise(" ".join(arguments.words)).split()
+        arguments.words = _search_form(" ".join(arguments.words)).split()
         if not arguments.words:
             parser.error("empty query")
+    if arguments.command == "styles":
+        family = normalise(" ".join(arguments.family))
+        if arguments.family and not family:
+            parser.error("empty family")
+        arguments.family = family or None
     return arguments
+
+
+def _options_last(argv):
+    """Move the options of `styles`, each with its value, behind the family.
+
+    argparse takes an optional argument for absent when an option precedes it.
+    """
+    words, options = [], []
+    for previous, word in zip(["", *argv], argv):
+        (options if word.startswith("--") or previous == "--group" else words).append(word)
+    return words + options
 
 
 def _query(text):
@@ -191,33 +299,47 @@ def _search(arguments, dataset):
         visible = dataset.domain_entries[arguments.domain]
 
     ranked = []
+    author_total = 0
     for entry_id in visible:
         entry = dataset.entries[entry_id]
-        match = _match(entry, arguments.words)
-        if match:
+        record = dataset.records.get(entry_id)
+        match = _match(entry, record, arguments.words)
+        if match and arguments.domain is None and entry["domain"] == AUTHOR_DOMAIN:
+            author_total += 1
+        elif match:
             level, field, text = match
             count = _content(entry["usage_count"])
             order = (level, count is None, -(count or 0), entry_id)
-            ranked.append((order, _result(entry, field, text)))
+            ranked.append((order, _result(entry, record, field, text)))
     ranked.sort(key=lambda item: item[0])
 
     total = len(ranked)
     results = [result for _, result in (ranked if arguments.all else ranked[:SHOWN])]
-    report = {"total": total, "results": results}
-    if not results:
+    report = {"total": total, "author_total": author_total, "results": results}
+    if not results and not author_total:
         return 1, report, "找不到相符的詞\n可以換一個詞，或改用描述詢問 agent"
     lines = [_line(result) for result in results]
     if total > len(results):
         lines.append(f"共 {total} 筆，顯示前 {SHOWN} 筆；加上 --all 可看全部")
+    if author_total:
+        lines.append(f"另有 {author_total} 位作者相符；加上 --domain {AUTHOR_DOMAIN} 可查看")
     return 0, report, "\n".join(lines)
 
 
-def _match(entry, words):
+def _search_form(text):
+    """Return `text` normalised for the search, with one sign for every dot inside a name.
+
+    The dots come first, because normalising would split U+02D9.
+    """
+    return normalise(MIDDLE_DOT.sub("・", text))
+
+
+def _match(entry, record, words):
     """Return (level, field, stored text) of the best match, or None."""
     query = " ".join(words)
     missing = set(words)
     found = []
-    for level, field, text, spellings in _searched_texts(entry):
+    for level, field, text, spellings in _searched_texts(entry, record):
         contained = {word for word in words if any(word in spelling for spelling in spellings)}
         if contained:
             missing -= contained
@@ -230,16 +352,16 @@ def _match(entry, words):
     return level, field, text
 
 
-def _searched_texts(entry):
+def _searched_texts(entry, record):
     """Return (level of an exact match, field, stored text, its spellings) for each text."""
     texts = []
-    for level, field, value in _searched_values(entry):
-        spellings = {normalise(value["value"]), normalise(value.get("original") or value["value"])}
+    for level, field, value in [*_searched_values(entry), *_searched_record_values(record)]:
+        spellings = {_search_form(value["value"]), _search_form(value.get("original") or value["value"])}
         texts.append((level, field, value["value"], spellings))
 
     chinese = [text for text in texts if text[1] in ("names.zh", "synonyms.zh")]
     for form in entry["search_forms"]:
-        spelling = normalise(form)
+        spelling = _search_form(form)
         sources = _possible_sources(spelling, chinese)
         if len(sources) == 1:
             sources[0][3].add(spelling)
@@ -260,7 +382,7 @@ def _possible_sources(form, texts):
             return [text]
     shared = []
     for text in texts:
-        stored = normalise(text[2])
+        stored = _search_form(text[2])
         if len(stored) == len(form):
             shared.append((sum(a == b for a, b in zip(form, stored)), text))
     best = max((count for count, _ in shared), default=0)
@@ -283,6 +405,29 @@ def _searched_values(entry):
             yield DESCRIPTION, f"descriptions.{language}", entry["descriptions"][language]
 
 
+def _searched_record_values(record):
+    if record:
+        if record["original_name"]:
+            yield EXACT_SYNONYM, "original_name", record["original_name"]
+        yield from _trait_values(record)
+        for language in LANGUAGES:
+            if record["historical_background"][language]:
+                yield DESCRIPTION, f"historical_background.{language}", record["historical_background"][language]
+
+
+def _trait_values(record):
+    if record:
+        for language in LANGUAGES:
+            if record["visual_traits"][language]:
+                yield DESCRIPTION, f"visual_traits.{language}", record["visual_traits"][language]
+
+
+def _trait_verifier(record):
+    """Return one "verified_by" for the trait texts of `record`; one unverified text makes it null."""
+    verifiers = [value["verified_by"] for _, _, value in _trait_values(record)]
+    return verifiers[0] if verifiers and all(verifiers) else None
+
+
 def _is_confirmed(entry):
     values = [value for _, _, value in _searched_values(entry)]
     values += [entry["category"], entry["subcategory"], *entry["secondary_categories"]]
@@ -295,15 +440,21 @@ def _content(value):
     return None if value is None else value["value"]
 
 
-def _result(entry, field, text):
+def _names(entry):
+    return {language: _content(entry["names"][language]) for language in LANGUAGES}
+
+
+def _result(entry, record, field, text):
     name, _, language = field.partition(".")
     is_local = name == "descriptions" and entry[name][language].get("local_only")
     return {
         "id": entry["id"],
-        "names": {language: _content(entry["names"][language]) for language in LANGUAGES},
+        "names": _names(entry),
         "anime_tag": _content(entry["anime_tag"]),
         "usage_count": _content(entry["usage_count"]),
         "confirmed": _is_confirmed(entry),
+        "has_record": record is not None,
+        "verified_by": _trait_verifier(record),
         "matched_field": field,
         "matched_text": text,
         **({"local_only": True} if is_local else {}),
@@ -314,6 +465,10 @@ def _line(result):
     local_mark = [f"符合的文字{LOCAL_ONLY}"] if result.get("local_only") else []
     count = result["usage_count"]
     names = result["names"]
+    if result["has_record"]:
+        mark = _verification_mark(result)
+    else:
+        mark = "已確認" if result["confirmed"] else "未確認"
     first_name = names["zh"] or (NO_DATA if names["ja"] else names["en"])
     return "\t".join(
         [
@@ -322,10 +477,102 @@ def _line(result):
             names["ja"] or NO_DATA,
             result["anime_tag"] or "無動漫標籤",
             "無使用次數" if count is None else f"使用 {count} 次",
-            "已確認" if result["confirmed"] else "未確認",
+            mark,
             *local_mark,
         ]
     )
+
+
+def _verification_mark(result):
+    return "已查證" if result["verified_by"] else "未查證"
+
+
+def _styles(arguments, dataset):
+    names = {family_id: name["zh"] for family_id, name in dataset.families.items()}
+    if arguments.family is None and arguments.group is None:
+        return _family_overview(names, dataset)
+
+    family_id = group = None
+    if arguments.family is not None:
+        family_id = _id_named(arguments.family, names)
+        if family_id is None:
+            known = f"可用的畫風大類：{'、'.join(names.values())}" if names else NO_STYLES
+            raise CommandError("unknown_family", f"沒有這個畫風大類\n{known}", families=_named_ids(names))
+    if arguments.group is not None:
+        group = _id_named(arguments.group, GROUP_NAMES)
+        if group is None:
+            message = f"沒有這個分組\n可用的分組：{'、'.join(GROUP_NAMES.values())}"
+            raise CommandError("unknown_group", message, groups=_named_ids(GROUP_NAMES))
+
+    verified, unverified = _styles_of(family_id, group, dataset)
+    listed = [*verified, *unverified] if arguments.all else verified
+    report = {
+        **({"group": group} if group else {}),
+        "family": family_id,
+        "verified_total": len(verified),
+        "unverified_total": len(unverified),
+        "results": listed,
+    }
+    lines = [_style_line(style) for style in listed]
+    if not verified and not unverified:
+        place = "這個畫風大類" if family_id else ""
+        lines.append(f"{place}還沒有{'這個分組的詞' if group else '畫風'}")
+    elif unverified and not arguments.all:
+        lines.append(f"另有 {len(unverified)} 種未查證；加上 --all 可看全部")
+    if family_id and group:
+        count = sum(not style["families"] for styles in _styles_of(None, group, dataset) for style in styles)
+        report["without_family"] = count
+        if count:
+            lines.append(f"另有 {count} 個詞沒有畫風大類；用 --group {GROUP_NAMES[group]} --all 可看全部")
+    return 0 if verified or unverified else 1, report, "\n".join(lines)
+
+
+def _id_named(query, names):
+    """Return the id in `names`, {id: name}, that has `query` as its id or name, or None."""
+    return next((key for key, name in names.items() if query in (normalise(key), normalise(name))), None)
+
+
+def _named_ids(names):
+    return [{"id": key, "name": name} for key, name in names.items()]
+
+
+def _family_overview(names, dataset):
+    families, lines = [], []
+    for family_id, name in names.items():
+        verified, unverified = map(len, _styles_of(family_id, None, dataset))
+        families.append(
+            {"id": family_id, "name": name, "verified_total": verified, "unverified_total": unverified}
+        )
+        lines.append(f"{name}\t已查證 {verified} 種\t未查證 {unverified} 種")
+    return 0 if families else 1, {"families": families}, "\n".join(lines) or NO_STYLES
+
+
+def _styles_of(family_id, group, dataset):
+    """Return the verified and the unverified styles, each sorted by id.
+
+    A family or group that is None does not limit them. An entry without a record
+    is unverified and in no family.
+    """
+    verified, unverified = [], []
+    for entry_id, entry in sorted(dataset.entries.items()):
+        record = dataset.records.get(entry_id)
+        families = record["families"]["value"] if record and "families" in record else []
+        in_family = family_id is None or family_id in families
+        if in_family and (group is None or group in entry_groups(entry, dataset.groups)):
+            style = {
+                "id": entry_id,
+                "names": _names(entry),
+                "families": families,
+                "has_record": record is not None,
+                "verified_by": _trait_verifier(record),
+            }
+            (verified if style["verified_by"] else unverified).append(style)
+    return verified, unverified
+
+
+def _style_line(style):
+    names = [style["names"][language] or NO_DATA for language in LANGUAGES]
+    return "\t".join([style["id"], *names, _verification_mark(style)])
 
 
 def _show(arguments, dataset):
@@ -341,10 +588,41 @@ def _show(arguments, dataset):
         if entry is None and query not in dataset.held:
             entry = _entry_with_tag(dataset, query)
         status, text = "found" if entry else "not_found", "找不到這筆詞彙"
+    record = used_by = None
     if entry:
+        groups = entry_groups(entry, dataset.groups)
+        record = _record_details(dataset.records.get(entry["id"]), dataset.entries)
+        if "technique" in groups:
+            used_by = _users_of(entry["id"], dataset)
         entry = _details(entry, dataset.catalogue)
         text = _details_text(entry, dataset.sources)
-    return 0 if entry else 1, {"status": status, "reason": reason, "entry": entry}, text
+        if record:
+            text += "\n" + _record_text(record, groups, dataset)
+        if used_by is not None:
+            text += "\n" + _users_text(used_by)
+    report = {"status": status, "reason": reason, "entry": entry, "record": record, "used_by": used_by}
+    return 0 if entry else 1, report, text
+
+
+def _users_of(technique_id, dataset):
+    """Return the `used_by` list of the show report, sorted by id."""
+    return [
+        {"id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": link["verified_by"]}
+        for entry_id, record in sorted(dataset.records.items())
+        for link in record.get("techniques", [])
+        if link["value"] == technique_id
+        and entry_groups(dataset.entries[entry_id], dataset.groups) & {"style", "concept"}
+    ]
+
+
+def _users_text(used_by):
+    label = "慣用此技法的風格"
+    lines = [f"{label}：{_linked_name(user, user['id'])}［{VERIFICATIONS[user['verified_by']]}］" for user in used_by]
+    return "\n".join(lines) or f"{label}：{NO_DATA}"
+
+
+def _linked_name(item, entry_id):
+    return f"{next(filter(None, item['names'].values()))}（{entry_id}）"
 
 
 def _known_spelling(dataset, query):
@@ -395,6 +673,17 @@ def _details(entry, catalogue):
     return details
 
 
+def _record_details(record, entries):
+    """Return the `record` object of the show report."""
+    if record is None or "families" not in record:
+        return record
+    linked = {
+        field: [{**link, "names": _names(entries[link["value"]])} for link in record[field]]
+        for field in ("techniques", "authors")
+    }
+    return {**record, **linked}
+
+
 def _details_text(entry, sources):
     fields = [
         ("分類", [entry["category"]]),
@@ -402,7 +691,7 @@ def _details_text(entry, sources):
         ("次要分類", entry["secondary_categories"]),
         *((f"{LANGUAGE_NAMES[language]}名稱", [entry["names"][language]]) for language in LANGUAGES),
         *((f"{LANGUAGE_NAMES[language]}同義詞", entry["synonyms"][language]) for language in LANGUAGES),
-        *((f"{LANGUAGE_NAMES[language]}說明", [entry["descriptions"][language]]) for language in LANGUAGES),
+        *((f"{LANGUAGE_NAMES[language]}來源說明", [entry["descriptions"][language]]) for language in LANGUAGES),
         ("動漫標籤", [entry["anime_tag"]]),
         ("標籤別名", entry["tag_aliases"]),
         ("使用次數", [entry["usage_count"]]),
@@ -429,6 +718,71 @@ def _value_text(value, sources):
         LOCAL_ONLY if value.get("local_only") else None,
     ]
     return f"{value.get('name', value['value'])}［{'；'.join(note for note in notes if note)}］"
+
+
+def _record_text(record, groups, dataset):
+    """Return the lines of a record; `groups` are those of its entry."""
+    references = {}  # url -> its page as first cited; the order gives the numbers
+
+    def line(label, text, value):
+        notes = [f"來源：{dataset.sources[value['source']]['name']}"]
+        if value["verified_by"] != "user":  # a correction by the user replaces what the AI wrote
+            notes.append(ORIGIN_MARKS[value["origin"]])
+        notes.append(VERIFICATIONS[value["verified_by"]])
+        for page in value["references"]:
+            references.setdefault(page["url"], page)
+        if value["references"]:
+            urls = list(references)
+            numbers = dict.fromkeys(urls.index(page["url"]) + 1 for page in value["references"])
+            notes.append(f"依據 {'、'.join(map(str, numbers))}")
+        if value["origin_language_note"]:
+            notes.append(f"沒有可用的原生語言來源：{value['origin_language_note']}")
+        return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
+
+    is_style = "families" in record
+    lines = [f"原文名稱：{NO_DATA}"]
+    original_name = record["original_name"]
+    if original_name:
+        language = LANGUAGE_NAMES.get(original_name["language"], original_name["language"])
+        lines = [line("原文名稱", f"{original_name['value']}（{language}）", original_name)]
+    if is_style:
+        families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
+        lines.append(line("畫風大類", families, record["families"]))
+    for field, title in (("historical_background", "歷史背景"), ("visual_traits", "視覺特徵")):
+        for language in LANGUAGES:
+            label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
+            lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
+    if is_style:
+        conditions = record["conditions"]
+        if conditions is None:
+            lines.append("必要條件：未整理")
+        else:
+            for language in LANGUAGES:
+                value = conditions[language]
+                lines.append(line(f"{LANGUAGE_NAMES[language]}必要條件", "、".join(value["value"]) or "無", value))
+        for field, label in (("techniques", "慣用技法"), ("authors", "相關作者")):
+            for link in record[field]:
+                lines.append(line(label, _linked_name(link, link["value"]), link))
+            # A technique or concept is not expected to have techniques, so none is no gap there.
+            if not record[field] and (field == "authors" or "style" in groups):
+                lines.append(f"{label}：{NO_DATA}")
+    passages = {}  # url -> its lines, each once, also when it supports several fields
+    for item in record["source_paraphrase"]:
+        passages.setdefault(item["url"], {})[f"來源改寫（非原文）：{item['text']}"] = None
+    paraphrased = set(passages)
+    for item in record["source_quotes"]:
+        if item["quote"] is None and item["url"] in paraphrased:
+            continue  # the paraphrase stands in for the quote
+        if item["quote"] is None:
+            text = f"（無原句：{NO_QUOTE_REASONS.get(item['reason'], item['reason'])}）"
+        else:
+            text = f"來源原句：{item['quote']}"
+        passages.setdefault(item["url"], {})[text] = None
+    for number, page in enumerate(references.values(), 1):
+        language = LANGUAGE_NAMES.get(page["language"], page["language"])
+        lines.append(f"依據 {number}：{page['title']}\t{page['url']}\t{language}\t取得日期 {page['retrieved']}")
+        lines.extend(passages.pop(page["url"], ()))
+    return "\n".join(lines)
 
 
 def _sources(arguments, dataset):
