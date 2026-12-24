@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新的分類、畫風特徵與查證標示，目前的文件沒有定義這些內容
 evidence: [docs/loom/2026-12-24-expand-style-composition-lighting/research]
-status: confirmed 2026-12-24 — including source quotes and paraphrases, agreed the same day
+status: confirmed 2026-12-24
 intent_confirmed_sha: 62d54fa0772ed4e63d80d801ce25907d51c857a8
 publication: automatic — authorized 2026-12-24 by kouko
 
