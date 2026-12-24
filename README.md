@@ -5,9 +5,14 @@
 
 內容是一個 Claude Code plugin，包含：
 
-- **資料集**：「基礎視覺」領域共 7,517 筆詞彙，分成 13 類，每個欄位都標明來源。
+- **資料集**：每個欄位都標明來源，分成兩個領域：
+  - 「基礎視覺」共 8,376 筆詞彙，分成 13 類，包含畫風、構圖和打光。
+  - 「視覺作者」共 1,209 位作者，說明作品看得見的特徵。
 - **查詢指令** `ekotoba`：只需要 Python 3.9 或更新版本，不需要網路。
 - **`visual-vocabulary` skill**：讓 agent 用上面兩者回答問題。
+
+資料集有 723 筆畫風紀錄，其中 147 種常用畫風的歷史背景、特徵、必要條件和慣用技法都已依來源查證。
+另有 30 個構圖、打光詞彙和 14 位作者已查證。其餘的特徵敘述標為「未查證」。
 
 目前還不會產生完整的提示詞。
 
@@ -37,12 +42,19 @@ claude plugin update ekotoba@ekotoba
 - 「ジト目 是哪個標籤？」
 - 「很不屑的眼神有哪些詞？」
 - 「`jitome` 是真的標籤嗎？」
+- 「攝影有哪些畫風？」
+- 「即可拍的照片有什麼特徵？」
+- 「新海誠的畫面有什麼特色？」
 
 也可以在 repo 資料夾直接執行指令：
 
 ```sh
 plugin/bin/ekotoba search ジト目      # 找詞彙；加上 --all 看全部
 plugin/bin/ekotoba show jitome        # 看一筆的所有欄位、來源和確認狀態
+plugin/bin/ekotoba styles             # 六個畫風大類各有多少已查證和未查證的畫風
+plugin/bin/ekotoba styles 攝影        # 列出一個大類的畫風；加上 --all 也列出未查證的
+plugin/bin/ekotoba styles --group 技法    # 列出技法；也可以用「風格」或「概念」
+plugin/bin/ekotoba search 新海誠 --domain visual-authors    # 作者要指定領域才會列出
 plugin/bin/ekotoba check jitome       # 確認標籤是否在資料集中
 plugin/bin/ekotoba sources            # 列出來源、授權和版本
 ```
@@ -54,15 +66,24 @@ plugin/bin/ekotoba sources            # 列出來源、授權和版本
 
 - 名稱、同義詞、說明、標籤和使用次數大多取自來源。說明不互相翻譯；沒有內容的欄位留空。
 - **AI 產生**：全部的分類，以及少數名稱和同義詞。查詢結果會標明「AI 產生」。
-- **已確認**：畫風與質感類，以及選定的 300 個最常用標籤。目前都由 AI 檢查，不是人工檢查。
+- **已確認**：名稱、分類和標籤經過檢查，包括原有的畫風與質感詞彙、選定的 300 個最常用標籤，
+  以及常用畫風和它們的技法、作者，還有選定的構圖與打光詞彙。目前都由 AI 檢查，不是人工檢查。
 - **未確認**：其他詞彙。來源本身可能有錯，使用前請留意。
 
-`show` 會逐欄顯示來源和確認狀態。
+畫風、構圖、打光和作者的特徵敘述另有一組標示：
+
+- **已查證**：由 AI 比對至少兩種語言的獨立來源，不是人工檢查。
+- **人工修正**：由使用者決定的內容。
+- **未查證**：大多取自 comfyui-stylebook，沒有比對其他來源，可能有錯。
+
+`show` 會逐欄顯示來源和狀態。查證用的網頁旁附上「來源原句」；網頁明文禁止轉載時，
+改附「來源改寫（非原文）」；網頁無法提供這兩者時，會寫明原因。
 
 ## 收錄規則
 
 - 收錄描述畫面的詞：使用 1,000 次以上的一般標籤、媒材標籤，以及另外挑選的畫風與質感詞彙。
-- 不收錄品質詞（例如 `masterpiece`）、網站或檔案資訊，以及畫師、角色和作品名稱。
+- 不收錄品質詞（例如 `masterpiece`）、網站或檔案資訊，以及畫師、角色和作品的標籤。
+- 作者另外存放，只描述作品看得見的特徵，不收錄私人經歷。一般搜尋只顯示有幾位作者相符。
 - 收錄成人詞彙，也會出現在一般搜尋結果中。
 - 排除把未成年人性化的標籤。搜尋不會列出，`check` 會顯示排除原因。
 
@@ -133,8 +154,15 @@ uv run python -m pipeline.maintain confirm jitome --by user
 
 新出現的標籤不會自動收錄，要先由 agent 依 `inputs/judging-guide.md` 判斷，
 再用 `pipeline/selection.py` 的 `record` 儲存。
-Wikidata 和 Wikipedia 的內容直接存放在 `inputs/`，不由 `fetch` 更新；
-要更新時，由 agent 呼叫 `pipeline/sources.py` 的 `fetch_wikidata` 和 `fetch_wikipedia`。
+Wikidata、Wikipedia 和 comfyui-stylebook 的內容直接存放在 `inputs/`，不由 `fetch` 更新。
+要更新前兩者時，由 agent 呼叫 `pipeline/sources.py` 的 `fetch_wikidata` 和 `fetch_wikipedia`。
+
+### 查證畫風、詞彙和作者
+
+研究結果、核對結果、來源原句和改寫存放在 `inputs/records/`。查證由兩個 agent 分工，
+一個研究，一個核對，做法寫在 `inputs/records/guide.md`。
+常用畫風、選定的構圖與打光詞彙，或常用畫風提到的作者有未查證的內容時，重建會停止；
+用 `review --kind record` 查看。
 
 ### 移除來源
 

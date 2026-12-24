@@ -187,6 +187,10 @@ Pages are independent when their authors reached the statement separately.
 - Copies, reposts, press releases and pages that quote the same text count once.
 - Two pages of one institution count once.
 
+A page that retells foreign material is traced, by its concrete details such as names,
+dates and numbers, to a source in the language of origin. Pages that go back to one
+source count as one. Say that a page used another only with evidence (user, 2026-12-24).
+
 ### Which pages
 
 Good: museums, archives, libraries, universities, professional bodies,

@@ -1,6 +1,6 @@
 {
   "name": "ekotoba",
-  "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks.",
+  "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks, with styles, composition, lighting and artists explained from sources.",
   "author": {
     "name": "kouko"
   },
