@@ -233,6 +233,16 @@ def test_quote_built_from_input(stored, out):  # noqa: F811
     ]
 
 
+@pytest.mark.parametrize("url", ["http://WWW.ja.example.org./%70age/#top", "https://ja.example.org:443/page"])
+def test_banned_page_is_not_quoted_under_another_spelling(stored, out, url):  # noqa: F811
+    add_rows(stored, "records/source-quotes.jsonl", banned_page(CAMERA), source_quote(TERM, url=url))
+
+    with pytest.raises(BuildError, match=f"source-quotes.jsonl: {TERM} .*reuse not allowed"):
+        build(stored, RECORD_CLAIMS, out)
+
+    assert not out.exists()
+
+
 def test_only_a_paraphrase_with_a_current_supporting_check_is_built(stored, out):  # noqa: F811
     add_checked(stored, *camera_rows())
     good, en = source_paraphrase(CAMERA), {"url": page("en")["url"], "language": "en"}
@@ -644,7 +654,10 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("stylebook-decisions", {**REN_DECISION, "techniques": [FLASH]}, "author"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted", "references": []},
          "references"),
+        ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted",
+                              "references": [{**page("ja"), "url": "https://dic.pixiv.net./a/x"}]}, "dic.pixiv.net"),
         pytest.param("source-quotes", source_quote(quote="光" * 301), "300", id="quote-over-300-characters-rejected"),
+        ("source-quotes", source_quote(quote="髪が明るく\n光る。"), "line break"),
         ("source-quotes", source_quote(reason="The site forbids reuse."), "either a quote or a reason"),
         ("source-quotes", source_quote(quote=None), "either a quote or a reason"),
         ("source-quotes", source_quote(field="families"), "families"),
@@ -653,6 +666,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("source-quotes", source_quote(url="https://github.com/x/visual-style-compendium/blob/main/README.md"),
          "visual-style-compendium"),
         pytest.param("source-paraphrases", source_paraphrase(text="光" * 301), "300", id="paraphrase-over-300-characters"),
+        ("source-paraphrases", source_paraphrase(text="光を受けた\u2028髪は明るい。"), "line break"),
         ("source-paraphrases", source_paraphrase(url="https://dic.pixiv.net/a/x"), "dic.pixiv.net"),
         ("source-paraphrases", source_paraphrase(url="https://danbooru.donmai.us/wiki_pages/x"), "danbooru.donmai.us"),
         ("source-paraphrases", source_paraphrase(url="https://github.com/x/visual-style-compendium"),

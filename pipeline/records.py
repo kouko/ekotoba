@@ -85,12 +85,12 @@ source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "id"
     "field"               "visual_traits", "historical_background" or "conditions"
     "url"                 the page, as in the references of that field. One row for
-                          each page and field; none for a page of FORBIDDEN_HOSTS
-                          or FORBIDDEN_PROJECT
+                          each page and field
     "language"            language of the page
     "quote"               the passage word for word, at most QUOTE_LIMIT characters,
                           or null when it cannot be read or reused
-    "reason"              why there is no quote, else null
+    "reason"              why there is no quote, else null. A page with the reason
+                          REUSE_BANNED in one row is quoted in none
 
 source-paraphrases.jsonl   what a page that forbids quoting or reprinting says, reworded:
     "id", "field", "url", "language"   as in the row of source-quotes.jsonl for that
@@ -109,6 +109,9 @@ inputs/stylebook.jsonl, which `pipeline.stylebook` writes, holds the English
 texts as published: {"key", "kind": "style" | "author", "name", "traits"}. "key"
 is unique in the file. "traits" is null for an item without a text. Other fields
 are ignored here.
+
+No reference, quote or paraphrase may be a page of FORBIDDEN_HOSTS or
+FORBIDDEN_PROJECT. Quotes and paraphrases are one line each.
 
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. The links to techniques count as one value here, and so do
@@ -152,7 +155,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
     AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, RECORD_LANGUAGES, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
@@ -163,7 +166,7 @@ from pipeline.files import read_rows
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
-# No text of these may be stored: their hosts, subdomains included, and the repository of 《画风图鉴》.
+# No text may rest on these: their hosts, subdomains included, and the repository of 《画风图鉴》.
 FORBIDDEN_HOSTS = ("pixiv.net", "donmai.us")
 FORBIDDEN_PROJECT = "visual-style-compendium"
 FAMILIES = [
@@ -370,7 +373,7 @@ def _is_verified(row, check):
     if row["field"] == "original_name":
         return _main_language(row["language"]) in languages
     # With two hosts and two languages, some two pages differ in both.
-    hosts = {urlsplit(page["url"]).hostname.removeprefix("www.") for page in pages}
+    hosts = {_page(page["url"])[0] for page in pages}
     origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
     return len(hosts) > 1 and len(languages) > 1 and origin_settled
 
@@ -516,6 +519,7 @@ class _Files:
         self.evidence = _read(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
         quotes = _read(inputs, "records/source-quotes.jsonl", self._quote_key)
         self.quotes = quotes.values()
+        _check_bans(self.quotes)
         self._cited = {(row["id"], row["field"], page["url"]) for row in self.research for page in row["references"]}
         self._banned = {(*place, row["language"]) for place, row in quotes.items() if row["reason"] == REUSE_BANNED}
         self.paraphrases = _read(inputs, "records/source-paraphrases.jsonl", self._paraphrase_key).values()
@@ -630,15 +634,16 @@ class _Files:
         quote, reason = row["quote"], row["reason"]
         self._check_place(row, "quote")
         _check((quote is None) != (reason is None), "a row needs either a quote or a reason")
-        _check_text(reason if quote is None else quote)
-        _check(quote is None or len(quote) <= QUOTE_LIMIT, f"the quote is over {QUOTE_LIMIT} characters")
+        if quote is None:
+            _check_text(reason)
+        else:
+            _check_passage(quote, "quote")
         return row["id"], row["field"], row["url"]
 
     def _paraphrase_key(self, row):
         _check_fields(row, "id", "field", "url", "language", "text", "check")
         self._check_place(row, "paraphrase")
-        _check_text(row["text"])
-        _check(len(row["text"]) <= QUOTE_LIMIT, f"the paraphrase is over {QUOTE_LIMIT} characters")
+        _check_passage(row["text"], "paraphrase")
         check, place = row["check"], (row["id"], row["field"], row["url"])
         if check is not None:
             _check_fields(check, "hash", "result", "reason", "date")
@@ -652,13 +657,10 @@ class _Files:
 
     def _check_place(self, row, what):
         """Check the entry, field, page and language of a quote or paraphrase."""
-        field, url = row["field"], row["url"]
+        field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
         self._check_entry(row["id"], is_author=False if field == "conditions" else None)
-        _check_address(url)
-        host = urlsplit(url).hostname
-        is_forbidden = any(f".{host}".endswith(f".{name}") for name in FORBIDDEN_HOSTS)
-        _check(not is_forbidden and FORBIDDEN_PROJECT not in url.lower(), f"no {what} may come from {url}")
+        _check_address(row["url"])
         _check_language(row["language"])
 
     def _check_slot(self, row):
@@ -746,6 +748,30 @@ def _check_language(code):
 def _check_address(url):
     address = urlsplit(url)
     _check(address.scheme in ("http", "https") and address.hostname, f"{url!r} is no web address")
+    host, path, query = _page(url)
+    is_forbidden = any(f".{host}".endswith(f".{name}") for name in FORBIDDEN_HOSTS)
+    _check(not is_forbidden and FORBIDDEN_PROJECT not in f"{path}?{query}".lower(), f"no text may rest on {url}")
+
+
+def _page(url):
+    """Return the host, path and query, the same for each spelling of the address of one page."""
+    address = urlsplit(url)
+    return address.hostname.rstrip(".").removeprefix("www."), unquote(address.path).rstrip("/"), unquote(address.query)
+
+
+def _check_passage(text, what):
+    _check_text(text)
+    _check(len(text) <= QUOTE_LIMIT, f"the {what} is over {QUOTE_LIMIT} characters")
+    _check(len(text.splitlines()) == 1, f"the {what} has a line break")
+
+
+def _check_bans(quotes):
+    """Check that a page whose reuse one row bans is quoted in no row."""
+    banned = {_page(row["url"]) for row in quotes if row["reason"] == REUSE_BANNED}
+    for row in quotes:
+        if row["quote"] is not None and _page(row["url"]) in banned:
+            reason = f"{row['id']} quotes {row['url']}, which another row marks {REUSE_BANNED!r}"
+            raise BuildError(f"records/source-quotes.jsonl: {reason}")
 
 
 def _check_outcome(check):

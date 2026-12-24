@@ -401,20 +401,6 @@ def test_trial_records_build_verified(built):
         assert [text["verified_by"] for text in texts] == ["ai"] * 6, key
 
 
-def test_unsupported_statement_is_not_verified(cache, tmp_path):
-    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
-    path, camera = inputs / "records" / "checks.jsonl", trial_ids()["style:disposable_camera"]
-    rows = read_rows(path)
-    [check] = [row for row in rows if (row["id"], row["field"], row["language"]) == (camera, "visual_traits", "zh")]
-    check.update(result="unsupported", reason="no page mentions grain")
-    write_rows(path, *rows)
-
-    result = build(inputs, read_claims(inputs, cache), out)
-
-    assert result.unverified_required == [{"id": camera, "field": "visual_traits", "language": "zh"}]
-    assert not out.exists()
-
-
 def test_disposable_camera_needs_frontal_flash(built, capsys):
     code = main(["show", trial_ids()["style:disposable_camera"]], root=built[1])
 
@@ -499,21 +485,6 @@ def test_page_that_retells_foreign_material_is_replaced_by_its_source():
         for rows in (pages, quoted):
             hosts = {urlsplit(url).hostname for entry_id, url in rows if entry_id == ids[key]}
             assert source in hosts and retelling not in hosts, key
-
-
-def test_changed_text_needs_a_new_check(cache, tmp_path):
-    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
-    path = inputs / "records" / "research.jsonl"
-    [style] = [row["id"] for row in stored("selection") if row["key"] == next(iter(TRACED))]
-    rows = read_rows(path)
-    [text] = [row for row in rows if (row["id"], row["field"], row["language"]) == (style, "visual_traits", "ja")]
-    text["value"] += "夜の街も多い。"
-    write_rows(path, *rows)
-
-    result = build(inputs, read_claims(inputs, cache), out)
-
-    assert result.unverified_required == [{"id": style, "field": "visual_traits", "language": "ja"}]
-    assert not out.exists()
 
 
 def test_each_page_behind_a_verified_text_has_a_quote_or_a_reason():

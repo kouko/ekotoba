@@ -357,6 +357,8 @@ compare it with the source. The texts themselves stay in our own words.
   page that explicitly forbids quoting or reprinting. A ban in the terms of the site is one,
   and so is a notice that reprinting needs permission, unless the terms allow lawful
   quotation. The user decided this on 2026-12-24.
+- A ban on a page holds in every row that cites the page, whatever the entry or field. A ban
+  in the terms of a site holds for all its pages.
 - No quote from pixiv, Danbooru or 《画风图鉴》.
 - Without a quote, `quote` is null and `reason` says why: `page refuses automated reading`,
   `text not in the page source`, `page holds no supporting sentence` or `reuse not allowed`.
