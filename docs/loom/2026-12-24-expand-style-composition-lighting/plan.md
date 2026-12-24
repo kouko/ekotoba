@@ -124,7 +124,7 @@ the comparison of a real rebuild with it is expected to differ.
 
 **W3-05 Quotes and paraphrases after the reuse check**  after: W2-11, W3-03  acceptance: 3, 9
 - Files: inputs/records/, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
-- Test: A3 positive: general-notice-page-quoted; negative: banned-site-has-no-quote. A9 positive: cezanne-verified.
+- Test: A3 positive: general-notice-page-quoted; negative: banned-site-has-no-quote. A9 positive: cezanne-verified; negative: unverified-named-author-is-named.
 - Risk: Replaces stored quote rows by the site decisions, adds checked paraphrases and the author missed in W3-03 (REQ-3, REQ-9).
 
 **W3-04 First expanded build, with boundary test for excluded content**  after: W1-02, W3-05  acceptance: 1, 7, 8, 10, 11
