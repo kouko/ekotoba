@@ -245,3 +245,69 @@ Points for the user, checked again:
   theconversation.com 2.
 - moegirl supports `families` and `techniques` of ek-003118, ek-004024, ek-006526, ek-006534 and ek-009537.
 - An altered quote in a copy still passes the rebuild and is shown. The altered file was restored.
+
+## Re-run on 2026-12-25, at ba02842
+
+Full sha `ba02842aa35b10da8c6e2d9a08379b16e0396f44`; fixes 722e0b2..ba02842. Where a number differs from a section above, this
+section is the current one. All rows were tried again: the display code and the dataset changed, so no row could be carried
+over without doubt.
+
+Setup: new clones of ba02842, ad03758 and c122cdf, with the source snapshots copied into the first. An isolated install as in
+the README succeeded, and the installed `bin/ekotoba search 即可拍` listed ek-007522. Covering tests: `test_real_dataset.py`,
+`test_cli_search.py`, `test_cli_styles.py`, `test_dataset.py`, `test_inputs.py`, `test_plugin.py`, `test_cli_entry.py`:
+314 passed. Rebuild: exit 0, 9591 entries, 0 added, 0 changed, 0 removed; `git status` clean. The suite-run record for ba02842
+has `"result": "pass"`; I did not run the full suite. No web page was opened. The local command guard refused one combined
+command because of a process substitution. That comparison was dropped, as another script had already made it; the other
+parts were run as separate plain commands.
+
+Shipped data against ad03758: ek-008921 and ek-009011 are gone, no entry is new, and ek-006552, ek-006569 and ek-009539
+changed. No remaining record changed, so no quote, paraphrase, trait text or link did. No record points at a retired id.
+
+- 1: re-tested — verified / unverified: 攝影 27/127, 影視 27/39, 動畫 27/46, 手繪與繪畫 38/302, 印刷與平面 32/102, 3D 與遊戲
+  24/57. 126 styles have several families; `show ek-006544` gives 攝影、影視.
+- 2: re-tested — 721 style records: 147 common ones with background and traits in three languages, 574 with English traits only.
+  `show ek-008854` prints （無資料） for the background.
+- 3: re-tested — 1,356 quotes, 186 paraphrases, 78 reasons (56 / 17 / 4 / 1); no source of a verified text lacks all three, and
+  each has at least 2 pages and 2 languages. The four reasons are shown in Chinese; `show ek-009531` prints
+  來源改寫（非原文）. One page, one number: `show` of 341 entries (all common styles, all 169 term records, the 25 verified authors)
+  listed no address twice, left no gap in the numbers and missed no cited page.
+- 4: re-tested — ek-007522 近距離的正面閃光, 人工修正; ek-001533 無, 已查證; ek-008887 未整理.
+- 5: re-tested — the same ten terms as at ad03758, each in Chinese, Japanese and English: the right entry came first, 已查證.
+- 6: re-tested — ek-007521 畫面安排; ek-000499 and 4koma 作品形式; poster_(object) 物品, 書籍與文具.
+- 7: re-tested — all 7,517 ids present, no tag changed; words gone: the 5 refuted synonyms and 2 case-only name changes; 598
+  old words searched, 0 not found. The two retired ids were never among the 7,517. `show ek-008921` and `show ek-009011`:
+  這筆詞彙已移除, exit 1, without naming the entry that replaced them. `search "Cel-Shaded 3D"` finds ek-006552, `acid etching`
+  finds ek-006569, `Etching / Intaglio` finds nothing.
+- 8: re-tested — 147 common styles fully verified, 0 verified outside them, 574 marked 未查證. 12 of 314 unverified styles that
+  lack a Chinese or Japanese name were searched by English name: 12 found. Missing names among the 147: 37 Chinese, 31
+  Japanese, 20 both, 9 English. `paper-cutting film` and 剪紙動畫 find ek-009539; `cutout animation` now lists the technique
+  ek-008751 first and no longer ek-009539.
+- 9: re-tested — 1,217 authors, all with traits; 25 verified, 1,192 未查證; all 21 linked from common styles are verified. Every
+  recorded name of the 25, also with each of `·・．‧•` in place of its dot, finds the author; 0 misses. The persons, studios and
+  groups listed in the section above are still not entered. The user has since decided to include all of them, and to rename
+  the domain to `creator` with a `role` field, both in the next expansion (passed on by the main agent).
+- 10: re-tested — 82 names searched with `--all`: 44 of 44 supported and 34 of 34 unsettled found, 3 of 4 refuted ones not
+  found. 図面 still lists ek-006488 through `descriptions.ja`. Supported names show 已確認（AI）, unsettled ones 未確認.
+- 11: re-tested — 技法 54/572, 風格 111/245, 概念 1/58. ek-006517 shows 絲網印刷 and 本戴網點, 已查證; ek-006572 shows 即可拍;
+  ek-009542 （無資料）. 0 unverified technique links on common styles; 39 have none.
+- Flow A: re-tested — the same lookups with the same results. The files-only pattern gave 27 and 127. No real chat was opened.
+- Flow B: re-tested — unknown family, unknown group, no match, network denied, damaged file and missing file: same messages and
+  exit codes as before.
+
+Points for the user, checked again:
+- Size of `plugin/data`: 22,333,889 bytes. Entries: 9,591 (8,374 and 1,217), 2,074 of them new.
+- 11 entries whose names and synonyms were all confirmed at c122cdf now hold an unconfirmed one: the 9 above, and ek-006552 and
+  ek-006569 through their new synonyms `cel-shaded 3D` and `acid etching`.
+- Speed, median of 7, c122cdf and ba02842: `search 水彩` 0.34 / 0.47 s, `show jitome` 0.23 / 0.31 s, `check jitome`
+  0.25 / 0.30 s, `search 光 --all` 0.33 / 0.49 s.
+- Unopened terms, `reuse-terms.md`: 347 + 10 + 28 + 65 hosts, no host in two of the last three groups. Every host in the
+  records and in `inputs/records/` is covered by the note. 1,223 of the 1,356 quotes come from the 347, of which 345 have a
+  quote; 344 are left when `www.` is ignored. eiga.com, among the 28, is the one whose terms were opened. 457 of all quotes
+  come from Wikipedia.
+- The note heads the group of ten "Quoted, 10 hosts", but the data hold 0 quotes and 0 paraphrases from them. All ten have only
+  a reason in place of a quote: 9 "page refuses automated reading", 1 "text not in the page source" (publish.fid-media.de).
+- Sites that ban AI use and are still quoted: 14 with 45 quotes, no paraphrase. Unchanged: Game Developer 6 and Sketchfab 1
+  paraphrases, Apollo 2 paraphrases, Nintendo 1 quote, Mega Cat 2 quotes.
+- Adobe supports `families` and `techniques` of ek-008830 and ek-008827, `techniques` of ek-006526 and `families` of
+  ek-009480. moegirl and chinawriter as before.
+- An altered quote in the copy still passes the rebuild and is shown. The altered file was restored.
