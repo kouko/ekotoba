@@ -240,9 +240,19 @@
 {"id": "ek-007530", "field": "synonyms", "language": "en", "by": "ai", "add": "colour clash"}
 {"id": "ek-007552", "field": "names", "language": "ja", "by": "ai", "value": "アラン・リー"}
 {"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
+{"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
+{"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
 {"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
+{"id": "ek-008205", "field": "names", "language": "zh", "by": "ai", "value": "拉斯洛．莫侯利－納吉"}
+{"id": "ek-008205", "field": "synonyms", "language": "zh", "by": "ai", "add": "莫霍利-納吉·拉斯洛"}
+{"id": "ek-008205", "field": "names", "language": "ja", "by": "ai", "value": "モホイ＝ナジ・ラースロー"}
+{"id": "ek-008205", "field": "synonyms", "language": "ja", "by": "ai", "add": "モホリ＝ナジ・ラースロー"}
 {"id": "ek-008216", "field": "names", "language": "zh", "by": "ai", "value": "李禹煥"}
+{"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
+{"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
 {"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
+{"id": "ek-008421", "field": "names", "language": "zh", "by": "ai", "value": "畢卡索"}
+{"id": "ek-008421", "field": "synonyms", "language": "zh", "by": "ai", "add": "巴勃羅·魯伊斯·畢卡索"}
 {"id": "ek-008517", "field": "names", "language": "zh", "by": "ai", "value": "瑞安·丘奇"}
 {"id": "ek-008697", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョンソン"}
 {"id": "ek-008699", "field": "names", "language": "ja", "by": "ai", "value": "ウィリアム・ジョイス"}

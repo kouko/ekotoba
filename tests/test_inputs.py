@@ -94,6 +94,18 @@ CHECKED_TERMS = (  # the ten that the specification requires
     "rule_of_thirds", "leading_lines", "diagonal_composition", "frame_within_a_frame", "negative_space",
     "top_lighting", "underlighting", "backlighting", "sidelighting", "three-point_lighting",
 )
+NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
+    "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
+    "cubism": ["author:georges_braque", "author:picasso"],
+    "ligne_claire": ["author:herge"],
+    "pointillism": ["author:seurat"],
+    "pop_art": ["author:lichtenstein"],
+    "puppet_stop_motion_animation": ["author:jiri_trnka"],
+    "style:bauhaus": ["author:laszlo_moholy_nagy"],
+    "style:giallo": ["author:mario_bava"],
+    "style:hollywood_glamour_portrait": ["author:george_hurrell"],
+    "style:silhouette_cutout_animation": ["author:lotte_reiniger"],
+}
 DUPLICATE_AUTHOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
@@ -441,6 +453,16 @@ def test_techniques_of_common_styles_are_verified(common_styles):
     assert [key for key, links in linked.items() if not all(link["verified_by"] for link in links)] == []
 
 
+def test_named_authors_are_linked_and_verified(built, common_styles):
+    keys, records = {row["id"]: row["key"] for row in stored("selection")}, load(built[1]).records
+    links = {key: record["authors"] for key, record in common_styles.items() if record["authors"]}
+
+    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_AUTHORS
+    for link in (link for of_style in links.values() for link in of_style):
+        traits = {language: text["verified_by"] for language, text in records[link["value"]]["visual_traits"].items()}
+        assert (link["verified_by"], traits) == ("ai", {"zh": "ai", "ja": "ai", "en": "ai"}), keys[link["value"]]
+
+
 def without_background(research, checks):
     research[:] = [row for row in research if row["field"] != "historical_background"]
 
@@ -482,6 +504,20 @@ def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp
 
     found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
     assert found == [(style, *place) for place in named]
+    assert not out.exists()
+
+
+def test_unverified_named_author_is_named(cache, tmp_path):
+    inputs, out = copied_inputs(tmp_path), tmp_path / "data"
+    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
+    path = inputs / "records" / "checks.jsonl"
+    dropped, rows = (author, "visual_traits", "ja"), read_rows(path)
+    write_rows(path, *[row for row in rows if (row["id"], row["field"], row["language"]) != dropped])
+
+    result = build(inputs, read_claims(inputs, cache), out)
+
+    found = [(row["id"], row["field"], row["language"]) for row in result.unverified_required]
+    assert found == [dropped]
     assert not out.exists()
 
 
