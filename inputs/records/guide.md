@@ -234,13 +234,17 @@ on the other.
   founding dates, awards or sales.
 - The link between cause and result must stand on a page. Two facts side by side are
   no proof that one led to the other. If sources disagree or only suppose it, say so.
+  Do not join a cause from one page with a result from another, unless one of them
+  states the link.
 - Years, places and names of processes are allowed here; use only those that explain.
 - Composition and lighting terms: always look for it, such as who set down the rule,
   which trade it comes from, or why the light was placed there. A technique may have
   none: then return no rows and say what you searched. An explanation from optics or
-  perception is welcome if a page gives it.
+  perception is welcome if a page gives it. If sources cover one trade only, such as
+  cinema, the text names that trade.
 - Authors: only working methods, tools and influences that sources tie to the
-  pictures. No life story.
+  pictures. No life story. A method reported of one work is no habit, unless the
+  page says that the author usually works so; otherwise name the limit or leave it out.
 - A common style must have it. If no source explains the look, report it; the main
   agent then takes a spare.
 
