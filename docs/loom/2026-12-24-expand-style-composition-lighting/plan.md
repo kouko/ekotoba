@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — plan
 intent: 2026-12-24-expand-style-composition-lighting@7e38cca
-spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@7601e92
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@ecfeae6
 charter: 1.1
 
 ## Task DAG
@@ -80,6 +80,16 @@ the comparison of a real rebuild with it is expected to differ.
 - Test: A11 positive: technique-link-built; negative: link-to-a-style-rejected; boundary: unverified-link-of-common-style-is-named.
 - Risk: The core rule for entries of `style` widens from `style/look` (REQ-11). Decisions accept words that need a term record. Existing cases in the named test files are preserved.
 
+**W2-09 Source quotes in the lookup**  after: W2-08  acceptance: 3
+- Files: plugin/ekotoba/dataset.py, plugin/ekotoba/cli.py, tests/fixtures/dataset/, tests/test_dataset.py, tests/test_cli_styles.py
+- Test: A3 positive: quote-shown-with-its-source; negative: quote-for-an-uncited-page-rejected; boundary: missing-quote-shows-reason.
+- Risk: user-decided after W2-03 landed (REQ-3). Existing cases in the named test files are preserved. A record without the field is rejected, as for other fields.
+
+**W2-10 Source quotes in the build**  after: W2-09  acceptance: 3
+- Files: pipeline/records.py, pipeline/build.py, pipeline/maintain.py, tests/fixtures/inputs/, tests/test_records.py, tests/test_build_decisions.py, tests/test_maintain.py
+- Test: A3 positive: quote-built-from-input; negative: quote-over-300-characters-rejected; boundary: quote-leaves-with-its-reference.
+- Risk: Input `inputs/records/source-quotes.jsonl` (REQ-3). Quotes stay outside `research_hash`, so stored checks remain valid. Existing cases in the named test files are preserved.
+
 **W2-03 Stylebook decisions**  after: W2-08  acceptance: 1, 8, 9, 11
 - Files: inputs/records/stylebook-decisions.jsonl, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/mappings.jsonl, inputs/wikidata.jsonl, tests/test_inputs.py
 - Test: A1 positive: kept-styles-have-families; negative: unknown-family-rejected. A8 positive: every-stylebook-style-decided; boundary: omitted-style-has-reason. A9 positive: every-author-has-field; negative: biography-text-removed. A11 positive: named-movements-are-styles; negative: science-fiction-left-movement.
@@ -92,7 +102,7 @@ the comparison of a real rebuild with it is expected to differ.
 
 ### Wave 3 — volume research
 
-**W3-01 Common styles**  after: W2-03, W2-04  acceptance: 1, 2, 4, 8, 11
+**W3-01 Common styles**  after: W2-03, W2-04, W2-10  acceptance: 1, 2, 4, 8, 11
 - Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
 - Test: A1 positive: 15-per-family; boundary: analogue-and-digital-covered. A2 positive: common-styles-have-background; negative: missing-background-is-named. A4 positive: conditions-assessed; boundary: empty-list-is-checked. A8 positive: 140-to-160-verified; negative: single-language-text-fails. A11 positive: common-style-techniques-verified; negative: unverified-technique-is-named.
 - Risk: Batches by origin, one writer and one checker each. A style that cannot meet the source rule is replaced (REQ-8). Batches write separate files, merged by one agent.
@@ -135,6 +145,7 @@ the comparison of a real rebuild with it is expected to differ.
 ② — behaviour — 「以上就是你要的使用方式嗎？」
 ② — behaviour — 「這些改動可以嗎？」 (later addition by the user, unasked: 「特徵敘述也加上日文版」; 「原文名稱應該要加（作為查證用） 另外我發現特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」; 「同意，刪除 analogue_digital 並修改驗收條件」; 「特定風格會慣用特定的技法組合 但是特定技法並不見得只會綁定單一風格使用」)
 ② — behaviour — 「你同意這個版本和三點調整嗎？」 (answer: 「同意，更新規格並開始套用」)
+② — behaviour — 「要新增 `source_quotes`，保存關鍵原句嗎？」 (answer: 「好 新增 source_quotes」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about an author; boundary test W3-04 in `tests/test_real_dataset.py`.
