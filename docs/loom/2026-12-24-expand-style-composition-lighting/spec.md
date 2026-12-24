@@ -1,10 +1,14 @@
 # Styles, composition and lighting in the shared vocabulary — spec
-intent: 2026-12-24-expand-style-composition-lighting@b3dc0db
-confirmed-behavior: 2026-12-24 @ae2d1ca
+intent: 2026-12-24-expand-style-composition-lighting@7e38cca
+confirmed-behavior: 2026-12-24 @bb133a1
 pre-build-review: required — image-prompt and later skills read the new style and author records, so their shape is a shared contract that is costly to change
 
 Terms: a **style** is an overall look: tone, material texture and way of drawing
-space. A **family** is one of the six groups a style is browsed by. A **trait
+space. Every word of the main category `style` is in one of three **groups**: a
+**technique** names how a picture is made, a **style** in the narrow sense names a
+recognisable overall look, and a **concept** names a theme, genre, idea or feeling
+that can be shown in clearly different looks. Where a rule below speaks of styles
+with families, traits and conditions, it holds for all three groups. A **family** is one of the six groups a style is browsed by. A **trait
 text** says what is visible in a style, in an author's work, or when a
 composition or lighting term is used. A **historical background** says how it came to look
 that way: the materials, equipment, process, technical limits or historical
@@ -49,12 +53,18 @@ REQ-9 — Authors
 REQ-10 — Corrected synonyms
   WHEN verification finds that a name or synonym of lens flare, blue hour, golden hour, blueprint, cyanotype or lithography names something else, the entry shall no longer hold it as a name or synonym, nor hold another one that contains it unless that one was itself found correct; each one found correct shall still find its word, and any other one that stays unsettled shall be kept and marked 未確認; 藍調時刻 shall find blue hour if the sources support it → Acceptance #10
 
+REQ-11 — Techniques, styles and concepts
+  WHEN the user asks for the techniques, styles or concepts, of all families or of one, the lookup shall list only the words of that group; WHEN the user opens a style, it shall show the techniques the style habitually uses with the 已查證 or 未查證 mark, and （無資料） when none is recorded; WHEN the user opens a technique, it shall show the styles recorded as using it; every recorded technique of a common style shall be verified → Acceptance #11
+
 ## Design decision
-- Styles stay in `visual-basics`, as the earlier intent requires, in a new subcategory `style/look` of 畫風與質感. A style that already has an entry, such as 水彩, keeps its id and its place. agent-decided: a consumer limited to `visual-basics` gets every style, and no second domain needs references.
+- Styles stay in `visual-basics`, as the earlier intent requires, in the subcategories of 畫風與質感, with two new ones: `style/look` for an overall look that is neither a movement nor a period, and `style/concept`. A style that already has an entry, such as 水彩, keeps its id and its place. agent-decided: a consumer limited to `visual-basics` gets every style, and no second domain needs references.
+- The group follows from the subcategory: `medium`, `line`, `brushwork`, `colouring`, `effects` and `finish` are techniques; `movement`, `period` and `look` are styles; `concept` is the concepts. user-decided (2026-12-24: 「大框架可以沿用美術界使用的做法 細分可能就不用」, 「同意，加上 concept」). Cataloguing standards of the Getty keep technique and style apart; `look`, `concept` and the finer division are this project's own and are described so in the catalogue. A word used in its own right in two senses, such as 像素畫, has one main place and a secondary one, and is listed in both groups; a style that merely uses a technique has none for it.
+- Placement is tested in this order: a movement, school or tradition named in art history is a style; a word whose pictures may differ clearly in line, colour and surface and share only a theme or feeling is a concept; a word that names an operation, material or single treatment is a technique; any other overall look is a style. A kind of finished object, such as a menu, goes to `composition/work-form`. The words now in 畫風與質感 are placed by the same test, so 科幻 and 賽博龐克 become concepts; ids and names stay.
+- `techniques` holds entry ids of techniques, not texts, so one technique has one name; a missing technique is added as an entry first. The list of styles using a technique is derived by the lookup, never stored. Defining and merely usual techniques are not told apart: judges disagreed on them. user-decided for both (2026-12-24: 「同意，更新規格並開始套用」). For a common style each link is verified like a named author; for others only techniques named in the source text are linked, unverified. Lighting, framing and setting stay conditions.
 - Authors form the new domain `visual-authors` in its own folder, category `author`, with subcategories by field: `fine-art`, `photography`, `film`, `animation`, `comics`, `illustration`, `graphic-digital`. pinned by Constraints for the separate files; agent-decided for the domain form. The earlier promise that adding a domain leaves limited queries unchanged applies to this domain; new entries in `visual-basics` may appear in its results.
 - Everything new about a style, an author or a term sits in a **record**, apart from the entry and joined by `id`. Entry fields keep their schema and meaning, and the entry's own descriptions remain source originals. The researched text is a separate field written by AI and labelled so; it therefore replaces no source text and translates none, and the earlier boundary on descriptions stands. agent-decided.
 - 已確認 and 已查證 are separate facts. `confirmed` keeps covering entry fields only; `verified_by` exists only on record values and never changes `confirmed`. For an entry with a record, lists show the 已查證 or 未查證 mark of its trait text in place of the confirmation state; the detail view shows both, each beside its own value. A record value that the user corrected has `verified_by` `user`, needs no references or check, passes the build gate, and shows 人工修正 instead of the AI wording.
-- Core for the AI confirmation of entry fields: as before, except that entries in `style/look` count only when they are common styles; checked terms and authors named in common styles are added. Other new entries stay unconfirmed. This narrows the earlier rule that all style entries are confirmed, as the new Constraints ask for unverified styles. An unsettled synonym is listed in an authored file, stays unconfirmed, and is exempt from the build failure on unconfirmed core fields.
+- Core for the AI confirmation of entry fields: as before, except that entries of the main category `style` that this change adds count only when they are common styles or techniques of one; checked terms and authors named in common styles are added. Other new entries stay unconfirmed. This narrows the earlier rule that all style entries are confirmed, as the new Constraints ask for unverified styles. An unsettled synonym is listed in an authored file, stays unconfirmed, and is exempt from the build failure on unconfirmed core fields.
 - A value in a record is verified by AI only when the stored check matches a hash of the value together with its references, and its references include at least two independent sources in at least two languages and one in the origin language. When no usable source in the origin language exists, the check records the reason and the detail view shows it. A changed text or reference makes the value unverified. The `conditions` of a common style may not be null; an empty list needs a stored check but no references. The build fails while a common style, an author it names, or a checked term has an unverified record value.
 - The historical background is a field of its own, `historical_background`, shown before the traits. user-decided for the name (2026-12-24: 「用 historical_background」) and that it is given (2026-12-24: 「特徵敘述只是單純敘述視覺 沒有先敘述為何會產生那種視覺效果的歷史因素」); and that it stands apart from the traits, because `image-prompt` writes the visible traits into a prompt and the history would only disturb it, while a person choosing a style reads both. It explains how the look or the technique arose and names the visible result; general history without one is left out. It is never called `background` alone, which means the area behind the subject in this dataset. Common styles must have a verified one. Composition and lighting terms are always researched for one, such as where a rule or a lighting pattern comes from, as the user expects them to have it at times; it stays empty when sources tell nothing. Authors have it where sources explain the look, covering working methods only. Unverified styles have none.
 - Whether a style is analogue or digital is no field. user-decided (2026-12-24: 「同意，刪除 analogue_digital 並修改驗收條件」): the historical background and the traits already tell it, and the value was hard to judge for looks made both ways. The list of common styles still covers both.
@@ -65,7 +75,7 @@ REQ-10 — Corrected synonyms
 - Independence: language versions of one article that translate each other, and pages that copy one another, count as one source. A text that cannot meet the rule stays unverified with the reason recorded; a common style that fails is replaced by another. The rule itself is pinned by Constraints; the minimum of two is agent-decided and was told to the user.
 - Researched trait texts, historical backgrounds and conditions are written in Traditional Chinese, Japanese and English from the sources read, with no copied passages beyond names and terms, and every language version is checked against the sources. English is included because image prompts use it. user-decided for Japanese (2026-12-24: 「特徵敘述也加上日文版」); agent-decided that conditions follow. Unverified styles and authors keep their English original only.
 - Research and check are separate agent runs. The checker receives the text and the URLs, not the writer's notes, and answers per statement: supported, unsupported or unreadable. A statement that is not supported is removed or rewritten and checked again. Results are stored as input files; the build makes no model call.
-- Unverified styles and authors come from comfyui-stylebook (MIT) at a pinned commit, English text as published. Its files are parsed as text, never imported or executed. Families and conditions for these styles are judged by AI and marked AI-made and unverified. Chinese and Japanese names are filled only from a source with a reviewed match, such as Wikidata (CC0). A stylebook style that fits no family, describes an object instead of a look, or duplicates another is left out and listed with its reason, so every style of that source is accounted for.
+- Unverified styles and authors come from comfyui-stylebook (MIT) at a pinned commit, English text as published. Its files are parsed as text, never imported or executed. Families and conditions for these styles are judged by AI and marked AI-made and unverified. Chinese and Japanese names are filled only from a source with a reviewed match, such as Wikidata (CC0). A stylebook style that names a theme goes to `style/concept`; one that names an object, garment, scene, camera device or light goes to the category that fits it, as an ordinary word with a term record; one that has an entry already is matched to it. Only duplicates and excluded content are left out and listed with the reason, so every style of that source is accounted for. user-decided (2026-12-24: 「有些詞彙比較像是抽象概念 不是直接的畫風區分 但是我認為還是有用處」).
 - `handraw-style` is not used: it requires a displayed credit, and the common styles are researched anyway. 《画风图鉴》 supplies gap checks and search leads only; none of its text or prompts is stored, research records included, and a lead counts only after another source supports it. The second is pinned by Constraints.
 - The list of common styles is authored: each family has at least 15, analogue and digital looks both occur where the family has both, and Taiwan, Hong Kong, China, Japan and Korea are represented. The list of checked terms is authored too and may include existing entries; each item must have a name in all three languages. agent-decided: reversible.
 - Lighting angle, camera angle, layout and colour arrangement are never style traits; where a style depends on one, it is a condition. pinned by Constraints.
@@ -74,7 +84,7 @@ REQ-10 — Corrected synonyms
 - Search order is unchanged. Trait texts are searched at the level of descriptions. A name found exactly keeps its place, because entries without a usage count follow counted ones of the same level.
 - Source removal: every record input states `derived_from`. Removing a source removes its texts and the AI judgements derived from it, and references to it. A style left without families or traits loses its record and leaves family lists, any other record left without traits is dropped, and links to a removed author are dropped too; the entries follow the existing rule. The researched texts have the register id `ekotoba-research`; their references are pages, not register sources.
 - The minors boundary applies to all new names and texts through the existing rules and a review of what they flag. Author records describe the work only: no biography, health, opinions or private facts.
-- Synonym corrections cover `ek-000774`, `ek-006545`, `ek-006489`, `ek-006488`, `ek-006562` and `ek-006599`, their names and synonyms in all three languages, through the existing corrections file and under the same source rule. A word that sources use for two of these entries stays on both. A hit through a description or trait text is allowed: it shows the text that matched. user-decided: correct the suspect synonyms in this change; agent-decided: the entries.
+- Synonym corrections cover `ek-000774`, `ek-006545`, `ek-006489`, `ek-006488`, `ek-006562` and `ek-006599`, their names and synonyms in all three languages, and the Chinese synonyms of `ek-000856`, through the existing corrections file and under the same source rule. A word that sources use for two of these entries stays on both. A hit through a description or trait text is allowed: it shows the text that matched. user-decided: correct the suspect synonyms in this change; agent-decided: the entries.
 - The visual-vocabulary skill learns the new command, the author domain, the marks, the exit code rule for author-only matches, and the fallback for agents that cannot run scripts.
 - Not doing: prompt output, image tests, storyboard, manga or animation-production terms beyond light and composition, a list of works, a review of any other existing synonyms.
 
@@ -83,7 +93,7 @@ REQ-10 — Corrected synonyms
 Entry records are unchanged. Records are JSON Lines, sorted by `id`, in
 `records/styles.jsonl`, `records/terms.jsonl` and `records/authors.jsonl`; the
 catalogue names each file and its kind in `record_files`, and the family ids with
-their names in `families`. The manifest covers them.
+their names in `families`; each subcategory of `style` names its `group`. The manifest covers them.
 
 | field | in | type | null or empty |
 |---|---|---|---|
@@ -94,6 +104,7 @@ their names in `families`. The manifest covers them.
 | `historical_background.zh`, `.ja`, `.en` | all | record value holding text | null when no text; filled in all three languages or in none |
 | `original_name` | all | record value holding text, with one more field `language`, a code such as `ko` | null when the origin language is Chinese, Japanese or English, or none was found |
 | `conditions` | styles | object with `zh`, `ja` and `en`, each a record value holding a list of texts | null: not assessed; an empty list: none |
+| `techniques` | styles | list of record values, each holding the entry id of a technique | empty when none is recorded |
 | `authors` | styles | list of record values, each holding an author entry id | empty when none is named |
 
 A **record value** holds `value`, `source`, `origin` (`source`, `ai` or
@@ -109,8 +120,9 @@ A **record value** holds `value`, `source`, `origin` (`source`, `ai` or
 |---|---|
 | all | `schema_version` is 2; every version 1 field keeps its meaning |
 | `search` | `author_total`: matching authors left out of `results`, 0 when the search is limited to a domain; in each result `verified_by` of the trait text, and `has_record`, which tells unverified from no record |
-| `show` | `record`: the record as stored, or null; in `authors` each item also has the author's `names` |
+| `show` | `record`: the record as stored, or null; in `authors` and `techniques` each item also has the `names` of its entry; `used_by` of a technique: list of `id`, `names`, `verified_by` |
 | `styles` without a family | `families`: list of `id`, `name`, `verified_total`, `unverified_total` |
+| `styles` with `--group` | the same, counting or listing only that group, with `group` |
 | `styles` with a family | `family`, `verified_total`, `unverified_total`, `results`: list of `id`, `names`, `families`, `verified_by`; unverified ones only with `--all` |
 
 `search` exits 0 when `total` or `author_total` is above 0, so `total` may be 0
@@ -125,6 +137,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 - Trait texts as entry descriptions — mixes AI-written text with source originals and entangles two kinds of check.
 - A tree of family, style and tweak — a style with several families would need copies.
 - Translating all unverified texts into Chinese in the dataset — about 650 AI translations nobody checked; the agent can explain a text in the chat and mark that as its own.
+- Technique, meaning and idea as separate properties of every word — closer to theory, but about 1,500 judgements and harder to browse; a secondary place covers the words that are both.
 - Authors in ordinary results — over a thousand names and descriptions would crowd out vocabulary.
 
 ## Current state evidence
@@ -141,6 +154,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | case | what the user does | what they see |
 |---|---|---|
 | Success, a family | asks "有哪些攝影畫風" | verified styles first, each with name and one line of traits, then how many unverified ones there are |
+| Success, techniques | asks "普普藝術慣用什麼技法" or "哪些風格會用網點" | the recorded techniques, or the styles recorded as using it, with the marks |
 | Success, one style | asks "即可拍是什麼感覺" | why it looks that way, traits, necessary conditions, 已查證 or 未查證, sources |
 | Success, unverified style | asks about one | the recorded English text, marked 未查證, with the agent's explanation in the user's language marked as its own |
 | Success, an author | asks "新海誠的畫面有什麼特徵" | the visible traits of the work, the mark and the sources |
@@ -157,7 +171,9 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | Success, families | `ekotoba styles` | the six families, each with its number of verified and unverified styles; exit 0 |
 | Success, one family | `ekotoba styles 攝影` | the verified styles, one per line: id, Chinese name, Japanese name, English name, mark; then "另有 N 種未查證；加上 --all 可看全部"; exit 0 |
 | Success, whole family | `ekotoba styles 攝影 --all` | verified styles, then unverified ones; exit 0 |
-| Success, one style | `ekotoba show <id>` | all existing fields, then original name with its language, families (畫風大類), historical background (歷史背景), traits (視覺特徵), necessary conditions ("無" when there are none, "未整理" when not assessed), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, and a note when no source in the origin language was usable; exit 0 |
+| Success, one group | `ekotoba styles 攝影 --group 技法` | only the techniques of that family; `--group` takes 技法, 風格 or 概念 or their ids, and works without a family too; exit 0 |
+| Success, a technique | `ekotoba show <id>` | as for a style, and 慣用此技法的風格 with id and name of each; exit 0 |
+| Success, one style | `ekotoba show <id>` | all existing fields, then original name with its language, families (畫風大類), historical background (歷史背景), traits (視覺特徵), necessary conditions ("無" when there are none, "未整理" when not assessed), usual techniques (慣用技法), authors, each with "已查證（AI 依來源核對）", "人工修正" or "未查證", the sources, and a note when no source in the origin language was usable; exit 0 |
 | Success, general search | `ekotoba search 水彩` | vocabulary and styles as today; when authors match too, "另有 N 位作者相符；加上 --domain visual-authors 可查看"; exit 0 |
 | Success, author | `ekotoba search 新海誠 --domain visual-authors` | the matching authors, one per line, with the mark; exit 0 |
 | Only authors match | `ekotoba search 新海誠` | no vocabulary result, and the line that says how to see the matching authors; exit 0 |
@@ -166,6 +182,7 @@ with exit code 0. An unknown family gives the error `unknown_family` with
 | Empty | a search with no match at all | "找不到相符的詞" and a suggestion; exit 1 |
 | In progress | runs any lookup | no progress line; the result is printed directly |
 | Error, unknown family | `ekotoba styles <unknown>` | "沒有這個畫風大類" and the six names; exit 2 |
+| Error, unknown group | `ekotoba styles --group <unknown>` | "沒有這個分組" and the three names; exit 2 |
 | Error, dataset missing or damaged | runs any lookup | the file concerned and what to do; exit 2 |
 
 Paths: families lead to a family's list, a list leads to one style by id, and a
