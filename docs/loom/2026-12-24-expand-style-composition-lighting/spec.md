@@ -1,5 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — spec
 intent: 2026-12-24-expand-style-composition-lighting@cf6e837
+confirmed-behavior: 2026-12-24 @bf26491
 pre-build-review: required — image-prompt and later skills read the new style and author records, so their shape is a shared contract that is costly to change
 
 Terms: a **style** is an overall look: tone, material texture and way of drawing
