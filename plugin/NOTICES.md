@@ -221,6 +221,19 @@ on the machine of the user, and the lookup marks them as local.
 The project's own content: categories, corrections, and some names and synonyms,
 marked as made by AI or by hand. No licence is stated for it.
 
+## ekotoba-research
+
+- Name: ekotoba-research
+- Version: 1
+
+The project's own texts about styles, terms and authors in `data/records/`, written
+and checked by AI. Each names the web pages that support it. No licence is stated
+for these texts.
+
+A record can also hold a short quote from such a page, in `source_quotes`, with the
+address of the page. A quote is not the project's own text; the rights stay with
+its author.
+
 ## tagcomplete
 
 - Name: a1111-sd-webui-tagcomplete

@@ -7,6 +7,87 @@
     {
       "categories": [
         {
+          "file": "visual-authors/author.jsonl",
+          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "id": "author",
+          "name": {
+            "en": "Author",
+            "ja": "作者",
+            "zh": "作者"
+          },
+          "serves": {
+            "image-prompt": "whose visible manner the picture follows"
+          },
+          "subcategories": [
+            {
+              "id": "author/animation",
+              "name": {
+                "en": "Animation",
+                "ja": "アニメーション",
+                "zh": "動畫"
+              }
+            },
+            {
+              "id": "author/comics",
+              "name": {
+                "en": "Comics",
+                "ja": "漫画",
+                "zh": "漫畫"
+              }
+            },
+            {
+              "id": "author/film",
+              "name": {
+                "en": "Film",
+                "ja": "映画",
+                "zh": "電影"
+              }
+            },
+            {
+              "id": "author/fine-art",
+              "name": {
+                "en": "Fine art",
+                "ja": "美術",
+                "zh": "美術"
+              }
+            },
+            {
+              "id": "author/graphic-digital",
+              "name": {
+                "en": "Graphic and digital",
+                "ja": "グラフィック・デジタル",
+                "zh": "平面與數位"
+              }
+            },
+            {
+              "id": "author/illustration",
+              "name": {
+                "en": "Illustration",
+                "ja": "イラストレーション",
+                "zh": "插畫"
+              }
+            },
+            {
+              "id": "author/photography",
+              "name": {
+                "en": "Photography",
+                "ja": "写真",
+                "zh": "攝影"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "visual-authors",
+      "name": {
+        "en": "Visual authors",
+        "ja": "視覚作家",
+        "zh": "視覺作者"
+      }
+    },
+    {
+      "categories": [
+        {
           "file": "visual-basics/body.jsonl",
           "holds": "The body itself: build, skin, body parts, marks, and features people do not have. Hair and face have their own categories.",
           "id": "body",
@@ -206,7 +287,7 @@
         },
         {
           "file": "visual-basics/composition.jsonl",
-          "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus, layout.",
+          "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus; also how the picture is arranged and what form of work it is.",
           "id": "composition",
           "name": {
             "en": "Composition and view",
@@ -225,7 +306,16 @@
               }
             },
             {
-              "holds": "how much of the subject is in the picture, and which part or thing it concentrates on",
+              "holds": "how things are placed in the picture and how the picture is divided: symmetry, empty space, lines that lead the eye, several views or insets side by side",
+              "id": "composition/arrangement",
+              "name": {
+                "en": "Arrangement",
+                "ja": "画面の配置",
+                "zh": "畫面安排"
+              }
+            },
+            {
+              "holds": "how much of the subject is in the picture, what the edge cuts off, and which part or thing it concentrates on",
               "id": "composition/framing",
               "name": {
                 "en": "Framing",
@@ -233,18 +323,19 @@
               }
             },
             {
-              "holds": "cropping, several views or panels, and pictures made as a cover, poster, card or page",
-              "id": "composition/layout",
-              "name": {
-                "en": "Layout and cropping",
-                "zh": "版面與裁切"
-              }
-            },
-            {
               "id": "composition/lens",
               "name": {
                 "en": "Lens, focus and camera effects",
                 "zh": "鏡頭、對焦與攝影效果"
+              }
+            },
+            {
+              "holds": "what kind of work or page the picture is made as, such as a comic, cover, poster, card, chart or reference sheet",
+              "id": "composition/work-form",
+              "name": {
+                "en": "Work form",
+                "ja": "作品の形式",
+                "zh": "作品形式"
               }
             }
           ]
@@ -754,7 +845,7 @@
         },
         {
           "file": "visual-basics/style.jsonl",
-          "holds": "How the picture is made and what its surface looks like: medium, brushwork, colouring, line, period, movement, effects.",
+          "holds": "How the picture is made, what overall look it has, and which theme or idea it shows. Each subcategory is in one of three groups. Technique, how a picture is made: medium, line, brushwork, colouring, effects, finish, motion. Style, a recognisable overall look: movement, period, look. Concept, a theme, genre, idea or feeling: concept.",
           "id": "style",
           "name": {
             "en": "Style and texture",
@@ -765,6 +856,7 @@
           },
           "subcategories": [
             {
+              "group": "technique",
               "id": "style/brushwork",
               "name": {
                 "en": "Brushwork",
@@ -772,6 +864,7 @@
               }
             },
             {
+              "group": "technique",
               "id": "style/colouring",
               "name": {
                 "en": "Colouring method",
@@ -779,6 +872,17 @@
               }
             },
             {
+              "group": "concept",
+              "holds": "themes, genres, ideas and feelings that can be shown in clearly different looks, such as science fiction or vanitas; a class of this project, not of a cataloguing standard",
+              "id": "style/concept",
+              "name": {
+                "en": "Concept",
+                "ja": "コンセプト",
+                "zh": "概念"
+              }
+            },
+            {
+              "group": "technique",
               "holds": "grain, blur, mosaic, glitch and similar processing",
               "id": "style/effects",
               "name": {
@@ -787,6 +891,7 @@
               }
             },
             {
+              "group": "technique",
               "id": "style/finish",
               "name": {
                 "en": "Surface finish",
@@ -794,6 +899,7 @@
               }
             },
             {
+              "group": "technique",
               "holds": "line quality, and outlines around figures",
               "id": "style/line",
               "name": {
@@ -802,6 +908,17 @@
               }
             },
             {
+              "group": "style",
+              "holds": "a recognisable overall look that is neither a movement nor a period: overall tone, material texture and way of drawing space together, such as a kind of film, print or painting; one technique or effect alone goes to the subcategories of techniques. A class of this project, not of a cataloguing standard",
+              "id": "style/look",
+              "name": {
+                "en": "Overall look",
+                "ja": "全体の画風",
+                "zh": "整體畫風"
+              }
+            },
+            {
+              "group": "technique",
               "holds": "material or technique the picture is made with, such as paint, pencil or 3D rendering",
               "id": "style/medium",
               "name": {
@@ -810,7 +927,18 @@
               }
             },
             {
-              "holds": "movements, and national or regional traditions of painting; also genres and aesthetics, such as cyberpunk or fantasy",
+              "group": "technique",
+              "holds": "techniques of animation, shooting and editing that show only when the picture moves, such as a jump cut or limited animation; a making process visible in one still picture, such as cel animation or stop motion, belongs to medium",
+              "id": "style/motion",
+              "name": {
+                "en": "Motion technique",
+                "ja": "動きの技法",
+                "zh": "動態技法"
+              }
+            },
+            {
+              "group": "style",
+              "holds": "styles named in art history: movements, schools, and national or regional traditions of painting",
               "id": "style/movement",
               "name": {
                 "en": "Art movement",
@@ -818,6 +946,7 @@
               }
             },
             {
+              "group": "style",
               "id": "style/period",
               "name": {
                 "en": "Period style",
@@ -936,5 +1065,54 @@
         "zh": "基礎視覺"
       }
     }
-  ]
+  ],
+  "families": [
+    {
+      "id": "photography",
+      "name": {
+        "en": "Photography",
+        "zh": "攝影"
+      }
+    },
+    {
+      "id": "film-tv",
+      "name": {
+        "en": "Film and television",
+        "zh": "影視"
+      }
+    },
+    {
+      "id": "animation",
+      "name": {
+        "en": "Animation",
+        "zh": "動畫"
+      }
+    },
+    {
+      "id": "drawing-painting",
+      "name": {
+        "en": "Drawing and painting",
+        "zh": "手繪與繪畫"
+      }
+    },
+    {
+      "id": "print-graphic",
+      "name": {
+        "en": "Print and graphic design",
+        "zh": "印刷與平面"
+      }
+    },
+    {
+      "id": "3d-games",
+      "name": {
+        "en": "3D and games",
+        "zh": "3D 與遊戲"
+      }
+    }
+  ],
+  "record_files": {
+    "authors": "records/authors.jsonl",
+    "styles": "records/styles.jsonl",
+    "terms": "records/terms.jsonl"
+  }
 }
