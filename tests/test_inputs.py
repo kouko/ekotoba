@@ -10,7 +10,7 @@ import shutil
 
 import pytest
 
-from ekotoba.dataset import normalise
+from ekotoba.dataset import load, normalise
 from pipeline.build import build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
@@ -22,6 +22,7 @@ MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
     "light-colour", "style", "symbols",
 ]
+AUTHOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -33,6 +34,14 @@ PLACED = {  # the examples of the spec for words that combine two parts
     "nurse": "subject/occupation",
     "lens_flare": "light-colour/effects",
     "film_grain": "style/effects",
+}
+FORMER_LAYOUT = {  # the examples of the spec that are entries already; "rule of thirds" is not one yet
+    "negative_space": "composition/arrangement",
+    "symmetry": "composition/arrangement",
+    "cover": "composition/work-form",
+    "4koma": "composition/work-form",
+    "poster_(medium)": "composition/work-form",
+    "cropped_head": "composition/framing",
 }
 EXPLICIT = {
     "sex": "pose/sexual-acts",
@@ -62,8 +71,8 @@ WRONG_SENSES = {  # tag or term -> the item and article that its name leads to, 
 
 
 def categories():
-    [domain] = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
-    return domain["categories"]
+    domains = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
+    return [category for domain in domains for category in domain["categories"]]
 
 
 def tag(name):
@@ -73,7 +82,9 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == MAIN_CATEGORIES
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "author"]
+    assert [name for name in ids if name.startswith("author/")] == [f"author/{field}" for field in AUTHOR_FIELDS]
+    assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():
         for subcategory in category["subcategories"]:
@@ -209,6 +220,22 @@ def test_every_selected_id_has_a_category():
     for row in decisions.values():
         assert row["subcategory"] in places[row["category"]], row["key"]
         assert row["origin"] == "ai"
+
+
+def test_arrangement_and_work_form_are_apart():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in FORMER_LAYOUT} == FORMER_LAYOUT
+    assert [key for key, place in places.items() if place == "composition/layout"] == []
+
+
+def test_every_published_id_keeps_its_word():
+    selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
+    published = load(INPUTS.parent / "plugin" / "data").entries.values()
+    tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
+
+    assert {entry["id"] for entry in published} - selected.keys() == set()
+    assert {entry_id: selected[entry_id] for entry_id in tags} == tags
 
 
 def test_unplaced_tag_goes_to_review():

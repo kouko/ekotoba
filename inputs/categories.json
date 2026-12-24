@@ -153,13 +153,14 @@
         {
           "id": "composition",
           "name": {"zh": "構圖與視角", "en": "Composition and view"},
-          "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus, layout.",
+          "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus; also how the picture is arranged and what form of work it is.",
           "serves": {"image-prompt": "how the picture is framed"},
           "subcategories": [
-            {"id": "composition/framing", "name": {"zh": "取景範圍", "en": "Framing"}, "holds": "how much of the subject is in the picture, and which part or thing it concentrates on"},
+            {"id": "composition/framing", "name": {"zh": "取景範圍", "en": "Framing"}, "holds": "how much of the subject is in the picture, what the edge cuts off, and which part or thing it concentrates on"},
             {"id": "composition/angle", "name": {"zh": "角度與方向", "en": "Angle and direction"}, "holds": "the place and direction from which the viewer sees the subject"},
             {"id": "composition/lens", "name": {"zh": "鏡頭、對焦與攝影效果", "en": "Lens, focus and camera effects"}},
-            {"id": "composition/layout", "name": {"zh": "版面與裁切", "en": "Layout and cropping"}, "holds": "cropping, several views or panels, and pictures made as a cover, poster, card or page"}
+            {"id": "composition/arrangement", "name": {"zh": "畫面安排", "ja": "画面の配置", "en": "Arrangement"}, "holds": "how things are placed in the picture and how the picture is divided: symmetry, empty space, lines that lead the eye, several views or insets side by side"},
+            {"id": "composition/work-form", "name": {"zh": "作品形式", "ja": "作品の形式", "en": "Work form"}, "holds": "what kind of work or page the picture is made as, such as a comic, cover, poster, card, chart or reference sheet"}
           ]
         },
         {
@@ -189,7 +190,8 @@
             {"id": "style/period", "name": {"zh": "年代風格", "en": "Period style"}},
             {"id": "style/movement", "name": {"zh": "藝術流派", "en": "Art movement"}, "holds": "movements, and national or regional traditions of painting; also genres and aesthetics, such as cyberpunk or fantasy"},
             {"id": "style/effects", "name": {"zh": "畫面效果", "en": "Picture effects"}, "holds": "grain, blur, mosaic, glitch and similar processing"},
-            {"id": "style/finish", "name": {"zh": "表面質感", "en": "Surface finish"}}
+            {"id": "style/finish", "name": {"zh": "表面質感", "en": "Surface finish"}},
+            {"id": "style/look", "name": {"zh": "整體畫風", "ja": "全体の画風", "en": "Overall look"}, "holds": "a whole look with a style record: overall tone, material texture and way of drawing space together, such as a kind of film, print or painting; one technique or effect alone goes to the other subcategories"}
           ]
         },
         {
@@ -203,6 +205,27 @@
             {"id": "symbols/speech-text", "name": {"zh": "對話框與文字", "en": "Speech bubbles and text"}, "holds": "speech bubbles, and words written in the picture"},
             {"id": "symbols/motion-lines", "name": {"zh": "動態線", "en": "Motion lines"}},
             {"id": "symbols/interface", "name": {"zh": "介面與框線", "en": "Interface and frames"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-authors",
+      "name": {"zh": "視覺作者", "ja": "視覚作家", "en": "Visual authors"},
+      "categories": [
+        {
+          "id": "author",
+          "name": {"zh": "作者", "ja": "作者", "en": "Author"},
+          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "serves": {"image-prompt": "whose visible manner the picture follows"},
+          "subcategories": [
+            {"id": "author/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
+            {"id": "author/photography", "name": {"zh": "攝影", "ja": "写真", "en": "Photography"}},
+            {"id": "author/film", "name": {"zh": "電影", "ja": "映画", "en": "Film"}},
+            {"id": "author/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
+            {"id": "author/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
+            {"id": "author/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
+            {"id": "author/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}}
           ]
         }
       ]

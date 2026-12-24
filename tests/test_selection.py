@@ -341,9 +341,10 @@ def test_recorded_output_builds_and_loads(root):
     }
     assert set(dataset.excluded) == {normalise(EXCLUDED_KEY), "plain alias", "other alias"}
     assert dataset.held == {"sailor senshi uniform"}
-    [domain] = dataset.catalogue["domains"]
-    assert len(domain["categories"]) == 13
-    assert sum(len(category["subcategories"]) for category in domain["categories"]) == 97
+    assert [
+        (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
+        for domain in dataset.catalogue["domains"]
+    ] == [(1, 7), (13, 99)]  # visual-authors, visual-basics
 
 
 def test_author_is_selected_into_the_domain_of_its_category(root):
