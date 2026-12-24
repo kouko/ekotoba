@@ -70,8 +70,9 @@ def test_json_reports_the_stored_text_that_matched(search):
 
     assert code == 0
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "total": 1,
+        "author_total": 0,
         "results": [
             {
                 "id": "ek-000001",
@@ -79,6 +80,8 @@ def test_json_reports_the_stored_text_that_matched(search):
                 "anime_tag": "jitome",
                 "usage_count": 20000,
                 "confirmed": False,
+                "has_record": False,
+                "verified_by": None,
                 "matched_field": "synonyms.zh",
                 "matched_text": "輕蔑的眼神",
             }
@@ -92,6 +95,8 @@ def test_json_reports_the_stored_text_that_matched(search):
         ("鄙视眼", "names.zh", "鄙視眼"),
         ("怀疑", "descriptions.zh", "半閉著眼、帶有不屑或懷疑的眼神。"),
         ("scornful eyes", "tag_aliases", "scornful_eyes"),
+        ("眼窩", "traits.zh", "頭頂與肩膀明亮，眼窩落在陰影裡。"),
+        ("shadowed eye", "traits.en", "Bright hair and shoulders, shadowed eye sockets."),
     ],
 )
 def test_matched_field_names_where_the_text_is_stored(search, query, field, text):
@@ -129,6 +134,44 @@ def test_domain_filters_results(search):
     assert search("微笑", "--domain", "storyboard")[0] == 1
 
 
+# Acceptance 9 of the styles change
+
+SHINKAI = "ek-000105\t新海誠\t新海誠\t無動漫標籤\t無使用次數\t已查證\n"
+AUTHOR_LEFT = "另有 1 位作者相符；加上 --domain visual-authors 可查看\n"
+
+
+def test_author_found_in_the_author_domain(search):
+    for query in ("新海誠", "新海诚", "makoto shinkai", "天空"):
+        assert search(query, "--domain", "visual-authors") == (0, SHINKAI)
+
+    report = json.loads(search("新海誠", "--domain", "visual-authors", "--json")[1])
+    [author] = report["results"]
+    assert report["author_total"] == 0
+    assert (author["has_record"], author["verified_by"], author["confirmed"]) == (True, "ai", False)
+
+
+def test_general_search_counts_authors_and_lists_none(search, dataset):
+    assert search("新海誠") == (0, AUTHOR_LEFT)
+    code, output = search("新海誠", "--json")
+    assert (code, json.loads(output)) == (0, {"schema_version": 2, "total": 0, "author_total": 1, "results": []})
+
+    add_entry(dataset, 10, "天空", confirmed_by="ai")
+    sky = "ek-000010\t天空\t（無資料）\t無動漫標籤\t無使用次數\t已確認\n"
+    assert search("天空", root=dataset) == (0, sky + AUTHOR_LEFT)
+    assert search("天空", "--domain", "visual-basics", root=dataset) == (0, sky)
+
+
+def test_trait_text_is_searched_at_the_level_of_descriptions(search, dataset):
+    add_entry(dataset, 10, "甲", description="眼窩", count=5)
+    add_entry(dataset, 11, "乙", description="眼窩")
+    add_entry(dataset, 200, "大眼窩")
+
+    code, output = search("眼窩", root=dataset)
+
+    assert ids(output) == ["ek-000200", "ek-000010", "ek-000011", "ek-000104"]
+    assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無動漫標籤\t無使用次數\t已查證"
+
+
 def test_unknown_domain_exit_2(search):
     code, output = search("微笑", "--domain", "manga")
     assert code == 2
@@ -138,7 +181,7 @@ def test_unknown_domain_exit_2(search):
     code, output = search("微笑", "--domain", "manga", "--json")
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "unknown_domain",
         "message": output_message(output),
         "domains": ["visual-basics", "storyboard", "visual-authors"],
@@ -235,25 +278,25 @@ def test_no_match(search, query):
 
     code, output = search(query, "--json")
     assert code == 1
-    assert json.loads(output) == {"schema_version": 1, "total": 0, "results": []}
+    assert json.loads(output) == {"schema_version": 2, "total": 0, "author_total": 0, "results": []}
 
 
 @pytest.mark.parametrize(
     "argv",
     [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
      ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
-     ["check", "jitome", "--all"], ["sources", "extra"], ["sources", "-_-"],
+     ["check", "jitome", "--all"], ["sources", "extra"], ["styles", " "], ["sources", "-_-"],
      ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
 def test_incomplete_command(capsys, tmp_path, argv):
     # The dataset is missing, so reading it would give another message.
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
-    assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "sources", "check"))
+    assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out
-    assert json.loads(output) == {"schema_version": 1, "error": "usage", "message": output_message(output)}
+    assert json.loads(output) == {"schema_version": 2, "error": "usage", "message": output_message(output)}
 
 
 def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
@@ -275,7 +318,7 @@ def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
     code, output = search("眼", "--json", root=dataset)
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "dataset_unusable",
         "message": output_message(output),
         "file": FACE,
@@ -297,7 +340,7 @@ def test_damaged_local_wiki_names_the_fetch_command(search, dataset, tmp_path):
     code, output = search("眼", "--json", root=dataset, local_wiki=wiki)
     assert code == 2
     assert json.loads(output) == {
-        "schema_version": 1,
+        "schema_version": 2,
         "error": "dataset_unusable",
         "message": output_message(output),
         "file": str(wiki),
