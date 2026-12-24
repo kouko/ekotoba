@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新的分類、畫風特徵與查證標示，目前的文件沒有定義這些內容
 evidence: [docs/loom/2026-12-24-expand-style-composition-lighting/research]
 status: confirmed 2026-12-24
-intent_confirmed_sha: c2fc7131979c22e5c18086c984de12fc8d97181b
+intent_confirmed_sha: 04169c9633664b310e91b241915983e998720731
 publication: automatic — authorized 2026-12-24 by kouko
 
 ## Problem
@@ -15,7 +15,7 @@ publication: automatic — authorized 2026-12-24 by kouko
 
 ## Acceptance
 1. 可以依大類（攝影、影視、動畫、手繪與繪畫、印刷與平面、3D 與遊戲）取得該類的畫風；同一種畫風可以屬於多個大類。
-2. 每種畫風可以查看看得見的特徵，以及屬於類比、數位或兩者皆可。
+2. 每種畫風可以查看歷史背景與看得見的特徵。
 3. 每則特徵敘述可以分辨有沒有查證；查證過的可以查看來源。
 4. 有必要條件的畫風會標明那些條件，例如即可拍的正面閃光。
 5. 用中文、日文或英文都能查到常用的構圖方式與打光方向，例如三分法、引導線、對角線構圖、框架式構圖、頂光與底光。
