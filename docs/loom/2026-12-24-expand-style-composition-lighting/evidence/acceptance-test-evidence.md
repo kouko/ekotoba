@@ -165,3 +165,83 @@ Tried on 2026-12-24, in a clean copy of the project at cf688f2 (`cf688f2b073ca07
   (sina), ek-003118 one or two tones (medibangpaint.com). ek-009379 cites technews.tw; that it reprints ifanr is not
   recorded in the notes I searched.
 - README: 本專案自己的內容尚未指定授權.
+
+## Re-run on 2026-12-25, at ad03758
+
+Full sha `ad03758b1807f8de60c479a74c08211c19ce7439`; fixes 1086520..ad03758. The sections above describe cf688f2. Where a
+number differs, this section is the current one.
+
+Setup: a new clone at ad03758, with the source snapshots copied in. An isolated install as in the README succeeded, and the
+installed `bin/ekotoba search 即可拍` listed ek-007522. Covering tests: `test_real_dataset.py`, `test_cli_search.py`,
+`test_cli_styles.py`, `test_build_decisions.py`, `test_plugin.py`: 180 passed. Rebuild: exit 0, 9593 entries, 0 added,
+0 changed, 0 removed; `git status` clean. A suite-run record for ad03758 has `"result": "pass"`; I did not run the full
+suite. No web page was opened. The local command guard refused one combined command, because it redirected output to a path
+held in a variable. None of it ran; the checks were then run as separate plain commands without a redirect.
+
+- 1: re-tested — `styles`, then all six families with and without `--all`: 攝影 27/127, 影視 27/39, 動畫 27/47, 手繪與繪畫
+  38/302, 印刷與平面 32/103, 3D 與遊戲 24/58 (verified / unverified). 127 styles have several families; `show ek-006544`
+  gives 攝影、影視.
+- 2: re-tested — all 147 common styles have background and traits in three languages; the other 576 have traits and no
+  background. `show ek-008854` prints （無資料） for the background.
+- 3: re-tested — 1,356 quotes, 186 paraphrases, 78 reasons (56 / 17 / 4 / 1); no source of a verified text lacks all three.
+  Reasons are now in Chinese: ek-002709 網頁禁止轉載, ek-001533 網頁拒絕自動讀取, ek-006637 網頁中沒有支持這段敘述的句子,
+  ek-009371 網頁原始碼中沒有這段文字. Against cf688f2: 5 quotes withdrawn, all from ghibli-museum.jp (4 in ek-009531, 1 in
+  ek-009247), 79 added, 16 paraphrases added, none lost. `show ek-009531` prints 來源改寫（非原文） for the withdrawn ones.
+  I did not compare the 79 new quotes with their pages.
+- 4: re-tested — ek-007522 近距離的正面閃光, 人工修正; ek-001533 無, 已查證; ek-008887 未整理. 5 common styles have conditions.
+- 5: re-tested — 三分法, 引導線, 對角線構圖, 框架式構圖, 負空間, 頂光, 底光, 逆光, 側光 and 三點式打光, each searched by a
+  Chinese, a Japanese and an English word: the right entry came first, 已查證. All 28 chosen terms have three names and
+  verified traits.
+- 6: re-tested — `show ek-007521`: 畫面安排; `show ek-000499` and `show 4koma`: 作品形式; `show "poster_(object)"`: 物品,
+  書籍與文具.
+- 7: re-tested — all 7,517 ids are present and no tag changed; no id of cf688f2 is lost, and the new ones are ek-009586 to
+  ek-009593. Words gone: the 5 refuted synonyms and 2 case-only name changes. 598 old words searched, 0 not found.
+- 8: re-tested — 147 common styles fully verified, 0 verified outside them, 576 marked 未查證. 12 of 316 unverified styles
+  that lack a Chinese or Japanese name were searched by English name: 12 found. Missing names are unchanged (37 / 31 / 20 both).
+- 9: re-tested — 1,217 authors, all with traits. 25 are verified; the other 1,192 are 未查證. All 21 authors linked from
+  common styles are verified. Every recorded name and synonym of the 25, also with each of `·・．‧•` in place of its dot,
+  finds the author with `--domain visual-authors`; 0 misses. Without the domain, `search 新海誠` gives 另有 1 位作者相符 and
+  no author row.
+
+  | Named in | Person | Now |
+  |---|---|---|
+  | ek-009367 | Osamu Dezaki | ek-009590, 已查證, linked |
+  | ek-006578 | Takao Saito | ek-009592, 已查證, linked |
+  | ek-006551 | Zheng Mantuo | ek-009593, 已查證, linked |
+  | ek-009506 | Ma Wing-shing | ek-009589, 已查證, linked |
+  | ek-009506 | Ryoichi Ikegami | ek-009591, 已查證, not linked: named only as an influence on Ma |
+  | ek-006562 | Anna Atkins | ek-009587, 已查證, linked |
+  | ek-009247 | Aleksandr Petrov, Caroline Leaf | ek-009586, ek-009588, 已查證, linked |
+  | ek-008990 | Norman McLaren | ek-008372, 已查證, linked |
+
+  Alphonse Mucha (ek-008343) is now verified and linked from ek-005348. Vladimir Tatlin (ek-008671) is verified and not
+  linked from ek-006558: his texts are about reliefs, the entry is about 1920s advertising and does not name him.
+  I went through the capitalised names in the English texts of all 147 common styles. Named, and "找不到相符的詞" in the author
+  domain: Senefelder (ek-006599), Robert W. Wood (ek-006592), John Herschel (ek-006562), Nicolas-Jacques Conté (ek-001876),
+  Adolphe Alexandre Martin (ek-009443), Frederick Scott Archer (ek-009490), Watanabe Shozaburo, publisher (ek-006629), Run Run
+  Shaw (ek-009559), Tomoya Asano (ek-009548); Disney, UPA, Square Enix, Fleischer Studios, Buck; Year 24 Group (ek-009532),
+  Provoke (ek-009536). I count none of them as an author in the sense of this line: inventors and scientists, publishers and
+  producers, studios, groups. That reading was given to me, not decided by the user; the report asks.
+  Names marked 未確認: 馬栄成, 出﨑統, 亞歷山大．彼得羅夫, Aleksandr Petrov, 諾曼·麥克拉倫. Caroline Leaf has no Chinese name;
+  卡洛琳·利夫 is an unconfirmed synonym and finds her. `さいとうたかを` without the dot finds nothing.
+- 10: re-tested — all 82 names searched with `--all`: 44 of 44 supported and 34 of 34 unsettled found, 3 of 4 refuted ones no
+  longer lead to their word. 図面 still lists ek-006488 through `descriptions.ja`, which the spec allows. Supported names now
+  show 已確認（AI）and unsettled ones 未確認, for example 藍調時刻 and 藍色時間 in `show ek-006545`.
+- 11: re-tested — 技法 54/574, 風格 111/246, 概念 1/58. ek-006517 shows 絲網印刷 and 本戴網點, 已查證; ek-006572 shows 即可拍.
+  0 unverified technique links on common styles; 39 have none.
+- Flow A: re-tested — the same lookups, taking the part of the agent, with the same results: 頂光 is found by `正上方` and
+  `真上`, not by `頭頂`. The new advice in `SKILL.md` on dots works: `洛特.雷妮格` finds ek-008241. The files-only pattern gave
+  27 and 127. No real chat was opened.
+- Flow B: re-tested — unknown family, unknown group, no match, network denied, damaged file and missing file gave the same
+  messages and exit codes as before.
+
+Points for the user, checked again:
+- Size of `plugin/data`: 22,337,357 bytes. Entries: 9,593.
+- Speed, median, c122cdf and ad03758: `search 水彩` 0.34 / 0.48 s, `show jitome` 0.23 / 0.30 s, `check jitome` 0.23 / 0.31 s,
+  `search 光 --all` 0.34 / 0.48 s. cf688f2 in the same session: 0.45, 0.31, 0.31, 0.47 s.
+- `reuse-terms.md`: 163 site decisions, 30 sites that ban AI use, 347 hosts never opened, and ten more named there. 1,223 of
+  the 1,356 quotes come from the 347, 0 from the ten; 457 of all quotes come from Wikipedia.
+- Sites that ban AI use and are still quoted: 14 with 45 quotes. Changes to the list above: kotobank.jp 6,
+  theconversation.com 2.
+- moegirl supports `families` and `techniques` of ek-003118, ek-004024, ek-006526, ek-006534 and ek-009537.
+- An altered quote in a copy still passes the rebuild and is shown. The altered file was restored.
