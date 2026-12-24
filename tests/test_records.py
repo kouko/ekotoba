@@ -32,9 +32,9 @@ AUTHORS = {
 CAMERA_VALUES = [
     ("families", None, ["film-tv", "photography"]),
     ("era", None, "analogue"),
-    ("traits", "zh", "前景過亮、背景很暗。"),
-    ("traits", "ja", "前景が明るく、背景が暗い。"),
-    ("traits", "en", "Bright foreground, dark background."),
+    ("visual_traits", "zh", "前景過亮、背景很暗。"),
+    ("visual_traits", "ja", "前景が明るく、背景が暗い。"),
+    ("visual_traits", "en", "Bright foreground, dark background."),
     ("conditions", "zh", ["機身正面閃光"]),
     ("conditions", "ja", ["カメラ正面からのフラッシュ"]),
     ("conditions", "en", ["frontal on-camera flash"]),
@@ -162,7 +162,7 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
         },
         "families": verified(["photography", "film-tv"]),
         "era": verified("analogue"),
-        "traits": {
+        "visual_traits": {
             "zh": verified("前景過亮、背景很暗。"),
             "ja": verified("前景が明るく、背景が暗い。"),
             "en": verified("Bright foreground, dark background."),
@@ -194,13 +194,13 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
     ids=["value", "reference", "added-reference"],
 )
 def test_change_after_the_check_makes_a_value_unverified(stored, out, changes):  # noqa: F811
-    row = research(TERM, "traits", "en", "Bright hair.")
+    row = research(TERM, "visual_traits", "en", "Bright hair.")
     add_rows(stored, "records/research.jsonl", {**row, **changes})
     add_rows(stored, "records/checks.jsonl", check(row))
 
     build(stored, RECORD_CLAIMS, out)
 
-    trait = load(out).records[TERM]["traits"]["en"]
+    trait = load(out).records[TERM]["visual_traits"]["en"]
     assert (trait["verified_by"], trait["references"]) == (None, [])
 
 
@@ -219,13 +219,13 @@ def test_change_after_the_check_makes_a_value_unverified(stored, out, changes): 
          "two-sources"],
 )
 def test_source_rule(stored, out, changes, result, verified_by):  # noqa: F811
-    row = research(TERM, "traits", "en", "Bright hair.", **changes)
+    row = research(TERM, "visual_traits", "en", "Bright hair.", **changes)
     add_rows(stored, "records/research.jsonl", row)
     add_rows(stored, "records/checks.jsonl", check(row, **result))
 
     build(stored, RECORD_CLAIMS, out)
 
-    trait = load(out).records[TERM]["traits"]["en"]
+    trait = load(out).records[TERM]["visual_traits"]["en"]
     assert trait["verified_by"] == verified_by
     assert trait["origin_language_note"] == (row["origin_language_note"] if verified_by else None)
 
@@ -242,7 +242,7 @@ def test_source_rule(stored, out, changes, result, verified_by):  # noqa: F811
 )
 def test_original_name_needs_one_page_in_its_language(stored, out, changes, result, verified_by):  # noqa: F811
     row = original_name(**changes)
-    traits = [research(TERM, "traits", language, f"trait {language}") for language in ("zh", "ja", "en")]
+    traits = [research(TERM, "visual_traits", language, f"trait {language}") for language in ("zh", "ja", "en")]
     add_checked(stored, *traits)
     add_rows(stored, "records/research.jsonl", row)
     add_rows(stored, "records/checks.jsonl", check(row, **result))
@@ -262,7 +262,7 @@ def test_original_name_needs_one_page_in_its_language(stored, out, changes, resu
 def test_background_of_a_required_term_must_be_verified(stored, out):  # noqa: F811
     rows = [
         research(TERM, field, language, f"{field} {language}")
-        for field in ("traits", "historical_background") for language in ("zh", "ja", "en")
+        for field in ("visual_traits", "historical_background") for language in ("zh", "ja", "en")
     ]
     add_checked(stored, *rows[:-1])
     add_rows(stored, "records/research.jsonl", rows[-1])
@@ -288,12 +288,12 @@ def test_unverified_common_style_blocks_publish_but_is_reviewable(stored, out): 
 
     assert result.unverified_required == [
         *(missing(CAMERA, "historical_background", language) for language in ("zh", "ja", "en")),
-        missing(CAMERA, "traits", "ja"), missing(CAMERA, "traits", "en"),
+        missing(CAMERA, "visual_traits", "ja"), missing(CAMERA, "visual_traits", "en"),
         *(missing(CAMERA, "conditions", language) for language in ("zh", "ja", "en")),
-        *(missing(TERM, "traits", language) for language in ("zh", "ja", "en")),
+        *(missing(TERM, "visual_traits", language) for language in ("zh", "ja", "en")),
     ]
     [record] = result.records["styles"]
-    assert record["traits"]["en"]["value"] == en["value"] and record["conditions"] is None
+    assert record["visual_traits"]["en"]["value"] == en["value"] and record["conditions"] is None
     assert {CAMERA, TERM} <= result.core and FOG not in result.core
     assert contents(out) == before
 
@@ -321,15 +321,15 @@ def test_author_named_by_a_common_style_is_required(stored, out):  # noqa: F811
 
     result = build(stored, RECORD_CLAIMS, out)
 
-    assert result.unverified_required == [missing(AUTHOR, "traits", language) for language in ("zh", "ja", "en")]
+    assert result.unverified_required == [missing(AUTHOR, "visual_traits", language) for language in ("zh", "ja", "en")]
     assert AUTHOR in result.core and OTHER_AUTHOR not in result.core
 
     texts = {"zh": "天空明亮。", "ja": "空が明るい。", "en": "Bright skies."}
-    add_checked(stored, *(research(AUTHOR, "traits", language, text) for language, text in texts.items()))
+    add_checked(stored, *(research(AUTHOR, "visual_traits", language, text) for language, text in texts.items()))
     assert build(stored, RECORD_CLAIMS, out).unverified_required == []
     records = load(out).records
     assert [link["value"] for link in records[CAMERA]["authors"]] == [AUTHOR]
-    assert records[OTHER_AUTHOR]["traits"]["en"]["verified_by"] is None
+    assert records[OTHER_AUTHOR]["visual_traits"]["en"]["verified_by"] is None
 
 
 def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
@@ -351,7 +351,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "historical_background": {"zh": None, "ja": None, "en": None},
             "families": unverified(["drawing-painting"], "ekotoba", "ai"),
             "era": unverified("both", "ekotoba", "ai"),
-            "traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
+            "visual_traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
             "conditions": None,
             "authors": [],
         },
@@ -359,7 +359,7 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "id": OTHER_AUTHOR,
             "original_name": None,
             "historical_background": {"zh": None, "ja": None, "en": None},
-            "traits": {"zh": None, "ja": None, "en": unverified("Long static shots.", "comfyui-stylebook", "source")},
+            "visual_traits": {"zh": None, "ja": None, "en": unverified("Long static shots.", "comfyui-stylebook", "source")},
         },
     }
 
@@ -372,7 +372,7 @@ def test_user_correction_is_verified_by_the_user(stored, out):  # noqa: F811
     require(stored, CAMERA)
     add_rows(
         stored, "records/corrections.jsonl",
-        {"id": CAMERA, "field": "traits", "language": "en", "value": "A bright face before a dark room."},
+        {"id": CAMERA, "field": "visual_traits", "language": "en", "value": "A bright face before a dark room."},
         {"id": CAMERA, "field": "authors", "language": None, "value": []},
         {"id": CAMERA, "field": "historical_background", "language": "en", "value": "The flash reaches little."},
         {"id": CAMERA, "field": "original_name", "language": "fr", "value": "Appareil inventé"},
@@ -388,7 +388,7 @@ def test_user_correction_is_verified_by_the_user(stored, out):  # noqa: F811
             "origin_language_note": None,
         }
 
-    assert record["traits"]["en"] == corrected("A bright face before a dark room.")
+    assert record["visual_traits"]["en"] == corrected("A bright face before a dark room.")
     assert record["historical_background"]["en"] == corrected("The flash reaches little.")
     assert record["original_name"] == {**corrected("Appareil inventé"), "language": "fr"}
     assert record["authors"] == []
@@ -399,9 +399,9 @@ def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F8
     families, *others = camera_rows()
     add_checked(
         stored, {**families, "derived_from": ["jp-assist"]}, *others,
-        research(FOG, "traits", "en", "Grey mist.", derived_from=["jp-assist"]),
-        research(TERM, "traits", "zh", "頭髮明亮。"),
-        research(TERM, "traits", "en", "Bright hair.", derived_from=["jp-assist"]),
+        research(FOG, "visual_traits", "en", "Grey mist.", derived_from=["jp-assist"]),
+        research(TERM, "visual_traits", "zh", "頭髮明亮。"),
+        research(TERM, "visual_traits", "en", "Bright hair.", derived_from=["jp-assist"]),
         research(TERM, "historical_background", "zh", "玻璃屋頂採光。"),
         research(TERM, "historical_background", "ja", "ガラス屋根から採光した。"),
         research(TERM, "historical_background", "en", "Glass roofs.", derived_from=["jp-assist"]),
@@ -413,8 +413,8 @@ def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F8
 
     records = load(out).records
     assert records.keys() == {FOG, OTHER_AUTHOR, TERM}
-    assert records[FOG]["traits"]["en"]["value"] == "Soft grey shapes."
-    assert records[TERM]["traits"]["en"] is None
+    assert records[FOG]["visual_traits"]["en"]["value"] == "Soft grey shapes."
+    assert records[TERM]["visual_traits"]["en"] is None
     assert records[TERM]["historical_background"] == {"zh": None, "ja": None, "en": None}
     assert records[TERM]["original_name"] is None
 
@@ -454,7 +454,7 @@ def test_row_and_list_order_do_not_change_the_result(stored, out, tmp_path):  # 
     assert contents(tmp_path / "again") == contents(out)
 
 
-TRAIT = research(TERM, "traits", "en", "Bright hair.")
+TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
 
 
 @pytest.mark.parametrize(
@@ -479,7 +479,7 @@ TRAIT = research(TERM, "traits", "en", "Bright hair.")
         ("checks", check(TRAIT, result="fine"), "fine"),
         ("checks", check(TRAIT, result="unreadable"), "reason"),
         ("checks", check(TRAIT, hash="abc"), "hash"),
-        ("corrections", {"id": TERM, "field": "traits", "language": "en", "value": None}, "None"),
+        ("corrections", {"id": TERM, "field": "visual_traits", "language": "en", "value": None}, "None"),
         ("required", {"id": TERM, "kind": "author"}, "author"),
         ("required", {"id": AUTHOR, "kind": "style"}, AUTHOR),
         ("stylebook-decisions", {**FOG_DECISION, "key": "mist"}, "mist"),
@@ -527,7 +527,7 @@ def test_incomplete_style_is_named(stored, out, left_out, named):  # noqa: F811
 @pytest.mark.parametrize(
     ("row", "named"),
     [
-        (original_name(), "traits"),
+        (original_name(), "visual_traits"),
         (research(TERM, "historical_background", "zh", "玻璃屋頂採光。"), "historical_background ja"),
     ],
     ids=["no-trait-text", "background-in-one-language"],

@@ -13,7 +13,7 @@
                of that field, also for an entry that no longer exists.
                Chinese is given in Traditional. Setting "subcategory" also sets
                the main category in front of its slash.
-               The fields of a record are "traits", "historical_background" and
+               The fields of a record are "visual_traits", "historical_background" and
                "conditions", with a language, "original_name", with the code of
                its own language, such as ko, and "families", "era" and "authors",
                without one.

@@ -22,7 +22,8 @@ research.jsonl    one researched value per row:
                           It cannot stand beside a page in that language
 
     field         language               value
-    "traits"      "zh", "ja" or "en"     text
+    "visual_traits"
+                  "zh", "ja" or "en"     text: what is visible
     "historical_background"
                   "zh", "ja" or "en"     text: why it looks that way. Needs a row
                                          for each language
@@ -134,7 +135,7 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 FAMILY, ERA, AUTHORS = ("families", None), ("era", None), ("authors", None)
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in RECORD_LANGUAGES]
-TRAITS = [("traits", language) for language in RECORD_LANGUAGES]
+TRAITS = [("visual_traits", language) for language in RECORD_LANGUAGES]
 CONDITIONS = [("conditions", language) for language in RECORD_LANGUAGES]
 SLOTS = [ORIGINAL_NAME, FAMILY, ERA, *BACKGROUND, *TRAITS, *CONDITIONS, AUTHORS]
 STYLE_SLOTS = {FAMILY, ERA, *CONDITIONS, AUTHORS}
@@ -222,7 +223,7 @@ def _values(rows, removed):
         slots = values[row["id"]]
         text = rows.stylebook[row["key"]]["traits"]
         if text is not None:
-            slots["traits", "en"] = _value(text, STYLEBOOK_SOURCE, "source")
+            slots["visual_traits", "en"] = _value(text, STYLEBOOK_SOURCE, "source")
         if removed.intersection(row["derived_from"]):
             shortened.add(row["id"])
         elif row["families"] is not None:
@@ -323,7 +324,7 @@ def _unverified_slots(slots, is_style):
 def _check_complete(entry_id, slots, is_style):
     absent = [slot for slot in (FAMILY, ERA) if is_style and slot not in slots]
     if not any(slot in slots for slot in TRAITS):
-        absent.append(("traits", None))
+        absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
         if any(slot in slots for slot in group):
             absent += [slot for slot in group if slot not in slots]
@@ -341,7 +342,7 @@ def _with_texts(record, slots):
     if not all(background.values()):
         background = dict.fromkeys(RECORD_LANGUAGES)
     return {
-        **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "traits": traits,
+        **record, "original_name": slots.get(ORIGINAL_NAME), "historical_background": background, "visual_traits": traits,
     }
 
 
@@ -538,7 +539,7 @@ def _check_texts(content):
 
 
 def _check_value(field, content):
-    if field in ("traits", "historical_background", "original_name"):
+    if field in ("visual_traits", "historical_background", "original_name"):
         _check_text(content)
     elif field == "era":
         _check(content in ERAS, f"unknown era {content!r}")

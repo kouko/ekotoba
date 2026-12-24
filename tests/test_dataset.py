@@ -179,9 +179,9 @@ def test_load_records():
     assert camera["families"]["value"] == ["photography", "film-tv"]
     assert camera["era"]["value"] == "analogue"
     assert camera["conditions"]["en"]["value"] == ["frontal on-camera flash"]
-    assert camera["traits"]["ja"]["value"] == "手前が明るく飛び、背景は暗く沈む。色は暖かい。"
-    assert camera["traits"]["en"]["verified_by"] == "ai"
-    assert camera["traits"]["en"]["references"][0] == {
+    assert camera["visual_traits"]["ja"]["value"] == "手前が明るく飛び、背景は暗く沈む。色は暖かい。"
+    assert camera["visual_traits"]["en"]["verified_by"] == "ai"
+    assert camera["visual_traits"]["en"]["references"][0] == {
         "title": "Invented page on disposable-camera (ja)",
         "url": "https://example.org/ja/disposable-camera",
         "language": "ja",
@@ -212,7 +212,7 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000101", ["era", "value"], "modern", id="unknown-era"),
         pytest.param(STYLES, "ek-000101", ["families", "value"], ["sculpture"], id="unknown-family"),
         pytest.param(STYLES, "ek-000102", ["families", "value"], [], id="no-family"),
-        pytest.param(STYLES, "ek-000102", ["traits", "en"], None, id="no-trait-text"),
+        pytest.param(STYLES, "ek-000102", ["visual_traits", "en"], None, id="no-trait-text"),
         pytest.param(STYLES, "ek-000101", ["historical_background", "ja"], None, id="background-missing-in-one-language"),
         pytest.param(STYLES, "ek-000101", ["historical_background", "en", "value"], " ", id="blank-background"),
         pytest.param(STYLES, "ek-000101", ["original_name", "language"], "zh-TW", id="original-name-in-chinese"),
@@ -221,11 +221,11 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000101", ["conditions", "ja", "value"], [], id="conditions-empty-in-one-language"),
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
         pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
-        pytest.param(TERMS, "ek-000104", ["traits", "en", "references"], [], id="ai-text-without-reference"),
-        pytest.param(TERMS, "ek-000104", ["traits", "en", "references", 0, "url"], "", id="reference-without-url"),
-        pytest.param(TERMS, "ek-000104", ["traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
-        pytest.param(TERMS, "ek-000104", ["traits", "en", "origin_language_note"], "", id="blank-note"),
-        pytest.param(AUTHORS, "ek-000105", ["traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references"], [], id="ai-text-without-reference"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references", 0, "url"], "", id="reference-without-url"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
+        pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "origin_language_note"], "", id="blank-note"),
+        pytest.param(AUTHORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
     ],
 )
 def test_damaged_record_is_named(dataset, file, entry_id, path, content):

@@ -43,9 +43,9 @@ ek-000001\t有動漫標籤\t未確認
 中文同義詞：輕蔑的眼神［來源：ekotoba；人工修正；已確認（使用者）］
 日文同義詞：（無資料）
 英文同義詞：（無資料）
-中文說明：半閉著眼、帶有不屑或懷疑的眼神。［來源：wangjue520；未確認；由簡體轉換，原文：半闭着眼、带有不屑或怀疑的眼神。］
-日文說明：（無資料）
-英文說明：（無資料）
+中文來源說明：半閉著眼、帶有不屑或懷疑的眼神。［來源：wangjue520；未確認；由簡體轉換，原文：半闭着眼、带有不屑或怀疑的眼神。］
+日文來源說明：（無資料）
+英文來源說明：（無資料）
 動漫標籤：jitome［來源：tagcomplete；未確認］
 標籤別名：scornful_eyes［來源：tagcomplete；未確認］
 使用次數：20000［來源：tagcomplete；未確認］
@@ -107,12 +107,12 @@ def test_empty_field_shown(run):
     assert lines[0] == "ek-000006\t無動漫標籤\t未確認"
     empty = [line.removesuffix("：（無資料）") for line in lines if line.endswith("：（無資料）")]
     assert empty == ["次要分類", "日文名稱", "中文同義詞", "日文同義詞", "英文同義詞",
-                     "中文說明", "日文說明", "英文說明", "動漫標籤", "標籤別名", "使用次數"]
+                     "中文來源說明", "日文來源說明", "英文來源說明", "動漫標籤", "標籤別名", "使用次數"]
 
 
 def test_revision_shown(run):
     assert (
-        "英文說明：Painting with pigments suspended in water.［來源：wikipedia；未確認；"
+        "英文來源說明：Painting with pigments suspended in water.［來源：wikipedia；未確認；"
         "條目：https://en.wikipedia.org/wiki/Watercolor_painting；版本：1000000001］\n"
     ) in run("show", "watercolor_(medium)")[1]
 
@@ -124,7 +124,7 @@ def test_local_wiki_text_shown_as_unconfirmed_and_local(run, tmp_path):
 
     output = run("show", "jitome", local_wiki=wiki)[1]
 
-    assert "英文說明：Invented text.［來源：danbooru-wiki；未確認；僅存本機，不屬於資料集］\n" in output
+    assert "英文來源說明：Invented text.［來源：danbooru-wiki；未確認；僅存本機，不屬於資料集］\n" in output
 
 
 @pytest.mark.parametrize(

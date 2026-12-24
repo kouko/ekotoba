@@ -50,7 +50,7 @@ entry and joined to it by "id". An entry has at most one. Records of the kind
 "authors" belong to entries of the domain "visual-authors", the others to
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
-    traits                        {"zh", "ja", "en"}: record value holding what is
+    visual_traits                 {"zh", "ja", "en"}: record value holding what is
                                   visible, or null; one language at least
     historical_background         {"zh", "ja", "en"}: record value holding why it
                                   looks that way: the materials, equipment, process,
@@ -293,7 +293,7 @@ def _check_record(record, kind, entries, families, sources):
     record_id = record["id"]
     is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
     _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
-    traits = [record["traits"][language] for language in RECORD_LANGUAGES]
+    traits = [record["visual_traits"][language] for language in RECORD_LANGUAGES]
     _check(any(traits), f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:

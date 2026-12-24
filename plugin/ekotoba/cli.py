@@ -32,7 +32,7 @@ search:
 `results` holds the first 10 matches, or all with --all. `matched_field` is
 "names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases",
 "descriptions.<language>" or, for a text of the record, "original_name",
-"traits.<language>" or "historical_background.<language>"; <language> is "zh",
+"visual_traits.<language>" or "historical_background.<language>"; <language> is "zh",
 "ja" or "en". An original name counts like a synonym, the other texts of the
 record like descriptions. `matched_text` is the text stored there, also when the
 query matched its Simplified form. It is "search_forms", with the form itself,
@@ -135,7 +135,7 @@ SHOWN = 10
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
-      ekotoba styles [<大類>] [--all] [--json]
+      ekotoba styles [<畫風大類>] [--all] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤> [--json]"""
 NO_DATA = "（無資料）"
@@ -365,8 +365,8 @@ def _searched_record_values(record):
 def _trait_values(record):
     if record:
         for language in RECORD_LANGUAGES:
-            if record["traits"][language]:
-                yield DESCRIPTION, f"traits.{language}", record["traits"][language]
+            if record["visual_traits"][language]:
+                yield DESCRIPTION, f"visual_traits.{language}", record["visual_traits"][language]
 
 
 def _trait_verifier(record):
@@ -444,8 +444,8 @@ def _styles(arguments, dataset):
         (family["id"] for family in families if arguments.family in map(normalise, family.values())), None
     )
     if family_id is None:
-        known = f"可用的大類：{'、'.join(names.values())}" if names else NO_STYLES
-        raise CommandError("unknown_family", f"沒有這個大類\n{known}", families=families)
+        known = f"可用的畫風大類：{'、'.join(names.values())}" if names else NO_STYLES
+        raise CommandError("unknown_family", f"沒有這個畫風大類\n{known}", families=families)
 
     verified, unverified = _styles_of(family_id, dataset)
     listed = [*verified, *unverified] if arguments.all else verified
@@ -456,7 +456,7 @@ def _styles(arguments, dataset):
         "results": listed,
     }
     if not verified and not unverified:
-        return 1, report, "這個大類還沒有畫風"
+        return 1, report, "這個畫風大類還沒有畫風"
     lines = [_style_line(style) for style in listed]
     if unverified and not arguments.all:
         lines.append(f"另有 {len(unverified)} 種未查證；加上 --all 可看全部")
@@ -581,7 +581,7 @@ def _details_text(entry, sources):
         ("次要分類", entry["secondary_categories"]),
         *((f"{LANGUAGE_NAMES[language]}名稱", [entry["names"][language]]) for language in LANGUAGES),
         *((f"{LANGUAGE_NAMES[language]}同義詞", entry["synonyms"][language]) for language in LANGUAGES),
-        *((f"{LANGUAGE_NAMES[language]}說明", [entry["descriptions"][language]]) for language in LANGUAGES),
+        *((f"{LANGUAGE_NAMES[language]}來源說明", [entry["descriptions"][language]]) for language in LANGUAGES),
         ("動漫標籤", [entry["anime_tag"]]),
         ("標籤別名", entry["tag_aliases"]),
         ("使用次數", [entry["usage_count"]]),
@@ -633,9 +633,9 @@ def _record_text(record, dataset):
         lines = [line("原文名稱", f"{original_name['value']}（{language}）", original_name)]
     if is_style:
         families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
-        lines.append(line("大類", families, record["families"]))
+        lines.append(line("畫風大類", families, record["families"]))
         lines.append(line("製作方式", ERAS[record["era"]["value"]], record["era"]))
-    for field, title in (("historical_background", "歷史背景"), ("traits", "特徵")):
+    for field, title in (("historical_background", "歷史背景"), ("visual_traits", "視覺特徵")):
         for language in RECORD_LANGUAGES:
             label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
             lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
