@@ -1,6 +1,6 @@
 # Styles, composition and lighting in the shared vocabulary — plan
 intent: 2026-12-24-expand-style-composition-lighting@b3dc0db
-spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@95d6777
+spec: docs/loom/2026-12-24-expand-style-composition-lighting/spec.md@11e0b0d
 charter: 1.1
 
 ## Task DAG
