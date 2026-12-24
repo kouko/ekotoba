@@ -1,0 +1,106 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-24-expand-style-composition-lighting",
+  "content_digest": "91bb0fc17446ca8b42acbce038fd157c654d81b8",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8"
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-24-expand-style-composition-lighting/evidence/probes/test_barred_pages.py",
+      "artifact": "docs/loom/2026-12-24-expand-style-composition-lighting/evidence/probes/test_barred_pages.py",
+      "result": "pass",
+      "command_digest": "d2ba09d60e0174ec4b5d4f359a39da3bef542908d213b36b99f55cc3d5c88498"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "model": "inherited",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "plugin/ekotoba/cli.py:585",
+          "text": "show of a retired id says only that the entry was removed and does not name its successor, although inputs/selection.jsonl records it. No shipped version is affected.",
+          "fix": "Publish the stored reason in retired.jsonl and show it, in a follow-up change."
+        }
+      ]
+    },
+    {
+      "reviewer": "reviewer-docs",
+      "vendor": "anthropic",
+      "model": "inherited",
+      "lens": "docs",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-24-expand-style-composition-lighting/research/notes/reuse-terms.md :: **Quoted, 10 hosts:**",
+          "text": "The heading says these ten hosts are quoted, but the records hold only the reason why no quote was collected.",
+          "fix": "Reword the heading to say they are cited without a quote."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "62d54fa0772ed4e63d80d801ce25907d51c857a8",
+  "tested_commit": "dbda4b1",
+  "reviewed_commit": "6dcf98baf7bb960aea6aa3a4aec69d140afb23f6",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    }
+  ]
+}
