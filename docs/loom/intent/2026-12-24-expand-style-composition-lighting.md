@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新的分類、畫風特徵與查證標示，目前的文件沒有定義這些內容
 evidence: [docs/loom/2026-12-24-expand-style-composition-lighting/research]
 status: confirmed 2026-12-24
-intent_confirmed_sha: c669f55bcfaab4f735d3da27b730e8246fa96654
+intent_confirmed_sha: c2fc7131979c22e5c18086c984de12fc8d97181b
 publication: automatic — authorized 2026-12-24 by kouko
 
 ## Problem
@@ -23,12 +23,15 @@ publication: automatic — authorized 2026-12-24 by kouko
 7. 原有的詞彙擴充後仍然可以查到，編號不變。
 8. 約 150 種常用畫風的特徵都已查證；其餘收錄的畫風標為未查證，沒有中文或日文名稱時留空，仍可用英文查到。
 9. 可以用名稱查到作者與其作品看得見的特徵；作者與一般詞彙可以分開查詢，約 150 種常用畫風裡提到的作者，特徵已查證，其餘標為未查證。
+10. 鏡頭光暈、藍調時刻、黃金時刻、藍圖、藍曬法與石版印刷的同義詞都經過查證；錯誤的同義詞不再查到這些詞，正確的仍然可以查到。
 
 ## Constraints
 - user-decided — 在 `image-prompt` 之前完成。
 - user-decided — 範圍包含畫風、構圖和打光。
 - user-decided — 畫風包含整體調性、製作方式的質感與空間畫法；打光角度、鏡頭角度、版面配置與色彩配置不屬於畫風。
 - user-decided — 事先準備的畫風，特徵敘述須查資料撰寫並附來源，再另外對照來源檢查；查資料時優先使用該畫風來源地或該人物的原生語言。
+- user-decided — 所有查證都要對照多個來源與多種語言，並以該詞彙原生地的語言優先。
+- user-decided — 一併修正已發現的可疑同義詞。
 - user-decided — 常用畫風（約 150 種）的特徵先查證，其餘畫風（約 650 種）也收錄，並標為未查證。
 - user-decided — 不收錄禁止商業使用的來源內容；《画风图鉴》只用來檢查缺了哪些畫風，以及提供查證時的搜尋線索；線索須由其他來源確認，不複製也不改寫它的文字、提示詞與圖片。
 - user-decided — 收錄作者名稱與特徵，與一般詞彙分檔存放；與常用畫風相關的作者先查證，其餘標為未查證。這取代原資料集「不收錄畫師名稱」的界線。
