@@ -42,9 +42,15 @@ have no family. They are missing from that list, so mention them.
 - **未查證**: taken from one dataset or judged by AI, and not compared with sources. It
   may be wrong.
 
-They are not the same as 已確認 and 未確認, which concern the names, tags and
-categories of an entry. In the data, `verified_by` is `ai`, `user` or null, and
-`confirmed_by` stands for the other pair.
+Another pair of marks concerns other things:
+
+| Marks | What they are about | In the data |
+|---|---|---|
+| 已查證, 未查證, 人工修正 | the researched text, such as traits and background | `verified_by`: `ai`, null, `user` |
+| 已確認（AI）, 未確認 | names, tag and classification of the entry | `confirmed_by` |
+
+One entry can be 未確認 and 已查證 at once. Tell the user what each covers, for example:
+「特徵敘述已由 AI 依來源查證；名稱和分類還沒有確認。」
 
 ## Sources and their passages
 
@@ -54,7 +60,8 @@ one of these, or nothing when no passage was collected:
 - 來源原句: the words of the page, never translated. Quote it exactly; add a
   translation only when you mark it as yours.
 - 來源改寫（非原文）: a paraphrase, because the page forbids reprinting. Keep this label,
-  and never put the text in quotation marks or call it a quote.
+  and never put the text in quotation marks or call it a quote. Quotation marks that
+  stand inside it stay as they are.
 - （無原句：…）: neither exists, with the reason. The link still counts as a source.
 
 ## Authors
@@ -62,9 +69,12 @@ one of these, or nothing when no passage was collected:
 Authors are in a domain of their own, `visual-authors`. A general search only counts
 them. When it says 「另有 N 位作者相符」, or `author_total` is above 0, search again
 with `--domain visual-authors`. Zero results together with such a count is not "not found".
+The count is of matches, not of entries for that person: 「宮崎駿」 also matches 新海誠,
+whose background mentions him.
 
-Describe the visible manner of the work, with its mark. Do not add facts about the
-person's life.
+Give the historical background first, then the traits, each with its mark, as for a
+style. The background tells how the work came to look so and belongs in the answer. Do
+not add facts about the person's life.
 
 ## Reading the files without the command
 
@@ -75,7 +85,9 @@ person's life.
   is `data/visual-authors/author.jsonl`.
 - To list the verified styles of a family, search `data/records/styles.jsonl` for this
   pattern, with the id of the family for `FAMILY`, and print only the matching part,
-  because the lines are long. `"common": true` marks a style that must be verified:
+  because the lines are long. `"common": true` marks a style that must be verified.
+  With `false` instead, the pattern finds the unverified ones, so counting the matches
+  of each gives both numbers:
 
 ```regex
 "id": "ek-\d{6}", "common": true, "families": \{"value": \[[^\]]*"FAMILY"
@@ -83,7 +95,8 @@ person's life.
 
 - To list a group, take its subcategories from the catalogue and find them in
   `subcategory` and `secondary_categories` in `data/visual-basics/style.jsonl`.
-- A trait text is 已查證 only if `verified_by` is `ai`, and 人工修正 if it is `user`.
+- A trait text is 已查證 only if `verified_by` is `ai`, and 人工修正 if it is `user`. Terms
+  and authors have no `common`: look at `verified_by` in their `visual_traits`.
 - `source_quotes` holds the quotes, and `source_paraphrase` the paraphrases. Each names
   its `field` and `url`.
 - A technique does not list the styles that use it: search for its `id` in

@@ -64,22 +64,33 @@ Danbooru. For an alias, give the tag it stands for.
 First read [styles and authors](references/styles-and-authors.md): it explains the
 families, the groups, the fields, the marks and the source passages.
 
-**A list of styles.** Use `styles` with the family, the group or both. Name every
-verified one. Say how many unverified ones there are, and list them with `--all`
-when the user wants them.
+**A list of styles.** Use `styles` with the family, the group or both. 「畫風」 without
+more means the whole family: give it grouped by 技法, 風格 and 概念. Name every verified
+one. State the mark once for the whole list, and give sources when the user asks. Say
+how many unverified ones there are, and list them with `--all` when the user wants them.
 
 **One style, technique or checked term.** Search the name, then `show` the entry.
 Give the historical background, then the visible traits, the necessary conditions and
 the usual techniques, each with its mark.
 
 **An author.** Search with `--domain visual-authors`. A general search that finds only
-authors says how many; that is not an empty result.
+authors says how many; that is not an empty result. The number counts matches, and a
+text about someone else may only mention the name: look at `matched_field` with
+`--json`. Give the historical background, which is about the work, then the visible
+traits, each with its mark.
 
-If a style or an author is not in the dataset, say so. Never describe it from memory.
+**The user asks for the original sentences.** Give each 來源原句 exactly. Name the
+sources that have only a paraphrase briefly, marked 來源改寫（非原文）. A source in `show`
+without a line below it has no collected passage; say so.
+
+**A style or an author that is not in the dataset.** Say so, and never describe it from
+memory. You may offer related entries of the dataset, clearly as different styles, and
+show with examples how the user could describe the picture instead.
 
 ## Answer
 
-List up to 10 entries, best first; a list of styles is not cut. Run `show` for those you recommend. For each:
+List up to 10 entries, best first; a list of styles is not cut. Run `show` for those
+you recommend. For each:
 
 - the anime tag exactly as stored, or that it has none;
 - the Chinese and Japanese names, and the meaning in one line;
@@ -88,8 +99,9 @@ List up to 10 entries, best first; a list of styles is not cut. Run `show` for t
 - whether it is confirmed (已確認) or not (未確認). Unconfirmed content may be
   wrong, so say so when the choice depends on it;
 - the source of the text you rely on; also say if it is AI-made (AI 產生) or
-  corrected by hand (人工修正). For a Wikipedia text add the article URL and
-  revision;
+  corrected by hand (人工修正). For a Wikipedia description (來源說明) add the
+  article URL and revision. A source of a record has no revision: give its URL and
+  access date;
 - for an entry with a record: whether its traits are 已查證, 未查證 or 人工修正, with the
   sources. A passage marked 來源改寫（非原文） is a paraphrase, never a quote.
 
