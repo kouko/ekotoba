@@ -5,7 +5,7 @@ import json
 import pytest
 
 from test_cli_entry import run  # noqa: F401 (a fixture)
-from test_dataset import STYLES, dataset, edit_record, replace_once  # noqa: F401 (dataset is a fixture)
+from test_dataset import STYLE, STYLES, dataset, edit_record, replace_once  # noqa: F401 (dataset is a fixture)
 
 FAMILIES = ["攝影", "影視", "動畫", "手繪與繪畫", "印刷與平面", "3D 與遊戲"]
 CAMERA = "ek-000101\t即可拍\t写ルンです風\tdisposable camera look\t已查證"
@@ -95,6 +95,7 @@ CAMERA_RECORD = f"""\
 中文必要條件：機身正面閃光{CHECKED}
 日文必要條件：カメラ正面からのフラッシュ{CHECKED}
 英文必要條件：frontal on-camera flash{CHECKED}
+慣用技法：（無資料）
 相關作者：（無資料）
 依據 1：Invented page on disposable-camera (ko)\thttps://example.org/ko/disposable-camera\t韓文\t取得日期 2026-12-24
 依據 2：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
@@ -129,6 +130,7 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
 日文視覺特徵：（無資料）
 英文視覺特徵：Pink and cyan gradients with classical busts.［來源：comfyui-stylebook；未查證］
 必要條件：未整理
+慣用技法：（無資料）
 相關作者：（無資料）
 """
 
@@ -139,10 +141,11 @@ def test_user_correction_is_not_shown_as_checked_by_ai(run, dataset):  # noqa: F
 
     assert lines[1] == "畫風大類：動畫［來源：ekotoba-research；人工修正；依據 1、2］"
     assert lines[5] == "中文視覺特徵：輪廓線清楚，陰影是邊緣分明的色塊。［來源：ekotoba；人工修正］"
-    assert lines[8:12] == [
+    assert lines[8:13] == [
         "中文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "日文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "英文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
+        "慣用技法：厚塗（ek-000005）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
         "相關作者：新海誠（ek-000105）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
     ]
 
@@ -160,6 +163,8 @@ def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
     stored = [json.loads(line) for line in (dataset / STYLES).read_text(encoding="utf-8").splitlines()][2]
     [author] = stored["authors"]
     author["names"] = {"zh": "新海誠", "ja": "新海誠", "en": "Makoto Shinkai"}
+    [technique] = stored["techniques"]
+    technique["names"] = {"zh": "厚塗", "ja": "厚塗り", "en": None}
 
     assert json.loads(run("show", "ek-000103", "--json")[1])["record"] == stored
 
@@ -187,3 +192,68 @@ def test_one_mark_for_the_traits_in_all_languages(run, dataset, changes, mark, v
     assert run("styles", "動畫", "--all", root=dataset)[1].endswith(f"\t{mark}\n")
     [style] = json.loads(run("styles", "動畫", "--all", "--json", root=dataset)[1])["results"]
     assert style["verified_by"] == verified_by
+
+
+# Acceptance 11
+
+
+def test_technique_lists_its_styles(run, dataset):  # noqa: F811
+    link = {"value": "ek-000005", "source": "ekotoba", "origin": "ai", "verified_by": None,
+            "references": [], "origin_language_note": None}
+    edit_record(dataset, STYLES, "ek-000102", ["techniques"], [link])
+
+    assert record_lines(run("show", "ek-000005", root=dataset)[1]) == """\
+慣用此技法的風格：vaporwave（ek-000102）［未查證］
+慣用此技法的風格：賽璐珞動畫（ek-000103）［已查證（AI 依來源核對）］
+"""
+    assert json.loads(run("show", "ek-000005", "--json", root=dataset)[1])["used_by"] == [
+        {"id": "ek-000102", "names": {"zh": None, "ja": None, "en": "vaporwave"}, "verified_by": None},
+        {"id": "ek-000103", "names": {"zh": "賽璐珞動畫", "ja": "セルアニメ", "en": "cel animation"}, "verified_by": "ai"},
+    ]
+    assert json.loads(run("show", "ek-000103", "--json", root=dataset)[1])["used_by"] is None
+
+
+@pytest.mark.parametrize(
+    ("subcategory", "shows_techniques", "shows_users"),
+    [("style/look", True, False), ("style/medium", False, True), ("style/concept", False, False)],
+)
+def test_style_without_techniques_shown(run, dataset, subcategory, shows_techniques, shows_users):  # noqa: F811
+    if subcategory != "style/look":
+        edit_record(dataset, STYLE, "ek-000102", ["subcategory", "value"], subcategory)
+    lines = run("show", "ek-000102", root=dataset)[1].splitlines()
+
+    assert ("慣用技法：（無資料）" in lines) == shows_techniques
+    assert ("慣用此技法的風格：（無資料）" in lines) == shows_users
+
+
+def test_styles_of_one_group(run, dataset):  # noqa: F811
+    for entry_id, subcategory in (("ek-000101", "style/medium"), ("ek-000102", "style/concept")):
+        place = {"value": subcategory, "source": "ekotoba", "origin": "ai", "confirmed_by": None}
+        edit_record(dataset, STYLE, entry_id, ["secondary_categories"], [place])
+
+    def styles(*argv):
+        code, output = run("styles", *argv, root=dataset)
+        return code, output.splitlines()
+
+    assert styles("--group", "技法") == styles("--group", "Technique") == (0, [CAMERA])
+    assert styles("攝影", "--group", "技法") == styles("--group", "技法", "攝影") == (0, [CAMERA])
+    assert styles("動畫", "--group=技法") == (1, ["這個畫風大類還沒有這個分組的詞"])
+    assert styles("--group", "風格") == (0, [CAMERA, CEL, UNVERIFIED_LEFT])
+    assert styles("--all", "--group", "風格") == (0, [CAMERA, CEL, VAPORWAVE])
+    assert styles("--group", "概念") == (0, [UNVERIFIED_LEFT])
+
+    report = json.loads(run("styles", "--group", "概念", "--all", "--json", root=dataset)[1])
+    assert [style["id"] for style in report.pop("results")] == ["ek-000102"]
+    assert report == {
+        "schema_version": 2, "group": "concept", "family": None, "verified_total": 0, "unverified_total": 1}
+    assert json.loads(run("styles", "攝影", "--group", "技法", "--json", root=dataset)[1])["group"] == "technique"
+
+
+def test_unknown_group_exit_2(run):  # noqa: F811
+    assert run("styles", "--group", "流派") == (2, "沒有這個分組\n可用的分組：技法、風格、概念\n")
+
+    code, output = run("styles", "攝影", "--group", "流派", "--json")
+    assert code == 2
+    report = json.loads(output)
+    assert (report["error"], report["groups"]) == ("unknown_group", [
+        {"id": "technique", "name": "技法"}, {"id": "style", "name": "風格"}, {"id": "concept", "name": "概念"}])

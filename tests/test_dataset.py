@@ -148,6 +148,8 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("sources.json", '"version": "1"', '"version": null', id="source-without-version-or-date"),
         pytest.param("storyboard/references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
         pytest.param("storyboard/references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
+        pytest.param("catalogue.json", '"group": "concept"', '"group": "theme"', id="unknown-group"),
+        pytest.param("catalogue.json", '"group": "concept"', '"holds": "themes"', id="subcategory-without-group"),
         pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
         pytest.param(TERMS, '"ja": {"value": "頭頂と', '"jp": {"value": "頭頂と', id="traits-without-japanese-field"),
         pytest.param(TERMS, '"original_name": null, ', "", id="record-without-original-name-field"),
@@ -219,6 +221,9 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000101", ["conditions", "ja", "value"], [], id="conditions-empty-in-one-language"),
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
         pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
+        pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000101", id="technique-is-a-style"),
+        pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000099", id="technique-is-no-entry"),
+        pytest.param(STYLES, "ek-000101", ["techniques"], None, id="techniques-not-a-list"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references"], [], id="ai-text-without-reference"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references", 0, "url"], "", id="reference-without-url"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
@@ -233,6 +238,41 @@ def test_damaged_record_is_named(dataset, file, entry_id, path, content):
         load(dataset)
 
     assert caught.value.file == file
+
+
+def test_technique_by_secondary_place_but_never_the_style_itself(dataset):
+    place = {"value": "style/medium", "source": "ekotoba", "origin": "ai", "confirmed_by": None}
+    edit_record(dataset, STYLE, "ek-000103", ["secondary_categories"], [place])
+    link = {"value": "ek-000103", "source": "ekotoba", "origin": "ai", "verified_by": None,
+            "references": [], "origin_language_note": None}
+    edit_record(dataset, STYLES, "ek-000102", ["techniques"], [link])
+    assert load(dataset).records["ek-000102"]["techniques"] == [link]
+
+    edit_record(dataset, STYLES, "ek-000103", ["techniques"], [link])
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+    assert caught.value.file == STYLES
+
+
+def test_techniques_may_be_absent_only_without_groups(dataset):
+    path = dataset / STYLES
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        del row["techniques"]
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    update_checksum(dataset, STYLES)
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+    assert caught.value.file == STYLES
+
+    path = dataset / "catalogue.json"
+    catalogue = json.loads(path.read_text(encoding="utf-8"))
+    for category in catalogue["domains"][0]["categories"]:
+        for subcategory in category["subcategories"]:
+            subcategory.pop("group", None)
+    path.write_text(json.dumps(catalogue), encoding="utf-8")
+    update_checksum(dataset, "catalogue.json")
+    assert "ek-000103" in load(dataset).records
 
 
 def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):

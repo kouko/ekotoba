@@ -46,28 +46,40 @@
               "name": {
                 "zh": "媒材",
                 "en": "Medium"
-              }
+              },
+              "group": "technique"
             },
             {
               "id": "style/colouring-method",
               "name": {
                 "zh": "上色方式",
                 "en": "Colouring method"
-              }
+              },
+              "group": "technique"
             },
             {
               "id": "style/picture-effects",
               "name": {
                 "zh": "畫面效果",
                 "en": "Picture effects"
-              }
+              },
+              "group": "technique"
             },
             {
               "id": "style/look",
               "name": {
                 "zh": "畫風與質感",
                 "en": "Overall look"
-              }
+              },
+              "group": "style"
+            },
+            {
+              "id": "style/concept",
+              "name": {
+                "zh": "題材與概念",
+                "en": "Themes and concepts"
+              },
+              "group": "concept"
             }
           ]
         },

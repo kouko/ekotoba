@@ -49,6 +49,7 @@ ek-000001\t有動漫標籤\t未確認
 動漫標籤：jitome［來源：tagcomplete；未確認］
 標籤別名：scornful_eyes［來源：tagcomplete；未確認］
 使用次數：20000［來源：tagcomplete；未確認］
+慣用此技法的風格：（無資料）
 """
 
 
@@ -96,6 +97,7 @@ def test_show_json(run, dataset):
             "usage_count": value(20000, "tagcomplete"),
         },
         "record": None,
+        "used_by": [],
     }
 
 
@@ -107,7 +109,7 @@ def test_empty_field_shown(run):
     assert lines[0] == "ek-000006\t無動漫標籤\t未確認"
     empty = [line.removesuffix("：（無資料）") for line in lines if line.endswith("：（無資料）")]
     assert empty == ["次要分類", "日文名稱", "中文同義詞", "日文同義詞", "英文同義詞",
-                     "中文來源說明", "日文來源說明", "英文來源說明", "動漫標籤", "標籤別名", "使用次數"]
+                     "中文來源說明", "日文來源說明", "英文來源說明", "動漫標籤", "標籤別名", "使用次數", "慣用此技法的風格"]
 
 
 def test_revision_shown(run):
@@ -142,7 +144,8 @@ def test_show_nothing(run, query, status, reason, text):
 
     code, output = run("show", query, "--json")
     assert code == 1
-    assert json.loads(output) == {"schema_version": 2, "status": status, "reason": reason, "entry": None, "record": None}
+    assert json.loads(output) == {
+        "schema_version": 2, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None}
 
 
 def test_sources_listed(run):

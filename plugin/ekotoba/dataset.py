@@ -14,6 +14,10 @@ catalogue.json    {"domains": [domain], "description_files": [path],
     category      {"id", "name", "holds", "serves", "file",
                   "subcategories": [{"id", "name"} and optionally "holds"]}
                   a subcategory id is qualified: "scene/nature"
+    group         in each subcategory of a category "style": "technique",
+                  "style" or "concept". An entry is in the group of its main
+                  subcategory and of each secondary one. A dataset made before
+                  groups has none at all
     holds         what belongs there, in English
     serves        {skill: what that skill uses the category for}
 sources.json      {source id: {"name", "url", "licence", "derived_from": [source id],
@@ -67,6 +71,10 @@ and in the kind "styles" only:
                                   record value holding a list of texts, empty in
                                   every language when the style has no necessary
                                   condition, otherwise in none
+    techniques                    list of record values, each holding the id of an
+                                  entry in the group "technique", never that of the
+                                  record itself; may be absent in a dataset
+                                  without groups
     authors                       list of record values, each holding the id of an
                                   entry of "visual-authors"
 
@@ -93,6 +101,8 @@ from pathlib import Path
 LANGUAGES = ("zh", "ja", "en")
 RECORD_LANGUAGES = ("zh", "ja", "en")
 AUTHOR_DOMAIN = "visual-authors"
+STYLE_CATEGORY = "style"
+GROUPS = ("technique", "style", "concept")
 
 
 class DatasetError(Exception):
@@ -114,11 +124,18 @@ class Dataset:
     retired: set  # ids
     records: dict  # entry id -> its record; an entry without one is absent
     families: dict  # family id -> its name, in catalogue order
+    groups: dict  # id of each subcategory of a category "style" -> its group; empty when the dataset has none
 
 
 def normalise(text):
     """The form in which queries, names and tags are compared; any run of spaces and underscores is one space."""
     return " ".join(unicodedata.normalize("NFKC", text).lower().replace("_", " ").split())
+
+
+def entry_groups(entry, groups):
+    """Return the set of groups `entry` is in; `groups` is that of its Dataset."""
+    places = [entry["subcategory"], *entry["secondary_categories"]]
+    return {groups[place["value"]] for place in places if place["value"] in groups}
 
 
 def load(root, local_wiki=None):
@@ -145,6 +162,7 @@ def load(root, local_wiki=None):
         }
         description_files = {path: files[path] for path in catalogue["description_files"]}
         category_ids = {domain["id"]: _category_ids(domain) for domain in catalogue["domains"]}
+        groups = _groups(catalogue)
         record_files, families = {}, {}
         if version > 1:
             record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "authors")}
@@ -182,7 +200,7 @@ def load(root, local_wiki=None):
         with _blaming(path):
             for record in _rows(record_texts[kind]):
                 _check(record["id"] not in records, f"{record['id']} has two records")
-                _check_record(record, kind, entries, families, sources)
+                _check_record(record, kind, entries, families, groups, sources)
                 records[record["id"]] = record
 
     if local_wiki is not None and Path(local_wiki).exists():
@@ -194,7 +212,7 @@ def load(root, local_wiki=None):
         held = {normalise(row["tag"]) for row in _rows(files["held.jsonl"])}
     with _blaming("retired.jsonl"):
         retired = {row["id"] for row in _rows(files["retired.jsonl"])}
-    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired, records, families)
+    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired, records, families, groups)
 
 
 @contextmanager
@@ -238,6 +256,21 @@ def _category_ids(domain):
         for category in domain["categories"]
         for subcategory in category["subcategories"]
     }
+
+
+def _groups(catalogue):
+    groups = {
+        subcategory["id"]: subcategory.get("group")
+        for domain in catalogue["domains"]
+        for category in domain["categories"]
+        if category["id"] == STYLE_CATEGORY
+        for subcategory in category["subcategories"]
+    }
+    if not any(groups.values()):
+        return {}
+    for subcategory_id, group in groups.items():
+        _check(group in GROUPS, f"{subcategory_id} has an unknown group {group!r}")
+    return groups
 
 
 def _check_source(source):
@@ -288,7 +321,7 @@ def _check_entry(entry, domain, category, category_ids, sources):
     _check(secondary <= category_ids, f"{entry_id} has an unknown secondary category")
 
 
-def _check_record(record, kind, entries, families, sources):
+def _check_record(record, kind, entries, families, groups, sources):
     record_id = record["id"]
     is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
     _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
@@ -321,6 +354,13 @@ def _check_record(record, kind, entries, families, sources):
             _check_record_value(record["conditions"][language], sources, kind=list)
         filled = {bool(record["conditions"][language]["value"]) for language in RECORD_LANGUAGES}
         _check(len(filled) == 1, f"{record_id} has conditions in some languages only")
+    techniques = record["techniques"] if groups else record.get("techniques", [])
+    _check_content(techniques, list)
+    for technique in techniques:
+        _check_record_value(technique, sources)
+        technique_id = technique["value"]
+        _check(technique_id != record_id, f"{record_id} is its own technique")
+        _check("technique" in entry_groups(entries[technique_id], groups), f"{technique_id} is no technique")
     _check_content(record["authors"], list)
     for author in record["authors"]:
         _check_record_value(author, sources)
