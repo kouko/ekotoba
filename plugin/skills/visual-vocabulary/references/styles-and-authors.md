@@ -53,6 +53,9 @@ A design word has a background, traits and an original name, but no families, co
 or techniques. Many have no text yet: `show` then prints 未查證 on a line of its own. Give
 the names and any 來源說明, and say that the dataset does not describe the look.
 
+Variants of a dress style, such as those of Lolita, are not linked to it, and their
+Chinese names may be written differently. Search the English name of the style too.
+
 ## Regional forms
 
 A **generic word** names a building, interior or furniture type found in several
@@ -66,8 +69,10 @@ differs.
   link. Only checked links are stored.
 - Two entries may share a name, such as a generic word and its form. Tell them apart by
   id and by their other names.
-- No 地區版本 line means that no form is recorded. Say so when the user asks. Do not add one, or a regional
-  difference, from memory.
+- A form may have no Chinese or Japanese name. Search for its generic word, and open the
+  form from there by its id.
+- No 地區版本 line means that no form is recorded. Say so when the user asks. Do not add
+  one, or a regional difference, from memory.
 
 ## Fields
 
@@ -83,6 +88,10 @@ differs.
   Japanese or English. Give it as a help for searching, never as a translation.
 
 （無資料） means that nothing is recorded. Do not fill the gap yourself.
+
+No field holds a period or a region. When the user asks for the words of a period or a
+region, choose them by what the names and texts say, and tell the user that you did so
+and that words whose texts do not mention it may be missing.
 
 ## Marks
 
@@ -100,6 +109,21 @@ Another pair of marks concerns other things:
 
 One entry can be 未確認 and 已查證 at once. Tell the user what each covers, for example:
 「特徵敘述已由 AI 依來源查證；名稱和分類還沒有確認。」
+
+The commands print these marks in different places:
+
+| Where | Mark | What it stands for |
+|---|---|---|
+| last column of `styles` and `design` | 已查證, 未查證 | the traits; the entry may still be 未確認 |
+| last column of `search`, entry with a record | 已查證, 未查證 | the same; for a creator without traits, the roles, creations and background |
+| last column of `search`, entry without a record | 已確認, 未確認 | the entry as a whole |
+| first line of `show` | 已確認, 未確認 | the entry as a whole |
+| behind each value in `show` | either pair | that value alone |
+
+An entry as a whole is 已確認 only when its names, synonyms, tags, descriptions,
+classification and usage count all are. One unconfirmed synonym makes it 未確認. Then give
+the mark behind the main name, for example: 「中文名稱已確認，但有一個同義詞未確認。」
+In these columns 已查證 also covers 人工修正; `show` tells which it is.
 
 ## Sources and their passages
 
@@ -125,6 +149,10 @@ Give the historical background first, then the traits, each with its mark, as fo
 style. The background tells how the work came to look so and belongs in the answer. Do
 not add facts about the person's life.
 
+When `show` prints 未查證 on a line of its own, neither the background nor the traits of
+this creator are recorded. Give the names and each role with its own mark, and what the
+creator made if it is listed. Say that the dataset does not describe the work.
+
 ### Roles
 
 角色 `role` says in what capacity somebody is held. One creator can have several:
@@ -134,25 +162,26 @@ not add facts about the person's life.
 `company`. 藝術家 includes photographers, directors, comic artists and graphic designers.
 
 A search for exactly one of these names or ids with `--domain visual-creators` lists the
-creators with that role, verified creators first. The mark in that list is about the
-creator as a whole. Each role has its own mark in `show`: most roles were judged by AI
-and are 未查證, so say that such a role is unverified. If the role asked about is not
+creators with that role, verified creators first; add `--all` to see more than 10. The
+mark in that list is about the creator as a whole. For a question about a role, use the
+mark of the role itself in `show`: most roles were judged by AI and are 未查證, so say
+that such a role is unverified. If the role asked about is not
 recorded, say so; do not infer it.
 
 ### What a creator made
 
 - `show` of a creator lists `created`: 創造的技術 with its 視覺效果, or 設計的作品 with its
   視覺特徵. These texts belong to the linked entry, with their own marks.
-- `show` of a technique, material or piece names its maker: 發明者 when the creator is an
-  inventor and the entry is a technique, material or finish, otherwise 設計者. No such
-  line means that no maker is recorded.
+- `show` of a technique, style, material or piece names its maker: 發明者 when the creator
+  is an inventor and the entry is a technique, picture style, material or finish,
+  otherwise 設計者, as for every named piece. No such line means that no maker is recorded.
 - 歸屬說明 `credit_note` says who shares, limits or disputes the credit. Always pass it on,
   and never name one maker alone when it names more.
 
 ## Reading the files without the command
 
-The patterns below are for one line at a time. Print only the matching part, because the
-lines are long.
+The patterns below are for one line at a time and need extended regular expressions, as
+in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 
 - `data/catalogue.json` lists the families, the design places among the subcategories of
   `design`, and the group of each subcategory.
@@ -166,7 +195,7 @@ lines are long.
   counting the matches of each gives both numbers:
 
 ```regex
-"id": "ek-\d{6}", "common": true, "families": \{"value": \[[^\]]*"FAMILY"
+"id": "ek-[0-9]{6}", "common": true, "families": \{"value": \[("[a-z0-9-]+", )*"FAMILY"
 ```
 
 - To list a group, take its subcategories from the catalogue and find them in
@@ -175,7 +204,7 @@ lines are long.
   the id of the place for `PLACE`. The words can be in any category:
 
 ```regex
-"id": "ek-\d{6}".*"value": "design/PLACE"
+"id": "ek-[0-9]{6}".*"value": "design/PLACE"
 ```
 
 - To find which of these words are verified, search `data/records/terms.jsonl` and
@@ -191,7 +220,7 @@ lines are long.
   is 未查證.
 
 ```regex
-"id": "ek-\d{6}".*"value": "ROLE", "source": "[^"]*", "origin": "[^"]*", "verified_by": ("ai"|"user"|null)
+"id": "ek-[0-9]{6}".*"value": "ROLE", "source": "[^"]*", "origin": "[^"]*", "verified_by": ("ai"|"user"|null)
 ```
 
 - What a creator made is in `created` of its record, and the generic words of a regional
@@ -201,7 +230,7 @@ lines are long.
   regional forms. No match means that none is recorded.
 
 ```regex
-"id": "ek-\d{6}".*"(created|regional_form_of)": \[.*"value": "LINKED"
+"id": "ek-[0-9]{6}".*"(created|regional_form_of)": \[.*"value": "LINKED"
 ```
 
 - `credit_note` beside a `value` in `created` is the 歸屬說明. Open the linked entry and

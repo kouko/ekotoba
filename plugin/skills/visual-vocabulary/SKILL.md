@@ -69,8 +69,8 @@ and the source passages.
 
 **A list of styles.** Use `styles` with the family, the group or both. 「畫風」 without
 more means the whole family: give it grouped by 技法, 風格 and 概念. Name every verified
-one. State the mark once for the whole list, and give sources when the user asks. Say
-how many unverified ones there are, and list them with `--all` when the user wants them.
+one, say how many there are, and state the mark once for the whole list. Say how many
+unverified ones there are, and list them with `--all` when the user wants them.
 
 **The design styles of a field.** Use `design` with architecture-style, interior-style,
 product-style or fashion-style; `design` also takes form, material and finish. Name the
@@ -92,9 +92,12 @@ creators says how many; that is not an empty result. The number counts matches, 
 text about someone else may only mention the name: look at `matched_field` with
 `--json`. Give the historical background, which is about the work, then the visible
 traits, each with its mark. Give the role too, and what the creator made or invented with
-its visible effect. For a question such as 「有哪些建築師」, search the name of the role in
-that domain, then take the mark of the role from `show`. Tell an unverified role as
-unverified, and give a 歸屬說明 whenever there is one.
+its visible effect, and a 歸屬說明 whenever there is one.
+
+**A role.** For a question such as 「有哪些建築師」, search the name of the role in that
+domain with `--all`. The mark in the list is not that of the role: take the mark of the
+role itself from `show`, or for many creators from the pattern for roles in the
+reference. List them like styles, by that mark, and tell an unverified role as unverified.
 
 **The user asks for the original sentences.** Give each 來源原句 exactly. Name the
 sources that have only a paraphrase briefly, marked 來源改寫（非原文）. A source in `show`
@@ -107,15 +110,21 @@ the user could describe the picture instead.
 
 ## Answer
 
-List up to 10 entries, best first; a list of styles or design words is not cut. Run `show` for those
-you recommend. For each:
+**A list**, such as the styles of a family, the words of a design place or the creators
+with a role: do not cut it off, unless the user asks for a number. Say how many entries
+are verified. Give sources only when the user asks.
+
+**An answer that explains a word or creator, or finds the word for a description:** always
+give the sources. For a description, name up to 10 entries, best first. Run `show` for
+those you recommend. For each:
 
 - the anime tag exactly as stored, or that it has none;
 - the Chinese and Japanese names, and the meaning in one line;
 - for a description: the recorded text that supports the match;
 - usage count, if there is one;
 - whether it is confirmed (已確認) or not (未確認). Unconfirmed content may be
-  wrong, so say so when the choice depends on it;
+  wrong, so say so when the choice depends on it. One unconfirmed synonym makes the
+  whole entry 未確認, so give the mark that `show` prints behind the main name;
 - the source of the text you rely on; also say if it is AI-made (AI 產生) or
   corrected by hand (人工修正). For a Wikipedia description (來源說明) add the
   article URL and revision. A source of a record has no revision: give its URL and

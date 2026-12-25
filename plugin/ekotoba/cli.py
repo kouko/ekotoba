@@ -964,9 +964,14 @@ def _record_text(record, groups, link_lines, dataset):
     for item in record["source_paraphrase"]:
         passages.setdefault(item["url"], {})[f"來源改寫（非原文）：{item['text']}"] = None
     paraphrased = set(passages)
+    quotes = [(item["url"], item["quote"]) for item in record["source_quotes"] if item["quote"]]
     for item in record["source_quotes"]:
         if item["quote"] is None and item["url"] in paraphrased:
             continue  # the paraphrase stands in for the quote
+        if item["quote"] and any(
+            url == item["url"] and item["quote"] != quote and item["quote"] in quote for url, quote in quotes
+        ):
+            continue  # a longer quote of the same page holds these words
         if item["quote"] is None:
             text = f"（無原句：{NO_QUOTE_REASONS.get(item['reason'], item['reason'])}）"
         else:

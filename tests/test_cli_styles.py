@@ -125,12 +125,13 @@ def test_repeated_quote_shown_once_under_its_page(run, dataset):  # noqa: F811
     edit_record(dataset, STYLES, "ek-000101", path, "Another title of the same page")
     traits, reason = json.loads(run("show", "ek-000101", "--json")[1])["record"]["source_quotes"]
     background = {**traits, "field": "historical_background"}
-    edit_record(dataset, STYLES, "ek-000101", ["source_quotes"], [traits, reason, background])
+    part = {**traits, "field": "conditions", "quote": "手前の被写体は白く飛び"}  # stands inside the other quote
+    edit_record(dataset, STYLES, "ek-000101", ["source_quotes"], [part, traits, reason, background])
 
     lines = run("show", "ek-000101", root=dataset)[1].splitlines()
 
     quote = "來源原句：手前の被写体は白く飛び、背景は暗く沈みます。"
-    assert lines.count(quote) == 1
+    assert [line for line in lines if line.startswith("來源原句：")] == [quote]
     assert "\thttps://example.org/ja/disposable-camera\t" in lines[lines.index(quote) - 1]
     # One page is one source under the title seen first, here that of the families.
     assert [line for line in lines if line.startswith("依據 ") and "/ja/disposable-camera\t" in line] == [
