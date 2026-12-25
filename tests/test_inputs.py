@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import pytest
 
 from ekotoba.cli import main
-from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, load, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.sources import SourceError, read_claims
@@ -24,7 +24,7 @@ MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
     "light-colour", "style", "symbols",
 ]
-AUTHOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
+CREATOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -80,8 +80,8 @@ TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
     "style:ps1_realtime": ("style/look", "style"),
     "backlighting": ("light-colour/direction", "term"),
     "rule_of_thirds": ("composition/arrangement", "term"),
-    "author:makoto_shinkai": ("author/animation", None),
-    "author:qi_baishi": ("author/fine-art", None),
+    "author:makoto_shinkai": ("creator/animation", None),
+    "author:qi_baishi": ("creator/fine-art", None),
 }
 ERAS = {  # family -> one common style made without a computer and one made with it, where the family has both
     "photography": ("style:daguerreotype", "style:y2k_digicam"),
@@ -95,7 +95,7 @@ CHECKED_TERMS = (  # the ten that the specification requires
     "rule_of_thirds", "leading_lines", "diagonal_composition", "frame_within_a_frame", "negative_space",
     "top_lighting", "underlighting", "backlighting", "sidelighting", "three-point_lighting",
 )
-NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
+NAMED_CREATORS = {  # common style -> the creators that its texts name as its makers and that have an entry
     "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
     "art_nouveau": ["author:much_cover"],
     "calendar_poster": ["author:zheng_mantuo"],
@@ -126,7 +126,7 @@ TRACED = {  # key -> host of the page that retold foreign material, host of a so
     "style:silhouette_cutout_animation": ("www.chinawriter.com.cn", "jeunepublic.veocinemas.fr"),
     "anime_coloring": ("zh.moegirl.org.cn", "ja.wikipedia.org"),
 }
-DUPLICATE_AUTHOR = "author:moebius_comics"
+DUPLICATE_CREATOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
 NAMED_MOVEMENTS = {
@@ -153,8 +153,8 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "author"]
-    assert [name for name in ids if name.startswith("author/")] == [f"author/{field}" for field in AUTHOR_FIELDS]
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator"]
+    assert [name for name in ids if name.startswith("creator/")] == [f"creator/{field}" for field in CREATOR_FIELDS]
     assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():
@@ -406,7 +406,7 @@ def test_trial_records_build_verified(built):
         entry, record = dataset.entries[ids[key]], dataset.records[ids[key]]
         texts = [*record["visual_traits"].values(), *record["historical_background"].values()]
         assert (entry["subcategory"]["value"], kinds.get(ids[key])) == (place, kind), key
-        assert (entry["domain"] == AUTHOR_DOMAIN) == key.startswith("author:"), key
+        assert (entry["domain"] == CREATOR_DOMAIN) == key.startswith("author:"), key
         assert [text["verified_by"] for text in texts] == ["ai"] * 6, key
 
 
@@ -459,11 +459,11 @@ def test_techniques_of_common_styles_are_verified(common_styles):
     assert [key for key, links in linked.items() if not all(link["verified_by"] for link in links)] == []
 
 
-def test_named_authors_are_linked_and_verified(built, common_styles):
+def test_named_creators_are_linked_and_verified(built, common_styles):
     keys, records = {row["id"]: row["key"] for row in stored("selection")}, load(built[1]).records
-    links = {key: record["authors"] for key, record in common_styles.items() if record["authors"]}
+    links = {key: record["creators"] for key, record in common_styles.items() if record["creators"]}
 
-    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_AUTHORS
+    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_CREATORS
     for link in (link for of_style in links.values() for link in of_style):
         traits = {language: text["verified_by"] for language, text in records[link["value"]]["visual_traits"].items()}
         assert (link["verified_by"], traits) == ("ai", {"zh": "ai", "ja": "ai", "en": "ai"}), keys[link["value"]]
@@ -548,11 +548,11 @@ def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp
     assert not out.exists()
 
 
-def test_unverified_named_author_is_named(cache, tmp_path):
+def test_unverified_named_creator_is_named(cache, tmp_path):
     inputs, out = copied_inputs(tmp_path), tmp_path / "data"
-    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
     path = inputs / "records" / "checks.jsonl"
-    dropped, rows = (author, "visual_traits", "ja"), read_rows(path)
+    dropped, rows = (creator, "visual_traits", "ja"), read_rows(path)
     write_rows(path, *[row for row in rows if (row["id"], row["field"], row["language"]) != dropped])
 
     result = build(inputs, read_claims(inputs, cache), out)
@@ -699,13 +699,13 @@ def test_omitted_style_has_a_reason():
     assert not omitted.keys() & selected_keys()
 
 
-def test_every_author_has_a_field(built):
-    dataset, authors = load(built[1]), stylebook_decisions("author")
-    fields = {row["id"] for category in categories() if category["id"] == "author" for row in category["subcategories"]}
-    entries = [dataset.entries[row["id"]] for row in authors.values() if "id" in row]
+def test_every_creator_has_a_field(built):
+    dataset, creators = load(built[1]), stylebook_decisions("author")
+    fields = {row["id"] for category in categories() if category["id"] == "creator" for row in category["subcategories"]}
+    entries = [dataset.entries[row["id"]] for row in creators.values() if "id" in row]
 
-    assert {key for key, row in authors.items() if "omitted" in row} == {DUPLICATE_AUTHOR, *SEXUALISES_MINORS}
-    assert {entry["domain"] for entry in entries} == {AUTHOR_DOMAIN}
+    assert {key for key, row in creators.items() if "omitted" in row} == {DUPLICATE_CREATOR, *SEXUALISES_MINORS}
+    assert {entry["domain"] for entry in entries} == {CREATOR_DOMAIN}
     assert {entry["subcategory"]["value"] for entry in entries} == fields
 
 

@@ -1,4 +1,4 @@
-"""Records of styles, terms and authors in the build. All texts, pages and people here are invented."""
+"""Records of styles, terms and creators in the build. All texts, pages and people here are invented."""
 
 import json
 
@@ -12,24 +12,24 @@ from test_build_changes import edit_json, remove_sources
 from test_build_decisions import add_rows
 from test_sources import edit_rows, rows_in, write
 
-CAMERA, FOG, AUTHOR, OTHER_AUTHOR, TERM = "ek-010201", "ek-010202", "ek-010203", "ek-010204", "ek-010205"
+CAMERA, FOG, CREATOR, OTHER_CREATOR, TERM = "ek-010201", "ek-010202", "ek-010203", "ek-010204", "ek-010205"
 FLASH, GLAZE = "ek-010206", "ek-010207"
 ENTRIES = {
     "disposable camera": (CAMERA, "visual-basics", "style/look"),
     "fog painting": (FOG, "visual-basics", "style/look"),
-    "aoi example": (AUTHOR, "visual-authors", "author/film"),
-    "ren sample": (OTHER_AUTHOR, "visual-authors", "author/film"),
+    "aoi example": (CREATOR, "visual-creators", "creator/film"),
+    "ren sample": (OTHER_CREATOR, "visual-creators", "creator/film"),
     "top light": (TERM, "visual-basics", "face/look"),
     "hard flash": (FLASH, "visual-basics", "style/medium"),
     "grey glaze": (GLAZE, "visual-basics", "style/medium"),
 }
 RECORD_CLAIMS = CLAIMS + [claim(key, "names", key, "wikidata", "en") for key in ENTRIES]
-AUTHORS = {
-    "id": "visual-authors",
-    "name": {"zh": "作者", "en": "Authors"},
+CREATORS = {
+    "id": "visual-creators",
+    "name": {"zh": "創作者", "en": "Creators"},
     "categories": [{
-        "id": "author", "name": {"zh": "作者", "en": "Authors"}, "holds": "authors",
-        "subcategories": [{"id": "author/film", "name": {"zh": "電影", "en": "Film"}}],
+        "id": "creator", "name": {"zh": "創作者", "en": "Creators"}, "holds": "creators",
+        "subcategories": [{"id": "creator/film", "name": {"zh": "電影", "en": "Film"}}],
     }],
 }
 CAMERA_VALUES = [
@@ -53,7 +53,7 @@ FOG_DECISION = {
     "key": "fog", "id": FOG, "families": ["drawing-painting"], "conditions": None,
     "derived_from": ["comfyui-stylebook"],
 }
-REN_DECISION = {**FOG_DECISION, "key": "ren", "id": OTHER_AUTHOR, "families": None}
+REN_DECISION = {**FOG_DECISION, "key": "ren", "id": OTHER_CREATOR, "families": None}
 TEAPOT_DECISION = {"key": "teapot", "omitted": "an object, not a look"}
 
 
@@ -130,12 +130,12 @@ def missing(entry_id, field, language=None):
 
 @pytest.fixture
 def stored(inputs):  # noqa: F811
-    """The fixture inputs with a style category, an author domain and seven entries without records."""
+    """The fixture inputs with a style category, a creator domain and seven entries without records."""
     def add_places(content):
         content["domains"][0]["categories"][0]["subcategories"].append(
             {"id": "style/look", "group": "style", "name": {"zh": "畫風", "en": "Look"}}
         )
-        content["domains"].append(AUTHORS)
+        content["domains"].append(CREATORS)
 
     def add_sources(register):
         for name in ("ekotoba-research", "comfyui-stylebook"):
@@ -197,12 +197,12 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
             "en": verified(["frontal on-camera flash"]),
         },
         "techniques": [],
-        "authors": [],
+        "creators": [],
     }
-    assert json.loads((out / "manifest.json").read_text(encoding="utf-8"))["schema_version"] == 2
+    assert json.loads((out / "manifest.json").read_text(encoding="utf-8"))["schema_version"] == 3
     catalogue = json.loads((out / "catalogue.json").read_text(encoding="utf-8"))
     assert catalogue["record_files"] == {
-        "styles": "records/styles.jsonl", "terms": "records/terms.jsonl", "authors": "records/authors.jsonl",
+        "styles": "records/styles.jsonl", "terms": "records/terms.jsonl", "creators": "records/creators.jsonl",
     }
     assert [family["name"]["zh"] for family in catalogue["families"]] == [
         "攝影", "影視", "動畫", "手繪與繪畫", "印刷與平面", "3D 與遊戲",
@@ -412,22 +412,22 @@ def test_style_without_conditions_needs_a_check_only(stored, out, checked):  # n
     )
 
 
-def test_author_named_by_a_common_style_is_required(stored, out):  # noqa: F811
+def test_creator_named_by_a_common_style_is_required(stored, out):  # noqa: F811
     add_stylebook(stored)
-    add_checked(stored, *camera_rows(), research(CAMERA, "authors", None, AUTHOR))
+    add_checked(stored, *camera_rows(), research(CAMERA, "creators", None, CREATOR))
     require(stored, CAMERA)
 
     result = build(stored, RECORD_CLAIMS, out)
 
-    assert result.unverified_required == [missing(AUTHOR, "visual_traits", language) for language in ("zh", "ja", "en")]
-    assert AUTHOR in result.core and OTHER_AUTHOR not in result.core
+    assert result.unverified_required == [missing(CREATOR, "visual_traits", language) for language in ("zh", "ja", "en")]
+    assert CREATOR in result.core and OTHER_CREATOR not in result.core
 
     texts = {"zh": "天空明亮。", "ja": "空が明るい。", "en": "Bright skies."}
-    add_checked(stored, *(research(AUTHOR, "visual_traits", language, text) for language, text in texts.items()))
+    add_checked(stored, *(research(CREATOR, "visual_traits", language, text) for language, text in texts.items()))
     assert build(stored, RECORD_CLAIMS, out).unverified_required == []
     records = load(out).records
-    assert [link["value"] for link in records[CAMERA]["authors"]] == [AUTHOR]
-    assert records[OTHER_AUTHOR]["visual_traits"]["en"]["verified_by"] is None
+    assert [link["value"] for link in records[CAMERA]["creators"]] == [CREATOR]
+    assert records[OTHER_CREATOR]["visual_traits"]["en"]["verified_by"] is None
 
 
 def test_technique_links_are_built(stored, out):  # noqa: F811
@@ -502,10 +502,10 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Soft grey shapes.", "comfyui-stylebook", "source")},
             "conditions": None,
             "techniques": [],
-            "authors": [],
+            "creators": [],
         },
-        OTHER_AUTHOR: {
-            "id": OTHER_AUTHOR,
+        OTHER_CREATOR: {
+            "id": OTHER_CREATOR,
             "original_name": None,
             "source_quotes": [],
             "source_paraphrase": [],
@@ -517,14 +517,14 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
 
 def test_user_correction_is_verified_by_the_user(stored, out):  # noqa: F811
     add_checked(
-        stored, *camera_rows()[:3], *camera_rows()[4:-1], research(CAMERA, "authors", None, AUTHOR),
+        stored, *camera_rows()[:3], *camera_rows()[4:-1], research(CAMERA, "creators", None, CREATOR),
         original_name(CAMERA),
     )
     require(stored, CAMERA)
     add_rows(
         stored, "records/corrections.jsonl",
         {"id": CAMERA, "field": "visual_traits", "language": "en", "value": "A bright face before a dark room."},
-        {"id": CAMERA, "field": "authors", "language": None, "value": []},
+        {"id": CAMERA, "field": "creators", "language": None, "value": []},
         {"id": CAMERA, "field": "historical_background", "language": "en", "value": "The flash reaches little."},
         {"id": CAMERA, "field": "original_name", "language": "fr", "value": "Appareil inventé"},
     )
@@ -542,7 +542,7 @@ def test_user_correction_is_verified_by_the_user(stored, out):  # noqa: F811
     assert record["visual_traits"]["en"] == corrected("A bright face before a dark room.")
     assert record["historical_background"]["en"] == corrected("The flash reaches little.")
     assert record["original_name"] == {**corrected("Appareil inventé"), "language": "fr"}
-    assert record["authors"] == []
+    assert record["creators"] == []
 
 
 def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F811
@@ -563,7 +563,7 @@ def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F8
     build(stored, RECORD_CLAIMS, out)
 
     records = load(out).records
-    assert records.keys() == {FOG, OTHER_AUTHOR, TERM}
+    assert records.keys() == {FOG, OTHER_CREATOR, TERM}
     assert records[FOG]["visual_traits"]["en"]["value"] == "Soft grey shapes."
     assert records[TERM]["visual_traits"]["en"] is None
     assert records[TERM]["historical_background"] == {"zh": None, "ja": None, "en": None}
@@ -577,7 +577,7 @@ def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F8
 
 
 def test_link_to_a_retired_entry_is_dropped(stored, out):  # noqa: F811
-    links = [research(CAMERA, "authors", None, AUTHOR), research(CAMERA, "techniques", None, FLASH)]
+    links = [research(CAMERA, "creators", None, CREATOR), research(CAMERA, "techniques", None, FLASH)]
     add_checked(stored, *camera_rows(), *links)
     add_rows(stored, "stylebook.jsonl", *STYLEBOOK)
     add_rows(stored, "records/stylebook-decisions.jsonl", {**FOG_DECISION, "techniques": [FLASH]})
@@ -587,12 +587,12 @@ def test_link_to_a_retired_entry_is_dropped(stored, out):  # noqa: F811
 
     assert build(stored, RECORD_CLAIMS, out).unverified_required == []
     records = load(out).records
-    assert records[CAMERA]["authors"] == records[CAMERA]["techniques"] == records[FOG]["techniques"] == []
+    assert records[CAMERA]["creators"] == records[CAMERA]["techniques"] == records[FOG]["techniques"] == []
 
 
 def test_row_and_list_order_do_not_change_the_result(stored, out, tmp_path):  # noqa: F811
     add_stylebook(stored)
-    links = [research(CAMERA, "authors", None, author) for author in (AUTHOR, OTHER_AUTHOR)]
+    links = [research(CAMERA, "creators", None, creator) for creator in (CREATOR, OTHER_CREATOR)]
     add_checked(stored, *camera_rows(), *links)
     quotes = [source_quote(CAMERA, url=page(language)["url"], language=language) for language in ("ja", "en")]
     add_rows(stored, "records/source-quotes.jsonl", *quotes)
@@ -632,8 +632,8 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("research", {**original_name(), "language": None}, "None"),
         ("research", research(CAMERA, "families", None, ["sculpture"]), "sculpture"),
         ("research", research(CAMERA, "era", None, "both"), "'era'"),
-        ("research", research(CAMERA, "authors", None, TERM), TERM),
-        ("research", research(AUTHOR, "families", None, ["film-tv"]), AUTHOR),
+        ("research", research(CAMERA, "creators", None, TERM), TERM),
+        ("research", research(CREATOR, "families", None, ["film-tv"]), CREATOR),
         ("research", research(CAMERA, "techniques", None, FOG), FOG),
         ("research", research(FLASH, "techniques", None, FLASH), "its own technique"),
         ("research", research(CAMERA, "techniques", None, "ek-999999"), "ek-999999"),
@@ -643,7 +643,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("corrections", {"id": TERM, "field": "visual_traits", "language": "en", "value": None}, "None"),
         ("corrections", {"id": CAMERA, "field": "techniques", "language": None, "value": [FOG]}, FOG),
         ("required", {"id": TERM, "kind": "author"}, "author"),
-        ("required", {"id": AUTHOR, "kind": "style"}, AUTHOR),
+        ("required", {"id": CREATOR, "kind": "style"}, CREATOR),
         ("stylebook-decisions", {**FOG_DECISION, "key": "mist"}, "mist"),
         ("stylebook-decisions", {**FOG_DECISION, "era": "both"}, "unknown field era"),
         ("stylebook-decisions", {**FOG_DECISION, "conditions": {"zh": [], "en": []}}, "no ja"),
@@ -651,7 +651,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("stylebook-decisions", {**FOG_DECISION, "techniques": None}, "None"),
         ("stylebook-decisions", {**FOG_DECISION, "families": None}, "None"),
         ("stylebook-decisions", {**FOG_DECISION, "id": TERM}, "outside the category style"),
-        ("stylebook-decisions", {**REN_DECISION, "techniques": [FLASH]}, "author"),
+        ("stylebook-decisions", {**REN_DECISION, "techniques": [FLASH]}, "creator"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted", "references": []},
          "references"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted",

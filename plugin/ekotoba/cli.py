@@ -14,10 +14,10 @@ stated otherwise.
 
 search:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "total": number of matches, also when fewer are listed,
-     "author_total": number of matching authors left out of "total" and
-                     "results"; 0 when the search is limited to a domain,
+     "creator_total": number of matching creators left out of "total" and
+                      "results"; 0 when the search is limited to a domain,
      "results": [{"id",
                   "names": {"zh", "ja", "en"},  text or null
                   "anime_tag", "usage_count",   null when there is none
@@ -40,8 +40,8 @@ is "search_forms", with the form itself, when the stored text behind a form cann
 be determined. A text that is "local_only" comes from the local wiki file, as in an
 entry of `show`; it is unconfirmed and does not count for "confirmed".
 
-Without --domain, authors are counted but not listed. The exit code is 0 when
-"total" or "author_total" is above 0.
+Without --domain, creators are counted but not listed. The exit code is 0 when
+"total" or "creator_total" is above 0.
 
 "verified_by" is "ai" (checked against sources by AI), "user" (corrected by the
 user) or null (unverified, or no record). It is null when the trait text of one
@@ -51,7 +51,7 @@ the fields of the entry only.
 
 show:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "status": "found" | "not_found" | "retired" | "excluded",
      "reason": why the tag is excluded, else null,
      "entry": null unless found,
@@ -68,19 +68,19 @@ a "name" in every category value; both names are Chinese. A value with
 the local wiki file and does not count for "confirmed".
 
 `record` is the record described in `ekotoba.dataset`, as stored, except that
-each item of "authors" and "techniques" also has the "names" of that entry, as in
+each item of "creators" and "techniques" also has the "names" of that entry, as in
 a search result. "used_by" is computed from all records; a technique that names another
 is left out of it.
 
 styles, without a family or a group:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "families": [{"id", "name",                in Chinese
                    "verified_total", "unverified_total"}]}
 
 styles, with a family or a group, each given by its Chinese name or its id:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "group": its id,                           only with --group
      "family": its id, or null for the words of all families,
      "verified_total", "unverified_total",      also when fewer are listed
@@ -100,7 +100,7 @@ version 1 of its format.
 
 sources:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "sources": [{"id", "name", "url", "licence", "version", "retrieved"}]}
 
 "url" and "licence" are null for the project's own content; one of "version" and
@@ -108,7 +108,7 @@ sources:
 
 check:
 
-    {"schema_version": 2,
+    {"schema_version": 3,
      "status": "in_dataset" | "excluded" | "not_in_dataset",
      "canonical_tag": the stored tag, also for an alias; null unless in_dataset,
      "reason": why the tag is excluded, else null,
@@ -120,7 +120,7 @@ held tags again, with hyphens as spaces, so that the reason is shown.
 
 When the command could not be carried out (exit code 2):
 
-    {"schema_version": 2, "error", "message": text for display}
+    {"schema_version": 3, "error", "message": text for display}
 
     error "usage"
     error "unknown_domain"      adds "domains": [available domain ids]
@@ -138,7 +138,7 @@ import re
 from pathlib import Path
 
 from ekotoba.dataset import (
-    AUTHOR_DOMAIN,
+    CREATOR_DOMAIN,
     LANGUAGES,
     REUSE_BANNED,
     DatasetError,
@@ -151,7 +151,7 @@ PLUGIN = Path(__file__).resolve().parent.parent
 DATA = PLUGIN / "data"
 LOCAL_WIKI = PLUGIN.parent / ".local" / "danbooru-wiki.jsonl"
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 SHOWN = 10
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
@@ -299,13 +299,13 @@ def _search(arguments, dataset):
         visible = dataset.domain_entries[arguments.domain]
 
     ranked = []
-    author_total = 0
+    creator_total = 0
     for entry_id in visible:
         entry = dataset.entries[entry_id]
         record = dataset.records.get(entry_id)
         match = _match(entry, record, arguments.words)
-        if match and arguments.domain is None and entry["domain"] == AUTHOR_DOMAIN:
-            author_total += 1
+        if match and arguments.domain is None and entry["domain"] == CREATOR_DOMAIN:
+            creator_total += 1
         elif match:
             level, field, text = match
             count = _content(entry["usage_count"])
@@ -315,14 +315,14 @@ def _search(arguments, dataset):
 
     total = len(ranked)
     results = [result for _, result in (ranked if arguments.all else ranked[:SHOWN])]
-    report = {"total": total, "author_total": author_total, "results": results}
-    if not results and not author_total:
+    report = {"total": total, "creator_total": creator_total, "results": results}
+    if not results and not creator_total:
         return 1, report, "找不到相符的詞\n可以換一個詞，或改用描述詢問 agent"
     lines = [_line(result) for result in results]
     if total > len(results):
         lines.append(f"共 {total} 筆，顯示前 {SHOWN} 筆；加上 --all 可看全部")
-    if author_total:
-        lines.append(f"另有 {author_total} 位作者相符；加上 --domain {AUTHOR_DOMAIN} 可查看")
+    if creator_total:
+        lines.append(f"另有 {creator_total} 位創作者相符；加上 --domain {CREATOR_DOMAIN} 可查看")
     return 0, report, "\n".join(lines)
 
 
@@ -679,7 +679,7 @@ def _record_details(record, entries):
         return record
     linked = {
         field: [{**link, "names": _names(entries[link["value"]])} for link in record[field]]
-        for field in ("techniques", "authors")
+        for field in ("techniques", "creators")
     }
     return {**record, **linked}
 
@@ -760,11 +760,11 @@ def _record_text(record, groups, dataset):
             for language in LANGUAGES:
                 value = conditions[language]
                 lines.append(line(f"{LANGUAGE_NAMES[language]}必要條件", "、".join(value["value"]) or "無", value))
-        for field, label in (("techniques", "慣用技法"), ("authors", "相關作者")):
+        for field, label in (("techniques", "慣用技法"), ("creators", "相關創作者")):
             for link in record[field]:
                 lines.append(line(label, _linked_name(link, link["value"]), link))
             # A technique or concept is not expected to have techniques, so none is no gap there.
-            if not record[field] and (field == "authors" or "style" in groups):
+            if not record[field] and (field == "creators" or "style" in groups):
                 lines.append(f"{label}：{NO_DATA}")
     passages = {}  # url -> its lines, each once, also when it supports several fields
     for item in record["source_paraphrase"]:

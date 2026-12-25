@@ -16,7 +16,7 @@
                The fields of a record are "visual_traits", "historical_background" and
                "conditions", with a language, "original_name", with the code of
                its own language, such as ko, and "families", "techniques" and
-               "authors", without one.
+               "creators", without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
     drop --file FILE [--undo]
@@ -39,8 +39,8 @@ A correction of a record is always the user's, goes to records/corrections.jsonl
 and makes the value verified, also when it repeats the present text. What the AI
 finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
 is for the fields of an entry only. "families", "conditions", "techniques" and
-"authors" take --add, --remove and --empty, the others --set; a technique or an
-author is given by id. An entry
+"creators" take --add, --remove and --empty, the others --set; a technique or an
+creator is given by id. An entry
 has one original name, so a correction replaces it also in another language. A new
 style needs its families and a trait text at once, historical background must
 be there in every language at once, and conditions must be there, or be none, in
@@ -79,7 +79,7 @@ items. Each item has "kind" and
                   source's own script, "source"}] with "article_url" and
                   "revision" where they apply. They are empty for a field that
                   is a list, because its items do not compete
-    record        a value that a common style, a checked term or an author named by
+    record        a value that a common style, a checked term or a creator named by
                   a common style needs, but that is missing or unverified: "id",
                   "name", "field", "language", "value" and "source", null when it
                   is missing, and "reason", why it is unverified
@@ -169,7 +169,7 @@ SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
 SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
 RECORD_CORRECTIONS = "records/corrections.jsonl"
 RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
-RECORD_LISTS = ("families", "conditions", "techniques", "authors")
+RECORD_LISTS = ("families", "conditions", "techniques", "creators")
 KINDS = {
     "core": "未確認的重點內容",
     "record": "未查證的必要紀錄內容",
@@ -852,7 +852,7 @@ def _records(result):
 
 
 def _record_values(record, field, language):
-    """Return the record values of a field as a list: one for each technique or author, else one or none.
+    """Return the record values of a field as a list: one for each technique or creator, else one or none.
 
     An entry has one original name, which is returned whatever the `language`.
     """

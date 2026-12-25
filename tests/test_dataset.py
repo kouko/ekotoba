@@ -16,7 +16,7 @@ STYLE = "visual-basics/style.jsonl"
 WIKIPEDIA = "descriptions/wikipedia.jsonl"
 STYLES = "records/styles.jsonl"
 TERMS = "records/terms.jsonl"
-AUTHORS = "records/authors.jsonl"
+CREATORS = "records/creators.jsonl"
 
 
 @pytest.fixture
@@ -94,7 +94,7 @@ def test_load_with_network_blocked(monkeypatch):
     assert data.domain_entries == {
         "visual-basics": {*(f"ek-00000{n}" for n in range(1, 7)), *(f"ek-00010{n}" for n in range(1, 5))},
         "storyboard": {"ek-000004"},
-        "visual-authors": {"ek-000105"},
+        "visual-creators": {"ek-000105"},
     }
     assert data.sources["wikipedia"]["licence"] == "CC BY-SA 4.0"
     assert data.excluded == {"inseki": "成人內容"}
@@ -124,7 +124,8 @@ def test_checksum_mismatch_is_named(dataset):
 @pytest.mark.parametrize(
     ("file", "old", "new"),
     [
-        pytest.param("manifest.json", '"schema_version": 2', '"schema_version": 3', id="unsupported-schema-version"),
+        pytest.param("manifest.json", '"schema_version": 3', '"schema_version": 4', id="unsupported-schema-version"),
+        pytest.param("manifest.json", '"schema_version": 3', '"schema_version": 2', id="version-with-the-old-names"),
         pytest.param(FACE, '{"id": "ek-000002"', '{"id" "ek-000002"', id="unreadable-json"),
         pytest.param("catalogue.json", FACE, "visual-basics/gone.jsonl", id="file-not-in-manifest"),
         pytest.param(FACE, '"id": "ek-000002"', '"id": "ek-000001"', id="duplicate-id"),
@@ -153,11 +154,11 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
         pytest.param(TERMS, '"ja": {"value": "頭頂と', '"jp": {"value": "頭頂と', id="traits-without-japanese-field"),
         pytest.param(TERMS, '"original_name": null, ', "", id="record-without-original-name-field"),
-        pytest.param(AUTHORS, ', "source_quotes": []', "", id="record-without-source-quotes-field"),
+        pytest.param(CREATORS, ', "source_quotes": []', "", id="record-without-source-quotes-field"),
         pytest.param(TERMS, "ek-000104", "ek-000099", id="record-of-unknown-entry"),
         pytest.param(TERMS, "ek-000104", "ek-000101", id="second-record"),
-        pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-author"),
-        pytest.param(AUTHORS, "ek-000105", "ek-000006", id="author-record-of-word"),
+        pytest.param(TERMS, "ek-000104", "ek-000105", id="term-record-of-creator"),
+        pytest.param(CREATORS, "ek-000105", "ek-000006", id="creator-record-of-word"),
         pytest.param(WIKIPEDIA, "ek-000003", "ek-000099", id="description-of-unknown-entry"),
         pytest.param(WIKIPEDIA, '"confirmed_by": null', '"confirmed_by": "nobody"', id="description-confirmed-by-unknown"),
         pytest.param(WIKIPEDIA, '"ek-000003", "language": "en"', '"ek-000001", "language": "zh"', id="second-description"),
@@ -230,7 +231,7 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "value"], [" "], id="blank-condition"),
         pytest.param(STYLES, "ek-000101", ["conditions", "ja", "value"], [], id="conditions-empty-in-one-language"),
         pytest.param(STYLES, "ek-000101", ["conditions", "en", "references"], [], id="ai-conditions-without-reference"),
-        pytest.param(STYLES, "ek-000103", ["authors", 0, "value"], "ek-000101", id="author-is-no-author-entry"),
+        pytest.param(STYLES, "ek-000103", ["creators", 0, "value"], "ek-000101", id="creator-is-no-creator-entry"),
         pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000101", id="technique-is-a-style"),
         pytest.param(STYLES, "ek-000103", ["techniques", 0, "value"], "ek-000099", id="technique-is-no-entry"),
         pytest.param(STYLES, "ek-000101", ["techniques"], None, id="techniques-not-a-list"),
@@ -238,7 +239,7 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "references", 0, "url"], "", id="reference-without-url"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "origin_language_note"], "", id="blank-note"),
-        pytest.param(AUTHORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+        pytest.param(CREATORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
         # The Korean page is cited by the original name only.
         pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "url"], "https://example.org/ko/disposable-camera",
                      id="quote-for-an-uncited-page"),

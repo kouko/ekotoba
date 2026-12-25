@@ -1,7 +1,7 @@
-# Styles, checked terms and authors
+# Styles, checked terms and creators
 
-Read this before you list styles, explain one, or answer about an author. A
-**record** holds what is known beyond the names of an entry. Styles, authors, and
+Read this before you list styles, explain one, or answer about a creator. A
+**record** holds what is known beyond the names of an entry. Styles, creators, and
 some composition, lighting and technique words have one.
 
 ## Families and groups
@@ -29,7 +29,7 @@ have no family. They are missing from that list, so mention them.
   none; 「未整理」 means that nobody assessed it.
 - 慣用技法 `techniques`: what the style habitually uses. Showing a technique lists the
   styles that use it, 慣用此技法的風格.
-- 相關作者 `authors`: authors that the texts of the style name.
+- 相關創作者 `creators`: creators that the texts of the style name.
 - 原文名稱 `original_name`: the name in the language of origin when that is not Chinese,
   Japanese or English. Give it as a help for searching, never as a translation.
 
@@ -64,11 +64,11 @@ one of these, or nothing when no passage was collected:
   stand inside it stay as they are.
 - （無原句：…）: neither exists, with the reason. The link still counts as a source.
 
-## Authors
+## Creators
 
-Authors are in a domain of their own, `visual-authors`. A general search only counts
-them. When it says 「另有 N 位作者相符」, or `author_total` is above 0, search again
-with `--domain visual-authors`. Zero results together with such a count is not "not found".
+Creators are in a domain of their own, `visual-creators`. A general search only counts
+them. When it says 「另有 N 位創作者相符」, or `creator_total` is above 0, search again
+with `--domain visual-creators`. Zero results together with such a count is not "not found".
 The count is of matches, not of entries for that person: 「宮崎駿」 also matches 新海誠,
 whose background mentions him.
 
@@ -80,9 +80,9 @@ not add facts about the person's life.
 
 - `data/catalogue.json` lists the families, and the group of each subcategory.
 - `data/records/styles.jsonl`, `data/records/terms.jsonl` and
-  `data/records/authors.jsonl` hold the records, one per line. A record has no other
-  names than `original_name`: find its `id` in the category files, which for authors
-  is `data/visual-authors/author.jsonl`.
+  `data/records/creators.jsonl` hold the records, one per line. A record has no other
+  names than `original_name`: find its `id` in the category files, which for creators
+  is `data/visual-creators/creator.jsonl`.
 - To list the verified styles of a family, search `data/records/styles.jsonl` for this
   pattern, with the id of the family for `FAMILY`, and print only the matching part,
   because the lines are long. `"common": true` marks a style that must be verified.
@@ -96,10 +96,10 @@ not add facts about the person's life.
 - To list a group, take its subcategories from the catalogue and find them in
   `subcategory` and `secondary_categories` in `data/visual-basics/style.jsonl`.
 - A trait text is 已查證 only if `verified_by` is `ai`, and 人工修正 if it is `user`. Terms
-  and authors have no `common`: look at `verified_by` in their `visual_traits`.
+  and creators have no `common`: look at `verified_by` in their `visual_traits`.
 - `conditions` null means 未整理, nobody assessed it. An empty list as the `value` in each
   language means 無, there are none.
-- Any other field that is null, and an empty `techniques` or `authors`, is （無資料）.
+- Any other field that is null, and an empty `techniques` or `creators`, is （無資料）.
 - 未確認 is `confirmed_by` null; 已確認 is `ai` or `user`. `origin` `ai` is AI 產生, and
   `manual` is 人工修正.
 - `source_quotes` holds the quotes, and `source_paraphrase` the paraphrases. Each names

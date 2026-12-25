@@ -16,7 +16,7 @@ wikidata.jsonl    {"item", "revision", "names": {language: text},
 wikipedia.jsonl   {"language", "title", "article_url", "revision", "text"}
 mappings.jsonl    {"key"} and optionally "wikidata": item and
                   "wikipedia": {language: title}. Only a mapped row becomes a
-                  claim. "wikidata" is for style, texture and author terms only
+                  claim. "wikidata" is for style, texture and creator terms only
 
 The optional extract stylebook.jsonl, which `pipeline.stylebook` describes, needs
 no mapping: an entry made from one of its rows has the key of that row, which no

@@ -5,19 +5,22 @@ in this file or in a failure message.
 
 fixtures/before-expansion.json holds the dataset before styles, composition and
 lighting were added (commit c122cdf): for each id the hash of its tag and of
-every spelling that found it. Never make it again from a later dataset.
+every spelling that found it. fixtures/before-design.json holds the same for the
+dataset before design words were added and authors became creators (commit
+b40ad18). Never make either again from a later dataset.
 """
 
 import hashlib
 import json
 import re
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
-from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
 from test_build import contents
 from test_inputs import (  # noqa: F401 (cache is a fixture)
@@ -38,6 +41,7 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
     ("jitome", "三白眼"),
 ]
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
+BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}}  # search forms of REFUTED names
 WORDS_FOR_MINORS = ("ロリ(?!ポップ)", "ショタ", "幼女", "蘿莉", "萝莉", "正太")
 
@@ -121,7 +125,7 @@ def test_exclusion_list_holds_name_and_reason_only():
     assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
 
 
-def test_records_and_authors_hold_nothing_that_sexualises_minors(dataset):
+def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
     forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
@@ -161,8 +165,8 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     for entry in named[:: len(named) // 4]:
         value = (entry[field][language] if field == "synonyms" else [entry[field][language]])[-1]
         for query in {value["value"], value.get("original", value["value"])}:
-            # A search without a domain counts the authors but does not list them.
-            place = ["--domain", AUTHOR_DOMAIN] if entry["domain"] == AUTHOR_DOMAIN else []
+            # A search without a domain counts the creators but does not list them.
+            place = ["--domain", CREATOR_DOMAIN] if entry["domain"] == CREATOR_DOMAIN else []
             _, report = lookup("search", query, "--all", *place)
             assert entry["id"] in [result["id"] for result in report["results"]], query
 
@@ -181,20 +185,20 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("齊藤隆夫", "author:takao_saito", "ai"),
     ("阿爾豐斯·穆夏", "author:much_cover", None),
 ])
-def test_author_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
-    [author] = [row["id"] for row in stored("selection") if row["key"] == key]
-    [found] = lookup("search", name, "--domain", AUTHOR_DOMAIN, "--all")[1]["results"]
-    entry = dataset.entries[author]
+def test_creator_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == key]
+    [found] = lookup("search", name, "--domain", CREATOR_DOMAIN, "--all")[1]["results"]
+    entry = dataset.entries[creator]
     values = [*filter(None, entry["names"].values()), *sum(entry["synonyms"].values(), [])]
 
-    assert found["id"] == author
+    assert found["id"] == creator
     assert [value["confirmed_by"] for value in values if value["value"] == name] == [confirmed_by]
 
 
-def test_author_without_a_sourced_chinese_name_has_none(dataset):
-    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
+def test_creator_without_a_sourced_chinese_name_has_none(dataset):
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
 
-    assert dataset.entries[author]["names"]["zh"] is None
+    assert dataset.entries[creator]["names"]["zh"] is None
 
 
 @pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
@@ -334,3 +338,52 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
     changed = differing(rebuilt(inputs, cache, tmp_path), contents(DATA))
 
     assert changed == ["manifest.json", "visual-basics/face.jsonl"]
+
+
+# Acceptance 6 and 10 of the design change
+
+
+def lost(before, dataset):
+    """Return {id: hashes of its tag and spellings that are gone} of each entry of `before` that lost any."""
+    gone = {}
+    for key, row in before.items():
+        entry = dataset.entries.get(key)
+        kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
+        tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
+        words = set(row["words"]) - kept
+        if entry is None or words or tag != row["tag"]:
+            gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
+    return gone
+
+
+def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
+    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
+
+    assert len(before) == 9591
+    assert lost(before, dataset) == {}
+
+
+def test_lost_id_is_named(dataset):
+    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
+    remaining = {key: entry for key, entry in dataset.entries.items() if key != "ek-008008"}
+
+    assert lost(before, replace(dataset, entries=remaining)).keys() == {"ek-008008"}
+
+
+def test_every_old_author_is_found_as_a_creator(dataset, lookup):
+    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
+    ids = sorted(row["id"] for row in stored("selection") if row["key"].startswith("author:") and row["id"] in before)
+
+    assert len(ids) == 1217 and set(ids) <= dataset.domain_entries["visual-creators"]
+    # A few spread over all of them, because each search reads the whole dataset.
+    for creator in ids[:: len(ids) // 4]:
+        for name in filter(None, dataset.entries[creator]["names"].values()):
+            _, report = lookup("search", name["value"], "--domain", "visual-creators", "--all")
+            assert creator in [result["id"] for result in report["results"]], name["value"]
+
+
+def test_old_domain_name_is_unknown(lookup):
+    code, report = lookup("search", "新海誠", "--domain", "visual-authors")
+
+    assert (code, report["error"]) == (2, "unknown_domain")
+    assert report["domains"] == ["visual-basics", "visual-creators"]

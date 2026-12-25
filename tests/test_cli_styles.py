@@ -43,12 +43,12 @@ def test_styles_json(run):  # noqa: F811
     code, output = run("styles", "--json")
     assert code == 0
     report = json.loads(output)
-    assert report["schema_version"] == 2
+    assert report["schema_version"] == 3
     assert [family["name"] for family in report["families"]] == FAMILIES
     assert report["families"][4] == {
         "id": "print-graphic", "name": "印刷與平面", "verified_total": 0, "unverified_total": 1}
 
-    totals = {"schema_version": 2, "family": "print-graphic", "verified_total": 0, "unverified_total": 1}
+    totals = {"schema_version": 3, "family": "print-graphic", "verified_total": 0, "unverified_total": 1}
     assert json.loads(run("styles", "印刷與平面", "--json")[1]) == {**totals, "results": []}
     assert json.loads(run("styles", "印刷與平面", "--all", "--json")[1]) == {**totals, "results": [{
         "id": "ek-000102",
@@ -73,10 +73,10 @@ def test_unknown_family_exit_2(run):  # noqa: F811
 
 
 def test_dataset_without_records(run, dataset):  # noqa: F811
-    replace_once(dataset, "manifest.json", '"schema_version": 2', '"schema_version": 1')
+    replace_once(dataset, "manifest.json", '"schema_version": 3', '"schema_version": 1')
 
     assert run("styles", root=dataset) == (1, "這份資料集還沒有畫風資料\n")
-    assert json.loads(run("styles", "--json", root=dataset)[1]) == {"schema_version": 2, "families": []}
+    assert json.loads(run("styles", "--json", root=dataset)[1]) == {"schema_version": 3, "families": []}
     assert run("styles", "攝影", root=dataset) == (2, "沒有這個畫風大類\n這份資料集還沒有畫風資料\n")
     assert run("search", "即可拍", root=dataset)[1].endswith("\t未確認\n")
 
@@ -97,7 +97,7 @@ CAMERA_RECORD = f"""\
 日文必要條件：カメラ正面からのフラッシュ{CHECKED}
 英文必要條件：frontal on-camera flash{CHECKED}
 慣用技法：（無資料）
-相關作者：（無資料）
+相關創作者：（無資料）
 依據 1：Invented page on disposable-camera (ko)\thttps://example.org/ko/disposable-camera\t韓文\t取得日期 2026-12-24
 依據 2：Invented page on disposable-camera (ja)\thttps://example.org/ja/disposable-camera\t日文\t取得日期 2026-12-24
 來源原句：手前の被写体は白く飛び、背景は暗く沈みます。
@@ -165,7 +165,7 @@ def test_unverified_style_shown_with_the_dataset_of_its_text(run):  # noqa: F811
 英文視覺特徵：Pink and cyan gradients with classical busts.［來源：comfyui-stylebook；未查證］
 必要條件：未整理
 慣用技法：（無資料）
-相關作者：（無資料）
+相關創作者：（無資料）
 """
 
 
@@ -180,7 +180,7 @@ def test_user_correction_is_not_shown_as_checked_by_ai(run, dataset):  # noqa: F
         "日文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "英文必要條件：無［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）］",
         "慣用技法：厚塗（ek-000005）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
-        "相關作者：新海誠（ek-000105）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
+        "相關創作者：新海誠（ek-000105）［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］",
     ]
 
 
@@ -195,8 +195,8 @@ def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
     assert camera["original_name"]["language"] == "ko" and camera["historical_background"]["ja"]["verified_by"] == "ai"
 
     stored = [json.loads(line) for line in (dataset / STYLES).read_text(encoding="utf-8").splitlines()][2]
-    [author] = stored["authors"]
-    author["names"] = {"zh": "新海誠", "ja": "新海誠", "en": "Makoto Shinkai"}
+    [creator] = stored["creators"]
+    creator["names"] = {"zh": "新海誠", "ja": "新海誠", "en": "Makoto Shinkai"}
     [technique] = stored["techniques"]
     technique["names"] = {"zh": "厚塗", "ja": "厚塗り", "en": None}
 
@@ -290,7 +290,7 @@ def test_styles_of_one_group(run, dataset):  # noqa: F811
     report = json.loads(run("styles", "--group", "概念", "--all", "--json", root=dataset)[1])
     assert [style["id"] for style in report.pop("results")] == ["ek-000102"]
     assert report == {
-        "schema_version": 2, "group": "concept", "family": None, "verified_total": 0, "unverified_total": 1}
+        "schema_version": 3, "group": "concept", "family": None, "verified_total": 0, "unverified_total": 1}
     report = json.loads(run("styles", "--group", "技法", "--all", "--json", root=dataset)[1])
     assert (report["verified_total"], report["unverified_total"]) == (1, 4)
     assert report["results"][1] == {

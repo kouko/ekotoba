@@ -71,9 +71,9 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
 
 def test_pattern_for_a_middle_dot_finds_the_name_without_scripts():
     pattern = re.search(r"like `(\S+\.\S+)`", SKILL.read_text(encoding="utf-8")).group(1)
-    authors = (PLUGIN / "data" / "visual-authors" / "author.jsonl").read_text(encoding="utf-8").splitlines()
+    creators = (PLUGIN / "data" / "visual-creators" / "creator.jsonl").read_text(encoding="utf-8").splitlines()
 
-    assert ["Lotte Reiniger"] == [json.loads(line)["names"]["en"]["value"] for line in authors if re.search(pattern, line)]
+    assert ["Lotte Reiniger"] == [json.loads(line)["names"]["en"]["value"] for line in creators if re.search(pattern, line)]
 
 
 def test_files_named_by_the_skill_exist():
@@ -82,7 +82,7 @@ def test_files_named_by_the_skill_exist():
 
     assert f"({RECORDS_GUIDE.relative_to(SKILL.parent)})" in texts[0]
     assert {"data/catalogue.json", "data/excluded.jsonl", "data/held.jsonl"} <= named
-    assert {f"data/records/{name}.jsonl" for name in ("styles", "terms", "authors")} <= named
+    assert {f"data/records/{name}.jsonl" for name in ("styles", "terms", "creators")} <= named
     assert [path for path in sorted(named) if not (PLUGIN / path).exists()] == []
 
 
@@ -100,23 +100,23 @@ def test_pattern_for_a_family_finds_its_verified_styles_without_scripts(capsys, 
     assert {json.loads(line)["id"] for line in lines if re.search(pattern.replace("FAMILY", family), line)} == listed
 
 
-def test_author_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_path):
+def test_creator_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_path):
     [domain] = set(re.findall(r"Search with `--domain ([\w-]+)`", SKILL.read_text(encoding="utf-8")))
 
     def search(*options):
         assert main(["search", "新海誠", *options, "--json"], local_wiki=tmp_path / "absent.jsonl") == 0
         return json.loads(capsys.readouterr().out)
 
-    [author] = search("--domain", domain)["results"]
-    assert (author["names"]["ja"], author["verified_by"]) == ("新海誠", "ai")
-    assert (search()["results"], search()["author_total"]) == ([], 1)
-    assert author["id"] in read_as_the_skill_says("新海誠")
+    [creator] = search("--domain", domain)["results"]
+    assert (creator["names"]["ja"], creator["verified_by"]) == ("新海誠", "ai")
+    assert (search()["results"], search()["creator_total"]) == ([], 1)
+    assert creator["id"] in read_as_the_skill_says("新海誠")
 
 
 def test_readme_counts_are_those_of_the_dataset():
     dataset = load(PLUGIN / "data")
-    records = {kind: rows_in(PLUGIN / "data" / "records" / f"{kind}.jsonl") for kind in ("styles", "terms", "authors")}
-    words, authors = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-authors"))
+    records = {kind: rows_in(PLUGIN / "data" / "records" / f"{kind}.jsonl") for kind in ("styles", "terms", "creators")}
+    words, creators = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-creators"))
     common = sum(record["common"] for record in records["styles"])
     verified = {
         kind: sum(record["visual_traits"]["zh"] is not None and all(
@@ -128,8 +128,8 @@ def test_readme_counts_are_those_of_the_dataset():
 
     assert verified["styles"] == common
     for text in (
-        f"共 {words:,} 筆詞彙", f"共 {authors:,} 位作者", f"{len(records['styles'])} 筆畫風紀錄",
-        f"其中 {common} 種常用畫風", f"{verified['terms']} 個構圖、打光", f"{verified['authors']} 位作者已查證",
+        f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
+        f"其中 {common} 種常用畫風", f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
     ):
         assert text in readme, text
 

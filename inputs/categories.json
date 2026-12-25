@@ -212,22 +212,22 @@
       ]
     },
     {
-      "id": "visual-authors",
-      "name": {"zh": "視覺作者", "ja": "視覚作家", "en": "Visual authors"},
+      "id": "visual-creators",
+      "name": {"zh": "視覺創作者", "ja": "視覚クリエイター", "en": "Visual creators"},
       "categories": [
         {
-          "id": "author",
-          "name": {"zh": "作者", "ja": "作者", "en": "Author"},
+          "id": "creator",
+          "name": {"zh": "創作者", "ja": "クリエイター", "en": "Creator"},
           "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
           "serves": {"image-prompt": "whose visible manner the picture follows"},
           "subcategories": [
-            {"id": "author/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
-            {"id": "author/photography", "name": {"zh": "攝影", "ja": "写真", "en": "Photography"}},
-            {"id": "author/film", "name": {"zh": "電影", "ja": "映画", "en": "Film"}},
-            {"id": "author/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
-            {"id": "author/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
-            {"id": "author/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
-            {"id": "author/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}}
+            {"id": "creator/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
+            {"id": "creator/photography", "name": {"zh": "攝影", "ja": "写真", "en": "Photography"}},
+            {"id": "creator/film", "name": {"zh": "電影", "ja": "映画", "en": "Film"}},
+            {"id": "creator/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
+            {"id": "creator/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
+            {"id": "creator/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
+            {"id": "creator/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}}
           ]
         }
       ]

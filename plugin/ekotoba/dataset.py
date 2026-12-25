@@ -4,11 +4,11 @@ All files are UTF-8. A `.jsonl` file holds one JSON object per line, each line
 ending in a newline; it may be empty. Paths are relative to the folder, with
 forward slashes.
 
-manifest.json     {"schema_version": 2, "files": {path: sha256 hex}}, covering
+manifest.json     {"schema_version": 3, "files": {path: sha256 hex}}, covering
                   every other file of the dataset. Version 1 is also read: it
                   has no records, "record_files" or "families"
 catalogue.json    {"domains": [domain], "description_files": [path],
-                  "record_files": {"styles": path, "terms": path, "authors": path},
+                  "record_files": {"styles": path, "terms": path, "creators": path},
                   "families": [{"id", "name": {"zh", "en"}}]}
     domain        {"id", "name": {"zh", "en"}, "categories": [category]}
     category      {"id", "name", "holds", "serves", "file",
@@ -51,7 +51,7 @@ A value is {"value", "source", "origin": "source" | "ai" | "manual",
 
 A record holds what was researched or judged about an entry, apart from the
 entry and joined to it by "id". An entry has at most one. Records of the kind
-"authors" belong to entries of the domain "visual-authors", the others to
+"creators" belong to entries of the domain "visual-creators", the others to
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
     visual_traits                 {"zh", "ja", "en"}: record value holding what is
@@ -88,8 +88,8 @@ and in the kind "styles" only:
     techniques                    list of record values, each holding the id of an
                                   entry in the group "technique", never that of the
                                   record itself
-    authors                       list of record values, each holding the id of an
-                                  entry of "visual-authors"
+    creators                      list of record values, each holding the id of an
+                                  entry of "visual-creators"
 
 A record value is {"value", "source", "origin": as in a value,
 "verified_by": "ai" | "user" | null, "references": [reference],
@@ -112,7 +112,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
-AUTHOR_DOMAIN = "visual-authors"
+CREATOR_DOMAIN = "visual-creators"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
@@ -180,7 +180,7 @@ def load(root, local_wiki=None):
         groups = _groups(catalogue)
         record_files, families = {}, {}
         if version > 1:
-            record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "authors")}
+            record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "creators")}
             record_texts = {kind: files[path] for kind, path in record_files.items()}
             families = {family["id"]: family["name"] for family in catalogue["families"]}
 
@@ -249,7 +249,7 @@ def _read_verified(root):
     with _blaming("manifest.json"):
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         version = manifest["schema_version"]
-        _check(version in (1, 2), "unsupported schema version")
+        _check(version in (1, 3), "unsupported schema version")
         checksums = dict(manifest["files"])
     texts = {}
     for path, checksum in checksums.items():
@@ -338,8 +338,8 @@ def _check_entry(entry, domain, category, category_ids, sources):
 
 def _check_record(record, kind, entries, families, groups, sources):
     record_id = record["id"]
-    is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
-    _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
+    is_creator = entries[record_id]["domain"] == CREATOR_DOMAIN
+    _check(is_creator == (kind == "creators"), f"{record_id} does not belong in the {kind} records")
     traits = [record["visual_traits"][language] for language in LANGUAGES]
     _check(any(traits), f"{record_id} has no trait text in any language")
     for value in traits:
@@ -379,16 +379,16 @@ def _check_record(record, kind, entries, families, groups, sources):
         technique_id = technique["value"]
         _check(technique_id != record_id, f"{record_id} is its own technique")
         _check("technique" in entry_groups(entries[technique_id], groups), f"{technique_id} is no technique")
-    _check_content(record["authors"], list)
-    for author in record["authors"]:
-        _check_record_value(author, sources)
-        _check(entries[author["value"]]["domain"] == AUTHOR_DOMAIN, f"{author['value']} is no author entry")
+    _check_content(record["creators"], list)
+    for creator in record["creators"]:
+        _check_record_value(creator, sources)
+        _check(entries[creator["value"]]["domain"] == CREATOR_DOMAIN, f"{creator['value']} is no creator entry")
 
 
 def _check_source_quote(item, record):
     field, url, quote, reason = item["field"], item["url"], item["quote"], item["reason"]
     _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
-    values = (record.get(field) or {}).values()  # a term or author has no conditions
+    values = (record.get(field) or {}).values()  # a term or creator has no conditions
     cited = {page["url"] for value in values if value for page in value["references"]}
     _check(url in cited, f"{record['id']} has a quote from {url}, which its {field} does not cite")
     _check_content(item["language"])

@@ -1,17 +1,15 @@
 {
   "files": {
-    "catalogue.json": "1932f2b5a35ee4e951690d9458600057518d34feb138ac76b0e32cc0d85b984e",
+    "catalogue.json": "a82f3091d5bc6fab96536309760133c1190e466c3ca8ad74d555ffde7fbc14c4",
     "descriptions/amenorira.jsonl": "ea62832a3f4323b5d1511afc99e62eb63c93c733a1dabe2376c4d8f3ff177f6b",
     "descriptions/wikipedia.jsonl": "6ba8238e7d8fc739c180327bfc269727f8d71d9ef99462e096ccb86a371b434c",
     "excluded.jsonl": "4253447a2a5686fd187cd6b93df95bb91500ea23b560ee1932c178b83f348303",
     "held.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "records/authors.jsonl": "40a69e817782a63a958d1474c4bc7bcfcf424315ca899370eb21ce4f772bdd48",
-    "records/styles.jsonl": "7be3a9450aa3fe0819c4db60d0f48c0a523affbe777e4e509e77ee1c6600f8a1",
+    "records/creators.jsonl": "40a69e817782a63a958d1474c4bc7bcfcf424315ca899370eb21ce4f772bdd48",
+    "records/styles.jsonl": "7442b22357a4d0abd30607367aefaa415bcd7ef15afc9560bab2686c032acffd",
     "records/terms.jsonl": "bd043765c6569deb58d34dea60c04bcf29eb2f4b51ac5e52016b7732e5bb6075",
     "retired.jsonl": "cdd76b8099b118f646157f6f638d86d9276edfa0bbc163f3a56ca66494cc4729",
     "sources.json": "430d8eeb13724ce8e683870535df180b8eaf642886f18961584af12fca8e82dc",
-    "visual-authors/author.jsonl": "fe85bab1f6623213d171e555eaeeabcc1cd32af86a7ae8d51f3887cf832eca8c",
-    "visual-authors/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "visual-basics/body.jsonl": "e8e357949673936adbf2752ea13b262bf8fd0c16a21425d0272abd48da501fa5",
     "visual-basics/clothing.jsonl": "08b0f1b82a6f951fdde4ef393763a10c023e7e044420e5cec605e4b28afff057",
     "visual-basics/composition.jsonl": "2cecddee50ffc2f67cb5151a5467aefee21c8dd0e19f2ee65e9922fd93ee41d7",
@@ -25,7 +23,9 @@
     "visual-basics/scene.jsonl": "68c41854077b33df9036bc7874919928504b6e3008bac46da248156e956b0bdc",
     "visual-basics/style.jsonl": "9436f8a6033ce650a6b0ee07241b29d63bed04abd3b04e9677e7ff4b1c92da3d",
     "visual-basics/subject.jsonl": "54620869afa88faff892dae53add84ab5f7f2beecdff8374a998eb4f7a50efe3",
-    "visual-basics/symbols.jsonl": "0d2f9bf3bd5270f1e236e3b630e2ef6b8a20f821fc6aee5861167b18d8d58eca"
+    "visual-basics/symbols.jsonl": "0d2f9bf3bd5270f1e236e3b630e2ef6b8a20f821fc6aee5861167b18d8d58eca",
+    "visual-creators/creator.jsonl": "9b905d9e992a6ccd66ed4bf2052198545e63f70579ff421e21e52f35e788af20",
+    "visual-creators/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "schema_version": 2
+  "schema_version": 3
 }

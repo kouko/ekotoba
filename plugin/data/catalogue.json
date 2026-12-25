@@ -7,87 +7,6 @@
     {
       "categories": [
         {
-          "file": "visual-authors/author.jsonl",
-          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
-          "id": "author",
-          "name": {
-            "en": "Author",
-            "ja": "作者",
-            "zh": "作者"
-          },
-          "serves": {
-            "image-prompt": "whose visible manner the picture follows"
-          },
-          "subcategories": [
-            {
-              "id": "author/animation",
-              "name": {
-                "en": "Animation",
-                "ja": "アニメーション",
-                "zh": "動畫"
-              }
-            },
-            {
-              "id": "author/comics",
-              "name": {
-                "en": "Comics",
-                "ja": "漫画",
-                "zh": "漫畫"
-              }
-            },
-            {
-              "id": "author/film",
-              "name": {
-                "en": "Film",
-                "ja": "映画",
-                "zh": "電影"
-              }
-            },
-            {
-              "id": "author/fine-art",
-              "name": {
-                "en": "Fine art",
-                "ja": "美術",
-                "zh": "美術"
-              }
-            },
-            {
-              "id": "author/graphic-digital",
-              "name": {
-                "en": "Graphic and digital",
-                "ja": "グラフィック・デジタル",
-                "zh": "平面與數位"
-              }
-            },
-            {
-              "id": "author/illustration",
-              "name": {
-                "en": "Illustration",
-                "ja": "イラストレーション",
-                "zh": "插畫"
-              }
-            },
-            {
-              "id": "author/photography",
-              "name": {
-                "en": "Photography",
-                "ja": "写真",
-                "zh": "攝影"
-              }
-            }
-          ]
-        }
-      ],
-      "id": "visual-authors",
-      "name": {
-        "en": "Visual authors",
-        "ja": "視覚作家",
-        "zh": "視覺作者"
-      }
-    },
-    {
-      "categories": [
-        {
           "file": "visual-basics/body.jsonl",
           "holds": "The body itself: build, skin, body parts, marks, and features people do not have. Hair and face have their own categories.",
           "id": "body",
@@ -1064,6 +983,87 @@
         "en": "Visual basics",
         "zh": "基礎視覺"
       }
+    },
+    {
+      "categories": [
+        {
+          "file": "visual-creators/creator.jsonl",
+          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "id": "creator",
+          "name": {
+            "en": "Creator",
+            "ja": "クリエイター",
+            "zh": "創作者"
+          },
+          "serves": {
+            "image-prompt": "whose visible manner the picture follows"
+          },
+          "subcategories": [
+            {
+              "id": "creator/animation",
+              "name": {
+                "en": "Animation",
+                "ja": "アニメーション",
+                "zh": "動畫"
+              }
+            },
+            {
+              "id": "creator/comics",
+              "name": {
+                "en": "Comics",
+                "ja": "漫画",
+                "zh": "漫畫"
+              }
+            },
+            {
+              "id": "creator/film",
+              "name": {
+                "en": "Film",
+                "ja": "映画",
+                "zh": "電影"
+              }
+            },
+            {
+              "id": "creator/fine-art",
+              "name": {
+                "en": "Fine art",
+                "ja": "美術",
+                "zh": "美術"
+              }
+            },
+            {
+              "id": "creator/graphic-digital",
+              "name": {
+                "en": "Graphic and digital",
+                "ja": "グラフィック・デジタル",
+                "zh": "平面與數位"
+              }
+            },
+            {
+              "id": "creator/illustration",
+              "name": {
+                "en": "Illustration",
+                "ja": "イラストレーション",
+                "zh": "插畫"
+              }
+            },
+            {
+              "id": "creator/photography",
+              "name": {
+                "en": "Photography",
+                "ja": "写真",
+                "zh": "攝影"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "visual-creators",
+      "name": {
+        "en": "Visual creators",
+        "ja": "視覚クリエイター",
+        "zh": "視覺創作者"
+      }
     }
   ],
   "families": [
@@ -1111,7 +1111,7 @@
     }
   ],
   "record_files": {
-    "authors": "records/authors.jsonl",
+    "creators": "records/creators.jsonl",
     "styles": "records/styles.jsonl",
     "terms": "records/terms.jsonl"
   }

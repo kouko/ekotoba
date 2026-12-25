@@ -1,4 +1,4 @@
-"""Read the stored research, checks and decisions about styles, terms and authors into records.
+"""Read the stored research, checks and decisions about styles, terms and creators into records.
 
 `read_records` does all of it; `pipeline.build` writes the result into the
 dataset, whose record format is in `ekotoba.dataset`. Nothing here reads a page
@@ -15,7 +15,7 @@ research.jsonl    one researched value per row:
     "derived_from"        [source id] of sources.json that the value rests on;
                           [] when it rests on the pages in "references" alone
     "origin_language"     language of the subject's place of origin, or the
-                          native language of an author, such as "ja"
+                          native language of a creator, such as "ja"
     "references"          [{"title", "url", "language", "retrieved"}], the pages
                           read; "retrieved" is a date like "2026-12-24"
     "origin_language_note"  why no page in the origin language was usable, else null.
@@ -37,7 +37,7 @@ research.jsonl    one researched value per row:
     "families"    null                   list of ids of FAMILIES, one at least
     "techniques"  null                   id of one entry in the group "technique" that the
                                          style habitually uses; a row for each technique
-    "authors"     null                   id of one author entry; a row for each author
+    "creators"    null                   id of one creator entry; a row for each creator
 
 checks.jsonl      the checker's result for one value of research.jsonl:
     "id", "field", "language"   as in the row that was checked
@@ -55,13 +55,13 @@ stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, eit
                           "ja": [text], "en": [text]}, or null when not assessed.
                           "techniques" is the list of the ids of all techniques
                           that the text names, [] when it is absent. For an
-                          author, and for an item whose entry is outside the
+                          creator, and for an item whose entry is outside the
                           category "style", such as an object or a work form,
                           "families" and "conditions" are null and there are no
                           techniques
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
-                  research.jsonl, except that the value of "techniques" or "authors" is
+                  research.jsonl, except that the value of "techniques" or "creators" is
                   the list of all their ids. A correction replaces the value of its field and
                   language, or gives one that was missing. That of "original_name"
                   replaces the name in whatever language it was
@@ -71,8 +71,8 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
                   style conditions and historical background, in every language of
                   LANGUAGES. A term may lack the background and any entry the
                   original name, but what is there must be verified. So must every
-                  link of a common style to a technique or author, but it may
-                  have none. An author named by a common style is required
+                  link of a common style to a technique or creator, but it may
+                  have none. A creator named by a common style is required
                   without a row, like a term; a technique is not
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
@@ -116,7 +116,7 @@ FORBIDDEN_PROJECT. Quotes and paraphrases are one line each.
 
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. The links to techniques count as one value here, and so do
-those to authors: one row of research replaces all techniques of the decision.
+those to creators: one row of research replaces all techniques of the decision.
 An entry gets a style record when it has a value that only styles have, is
 required as a style, or is in the main category "style", whatever its group. A
 style record needs families and a trait text: a style with only some of
@@ -144,7 +144,7 @@ Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
 that lose a language count as not assessed, and historical background that loses
-one is left out in every language. Links to a technique or author whose entry is
+one is left out in every language. Links to a technique or creator whose entry is
 gone are dropped; a link to an entry that is no technique, to the style itself or
 to an unknown id fails the build. References are pages, not register sources.
 """
@@ -159,7 +159,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
+    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
     normalise,
 )
 from pipeline.files import read_rows
@@ -182,8 +182,8 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
 # That of the original name is without its language, because an entry has only one.
-FAMILY, TECHNIQUES, AUTHORS = ("families", None), ("techniques", None), ("authors", None)
-LINKS = (TECHNIQUES, AUTHORS)  # each holds a list of record values
+FAMILY, TECHNIQUES, CREATORS = ("families", None), ("techniques", None), ("creators", None)
+LINKS = (TECHNIQUES, CREATORS)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in LANGUAGES]
 TRAITS = [("visual_traits", language) for language in LANGUAGES]
@@ -198,8 +198,8 @@ class BuildError(Exception):
 
 @dataclass(frozen=True)
 class Records:
-    by_kind: dict  # "styles", "terms" and "authors" -> records by id
-    required: set  # ids of the entries whose values must be verified, the named authors included
+    by_kind: dict  # "styles", "terms" and "creators" -> records by id
+    required: set  # ids of the entries whose values must be verified, the named creators included
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     verdicts: dict  # (entry id, language, normalised text) of a name or synonym -> its verdict
@@ -236,14 +236,14 @@ def read_records(inputs, entries, removed):
     kinds = {row["id"]: row["kind"] for row in rows.required if row["id"] in rows.entries}
     values, shortened = _values(rows, removed)
     styles = {entry_id for entry_id, kind in kinds.items() if kind == "style"}
-    techniques, authors = (
+    techniques, creators = (
         {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(slot, [])} for slot in LINKS
     )
-    required = authors.union(kinds)
+    required = creators.union(kinds)
     styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["category"]["value"] == STYLE_CATEGORY}
     styles |= {entry_id for entry_id, slots in values.items() if slots.keys() & STYLE_SLOTS}
 
-    by_kind = {"styles": [], "terms": [], "authors": []}
+    by_kind = {"styles": [], "terms": [], "creators": []}
     for entry_id, slots in sorted(values.items()):
         is_style = entry_id in styles
         if is_style and kinds.get(entry_id) == "term":
@@ -254,7 +254,7 @@ def read_records(inputs, entries, removed):
         if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
         else:
-            kind = "authors" if rows.entries[entry_id]["domain"] == AUTHOR_DOMAIN else "terms"
+            kind = "creators" if rows.entries[entry_id]["domain"] == CREATOR_DOMAIN else "terms"
             record = _with_texts({"id": entry_id}, slots)
         if record:
             by_kind[kind].append(record)
@@ -441,7 +441,7 @@ def _passages(rows, entries):
 
 def _is_cited(row, record):
     """Return whether a published value of the field cites the page of this quote or paraphrase."""
-    values = (record.get(row["field"]) or {}).values()  # a term or author has no conditions
+    values = (record.get(row["field"]) or {}).values()  # a term or creator has no conditions
     return any(page["url"] == row["url"] for value in values if value for page in value["references"])
 
 
@@ -544,17 +544,17 @@ class _Files:
             return key
         _check(key in self.stylebook, f"{key!r} is not in stylebook.jsonl")
         if not is_omitted:
-            is_author = self.stylebook[key]["kind"] == "author"
-            self._check_entry(row["id"], is_author)
-            self._check_judgement(row, is_author)
+            is_creator = self.stylebook[key]["kind"] == "author"
+            self._check_entry(row["id"], is_creator)
+            self._check_judgement(row, is_creator)
         return key
 
-    def _check_judgement(self, row, is_author):
+    def _check_judgement(self, row, is_creator):
         entry, techniques = self.entries.get(row["id"]), row.get("techniques", [])
         _check_texts(techniques)
         judged = row["families"] is not None or row["conditions"] is not None or techniques
-        if is_author:
-            _check(not judged, "an author has no families, conditions or techniques")
+        if is_creator:
+            _check(not judged, "a creator has no families, conditions or techniques")
             return
         if entry and entry["category"]["value"] != STYLE_CATEGORY:
             what = f"{row['id']} is outside the category {STYLE_CATEGORY}"
@@ -615,7 +615,7 @@ class _Files:
     def _required_key(self, row):
         _check_fields(row, "id", "kind")
         _check(row["kind"] in ("style", "term"), f"unknown kind {row['kind']!r}")
-        self._check_entry(row["id"], is_author=False)
+        self._check_entry(row["id"], is_creator=False)
         return row["id"]
 
     def _evidence_key(self, row):
@@ -658,26 +658,26 @@ class _Files:
         """Check the entry, field, page and language of a quote or paraphrase."""
         field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
-        self._check_entry(row["id"], is_author=False if field == "conditions" else None)
+        self._check_entry(row["id"], is_creator=False if field == "conditions" else None)
         _check_address(row["url"])
         _check_language(row["language"])
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
         _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
-        self._check_entry(row["id"], is_author=False if slot in STYLE_SLOTS else None)
+        self._check_entry(row["id"], is_creator=False if slot in STYLE_SLOTS else None)
 
-    def _check_entry(self, entry_id, is_author=None):
-        """Check that the id was given once and, unless `is_author` is None, whether the entry is an author."""
+    def _check_entry(self, entry_id, is_creator=None):
+        """Check that the id was given once and, unless `is_creator` is None, whether the entry is a creator."""
         _check(entry_id in self._ids, f"unknown id {entry_id!r}")
-        if is_author is not None and entry_id in self.entries:
-            in_domain = self.entries[entry_id]["domain"] == AUTHOR_DOMAIN
-            _check(in_domain == is_author, f"{entry_id} is {'an' if in_domain else 'no'} author")
+        if is_creator is not None and entry_id in self.entries:
+            in_domain = self.entries[entry_id]["domain"] == CREATOR_DOMAIN
+            _check(in_domain == is_creator, f"{entry_id} is {'a' if in_domain else 'no'} creator")
 
     def _check_link(self, field, entry_id, linked):
-        """Check the id `linked` that the entry `entry_id` names as one of its techniques or authors."""
-        if field == "authors":
-            self._check_entry(linked, is_author=True)
+        """Check the id `linked` that the entry `entry_id` names as one of its techniques or creators."""
+        if field == "creators":
+            self._check_entry(linked, is_creator=True)
             return
         self._check_entry(linked)
         _check(linked != entry_id, f"{entry_id} is its own technique")

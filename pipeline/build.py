@@ -56,7 +56,7 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 records/          optional, with stylebook.jsonl: the records of styles, terms and
-                  authors. `pipeline.records` describes the files
+                  creators. `pipeline.records` describes the files
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
@@ -101,7 +101,7 @@ update changed it; search forms are derived and need no confirmation. A name or
 synonym that records/synonym-evidence.jsonl calls supported is confirmed by the AI
 in any entry. Otherwise the AI confirms core entries only: those with the core flag, those in the main category
 "style" of "visual-basics", and those whose record must be verified: the common
-styles, the checked terms and the authors that common styles name. An entry of
+styles, the checked terms and the creators that common styles name. An entry of
 that main category whose id is above LAST_ID_BEFORE_RECORDS, and so came with the
 style records, is core only as a common style or as a technique that one names,
 whatever its core flag. Every link of a common style must be verified, so in a
@@ -151,8 +151,8 @@ STYLE_CATEGORY = ("visual-basics", "style")
 # their word, so this tells the older entries, which the AI confirmed all, from
 # the hundreds of unverified styles that came later.
 LAST_ID_BEFORE_RECORDS = "ek-007517"
-SCHEMA_VERSION = 2
-RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "authors")}
+SCHEMA_VERSION = 3
+RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "creators")}
 
 # Script and character variants only; the "p" configurations also replace words.
 # Configurations: https://github.com/BYVoid/OpenCC
@@ -174,7 +174,7 @@ class Build:
     entries: list  # merged entries by id, all descriptions included
     core: set  # ids that the AI may confirm: the core, and the entries whose lost category may belong to it
     unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
-    records: dict  # "styles", "terms" and "authors" -> records by id, of the entries that have a category
+    records: dict  # "styles", "terms" and "creators" -> records by id, of the entries that have a category
     unverified_required: list  # {"id", "field", "language"} in records; when not empty, `out` was not replaced
     uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
     newly_retired: list  # ids that lost their last name, retired in `out` only

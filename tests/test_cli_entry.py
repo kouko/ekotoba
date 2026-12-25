@@ -69,7 +69,7 @@ def test_show_json(run, dataset):
 
     assert code == 0
     assert json.loads(output) == {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "found",
         "reason": None,
         "entry": {
@@ -145,7 +145,7 @@ def test_show_nothing(run, query, status, reason, text):
     code, output = run("show", query, "--json")
     assert code == 1
     assert json.loads(output) == {
-        "schema_version": 2, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None}
+        "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None}
 
 
 def test_sources_listed(run):
@@ -171,7 +171,7 @@ def test_sources_json(run):
 
     assert code == 0
     assert json.loads(output) == {
-        "schema_version": 2,
+        "schema_version": 3,
         "sources": [
             source("boorutan", "MIT", version="fixture-1"),
             source("comfyui-stylebook", "MIT", version="fixture-1"),
@@ -219,7 +219,7 @@ def test_check_tag(run, dataset, query, code, text, answer):
     json_code, output = run("check", query, "--json", root=dataset)
     assert json_code == code
     empty = {"canonical_tag": None, "reason": None, "entry_id": None, "note": None}
-    assert json.loads(output) == {"schema_version": 2, **empty, **answer}
+    assert json.loads(output) == {"schema_version": 3, **empty, **answer}
 
 
 def test_held_tag_is_not_answered_from_an_alias(run, dataset):

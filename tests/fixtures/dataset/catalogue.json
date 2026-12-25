@@ -112,23 +112,23 @@
       "categories": []
     },
     {
-      "id": "visual-authors",
+      "id": "visual-creators",
       "name": {
-        "zh": "作者",
-        "en": "Authors"
+        "zh": "創作者",
+        "en": "Creators"
       },
       "categories": [
         {
-          "id": "author",
+          "id": "creator",
           "name": {
-            "zh": "作者",
-            "en": "Authors"
+            "zh": "創作者",
+            "en": "Creators"
           },
-          "holds": "authors by field",
-          "file": "visual-authors/author.jsonl",
+          "holds": "creators by field",
+          "file": "visual-creators/creator.jsonl",
           "subcategories": [
             {
-              "id": "author/animation",
+              "id": "creator/animation",
               "name": {
                 "zh": "動畫",
                 "en": "Animation"
@@ -145,7 +145,7 @@
   "record_files": {
     "styles": "records/styles.jsonl",
     "terms": "records/terms.jsonl",
-    "authors": "records/authors.jsonl"
+    "creators": "records/creators.jsonl"
   },
   "families": [
     {

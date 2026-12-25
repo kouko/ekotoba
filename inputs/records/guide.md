@@ -415,8 +415,8 @@ For each row:
    For `historical_background`, check the link between cause and visible result as a
    statement of its own. For `original_name`, one page in that language that uses the
    name for this item is enough; the rule in part 3 does not apply.
-5. For `families`, check the rule of each family named. For `authors`, check that the pages
-   connect this author with this style. For `techniques`, check the rules in part 4.
+5. For `families`, check the rule of each family named. For `creators`, check that the pages
+   connect this creator with this style. For `techniques`, check the rules in part 4.
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
@@ -463,12 +463,12 @@ traits and the pages ending in `.example` do not exist. Never copy their content
 | `conditions` | `zh`, `ja`, `en`: one row each, all three | list of texts, or `[]` |
 | `families` | `null` | list of family ids, at least one |
 | `techniques` | `null` | id of one technique entry; a row for each technique |
-| `authors` | `null` | id of one author entry; a row for each author |
+| `creators` | `null` | id of one creator entry; a row for each creator |
 
 A common style needs ten rows: three `historical_background`, three `visual_traits`,
 three `conditions` and `families`; one `techniques` row for each technique that the rules
 of part 4 allow; and
-one `authors` row for each author that the sources connect with it, if that author
+one `creators` row for each creator that the sources connect with it, if that creator
 has an entry. A term or an author needs the three `visual_traits` rows, and the three
 `historical_background` rows when sources explain it. Any item may have one
 `original_name` row.
@@ -566,7 +566,7 @@ unverified.
 ### `corrections.jsonl`, only for what the user decided
 
 No agent writes a row here on its own. The value replaces the researched one. For
-`authors` it is the list of all author ids.
+`creators` it is the list of all creator ids.
 
 ```jsonl
 {"id": "ek-999001", "field": "families", "language": null, "value": ["photography"]}
@@ -881,5 +881,5 @@ key, and styles with and without conditions.
 | Style | PS1 低多邊形 | `style:ps1_realtime` | Japan, 3D and games, digital |
 | Term | 三分法 | new | composition |
 | Term | 逆光 | ek-000856 | light, existing entry |
-| Author | 新海誠 (Makoto Shinkai) | `author:makoto_shinkai` | Japanese, field `author/animation`; the stylebook files him under film |
-| Author | 齊白石 (Qi Baishi) | `author:qi_baishi` | Chinese, field `author/fine-art`; sources may connect him with 水墨動畫 [K], which would try an `authors` row |
+| Author | 新海誠 (Makoto Shinkai) | `author:makoto_shinkai` | Japanese, field `creator/animation`; the stylebook files him under film |
+| Author | 齊白石 (Qi Baishi) | `author:qi_baishi` | Chinese, field `creator/fine-art`; sources may connect him with 水墨動畫 [K], which would try a `creators` row |
