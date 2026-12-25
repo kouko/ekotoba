@@ -1,6 +1,6 @@
 # Design vocabulary and creators — spec
 intent: 2026-12-25-expand-design-fields@a043052
-confirmed-behavior: 2026-12-25 @59828af
+confirmed-behavior: 2026-12-25 @b32b7d5
 pre-build-review: required — the domain id, record fields and JSON output that image-prompt and later skills read are renamed and extended, a public contract
 
 Terms: a **design word** is a word of the new main category `design`. A **design
@@ -27,10 +27,10 @@ REQ-3 — Design styles apart from picture styles
   The lookup shall list design styles and picture styles separately, and shall list a word that is both, such as Art Deco, in both lists under one id → Acceptance #3
 
 REQ-4 — Priority words verified, the rest marked
-  The dataset shall hold between 270 and 305 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證, except generic words and regional forms verified under REQ-13 → Acceptance #4
+  The dataset shall hold at least 270 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證, except generic words and regional forms verified under REQ-13 → Acceptance #4
 
 REQ-5 — About 1,250 new words
-  The dataset shall gain between 1,150 and 1,277 words from the two reviewed lists and `sofa bed`, leaving out a word marked † in the first list when no reliable source uses it and listing it with the reason; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #5
+  The dataset shall gain at least 1,150 words, from the two reviewed lists, `sofa bed` and dress styles the user asked for later (Lolita sub-styles), leaving out a word marked † in the first list when no reliable source uses it and listing it with the reason; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #5
 
 REQ-6 — Creators with a role
   WHEN the user looks up a creator by a recorded name in the creator domain, the lookup shall find the creator and show at least one role; every author held before the change shall be found there by the same names under the same id → Acceptance #6
@@ -67,6 +67,7 @@ REQ-13 — Generic words and regional forms
 - New command `design`, parallel to `styles`. agent-decided: `styles` keeps its meaning, and its families do not fit the four fields. It reuses the listing of `styles`. It also lists `form`, `material` and `finish`, which are siblings and need no further code. Building parts and fabrics are found by search, since their subcategories mix design words with ordinary ones.
 - Every word this change adds has a record of kind `terms`, even when no text is held; a `terms` record may have all texts null. `search`, `show` and `design` then mark it 未查證, in text and in JSON, by the rule that already applies to words with a record. For a record without texts `show` prints 未查證 on its own line. Words held before without a record keep 未確認. agent-decided.
 - Words not chosen for checking get the source's own description where it has one under a usable licence (Getty AAT scope notes, Wikidata), and no text otherwise. The short notes in the word list are AI knowledge and are never imported. pinned by `PRINCIPLES.md`: no content without a stated source.
+- The numbers of verified and of new words have floors and no ceilings; the ceilings were only the sizes of the lists. user-decided (2026-12-25: 「數量上限拿掉吧」). Every word still needs its source.
 - A † word needs one page by a party that knows the field and uses the term in this sense; without one it is left out. user-decided (2026-12-25: 「可以」 to that proposal). A priority word that cannot be verified becomes unverified, with the reason stored; the floor of 270 guards against too many.
 - A priority word without a sourced background can still count as verified; the acceptance test report lists every such word. user-decided (2026-12-25).
 - H-line, I-line, plain weave and twill are left out. user-decided (2026-12-25).
