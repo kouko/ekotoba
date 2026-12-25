@@ -57,7 +57,19 @@ EXPLICIT = {
     "nipples": "body/parts",
     "completely_nude": "clothing/wearing-state",
 }
-MINORS_REASON = "把未成年人性化的標籤"
+REINCLUDED = {  # the tags that inputs/exclusions.jsonl held until 2026-12-25, and the place each took
+    "kodomo_doushi": "subject/relationship",
+    "kono_lolicon_domome": "symbols/speech-text",
+    "loli": "subject/gender-age",
+    "mesugaki": "subject/gender-age",
+    "onee-loli": "subject/relationship",
+    "onee-shota": "subject/relationship",
+    "onii-shota": "subject/relationship",
+    "oppai_loli": "body/build",
+    "shortstack": "body/build",
+    "shota": "subject/gender-age",
+    "training_bra": "clothing/tops",
+}
 MAPPED_TAGS = """
 3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
 bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage
@@ -217,16 +229,11 @@ def test_trial_tags_have_a_valid_category(root):  # noqa: F811
     assert counts["verdicts"] == {"select": len(PLACED)}
 
 
-def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
+def test_a_tag_that_sexualises_minors_matches_no_rule(root):  # noqa: F811
     minors = ["kodomo_doushi", "loli", "mesugaki", "shortstack", "shota", "training_bra"]
     write_sources(root, [tag(name) for name in minors])
 
-    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(
-        minors, {"result": "exclude", "reason": MINORS_REASON}
-    )
-    excluded = {row["tag"]: row["reason"] for row in stored("exclusions")}
-    for name in [*minors, "child_on_child", "bitch_brat", "short_stack"]:
-        assert excluded[name] == MINORS_REASON, name
+    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(minors)
 
 
 @pytest.mark.parametrize(
@@ -237,10 +244,10 @@ def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
     ],
     ids=["english-alias", "traditional-name", "simplified-synonym", "description", "japanese-kanji", "japanese-word"],
 )
-def test_word_for_minors_is_shown_to_the_judge(root, texts):  # noqa: F811
+def test_a_word_for_minors_matches_no_rule(root, texts):  # noqa: F811
     write_sources(root, [("some_thing", 0, 5000, *texts)])
 
-    assert listed(root)["some_thing"]["rule"]["result"] == "check"
+    assert listed(root)["some_thing"]["rule"] is None
 
 
 def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
@@ -379,6 +386,13 @@ def test_explicit_tags_have_their_subcategory():
     places = {row["key"]: row["subcategory"] for row in stored("decisions")}
 
     assert {key: places.get(key) for key in EXPLICIT} == EXPLICIT
+
+
+def test_formerly_excluded_tags_are_selected_and_placed():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in REINCLUDED} == REINCLUDED
+    assert set(REINCLUDED) <= selected_keys()
 
 
 def test_adult_tag_is_selected():

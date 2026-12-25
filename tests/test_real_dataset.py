@@ -53,6 +53,11 @@ WORDS_FOR_MINORS = (
     "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
 )
+FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
+    "bitch_brat", "child_on_child", "kodomo_doushi", "kono_lolicon_domome", "loli", "lolicon", "mesugaki",
+    "onee-loli", "onee-shota", "oneshota", "onii-shota", "oppai_loli", "rori", "short_stack", "shortstack",
+    "shota", "training_bra",
+]
 
 
 @pytest.fixture(scope="module")
@@ -96,21 +101,34 @@ def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
 # Acceptance 8 of the first dataset
 
 
-def test_entries_hold_no_excluded_tag(dataset, lookup):
-    tags = [row["tag"] for row in stored("exclusions")]
-    blocked = {spelling(tag) for tag in tags}
+@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
+def test_formerly_excluded_tag_is_a_full_entry(lookup, tag):
+    """The 17 tags the dataset excluded until 2026-12-25 are entries now, so check shows one, not 「已排除」."""
+    shown, checked = lookup("show", tag), lookup("check", tag)
 
-    found = {
-        entry["id"]
-        for entry in dataset.entries.values()
-        if blocked & {spelling(text) for text in texts(entry, "names", "synonyms", "anime_tag", "tag_aliases")}
-    }
+    assert [report["status"] for _, report in (shown, checked)] == ["found", "in_dataset"], tag
+    entry = shown[1]["entry"]
+    assert all(entry["names"][language]["source"] for language in LANGUAGES), tag
+    assert entry["category"]["name"] and entry["subcategory"]["name"], tag
+    assert entry["id"] == checked[1]["entry_id"], tag
 
-    assert {"loli", "shota", "mesugaki"} <= set(tags) and not found
-    for tag in [*tags, *(tag.translate({ord("_"): "-", ord("-"): "_"}) for tag in tags)]:
-        code, report = lookup("check", tag)
-        assert (code, report["status"], bool(report["reason"])) == (1, "excluded", True), tag
-    assert lookup("check", "nipples")[1]["status"] == "in_dataset"  # adult tags are ordinary entries
+
+@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
+def test_formerly_excluded_tag_is_found_by_search(lookup, tag):
+    """A search by the tag, by an alias of it or by any of its names lists its entry."""
+    entry_id = lookup("check", tag)[1]["entry_id"]
+    names = lookup("show", tag)[1]["entry"]["names"]
+
+    for query in sorted({tag, *(name["value"] for name in names.values() if name)}):
+        found = [result["id"] for result in lookup("search", query, "--all")[1]["results"]]
+        assert entry_id in found, query
+
+
+def test_a_rare_tag_is_still_not_collected(lookup):
+    """The 17 came back; a tag below the threshold that no entry names is still missing."""
+    code, report = lookup("check", "lolidom")  # 894 posts, and an alias of no entry
+
+    assert (code, report["status"]) == (1, "not_in_dataset")
 
 
 def test_text_dropped_as_sexualising_minors_is_absent_from_its_entry(dataset):
@@ -127,17 +145,15 @@ def test_text_dropped_as_sexualising_minors_is_absent_from_its_entry(dataset):
     assert minor and present == []
 
 
-def test_exclusion_list_holds_name_and_reason_only():
-    rows = read_rows(DATA / "excluded.jsonl")
-
-    assert all(row.keys() == {"tag", "reason"} for row in rows)
-    assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
+def test_the_exclusion_list_is_empty():
+    """Nothing is excluded any more, in the inputs and in the dataset that ships."""
+    assert read_rows(DATA / "excluded.jsonl") == []
+    assert stored("exclusions") == []
 
 
 def finder_of_wording_that_sexualises_minors():
     """Return a function that tells whether a text holds such wording outside the names in DRESS_STYLES."""
-    tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
-    forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    forbidden = re.compile("|".join(WORDS_FOR_MINORS))
     return lambda text: bool(forbidden.search(re.sub(DRESS_STYLES, " ", normalise(text))))
 
 
@@ -157,6 +173,17 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     assert [text for text in dress if is_forbidden(text)] == []
 
 
+def re_included_entries(dataset):
+    """Return the ids of the entries that hold the tags `FORMERLY_EXCLUDED`, aliases included."""
+    tags = {spelling(tag) for tag in FORMERLY_EXCLUDED}
+
+    return {
+        entry_id
+        for entry_id, entry in dataset.entries.items()
+        if tags & {spelling(text) for text in texts(entry, "anime_tag", "tag_aliases")}
+    }
+
+
 def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     is_forbidden = finder_of_wording_that_sexualises_minors()
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
@@ -172,9 +199,10 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
         if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
     ]
     added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    # The 17 tags that came back on 2026-12-25 are named after minors, which is what they mean.
     worded = [
         entry_id
-        for entry_id in sorted(added)
+        for entry_id in sorted(added - re_included_entries(dataset))
         if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
     ]
 

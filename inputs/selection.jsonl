@@ -6598,10 +6598,12 @@
 {"id": "ek-006260", "key": "knife_sheath", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002275", "key": "knight", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007384", "key": "knotted_penis", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010991", "key": "kodomo_doushi", "status": "selected", "reason": "兩個幼童之間的配對，與兄弟姊妹、師生同屬人際關係", "core": false}
 {"id": "ek-002779", "key": "kogal", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005651", "key": "koi", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006453", "key": "koikatsu_(medium)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006097", "key": "koishi_day", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010997", "key": "kono_lolicon_domome", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004812", "key": "konohagakure_symbol", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003720", "key": "korean_clothes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009549", "key": "korean_four_cut_photo_booth", "status": "selected", "reason": null, "core": false}
@@ -6834,6 +6836,7 @@
 {"id": null, "key": "logo", "status": "rejected", "reason": "網站或檔案附帶的資訊，不是畫面內容", "core": false, "origin": "rule"}
 {"id": null, "key": "logo_parody", "status": "rejected", "reason": "網站或檔案附帶的資訊，不是畫面內容", "core": false, "origin": "rule"}
 {"id": "ek-002304", "key": "loincloth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010987", "key": "loli", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000927", "key": "lolita_fashion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001675", "key": "lolita_hairband", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000989", "key": "lollipop", "status": "selected", "reason": null, "core": false}
@@ -7052,6 +7055,7 @@
 {"id": null, "key": "messy", "status": "review", "reason": "意思不明：消歧義標籤，可指頭髮、房間或吃相等不同部分", "core": false, "origin": "ai"}
 {"id": "ek-000546", "key": "messy_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005779", "key": "messy_room", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010994", "key": "mesugaki", "status": "selected", "reason": "指一種小女孩的角色類型，詞義著重在年齡與性別", "core": false}
 {"id": null, "key": "meta", "status": "rejected", "reason": "角色接觸自身作品的情節設定，沒有固定的視覺形式", "core": false, "origin": "ai"}
 {"id": "ek-002466", "key": "metal_collar", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005627", "key": "metal_hairband", "status": "selected", "reason": null, "core": false}
@@ -7538,10 +7542,13 @@
 {"id": "ek-000270", "key": "one-piece_swimsuit", "status": "selected", "reason": null, "core": true}
 {"id": "ek-007007", "key": "one-piece_swimsuit_pull", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001861", "key": "one-piece_tan", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010992", "key": "onee-loli", "status": "selected", "reason": "年長女性與幼女的配對，與兄弟姊妹、師生同屬人際關係", "core": false}
+{"id": "ek-010989", "key": "onee-shota", "status": "selected", "reason": "年長女性與年幼男孩的配對，與兄弟姊妹、師生同屬人際關係", "core": false}
 {"id": "ek-005281", "key": "onesie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000999", "key": "oni", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003797", "key": "oni_mask", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002358", "key": "onigiri", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010996", "key": "onii-shota", "status": "selected", "reason": "年長男性與年幼男孩的配對，與兄弟姊妹、師生同屬人際關係", "core": false}
 {"id": "ek-005880", "key": "onion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005312", "key": "onmyouji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001326", "key": "onsen", "status": "selected", "reason": null, "core": false}
@@ -7579,6 +7586,7 @@
 {"id": null, "key": "opencanvas_(medium)", "status": "rejected", "reason": "只說明使用的軟體，不描述畫面", "core": false, "origin": "ai"}
 {"id": "ek-005757", "key": "opened_by_self", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004306", "key": "opening_door", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010990", "key": "oppai_loli", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006709", "key": "oral", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007291", "key": "oral_invitation", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002404", "key": "orange_(fruit)", "status": "selected", "reason": null, "core": false}
@@ -8914,6 +8922,8 @@
 {"id": "ek-006961", "key": "shorts_pull", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004680", "key": "shorts_under_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001914", "key": "shorts_under_skirt", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010993", "key": "shortstack", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010988", "key": "shota", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002786", "key": "shotgun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006205", "key": "shotgun_shell", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002969", "key": "shouji", "status": "selected", "reason": null, "core": false}
@@ -10631,6 +10641,7 @@
 {"id": "ek-003006", "key": "train", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002277", "key": "train_interior", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004147", "key": "train_station", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010995", "key": "training_bra", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "trait_connection", "status": "rejected", "reason": "依角色特質關聯的聯動，無固定可見樣式", "core": false, "origin": "ai"}
 {"id": "ek-002809", "key": "transformation", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "transparent", "status": "review", "reason": "分類不明：物體的透光性質，無合適子類", "core": false, "origin": "ai"}
