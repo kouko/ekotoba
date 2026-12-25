@@ -1,6 +1,6 @@
 # Design vocabulary and creators — spec
-intent: 2026-12-25-expand-design-fields@cb2231b
-confirmed-behavior: 2026-12-25 @7d613f1
+intent: 2026-12-25-expand-design-fields@a043052
+confirmed-behavior: 2026-12-25 @ad9c891
 pre-build-review: required — the domain id, record fields and JSON output that image-prompt and later skills read are renamed and extended, a public contract
 
 Terms: a **design word** is a word of the new main category `design`. A **design
@@ -11,7 +11,9 @@ person, company or group that created a work, a style or a technique; its **role
 says in what capacity. A **priority word** is one of the words marked for checking
 in `research/word-list.jsonl` or `research/furniture/list.jsonl`. A **furniture word**
 is one of the 258 forms, named pieces and techniques of the latter list. A **merged id** is the id of an entry that was joined
-to another. **Verified**, **unverified**, **record**, **entry**, **domain** and
+to another. A **generic word** names a type of building, interior or furniture found
+in several regions; a **regional form** is the version of one region whose look or
+history clearly differs. **Verified**, **unverified**, **record**, **entry**, **domain** and
 **lookup** mean what the specs of the two earlier changes say.
 
 ## Requirements
@@ -51,6 +53,9 @@ REQ-11 — Merged ids
 REQ-12 — Furniture and its designers
   WHEN the user searches a furniture word by a recorded name, the lookup shall find its entry, and WHERE a source names the designer of a named piece, opening the piece shall show that designer and opening the designer shall show the piece → Acceptance #12
 
+REQ-13 — Generic words and regional forms
+  WHEN the user opens a generic word listed under "Regional forms", the lookup shall show the look shared by all regions, the regional differences that sources name, and each regional form held with its id and name, and WHEN the user opens a regional form, the lookup shall name its generic word → Acceptance #13
+
 ## Design decision
 - One new main category `design` in `visual-basics` with `architecture-style`, `interior-style`, `product-style`, `fashion-style`, `form`, `material` and `finish`. user-decided (2026-12-25). Building types and parts go to `scene/city`, rooms and interior parts to `scene/indoors`, lamps to `objects/household`, fabrics and patterns to `clothing/pattern-fabric`.
 - All 258 furniture words are included and the 90 marked ones checked first. user-decided (2026-12-25). They go to `objects/furniture`, except the seven lamps (`objects/household`) and Boulle marquetry (`design/finish`). agent-decided: screens, clocks, braziers and stands are furnishings too, and one place keeps the list together. They use record kind `terms`. Shape sentences in the list are research notes: those of priority words are rewritten and checked against sources and, where a page shows one, a picture; the others are never imported as verified text.
@@ -58,7 +63,7 @@ REQ-12 — Furniture and its designers
 - 衣櫃 moves from `ek-004851` to the new wardrobe entry, and 沙發床 from `ek-000615` to a new unverified entry `sofa bed`; 架子床 is its own entry beside `ek-006202`. user-decided (2026-12-25). 躺椅 stays with `ek-004658`.
 - Designers of named pieces enter as creators with the fitting role, linked by `created`; joint designers are all named, a maker or workshop is linked only when a source says it designed the piece and is otherwise named in the background, and a disputed credit such as Lilly Reich is noted. A designer of furniture counts toward REQ-9 when verified.
 - A word in two places is one entry with a secondary category. About twenty picture styles held already, such as Art Deco, Bauhaus, Art Nouveau and Rococo, gain secondary design places. Such a place is given only when the record says how the look appears in that field; where the text lacks it, the statement is researched, added and checked like any other. agent-decided: otherwise a design list would show a text about painting.
-- Design words use the existing record kind `terms`: background, traits, original name, quotes and paraphrases. They have no families, conditions or technique links. agent-decided: no Acceptance line needs them.
+- Design words use the existing record kind `terms`: background, traits, original name, quotes and paraphrases. They have no families, conditions or technique links; `regional_form_of` is their only stored link. agent-decided: no Acceptance line needs more.
 - New command `design`, parallel to `styles`. agent-decided: `styles` keeps its meaning, and its families do not fit the four fields. It reuses the listing of `styles`. It also lists `form`, `material` and `finish`, which are siblings and need no further code. Building parts and fabrics are found by search, since their subcategories mix design words with ordinary ones.
 - Every word this change adds has a record of kind `terms`, even when no text is held; a `terms` record may have all texts null. `search`, `show` and `design` then mark it 未查證, in text and in JSON, by the rule that already applies to words with a record. For a record without texts `show` prints 未查證 on its own line. Words held before without a record keep 未確認. agent-decided.
 - Words not chosen for checking get the source's own description where it has one under a usable licence (Getty AAT scope notes, Wikidata), and no text otherwise. The short notes in the word list are AI knowledge and are never imported. pinned by `PRINCIPLES.md`: no content without a stated source.
@@ -80,19 +85,47 @@ REQ-12 — Furniture and its designers
 - `retired.jsonl` gains `merged_into`, null when nothing replaced the entry. Both ids now retired get theirs from the recorded merge.
 - Creator texts cover the work only: no private facts. The minors boundary applies to all new words.
 - Sources: Getty AAT and ULAN, Wikidata, the glossaries of 観光庁, 樂詞網 and Fashionpedia, each under the terms recorded in `research/`. A site that refused access earlier is not asked again.
-- Not doing: prompt output, image tests, model recognition, bulk appliance or garment names, furniture beyond the reviewed list and `sofa bed`, links from design styles to creators.
+- Not doing: prompt output, image tests, model recognition, bulk appliance or garment names, furniture beyond the reviewed list, `sofa bed` and REQ-13, links from design styles to creators.
 
 ### Output and data, schema version 3
 
 | place | change |
 |---|---|
 | `search` | `author_total` becomes `creator_total`; `matched_field` gains `role` |
-| `show` | every record gains a word-level `verified_by`, null when unverified; `record.authors` becomes `record.creators`; a creator record adds `role`, a list of values each with `value`, the Chinese `label` and `verified_by`, and `created`, the latter with `names` and `visual_traits` of each entry; `originators`: list of `id`, `names`, `verified_by`, empty when none is recorded; `merged_into`: null, or `id` and `names` |
+| `show` | every record gains a word-level `verified_by`, null when unverified; `record.authors` becomes `record.creators`; a creator record adds `role`, a list of values each with `value`, the Chinese `label` and `verified_by`, and `created`, the latter with `names` and `visual_traits` of each entry; `originators`: list of `id`, `names`, `verified_by`, empty when none is recorded; `regional_forms` and `regional_form_of`: lists of the same shape, empty when none is recorded; `merged_into`: null, or `id` and `names` |
 | `design` alone | `places`: list of `id`, `name`, `verified_total`, `unverified_total` |
 | `design` with a place | `place`, `verified_total`, `unverified_total`, `results`: list of `id`, `names`, `has_record`, `verified_by`; unverified ones only with `--all` |
 | errors | `unknown_place` adds `places`, list of `id` and `name` |
 
+### Regional forms
+
+- All four points are in: one shared entry per generic word with its regional differences, an own entry with own sources for each clearly different regional form, a link between them, and only generic words among the priority words. user-decided (2026-12-25).
+- A generic text states only what holds in every region its sources cover. What holds in one region is told as a difference that names the region, or moves to the regional form.
+- A regional form becomes an entry when a source describes a look or history of its own. It has record kind `terms`, passes the same research and check as a priority word, and otherwise stays unverified. At most 20 words are added for this, generic ones included. They are counted apart from REQ-4 and REQ-5.
+- The link is stored once, on the regional form, as `regional_form_of`: a list of ids of generic words, each a record value checked like a link in `created`. A source must describe the form as a kind of that generic thing. The generic side is derived, as `originators` is. A regional form cannot have forms of its own, so no chains arise. agent-decided.
+- `screen (furniture)`, `mirror stand` and `medicine chest` enter as generic words, because several priority words are their regional forms and no entry holds the generic sense. agent-decided.
+- The candidates below are proposals from general knowledge. Sources decide; a candidate or link without one is left out and listed with the reason in the acceptance test report. agent-decided.
+- Regional questions about words held before, such as 屋頂 with the Japanese name 屋上 (`ek-002951`), are listed in the research notes and not changed. user-decided (2026-12-25).
+
+| generic word | regional forms held or already planned | candidates to add |
+|---|---|---|
+| thatched roof | Gassho-zukuri | English thatched roof |
+| stilt house | none | diaojiaolou, Malay stilt house |
+| shophouse | machiya, arcade walkway qilou | Peranakan shophouse |
+| living room | none | chanoma |
+| coffee table | chabudai, kang table, soban | zataku |
+| chaise longue | none | guifei ta |
+| table lamp, floor lamp | andon | none |
+| sideboard | Welsh dresser | none |
+| canopy bed (`ek-006202`) | canopy bed (jiazichuang), alcove bed, moon-gate canopy bed, Taiwanese red canopy bed | none |
+| screen (furniture), new | byobu, tsuitate, chaping, Coromandel screen, Irworobongdo | none |
+| mirror stand, new | kyodai, gyeongdae, five-panel mirror stand | none |
+| medicine chest, new | kusuri-dansu, yakjang, Wanli medicine cabinet | none |
+| dome, bay window, rocking chair, bunk bed | none | none; differences noted where sources name them |
+
 ## Alternatives considered
+- One entry per generic word holding the text of every region — a search for one region would show the look of the others.
+- A link stored on both sides — two values to keep in step.
 - Five new main categories — overlapped scene, objects and clothing; the user chose one.
 - Design styles as families of `styles` — would mix how things look with how a picture is rendered, against Acceptance 3.
 - Keeping `authors` beside a new domain for companies and inventors — the same name could sit in two places.
@@ -118,6 +151,7 @@ REQ-12 — Furniture and its designers
 | Success, by description | asks "屋頂邊緣突出的那一圈叫什麼" | 簷口 with its other names, what it looks like and the mark |
 | Success, unverified word | asks about one | the names and any source description, marked 未查證; an explanation by the agent is marked as its own |
 | Success, furniture | asks "明代的圈椅長什麼樣子" | background, visible traits, mark and sources |
+| Success, a generic word | asks "茅草屋頂長什麼樣子" | the shared look, the regional differences, then the regional forms by name |
 | Success, a creator | asks "塞納菲爾德是誰" | role 發明者, the technique created and its visible effect, the mark and sources |
 | Success, agent cannot run scripts | asks any of the above | the same kind of answer read from the files, with a note that it may be incomplete |
 | Empty | asks for something not held | "資料集中找不到相符的詞" and the words tried; nothing is made up |
@@ -138,6 +172,8 @@ REQ-12 — Furniture and its designers
 | Success, creator details | `ekotoba show <id>` | 角色, each role with 已查證 or 未查證, then the existing fields; for an inventor also 創造的技術 with name, id and visible effect; exit 0 |
 | Success, a technique | `ekotoba show <id>` | as before, and 發明者 with name and id when one is recorded; exit 0 |
 | Success, furniture | `ekotoba search 圈椅` | the entry with its names and mark; exit 0 |
+| Success, a generic word | `ekotoba show <id>` of thatched roof | as for one word, then 地區版本, one per line with name, id and mark; exit 0 |
+| Success, a regional form | `ekotoba show <id>` of Gassho-zukuri | as for one word, then 通用詞 with name and id; exit 0 |
 | Success, a named piece | `ekotoba show <id>` of the Wassily Chair | names, 歷史背景, 視覺特徵, mark, 設計者 with name and id, sources; exit 0 |
 | Success, a designer | `ekotoba show <id>` of Marcel Breuer | 角色, then 設計的作品 with name, id and visible traits; exit 0 |
 | Success, general search | `ekotoba search 達蓋爾` | words as before, then "另有 N 位創作者相符；加上 --domain visual-creators 可查看"; exit 0 |
@@ -149,6 +185,6 @@ REQ-12 — Furniture and its designers
 | Error, dataset missing or damaged | runs any lookup | the file concerned and what to do; exit 2 |
 
 Paths: the overview leads to a field, a field to a word by id, an inventor to the
-technique and back, a designer to the piece and back, and a merged id to its successor. Each error names the valid
+technique and back, a designer to the piece and back, a generic word to its regional forms and back, and a merged id to its successor. Each error names the valid
 values or the recovery step and leads back to the same lookup. No flow rewrites or
 deletes the user's own corrections.
