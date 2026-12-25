@@ -175,7 +175,7 @@ SOFTWARE.
 - Version: d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8
 - Licence: MIT
 
-Used for English names and trait texts of styles, terms and authors, taken from
+Used for English names and trait texts of styles, terms and creators, taken from
 `inputs/stylebook.jsonl` in the repository, which holds only a part of each item.
 
 ```text
@@ -218,7 +218,8 @@ on the machine of the user, and the lookup marks them as local.
 - Name: ekotoba
 - Version: 1
 
-The project's own content: categories, corrections, some names and synonyms, and
+The project's own content: categories, corrections, some names and synonyms, among them
+English names for things that their sources name only in another language or in other words, and
 those families, necessary conditions and technique links of styles that were not
 researched, marked as made by AI or by hand. No licence is stated for it.
 
@@ -227,7 +228,7 @@ researched, marked as made by AI or by hand. No licence is stated for it.
 - Name: ekotoba-research
 - Version: 1
 
-The project's own texts about styles, terms and authors in `data/records/`, written
+The project's own texts about styles, terms and creators in `data/records/`, written
 and checked by AI. Each names the web pages that support it. No licence is stated
 for these texts.
 
@@ -238,6 +239,62 @@ its author.
 For a page whose site does not allow reprinting, a record can hold a paraphrase
 instead, in `source_paraphrase`, with the address of the page. It was written by AI in
 the language of the page and is shown as 來源改寫（非原文）, never as a quote.
+
+## fashionpedia
+
+- Name: Fashionpedia
+- URL: https://fashionpedia.github.io/home/
+- Retrieved: 2026-12-25
+- Licence: CC BY 4.0
+
+Used for English names of garment shapes, from the ontology of the Fashionpedia dataset by the
+Fashionpedia project. Licence: Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/, as stated at
+https://fashionpedia.github.io/home/data_license.html
+
+Changed: a few names were selected and reworded. Its images and annotations are not used.
+
+## getty-aat
+
+- Name: Getty Art & Architecture Thesaurus
+- URL: https://www.getty.edu/research/tools/vocabularies/aat/
+- Retrieved: 2026-12-25
+- Licence: CC0-1.0
+
+Used for names of design words, and for their descriptions in
+`data/descriptions/getty-aat.jsonl`, which are the English and Chinese scope notes of the
+AAT. Each has the address of its AAT record. This dataset uses
+data of the J. Paul Getty Trust, which makes the Getty vocabularies available under CC0 1.0
+(https://data.getty.edu/vocabularies/docs):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Changed: some Chinese names had characters converted to the Traditional forms of this dataset,
+and a scope note that held its whole text twice is given once.
+
+## jta-glossary
+
+- Name: 観光庁 地域観光資源の多言語解説 用語集
+- URL: https://www.mlit.go.jp/kankocho/content/001998733.xlsm
+- Retrieved: 2026-12-25
+- Licence: 公共データ利用規約（第1.0版）（PDL1.0）
+
+Used for names of Japanese buildings, crafts and materials, from the English glossary at the
+address above and the Chinese one at https://www.mlit.go.jp/kankocho/content/001881991.pdf.
+Terms: https://www.mlit.go.jp/kankocho/sitepolicy.html
+
+出典：観光庁ウェブサイト。用語を選び、編集・加工して作成しました。
+The names were selected and edited by this project, not by the Japan Tourism Agency. Its
+example sentences are not used.
+
+## naer-terms
+
+- Name: 國家教育研究院 樂詞網
+- URL: https://terms.naer.edu.tw/
+- Retrieved: 2026-12-25
+- Licence: 樂詞網學術名詞開放授權：免費使用，須註明出處
+
+Used for Chinese and some English names of design words. 資料出處：國家教育研究院樂詞網。
+Terms: https://terms.naer.edu.tw/mysite/about/2/
 
 ## tagcomplete
 
@@ -376,6 +433,16 @@ DominikDoom/a1111-sd-webui-tagcomplete, newtextdoc1111/danbooru-tag-csv and the
 NSFW-API Danbooru wiki dump.
 ```
 
+## web-page
+
+- Name: 網頁
+- Version: address of the page, shown with each value
+
+Used for names of design words that a page without a section of its own here uses, such as that
+of a museum, a maker or an encyclopedia. Only the name and the address of the page are
+stored, never its text. No licence is claimed for these pages; the rights in them stay with
+their owners.
+
 ## wikidata
 
 - Name: Wikidata
@@ -384,7 +451,8 @@ NSFW-API Danbooru wiki dump.
 - Licence: CC0-1.0
 
 Used for names and synonyms of authors, of style and texture terms and of some other
-words. The structured data of Wikidata is dedicated to the public domain under CC0 1.0:
+words, and of design words, which have the address of the item instead of a revision.
+The structured data of Wikidata is dedicated to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 
 ## wikipedia

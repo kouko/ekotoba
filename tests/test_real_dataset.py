@@ -5,7 +5,9 @@ in this file or in a failure message.
 
 fixtures/before-expansion.json holds the dataset before styles, composition and
 lighting were added (commit c122cdf): for each id the hash of its tag and of
-every spelling that found it. Never make it again from a later dataset.
+every spelling that found it. fixtures/before-design.json holds the same for the
+dataset before design words were added and authors became creators (commit
+b40ad18). Never make either again from a later dataset.
 """
 
 import hashlib
@@ -17,7 +19,7 @@ from pathlib import Path
 import pytest
 
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
-from ekotoba.dataset import AUTHOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
 from test_build import contents
 from test_inputs import (  # noqa: F401 (cache is a fixture)
@@ -38,8 +40,19 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
     ("jitome", "三白眼"),
 ]
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
+BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}}  # search forms of REFUTED names
-WORDS_FOR_MINORS = ("ロリ(?!ポップ)", "ショタ", "幼女", "蘿莉", "萝莉", "正太")
+MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
+    "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
+    "couch": ("沙發床", "沙发床", "design:sofa_bed"),
+}
+# Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25). The names in
+# DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
+DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
+WORDS_FOR_MINORS = (
+    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
+    "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
+)
 
 
 @pytest.fixture(scope="module")
@@ -121,24 +134,52 @@ def test_exclusion_list_holds_name_and_reason_only():
     assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
 
 
-def test_records_and_authors_hold_nothing_that_sexualises_minors(dataset):
+def finder_of_wording_that_sexualises_minors():
+    """Return a function that tells whether a text holds such wording outside the names in DRESS_STYLES."""
     tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
     forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    return lambda text: bool(forbidden.search(re.sub(DRESS_STYLES, " ", normalise(text))))
+
+
+def test_only_names_of_the_dress_style_pass_the_safeguard():
+    is_forbidden = finder_of_wording_that_sexualises_minors()
+    refused = (
+        "蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス",
+        "姫ロリコン", "面白ロリ", "白ロリ少女", "甜蘿莉控", "古典萝莉控", "黒ロリとロリ",
+    )
+    dress = (
+        "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
+        "デコロリ", "華ロリ", "中華ロリータ", "姫ロリ", "王子ロリ", "古典蘿莉", "甜蘿莉", "和風蘿莉", "哥德蘿莉", "古典萝莉", "甜萝莉",
+        "和风萝莉", "哥德萝莉", "黒を基調にする黒ロリと対になる",
+    )
+
+    assert [text for text in refused if not is_forbidden(text)] == []
+    assert [text for text in dress if is_forbidden(text)] == []
+
+
+def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
+    is_forbidden = finder_of_wording_that_sexualises_minors()
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
 
     found = [
         entry_id
         for entry_id, record in dataset.records.items()
-        if forbidden.search(normalise(json.dumps(record, ensure_ascii=False)))
+        if is_forbidden(json.dumps(record, ensure_ascii=False))
     ]
     named = [
         entry_id
         for entry_id, entry in dataset.entries.items()
         if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
     ]
+    added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    worded = [
+        entry_id
+        for entry_id in sorted(added)
+        if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
+    ]
 
-    assert len(names) == 2 and dataset.records
-    assert (found, named) == ([], [])
+    assert len(names) == 2 and dataset.records and len(added) > 1150
+    assert (found, named, worded) == ([], [], [])
 
 
 # Acceptance 1 of the first dataset
@@ -161,8 +202,8 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     for entry in named[:: len(named) // 4]:
         value = (entry[field][language] if field == "synonyms" else [entry[field][language]])[-1]
         for query in {value["value"], value.get("original", value["value"])}:
-            # A search without a domain counts the authors but does not list them.
-            place = ["--domain", AUTHOR_DOMAIN] if entry["domain"] == AUTHOR_DOMAIN else []
+            # A search without a domain counts the creators but does not list them.
+            place = ["--domain", CREATOR_DOMAIN] if entry["domain"] == CREATOR_DOMAIN else []
             _, report = lookup("search", query, "--all", *place)
             assert entry["id"] in [result["id"] for result in report["results"]], query
 
@@ -180,21 +221,24 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("出﨑統", "author:osamu_dezaki", None),
     ("齊藤隆夫", "author:takao_saito", "ai"),
     ("阿爾豐斯·穆夏", "author:much_cover", None),
+    ("赫歇爾", "author:john_herschel", None),
+    ("アップル", "author:apple", None),
+    ("柯比意", "author:le_corbusier", None),
 ])
-def test_author_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
-    [author] = [row["id"] for row in stored("selection") if row["key"] == key]
-    [found] = lookup("search", name, "--domain", AUTHOR_DOMAIN, "--all")[1]["results"]
-    entry = dataset.entries[author]
+def test_creator_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == key]
+    [found] = lookup("search", name, "--domain", CREATOR_DOMAIN, "--all")[1]["results"]
+    entry = dataset.entries[creator]
     values = [*filter(None, entry["names"].values()), *sum(entry["synonyms"].values(), [])]
 
-    assert found["id"] == author
+    assert found["id"] == creator
     assert [value["confirmed_by"] for value in values if value["value"] == name] == [confirmed_by]
 
 
-def test_author_without_a_sourced_chinese_name_has_none(dataset):
-    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
+def test_creator_without_a_sourced_chinese_name_has_none(dataset):
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
 
-    assert dataset.entries[author]["names"]["zh"] is None
+    assert dataset.entries[creator]["names"]["zh"] is None
 
 
 @pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
@@ -249,6 +293,7 @@ def test_former_words_are_found_except_the_refuted_ones(dataset):
     corrected = {ids[key]: set().union(*names.values()) for key, names in REFUTED.items()}
     for key, names in SIMPLIFIED_REFUTED.items():
         corrected[ids[key]] |= names
+    corrected |= {ids[key]: set(names) for key, (*names, _) in MOVED.items()}
 
     lost = {
         key: words
@@ -334,3 +379,115 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
     changed = differing(rebuilt(inputs, cache, tmp_path), contents(DATA))
 
     assert changed == ["manifest.json", "visual-basics/face.jsonl"]
+
+
+# Acceptance 6 and 10 of the design change
+
+
+def lost(before, dataset):
+    """Return {id: hashes of its tag and spellings that are gone} of each entry of `before` that lost any."""
+    gone = {}
+    for key, row in before.items():
+        entry = dataset.entries.get(key)
+        kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
+        tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
+        words = set(row["words"]) - kept
+        if entry is None or words or tag != row["tag"]:
+            gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
+    return gone
+
+
+def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
+    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
+
+    assert len(before) == 9591
+    assert lost(before, dataset) == moved_words()
+
+
+def moved_words():
+    """Return what `lost` gives when only the names in MOVED left their entries."""
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    return {ids[key]: {spelling_hash(name) for name in names} for key, (*names, _) in MOVED.items()}
+
+
+@pytest.mark.parametrize(("name", "key"), [(name, key) for *names, key in MOVED.values() for name in names])
+def test_moved_name_finds_its_new_word(lookup, name, key):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
+    results = lookup("search", name, "--all")[1]["results"]
+
+    exact = {result["id"] for result in results if result["matched_text"] in (name, "衣櫃", "沙發床")}
+    assert results[0]["id"] == entry_id and exact == {entry_id}
+
+
+def test_every_old_author_is_found_as_a_creator(dataset, lookup):
+    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
+    ids = sorted(row["id"] for row in stored("selection") if row["key"].startswith("author:") and row["id"] in before)
+
+    assert len(ids) == 1217 and set(ids) <= dataset.domain_entries["visual-creators"]
+    # A few spread over all of them, because each search reads the whole dataset.
+    for creator in ids[:: len(ids) // 4]:
+        for name in filter(None, dataset.entries[creator]["names"].values()):
+            _, report = lookup("search", name["value"], "--domain", "visual-creators", "--all")
+            assert creator in [result["id"] for result in report["results"]], name["value"]
+
+
+# Acceptance 1, 3 and 5 of the design change
+
+
+def test_all_four_design_fields_hold_verified_styles(lookup):
+    code, report = lookup("design")
+    fields = {place["id"]: place["verified_total"] for place in report["places"] if place["id"].endswith("-style")}
+
+    assert (code, fields.keys()) == (0, {"architecture-style", "interior-style", "product-style", "fashion-style"})
+    assert [field for field, total in fields.items() if not total] == []
+
+
+def test_art_deco_is_one_word_in_both_lists(lookup):
+    listed = [lookup("design", "architecture-style"), lookup("styles", "print-graphic")]
+
+    found = [[row["id"] for row in report["results"] if row["names"]["en"] == "Art Deco"] for _, report in listed]
+    assert found == [["ek-006508"], ["ek-006508"]]
+
+
+def test_picture_only_style_is_in_no_design_list(lookup):
+    places = [place["id"] for place in lookup("design")[1]["places"]]
+    impressionism = "ek-006471"
+
+    assert impressionism in [row["id"] for row in lookup("styles", "drawing-painting")[1]["results"]]
+    assert places
+    for place in places:
+        assert impressionism not in [row["id"] for row in lookup("design", place, "--all")[1]["results"]], place
+
+
+def test_unverified_design_word_without_chinese_name_is_found_in_english(lookup):
+    [word] = [row for row in lookup("search", "Atomic Age design", "--all")[1]["results"] if row["id"] == "ek-009652"]
+
+    assert (word["names"]["zh"], word["has_record"], word["verified_by"]) == (None, True, None)
+
+
+# Acceptance 11 of the design change
+
+
+def test_id_never_given_names_no_successor(lookup):
+    code, report = lookup("show", "ek-999999")
+
+    assert (code, report["status"], report["merged_into"]) == (1, "not_found", None)
+
+
+@pytest.mark.parametrize(
+    ("merged", "successor", "name"), [("ek-008921", "ek-006552", "卡通渲染"), ("ek-009011", "ek-006569", "蝕刻版畫")]
+)
+def test_real_merged_id_names_successor(lookup, capsys, merged, successor, name):
+    code, report = lookup("show", merged)
+    assert (code, report["status"], report["entry"]) == (1, "retired", None)
+    assert (report["merged_into"]["id"], report["merged_into"]["names"]["zh"]) == (successor, name)
+
+    assert main(["show", merged]) == 1
+    assert capsys.readouterr().out == f"這筆詞彙已併入：{name}（{successor}）；用 ekotoba show {successor} 查看\n"
+
+
+def test_old_domain_name_is_unknown(lookup):
+    code, report = lookup("search", "新海誠", "--domain", "visual-authors")
+
+    assert (code, report["error"]) == (2, "unknown_domain")
+    assert report["domains"] == ["visual-basics", "visual-creators"]

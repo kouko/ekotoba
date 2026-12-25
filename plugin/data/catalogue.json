@@ -1,90 +1,10 @@
 {
   "description_files": [
     "descriptions/amenorira.jsonl",
+    "descriptions/getty-aat.jsonl",
     "descriptions/wikipedia.jsonl"
   ],
   "domains": [
-    {
-      "categories": [
-        {
-          "file": "visual-authors/author.jsonl",
-          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
-          "id": "author",
-          "name": {
-            "en": "Author",
-            "ja": "作者",
-            "zh": "作者"
-          },
-          "serves": {
-            "image-prompt": "whose visible manner the picture follows"
-          },
-          "subcategories": [
-            {
-              "id": "author/animation",
-              "name": {
-                "en": "Animation",
-                "ja": "アニメーション",
-                "zh": "動畫"
-              }
-            },
-            {
-              "id": "author/comics",
-              "name": {
-                "en": "Comics",
-                "ja": "漫画",
-                "zh": "漫畫"
-              }
-            },
-            {
-              "id": "author/film",
-              "name": {
-                "en": "Film",
-                "ja": "映画",
-                "zh": "電影"
-              }
-            },
-            {
-              "id": "author/fine-art",
-              "name": {
-                "en": "Fine art",
-                "ja": "美術",
-                "zh": "美術"
-              }
-            },
-            {
-              "id": "author/graphic-digital",
-              "name": {
-                "en": "Graphic and digital",
-                "ja": "グラフィック・デジタル",
-                "zh": "平面與數位"
-              }
-            },
-            {
-              "id": "author/illustration",
-              "name": {
-                "en": "Illustration",
-                "ja": "イラストレーション",
-                "zh": "插畫"
-              }
-            },
-            {
-              "id": "author/photography",
-              "name": {
-                "en": "Photography",
-                "ja": "写真",
-                "zh": "攝影"
-              }
-            }
-          ]
-        }
-      ],
-      "id": "visual-authors",
-      "name": {
-        "en": "Visual authors",
-        "ja": "視覚作家",
-        "zh": "視覺作者"
-      }
-    },
     {
       "categories": [
         {
@@ -336,6 +256,84 @@
                 "en": "Work form",
                 "ja": "作品の形式",
                 "zh": "作品形式"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics/design.jsonl",
+          "holds": "How built and made things look: recognisable styles of architecture, interiors, products and fashion, and the forms, materials and finishes they share. How the whole picture is rendered belongs to style. Building types and parts go to scene/city, rooms and interior parts to scene/indoors, furniture and lamps to objects, fabrics and patterns to clothing/pattern-fabric.",
+          "id": "design",
+          "name": {
+            "en": "Design",
+            "ja": "デザイン",
+            "zh": "設計"
+          },
+          "serves": {
+            "image-prompt": "in which design style, form, material and finish the things in the picture are made"
+          },
+          "subcategories": [
+            {
+              "holds": "recognisable looks of buildings, such as brutalism",
+              "id": "design/architecture-style",
+              "name": {
+                "en": "Architectural style",
+                "ja": "建築様式",
+                "zh": "建築風格"
+              }
+            },
+            {
+              "holds": "recognisable looks of dress; a single garment belongs to clothing",
+              "id": "design/fashion-style",
+              "name": {
+                "en": "Fashion style",
+                "ja": "ファッションスタイル",
+                "zh": "時尚風格"
+              }
+            },
+            {
+              "holds": "how the surface of a thing is treated, such as anodising, and the marks of its making; the surface of the picture itself belongs to style/finish",
+              "id": "design/finish",
+              "name": {
+                "en": "Finish",
+                "ja": "表面仕上げ",
+                "zh": "表面處理"
+              }
+            },
+            {
+              "holds": "shapes and outlines of products, garments and buildings, such as unibody or A-line",
+              "id": "design/form",
+              "name": {
+                "en": "Form and silhouette",
+                "ja": "形とシルエット",
+                "zh": "造型與輪廓"
+              }
+            },
+            {
+              "holds": "recognisable looks of furnished rooms, such as wabi-sabi",
+              "id": "design/interior-style",
+              "name": {
+                "en": "Interior style",
+                "ja": "インテリアスタイル",
+                "zh": "室內風格"
+              }
+            },
+            {
+              "holds": "what a thing is made of, such as terrazzo; fabrics belong to clothing/pattern-fabric",
+              "id": "design/material",
+              "name": {
+                "en": "Material",
+                "ja": "素材",
+                "zh": "材質"
+              }
+            },
+            {
+              "holds": "recognisable looks of manufactured objects, such as streamline",
+              "id": "design/product-style",
+              "name": {
+                "en": "Product style",
+                "ja": "プロダクトスタイル",
+                "zh": "產品風格"
               }
             }
           ]
@@ -1064,6 +1062,119 @@
         "en": "Visual basics",
         "zh": "基礎視覺"
       }
+    },
+    {
+      "categories": [
+        {
+          "file": "visual-creators/creator.jsonl",
+          "holds": "People, studios, groups and companies who make, design, invent, publish or explain what this dataset describes, by the field they are best known for.",
+          "id": "creator",
+          "name": {
+            "en": "Creator",
+            "ja": "クリエイター",
+            "zh": "創作者"
+          },
+          "serves": {
+            "image-prompt": "whose visible manner the picture follows"
+          },
+          "subcategories": [
+            {
+              "id": "creator/animation",
+              "name": {
+                "en": "Animation",
+                "ja": "アニメーション",
+                "zh": "動畫"
+              }
+            },
+            {
+              "id": "creator/architecture",
+              "name": {
+                "en": "Architecture",
+                "ja": "建築",
+                "zh": "建築"
+              }
+            },
+            {
+              "id": "creator/comics",
+              "name": {
+                "en": "Comics",
+                "ja": "漫画",
+                "zh": "漫畫"
+              }
+            },
+            {
+              "id": "creator/fashion",
+              "name": {
+                "en": "Fashion",
+                "ja": "ファッション",
+                "zh": "時尚"
+              }
+            },
+            {
+              "id": "creator/film",
+              "name": {
+                "en": "Film",
+                "ja": "映画",
+                "zh": "電影"
+              }
+            },
+            {
+              "id": "creator/fine-art",
+              "name": {
+                "en": "Fine art",
+                "ja": "美術",
+                "zh": "美術"
+              }
+            },
+            {
+              "id": "creator/graphic-digital",
+              "name": {
+                "en": "Graphic and digital",
+                "ja": "グラフィック・デジタル",
+                "zh": "平面與數位"
+              }
+            },
+            {
+              "id": "creator/illustration",
+              "name": {
+                "en": "Illustration",
+                "ja": "イラストレーション",
+                "zh": "插畫"
+              }
+            },
+            {
+              "id": "creator/interior",
+              "name": {
+                "en": "Interior design",
+                "ja": "インテリアデザイン",
+                "zh": "室內設計"
+              }
+            },
+            {
+              "id": "creator/photography",
+              "name": {
+                "en": "Photography",
+                "ja": "写真",
+                "zh": "攝影"
+              }
+            },
+            {
+              "id": "creator/product",
+              "name": {
+                "en": "Products and furniture",
+                "ja": "プロダクト・家具",
+                "zh": "產品與家具"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "visual-creators",
+      "name": {
+        "en": "Visual creators",
+        "ja": "視覚クリエイター",
+        "zh": "視覺創作者"
+      }
     }
   ],
   "families": [
@@ -1111,7 +1222,7 @@
     }
   ],
   "record_files": {
-    "authors": "records/authors.jsonl",
+    "creators": "records/creators.jsonl",
     "styles": "records/styles.jsonl",
     "terms": "records/terms.jsonl"
   }

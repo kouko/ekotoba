@@ -12,6 +12,7 @@ A claim is one fact read from a source, a dict of
     value         the source's own text, or an integer for "usage_count"
     source        source id
     article_url, revision   optional
+    origin        optional: "ai" for a name in our own words; otherwise "source"
 A source makes at most one claim per key for each field other than "synonyms"
 and "tag_aliases". Claims for a key that is not selected are ignored once
 their field and source are checked.
@@ -29,6 +30,8 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
                   whose source is not listed for its field fails the build
 categories.json   {"domains": [domain]} of the output format, without "file". Each
                   subcategory of a category "style" names its "group"
+selection.jsonl   the rows that `pipeline.selection` describes. A "merged_into" must
+                  name an entry of the dataset, and only a retired row may have one
 decisions.jsonl   {"key", "domain", "category", "subcategory",
                   "secondary_categories": [id], "source", "origin",
                   "derived_from": [source id]} and "exception_reason", required
@@ -56,11 +59,12 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 records/          optional, with stylebook.jsonl: the records of styles, terms and
-                  authors. `pipeline.records` describes the files
+                  creators. `pipeline.records` describes the files
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
-Chinese becomes Traditional by OpenCC, except where a phrase of
+Chinese becomes Traditional by OpenCC, except in a claim with "traditional": true,
+whose text is Traditional already and stays as it is, and where a phrase of
 chinese-conversions.jsonl occurs in the source text. Where phrases overlap, the
 one that begins first counts, and of those the longest. So a longer phrase can
 protect a word, as "粉发光" does from the rule for "粉发".
@@ -101,7 +105,7 @@ update changed it; search forms are derived and need no confirmation. A name or
 synonym that records/synonym-evidence.jsonl calls supported is confirmed by the AI
 in any entry. Otherwise the AI confirms core entries only: those with the core flag, those in the main category
 "style" of "visual-basics", and those whose record must be verified: the common
-styles, the checked terms and the authors that common styles name. An entry of
+styles, the checked terms and the creators that common styles name. An entry of
 that main category whose id is above LAST_ID_BEFORE_RECORDS, and so came with the
 style records, is core only as a common style or as a technique that one names,
 whatever its core flag. Every link of a common style must be verified, so in a
@@ -151,8 +155,8 @@ STYLE_CATEGORY = ("visual-basics", "style")
 # their word, so this tells the older entries, which the AI confirmed all, from
 # the hundreds of unverified styles that came later.
 LAST_ID_BEFORE_RECORDS = "ek-007517"
-SCHEMA_VERSION = 2
-RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "authors")}
+SCHEMA_VERSION = 3
+RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "creators")}
 
 # Script and character variants only; the "p" configurations also replace words.
 # Configurations: https://github.com/BYVoid/OpenCC
@@ -174,7 +178,7 @@ class Build:
     entries: list  # merged entries by id, all descriptions included
     core: set  # ids that the AI may confirm: the core, and the entries whose lost category may belong to it
     unconfirmed_core: list  # {"id", "field", "language"}; when not empty, `out` was not replaced
-    records: dict  # "styles", "terms" and "authors" -> records by id, of the entries that have a category
+    records: dict  # "styles", "terms" and "creators" -> records by id, of the entries that have a category
     unverified_required: list  # {"id", "field", "language"} in records; when not empty, `out` was not replaced
     uncategorised: list  # ids that lost their category; when not empty, `out` was not replaced
     newly_retired: list  # ids that lost their last name, retired in `out` only
@@ -232,6 +236,7 @@ def build(inputs, claims, out):
     convert = _converter(inputs / "chinese-conversions.jsonl")
 
     selected = {normalise(row["key"]): row["id"] for row in selection if row["status"] == "selected"}
+    successors = {row["id"]: row["merged_into"] for row in selection if row.get("merged_into")}
     for key in selected:
         _check(key not in blocked, f"{key!r} is selected, but excluded or held")
     claims_by_key, matched = _group_claims(claims, register, selected, blocked, dropped)
@@ -246,6 +251,7 @@ def build(inputs, claims, out):
             _check(key in formerly_named, f"{key} has no name")
             newly_retired.append(entry_id)
     _check_tags_unique(entries)
+    _check_successors(successors, {entry["id"] for entry in entries})
     references = _read_references(inputs / "references.jsonl", entries, catalogue)
     categorised = [entry for entry in entries if entry["category"] and entry["subcategory"]]
     uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
@@ -265,7 +271,7 @@ def build(inputs, claims, out):
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
         "held.jsonl": _lines({"tag": row["tag"]} for row in _by_tag(held)),
         "retired.jsonl": _lines(
-            {"id": entry_id}
+            {"id": entry_id, "merged_into": successors.get(entry_id)}
             for entry_id in sorted([row["id"] for row in selection if row["status"] == "retired"] + newly_retired)
         ),
         "sources.json": _document({
@@ -354,6 +360,12 @@ def _read_selection(path):
     # A key may return with a new id after its old id was retired.
     _check_unique((normalise(row["key"]) for row in rows if row["status"] != "retired"), "selection key")
     return rows
+
+
+def _check_successors(successors, existing):
+    for entry_id, successor in sorted(successors.items()):
+        _check(entry_id not in existing, f"{entry_id} is merged into {successor}, but not retired")
+        _check(successor in existing, f"{entry_id} is merged into {successor}, which is retired or missing")
 
 
 def _read_decisions(path, sources, removed):
@@ -619,10 +631,10 @@ def _correct(entry, corrections, blocked):
 
 
 def _value(claim, convert, language=None):
-    """Return the output value of a claim; Chinese text becomes Traditional."""
+    """Return the output value of a claim; Chinese text becomes Traditional, unless the claim says it is."""
     text = claim["value"]
-    shown = convert(text) if language == "zh" else text
-    value = {"value": shown, "source": claim["source"], "origin": "source", "confirmed_by": None}
+    shown = convert(text) if language == "zh" and not claim.get("traditional") else text
+    value = {"value": shown, "source": claim["source"], "origin": claim.get("origin", "source"), "confirmed_by": None}
     if shown != text:
         value["original"] = text
     for name in ("article_url", "revision"):

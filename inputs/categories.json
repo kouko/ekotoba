@@ -208,26 +208,45 @@
             {"id": "symbols/motion-lines", "name": {"zh": "動態線", "en": "Motion lines"}},
             {"id": "symbols/interface", "name": {"zh": "介面與框線", "en": "Interface and frames"}}
           ]
+        },
+        {
+          "id": "design",
+          "name": {"zh": "設計", "ja": "デザイン", "en": "Design"},
+          "holds": "How built and made things look: recognisable styles of architecture, interiors, products and fashion, and the forms, materials and finishes they share. How the whole picture is rendered belongs to style. Building types and parts go to scene/city, rooms and interior parts to scene/indoors, furniture and lamps to objects, fabrics and patterns to clothing/pattern-fabric.",
+          "serves": {"image-prompt": "in which design style, form, material and finish the things in the picture are made"},
+          "subcategories": [
+            {"id": "design/architecture-style", "name": {"zh": "建築風格", "ja": "建築様式", "en": "Architectural style"}, "holds": "recognisable looks of buildings, such as brutalism"},
+            {"id": "design/interior-style", "name": {"zh": "室內風格", "ja": "インテリアスタイル", "en": "Interior style"}, "holds": "recognisable looks of furnished rooms, such as wabi-sabi"},
+            {"id": "design/product-style", "name": {"zh": "產品風格", "ja": "プロダクトスタイル", "en": "Product style"}, "holds": "recognisable looks of manufactured objects, such as streamline"},
+            {"id": "design/fashion-style", "name": {"zh": "時尚風格", "ja": "ファッションスタイル", "en": "Fashion style"}, "holds": "recognisable looks of dress; a single garment belongs to clothing"},
+            {"id": "design/form", "name": {"zh": "造型與輪廓", "ja": "形とシルエット", "en": "Form and silhouette"}, "holds": "shapes and outlines of products, garments and buildings, such as unibody or A-line"},
+            {"id": "design/material", "name": {"zh": "材質", "ja": "素材", "en": "Material"}, "holds": "what a thing is made of, such as terrazzo; fabrics belong to clothing/pattern-fabric"},
+            {"id": "design/finish", "name": {"zh": "表面處理", "ja": "表面仕上げ", "en": "Finish"}, "holds": "how the surface of a thing is treated, such as anodising, and the marks of its making; the surface of the picture itself belongs to style/finish"}
+          ]
         }
       ]
     },
     {
-      "id": "visual-authors",
-      "name": {"zh": "視覺作者", "ja": "視覚作家", "en": "Visual authors"},
+      "id": "visual-creators",
+      "name": {"zh": "視覺創作者", "ja": "視覚クリエイター", "en": "Visual creators"},
       "categories": [
         {
-          "id": "author",
-          "name": {"zh": "作者", "ja": "作者", "en": "Author"},
-          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "id": "creator",
+          "name": {"zh": "創作者", "ja": "クリエイター", "en": "Creator"},
+          "holds": "People, studios, groups and companies who make, design, invent, publish or explain what this dataset describes, by the field they are best known for.",
           "serves": {"image-prompt": "whose visible manner the picture follows"},
           "subcategories": [
-            {"id": "author/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
-            {"id": "author/photography", "name": {"zh": "攝影", "ja": "写真", "en": "Photography"}},
-            {"id": "author/film", "name": {"zh": "電影", "ja": "映画", "en": "Film"}},
-            {"id": "author/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
-            {"id": "author/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
-            {"id": "author/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
-            {"id": "author/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}}
+            {"id": "creator/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
+            {"id": "creator/photography", "name": {"zh": "攝影", "ja": "写真", "en": "Photography"}},
+            {"id": "creator/film", "name": {"zh": "電影", "ja": "映画", "en": "Film"}},
+            {"id": "creator/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
+            {"id": "creator/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
+            {"id": "creator/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
+            {"id": "creator/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}},
+            {"id": "creator/architecture", "name": {"zh": "建築", "ja": "建築", "en": "Architecture"}},
+            {"id": "creator/interior", "name": {"zh": "室內設計", "ja": "インテリアデザイン", "en": "Interior design"}},
+            {"id": "creator/product", "name": {"zh": "產品與家具", "ja": "プロダクト・家具", "en": "Products and furniture"}},
+            {"id": "creator/fashion", "name": {"zh": "時尚", "ja": "ファッション", "en": "Fashion"}}
           ]
         }
       ]

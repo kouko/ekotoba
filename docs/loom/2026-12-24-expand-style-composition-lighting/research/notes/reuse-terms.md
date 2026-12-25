@@ -241,9 +241,10 @@ as covered when it, or the site it is a subdomain of, stands in the first table 
 three groups below are not covered. Their terms were not opened either, with the one exception named, and they belong to
 the same check before publishing.
 
-**Quoted, 10 hosts:** artmuseum.princeton.edu, designmodo.com, petapixel.com, pmc.ncbi.nlm.nih.gov,
-publish.fid-media.de, utsa.pressbooks.pub, www.adobe.com, www.ballstatedaily.com, www.theguardian.com and
-zokeifile.musabi.ac.jp.
+**Cited, but no quote could be taken, 10 hosts:** artmuseum.princeton.edu, designmodo.com, petapixel.com,
+pmc.ncbi.nlm.nih.gov, publish.fid-media.de, utsa.pressbooks.pub, www.adobe.com, www.ballstatedaily.com,
+www.theguardian.com and zokeifile.musabi.ac.jp. The dataset holds no quote and no paraphrase from them: nine refuse automated reading, and on
+publish.fid-media.de the text is not in the page source.
 
 **Cited by link in the records, 28 hosts.** The dataset holds no quote and no paraphrase from them, and they support no
 background or trait text. "No condition" means that the page supports the statement that a style has no necessary

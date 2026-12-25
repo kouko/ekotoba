@@ -1,4 +1,4 @@
-"""Read the stored research, checks and decisions about styles, terms and authors into records.
+"""Read the stored research, checks and decisions about styles, terms and creators into records.
 
 `read_records` does all of it; `pipeline.build` writes the result into the
 dataset, whose record format is in `ekotoba.dataset`. Nothing here reads a page
@@ -15,11 +15,13 @@ research.jsonl    one researched value per row:
     "derived_from"        [source id] of sources.json that the value rests on;
                           [] when it rests on the pages in "references" alone
     "origin_language"     language of the subject's place of origin, or the
-                          native language of an author, such as "ja"
+                          native language of a creator, such as "ja"
     "references"          [{"title", "url", "language", "retrieved"}], the pages
                           read; "retrieved" is a date like "2026-12-24"
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
+    "credit_note"         only with the field "created", and optional: a text in Chinese
+                          on who shares, limits or disputes the credit
 
     field         language               value
     "visual_traits"
@@ -37,7 +39,14 @@ research.jsonl    one researched value per row:
     "families"    null                   list of ids of FAMILIES, one at least
     "techniques"  null                   id of one entry in the group "technique" that the
                                          style habitually uses; a row for each technique
-    "authors"     null                   id of one author entry; a row for each author
+    "creators"    null                   id of one creator entry; a row for each creator
+    "role"        null                   one id of `ekotoba.dataset.ROLES`, only for a creator;
+                                         a row for each role
+    "created"     null                   id of one technique or named piece that the creator
+                                         originated or designed; a row for each
+    "regional_form_of"
+                  null                   id of one generic word that the entry is the version
+                                         of one region of; a row for each generic word
 
 checks.jsonl      the checker's result for one value of research.jsonl:
     "id", "field", "language"   as in the row that was checked
@@ -55,15 +64,16 @@ stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, eit
                           "ja": [text], "en": [text]}, or null when not assessed.
                           "techniques" is the list of the ids of all techniques
                           that the text names, [] when it is absent. For an
-                          author, and for an item whose entry is outside the
+                          creator, and for an item whose entry is outside the
                           category "style", such as an object or a work form,
                           "families" and "conditions" are null and there are no
                           techniques
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
-                  research.jsonl, except that the value of "techniques" or "authors" is
-                  the list of all their ids. A correction replaces the value of its field and
-                  language, or gives one that was missing. That of "original_name"
+                  research.jsonl, except that the value of "techniques", "creators",
+                  "role", "created" or "regional_form_of" is the list of all their
+                  ids. A correction replaces the value of its field and language, or
+                  gives one that was missing. That of "original_name"
                   replaces the name in whatever language it was
 
 required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the checked
@@ -71,9 +81,11 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
                   style conditions and historical background, in every language of
                   LANGUAGES. A term may lack the background and any entry the
                   original name, but what is there must be verified. So must every
-                  link of a common style to a technique or author, but it may
-                  have none. An author named by a common style is required
-                  without a row, like a term; a technique is not
+                  link of a common style to a technique or creator, but it may
+                  have none. A creator named by a common style is required
+                  without a row, like a term; a technique is not. Its roles and
+                  creations must be verified too, and it needs no traits where
+                  `may_lack_traits` says so
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
@@ -116,21 +128,32 @@ FORBIDDEN_PROJECT. Quotes and paraphrases are one line each.
 
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. The links to techniques count as one value here, and so do
-those to authors: one row of research replaces all techniques of the decision.
+those to creators, the roles, the creations and the generic words: one row of research replaces all
+techniques of the decision.
 An entry gets a style record when it has a value that only styles have, is
 required as a style, or is in the main category "style", whatever its group. A
 style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
-a record when they have a trait text; one with other values only fails the build
-in the same way. So does historical background, or conditions, in some languages
-only.
+a record when they have a trait text, and a creator also when it has a role or a
+creation; one with other values only fails the build in the same way. So does
+historical background, or conditions, in some languages only, and a creator with the
+role "inventor" without a creation, unless a removed source or a retired entry took it.
+A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
+style nor a creator, always gets a record of the kind "terms", also without any
+value, which marks it as unverified. It needs a trait text only beside a background.
+The same holds for both words of a link in "regional_form_of", whatever their ids.
+
+A link in "regional_form_of" enters the record only when it is verified; another one
+is left out, which does not fail the build. A regional form of a word that is itself a
+regional form fails the build, and so does a style on either side.
 
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
 languages at least, and one is in the origin language or the note says why not.
+All editions of Wikipedia count as one host.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
-own language. Any change to the value, its references, origin language or note
+own language. Any change to the value, its references, origin language or notes
 changes the hash. An unverified value is published without its references.
 
 A quote is outside the hash: it adds evidence and changes no statement. It is on
@@ -142,10 +165,12 @@ and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
-loses its record, and so does any other entry without a trait text. Conditions
+loses its record, and so does any other entry without a trait text, unless it
+is a new word or still in a link of "regional_form_of". Conditions
 that lose a language count as not assessed, and historical background that loses
-one is left out in every language. Links to a technique or author whose entry is
-gone are dropped; a link to an entry that is no technique, to the style itself or
+one is left out in every language. Links to a technique, creator, creation or generic word whose
+entry is gone are dropped, and a creator without traits and roles loses its record with
+its last creation; a link to an entry that is no technique, to the style itself or
 to an unknown id fails the build. References are pages, not register sources.
 """
 
@@ -159,14 +184,17 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    AUTHOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
-    normalise,
+    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, entry_groups,
+    may_lack_traits, normalise,
 )
 from pipeline.files import read_rows
 
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
+# The highest id given before the design words. Ids only ever grow and stay with
+# their word, so this tells the words that always get a record.
+LAST_ID_BEFORE_DESIGN = "ek-009593"
 # No text may rest on these: their hosts, subdomains included, and the repository of 《画风图鉴》.
 FORBIDDEN_HOSTS = ("pixiv.net", "donmai.us")
 FORBIDDEN_PROJECT = "visual-style-compendium"
@@ -182,13 +210,17 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
 # That of the original name is without its language, because an entry has only one.
-FAMILY, TECHNIQUES, AUTHORS = ("families", None), ("techniques", None), ("authors", None)
-LINKS = (TECHNIQUES, AUTHORS)  # each holds a list of record values
+FAMILY, TECHNIQUES, CREATORS = ("families", None), ("techniques", None), ("creators", None)
+ROLE, CREATED = ("role", None), ("created", None)
+REGIONAL = ("regional_form_of", None)  # of a term
+LINKS = (TECHNIQUES, CREATORS)  # of a style
+CREATOR_SLOTS = (ROLE, CREATED)
+LISTS = (*LINKS, *CREATOR_SLOTS, REGIONAL)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in LANGUAGES]
 TRAITS = [("visual_traits", language) for language in LANGUAGES]
 CONDITIONS = [("conditions", language) for language in LANGUAGES]
-SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LINKS]
+SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LISTS]
 STYLE_SLOTS = {FAMILY, *CONDITIONS, *LINKS}
 
 
@@ -198,8 +230,8 @@ class BuildError(Exception):
 
 @dataclass(frozen=True)
 class Records:
-    by_kind: dict  # "styles", "terms" and "authors" -> records by id
-    required: set  # ids of the entries whose values must be verified, the named authors included
+    by_kind: dict  # "styles", "terms" and "creators" -> records by id
+    required: set  # ids of the entries whose values must be verified, the named creators included
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
     verdicts: dict  # (entry id, language, normalised text) of a name or synonym -> its verdict
@@ -220,7 +252,8 @@ def research_hash(row):
     """The hash that a check of this row of research.jsonl holds; the order of families and references is ignored."""
     value = sorted(row["value"]) if row["field"] == "families" else row["value"]
     references = sorted(json.dumps(reference, sort_keys=True) for reference in row["references"])
-    content = json.dumps([value, references, row["origin_language"], row["origin_language_note"]])
+    notes = [row["origin_language_note"], *([row["credit_note"]] if "credit_note" in row else [])]
+    content = json.dumps([value, references, row["origin_language"], *notes])
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -236,26 +269,33 @@ def read_records(inputs, entries, removed):
     kinds = {row["id"]: row["kind"] for row in rows.required if row["id"] in rows.entries}
     values, shortened = _values(rows, removed)
     styles = {entry_id for entry_id, kind in kinds.items() if kind == "style"}
-    techniques, authors = (
+    techniques, creators = (
         {link["value"] for entry_id in styles for link in values.get(entry_id, {}).get(slot, [])} for slot in LINKS
     )
-    required = authors.union(kinds)
+    required = creators.union(kinds)
     styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["category"]["value"] == STYLE_CATEGORY}
     styles |= {entry_id for entry_id, slots in values.items() if slots.keys() & STYLE_SLOTS}
+    new_words = {
+        entry_id for entry_id, entry in rows.entries.items()
+        if entry_id > LAST_ID_BEFORE_DESIGN and entry["domain"] != CREATOR_DOMAIN and entry_id not in styles
+    }
+    always_recorded = new_words | _regional_words(values, styles)
 
-    by_kind = {"styles": [], "terms": [], "authors": []}
-    for entry_id, slots in sorted(values.items()):
+    by_kind = {"styles": [], "terms": [], "creators": []}
+    for entry_id in sorted(values.keys() | always_recorded):
+        slots, needs_no_text = values.get(entry_id, {}), entry_id in always_recorded
         is_style = entry_id in styles
         if is_style and kinds.get(entry_id) == "term":
             reason = f"is a term, but has style values or is in the category {STYLE_CATEGORY}"
             raise BuildError(f"records/required.jsonl: {entry_id} {reason}")
         if slots and entry_id not in shortened:
-            _check_complete(entry_id, slots, is_style)
+            _check_complete(entry_id, slots, is_style, needs_no_text)
         if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
+        elif rows.entries[entry_id]["domain"] == CREATOR_DOMAIN:
+            kind, record = "creators", _creator(entry_id, slots)
         else:
-            kind = "authors" if rows.entries[entry_id]["domain"] == AUTHOR_DOMAIN else "terms"
-            record = _with_texts({"id": entry_id}, slots)
+            kind, record = "terms", _term(entry_id, slots, needs_no_text)
         if record:
             by_kind[kind].append(record)
     records = {record["id"]: record for kind in by_kind.values() for record in kind}
@@ -271,12 +311,29 @@ def read_records(inputs, entries, removed):
     return Records(by_kind, required, techniques, unverified, verdicts, left_off_quotes, left_off_paraphrases)
 
 
+def _regional_words(values, styles):
+    """Return the ids of all regional forms and their generic words, or raise BuildError for an impossible link."""
+    generics = {
+        entry_id: [link["value"] for link in slots[REGIONAL]] for entry_id, slots in values.items() if REGIONAL in slots
+    }
+    words = set()
+    for form in sorted(generics):
+        for generic in generics[form]:
+            if generics.get(generic):
+                reason = f"is a regional form of {generic}, which is itself a regional form"
+                raise BuildError(f"records/: {form} {reason}")
+            words |= {form, generic}
+    for word in sorted(words & styles):
+        raise BuildError(f"records/: {word} is a style, so it can be neither a regional form nor have one")
+    return words
+
+
 # Joining the rows
 
 
 def _values(rows, removed):
-    """Return {entry id: {slot: record value}}, with a list of them for each of LINKS, and the ids that lost a
-    value to a removed source.
+    """Return {entry id: {slot: record value}}, with a list of them for each of LISTS, and the ids that lost a
+    value to a removed source, or a creation or generic word to a retired entry.
     """
     values, shortened = defaultdict(dict), set()
     for row in rows.decisions:
@@ -311,12 +368,18 @@ def _values(rows, removed):
         value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
-        if slot not in LINKS:
+        if "credit_note" in row:
+            value["credit_note"] = row["credit_note"]
+        if slot not in LISTS:
             values[entry_id][slot] = value
             continue
         found = links[entry_id, slot]  # stays empty when no linked entry is left, and still replaces the decision
-        if row["value"] in rows.entries:
+        if slot == REGIONAL and not value["verified_by"]:
+            continue  # the dataset holds only verified links between regions
+        if slot == ROLE or row["value"] in rows.entries:
             found.append(value)
+        elif slot in (CREATED, REGIONAL):
+            shortened.add(entry_id)
     for (entry_id, slot), found in links.items():
         if found or slot in values[entry_id]:
             values[entry_id][slot] = found
@@ -330,8 +393,11 @@ def _values(rows, removed):
 
         content = row["value"]
         slot = slot_of(row["field"], row["language"])
-        if slot in LINKS:
-            content = [corrected(linked) for linked in content if linked in rows.entries]
+        if slot in LISTS:
+            kept = [item for item in content if slot == ROLE or item in rows.entries]
+            if slot in (CREATED, REGIONAL) and kept != content:
+                shortened.add(row["id"])
+            content = [corrected(item) for item in kept]
         else:
             content = corrected(_in_order(content) if row["field"] == "families" else content)
         if slot == ORIGINAL_NAME:
@@ -362,6 +428,12 @@ def _researched(row, check):
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
 
 
+def _site(url):
+    """Return the host of the address; the Wikipedias of all languages are one, as they copy from each other."""
+    host = _page(url)[0]
+    return "wikipedia.org" if host.endswith(".wikipedia.org") else host
+
+
 def _is_verified(row, check):
     if check is None or check["result"] != "supported":
         return False
@@ -372,7 +444,7 @@ def _is_verified(row, check):
     if row["field"] == "original_name":
         return _main_language(row["language"]) in languages
     # With two hosts and two languages, some two pages differ in both.
-    hosts = {_page(page["url"])[0] for page in pages}
+    hosts = {_site(page["url"]) for page in pages}
     origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
     return len(hosts) > 1 and len(languages) > 1 and origin_settled
 
@@ -383,20 +455,33 @@ def _main_language(code):
 
 def _unverified_slots(slots, is_style):
     """Return the (field, language) of the values that a required entry needs, but that are missing or unverified."""
-    needed = [FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS] if is_style else TRAITS
-    if not is_style and all(slot in slots for slot in BACKGROUND):
-        needed = [*BACKGROUND, *TRAITS]
+    needed = [FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS]
+    if not is_style:
+        background = BACKGROUND if all(slot in slots for slot in BACKGROUND) else []
+        needed = [*background, *([] if _is_without_traits(slots) else TRAITS)]
     unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
-    unverified += [slot for slot in LINKS if not all(link["verified_by"] for link in slots.get(slot, []))]
+    unverified += [slot for slot in LISTS if not all(item["verified_by"] for item in slots.get(slot, []))]
     name = slots.get(ORIGINAL_NAME)
     if name and not name["verified_by"]:
         unverified.insert(0, ("original_name", name["language"]))
     return unverified
 
 
-def _check_complete(entry_id, slots, is_style):
+def _is_without_traits(slots):
+    """Return whether these are the values of a creator that has no trait text and needs none to be verified."""
+    roles = [role["value"] for role in slots.get(ROLE, [])]
+    return not any(slot in slots for slot in TRAITS) and may_lack_traits(roles, slots.get(CREATED))
+
+
+def _may_have_no_text(slots, needs_no_text):
+    """Return whether an entry with these values has a record without a trait text; only creators have CREATOR_SLOTS."""
+    return needs_no_text or any(slots.get(slot) for slot in CREATOR_SLOTS)
+
+
+def _check_complete(entry_id, slots, is_style, needs_no_text):
     absent = [FAMILY] if is_style and FAMILY not in slots else []
-    if not any(slot in slots for slot in TRAITS):
+    may_lack = _may_have_no_text(slots, needs_no_text and not any(slot in slots for slot in BACKGROUND))
+    if not any(slot in slots for slot in TRAITS) and not may_lack:
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
         if any(slot in slots for slot in group):
@@ -404,12 +489,14 @@ def _check_complete(entry_id, slots, is_style):
     names = ", ".join(" ".join(filter(None, slot)) for slot in absent)
     if absent:
         raise BuildError(f"records/: {'the style ' if is_style else ''}{entry_id} has some values, but lacks {names}")
+    if any(role["value"] == "inventor" for role in slots.get(ROLE, [])) and not slots.get(CREATED):
+        raise BuildError(f"records/: {entry_id} is an inventor, but no technique or piece of theirs is recorded as created")
 
 
-def _with_texts(record, slots):
-    """Return the record with the fields that every kind has, or None when there is no trait text."""
+def _with_texts(record, slots, needs_no_text=False):
+    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs."""
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    if not any(traits.values()):
+    if not any(traits.values()) and not _may_have_no_text(slots, needs_no_text):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):
@@ -429,8 +516,24 @@ def _style(entry_id, slots, common):
     return record and {
         **record,
         "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
-        **{slot[0]: sorted(slots.get(slot, []), key=lambda link: link["value"]) for slot in LINKS},
+        **_lists(slots, LINKS),
     }
+
+
+def _term(entry_id, slots, needs_no_text):
+    """Return the record, or None when it lacks a trait text that it needs."""
+    record = _with_texts({"id": entry_id}, slots, needs_no_text)
+    return record and {**record, **_lists(slots, (REGIONAL,))}
+
+
+def _creator(entry_id, slots):
+    """Return the record, or None when it lacks a trait text that it needs."""
+    record = _with_texts({"id": entry_id}, slots)
+    return record and {**record, **_lists(slots, CREATOR_SLOTS)}
+
+
+def _lists(slots, names):
+    return {slot[0]: sorted(slots.get(slot, []), key=lambda item: item["value"]) for slot in names}
 
 
 def _passages(rows, entries):
@@ -441,7 +544,7 @@ def _passages(rows, entries):
 
 def _is_cited(row, record):
     """Return whether a published value of the field cites the page of this quote or paraphrase."""
-    values = (record.get(row["field"]) or {}).values()  # a term or author has no conditions
+    values = (record.get(row["field"]) or {}).values()  # a term or creator has no conditions
     return any(page["url"] == row["url"] for value in values if value for page in value["references"])
 
 
@@ -544,17 +647,17 @@ class _Files:
             return key
         _check(key in self.stylebook, f"{key!r} is not in stylebook.jsonl")
         if not is_omitted:
-            is_author = self.stylebook[key]["kind"] == "author"
-            self._check_entry(row["id"], is_author)
-            self._check_judgement(row, is_author)
+            is_creator = self.stylebook[key]["kind"] == "author"
+            self._check_entry(row["id"], is_creator)
+            self._check_judgement(row, is_creator)
         return key
 
-    def _check_judgement(self, row, is_author):
+    def _check_judgement(self, row, is_creator):
         entry, techniques = self.entries.get(row["id"]), row.get("techniques", [])
         _check_texts(techniques)
         judged = row["families"] is not None or row["conditions"] is not None or techniques
-        if is_author:
-            _check(not judged, "an author has no families, conditions or techniques")
+        if is_creator:
+            _check(not judged, "a creator has no families, conditions or techniques")
             return
         if entry and entry["category"]["value"] != STYLE_CATEGORY:
             what = f"{row['id']} is outside the category {STYLE_CATEGORY}"
@@ -564,7 +667,7 @@ class _Files:
             return  # without the entry it is unknown whether the item is a style
         _check_value("families", row["families"])
         for technique in techniques:
-            self._check_link("techniques", row["id"], technique)
+            self._check_item("techniques", row["id"], technique)
         if row["conditions"] is not None:
             _check_fields(row["conditions"], *LANGUAGES)
             for texts in row["conditions"].values():
@@ -573,12 +676,14 @@ class _Files:
     def _research_key(self, row):
         _check_fields(
             row, "id", "field", "language", "value", "derived_from", "origin_language", "references",
-            "origin_language_note",
+            "origin_language_note", optional=("credit_note",) if row.get("field") == "created" else (),
         )
+        if "credit_note" in row:
+            _check_text(row["credit_note"])
         self._check_slot(row)
-        is_link = slot_of(row["field"], row["language"]) in LINKS
-        if is_link:
-            self._check_link(row["field"], row["id"], row["value"])
+        is_item = slot_of(row["field"], row["language"]) in LISTS
+        if is_item:
+            self._check_item(row["field"], row["id"], row["value"])
         else:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
@@ -593,7 +698,7 @@ class _Files:
         if slot == ORIGINAL_NAME:
             is_same = _main_language(row["origin_language"]) == _main_language(row["language"])
             _check(is_same, "an original name is in another language than origin_language")
-        return row["id"], *slot, row["value"] if is_link else None
+        return row["id"], *slot, row["value"] if is_item else None
 
     def _check_key(self, row):
         _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
@@ -607,15 +712,15 @@ class _Files:
         _check_fields(row, "id", "field", "language", "value")
         self._check_slot(row)
         _check_value(row["field"], row["value"])
-        if slot_of(row["field"], row["language"]) in LINKS:
-            for linked in row["value"]:
-                self._check_link(row["field"], row["id"], linked)
+        if slot_of(row["field"], row["language"]) in LISTS:
+            for item in row["value"]:
+                self._check_item(row["field"], row["id"], item)
         return row["id"], *slot_of(row["field"], row["language"])
 
     def _required_key(self, row):
         _check_fields(row, "id", "kind")
         _check(row["kind"] in ("style", "term"), f"unknown kind {row['kind']!r}")
-        self._check_entry(row["id"], is_author=False)
+        self._check_entry(row["id"], is_creator=False)
         return row["id"]
 
     def _evidence_key(self, row):
@@ -658,26 +763,30 @@ class _Files:
         """Check the entry, field, page and language of a quote or paraphrase."""
         field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
-        self._check_entry(row["id"], is_author=False if field == "conditions" else None)
+        self._check_entry(row["id"], is_creator=False if field == "conditions" else None)
         _check_address(row["url"])
         _check_language(row["language"])
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
         _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
-        self._check_entry(row["id"], is_author=False if slot in STYLE_SLOTS else None)
+        is_creator = False if slot in {*STYLE_SLOTS, REGIONAL} else True if slot in CREATOR_SLOTS else None
+        self._check_entry(row["id"], is_creator)
 
-    def _check_entry(self, entry_id, is_author=None):
-        """Check that the id was given once and, unless `is_author` is None, whether the entry is an author."""
+    def _check_entry(self, entry_id, is_creator=None):
+        """Check that the id was given once and, unless `is_creator` is None, whether the entry is a creator."""
         _check(entry_id in self._ids, f"unknown id {entry_id!r}")
-        if is_author is not None and entry_id in self.entries:
-            in_domain = self.entries[entry_id]["domain"] == AUTHOR_DOMAIN
-            _check(in_domain == is_author, f"{entry_id} is {'an' if in_domain else 'no'} author")
+        if is_creator is not None and entry_id in self.entries:
+            in_domain = self.entries[entry_id]["domain"] == CREATOR_DOMAIN
+            _check(in_domain == is_creator, f"{entry_id} is {'a' if in_domain else 'no'} creator")
 
-    def _check_link(self, field, entry_id, linked):
-        """Check the id `linked` that the entry `entry_id` names as one of its techniques or authors."""
-        if field == "authors":
-            self._check_entry(linked, is_author=True)
+    def _check_item(self, field, entry_id, linked):
+        """Check the id `linked` that the entry `entry_id` names in one of LISTS."""
+        if field == "role":
+            _check(linked in ROLES, f"unknown role {linked!r}")
+            return
+        if field in ("creators", "created", "regional_form_of"):
+            self._check_entry(linked, is_creator=field == "creators")
             return
         self._check_entry(linked)
         _check(linked != entry_id, f"{entry_id} is its own technique")

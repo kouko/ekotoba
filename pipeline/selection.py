@@ -57,7 +57,9 @@ have "origin": "rule" or "ai". What a rule decided is decided again on every run
 Ids are "ek-" and six digits. New ones continue after the highest id ever given,
 in the order of the candidates. An id stays with its key: it is retired when the
 key is no longer selected, and comes back with it. A rejected or review outcome
-of such a key is in a second row, without id.
+of such a key is in a second row, without id. The row of a retired id may have
+"merged_into", the id of the entry that replaced it. It is written by hand and
+stays until the key is selected again.
 """
 
 import csv
@@ -440,7 +442,10 @@ def _selection_rows(outcomes, ids, core, stored):
             if verdict == "hold" and not reason:
                 reason = "awaits exclusion review"
             status = "selected" if verdict == "select" else "retired"
-            rows.append({"id": ids[key], "key": name, "status": status, "reason": reason, "core": key in core})
+            row = {"id": ids[key], "key": name, "status": status, "reason": reason, "core": key in core}
+            if status == "retired" and before and before.get("merged_into"):
+                row["merged_into"] = before["merged_into"]
+            rows.append(row)
         if verdict in ("reject", "review"):
             facts = {"status": statuses[verdict], "reason": outcome["reason"], "core": False}
             rows.append({"id": None, "key": outcome["key"], **facts, "origin": outcome["origin"]})

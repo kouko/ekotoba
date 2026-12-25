@@ -15,8 +15,8 @@
                the main category in front of its slash.
                The fields of a record are "visual_traits", "historical_background" and
                "conditions", with a language, "original_name", with the code of
-               its own language, such as ko, and "families", "techniques" and
-               "authors", without one.
+               its own language, such as ko, and "families", "techniques",
+               "creators", "role", "created" and "regional_form_of", without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
     drop --file FILE [--undo]
@@ -38,9 +38,9 @@ change a value that the user confirmed.
 A correction of a record is always the user's, goes to records/corrections.jsonl
 and makes the value verified, also when it repeats the present text. What the AI
 finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
-is for the fields of an entry only. "families", "conditions", "techniques" and
-"authors" take --add, --remove and --empty, the others --set; a technique or an
-author is given by id. An entry
+is for the fields of an entry only. "families", "conditions", "techniques",
+"creators", "role", "created" and "regional_form_of" take --add, --remove and --empty,
+the others --set; a technique, creator, role, creation or generic word is given by id. An entry
 has one original name, so a correction replaces it also in another language. A new
 style needs its families and a trait text at once, historical background must
 be there in every language at once, and conditions must be there, or be none, in
@@ -79,7 +79,7 @@ items. Each item has "kind" and
                   source's own script, "source"}] with "article_url" and
                   "revision" where they apply. They are empty for a field that
                   is a list, because its items do not compete
-    record        a value that a common style, a checked term or an author named by
+    record        a value that a common style, a checked term or a creator named by
                   a common style needs, but that is missing or unverified: "id",
                   "name", "field", "language", "value" and "source", null when it
                   is missing, and "reason", why it is unverified
@@ -134,7 +134,7 @@ from pipeline.build import (
     dropped_id, value_hash,
 )
 from pipeline.files import read_rows
-from pipeline.records import LINKS, RESEARCH_SOURCE, STYLEBOOK_SOURCE, research_hash
+from pipeline.records import LISTS, RESEARCH_SOURCE, STYLEBOOK_SOURCE, research_hash
 from pipeline.records import SLOTS as RECORD_SLOTS
 from pipeline.records import slot_of as record_slot_of
 from pipeline.sources import (
@@ -169,7 +169,7 @@ SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
 SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
 RECORD_CORRECTIONS = "records/corrections.jsonl"
 RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
-RECORD_LISTS = ("families", "conditions", "techniques", "authors")
+RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created", "regional_form_of")
 KINDS = {
     "core": "未確認的重點內容",
     "record": "未查證的必要紀錄內容",
@@ -852,14 +852,14 @@ def _records(result):
 
 
 def _record_values(record, field, language):
-    """Return the record values of a field as a list: one for each technique or author, else one or none.
+    """Return the record values of a field as a list: one for each item of LISTS, else one or none.
 
     An entry has one original name, which is returned whatever the `language`.
     """
     content = (record or {}).get(field)
     if language and field != "original_name":
         content = (content or {}).get(language)
-    if (field, language) in LINKS:
+    if (field, language) in LISTS:
         return content or []
     return [content] if content else []
 
@@ -972,13 +972,13 @@ def _unverified_items(stage, result, entries):
             origin = "由 AI 判斷" if value["origin"] == "ai" else f"取自 {value['source']}"
             return f"{origin}，還沒有查證"
         rows = research[slot]
-        if slot[1:] in LINKS:
+        if slot[1:] in LISTS:
             rows = [row for row in rows if row["value"] == value["value"]]
         checked = checks.get(slot, {})
         check = checked.get(research_hash(rows[0]))
         if check is None:
-            # The checks of several links stand side by side, so another one's tells nothing.
-            is_stale = checked and slot[1:] not in LINKS
+            # The checks of several items stand side by side, so another one's tells nothing.
+            is_stale = checked and slot[1:] not in LISTS
             return "內容或來源在檢查後已改變，要重新檢查" if is_stale else "還沒有對照來源檢查"
         if check["result"] != "supported":
             return f"檢查結果是 {check['result']}：{check['reason']}"

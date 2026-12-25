@@ -524,19 +524,19 @@ STYLE = {
 
 @pytest.fixture
 def recorded(run, inputs, tmp_path):
-    """`run` with the sources of records, one author, and a way to confirm every entry value of the core."""
+    """`run` with the sources of records, one creator, and a way to confirm every entry value of the core."""
     register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
     for name in ("ekotoba-research", "comfyui-stylebook"):
         register["sources"].setdefault(name, {**register["sources"]["ekotoba"], "name": name})
     (inputs / "sources.json").write_text(json.dumps(register), encoding="utf-8")
     categories = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
-    place = {"id": "author", "name": {}, "holds": "", "subcategories": [{"id": "author/film", "name": {}}]}
-    categories["domains"].append({"id": "visual-authors", "name": {}, "categories": [place]})
+    place = {"id": "creator", "name": {}, "holds": "", "subcategories": [{"id": "creator/film", "name": {}}]}
+    categories["domains"].append({"id": "visual-creators", "name": {}, "categories": [place]})
     write(inputs / "categories.json", categories)
     row = {"id": PERSON, "key": "aoi example", "status": "selected", "reason": None, "core": False}
     add_rows(inputs / "selection.jsonl", row)
     add_rows(inputs / "decisions.jsonl", {
-        "key": "aoi example", "domain": "visual-authors", "category": "author", "subcategory": "author/film",
+        "key": "aoi example", "domain": "visual-creators", "category": "creator", "subcategory": "creator/film",
         "source": "ekotoba", "origin": "ai", "derived_from": [],
     })
     name = {"id": PERSON, "field": "names", "language": "en", "by": "user", "value": "Aoi Example"}
@@ -700,7 +700,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
         research(WATERCOLOUR, "visual_traits", "en", "Unsupported."),
         research(WATERCOLOUR, "conditions", "en", ["visible grain"], references=[page("ja")]),
     )
-    link = research(WATERCOLOUR, "authors", None, PERSON)
+    link = research(WATERCOLOUR, "creators", None, PERSON)
     name = research(WATERCOLOUR, "original_name", "ko", "가상 수채", origin_language="ko")
     write(inputs / "records" / "research.jsonl", unchecked, stale, failed, one_host, link, name)
     write(
@@ -718,7 +718,7 @@ def test_review_tells_why_a_required_value_is_unverified(run, recorded, inputs):
 
     report = json.loads(run("review", "--kind", "record", "--json")[1])
 
-    assert report["counts"]["record"] == report["total"] == 15  # twelve of the style, three of its author
+    assert report["counts"]["record"] == report["total"] == 15  # twelve of the style, three of its creator
     items = {(item["id"], item["field"], item["language"]): item for item in report["items"]}
     assert items[WATERCOLOUR, "visual_traits", "en"] == {
         "kind": "record", "id": WATERCOLOUR, "name": "水彩", "field": "visual_traits", "language": "en",
@@ -755,19 +755,27 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     write(batch, *({**row, "value": []} for row in style_rows() if row["field"] == "conditions"))
     assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
     assert "先前已經儲存" in run(*grain, "--empty")[1]
-    assert run("correct", WATERCOLOUR, "authors", "--add", PERSON, "--by", "user")[0] == 0
+    assert run("correct", WATERCOLOUR, "creators", "--add", PERSON, "--by", "user")[0] == 0
     techniques = ("correct", WATERCOLOUR, "techniques", "--by", "user")
     code, text = run(*techniques, "--add", CATS)
     assert code == 1 and f"{CATS} is no technique" in text
     assert run("correct", CATS, "secondary_categories", "--add", "style/medium", "--by", "user")[0] == 0
     assert f"新：{CATS}（人工修正）" in run(*techniques, "--add", CATS)[1]
+    creations = ("correct", PERSON, "created", "--by", "user")
+    batch_rows = [("role", ["inventor"]), ("created", [CATS])]
+    write(batch, *({"id": PERSON, "field": field, "language": None, "value": value} for field, value in batch_rows))
+    assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
+    assert run(*creations, "--add", WATERCOLOUR)[0] == 0
     assert run("rebuild")[0] == 0
     data = load(out)
+    assert [link["value"] for link in data.records[PERSON]["created"]] == sorted([CATS, WATERCOLOUR])
     record = data.records[WATERCOLOUR]
     assert record["families"]["value"] == ["photography"] and record["conditions"]["zh"]["value"] == []
-    assert [link["value"] for link in record["authors"]] == [PERSON]
+    assert [link["value"] for link in record["creators"]] == [PERSON]
     assert [link["value"] for link in record["techniques"]] == [CATS]
     assert "新：（無資料）" in run(*techniques, "--empty")[1]
+    region = run("correct", "ek-000003", "regional_form_of", "--add", "ek-000005", "--by", "user")
+    assert "新：ek-000005（人工修正）" in region[1]
     assert data.entries[CATS]["names"]["ja"]["value"] == "ねこみみ"
 
 
@@ -783,14 +791,14 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
         ([WATERCOLOUR, "visual_traits", "--language", "zh", "--empty"], "visual_traits"),
         ([WATERCOLOUR, "families", "--set", "photography"], "--add"),
         ([WATERCOLOUR, "families", "--remove", "photography"], "photography"),
-        ([WATERCOLOUR, "authors", "--add", CATS], CATS),
-        ([WATERCOLOUR, "authors", "--undo"], WATERCOLOUR),
+        ([WATERCOLOUR, "creators", "--add", CATS], CATS),
+        ([WATERCOLOUR, "creators", "--undo"], WATERCOLOUR),
         (["ek-000099", "families", "--add", "photography"], "ek-000099"),
         ([CATS, "families", "--add", "photography"], CATS),
     ],
     ids=["no-language", "original-name-without-language", "original-name-in-japanese", "half-a-background",
          "needless-language", "unknown-field", "text-emptied", "list-set", "item-not-in-list",
-         "author-is-none", "nothing-to-undo", "unknown-id", "half-a-style"],
+         "creator-is-none", "nothing-to-undo", "unknown-id", "half-a-style"],
 )
 def test_record_correction_that_cannot_be_applied_is_refused(run, recorded, inputs, arguments, named):
     write(inputs / "records" / "corrections.jsonl", *style_rows())

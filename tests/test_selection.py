@@ -304,6 +304,24 @@ def test_held_tag_and_its_aliases_wait_until_decided(root):
     assert ids(root)["jitome"] == ("ek-000003", "selected")
 
 
+def test_merged_id_keeps_its_successor_until_its_word_returns(root):
+    def successors():
+        rows = read_rows(root / "inputs" / "selection.jsonl")
+        return {row["id"]: row["merged_into"] for row in rows if "merged_into" in row}
+
+    path = root / "inputs" / "selection.jsonl"
+    save(root, *map(select, JUDGED))
+    save(root, {"key": "jitome", "verdict": "reject", "reason": "the same as grape"})
+    write_rows(path, *({**row, "merged_into": "ek-000001"} if row["id"] == "ek-000003" else row for row in read_rows(path)))
+
+    save(root)
+    assert successors() == {"ek-000003": "ek-000001"}
+    save(root, {"key": "jitome", "verdict": "review", "reason": "undecided"})
+    assert successors() == {"ek-000003": "ek-000001"}
+    save(root, select("jitome"))
+    assert successors() == {}
+
+
 def test_core_is_fixed_once(root):
     def core():
         return {row["key"] for row in read_rows(root / "inputs" / "selection.jsonl") if row["core"]}
@@ -344,17 +362,17 @@ def test_recorded_output_builds_and_loads(root):
     assert [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
         for domain in dataset.catalogue["domains"]
-    ] == [(1, 7), (13, 101)]  # visual-authors, visual-basics
+    ] == [(14, 108), (1, 11)]  # visual-basics, visual-creators
 
 
-def test_author_is_selected_into_the_domain_of_its_category(root):
+def test_creator_is_selected_into_the_domain_of_its_category(root):
     """The stylebook gives the name; only a row of style-terms.jsonl makes a candidate of it."""
     inputs = root / "inputs"
     categories = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
-    film = {"id": "author/film", "name": {"zh": "電影", "en": "Film"}}
-    author = {"id": "author", "name": {}, "holds": "", "serves": {}, "subcategories": [film]}
-    other_domains = [domain for domain in categories["domains"] if domain["id"] != "visual-authors"]
-    domains = [*other_domains, {"id": "visual-authors", "name": {}, "categories": [author]}]
+    film = {"id": "creator/film", "name": {"zh": "電影", "en": "Film"}}
+    creator = {"id": "creator", "name": {}, "holds": "", "serves": {}, "subcategories": [film]}
+    other_domains = [domain for domain in categories["domains"] if domain["id"] != "visual-creators"]
+    domains = [*other_domains, {"id": "visual-creators", "name": {}, "categories": [creator]}]
     write_rows(inputs / "categories.json", {"domains": domains})
     names = {"author:ren_sample": "Ren Sample", "author:aki_sample": "Aki Sample"}
     write_rows(
@@ -364,7 +382,7 @@ def test_author_is_selected_into_the_domain_of_its_category(root):
     write_rows(inputs / "style-terms.jsonl", {"key": "author:ren_sample"})
     assert list(listed(root)) == [*LISTED, "author:ren_sample"]
 
-    ren = select("author:ren_sample", "author/film", derived_from=["comfyui-stylebook"])
+    ren = select("author:ren_sample", "creator/film", derived_from=["comfyui-stylebook"])
     with pytest.raises(SelectionError, match="face/look"):
         save(root, {**ren, "secondary_categories": ["face/look"]}, partial=True)  # of the other domain
     save(root, ren, select("grape"), partial=True)
@@ -372,5 +390,5 @@ def test_author_is_selected_into_the_domain_of_its_category(root):
 
     entries = load(root / "data").entries.values()
     assert {entry["names"]["en"]["value"]: entry["domain"] for entry in entries} == {
-        "grape": "visual-basics", "Ren Sample": "visual-authors",
+        "grape": "visual-basics", "Ren Sample": "visual-creators",
     }

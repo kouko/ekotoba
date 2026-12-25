@@ -1,0 +1,142 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-25-expand-design-fields",
+  "content_digest": "d714e4aaade9c3889b20760877cdf0557b2fdb23",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "f2729d730a904793ef7261b96b0bce1f6cee259d",
+        "ran_at": "2026-12-25T09:51:55.192870+00:00",
+        "content_digest": "d714e4aaade9c3889b20760877cdf0557b2fdb23"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-25-expand-design-fields/evidence/probes/test_inventor_lookup.py",
+      "artifact": "docs/loom/2026-12-25-expand-design-fields/evidence/probes/test_inventor_lookup.py",
+      "result": "pass",
+      "command_digest": "cc269cfb54d9391aa829ace3454be4726914b1c917fa2db9a7df5e5e04a59a48"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "anchor": "pipeline/maintain.py",
+          "text": "The insufficient-sources message does not say that Wikipedia editions count as one site."
+        }
+      ]
+    },
+    {
+      "reviewer": "reviewer-data",
+      "vendor": "anthropic",
+      "lens": "code",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "inputs/records/source-quotes.jsonl:2690",
+          "text": "The reason for cooperhewitt.org differs from lines 2858 and 2862; settle in the terms check before publication."
+        }
+      ]
+    },
+    {
+      "reviewer": "reviewer-skill",
+      "vendor": "anthropic",
+      "lens": "skill",
+      "verdict": "PASS",
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-docs",
+      "vendor": "anthropic",
+      "lens": "docs",
+      "verdict": "PASS",
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "docs/loom/2026-12-25-expand-design-fields/acceptance-test-report.md:69",
+          "text": "The 53 values count three languages separately (29 items). Fixed in the report."
+        },
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "docs/loom/2026-12-25-expand-design-fields/acceptance-test-report.md:209",
+          "text": "The letterpress item did not name the field. Fixed in the report."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "12a48b378edd3575eb681d94bb76169105b71369",
+  "tested_commit": "f2729d7",
+  "reviewed_commit": "ba4842c37205455ad3ee48a5456eafb93844fb1d",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "partly"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "partly"
+    },
+    {
+      "acceptance": 7,
+      "status": "partly"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "partly"
+    },
+    {
+      "acceptance": 13,
+      "status": "partly"
+    }
+  ]
+}

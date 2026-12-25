@@ -19,9 +19,10 @@ How far a statement can be trusted:
 - **[K]**: the own knowledge or judgement of the AI that wrote this guide. No
   page was read for it. Use it as a search lead, never as a fact.
 
-Words used below: an **item** is one style, term or author. An **entry** is the
-item's word in the dataset, with an id such as `ek-000856`. A **value** is one
-researched fact about it, such as its Japanese trait text. A **reference** is a
+Words used below: an **item** is one style, term or author. A **term** is a word of
+composition, lighting or design. An **author** is any creator, companies and groups
+included. An **entry** is the item's word in the dataset, with an id such as
+`ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
 page you opened and read.
 
 ## 1. What a style is
@@ -119,7 +120,7 @@ was printed is part of the look. A 3D animated film is `animation` and
 A value counts as verified only if its references hold
 
 1. at least two independent sources,
-2. on at least two web hosts,
+2. on at least two web hosts, where all Wikipedia editions count as one,
 3. in at least two languages, and
 4. at least one in the **origin language**.
 
@@ -152,9 +153,19 @@ that says it, **at the same scope**:
 - Before you hand in a row, compare each statement with every page cited in it, for
   contradiction as well as support. Regional and period details fail most often; the
   text needs none if the general traits tell the style.
+- A footnote on a Wikipedia page covers the sentences before it in the same paragraph,
+  unless its title plainly concerns only the last of them. In the edition of the
+  origin language, a passage without a footnote counts as one source, as if it had
+  one, unless it is marked "citation needed" (user, 2026-12-25). In other editions it
+  supports nothing alone, and two such passages together support nothing either. Two
+  Wikipedia editions are never independent of each other.
+- When you use Wikipedia, read and cite the edition of the origin language wherever it
+  has the page; other editions are often shortened. Cite another edition only for what
+  the origin edition lacks (user, 2026-12-25).
 - When a usable source contradicts a statement, name the disagreement or leave the
-  statement out. A passage without a source of its own, such as one marked "citation
-  needed", contradicts nothing and supports nothing.
+  statement out. A passage marked "citation needed", or one without a footnote in a
+  Wikipedia edition other than that of the origin language, contradicts nothing and
+  supports nothing.
 - A contrast, such as "bold in the south, fine in the north", needs a page that makes
   it. One page for each half is not enough.
 
@@ -163,7 +174,8 @@ In the evidence file, mark every statement that rests on a single page with
 
 **Names** are exempt from the rule on two languages. A name needs one page in its own
 language that uses it for this very item: for the look, not only for the device, the
-company or a whole game. A name that only Wikipedia gives needs a second page. For
+company or a whole game. A name that only Wikipedia gives needs a second page, except
+a name in the item's origin language from the edition of that language. For
 Chinese prefer a page from Taiwan. If sources name only the device or the process,
 use that; never invent a name for the style. A page that may be written by AI, or a
 promotional post under an invented persona, supports no name. A missing Chinese or
@@ -341,6 +353,28 @@ style to the techniques that it habitually uses.
 Links that the AI judged from the stylebook are unverified. For a common style they are
 kept only when research and a check prove them.
 
+### Roles, creations and regional forms
+
+These are links and ids, not texts. The rule of part 3 applies to each row.
+
+- `role`: in what capacity the creator made or shaped something. The pages must show this
+  capacity for work of that kind; one name can have several roles, each in its own row.
+  Return a role that only one page supports too, with that page: it stays 未查證 until the
+  two-source rule of part 3 is met.
+- `created`: a technique, material or named piece that the pages say this creator
+  originated or designed. A maker or workshop that only produced it gets no row. Name all
+  joint designers, each with a row. Every `inventor` needs at least one `created`.
+- `credit_note` stands in a `created` row when the credit is shared, limited or disputed.
+  Write in Chinese who shares it, or what each side says. It is part of the row and is
+  checked with it. Leave the field out when there is nothing to say; never set it to null.
+- `regional_form_of`: a page must describe the word as a kind of that generic thing. The
+  generic word may not itself be a regional form. An unchecked link is not published.
+- A generic text says only what holds in every region that its sources cover. A look or
+  history of one region is told as a difference that names the region, or stands in the
+  entry of the regional form.
+- When no page supports a role, a creation or a link, write no row and say what you
+  searched.
+
 ### Source quotes
 
 For each page behind the traits, the historical background or the conditions, the file
@@ -360,8 +394,20 @@ compare it with the source. The texts themselves stay in our own words.
 - A ban on a page holds in every row that cites the page, whatever the entry or field. A ban
   in the terms of a site holds for all its pages.
 - No quote from pixiv, Danbooru or 《画风图鉴》.
-- Without a quote, `quote` is null and `reason` says why: `page refuses automated reading`,
-  `text not in the page source`, `page holds no supporting sentence` or `reuse not allowed`.
+- Without a quote, `quote` is null and `reason` says why, in one of these texts, copied exactly:
+
+  | `reason` | When |
+  |---|---|
+  | `reuse not allowed` | the page or its site forbids quoting or reprinting; only then may a paraphrase follow |
+  | `page refuses automated reading` | the page does not open for a program |
+  | `text not in the page source` | the program does not find the text in the downloaded page |
+  | `page holds no supporting sentence` | no sentence of the page supports the text by itself |
+  | `no exact passage could be taken from the page` | no passage could be copied word for word |
+  | `quote removed: the words alone read more widely than the page` | the passage alone would claim more than the page does |
+  | `terms of use could not be read` | the terms of the site did not open |
+  | `terms of use were not read` | nobody has looked at the terms of the site yet |
+  | `no passage was recorded` | the page was read, but the passage was not written down at the time |
+
 - An empty list of conditions states nothing, so it gets no row.
 
 ### Source paraphrases
@@ -415,8 +461,11 @@ For each row:
    For `historical_background`, check the link between cause and visible result as a
    statement of its own. For `original_name`, one page in that language that uses the
    name for this item is enough; the rule in part 3 does not apply.
-5. For `families`, check the rule of each family named. For `authors`, check that the pages
-   connect this author with this style. For `techniques`, check the rules in part 4.
+5. For `families`, check the rule of each family named. For `creators`, check that the pages
+   connect this creator with this style. For `techniques`, `role`, `created` and
+   `regional_form_of`, check the rules in part 4. A `credit_note` is a statement too: if the
+   pages do not support it, or if they dispute the credit and it is missing, the row is
+   `unsupported`.
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
@@ -443,7 +492,9 @@ different light, angles and framings, the result is `supported`. If you think a
 condition is necessary, the result is `unsupported`, and `reason` names it.
 
 After `unsupported`, a researcher writes a new row and a checker checks it again. The
-changed row has a new hash, so the old check no longer counts.
+changed row has a new hash, so the old check no longer counts. The same holds for a row
+that was `supported`: after any change to its value, references, origin language or notes,
+however small, it needs a new check.
 
 ## 6. Output rows
 
@@ -463,15 +514,25 @@ traits and the pages ending in `.example` do not exist. Never copy their content
 | `conditions` | `zh`, `ja`, `en`: one row each, all three | list of texts, or `[]` |
 | `families` | `null` | list of family ids, at least one |
 | `techniques` | `null` | id of one technique entry; a row for each technique |
-| `authors` | `null` | id of one author entry; a row for each author |
+| `creators` | `null` | id of one creator entry; a row for each creator |
+| `role` | `null` | id of one role, only for a creator; a row for each role |
+| `created` | `null` | id of one technique, material or piece, only for a creator; a row for each |
+| `regional_form_of` | `null` | id of one generic word, only for a term; a row for each generic word |
+
+A `created` row may have one more field, `credit_note`: a text in Chinese. The ids of the
+roles are `artist`, `architect`, `interior-designer`, `product-designer`,
+`fashion-designer`, `studio`, `group`, `inventor`, `theorist`, `publisher`, `producer` and
+`company`.
 
 A common style needs ten rows: three `historical_background`, three `visual_traits`,
 three `conditions` and `families`; one `techniques` row for each technique that the rules
 of part 4 allow; and
-one `authors` row for each author that the sources connect with it, if that author
+one `creators` row for each creator that the sources connect with it, if that creator
 has an entry. A term or an author needs the three `visual_traits` rows, and the three
-`historical_background` rows when sources explain it. Any item may have one
-`original_name` row.
+`historical_background` rows when sources explain it. An author also needs a `role` row. An
+author needs no traits when there is a `created` row, or when no role makes pictures or
+objects: `inventor`, `theorist`, `publisher`, `producer` and `company`. Any item
+may have one `original_name` row.
 
 `derived_from` lists ids of `inputs/sources.json` that a value rests on. It is `[]`
 for everything written from pages, which is the normal case. A page address may
@@ -566,7 +627,7 @@ unverified.
 ### `corrections.jsonl`, only for what the user decided
 
 No agent writes a row here on its own. The value replaces the researched one. For
-`authors` it is the list of all author ids.
+`techniques`, `creators`, `role`, `created` and `regional_form_of` it is the list of all ids.
 
 ```jsonl
 {"id": "ek-999001", "field": "families", "language": null, "value": ["photography"]}
@@ -881,5 +942,5 @@ key, and styles with and without conditions.
 | Style | PS1 低多邊形 | `style:ps1_realtime` | Japan, 3D and games, digital |
 | Term | 三分法 | new | composition |
 | Term | 逆光 | ek-000856 | light, existing entry |
-| Author | 新海誠 (Makoto Shinkai) | `author:makoto_shinkai` | Japanese, field `author/animation`; the stylebook files him under film |
-| Author | 齊白石 (Qi Baishi) | `author:qi_baishi` | Chinese, field `author/fine-art`; sources may connect him with 水墨動畫 [K], which would try an `authors` row |
+| Author | 新海誠 (Makoto Shinkai) | `author:makoto_shinkai` | Japanese, field `creator/animation`; the stylebook files him under film |
+| Author | 齊白石 (Qi Baishi) | `author:qi_baishi` | Chinese, field `creator/fine-art`; sources may connect him with 水墨動畫 [K], which would try a `creators` row |

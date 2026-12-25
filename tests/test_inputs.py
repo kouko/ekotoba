@@ -7,14 +7,16 @@ test that compares the decisions with the real candidates needs the snapshots.
 import json
 import re
 import shutil
+import unicodedata
 from urllib.parse import urlsplit
 
 import pytest
 
-from ekotoba.cli import main
-from ekotoba.dataset import AUTHOR_DOMAIN, load, normalise
+from ekotoba.cli import DESIGN_PLACES, main
+from ekotoba.dataset import CREATOR_DOMAIN, load, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
+from pipeline.records import LAST_ID_BEFORE_DESIGN
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
     INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
@@ -22,9 +24,12 @@ from test_selection import (  # noqa: F401 (root is a fixture)
 
 MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
-    "light-colour", "style", "symbols",
+    "light-colour", "style", "symbols", "design",
 ]
-AUTHOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
+CREATOR_FIELDS = [
+    "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",
+    "interior", "product", "fashion",
+]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -80,8 +85,8 @@ TRIAL = {  # key -> its subcategory, and its kind in required.jsonl
     "style:ps1_realtime": ("style/look", "style"),
     "backlighting": ("light-colour/direction", "term"),
     "rule_of_thirds": ("composition/arrangement", "term"),
-    "author:makoto_shinkai": ("author/animation", None),
-    "author:qi_baishi": ("author/fine-art", None),
+    "author:makoto_shinkai": ("creator/animation", None),
+    "author:qi_baishi": ("creator/fine-art", None),
 }
 ERAS = {  # family -> one common style made without a computer and one made with it, where the family has both
     "photography": ("style:daguerreotype", "style:y2k_digicam"),
@@ -95,7 +100,7 @@ CHECKED_TERMS = (  # the ten that the specification requires
     "rule_of_thirds", "leading_lines", "diagonal_composition", "frame_within_a_frame", "negative_space",
     "top_lighting", "underlighting", "backlighting", "sidelighting", "three-point_lighting",
 )
-NAMED_AUTHORS = {  # common style -> the authors that its texts name as its makers and that have an entry
+NAMED_CREATORS = {  # common style -> the creators that its texts name as its makers and that have an entry
     "1980s_90s_hong_kong_neon_cinema": ["author:wong_kar_wai"],
     "art_nouveau": ["author:much_cover"],
     "calendar_poster": ["author:zheng_mantuo"],
@@ -126,7 +131,7 @@ TRACED = {  # key -> host of the page that retold foreign material, host of a so
     "style:silhouette_cutout_animation": ("www.chinawriter.com.cn", "jeunepublic.veocinemas.fr"),
     "anime_coloring": ("zh.moegirl.org.cn", "ja.wikipedia.org"),
 }
-DUPLICATE_AUTHOR = "author:moebius_comics"
+DUPLICATE_CREATOR = "author:moebius_comics"
 SEXUALISES_MINORS = {"author:jock_sturges", "author:larry_clark"}
 ABOUT_THE_PERSON = ("founder of Futurism", "Eleanor", "Thompson", "Self-taught", "shamanic artist", "freaks")
 NAMED_MOVEMENTS = {
@@ -141,6 +146,32 @@ REFUTED = {  # tag or term -> language -> the names of something else that the s
 }
 
 
+NAMES_OF_ANOTHER_THING = {  # key -> language -> names that a source gave it, but that mean something else
+    "design:japanese_traditional_style": {"zh": {"和室"}, "ja": {"和室"}, "en": {"washitsu"}},  # the room
+    "design:hammered_finish": {"ja": {"鎚起"}},  # raising a vessel from a sheet
+    "design:powder_coating": {"zh": {"粉末塗料"}},  # the powder
+    "design:scalloped": {"zh": {"扇形"}},  # the shape of a fan
+    "design:exposed_concrete": {"zh": {"混凝土"}},  # any concrete
+    "design:taishi_chair": {"ja": {"太師椅"}},  # the folding armchair of the Song dynasty
+}
+EXAMPLES = {  # the searches that the spec names -> the English name of the word that each means
+    "簷口": "cornice",
+    "床之間": "tokonoma",
+    "一體成型機身": "unibody",
+    "A 字輪廓": "A-line",
+    "粗花呢": "tweed",
+    "千鳥格": "houndstooth",
+    "陽極氧化鋁": "anodized",
+    # Usual words found missing later.
+    "流線型": "Streamline Moderne",
+    "翼背椅": "wing chair",
+    "A字輪廓": "A-line",
+    "軒蛇腹": "cornice",
+    "anodized aluminum": "anodized",
+}
+DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
+
+
 def categories():
     domains = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))["domains"]
     return [category for domain in domains for category in domain["categories"]]
@@ -153,13 +184,20 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "author"]
-    assert [name for name in ids if name.startswith("author/")] == [f"author/{field}" for field in AUTHOR_FIELDS]
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator"]
+    assert [name for name in ids if name.startswith("creator/")] == [f"creator/{field}" for field in CREATOR_FIELDS]
     assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():
         for subcategory in category["subcategories"]:
             assert re.fullmatch(rf"{category['id']}/[a-z]+(-[a-z]+)*", subcategory["id"])
+
+
+def test_design_places_have_the_names_that_the_lookup_uses():
+    [design] = [category for category in categories() if category["id"] == "design"]
+
+    named = {place["id"]: place["name"]["zh"] for place in design["subcategories"]}
+    assert named == {f"design/{place}": name for place, name in DESIGN_PLACES.items()}
 
 
 def test_guide_names_only_existing_categories():
@@ -213,7 +251,7 @@ def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
 
 
 def copy_style_inputs(root):  # noqa: F811
-    for name in ("style-terms", "mappings", "wikidata", "wikipedia"):
+    for name in ("style-terms", "mappings", "wikidata", "wikipedia", "design-words"):
         shutil.copy(INPUTS / f"{name}.jsonl", root / "inputs")
 
 
@@ -368,6 +406,40 @@ def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
 
 
+def test_at_least_1150_design_words_have_a_name_with_its_source(built):
+    keys = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    words = {row["key"] for row in stored("design-words") if "left_out" not in row and row["key"].startswith("design:")}
+    dataset = load(built[1])
+    entries = [dataset.entries[keys[key]] for key in sorted(words)]
+    names = [name for entry in entries for name in entry["names"].values() if name]
+
+    assert len(entries) >= 1150
+    assert min(entry["id"] for entry in entries) > LAST_ID_BEFORE_DESIGN
+    assert [entry["id"] for entry in entries if not entry["names"]["en"]] == []
+    assert [name["value"] for name in names if name["source"] == "web-page" and not name.get("article_url")] == []
+
+
+def test_only_new_words_that_match_an_aat_record_show_its_scope_note(built):
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    entries = load(built[1]).entries
+    noted = {
+        entry_id for entry_id, entry in entries.items()
+        if any(text and text["source"] == "getty-aat" for text in entry["descriptions"].values())
+    }
+
+    adobe = entries[ids["design:adobe"]]["descriptions"]["en"]
+    assert adobe["value"].startswith("Handmade, sun-dried") and adobe["article_url"] == "https://vocab.getty.edu/aat/300081138"
+    assert len(noted) >= 500 and min(noted) > LAST_ID_BEFORE_DESIGN
+    assert ids["design:chirimen"] not in noted  # its name is from the record of a broader thing
+
+
+def test_unsourced_design_word_is_left_out_with_a_reason():
+    left_out = {row["key"]: row["left_out"] for row in stored("design-words") if "left_out" in row}
+
+    assert left_out and all(reason.strip() for reason in left_out.values())
+    assert left_out.keys() & (selected_keys() | {row["key"] for row in stored("style-terms")}) == set()
+
+
 def copied_inputs(folder):
     inputs = shutil.copytree(INPUTS, folder / "inputs")
     (inputs / "references.jsonl").touch()  # absent while no domain refers to another; `maintain` adds it too
@@ -406,7 +478,7 @@ def test_trial_records_build_verified(built):
         entry, record = dataset.entries[ids[key]], dataset.records[ids[key]]
         texts = [*record["visual_traits"].values(), *record["historical_background"].values()]
         assert (entry["subcategory"]["value"], kinds.get(ids[key])) == (place, kind), key
-        assert (entry["domain"] == AUTHOR_DOMAIN) == key.startswith("author:"), key
+        assert (entry["domain"] == CREATOR_DOMAIN) == key.startswith("author:"), key
         assert [text["verified_by"] for text in texts] == ["ai"] * 6, key
 
 
@@ -459,11 +531,11 @@ def test_techniques_of_common_styles_are_verified(common_styles):
     assert [key for key, links in linked.items() if not all(link["verified_by"] for link in links)] == []
 
 
-def test_named_authors_are_linked_and_verified(built, common_styles):
+def test_named_creators_are_linked_and_verified(built, common_styles):
     keys, records = {row["id"]: row["key"] for row in stored("selection")}, load(built[1]).records
-    links = {key: record["authors"] for key, record in common_styles.items() if record["authors"]}
+    links = {key: record["creators"] for key, record in common_styles.items() if record["creators"]}
 
-    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_AUTHORS
+    assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_CREATORS
     for link in (link for of_style in links.values() for link in of_style):
         traits = {language: text["verified_by"] for language, text in records[link["value"]]["visual_traits"].items()}
         assert (link["verified_by"], traits) == ("ai", {"zh": "ai", "ja": "ai", "en": "ai"}), keys[link["value"]]
@@ -548,11 +620,11 @@ def test_unproven_part_of_a_common_style_is_named(key, change, named, cache, tmp
     assert not out.exists()
 
 
-def test_unverified_named_author_is_named(cache, tmp_path):
+def test_unverified_named_creator_is_named(cache, tmp_path):
     inputs, out = copied_inputs(tmp_path), tmp_path / "data"
-    [author] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
+    [creator] = [row["id"] for row in stored("selection") if row["key"] == "author:picasso"]
     path = inputs / "records" / "checks.jsonl"
-    dropped, rows = (author, "visual_traits", "ja"), read_rows(path)
+    dropped, rows = (creator, "visual_traits", "ja"), read_rows(path)
     write_rows(path, *[row for row in rows if (row["id"], row["field"], row["language"]) != dropped])
 
     result = build(inputs, read_claims(inputs, cache), out)
@@ -566,7 +638,9 @@ def terms_without_a_name(result):
     """Return (key, language) of each name that a checked term lacks in the Build `result`."""
     entries = {entry["id"]: entry for entry in result.entries}
     keys = {row["id"]: row["key"] for row in stored("selection")}
-    terms = [row["id"] for row in stored("records/required") if row["kind"] == "term"]
+    # The words of 2026-12-25-expand-design-fields may lack a Chinese or Japanese name (its REQ-5).
+    terms = [row["id"] for row in stored("records/required")
+             if row["kind"] == "term" and row["id"] <= LAST_ID_BEFORE_DESIGN]
     return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items() if not name]
 
 
@@ -624,6 +698,117 @@ def test_refuted_synonym_is_gone(built):
     for key, languages in REFUTED.items():
         for language, refuted in languages.items():
             assert not words(entries[ids[key]], language) & refuted, key
+
+
+@pytest.mark.parametrize(("search", "name"), EXAMPLES.items())
+def test_example_of_the_request_finds_its_word(built, capsys, search, name):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+
+    assert main(["search", search], root=built[1]) == 0
+    found = capsys.readouterr().out.split("\t")[0]
+    assert entries[found]["names"]["en"]["value"] == name
+
+
+def test_name_of_another_thing_is_removed(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+
+    for key, languages in NAMES_OF_ANOTHER_THING.items():
+        for language, wrong in languages.items():
+            assert not words(entries[ids[key]], language) & wrong, key
+    assert words(entries[ids["design:washitsu"]], "zh") == {"和室"}
+    assert words(entries[ids["design:andon"]], "zh") == {"行燈"}
+    assert words(entries[ids["design:coffered_ceiling"]], "ja") == {"格天井"}
+
+
+def priority_words(file):
+    """Return the keys of the words that this reviewed list marks for checking."""
+    keys = set()
+    for row in read_rows(DESIGN_RESEARCH / file):
+        if row["priority"]:
+            plain = unicodedata.normalize("NFKD", re.sub(r"\s*\([^)]*\)|'", "", row["en"]))
+            slug = re.sub("[^a-z0-9]+", "_", re.sub("[\u0300-\u036f]", "", plain).lower()).strip("_")
+            keys.add("asa_no_ha_(pattern)" if slug == "asanoha" else f"design:{slug}")
+    return keys
+
+
+def verified_words(built, keys):
+    """Return {key: its record} of the words whose traits, and background if any, are all verified."""
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+    held = {key: records[ids[key]] for key in keys if ids.get(key) in records}
+    return {
+        key: record for key, record in held.items()
+        if all(text and text["verified_by"] for text in record["visual_traits"].values())
+        and all(text["verified_by"] for text in record["historical_background"].values() if text)
+    }
+
+
+def test_at_least_270_priority_words_are_verified_and_80_are_furniture(built):
+    furniture = priority_words("furniture/list.jsonl")
+    others = priority_words("word-list.jsonl")
+
+    assert (len(furniture), len(others)) == (90, 215)
+    assert len(verified_words(built, furniture | others)) >= 270
+    assert len(verified_words(built, furniture)) >= 80
+
+
+def priority_outcomes(outcome):
+    rows = read_rows(DESIGN_RESEARCH / "priority-outcomes.jsonl")
+    assert [row["key"] for row in rows if not row["reason"].strip()] == []
+    return {row["key"] for row in rows if row["outcome"] == outcome}
+
+
+def test_priority_word_with_unsupported_text_stays_unverified(built, capsys):
+    priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
+    unverified, left_out = priority_outcomes("unverified"), priority_outcomes("left out")
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+
+    assert {"design:khmer_architecture", "design:o_line"} <= unverified
+    assert priority - verified_words(built, priority).keys() == unverified | left_out
+    assert (unverified - ids.keys(), left_out & ids.keys()) == (set(), set())
+    for key in unverified:
+        assert set(records[ids[key]]["visual_traits"].values()) == {None}, key
+        assert main(["show", ids[key]], root=built[1]) == 0
+        assert "未查證" in capsys.readouterr().out.splitlines(), key
+
+
+def test_verified_word_without_background_is_listed(built):
+    priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
+    without = {
+        key for key, record in verified_words(built, priority).items() if not any(record["historical_background"].values())
+    }
+
+    assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
+    assert without == priority_outcomes("no background")
+
+
+LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}
+LOLITA_NAMED = {f"design:{name}_lolita" for name in ("sailor", "country", "guro", "pirate", "deco")}
+
+
+def test_variants_of_the_lolita_style_are_held_as_far_as_checked(built):
+    ids, dataset = {row["key"]: row["id"] for row in stored("selection")}, load(built[1])
+
+    assert verified_words(built, LOLITA_CHECKED | LOLITA_NAMED).keys() == LOLITA_CHECKED
+    for key in LOLITA_NAMED:
+        assert set(dataset.records[ids[key]]["visual_traits"].values()) == {None}, key
+    names = {key: dataset.entries[ids[key]]["names"] for key in LOLITA_CHECKED | LOLITA_NAMED}
+    assert names["design:qi_lolita"]["ja"]["value"] == "華ロリ" and names["design:sailor_lolita"]["zh"]["value"] == "水手蘿莉塔"
+    # The check found no second source for ロリータパンク, and none for a Chinese name of hime lolita.
+    assert names["design:punk_lolita"]["ja"] is None and names["design:hime_lolita"]["zh"] is None
+
+
+def test_older_lolita_words_have_their_checked_names(built):
+    ids, entries = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).entries
+    expected = {
+        "sweet_lolita": {"甘ロリ", "アマーロリ", "甜美蘿莉塔", "甜蘿莉"}, "wa_lolita": {"和風蘿莉"},
+        "design:classic_lolita": {"古典蘿莉"}, "gothic_lolita": {"ゴスロリ", "歌德蘿莉塔", "哥德蘿莉塔"},
+        "lolita_fashion": {"ロリータファッション", "ロリータ・ファッション"}, "ouji_fashion": {"王子ロリ", "王子蘿莉塔"},
+    }
+    held = {key: words(entries[ids[key]], "zh") | words(entries[ids[key]], "ja") for key in expected}
+
+    assert {key: names - held[key] for key, names in expected.items() if names - held[key]} == {}
+    assert entries[ids["sweet_lolita"]]["names"]["ja"]["value"] == "甘ロリ"
 
 
 def test_no_kept_synonym_contains_a_refuted_one(built):
@@ -699,14 +884,15 @@ def test_omitted_style_has_a_reason():
     assert not omitted.keys() & selected_keys()
 
 
-def test_every_author_has_a_field(built):
-    dataset, authors = load(built[1]), stylebook_decisions("author")
-    fields = {row["id"] for category in categories() if category["id"] == "author" for row in category["subcategories"]}
-    entries = [dataset.entries[row["id"]] for row in authors.values() if "id" in row]
+def test_every_creator_has_a_field(built):
+    dataset, creators = load(built[1]), stylebook_decisions("author")
+    fields = {row["id"] for category in categories() if category["id"] == "creator" for row in category["subcategories"]}
+    entries = [dataset.entries[row["id"]] for row in creators.values() if "id" in row]
 
-    assert {key for key, row in authors.items() if "omitted" in row} == {DUPLICATE_AUTHOR, *SEXUALISES_MINORS}
-    assert {entry["domain"] for entry in entries} == {AUTHOR_DOMAIN}
-    assert {entry["subcategory"]["value"] for entry in entries} == fields
+    assert {key for key, row in creators.items() if "omitted" in row} == {DUPLICATE_CREATOR, *SEXUALISES_MINORS}
+    assert {entry["domain"] for entry in entries} == {CREATOR_DOMAIN}
+    everyone = [dataset.entries[entry_id]["subcategory"]["value"] for entry_id in dataset.domain_entries[CREATOR_DOMAIN]]
+    assert set(everyone) == fields
 
 
 def test_biography_text_is_removed():
@@ -727,3 +913,239 @@ def test_science_fiction_left_the_movements():
 
     assert {decisions[key]["subcategory"] for key in FORMER_MOVEMENTS} == {"style/concept"}
     assert not any("style/movement" in decisions[key]["secondary_categories"] for key in FORMER_MOVEMENTS)
+
+
+NAMED_PEOPLE = {  # label in research/named-people.md that a search does not find -> a name of its creator
+    "photographers of the magazine Provoke": "Provoke", "Pili series": "Pili", "Fuji (Instax)": "FUJIFILM",
+    "LOMO / Lomography": "LOMO",
+    "Alois Senefelder": "Aloys Senefelder",  # no page with this spelling is among the sources
+}
+PASSED_OVER = {"Netflix", "Facebook", "IBM", "KOCCA", "Clip Studio", "Chinese Communist Party"}  # the list in the spec
+MAKERS_NOW_NAMED = {  # the texts of the last round described them without a name
+    "Kazuo Miyagawa", "Arnaldo Ginna", "Bruno Corra", "Max Fleischer", "Te Wei", "Wan Guchan", "Will Vinton",
+    "Gisèle Ansorge", "Nag Ansorge", "Ernst Keller", "Armin Hofmann", "Wes Wilson", "Victor Moscoso",
+}
+DESIGNERS = ("architect", "interior-designer", "product-designer", "fashion-designer")
+
+
+def creators_of(dataset):
+    return {entry_id: dataset.records.get(entry_id) for entry_id in dataset.domain_entries[CREATOR_DOMAIN]}
+
+
+def without_a_role(dataset):
+    return {entry_id for entry_id, record in creators_of(dataset).items() if not (record and record["role"])}
+
+
+def test_every_creator_has_a_role(built):
+    dataset = load(built[1])
+
+    assert len(creators_of(dataset)) > 1217 + 150
+    assert without_a_role(dataset) == set()
+
+
+def creator_words(built):
+    dataset = load(built[1])
+    entries = [dataset.entries[entry_id] for entry_id in creators_of(dataset)]
+    return {normalise(word) for entry in entries for language in ("zh", "ja", "en") for word in words(entry, language)}
+
+
+def test_everyone_named_in_the_last_round_is_a_creator(built, capsys):
+    table = (DESIGN_RESEARCH / "named-people.md").read_text(encoding="utf-8")
+    named = {NAMED_PEOPLE.get(name, name) for name in re.findall(r"^\| ek-\d{6} \| ([^|]+) \|", table, re.MULTILINE)}
+    held = creator_words(built)
+    not_held = {name for name in named | MAKERS_NOW_NAMED if normalise(name) not in held}
+
+    assert len(named) > 55 and PASSED_OVER < named
+    not_found = {name for name in not_held if main(["search", name, "--domain", CREATOR_DOMAIN], root=built[1])}
+    assert not_found == PASSED_OVER
+
+
+def test_people_mentioned_in_passing_are_no_creators(built):
+    held = creator_words(built)
+
+    assert {name for name in PASSED_OVER | {"André Courrèges", "Sen no Rikyu"} if normalise(name) in held} == set()
+
+
+def test_every_invention_has_a_visible_effect(built, capsys):
+    dataset = load(built[1])
+    inventors = {
+        entry_id: record for entry_id, record in creators_of(dataset).items()
+        if "inventor" in [role["value"] for role in record["role"]]
+    }
+
+    assert len(inventors) >= 15
+    for entry_id, record in inventors.items():
+        effects = [any(dataset.records[link["value"]]["visual_traits"].values()) for link in record["created"]]
+        assert effects and all(effects), entry_id
+        assert main(["show", entry_id], root=built[1]) == 0
+        assert "\n創造的技術：" in capsys.readouterr().out, entry_id  # else each of them is shown as a designed work
+
+
+def test_inventor_without_an_invention_is_named(cache, tmp_path):
+    inputs = copied_inputs(tmp_path)
+    [inventor] = [row["id"] for row in stored("selection") if row["key"] == "author:harry_brearley"]
+    path = inputs / "records" / "research.jsonl"
+    write_rows(path, *[row for row in read_rows(path) if (row["id"], row["field"]) != (inventor, "created")])
+
+    with pytest.raises(BuildError, match=f"{inventor} is an inventor"):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+
+def verified_by_role(built, capsys):
+    """Return {role: English names of the verified creators that a search for the role lists}."""
+    found = {}
+    for role in DESIGNERS:
+        assert main(["search", role, "--domain", CREATOR_DOMAIN, "--all", "--json"], root=built[1]) == 0
+        results = json.loads(capsys.readouterr().out)["results"]
+        found[role] = {result["names"]["en"] for result in results if result["verified_by"]}
+    return found
+
+
+def test_ten_verified_creators_for_each_design_role(built, capsys):
+    found = verified_by_role(built, capsys)
+
+    assert {role: len(names) for role, names in found.items() if len(names) < 10} == {}
+    assert "Zaha Hadid" in found["architect"] and "Eileen Gray" in found["interior-designer"]
+    assert "Hans J. Wegner" in found["product-designer"] and "Issey Miyake" in found["fashion-designer"]
+
+
+def test_designer_whose_role_has_one_page_is_not_counted(built, capsys):
+    found = verified_by_role(built, capsys)
+
+    assert normalise("Gerrit Rietveld") in creator_words(built)
+    assert "Gerrit Rietveld" not in found["architect"] | found["product-designer"]
+    assert "Lilly Reich" not in found["interior-designer"]
+
+
+def lines_shown(built, capsys, key, *starts):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
+    assert main(["show", entry_id], root=built[1]) == 0
+    return [line for line in capsys.readouterr().out.splitlines() if line.startswith(starts)]
+
+
+def test_piece_and_its_designers_show_each_other(built, capsys):
+    [designer] = lines_shown(built, capsys, "design:wassily_chair", "設計者：")
+    assert designer.startswith("設計者：馬塞爾·布勞耶")
+    assert any("瓦西里B3椅" in line for line in lines_shown(built, capsys, "author:marcel_breuer", "設計的作品："))
+    assert len(lines_shown(built, capsys, "design:lc4_chaise_longue", "設計者：")) == 3  # all who shared the design
+
+
+def test_style_by_inventors_is_their_invention(built, capsys):
+    makers = lines_shown(built, capsys, "ink_wash_animation", "設計者：", "發明者：")
+    assert len(makers) == 4 and all(line.startswith("發明者：") for line in makers)
+    [created] = lines_shown(built, capsys, "author:qian_jiajun", "創造的技術：", "設計的作品：")
+    assert created.startswith("創造的技術：水墨動畫")
+    assert lines_shown(built, capsys, "design:weathering_steel", "設計者：", "發明者：")[0].startswith("發明者：美國鋼鐵公司")
+    [inventor] = lines_shown(built, capsys, "graphite_(medium)", "設計者：", "發明者：")
+    assert inventor.startswith("發明者：") and "ek-010908" in inventor and "Joseph Hardtmuth" in inventor
+    [created] = lines_shown(built, capsys, "author:nicolas_jacques_conte", "創造的技術：", "設計的作品：")
+    assert created.startswith("創造的技術：") and "ek-001876" in created and "Joseph Hardtmuth" in created
+    [role] = lines_shown(built, capsys, "author:michael_thonet", "角色：發明者")
+    assert "已查證" in role
+    # An inventor's named piece stays a design.
+    assert lines_shown(built, capsys, "design:chair_no_14", "設計者：", "發明者：")[0].startswith("設計者：")
+
+
+def test_disputed_credit_is_noted_where_the_reader_meets_it(built, capsys):
+    for key in ("design:brno_chair", "design:barcelona_chair", "design:marshmallow_sofa", "design:stainless_steel"):
+        credited = lines_shown(built, capsys, key, "設計者：", "發明者：")
+        assert credited and all("歸屬說明：" in line and "爭議" in line for line in credited), key
+    [carbon] = lines_shown(built, capsys, "design:carbon_fiber", "設計者：", "發明者：")
+    assert "進藤昭男" in carbon and "聚丙烯腈" in carbon  # he made one kind of it
+
+    noted = {(row["id"], row["value"]) for row in stored("records/research") if row.get("credit_note")}
+    outcomes = read_rows(DESIGN_RESEARCH / "creator-outcomes.jsonl")
+    disputed = {(row["id"], row["link"]) for row in outcomes if row["outcome"] == "disputed credit"}
+    assert disputed and disputed <= noted
+
+
+REGIONAL_FORMS = {  # generic word -> its regional forms, each link found on pages and checked
+    # Gassho-zukuri is none: its pages describe a house with a thatched roof, not a kind of thatched roof.
+    "design:thatched_roof": {"regional:english_thatched_roof"},
+    "design:stilt_house": {"regional:diaojiaolou", "regional:malay_stilt_house"},
+    "canopy_bed": {
+        "design:canopy_bed_jiazichuang", "design:alcove_bed", "design:taiwanese_red_canopy_bed",
+        "design:peranakan_wedding_bed",
+    },
+    "design:rocking_chair": {"design:boston_rocker"},
+    "regional:screen_furniture": {
+        "design:folding_screen", "design:tsuitate", "design:chinese_folding_screen", "design:coromandel_screen",
+        "design:sun_moon_and_five_peaks_screen", "design:single_panel_screen_on_stand",
+    },
+    "regional:mirror_stand": {"design:kyodai", "design:gyeongdae", "design:five_panel_mirror_stand"},
+    "regional:medicine_chest": {"design:japanese_medicine_chest", "design:yakjang"},
+}
+
+
+def words_added_for_regions():
+    return {key for key in selected_keys() if key.startswith("regional:")}
+
+
+def regional_outcomes(outcome):
+    rows = [row for row in read_rows(DESIGN_RESEARCH / "regional-outcomes.jsonl") if row["outcome"] == outcome]
+    assert [row for row in rows if not row["reason"].strip()] == []
+    return rows
+
+
+def test_every_checked_link_joins_a_form_to_its_generic_word(built):
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    links = [
+        (keys[record["id"]], keys[link["value"]], link["verified_by"])
+        for record in load(built[1]).records.values() for link in record.get("regional_form_of", [])
+    ]
+
+    assert len(links) == 19
+    assert sorted(links) == sorted((form, generic, "ai") for generic, forms in REGIONAL_FORMS.items() for form in forms)
+    left_out = {(row["form"], row["generic"]) for row in regional_outcomes("link left out")}
+    assert ("design:gassho_zukuri", "design:thatched_roof") in left_out
+    assert not left_out & {link[:2] for link in links}
+
+
+def test_generic_word_shows_shared_look_differences_and_forms(built, capsys):
+    [form] = lines_shown(built, capsys, "design:thatched_roof", "地區版本：")
+    assert "English thatched roof" in form and "已查證" in form
+    [generic] = lines_shown(built, capsys, "regional:english_thatched_roof", "通用詞：")
+    assert "茅草屋頂" in generic and "已查證" in generic
+    [rocker] = lines_shown(built, capsys, "design:rocking_chair", "地區版本：")
+    assert "ek-009717" in rocker and "ek-010475" in lines_shown(built, capsys, "design:boston_rocker", "通用詞：")[0]
+    beds = lines_shown(built, capsys, "canopy_bed", "地區版本：")
+    assert {bed.split("（")[0]: "未查證" in bed for bed in beds} == {
+        "地區版本：拔步床": False, "地區版本：架子床": True, "地區版本：紅眠床": False,
+        "地區版本：Peranakan wedding bed": True,  # each with its own mark
+    }
+
+    [stand] = [row["id"] for row in stored("selection") if row["key"] == "regional:mirror_stand"]
+    assert main(["show", stand], root=built[1]) == 0
+    shown = capsys.readouterr().out
+    for part in ("梳妝時把鏡子立起來的座架", "日本有在帶抽屜的箱上加掛鏡架", "韓國多是掀起上蓋", "中國有背後做成屏風狀"):
+        assert part in shown
+
+
+def test_thatched_roof_shows_how_regions_differ(built, capsys):
+    [roof] = [row["id"] for row in stored("selection") if row["key"] == "design:thatched_roof"]
+    assert main(["show", roof], root=built[1]) == 0
+    [look] = [line for line in capsys.readouterr().out.splitlines() if line.startswith("中文視覺特徵：")]
+
+    assert "已查證" in look
+    for part in ("通常坡度陡", "英格蘭過去最常見的長麥稈屋頂", "東安格利亞傳統上也用蘆葦", "以芒草為主要材料", "連牆面也是植物材料"):
+        assert part in look
+    assert len(regional_outcomes("difference shown")) == 4 and len(regional_outcomes("difference left out")) == 2
+
+
+def test_generic_word_without_a_shared_look_is_listed(built):
+    without = REGIONAL_FORMS.keys() - verified_words(built, REGIONAL_FORMS).keys()
+
+    assert without == {row["generic"] for row in regional_outcomes("no shared look")}
+
+
+def test_at_most_20_words_are_added_for_regions():
+    assert len(words_added_for_regions()) <= 20  # generic words included
+
+
+def test_words_added_for_regions_stay_out_of_the_other_counts():
+    added = words_added_for_regions()
+
+    assert {"regional:screen_furniture", "regional:mirror_stand", "regional:medicine_chest"} < added
+    # The count of design words takes the keys "design:", that of verified words the two reviewed lists.
+    assert added <= {row["key"] for row in stored("design-words") if not row["key"].startswith("design:")}
+    assert not added & (priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl"))

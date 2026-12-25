@@ -18,9 +18,15 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000615", "field": "synonyms", "language": "zh", "by": "user", "remove": "沙發床"}
 {"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
+{"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータファッション"}
+{"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータ・ファッション"}
+{"id": "ek-001367", "field": "synonyms", "language": "ja", "by": "ai", "add": "ゴスロリ"}
+{"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "歌德蘿莉塔"}
+{"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "哥德蘿莉塔"}
 {"id": "ek-001533", "field": "names", "language": "en", "by": "ai", "value": "watercolour"}
 {"id": "ek-001533", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolor"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
@@ -44,11 +50,21 @@
 {"id": "ek-003118", "field": "synonyms", "language": "en", "by": "ai", "add": "anime-style coloring"}
 {"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-003894", "field": "synonyms", "language": "ja", "by": "ai", "add": "王子ロリ"}
+{"id": "ek-003894", "field": "synonyms", "language": "zh", "by": "ai", "add": "王子蘿莉塔"}
 {"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
+{"id": "ek-004851", "field": "synonyms", "language": "zh", "by": "user", "remove": "衣櫃"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
+{"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉文様"}
+{"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉模様"}
+{"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "asanoha"}
+{"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "hemp leaf pattern"}
+{"id": "ek-005112", "field": "names", "language": "ja", "by": "ai", "value": "甘ロリ"}
+{"id": "ek-005112", "field": "synonyms", "language": "ja", "by": "ai", "add": "アマーロリ"}
+{"id": "ek-005112", "field": "synonyms", "language": "zh", "by": "ai", "add": "甜美蘿莉塔"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
@@ -245,12 +261,16 @@
 {"id": "ek-007716", "field": "synonyms", "language": "zh", "by": "ai", "add": "保羅·塞尚"}
 {"id": "ek-007716", "field": "names", "language": "en", "by": "ai", "value": "Paul Cézanne"}
 {"id": "ek-007716", "field": "synonyms", "language": "en", "by": "ai", "add": "Paul Cezanne"}
+{"id": "ek-007833", "field": "synonyms", "language": "zh", "by": "ai", "add": "埃羅·沙里寧"}
 {"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
 {"id": "ek-007930", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治・赫瑞爾"}
 {"id": "ek-007930", "field": "synonyms", "language": "ja", "by": "ai", "add": "ジョージ・ハレル"}
 {"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
 {"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
 {"id": "ek-008008", "field": "synonyms", "language": "zh", "by": "ai", "add": "艾爾吉"}
+{"id": "ek-008100", "field": "names", "language": "zh", "by": "ai", "value": "伊利唐卡"}
+{"id": "ek-008100", "field": "synonyms", "language": "zh", "by": "ai", "add": "伊裡·特恩卡"}
+{"id": "ek-008100", "field": "synonyms", "language": "zh", "by": "ai", "add": "伊裏·特恩卡"}
 {"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
 {"id": "ek-008205", "field": "names", "language": "zh", "by": "ai", "value": "拉斯洛．莫侯利－納吉"}
 {"id": "ek-008205", "field": "synonyms", "language": "zh", "by": "ai", "add": "莫霍利-納吉·拉斯洛"}
@@ -260,6 +280,8 @@
 {"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
 {"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
 {"id": "ek-008241", "field": "synonyms", "language": "zh", "by": "ai", "add": "洛特・雷妮格"}
+{"id": "ek-008276", "field": "names", "language": "zh", "by": "ai", "value": "馬里奧·巴瓦"}
+{"id": "ek-008276", "field": "synonyms", "language": "zh", "by": "ai", "add": "馬裡奧·巴瓦"}
 {"id": "ek-008343", "field": "synonyms", "language": "zh", "by": "ai", "add": "阿爾豐斯·穆夏"}
 {"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
 {"id": "ek-008372", "field": "synonyms", "language": "zh", "by": "ai", "add": "諾曼・麥克拉倫"}

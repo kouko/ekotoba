@@ -4,11 +4,11 @@ All files are UTF-8. A `.jsonl` file holds one JSON object per line, each line
 ending in a newline; it may be empty. Paths are relative to the folder, with
 forward slashes.
 
-manifest.json     {"schema_version": 2, "files": {path: sha256 hex}}, covering
+manifest.json     {"schema_version": 3, "files": {path: sha256 hex}}, covering
                   every other file of the dataset. Version 1 is also read: it
                   has no records, "record_files" or "families"
 catalogue.json    {"domains": [domain], "description_files": [path],
-                  "record_files": {"styles": path, "terms": path, "authors": path},
+                  "record_files": {"styles": path, "terms": path, "creators": path},
                   "families": [{"id", "name": {"zh", "en"}}]}
     domain        {"id", "name": {"zh", "en"}, "categories": [category]}
     category      {"id", "name", "holds", "serves", "file",
@@ -33,7 +33,8 @@ descriptions/<source>.jsonl {"id", "language", **value}: a description kept
 records/<kind>.jsonl        one record per line, sorted by id
 excluded.jsonl    {"tag", "reason"}
 held.jsonl        {"tag"}: awaiting exclusion review
-retired.jsonl     {"id"}
+retired.jsonl     {"id", "merged_into"}: the id of the entry that replaced it, or
+                  null; version 1 has no "merged_into"
 
 An entry has these fields, all present:
     id, domain                    strings
@@ -51,11 +52,13 @@ A value is {"value", "source", "origin": "source" | "ai" | "manual",
 
 A record holds what was researched or judged about an entry, apart from the
 entry and joined to it by "id". An entry has at most one. Records of the kind
-"authors" belong to entries of the domain "visual-authors", the others to
+"creators" belong to entries of the domain "visual-creators", the others to
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
     visual_traits                 {"zh", "ja", "en"}: record value holding what is
-                                  visible, or null; one language at least
+                                  visible, or null. A style has one language at
+                                  least, and so has a creator except as said below.
+                                  A term may lack all texts: then it is unverified
     historical_background         {"zh", "ja", "en"}: record value holding why it
                                   looks that way: the materials, equipment, process,
                                   limits or circumstances behind the visible traits;
@@ -88,8 +91,26 @@ and in the kind "styles" only:
     techniques                    list of record values, each holding the id of an
                                   entry in the group "technique", never that of the
                                   record itself
-    authors                       list of record values, each holding the id of an
-                                  entry of "visual-authors"
+    creators                      list of record values, each holding the id of an
+                                  entry of "visual-creators"
+and in the kind "creators" only:
+    role                          list of record values, each holding an id of ROLES;
+                                  empty when nobody has judged it
+    created                       list of record values, each holding the id of a
+                                  technique or named piece that the creator
+                                  originated or designed, never that of a creator.
+                                  It may have one more field "credit_note": a text in
+                                  Chinese on who shares, limits or disputes the
+                                  credit. The other direction is not stored
+and in the kind "terms" only:
+    regional_form_of              list of record values, each holding the id of the
+                                  generic word that this one is the version of one
+                                  region of, such as thatched roof for Gassho-zukuri.
+                                  "verified_by" is never null here. The generic word
+                                  has a record of the kind "terms" too, and is itself
+                                  no regional form. The other direction is not stored
+The traits of a creator may be null in every language when "created" or "role" is
+not empty. Without traits and creations, one of MAKER_ROLES leaves it unverified.
 
 A record value is {"value", "source", "origin": as in a value,
 "verified_by": "ai" | "user" | null, "references": [reference],
@@ -112,9 +133,17 @@ from dataclasses import dataclass
 from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
-AUTHOR_DOMAIN = "visual-authors"
+CREATOR_DOMAIN = "visual-creators"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
+ROLES = {  # id -> its Chinese label
+    "artist": "藝術家", "architect": "建築師", "interior-designer": "室內設計師", "product-designer": "產品設計師",
+    "fashion-designer": "時尚設計師", "studio": "工作室", "group": "團體", "inventor": "發明者", "theorist": "理論家",
+    "publisher": "出版者", "producer": "製作者", "company": "公司",
+}
+MAKER_ROLES = {  # those whose holders make pictures or objects
+    "artist", "architect", "interior-designer", "product-designer", "fashion-designer", "studio", "group",
+}
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
 QUOTE_LIMIT = 300  # characters, also of a paraphrase
 REUSE_BANNED = "reuse not allowed"  # the reason of a missing quote that a paraphrase may stand in for
@@ -137,6 +166,7 @@ class Dataset:
     excluded: dict  # normalised tag -> reason
     held: set  # normalised tags
     retired: set  # ids
+    successors: dict  # retired id -> id of the entry it was merged into; one merged into none is absent
     records: dict  # entry id -> its record; an entry without one is absent
     families: dict  # family id -> its name, in catalogue order
     groups: dict  # id of each subcategory of a category "style" -> its group; empty when the dataset has none
@@ -151,6 +181,11 @@ def entry_groups(entry, groups):
     """Return the set of groups `entry` is in; `groups` is that of its Dataset."""
     places = [entry["subcategory"], *entry["secondary_categories"]]
     return {groups[place["value"]] for place in places if place["value"] in groups}
+
+
+def may_lack_traits(roles, created):
+    """Return whether a creator with these role ids and created entries needs no trait text to be verified."""
+    return bool(created) or (bool(roles) and MAKER_ROLES.isdisjoint(roles))
 
 
 def load(root, local_wiki=None):
@@ -180,7 +215,7 @@ def load(root, local_wiki=None):
         groups = _groups(catalogue)
         record_files, families = {}, {}
         if version > 1:
-            record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "authors")}
+            record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "creators")}
             record_texts = {kind: files[path] for kind, path in record_files.items()}
             families = {family["id"]: family["name"] for family in catalogue["families"]}
 
@@ -217,6 +252,8 @@ def load(root, local_wiki=None):
                 _check(record["id"] not in records, f"{record['id']} has two records")
                 _check_record(record, kind, entries, families, groups, sources)
                 records[record["id"]] = record
+            if kind == "terms":
+                _check_regional_forms(records)
 
     if local_wiki is not None and Path(local_wiki).exists():
         _join_local_wiki(Path(local_wiki), entries, sources)
@@ -226,8 +263,14 @@ def load(root, local_wiki=None):
     with _blaming("held.jsonl"):
         held = {normalise(row["tag"]) for row in _rows(files["held.jsonl"])}
     with _blaming("retired.jsonl"):
-        retired = {row["id"] for row in _rows(files["retired.jsonl"])}
-    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired, records, families, groups)
+        rows = _rows(files["retired.jsonl"])
+        retired = {row["id"] for row in rows}
+        successors = {row["id"]: row["merged_into"] for row in rows if version > 1 and row["merged_into"]}
+        for entry_id, successor in successors.items():
+            _check(successor in entries, f"{entry_id} was merged into {successor}, which is no entry")
+    return Dataset(
+        entries, domain_entries, catalogue, sources, excluded, held, retired, successors, records, families, groups
+    )
 
 
 @contextmanager
@@ -249,7 +292,7 @@ def _read_verified(root):
     with _blaming("manifest.json"):
         manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         version = manifest["schema_version"]
-        _check(version in (1, 2), "unsupported schema version")
+        _check(version in (1, 3), "unsupported schema version")
         checksums = dict(manifest["files"])
     texts = {}
     for path, checksum in checksums.items():
@@ -338,10 +381,13 @@ def _check_entry(entry, domain, category, category_ids, sources):
 
 def _check_record(record, kind, entries, families, groups, sources):
     record_id = record["id"]
-    is_author = entries[record_id]["domain"] == AUTHOR_DOMAIN
-    _check(is_author == (kind == "authors"), f"{record_id} does not belong in the {kind} records")
+    is_creator = entries[record_id]["domain"] == CREATOR_DOMAIN
+    _check(is_creator == (kind == "creators"), f"{record_id} does not belong in the {kind} records")
+    if is_creator:
+        _check_creations(record, entries, sources)
     traits = [record["visual_traits"][language] for language in LANGUAGES]
-    _check(any(traits), f"{record_id} has no trait text in any language")
+    is_exempt = kind == "terms" or (is_creator and (record["role"] or record["created"]))
+    _check(any(traits) or is_exempt, f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:
             _check_record_value(value, sources)
@@ -360,6 +406,11 @@ def _check_record(record, kind, entries, families, groups, sources):
     for item in record["source_quotes"]:
         _check_source_quote(item, record)
     _check_paraphrases(record)
+    if kind == "terms":
+        _check_content(record["regional_form_of"], list)
+        for link in record["regional_form_of"]:
+            _check_record_value(link, sources)
+            _check(link["verified_by"], f"{record_id} has an unverified link to the generic word {link['value']}")
     if kind != "styles":
         return
 
@@ -379,16 +430,39 @@ def _check_record(record, kind, entries, families, groups, sources):
         technique_id = technique["value"]
         _check(technique_id != record_id, f"{record_id} is its own technique")
         _check("technique" in entry_groups(entries[technique_id], groups), f"{technique_id} is no technique")
-    _check_content(record["authors"], list)
-    for author in record["authors"]:
-        _check_record_value(author, sources)
-        _check(entries[author["value"]]["domain"] == AUTHOR_DOMAIN, f"{author['value']} is no author entry")
+    _check_content(record["creators"], list)
+    for creator in record["creators"]:
+        _check_record_value(creator, sources)
+        _check(entries[creator["value"]]["domain"] == CREATOR_DOMAIN, f"{creator['value']} is no creator entry")
+
+
+def _check_creations(record, entries, sources):
+    """Check the roles of a creator and the links to what it created."""
+    for field in ("role", "created"):
+        _check_content(record[field], list)
+        for value in record[field]:
+            _check_record_value(value, sources)
+    for role in record["role"]:
+        _check(role["value"] in ROLES, f"{record['id']} has an unknown role {role['value']!r}")
+    for link in record["created"]:
+        _check(entries[link["value"]]["domain"] != CREATOR_DOMAIN, f"{link['value']} is a creator, not a creation")
+        if "credit_note" in link:
+            _check_content(link["credit_note"])
+
+
+def _check_regional_forms(records):
+    """Check that every generic word named in `records` has a record of the kind terms and no generic word of its own."""
+    for record in records.values():
+        for link in record.get("regional_form_of", []):
+            generic = records.get(link["value"], {})
+            _check("regional_form_of" in generic, f"{link['value']} has no record of the kind terms")
+            _check(not generic["regional_form_of"], f"{link['value']} is itself a regional form")
 
 
 def _check_source_quote(item, record):
     field, url, quote, reason = item["field"], item["url"], item["quote"], item["reason"]
     _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
-    values = (record.get(field) or {}).values()  # a term or author has no conditions
+    values = (record.get(field) or {}).values()  # a term or creator has no conditions
     cited = {page["url"] for value in values if value for page in value["references"]}
     _check(url in cited, f"{record['id']} has a quote from {url}, which its {field} does not cite")
     _check_content(item["language"])

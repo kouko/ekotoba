@@ -100,6 +100,13 @@ def test_priority_and_conversion(out):
     }
 
 
+def test_text_known_to_be_traditional_stays_as_its_source_gives_it(inputs, out):
+    text = claim("glare", "descriptions", "遠征用的家具。", "amenorira", "zh", traditional=True)
+    build(inputs, CLAIMS + [text], out)
+
+    assert load(out).entries["ek-000007"]["descriptions"]["zh"] == value("遠征用的家具。", "amenorira")
+
+
 def test_stored_phrase_replaces_a_wrong_conversion(inputs, out):
     rows = [
         {"source": "粉发", "traditional": "粉髮"},
@@ -229,6 +236,10 @@ def test_failed_check_keeps_old_dataset(inputs, out):
          [claim("smile", "names", "smile", "tagcomplete", "en")], "smile"),
         ("selection.jsonl", {"id": "ek-000001", "key": "smile", "status": "retired"}, [], "ek-000001"),
         ("selection.jsonl", {"id": "ek-000009", "key": "Jitome", "status": "selected"}, [], "jitome"),
+        ("selection.jsonl", {"id": "ek-000009", "key": "x", "status": "retired", "merged_into": "ek-000003"}, [],
+         "ek-000009 .*ek-000003"),
+        ("selection.jsonl", {"id": "ek-000009", "key": "x", "status": "retired", "merged_into": "ek-000099"}, [],
+         "ek-000009 .*ek-000099"),
         ("decisions.jsonl", {"key": "wet_on_wet"},
          [claim("wet-on-wet", "anime_tag", "jitome", "tagcomplete")], "jitome"),
         ("decisions.jsonl", {"key": "smile"},
@@ -240,7 +251,8 @@ def test_failed_check_keeps_old_dataset(inputs, out):
         ("decisions.jsonl", {"key": "smile"},
          [claim("wet-on-wet", "anime_tag", "wet_clothes", "tagcomplete")], "wet_clothes"),
     ],
-    ids=["no-category", "duplicate-id", "duplicate-key", "tag-in-two-entries", "unknown-source", "alias-not-excluded",
+    ids=["no-category", "duplicate-id", "duplicate-key", "successor-that-is-retired-rejected",
+         "successor-missing", "tag-in-two-entries", "unknown-source", "alias-not-excluded",
          "selected-key-excluded", "selected-key-held", "selected-tag-held"],
 )
 def test_contradictory_input_is_named(inputs, out, file, row, claims, named):
