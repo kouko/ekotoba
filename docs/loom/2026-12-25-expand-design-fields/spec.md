@@ -1,5 +1,6 @@
 # Design vocabulary and creators — spec
 intent: 2026-12-25-expand-design-fields@a043052
+confirmed-behavior: 2026-12-25 @59828af
 pre-build-review: required — the domain id, record fields and JSON output that image-prompt and later skills read are renamed and extended, a public contract
 
 Terms: a **design word** is a word of the new main category `design`. A **design
