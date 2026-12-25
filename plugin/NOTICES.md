@@ -261,10 +261,15 @@ Changed: a few names were selected and reworded. Its images and annotations are 
 - Retrieved: 2026-12-25
 - Licence: CC0-1.0
 
-Used for names of design words. Each has the address of its AAT record. This dataset uses
+Used for names of design words, and for their descriptions in
+`data/descriptions/getty-aat.jsonl`, which are the English and Chinese scope notes of the
+AAT. Each has the address of its AAT record. This dataset uses
 data of the J. Paul Getty Trust, which makes the Getty vocabularies available under CC0 1.0
 (https://data.getty.edu/vocabularies/docs):
 https://creativecommons.org/publicdomain/zero/1.0/
+
+Changed: Chinese scope notes had their characters converted to the Traditional forms of this
+dataset, and a scope note that held its whole text twice is given once.
 
 ## jta-glossary
 

@@ -63,7 +63,8 @@
       "url": "https://www.getty.edu/research/tools/vocabularies/aat/",
       "licence": "CC0-1.0",
       "retrieved": "2026-12-25",
-      "derived_from": []
+      "derived_from": [],
+      "separate_descriptions": true
     },
     "jta-glossary": {
       "name": "観光庁 地域観光資源の多言語解説 用語集",
@@ -122,9 +123,9 @@
       "comfyui-stylebook", "wikidata", "tagcomplete", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
       "wangjue520", "web-page", "ekotoba"
     ],
-    "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
+    "descriptions.zh": ["amenorira", "wangjue520", "wikipedia", "getty-aat"],
     "descriptions.ja": ["wikipedia"],
-    "descriptions.en": ["wikipedia"],
+    "descriptions.en": ["wikipedia", "getty-aat"],
     "anime_tag": ["tagcomplete"],
     "tag_aliases": ["tagcomplete"],
     "usage_count": ["tagcomplete"]

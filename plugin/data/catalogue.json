@@ -1,6 +1,7 @@
 {
   "description_files": [
     "descriptions/amenorira.jsonl",
+    "descriptions/getty-aat.jsonl",
     "descriptions/wikipedia.jsonl"
   ],
   "domains": [

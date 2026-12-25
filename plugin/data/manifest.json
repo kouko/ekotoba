@@ -1,7 +1,8 @@
 {
   "files": {
-    "catalogue.json": "a8519826f0c3a9214290e678dc8b538f6a89e0a2f3428585b6f500ffec951c29",
+    "catalogue.json": "248978c7b84decf1e27572e74d60ae74c42c5b418090d636ff591d76670a20c8",
     "descriptions/amenorira.jsonl": "ea62832a3f4323b5d1511afc99e62eb63c93c733a1dabe2376c4d8f3ff177f6b",
+    "descriptions/getty-aat.jsonl": "e111ae712cd924959bf9450df8ab9f8b8596dfbe6fa9fe3d3ed8ee5e2b6514ce",
     "descriptions/wikipedia.jsonl": "6ba8238e7d8fc739c180327bfc269727f8d71d9ef99462e096ccb86a371b434c",
     "excluded.jsonl": "4253447a2a5686fd187cd6b93df95bb91500ea23b560ee1932c178b83f348303",
     "held.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

@@ -28,7 +28,10 @@ It needs no mapping either:
 
 design-words.jsonl    {"key", "names": {language: name}, "synonyms": {language:
                   [name]}}, or {"key", "left_out": reason} for a word that gives
-                  no claim: no reliable source uses it, or an entry has it
+                  no claim: no reliable source uses it, or an entry has it.
+                  A word with a name can have "descriptions": {language: text},
+                  each text with the members of a name. It is only there if the
+                  record of the source is about the same thing as the word
     name          {"value", "source": source id} and, if known, "url": the page
                   or item that uses the name. The source "web-page" stands for
                   any page without a source of its own, so there "url" is
@@ -409,6 +412,7 @@ def _read_design_words(rows):
         names += [("synonyms", language, name) for language, listed in others for name in listed]
         if bool(names) == bool(row.get("left_out")):
             raise SourceError(f"{row['key']} needs either a name or the reason why it is left out")
+        names += [("descriptions", language, text) for language, text in row.get("descriptions", {}).items()]
         for field, language, name in names:
             source, url = name["source"], name.get("url")
             if source == PAGE_SOURCE and not url:

@@ -73,6 +73,9 @@ def inputs(tmp_path, cache):
                 "en": {"value": "round table", "source": "ekotoba"},
             },
             "synonyms": {"ja": [{"value": "円卓", "source": "web-page", "url": "https://example.org/table"}]},
+            "descriptions": {
+                "en": {"value": "Tables that are round.", "source": "getty-aat", "url": "https://vocab.getty.edu/aat/1"},
+            },
         },
         {"key": "design:invented_table", "left_out": "no source uses it"},
     )
@@ -190,7 +193,13 @@ READ = {
         ("style:cat_ears", "names", "en", "Cat Ears", {}),
         ("author:ren_sample", "names", "en", "Ren Sample", {}),
     ],
-    "getty-aat": [("design:round_table", "names", "zh", "圆桌", {"article_url": "https://vocab.getty.edu/aat/1"})],
+    "getty-aat": [
+        ("design:round_table", "names", "zh", "圆桌", {"article_url": "https://vocab.getty.edu/aat/1"}),
+        (
+            "design:round_table", "descriptions", "en", "Tables that are round.",
+            {"article_url": "https://vocab.getty.edu/aat/1"},
+        ),
+    ],
     "web-page": [("design:round_table", "synonyms", "ja", "円卓", {"article_url": "https://example.org/table"})],
     "ekotoba": [("design:round_table", "names", "en", "round table", {"origin": "ai"})],
 }

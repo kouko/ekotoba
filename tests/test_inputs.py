@@ -415,6 +415,20 @@ def test_at_least_1150_design_words_have_a_name_with_its_source(built):
     assert [name["value"] for name in names if name["source"] == "web-page" and not name.get("article_url")] == []
 
 
+def test_only_new_words_that_match_an_aat_record_show_its_scope_note(built):
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    entries = load(built[1]).entries
+    noted = {
+        entry_id for entry_id, entry in entries.items()
+        if any(text and text["source"] == "getty-aat" for text in entry["descriptions"].values())
+    }
+
+    adobe = entries[ids["design:adobe"]]["descriptions"]["en"]
+    assert adobe["value"].startswith("Handmade, sun-dried") and adobe["article_url"] == "https://vocab.getty.edu/aat/300081138"
+    assert len(noted) >= 500 and min(noted) > LAST_ID_BEFORE_DESIGN
+    assert ids["design:chirimen"] not in noted  # its name is from the record of a broader thing
+
+
 def test_unsourced_design_word_is_left_out_with_a_reason():
     left_out = {row["key"]: row["left_out"] for row in stored("design-words") if "left_out" in row}
 
