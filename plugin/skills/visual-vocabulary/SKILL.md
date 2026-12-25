@@ -118,8 +118,9 @@ the user could describe the picture instead.
 
 **A list**, such as the styles of a family, the words of a design place or the creators
 with a role: do not cut it off, unless the user asks for a number. Say how many entries
-are verified. A list of names only gives sources when the user asks; one that also tells
-traits always gives them.
+are verified. With one line or less for each entry, offer the sources instead of giving
+them. Give them when you describe about five entries or fewer, or tell more than one line
+of an entry.
 
 **An answer that explains a word or creator, or finds the word for a description:** always
 give the sources. For a description, name up to 10 entries, best first. Run `show` for
