@@ -10315,6 +10315,7 @@
 {"id": "ek-009697", "field": "synonyms", "language": "zh", "hash": "09960284da625c7e532acbb88a5bcf8a1fe3c1303541df4ef36e73bee7b54ea5", "confirmed_by": "ai"}
 {"id": "ek-009707", "field": "category", "language": null, "hash": "24fc858244a414f1bb49f4e1e19a56c3b3951358aaffaf125ef5d2df874e7849", "confirmed_by": "ai"}
 {"id": "ek-009707", "field": "names", "language": "en", "hash": "a0fcd1183e9b95e3626c1e48fb303615aadd185f3037eb497b2ff033df159967", "confirmed_by": "ai"}
+{"id": "ek-009707", "field": "names", "language": "zh", "hash": "e408657a9aead941bd19b50b8893813c18ac7260f014a894dcd6445be1a5eb7b", "confirmed_by": "ai"}
 {"id": "ek-009707", "field": "subcategory", "language": null, "hash": "3295b31d0b45b4c41c9a7db35e38e6ac24e3135b850c61ea8b552a72d7e37a99", "confirmed_by": "ai"}
 {"id": "ek-009708", "field": "category", "language": null, "hash": "24fc858244a414f1bb49f4e1e19a56c3b3951358aaffaf125ef5d2df874e7849", "confirmed_by": "ai"}
 {"id": "ek-009708", "field": "names", "language": "en", "hash": "56205f749f0ee0283d4ebe97526c799770457e0f4f3fa6097f2ecdc1480bb65a", "confirmed_by": "ai"}
