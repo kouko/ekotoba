@@ -85,7 +85,8 @@ and the usual techniques, each with its mark. A design word has only the first t
 **A word with regional forms**, such as a thatched roof. When `show` lists 地區版本, give
 the shared look, the regional differences that the texts name, then each form with its
 own mark. When it shows 通用詞, name that generic word too. If the user asks about
-regional forms and neither is listed, say that the dataset records none.
+regional forms and neither is listed, say that the dataset records none. You may compare
+the forms of two regions from their own texts, if you say that the comparison is yours.
 
 **A creator.** Search with `--domain visual-creators`. A general search that finds only
 creators says how many; that is not an empty result. The number counts matches, and a
@@ -98,6 +99,11 @@ its visible effect, and a 歸屬說明 whenever there is one.
 domain with `--all`. The mark in the list is not that of the role: take the mark of the
 role itself from `show`, or for many creators from the pattern for roles in the
 reference. List them like styles, by that mark, and tell an unverified role as unverified.
+If the dataset does not have the role, such as 家具設計師, say so, then offer the nearest
+role that it has.
+
+**Who invented or designed something.** Open that thing with `show` and read 發明者 or
+設計者. Name a maker without a Chinese name by the Japanese or English one.
 
 **The user asks for the original sentences.** Give each 來源原句 exactly. Name the
 sources that have only a paraphrase briefly, marked 來源改寫（非原文）. A source in `show`
@@ -112,7 +118,8 @@ the user could describe the picture instead.
 
 **A list**, such as the styles of a family, the words of a design place or the creators
 with a role: do not cut it off, unless the user asks for a number. Say how many entries
-are verified. Give sources only when the user asks.
+are verified. A list of names only gives sources when the user asks; one that also tells
+traits always gives them.
 
 **An answer that explains a word or creator, or finds the word for a description:** always
 give the sources. For a description, name up to 10 entries, best first. Run `show` for
