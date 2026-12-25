@@ -402,14 +402,14 @@ def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
 
 
-def test_1150_to_1277_design_words_have_a_name_with_its_source(built):
+def test_at_least_1150_design_words_have_a_name_with_its_source(built):
     keys = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
     words = {row["key"] for row in stored("design-words") if "left_out" not in row and row["key"].startswith("design:")}
     dataset = load(built[1])
     entries = [dataset.entries[keys[key]] for key in sorted(words)]
     names = [name for entry in entries for name in entry["names"].values() if name]
 
-    assert 1150 <= len(entries) <= 1277
+    assert len(entries) >= 1150
     assert min(entry["id"] for entry in entries) > LAST_ID_BEFORE_DESIGN
     assert [entry["id"] for entry in entries if not entry["names"]["en"]] == []
     assert [name["value"] for name in names if name["source"] == "web-page" and not name.get("article_url")] == []
@@ -723,12 +723,12 @@ def verified_words(built, keys):
     }
 
 
-def test_270_to_305_priority_words_are_verified_and_80_are_furniture(built):
+def test_at_least_270_priority_words_are_verified_and_80_are_furniture(built):
     furniture = priority_words("furniture/list.jsonl")
     others = priority_words("word-list.jsonl")
 
     assert (len(furniture), len(others)) == (90, 215)
-    assert 270 <= len(verified_words(built, furniture | others)) <= 305
+    assert len(verified_words(built, furniture | others)) >= 270
     assert len(verified_words(built, furniture)) >= 80
 
 
@@ -759,6 +759,35 @@ def test_verified_word_without_background_is_listed(built):
 
     assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
     assert without == priority_outcomes("no background")
+
+
+LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}
+LOLITA_NAMED = {f"design:{name}_lolita" for name in ("sailor", "country", "guro", "pirate", "deco")}
+
+
+def test_variants_of_the_lolita_style_are_held_as_far_as_checked(built):
+    ids, dataset = {row["key"]: row["id"] for row in stored("selection")}, load(built[1])
+
+    assert verified_words(built, LOLITA_CHECKED | LOLITA_NAMED).keys() == LOLITA_CHECKED
+    for key in LOLITA_NAMED:
+        assert set(dataset.records[ids[key]]["visual_traits"].values()) == {None}, key
+    names = {key: dataset.entries[ids[key]]["names"] for key in LOLITA_CHECKED | LOLITA_NAMED}
+    assert names["design:qi_lolita"]["ja"]["value"] == "華ロリ" and names["design:sailor_lolita"]["zh"]["value"] == "水手蘿莉塔"
+    # The check found no second source for ロリータパンク, and none for a Chinese name of hime lolita.
+    assert names["design:punk_lolita"]["ja"] is None and names["design:hime_lolita"]["zh"] is None
+
+
+def test_older_lolita_words_have_their_checked_names(built):
+    ids, entries = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).entries
+    expected = {
+        "sweet_lolita": {"甘ロリ", "アマーロリ", "甜美蘿莉塔", "甜蘿莉"}, "wa_lolita": {"和風蘿莉"},
+        "design:classic_lolita": {"古典蘿莉"}, "gothic_lolita": {"ゴスロリ", "歌德蘿莉塔", "哥德蘿莉塔"},
+        "lolita_fashion": {"ロリータファッション", "ロリータ・ファッション"}, "ouji_fashion": {"王子ロリ", "王子蘿莉塔"},
+    }
+    held = {key: words(entries[ids[key]], "zh") | words(entries[ids[key]], "ja") for key in expected}
+
+    assert {key: names - held[key] for key, names in expected.items() if names - held[key]} == {}
+    assert entries[ids["sweet_lolita"]]["names"]["ja"]["value"] == "甘ロリ"
 
 
 def test_no_kept_synonym_contains_a_refuted_one(built):

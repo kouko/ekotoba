@@ -22,6 +22,11 @@
 {"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
+{"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータファッション"}
+{"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータ・ファッション"}
+{"id": "ek-001367", "field": "synonyms", "language": "ja", "by": "ai", "add": "ゴスロリ"}
+{"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "歌德蘿莉塔"}
+{"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "哥德蘿莉塔"}
 {"id": "ek-001533", "field": "names", "language": "en", "by": "ai", "value": "watercolour"}
 {"id": "ek-001533", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolor"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
@@ -45,6 +50,8 @@
 {"id": "ek-003118", "field": "synonyms", "language": "en", "by": "ai", "add": "anime-style coloring"}
 {"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-003894", "field": "synonyms", "language": "ja", "by": "ai", "add": "王子ロリ"}
+{"id": "ek-003894", "field": "synonyms", "language": "zh", "by": "ai", "add": "王子蘿莉塔"}
 {"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
@@ -55,6 +62,9 @@
 {"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉模様"}
 {"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "asanoha"}
 {"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "hemp leaf pattern"}
+{"id": "ek-005112", "field": "names", "language": "ja", "by": "ai", "value": "甘ロリ"}
+{"id": "ek-005112", "field": "synonyms", "language": "ja", "by": "ai", "add": "アマーロリ"}
+{"id": "ek-005112", "field": "synonyms", "language": "zh", "by": "ai", "add": "甜美蘿莉塔"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}

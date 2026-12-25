@@ -47,7 +47,9 @@ MOVED = {  # key of the entry that a name left -> the name, its Simplified form,
     "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
     "couch": ("沙發床", "沙发床", "design:sofa_bed"),
 }
-# Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25).
+# Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25). The names in
+# DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
+DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
     "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
@@ -133,28 +135,37 @@ def test_exclusion_list_holds_name_and_reason_only():
     assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
 
 
-def wording_that_sexualises_minors():
+def finder_of_wording_that_sexualises_minors():
+    """Return a function that tells whether a text holds such wording outside the names in DRESS_STYLES."""
     tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
-    return re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    return lambda text: bool(forbidden.search(re.sub(DRESS_STYLES, " ", normalise(text))))
 
 
 def test_only_names_of_the_dress_style_pass_the_safeguard():
-    forbidden = wording_that_sexualises_minors()
-    refused = ("蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス")
-    dress = ("蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ")
+    is_forbidden = finder_of_wording_that_sexualises_minors()
+    refused = (
+        "蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス",
+        "姫ロリコン", "面白ロリ", "白ロリ少女", "甜蘿莉控", "古典萝莉控", "黒ロリとロリ",
+    )
+    dress = (
+        "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
+        "デコロリ", "華ロリ", "中華ロリータ", "姫ロリ", "王子ロリ", "古典蘿莉", "甜蘿莉", "和風蘿莉", "哥德蘿莉", "古典萝莉", "甜萝莉",
+        "和风萝莉", "哥德萝莉", "黒を基調にする黒ロリと対になる",
+    )
 
-    assert [text for text in refused if not forbidden.search(normalise(text))] == []
-    assert [text for text in dress if forbidden.search(normalise(text))] == []
+    assert [text for text in refused if not is_forbidden(text)] == []
+    assert [text for text in dress if is_forbidden(text)] == []
 
 
 def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
-    forbidden = wording_that_sexualises_minors()
+    is_forbidden = finder_of_wording_that_sexualises_minors()
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
 
     found = [
         entry_id
         for entry_id, record in dataset.records.items()
-        if forbidden.search(normalise(json.dumps(record, ensure_ascii=False)))
+        if is_forbidden(json.dumps(record, ensure_ascii=False))
     ]
     named = [
         entry_id

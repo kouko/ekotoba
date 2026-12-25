@@ -3555,6 +3555,7 @@
 {"id": "ek-009767", "key": "design:cassone", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009768", "key": "design:cast_iron", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009769", "key": "design:casting_texture", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010968", "key": "design:casual_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009770", "key": "design:catalan_modernisme", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009771", "key": "design:cathedral", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009772", "key": "design:cedar_wood", "status": "selected", "reason": null, "core": false}
@@ -3631,6 +3632,7 @@
 {"id": "ek-009843", "key": "design:cottage", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009844", "key": "design:cottagecore", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009845", "key": "design:cotton_cloth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010969", "key": "design:country_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009846", "key": "design:courtroom", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009847", "key": "design:courtyard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009848", "key": "design:cove_lighting", "status": "selected", "reason": null, "core": false}
@@ -3665,6 +3667,7 @@
 {"id": "ek-009877", "key": "design:dark_academia", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009878", "key": "design:dc_brand_boom", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009879", "key": "design:deckchair", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010970", "key": "design:deco_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009880", "key": "design:deconstruction_fashion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009881", "key": "design:deconstructivist_architecture", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009882", "key": "design:decora", "status": "selected", "reason": null, "core": false}
@@ -3839,6 +3842,7 @@
 {"id": "ek-010050", "key": "design:greenhouse", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010051", "key": "design:grunge_fashion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010052", "key": "design:guochao", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010971", "key": "design:guro_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010053", "key": "design:gustavian_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010054", "key": "design:gwe", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010055", "key": "design:gyeongdae", "status": "selected", "reason": null, "core": false}
@@ -3873,6 +3877,7 @@
 {"id": "ek-010084", "key": "design:high_waist", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010085", "key": "design:highboy", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010086", "key": "design:hill_house_chair", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010972", "key": "design:hime_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010087", "key": "design:hindu_temple", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010088", "key": "design:hinoki", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010089", "key": "design:hip_hop_fashion", "status": "selected", "reason": null, "core": false}
@@ -3976,6 +3981,7 @@
 {"id": "ek-010187", "key": "design:koshi_lattice", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010188", "key": "design:kumiko", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010189", "key": "design:kura_storehouse", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010973", "key": "design:kuro_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010190", "key": "design:kurume_kasuri", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010191", "key": "design:kyodai", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010192", "key": "design:kyokuroku", "status": "selected", "reason": null, "core": false}
@@ -4050,6 +4056,7 @@
 {"id": "ek-010261", "key": "design:michodai", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010262", "key": "design:mid_century_modern", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010263", "key": "design:mihrab", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010974", "key": "design:military_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010264", "key": "design:military_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010265", "key": "design:minaret", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010266", "key": "design:minbar", "status": "selected", "reason": null, "core": false}
@@ -4199,6 +4206,7 @@
 {"id": "ek-010408", "key": "design:pin_up_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010409", "key": "design:pina_cloth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010410", "key": "design:pine_wood", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010975", "key": "design:pirate_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010411", "key": "design:planters_chair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010412", "key": "design:plaster", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010413", "key": "design:plastic_stacking_stool", "status": "selected", "reason": null, "core": false}
@@ -4223,9 +4231,11 @@
 {"id": "ek-010432", "key": "design:proust_armchair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010433", "key": "design:public_bathhouse", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010434", "key": "design:pueblo_revival", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010976", "key": "design:punk_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010435", "key": "design:pvc_vinyl", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010436", "key": "design:pyramid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010437", "key": "design:pyramidal", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010977", "key": "design:qi_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010438", "key": "design:qiangjin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010439", "key": "design:qianlong_antler_chair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010440", "key": "design:qin_table", "status": "selected", "reason": null, "core": false}
@@ -4290,6 +4300,7 @@
 {"id": "ek-010499", "key": "design:saddle_stitching", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010811", "key": "design:saekdong_stripes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010500", "key": "design:safari_style", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010978", "key": "design:sailor_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010501", "key": "design:salon_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010502", "key": "design:salt_glaze", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010503", "key": "design:sandalwood", "status": "selected", "reason": null, "core": false}
@@ -4340,6 +4351,7 @@
 {"id": "ek-010548", "key": "design:shino_glaze", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010549", "key": "design:shippo_pattern", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010550", "key": "design:ships_chest", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010979", "key": "design:shiro_lolita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010551", "key": "design:shochikubai_motif", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010552", "key": "design:shoe_cabinet", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010553", "key": "design:shoin_zukuri", "status": "selected", "reason": null, "core": false}

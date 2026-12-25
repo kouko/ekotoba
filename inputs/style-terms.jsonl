@@ -1628,6 +1628,7 @@
 {"key": "design:cassone"}
 {"key": "design:cast_iron"}
 {"key": "design:casting_texture"}
+{"key": "design:casual_lolita"}
 {"key": "design:catalan_modernisme"}
 {"key": "design:cathedral"}
 {"key": "design:cedar_wood"}
@@ -1704,6 +1705,7 @@
 {"key": "design:cottage"}
 {"key": "design:cottagecore"}
 {"key": "design:cotton_cloth"}
+{"key": "design:country_lolita"}
 {"key": "design:courtroom"}
 {"key": "design:courtyard"}
 {"key": "design:cove_lighting"}
@@ -1738,6 +1740,7 @@
 {"key": "design:dark_academia"}
 {"key": "design:dc_brand_boom"}
 {"key": "design:deckchair"}
+{"key": "design:deco_lolita"}
 {"key": "design:deconstruction_fashion"}
 {"key": "design:deconstructivist_architecture"}
 {"key": "design:decora"}
@@ -1912,6 +1915,7 @@
 {"key": "design:greenhouse"}
 {"key": "design:grunge_fashion"}
 {"key": "design:guochao"}
+{"key": "design:guro_lolita"}
 {"key": "design:gustavian_style"}
 {"key": "design:gwe"}
 {"key": "design:gyeongdae"}
@@ -1946,6 +1950,7 @@
 {"key": "design:high_waist"}
 {"key": "design:highboy"}
 {"key": "design:hill_house_chair"}
+{"key": "design:hime_lolita"}
 {"key": "design:hindu_temple"}
 {"key": "design:hinoki"}
 {"key": "design:hip_hop_fashion"}
@@ -2049,6 +2054,7 @@
 {"key": "design:koshi_lattice"}
 {"key": "design:kumiko"}
 {"key": "design:kura_storehouse"}
+{"key": "design:kuro_lolita"}
 {"key": "design:kurume_kasuri"}
 {"key": "design:kyodai"}
 {"key": "design:kyokuroku"}
@@ -2123,6 +2129,7 @@
 {"key": "design:michodai"}
 {"key": "design:mid_century_modern"}
 {"key": "design:mihrab"}
+{"key": "design:military_lolita"}
 {"key": "design:military_style"}
 {"key": "design:minaret"}
 {"key": "design:minbar"}
@@ -2272,6 +2279,7 @@
 {"key": "design:pin_up_style"}
 {"key": "design:pina_cloth"}
 {"key": "design:pine_wood"}
+{"key": "design:pirate_lolita"}
 {"key": "design:planters_chair"}
 {"key": "design:plaster"}
 {"key": "design:plastic_stacking_stool"}
@@ -2296,9 +2304,11 @@
 {"key": "design:proust_armchair"}
 {"key": "design:public_bathhouse"}
 {"key": "design:pueblo_revival"}
+{"key": "design:punk_lolita"}
 {"key": "design:pvc_vinyl"}
 {"key": "design:pyramid"}
 {"key": "design:pyramidal"}
+{"key": "design:qi_lolita"}
 {"key": "design:qiangjin"}
 {"key": "design:qianlong_antler_chair"}
 {"key": "design:qin_table"}
@@ -2363,6 +2373,7 @@
 {"key": "design:saddle_stitching"}
 {"key": "design:saekdong_stripes"}
 {"key": "design:safari_style"}
+{"key": "design:sailor_lolita"}
 {"key": "design:salon_style"}
 {"key": "design:salt_glaze"}
 {"key": "design:sandalwood"}
@@ -2413,6 +2424,7 @@
 {"key": "design:shino_glaze"}
 {"key": "design:shippo_pattern"}
 {"key": "design:ships_chest"}
+{"key": "design:shiro_lolita"}
 {"key": "design:shochikubai_motif"}
 {"key": "design:shoe_cabinet"}
 {"key": "design:shoin_zukuri"}

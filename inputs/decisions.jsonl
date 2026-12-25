@@ -3449,6 +3449,7 @@
 {"key": "design:cassone", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "web-page"]}
 {"key": "design:cast_iron", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
 {"key": "design:casting_texture", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "naer-terms", "web-page"]}
+{"key": "design:casual_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:catalan_modernisme", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:cathedral", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:cedar_wood", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
@@ -3525,6 +3526,7 @@
 {"key": "design:cottage", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:cottagecore", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": ["design/interior-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:cotton_cloth", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
+{"key": "design:country_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:courtroom", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "tagdb-updater", "wangjue520"]}
 {"key": "design:courtyard", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:cove_lighting", "domain": "visual-basics", "category": "objects", "subcategory": "objects/household", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
@@ -3559,6 +3561,7 @@
 {"key": "design:dark_academia", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": ["design/interior-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:dc_brand_boom", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:deckchair", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "design:deco_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:deconstruction_fashion", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:deconstructivist_architecture", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:decora", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -3733,6 +3736,7 @@
 {"key": "design:greenhouse", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:grunge_fashion", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:guochao", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
+{"key": "design:guro_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:gustavian_style", "domain": "visual-basics", "category": "design", "subcategory": "design/interior-style", "secondary_categories": ["design/product-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:gwe", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba"]}
 {"key": "design:gyeongdae", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba"]}
@@ -3767,6 +3771,7 @@
 {"key": "design:high_waist", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["fashionpedia", "wikidata"]}
 {"key": "design:highboy", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "web-page"]}
 {"key": "design:hill_house_chair", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "design:hime_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:hindu_temple", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:hinoki", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
 {"key": "design:hip_hop_fashion", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
@@ -3870,6 +3875,7 @@
 {"key": "design:koshi_lattice", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["jta-glossary"]}
 {"key": "design:kumiko", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:kura_storehouse", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
+{"key": "design:kuro_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:kurume_kasuri", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:kyodai", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:kyokuroku", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
@@ -3944,6 +3950,7 @@
 {"key": "design:michodai", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:mid_century_modern", "domain": "visual-basics", "category": "design", "subcategory": "design/interior-style", "secondary_categories": ["design/architecture-style", "design/product-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:mihrab", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "naer-terms"]}
+{"key": "design:military_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:military_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:minaret", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:minbar", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
@@ -4093,6 +4100,7 @@
 {"key": "design:pin_up_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:pina_cloth", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:pine_wood", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
+{"key": "design:pirate_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:planters_chair", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:plaster", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "naer-terms"]}
 {"key": "design:plastic_stacking_stool", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
@@ -4117,9 +4125,11 @@
 {"key": "design:proust_armchair", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:public_bathhouse", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
 {"key": "design:pueblo_revival", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": ["design/interior-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
+{"key": "design:punk_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:pvc_vinyl", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:pyramid", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:pyramidal", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
+{"key": "design:qi_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:qiangjin", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:qianlong_antler_chair", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:qin_table", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
@@ -4184,6 +4194,7 @@
 {"key": "design:saddle_stitching", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "naer-terms", "web-page"]}
 {"key": "design:saekdong_stripes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:safari_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
+{"key": "design:sailor_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:salon_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:salt_glaze", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:sandalwood", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
@@ -4234,6 +4245,7 @@
 {"key": "design:shino_glaze", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["naer-terms"]}
 {"key": "design:shippo_pattern", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:ships_chest", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
+{"key": "design:shiro_lolita", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:shochikubai_motif", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:shoe_cabinet", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:shoin_zukuri", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": ["design/interior-style"], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
