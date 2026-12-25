@@ -24,6 +24,13 @@ the merge verifies it against W1-01's rebuild.
 - Test: A4 positive: guide-has-no-exclude-step; negative: guide-names-only-existing-categories. A5 positive: no-doc-states-the-exclusion; negative: adult-words-sentences-remain. A6 positive: both-image-prompt-clauses-gone; negative: other-acceptance-lines-intact.
 - Risk: SPEC REQ-4/5/6. The guide's exclude row and check-rule paragraph, and SKILL.md's training-bra example, dangle with the removals (REQ-4/5); the minor note re-anchors inline. test_guide_names_only_existing_categories preserved; the README count is W1-01's rebuilt count.
 
+### Wave 3 — the text-level drop retires
+
+**W3-01 Retire the text-level minor drop**  after: W1-01, W2-01  acceptance: 10
+- Files: pipeline/build.py, inputs/dropped-claims.jsonl, inputs/judging-guide.md, tests/test_real_dataset.py, plugin/data/
+- Test: A10 positive: dropped-minor-text-is-present-after-rebuild; negative: wrong-reason-drops-still-applied.
+- Risk: SPEC REQ-10 (supersedes the minor re-anchor below). build.py:411 validates reason against DROP_REASONS, so the 18 rows leave with the enum. The :98-99 comment goes stale. The implementer decides which of test_real_dataset.py's :195 assertions survive.
+
 ## Simplicity check
 - Name only the two test files whose cases narrow instead of enumerating five — taken
 - One reason for Risks#2 instead of two — taken

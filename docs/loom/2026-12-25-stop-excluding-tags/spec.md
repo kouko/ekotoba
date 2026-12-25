@@ -1,6 +1,6 @@
 # Stop excluding tags — spec
 intent: 2026-12-25-stop-excluding-tags@194eadc
-confirmed-behavior: 2026-12-25 @3a3721a
+confirmed-behavior: 2026-12-26 @0ee1be9
 pre-build-review: not-required — content, rule and doc changes on an existing dataset; no new or renamed contract, no data leaves the machine, and every requirement is already concrete in the confirmed intent
 
 ## Requirements
@@ -32,7 +32,12 @@ REQ-8 — Harmless words keep their results
 REQ-9 — Placement and names come from the existing criteria and sources
   WHEN the 17 tags are collected, their category, subcategory, names and translations shall follow the existing inclusion criteria and source data, and a field with no source content shall stay empty while the English name remains searchable → Acceptance #9
 
+REQ-10 — The build no longer removes text for sexualising minors
+  WHEN the dataset is rebuilt, the build shall drop no text on the ground that it sexualises minors, and text dropped under that ground before this change shall be present in its entry → Acceptance #10
+
 ## Design decision
+
+- user-decided (2026-12-26, fork answer 「現在先改吧」) — the text-level `minor` drop retires with this change. [SUPERSEDES the re-anchor below.] `DROP_REASONS` becomes `("wrong",)`; the 18 `minor` rows leave `inputs/dropped-claims.jsonl`; the guide's Notes loses its `minor` issue type; the re-anchored sweep tests go with it; the rebuild restores the dropped texts. `wrong` (3,746 rows — wrong object, wrong sense, Chinese in a Japanese field) stays: it is data quality, not adult content. Reason: the user's direction is that nothing is removed any more, and the minor drop is the last removal keyed on sexualising minors.
 
 - user-decided — the work lands on the existing `adout-prompt` branch, no new branch or worktree (intent Constraints).
 - user-decided — the PRINCIPLES.md line 「Won't do：把未成年人性化的內容」 is deleted, not reworded (answer at decision point ①).

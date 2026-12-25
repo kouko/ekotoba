@@ -5,7 +5,7 @@ needs-design: yes — 查詢指令的輸出內容改變（原本不出現的標�
 evidence: [inputs/exclusion-rules.json, inputs/exclusions.jsonl, plugin/data/excluded.jsonl, inputs/judging-guide.md, PRINCIPLES.md, plugin/skills/visual-vocabulary/SKILL.md]
 status: confirmed 2026-12-25
 publication: automatic — authorized 2026-12-25 by kouko
-intent_confirmed_sha: aee1d8a1f5716eacbefedabe9811ab77474ec104
+intent_confirmed_sha: 0a88c9796c0c81b97786b0293cae59d371b7ec0d
 
 ## Problem
 資料集有一條規則：把未成年人性化的標籤不收進去，共 17 個，例如 loli、shota、雌小鬼、training bra。使用者搜尋這些詞時沒有結果，查看單一詞時只顯示「已排除」，看不到名稱、翻譯、分類和使用次數。這些詞在來源資料裡真實存在，也圖像模型有在用；排除它們讓使用者少了一組可用的詞，意思要自己另外查。受影響的只有 kouko 本人。
@@ -23,6 +23,7 @@ intent_confirmed_sha: aee1d8a1f5716eacbefedabe9811ab77474ec104
 7. 品質詞（masterpiece 等）和網站、檔案資訊詞仍然不收錄，兩條規則不變。
 8. 含「loli／蘿莉」但不性化未成年的字詞（例如 ゴスロリ、蘿莉塔）搜尋結果不變。
 9. 17 個標籤的分類、名稱與譯名依現有收錄標準和來源資料決定；沒有來源內容的欄位留空，仍可用英文名稱查到。
+10. 重建不再因「性化未成年」移除文字；此前因此移除的文字回到其條目中。
 
 ## Constraints
 - user-decided — 直接在現有的 `adout-prompt` 分支上做，不另開分支或 worktree。
