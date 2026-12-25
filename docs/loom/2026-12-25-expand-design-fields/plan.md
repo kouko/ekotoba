@@ -107,3 +107,5 @@ rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 9. The spec's table on regional forms still speaks of "the 270 to 305 of REQ-4"; REQ-4 has only the floor of 270 since the user's decision of 2026-12-25.
 10. About twenty picture styles that are design styles too (REQ-3) had no owner. W3-03 imports them after their own research and check.
 11. Gassho-zukuri is not linked to the thatched roof: its sources describe a house with such a roof. W3-04 tests the supported English thatched roof instead.
+12. agent-decided: descriptions of unchecked words come from Getty AAT scope notes only; the saved Wikidata copies name no revision. Words outside AAT or with a doubtful note have none; the acceptance report counts them.
+13. Spellings of makers and words for which no page was found stay unfindable, although some texts of the dataset use them. The acceptance report lists them.
