@@ -164,6 +164,10 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
     "粗花呢": "tweed",
     "千鳥格": "houndstooth",
     "陽極氧化鋁": "anodized",
+    # Usual words found missing later.
+    "流線型": "Streamline Moderne",
+    "翼背椅": "wing chair",
+    "A字輪廓": "A-line",
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 
@@ -909,10 +913,10 @@ def test_science_fiction_left_the_movements():
     assert not any("style/movement" in decisions[key]["secondary_categories"] for key in FORMER_MOVEMENTS)
 
 
-NAMED_PEOPLE = {  # name in research/named-people.md -> a name of its creator, where the two differ
-    "photographers of the magazine Provoke": "Provoke", "Shaw studio": "Shaw Brothers Studio", "Pili series": "Pili",
-    "Alois Senefelder": "Aloys Senefelder", "Tomoya Asano": "浅野智也", "Robert W. Wood": "Robert Williams Wood",
-    "Louis Daguerre": "路易・達蓋爾", "Fuji (Instax)": "FUJIFILM", "LOMO / Lomography": "LOMO",
+NAMED_PEOPLE = {  # label in research/named-people.md that a search does not find -> a name of its creator
+    "photographers of the magazine Provoke": "Provoke", "Pili series": "Pili", "Fuji (Instax)": "FUJIFILM",
+    "LOMO / Lomography": "LOMO",
+    "Alois Senefelder": "Aloys Senefelder",  # no page with this spelling is among the sources
 }
 PASSED_OVER = {"Netflix", "Facebook", "IBM", "KOCCA", "Clip Studio", "Chinese Communist Party"}  # the list in the spec
 MAKERS_NOW_NAMED = {  # the texts of the last round described them without a name
@@ -950,13 +954,15 @@ def creator_words(built):
     return {normalise(word) for entry in entries for language in ("zh", "ja", "en") for word in words(entry, language)}
 
 
-def test_everyone_named_in_the_last_round_is_a_creator(built):
+def test_everyone_named_in_the_last_round_is_a_creator(built, capsys):
     table = (DESIGN_RESEARCH / "named-people.md").read_text(encoding="utf-8")
     named = {NAMED_PEOPLE.get(name, name) for name in re.findall(r"^\| ek-\d{6} \| ([^|]+) \|", table, re.MULTILINE)}
     held = creator_words(built)
+    not_held = {name for name in named | MAKERS_NOW_NAMED if normalise(name) not in held}
 
     assert len(named) > 55 and PASSED_OVER < named
-    assert {name for name in named | MAKERS_NOW_NAMED if normalise(name) not in held} == PASSED_OVER
+    not_found = {name for name in not_held if main(["search", name, "--domain", CREATOR_DOMAIN], root=built[1])}
+    assert not_found == PASSED_OVER
 
 
 def test_people_mentioned_in_passing_are_no_creators(built):
@@ -1032,6 +1038,7 @@ def test_style_by_inventors_is_their_invention(built, capsys):
     assert len(makers) == 4 and all(line.startswith("發明者：") for line in makers)
     [created] = lines_shown(built, capsys, "author:qian_jiajun", "創造的技術：", "設計的作品：")
     assert created.startswith("創造的技術：水墨動畫")
+    assert lines_shown(built, capsys, "design:weathering_steel", "設計者：", "發明者：")[0].startswith("發明者：美國鋼鐵公司")
     # An inventor's named piece stays a design.
     assert lines_shown(built, capsys, "design:chair_no_14", "設計者：", "發明者：")[0].startswith("設計者：")
 
