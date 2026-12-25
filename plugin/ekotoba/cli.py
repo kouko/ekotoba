@@ -226,6 +226,7 @@ NO_QUOTE_REASONS = {  # another reason is shown as it is stored
     "page holds no supporting sentence": "網頁中沒有支持這段敘述的句子",
     "text not in the page source": "網頁原始碼中沒有這段文字",
     "terms of use could not be read": "讀不到網站的使用條款",
+    "terms of use were not read": "還沒有查看網站的使用條款",
     "no exact passage could be taken from the page": "無法從網頁取出一字不差的句子",
     "quote removed: the words alone read more widely than the page": "單看那句話，意思會超出網頁的原意",
     "no passage was recorded": "當時沒有記下原句",

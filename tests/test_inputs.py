@@ -157,6 +157,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
     "簷口": "cornice",
     "床之間": "tokonoma",
     "一體成型機身": "unibody",
+    "A 字輪廓": "A-line",
     "粗花呢": "tweed",
     "千鳥格": "houndstooth",
     "陽極氧化鋁": "anodized",
@@ -753,7 +754,7 @@ def test_verified_word_without_background_is_listed(built):
         key for key, record in verified_words(built, priority).items() if not any(record["historical_background"].values())
     }
 
-    assert "design:shabby_chic" in without
+    assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
     assert without == priority_outcomes("no background")
 
 
