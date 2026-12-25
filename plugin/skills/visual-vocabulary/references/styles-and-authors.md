@@ -1,8 +1,8 @@
-# Styles, checked terms and creators
+# Styles, design words, checked terms and creators
 
-Read this before you list styles, explain one, or answer about a creator. A
-**record** holds what is known beyond the names of an entry. Styles, creators, and
-some composition, lighting and technique words have one.
+Read this before you list styles or design words, explain one, or answer about a
+creator. A **record** holds what is known beyond the names of an entry. Styles,
+creators, design words, and some composition, lighting and technique words have one.
 
 ## Families and groups
 
@@ -19,6 +19,55 @@ Every word of 畫風與質感 is also in at least one of three groups, for `--gr
 
 With both a family and a group, the command also counts the words of the group that
 have no family. They are missing from that list, so mention them.
+
+## Design words
+
+The category `design` is about how built and made things look. `design` takes the
+Chinese name or the id of one of its seven places, and lists and counts like `styles`:
+
+| Place | Id | Holds |
+|---|---|---|
+| 建築風格 | `architecture-style` | looks of buildings, such as brutalism |
+| 室內風格 | `interior-style` | looks of furnished rooms |
+| 產品風格 | `product-style` | looks of manufactured objects |
+| 時尚風格 | `fashion-style` | looks of dress |
+| 造型與輪廓 | `form` | shapes and outlines, such as an A-line |
+| 材質 | `material` | what a thing is made of, such as terrazzo |
+| 表面處理 | `finish` | how a surface is treated, such as anodising |
+
+A word can be in a design place and also be a picture style, under one id. Its
+`styles` family then tells how it is used in pictures.
+
+Other design words stand with the ordinary words of their kind. `design` does not list
+them, so search for them by name or description:
+
+| What | Category |
+|---|---|
+| building types and outside parts | `scene/city` |
+| rooms and interior parts | `scene/indoors` |
+| furniture | `objects/furniture` |
+| lamps | `objects/household` |
+| fabrics and patterns | `clothing/pattern-fabric` |
+
+A design word has a background, traits and an original name, but no families, conditions
+or techniques. Many have no text yet: `show` then prints 未查證 on a line of its own. Give
+the names and any 來源說明, and say that the dataset does not describe the look.
+
+## Regional forms
+
+A **generic word** names a building, interior or furniture type found in several
+regions. A **regional form** is the version of one region whose look or history clearly
+differs.
+
+- The texts of a generic word tell the look that all regions share, and name the region
+  where they tell a difference. `show` lists its forms as 地區版本.
+- `show` of a form names its generic word as 通用詞 (`regional_form_of`).
+- The mark on such a line, 已查證 or 未查證, is that of the linked word itself, not of the
+  link. Only checked links are stored.
+- Two entries may share a name, such as a generic word and its form. Tell them apart by
+  id and by their other names.
+- No 地區版本 line means that no form is recorded. Say so when the user asks. Do not add one, or a regional
+  difference, from memory.
 
 ## Fields
 
@@ -37,7 +86,7 @@ have no family. They are missing from that list, so mention them.
 
 ## Marks
 
-- **已查證**: AI compared the text with several independent sources. No person did.
+- **已查證**: AI compared the value with several independent sources. No person did.
 - **人工修正**: the user set this value. Do not call it checked against sources.
 - **未查證**: taken from one dataset or judged by AI, and not compared with sources. It
   may be wrong.
@@ -46,7 +95,7 @@ Another pair of marks concerns other things:
 
 | Marks | What they are about | In the data |
 |---|---|---|
-| 已查證, 未查證, 人工修正 | the researched text, such as traits and background | `verified_by`: `ai`, null, `user` |
+| 已查證, 未查證, 人工修正 | what was researched, such as traits, background, roles and links | `verified_by`: `ai`, null, `user` |
 | 已確認（AI）, 未確認 | names, tag and classification of the entry | `confirmed_by` |
 
 One entry can be 未確認 and 已查證 at once. Tell the user what each covers, for example:
@@ -76,18 +125,45 @@ Give the historical background first, then the traits, each with its mark, as fo
 style. The background tells how the work came to look so and belongs in the answer. Do
 not add facts about the person's life.
 
+### Roles
+
+角色 `role` says in what capacity somebody is held. One creator can have several:
+藝術家 `artist`, 建築師 `architect`, 室內設計師 `interior-designer`, 產品設計師
+`product-designer`, 時尚設計師 `fashion-designer`, 工作室 `studio`, 團體 `group`,
+發明者 `inventor`, 理論家 `theorist`, 出版者 `publisher`, 製作者 `producer` and 公司
+`company`. 藝術家 includes photographers, directors, comic artists and graphic designers.
+
+A search for exactly one of these names or ids with `--domain visual-creators` lists the
+creators with that role, verified creators first. The mark in that list is about the
+creator as a whole. Each role has its own mark in `show`: most roles were judged by AI
+and are 未查證, so say that such a role is unverified. If the role asked about is not
+recorded, say so; do not infer it.
+
+### What a creator made
+
+- `show` of a creator lists `created`: 創造的技術 with its 視覺效果, or 設計的作品 with its
+  視覺特徵. These texts belong to the linked entry, with their own marks.
+- `show` of a technique, material or piece names its maker: 發明者 when the creator is an
+  inventor and the entry is a technique, material or finish, otherwise 設計者. No such
+  line means that no maker is recorded.
+- 歸屬說明 `credit_note` says who shares, limits or disputes the credit. Always pass it on,
+  and never name one maker alone when it names more.
+
 ## Reading the files without the command
 
-- `data/catalogue.json` lists the families, and the group of each subcategory.
+The patterns below are for one line at a time. Print only the matching part, because the
+lines are long.
+
+- `data/catalogue.json` lists the families, the design places among the subcategories of
+  `design`, and the group of each subcategory.
 - `data/records/styles.jsonl`, `data/records/terms.jsonl` and
   `data/records/creators.jsonl` hold the records, one per line. A record has no other
   names than `original_name`: find its `id` in the category files, which for creators
   is `data/visual-creators/creator.jsonl`.
 - To list the verified styles of a family, search `data/records/styles.jsonl` for this
-  pattern, with the id of the family for `FAMILY`, and print only the matching part,
-  because the lines are long. `"common": true` marks a style that must be verified.
-  With `false` instead, the pattern finds the unverified ones, so counting the matches
-  of each gives both numbers:
+  pattern, with the id of the family for `FAMILY`. `"common": true` marks a style that
+  must be verified. With `false` instead, the pattern finds the unverified ones, so
+  counting the matches of each gives both numbers:
 
 ```regex
 "id": "ek-\d{6}", "common": true, "families": \{"value": \[[^\]]*"FAMILY"
@@ -95,11 +171,50 @@ not add facts about the person's life.
 
 - To list a group, take its subcategories from the catalogue and find them in
   `subcategory` and `secondary_categories` in `data/visual-basics/style.jsonl`.
+- To list the words of a design place, search every category file for this pattern, with
+  the id of the place for `PLACE`. The words can be in any category:
+
+```regex
+"id": "ek-\d{6}".*"value": "design/PLACE"
+```
+
+- To find which of these words are verified, search `data/records/terms.jsonl` and
+  `data/records/styles.jsonl` for this pattern, with their ids for `IDS`, separated by `|`.
+  The others are unverified. The trait texts follow in the same line:
+
+```regex
+"id": "(IDS)".*"visual_traits": \{[^}]*"verified_by": "(ai|user)"
+```
+
+- To list the creators with a role, search `data/records/creators.jsonl` for this pattern,
+  with the id of the role for `ROLE`. The end of the match is the mark of that role: `null`
+  is 未查證.
+
+```regex
+"id": "ek-\d{6}".*"value": "ROLE", "source": "[^"]*", "origin": "[^"]*", "verified_by": ("ai"|"user"|null)
+```
+
+- What a creator made is in `created` of its record, and the generic words of a regional
+  form in `regional_form_of`: each `value` is an id. The other direction is not stored.
+  Search for this pattern, with the id of the word for `LINKED`: in
+  `data/records/creators.jsonl` for its makers, in `data/records/terms.jsonl` for its
+  regional forms. No match means that none is recorded.
+
+```regex
+"id": "ek-\d{6}".*"(created|regional_form_of)": \[.*"value": "LINKED"
+```
+
+- `credit_note` beside a `value` in `created` is the 歸屬說明. Open the linked entry and
+  its record for the names, the visible effect and the mark of the word.
 - A trait text is 已查證 only if `verified_by` is `ai`, and 人工修正 if it is `user`. Terms
-  and creators have no `common`: look at `verified_by` in their `visual_traits`.
+  and creators have no `common`: look at `verified_by` in their `visual_traits`. A term
+  without trait texts is 未查證. A creator without them is 已查證 only if every role, every
+  link in `created` and the background, if any, are verified, and an artist, architect,
+  designer, studio or group also has a link in `created`.
 - `conditions` null means 未整理, nobody assessed it. An empty list as the `value` in each
   language means 無, there are none.
-- Any other field that is null, and an empty `techniques` or `creators`, is （無資料）.
+- Any other field that is null, and an empty `techniques`, `creators` or `role`, is
+  （無資料）. An empty `created` or `regional_form_of` means that no link is recorded.
 - 未確認 is `confirmed_by` null; 已確認 is `ai` or `user`. `origin` `ai` is AI 產生, and
   `manual` is 人工修正.
 - `source_quotes` holds the quotes, and `source_paraphrase` the paraphrases. Each names

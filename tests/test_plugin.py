@@ -13,6 +13,10 @@ import pytest
 
 from ekotoba.cli import PLUGIN, _verifier, main
 from ekotoba.dataset import load
+from test_cli_creators import linked, show
+from test_cli_design import design  # noqa: F401 (a fixture)
+from test_cli_entry import run  # noqa: F401 (a fixture)
+from test_dataset import TERMS, dataset, edit_record  # noqa: F401 (dataset is a fixture)
 from test_sources import rows_in
 
 ROOT = PLUGIN.parent
@@ -42,7 +46,7 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "show", "styles", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {"search", "show", "styles", "design", "check", "sources"}
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN))) == PLUGIN / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
@@ -89,15 +93,21 @@ def test_files_named_by_the_skill_exist():
 # Acceptance 1 and 9 of the expansion
 
 
+def found_with_pattern(placeholder, text, *files, root=PLUGIN / "data"):
+    """Return {id: match} of the lines that the pattern of the guide with this placeholder finds in `files`."""
+    patterns = re.findall(r"```regex\n(.*)\n```", RECORDS_GUIDE.read_text(encoding="utf-8"))
+    [pattern] = [pattern for pattern in patterns if placeholder in pattern]
+    lines = [line for file in files for line in (root / file).read_text(encoding="utf-8").splitlines()]
+    return {json.loads(line)["id"]: match for line in lines if (match := re.search(pattern.replace(placeholder, text), line))}
+
+
 @pytest.mark.parametrize("family", ["photography", "3d-games"])
 def test_pattern_for_a_family_finds_its_verified_styles_without_scripts(capsys, tmp_path, family):
     main(["styles", family, "--json"], local_wiki=tmp_path / "absent.jsonl")
     listed = {style["id"] for style in json.loads(capsys.readouterr().out)["results"]}
-    [pattern] = re.findall(r"```regex\n(.*)\n```", RECORDS_GUIDE.read_text(encoding="utf-8"))
-    lines = (PLUGIN / "data" / "records" / "styles.jsonl").read_text(encoding="utf-8").splitlines()
 
     assert listed
-    assert {json.loads(line)["id"] for line in lines if re.search(pattern.replace("FAMILY", family), line)} == listed
+    assert set(found_with_pattern("FAMILY", family, "records/styles.jsonl")) == listed
 
 
 def test_creator_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_path):
@@ -111,6 +121,78 @@ def test_creator_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_pa
     assert (creator["names"]["ja"], creator["verified_by"]) == ("新海誠", "ai")
     assert (search()["results"], search()["creator_total"]) == ([], 1)
     assert creator["id"] in read_as_the_skill_says("新海誠")
+
+
+# Acceptance 1, 9 and 13 of the design words
+
+
+CATEGORY_FILES = [
+    category["file"] for domain in read_json(PLUGIN / "data" / "catalogue.json")["domains"] for category in domain["categories"]
+]
+RECORDS_OF_WORDS = ("records/styles.jsonl", "records/terms.jsonl")
+
+
+def report_of(capsys, tmp_path, *arguments):
+    code = main([*arguments, "--json"], local_wiki=tmp_path / "absent.jsonl")
+    return code, json.loads(capsys.readouterr().out)
+
+
+@pytest.mark.parametrize("place", ["architecture-style", "interior-style", "product-style", "fashion-style"])
+def test_patterns_for_a_design_field_find_its_words_and_marks_without_scripts(capsys, tmp_path, place):
+    _, report = report_of(capsys, tmp_path, "design", place, "--all")
+    words = found_with_pattern("PLACE", place, *CATEGORY_FILES)
+    verified = found_with_pattern("IDS", "|".join(words), *RECORDS_OF_WORDS)
+
+    assert words.keys() == {word["id"] for word in report["results"]}
+    assert verified.keys() == {word["id"] for word in report["results"] if word["verified_by"]} != set()
+
+
+def test_design_style_that_is_not_held_is_not_found_without_scripts(capsys, tmp_path):
+    code, report = report_of(capsys, tmp_path, "search", "霧面未來主義")
+    listed = found_with_pattern("PLACE", "architecture-style", *CATEGORY_FILES)
+
+    assert (code, report["results"], report["creator_total"]) == (1, [], 0)
+    assert listed and read_as_the_skill_says("霧面未來主義") == set()
+
+
+def test_pattern_for_a_role_finds_its_holders_and_the_pattern_for_links_the_designer(capsys, tmp_path):
+    creators = "records/creators.jsonl"
+    _, report = report_of(capsys, tmp_path, "search", "建築師", "--domain", "visual-creators", "--all")
+    _, piece = report_of(capsys, tmp_path, "show", "ek-010202")
+
+    assert found_with_pattern("ROLE", "architect", creators).keys() == {found["id"] for found in report["results"]} != set()
+    assert list(found_with_pattern("LINKED", "ek-010202", creators)) == [maker["id"] for maker in piece["originators"]] != []
+
+
+def test_pattern_for_a_role_tells_verified_from_unverified(capsys, tmp_path):
+    marks = {}
+    for creator_id, match in found_with_pattern("ROLE", "product-designer", "records/creators.jsonl").items():
+        _, report = report_of(capsys, tmp_path, "show", creator_id)
+        [role] = [role for role in report["record"]["role"] if role["value"] == "product-designer"]
+        marks[creator_id] = json.loads(match.group(1))
+        assert marks[creator_id] == role["verified_by"], creator_id
+
+    assert {None, "ai"} <= set(marks.values())
+
+
+def test_generic_word_tells_regional_differences_and_forms_without_scripts(run, design):  # noqa: F811
+    generic, form = "ek-000202", "ek-000201"
+    difference = "各地都有裸露的混凝土；日本的表面較平滑。"
+    edit_record(design, TERMS, generic, ["visual_traits", "zh"], linked(difference))
+    edit_record(design, TERMS, form, ["regional_form_of"], [linked(generic)])
+    report = show(run, generic, design)
+
+    [verified] = found_with_pattern("IDS", generic, TERMS, root=design).values()
+    assert report["record"]["visual_traits"]["zh"]["value"] == difference
+    assert json.loads(verified.string)["visual_traits"]["zh"]["value"] == difference
+    assert list(found_with_pattern("LINKED", generic, TERMS, root=design)) == [word["id"] for word in report["regional_forms"]] == [form]
+
+
+def test_word_without_regional_forms_has_none_without_scripts(run, design):  # noqa: F811
+    edit_record(design, TERMS, "ek-000201", ["regional_form_of"], [linked("ek-000202")])
+
+    assert show(run, "ek-000201", design)["regional_forms"] == []
+    assert found_with_pattern("LINKED", "ek-000201", TERMS, root=design) == {}
 
 
 def test_readme_counts_are_those_of_the_dataset():
