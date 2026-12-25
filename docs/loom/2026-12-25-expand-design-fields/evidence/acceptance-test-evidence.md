@@ -1,8 +1,8 @@
 # Design vocabulary and creators — acceptance test evidence
 
-Tried on 2026-12-25, in a clean copy of the project at 10cb72f.
+Tried on 2026-12-25, in a clean copy of the project at f2729d7.
 
-- This file holds two runs. Sections 1 to 13, the flows and the disclosure lists record the first run, at 9e6fca1. The section "Re-run on 2026-12-25, at 10cb72f" at the end records the re-run after the fixes. Where the two differ, the re-run counts; its verdicts are those of the report.
+- This file holds three runs. Sections 1 to 13, the flows and the disclosure lists record the first run, at 9e6fca1. The two re-run sections at the end record the runs after the fixes, at 10cb72f and at f2729d7. Where they differ, the latest run counts; its verdicts are those of the report.
 - Copy of the first run: `git clone` of the local repository into an empty folder, checked out at 9e6fca1. Setup as in the README, "run the commands in the repository folder": `plugin/bin/ekotoba` ran at once with Python 3 and no installation. The marketplace installation of the plugin was not tried.
 - Lines 1 to 5, the flows and the disclosure lists were tried by the author of the report. Lines 6 to 9 and 12, and lines 10, 11 and 13, were tried by two other fresh testers in their own clones of 9e6fca1; their sections are taken over below. The author repeated one or more commands of each line and settled the verdicts.
 - Not tried: a real conversation with an agent; any web page; the complete test suite, which runs before the change is accepted and blocks it on failure (`uv run pytest`).
@@ -541,3 +541,86 @@ Disclosure lists at 10cb72f:
 - Reported by the main agent or read in the project's research notes, not checked here: the reasons for names, links and roles left out; the 139 further spellings of 54 creators; the doubts about 太師椅 and 粉末塗料.
 - Size of `plugin/data`: 26,412 KB.
 - Not tried in the re-run: a real conversation, any web page, and the complete test suite (`uv run pytest`).
+
+## Re-run on 2026-12-25, at f2729d7
+
+Setup: a clean export (`git archive f2729d7`) in an empty folder. `plugin/bin/ekotoba` ran at once with Python 3; a copy of `plugin/` alone, run from another folder, works too (exit 0). The marketplace installation was not tried. One tester, the author of the report, ran everything in this section. The setup check, all command cases of the 10cb72f run and the counts were repeated, and the outputs compared.
+
+What the fixes 10cb72f..f2729d7 touch, from a comparison of both data sets: 2 entries (`ek-009707`, now with the Chinese name 波希米亞風格; `ek-008801`, now unconfirmed), 70 records, and the name matching of `search`. All ids are the same, and no name of 9e6fca1 is lost.
+
+- 1: re-tested. `design` and the four field lists: 38, 36, 27, 39 verified. The only difference from 10cb72f is the Chinese name of ek-009707. Verdict: works.
+- 2: re-tested. The seven examples and their Japanese and English forms are found. The same everyday words find nothing or other words as in the 10cb72f section, except 燕尾脊, which now finds ek-010628 because its new text holds the word. Every name and synonym of the new and priority words was searched. Verdict: partly.
+
+```
+names tried 3408   miss []   beyond first 10 []
+132 priority words of this line: no Chinese name 3 (mermaid line, saekdong, Aran knit)
+                                 no Japanese name 2 (swallowtail ridge, tool marks)
+all 304 held priority words, counted by id: no Chinese name 49, no Japanese name 54, at least one missing 84, both missing 19
+```
+
+- 3: re-tested. The picture style lists and the design lists give the same words. 19 picture styles are also design styles, each under one id (ek-006508 stands in both). Verdict: works.
+- 4: re-tested. Verdict: works, with the 35 words below open for the user to decide.
+
+```
+priority words 305, not held: Korean street fashion   verified 295, furniture 84
+without historical_background 35, furniture 12; the same 35 words have a "no background" row in priority-outcomes.jsonl
+grouped by the recorded reason: one source or language 11, no page ties a cause to the look 13, evidence too narrow 2,
+  accounts disagree 1 (coffee table), only origin account marked "citation needed" 1 (chaise longue),
+  search not finished 3 (indirect lighting, floor lamp, Taiwanese floral cloth), no reason about the background 4
+moon-gate bed ek-010288: background supported, no trait text, so no record; unverified
+```
+
+- 5: re-tested. Verdict: works.
+
+```
+new words 1237   no zh 322   no ja 516   neither 172   no English 0   no text 517
+new creators 156 no zh 75    no ja 43    neither 33                   no text 125 (62 of these verified)
+English name worded by AI 150 (33 verified), creators 0
+```
+
+- 6: re-tested. Verdict: partly, for the same spellings as before.
+
+```
+former creators 1217   names at 10cb72f 9751   not found []
+all 24 creators whose English name has initials, typed without full stops: first result each time
+  at 10cb72f six of them found nothing: CFA Voysey, EH Shepard, JJ Grandville, JC Leyendecker, MC Escher, NC Wyeth
+IM Pei -> ek-008033   US Steel -> ek-010951   M C Escher -> ek-008301   CFA ヴォイジー -> ek-007717
+250 random names, both versions: 247 first, 3 later, no difference
+莫內 -> 找不到相符的詞   28 spellings still miss their creator, 6 give only others
+```
+
+- 7: re-tested with the forms that failed before; the results are the same. The Korean art director in the text of ek-009550 has no name there and is not held. Verdict: partly.
+- 8: re-tested. All 24 inventors have a created technique, and each of these techniques has a trait text; `show` of ek-010908 and ek-010951 prints it. Created links 103. Verdict: works.
+- 9: re-tested. Architects 36 (19 verified), interior 13 (12), product 54 (36), fashion 15 (12); each label finds all holders and nobody else. Verdict: works.
+- 10: re-tested. Same ids, no name lost, 衣櫃 and 沙發床 as decided. Verdict: works.
+- 11: re-tested. `show ek-008921` names ek-006552, `show ek-009011` names ek-006569, exit 1 both. Verdict: works.
+- 12: re-tested. The listed words by the name pass above; the same open pairs, the same maker links. Verdict: partly.
+- 13: re-tested. 19 links for 7 generic words, seen from both sides; `show ek-010011` has no 通用詞 line. 屏風 (ek-010986) also names no regional difference, which makes nine such words. Verdict: partly.
+- Flow A: re-tested by hand with the changed skill text. All 36 verified interior words give traits through `show <id> --json`; `show` of a merged id exits with 1 and names the new id, and `data/retired.jsonl` gives the same answer from files only; Art Deco, a design word that is also a picture style, shows the additional fields. No real conversation was held. Verdict: partly.
+- Flow B: re-tested. All command cases, the offline copy and the damaged copy answer as before. Verdict: partly, because of the Gassho-zukuri case.
+
+Values that rested on Wikipedia only, compared by script:
+
+```
+verified values (without original_name) whose references are all on wikipedia.org: 59 at 10cb72f, 6 at f2729d7
+the 6 left are the empty conditions of ek-009506 and ek-009556 in three languages; by the rule an empty list needs the check only
+German Expressionist film ek-009058: techniques []   ek-008801: names, category and subcategory 未確認
+```
+
+Texts of the former round that changed since aed5273: 20 values. New since 10cb72f: film noir background, German Expressionist film background and traits, letterpress background, Wuxia Manhua traits; each of the five drops or narrows a statement. The background of Wuxia Manhua still says that realism became the standard of Hong Kong comics, a statement that was removed from its traits.
+
+Quotes and cited hosts:
+
+```
+Design Museum (designmuseum.org, www.designmuseum.org): rows with a quote 25 -> 0; rows without a quote now 31
+JAANUS (projects.mcah.columbia.edu): rows with a quote 7 -> 0; rows without a quote now 11
+encyclopedia.com: 3 rows -> 0
+Kotobank: cited by 36 records or entries (4 records, 32 entries for names); quote rows 6
+themefile.culture.tw: cited by 18 records or entries (9 records, 14 entries for names, 5 in both); quote rows 10, 8 with a quote
+```
+
+Wrong old names, from `search` and the data: ek-007857 Eric Carle shows 卡爾, ek-007871 Ezra Jack Keats shows 濟慈著.圖, ek-008321 Larionov shows 卡西米爾·馬列維奇. 埃羅·沙裡寧, 馬裡奧·巴瓦 and 伊裡·特恩卡 are only search names. 23 creators have a main Chinese name with 裡 in a transliteration.
+
+Weak sources: the texts and cited addresses were read in the data. That a statement stands on one page only, that Moove promotes a furniture shop and that the artzukan page names no author come from the project's research notes or the main agent and were not checked against the pages. The saved copy of the Arabic Wikipedia article on muqarnas opens with the template for a missing source, dated July 2023. The second source of damask, marefa.org, is a wiki.
+
+Not tried in this run: a real conversation, any web page, and the complete test suite (`uv run pytest`). Size of `plugin/data`: 26,492 KB.
