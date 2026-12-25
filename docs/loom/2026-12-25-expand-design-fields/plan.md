@@ -102,3 +102,8 @@ rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 4. Site terms and the project licence are settled before the repository or the dataset goes public, not in this change.
 5. Requirement change confirmed 2026-12-25: Acceptance 13 added, owned by new tasks W2-02 and W3-04, and W4-01. Acceptance 1 to 12 are unchanged, so W0-01, W1-01, W1-02 and their evidence stay valid.
 6. Requirement change confirmed 2026-12-25: REQ-4 and REQ-5 lose their upper limits, their floors stay. Evidence for the floors stays valid; W3-02's follow-up changes the two test cases.
+7. agent-decided: an inventor is shown as 發明者 of a material or picture style too; named pieces keep 設計者. The spec names techniques only, but "設計者" of stainless steel misleads. Goes to the acceptance report.
+8. agent-decided: creators that checked texts name enter with a name, a role and one source, without a trait text; they stay 未查證 until two sources hold.
+9. The spec's table on regional forms still speaks of "the 270 to 305 of REQ-4"; REQ-4 has only the floor of 270 since the user's decision of 2026-12-25.
+10. About twenty picture styles that are design styles too (REQ-3) had no owner. W3-03 imports them after their own research and check.
+11. Gassho-zukuri is not linked to the thatched roof: its sources describe a house with such a roof. W3-04 tests the supported English thatched roof instead.
