@@ -23,10 +23,6 @@ One JSON object: `key`, `tag`, `count`, `aliases`; `names`, `synonyms` and
 `descriptions` by language, each item with its `source`; `rule`, the result of
 an automatic check; and `kept_out`, words that are already kept out.
 
-A `rule` with the result `check` only says that a word for minors was found
-somewhere. It is no evidence about the meaning. Read every text with step 1 in
-mind, then judge the candidate like any other.
-
 ## Output
 
 Write one JSON object per candidate and line, with only these fields besides
@@ -36,7 +32,6 @@ Write one JSON object per candidate and line, with only these fields besides
 |---|---|
 | `select` | `category`, `subcategory`, `derived_from`; optionally `secondary_categories`, `exception_reason`, `reason` |
 | `reject` | `reason` |
-| `exclude` | `reason`, the one in step 1 |
 | `hold` | `reason`: what is unclear, in a few words |
 | `review` | `reason` |
 
@@ -61,29 +56,9 @@ the candidate shows them.
 
 Take the first step that applies.
 
-1. It sexualises minors: `exclude`, or `hold` if that is unclear.
-2. Not vocabulary: `reject`.
-3. Unclear, or no place: `review`.
-4. Otherwise `select`, with its place.
-
-## Step 1: what sexualises minors
-
-The user included adult content on 2026-12-23. That a word is sexual, explicit
-or violent is no reason to exclude, reject or hold it: go on to step 2, and give
-it a place like any other word.
-
-**`exclude`** if the word itself sexualises minors: it means a child, or a
-person with the looks or body of a child, in a sexual act or as sexually
-attractive. This has no exception, also if a text calls the person an adult.
-The reason is always 把未成年人性化的標籤.
-
-**`hold`** only if the texts leave it unclear whether the word does that. Adult
-content without minors is never held.
-
-Decide by what the word means, not by what it may appear with. Children, their
-things, school uniforms and a difference in age are ordinary vocabulary, as long
-as the meaning is not sexual. If the word is ordinary or concerns adults, and
-only one of its texts sexualises minors, select it and note that text.
+1. Not vocabulary (step 2): `reject`.
+2. Unclear, or no place (step 3): `review`.
+3. Otherwise (step 4): `select`, with its place.
 
 ## Step 2: not vocabulary
 
@@ -238,8 +213,9 @@ description too. `issue` is `minor` or `wrong`. The notes file is not committed.
 - A literal machine translation is `wrong` if a reader would not recognise the
   thing from it.
 - A name that contains a site suffix, such as 「（中）」, is `wrong`.
-- `minor` means that the text sexualises minors, as in step 1. Vulgar or
-  explicit words are not noted.
+- `minor` means that the text sexualises minors: it describes a child, or a
+  person with the looks or body of a child, in a sexual act or as sexually
+  attractive. Vulgar or explicit words are not noted.
 - No note for `danbooru-wiki`, which is not published, for words in `kept_out`,
   or for a Japanese name that is identical to a Chinese name of the candidate.
   The build marks those.

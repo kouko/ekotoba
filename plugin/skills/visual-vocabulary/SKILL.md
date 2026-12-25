@@ -149,9 +149,7 @@ language, but mark that as your explanation.
 **Nothing matches:** say 「資料集中找不到相符的詞」 in the user's language, list
 the words you tried, and suggest describing it another way. Offer no tag.
 
-**Adult words** are part of the dataset and appear in ordinary results. Tags that
-sexualise minors are excluded: searches never list them, and `check` gives the
-reason. Pass that reason on and suggest no replacement.
+**Adult words** are part of the dataset and appear in ordinary results.
 
 ## When you cannot run the command
 
@@ -180,8 +178,7 @@ category files are too large to read whole.
 5. To check a tag, compare whole values only, in this order: `data/excluded.jsonl`,
    `data/held.jsonl` (not in the dataset, awaiting exclusion review), then
    `anime_tag` and `tag_aliases` in every category file. If nothing matches,
-   compare with the first two files again, with hyphens as spaces: `training-bra`
-   is the excluded `training_bra`.
+   compare with the first two files again, with hyphens as spaces.
 
 Answer as above, and add that you read the files directly, that the result may
 be incomplete, and that the files were not checked for damage.
