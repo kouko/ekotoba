@@ -1032,3 +1032,83 @@ def test_disputed_credit_is_noted_where_the_reader_meets_it(built, capsys):
     outcomes = read_rows(DESIGN_RESEARCH / "creator-outcomes.jsonl")
     disputed = {(row["id"], row["link"]) for row in outcomes if row["outcome"] == "disputed credit"}
     assert disputed and disputed <= noted
+
+
+REGIONAL_FORMS = {  # generic word -> its regional forms, each link found on pages and checked
+    # Gassho-zukuri is none: its pages describe a house with a thatched roof, not a kind of thatched roof.
+    "design:thatched_roof": {"regional:english_thatched_roof"},
+    "design:stilt_house": {"regional:diaojiaolou", "regional:malay_stilt_house"},
+    "canopy_bed": {"design:canopy_bed_jiazichuang", "design:alcove_bed", "design:taiwanese_red_canopy_bed"},
+    "regional:screen_furniture": {
+        "design:folding_screen", "design:tsuitate", "design:chinese_folding_screen", "design:coromandel_screen",
+        "design:sun_moon_and_five_peaks_screen",
+    },
+    "regional:mirror_stand": {"design:kyodai", "design:gyeongdae", "design:five_panel_mirror_stand"},
+    "regional:medicine_chest": {"design:japanese_medicine_chest", "design:yakjang"},
+}
+
+
+def words_added_for_regions():
+    return {key for key in selected_keys() if key.startswith("regional:")}
+
+
+def beyond_the_limit(added):
+    """Return the words over the 20 that the spec allows for the regional forms, generic words included."""
+    return sorted(added)[20:]
+
+
+def regional_outcomes(outcome):
+    rows = [row for row in read_rows(DESIGN_RESEARCH / "regional-outcomes.jsonl") if row["outcome"] == outcome]
+    assert [row for row in rows if not row["reason"].strip()] == []
+    return rows
+
+
+def test_every_checked_link_joins_a_form_to_its_generic_word(built):
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    links = [
+        (keys[record["id"]], keys[link["value"]], link["verified_by"])
+        for record in load(built[1]).records.values() for link in record.get("regional_form_of", [])
+    ]
+
+    assert len(links) == 16
+    assert sorted(links) == sorted((form, generic, "ai") for generic, forms in REGIONAL_FORMS.items() for form in forms)
+    left_out = {(row["form"], row["generic"]) for row in regional_outcomes("link left out")}
+    assert ("design:gassho_zukuri", "design:thatched_roof") in left_out
+    assert not left_out & {link[:2] for link in links}
+
+
+def test_generic_word_shows_shared_look_differences_and_forms(built, capsys):
+    [form] = lines_shown(built, capsys, "design:thatched_roof", "地區版本：")
+    assert "English thatched roof" in form and "已查證" in form
+    [generic] = lines_shown(built, capsys, "regional:english_thatched_roof", "通用詞：")
+    assert "茅草屋頂" in generic and "已查證" in generic
+    beds = lines_shown(built, capsys, "canopy_bed", "地區版本：")
+    assert {bed.split("（")[0]: "未查證" in bed for bed in beds} == {
+        "地區版本：拔步床": False, "地區版本：架子床": True, "地區版本：紅眠床": False,  # each with its own mark
+    }
+
+    [stand] = [row["id"] for row in stored("selection") if row["key"] == "regional:mirror_stand"]
+    assert main(["show", stand], root=built[1]) == 0
+    shown = capsys.readouterr().out
+    for part in ("梳妝時把鏡子立起來的座架", "日本有在帶抽屜的箱上加掛鏡架", "韓國多是掀起上蓋", "中國有背後做成屏風狀"):
+        assert part in shown
+
+
+def test_generic_word_without_a_shared_look_is_listed(built):
+    without = REGIONAL_FORMS.keys() - verified_words(built, REGIONAL_FORMS).keys()
+
+    assert without == {row["generic"] for row in regional_outcomes("no shared look")}
+
+
+def test_more_than_20_words_added_for_regions_are_named():
+    assert beyond_the_limit(words_added_for_regions()) == []
+    assert beyond_the_limit({f"regional:{number:02}" for number in range(21)}) == ["regional:20"]
+
+
+def test_words_added_for_regions_stay_out_of_the_other_counts():
+    added = words_added_for_regions()
+
+    assert {"regional:screen_furniture", "regional:mirror_stand", "regional:medicine_chest"} < added
+    # The count of design words takes the keys "design:", that of verified words the two reviewed lists.
+    assert added <= {row["key"] for row in stored("design-words") if not row["key"].startswith("design:")}
+    assert not added & (priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl"))

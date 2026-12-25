@@ -8515,6 +8515,13 @@
 {"id": "ek-003591", "key": "reflective_floor", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003142", "key": "reflective_water", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003906", "key": "refrigerator", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010980", "key": "regional:chanoma", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010981", "key": "regional:diaojiaolou", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010982", "key": "regional:english_thatched_roof", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010983", "key": "regional:malay_stilt_house", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010984", "key": "regional:medicine_chest", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010985", "key": "regional:mirror_stand", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010986", "key": "regional:screen_furniture", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007117", "key": "rei_no_himo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005513", "key": "reindeer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002950", "key": "reindeer_antlers", "status": "selected", "reason": null, "core": false}
