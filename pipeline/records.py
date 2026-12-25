@@ -130,7 +130,9 @@ style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
 a record when they have a trait text, and a creator also when `may_lack_traits`
 says that it needs none; one with other values only fails the build in the same way. So does historical background, or conditions, in some languages
-only.
+only. A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
+style nor a creator, always gets a record of the kind "terms", also without any
+value, which marks it as unverified. It needs a trait text only beside a background.
 
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
@@ -149,7 +151,8 @@ and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
-loses its record, and so does any other entry without a trait text. Conditions
+loses its record, and so does any other entry without a trait text, unless it
+is a new word. Conditions
 that lose a language count as not assessed, and historical background that loses
 one is left out in every language. Links to a technique, creator or creation whose
 entry is gone are dropped, and a creator that needs traits without that creation, but
@@ -175,6 +178,9 @@ from pipeline.files import read_rows
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
 OWN_SOURCE = "ekotoba"
+# The highest id given before the design words. Ids only ever grow and stay with
+# their word, so this tells the words that always get a record.
+LAST_ID_BEFORE_DESIGN = "ek-009593"
 # No text may rest on these: their hosts, subdomains included, and the repository of 《画风图鉴》.
 FORBIDDEN_HOSTS = ("pixiv.net", "donmai.us")
 FORBIDDEN_PROJECT = "visual-style-compendium"
@@ -253,21 +259,26 @@ def read_records(inputs, entries, removed):
     required = creators.union(kinds)
     styles |= {entry_id for entry_id, entry in rows.entries.items() if entry["category"]["value"] == STYLE_CATEGORY}
     styles |= {entry_id for entry_id, slots in values.items() if slots.keys() & STYLE_SLOTS}
+    new_words = {
+        entry_id for entry_id, entry in rows.entries.items()
+        if entry_id > LAST_ID_BEFORE_DESIGN and entry["domain"] != CREATOR_DOMAIN and entry_id not in styles
+    }
 
     by_kind = {"styles": [], "terms": [], "creators": []}
-    for entry_id, slots in sorted(values.items()):
+    for entry_id in sorted(values.keys() | new_words):
+        slots, is_new = values.get(entry_id, {}), entry_id in new_words
         is_style = entry_id in styles
         if is_style and kinds.get(entry_id) == "term":
             reason = f"is a term, but has style values or is in the category {STYLE_CATEGORY}"
             raise BuildError(f"records/required.jsonl: {entry_id} {reason}")
         if slots and entry_id not in shortened:
-            _check_complete(entry_id, slots, is_style)
+            _check_complete(entry_id, slots, is_style, is_new)
         if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
         elif rows.entries[entry_id]["domain"] == CREATOR_DOMAIN:
             kind, record = "creators", _creator(entry_id, slots)
         else:
-            kind, record = "terms", _with_texts({"id": entry_id}, slots)
+            kind, record = "terms", _with_texts({"id": entry_id}, slots, is_new)
         if record:
             by_kind[kind].append(record)
     records = {record["id"]: record for kind in by_kind.values() for record in kind}
@@ -418,9 +429,10 @@ def _is_without_traits(slots):
     return not any(slot in slots for slot in TRAITS) and may_lack_traits(roles, slots.get(CREATED))
 
 
-def _check_complete(entry_id, slots, is_style):
+def _check_complete(entry_id, slots, is_style, is_new):
     absent = [FAMILY] if is_style and FAMILY not in slots else []
-    if not any(slot in slots for slot in TRAITS) and not _is_without_traits(slots):
+    may_lack = _is_without_traits(slots) or (is_new and not any(slot in slots for slot in BACKGROUND))
+    if not any(slot in slots for slot in TRAITS) and not may_lack:
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
         if any(slot in slots for slot in group):
@@ -430,10 +442,13 @@ def _check_complete(entry_id, slots, is_style):
         raise BuildError(f"records/: {'the style ' if is_style else ''}{entry_id} has some values, but lacks {names}")
 
 
-def _with_texts(record, slots):
-    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs."""
+def _with_texts(record, slots, is_new=False):
+    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs.
+
+    A new word needs none.
+    """
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    if not any(traits.values()) and not _is_without_traits(slots):
+    if not any(traits.values()) and not is_new and not _is_without_traits(slots):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):

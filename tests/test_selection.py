@@ -304,6 +304,24 @@ def test_held_tag_and_its_aliases_wait_until_decided(root):
     assert ids(root)["jitome"] == ("ek-000003", "selected")
 
 
+def test_merged_id_keeps_its_successor_until_its_word_returns(root):
+    def successors():
+        rows = read_rows(root / "inputs" / "selection.jsonl")
+        return {row["id"]: row["merged_into"] for row in rows if "merged_into" in row}
+
+    path = root / "inputs" / "selection.jsonl"
+    save(root, *map(select, JUDGED))
+    save(root, {"key": "jitome", "verdict": "reject", "reason": "the same as grape"})
+    write_rows(path, *({**row, "merged_into": "ek-000001"} if row["id"] == "ek-000003" else row for row in read_rows(path)))
+
+    save(root)
+    assert successors() == {"ek-000003": "ek-000001"}
+    save(root, {"key": "jitome", "verdict": "review", "reason": "undecided"})
+    assert successors() == {"ek-000003": "ek-000001"}
+    save(root, select("jitome"))
+    assert successors() == {}
+
+
 def test_core_is_fixed_once(root):
     def core():
         return {row["key"] for row in read_rows(root / "inputs" / "selection.jsonl") if row["core"]}
@@ -344,7 +362,7 @@ def test_recorded_output_builds_and_loads(root):
     assert [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
         for domain in dataset.catalogue["domains"]
-    ] == [(13, 101), (1, 7)]  # visual-basics, visual-creators
+    ] == [(14, 108), (1, 7)]  # visual-basics, visual-creators
 
 
 def test_creator_is_selected_into_the_domain_of_its_category(root):

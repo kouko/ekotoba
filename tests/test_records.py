@@ -12,8 +12,9 @@ from test_build_changes import edit_json, remove_sources
 from test_build_decisions import add_rows
 from test_sources import edit_rows, rows_in, write
 
-CAMERA, FOG, CREATOR, OTHER_CREATOR, TERM = "ek-010201", "ek-010202", "ek-010203", "ek-010204", "ek-010205"
-FLASH, GLAZE = "ek-010206", "ek-010207"
+# Below LAST_ID_BEFORE_DESIGN, so TERM is no new word.
+CAMERA, FOG, CREATOR, OTHER_CREATOR, TERM = "ek-009201", "ek-009202", "ek-009203", "ek-009204", "ek-009205"
+FLASH, GLAZE = "ek-009206", "ek-009207"
 ENTRIES = {
     "disposable camera": (CAMERA, "visual-basics", "style/look"),
     "fog painting": (FOG, "visual-basics", "style/look"),
@@ -612,6 +613,20 @@ def test_removed_source_takes_its_texts_and_judgements(stored, out):  # noqa: F8
     (stored / "stylebook.jsonl").unlink()
     build(stored, RECORD_CLAIMS, out)
     assert load(out).records.keys() == {TERM}
+
+
+def test_only_a_new_word_without_texts_gets_a_record(stored, out):  # noqa: F811
+    new = "ek-010205"
+    edit_rows(stored / "selection.jsonl", "key", "top light", id=new)
+    add_rows(stored, "records/research.jsonl", original_name(new))
+
+    build(stored, RECORD_CLAIMS, out)
+
+    data = load(out)
+    record = data.records[new]
+    assert (record["visual_traits"], record["historical_background"]) == (dict.fromkeys(("zh", "ja", "en")),) * 2
+    assert record["original_name"]["value"] == "가상 조명"
+    assert data.entries["ek-000001"] and "ek-000001" not in data.records  # held before the design words
 
 
 def test_link_to_a_retired_entry_is_dropped(stored, out):  # noqa: F811

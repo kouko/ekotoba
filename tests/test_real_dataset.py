@@ -382,6 +382,21 @@ def test_every_old_author_is_found_as_a_creator(dataset, lookup):
             assert creator in [result["id"] for result in report["results"]], name["value"]
 
 
+# Acceptance 11 of the design change
+
+
+@pytest.mark.parametrize(
+    ("merged", "successor", "name"), [("ek-008921", "ek-006552", "卡通渲染"), ("ek-009011", "ek-006569", "蝕刻版畫")]
+)
+def test_real_merged_id_names_successor(lookup, capsys, merged, successor, name):
+    code, report = lookup("show", merged)
+    assert (code, report["status"], report["entry"]) == (1, "retired", None)
+    assert (report["merged_into"]["id"], report["merged_into"]["names"]["zh"]) == (successor, name)
+
+    assert main(["show", merged]) == 1
+    assert capsys.readouterr().out == f"這筆詞彙已併入：{name}（{successor}）；用 ekotoba show {successor} 查看\n"
+
+
 def test_old_domain_name_is_unknown(lookup):
     code, report = lookup("search", "新海誠", "--domain", "visual-authors")
 

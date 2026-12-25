@@ -208,6 +208,21 @@
             {"id": "symbols/motion-lines", "name": {"zh": "動態線", "en": "Motion lines"}},
             {"id": "symbols/interface", "name": {"zh": "介面與框線", "en": "Interface and frames"}}
           ]
+        },
+        {
+          "id": "design",
+          "name": {"zh": "設計", "ja": "デザイン", "en": "Design"},
+          "holds": "How built and made things look: recognisable styles of architecture, interiors, products and fashion, and the forms, materials and finishes they share. How the whole picture is rendered belongs to style. Building types and parts go to scene/city, rooms and interior parts to scene/indoors, furniture and lamps to objects, fabrics and patterns to clothing/pattern-fabric.",
+          "serves": {"image-prompt": "in which design style, form, material and finish the things in the picture are made"},
+          "subcategories": [
+            {"id": "design/architecture-style", "name": {"zh": "建築風格", "ja": "建築様式", "en": "Architectural style"}, "holds": "recognisable looks of buildings, such as brutalism"},
+            {"id": "design/interior-style", "name": {"zh": "室內風格", "ja": "インテリアスタイル", "en": "Interior style"}, "holds": "recognisable looks of furnished rooms, such as wabi-sabi"},
+            {"id": "design/product-style", "name": {"zh": "產品風格", "ja": "プロダクトスタイル", "en": "Product style"}, "holds": "recognisable looks of manufactured objects, such as streamline"},
+            {"id": "design/fashion-style", "name": {"zh": "時尚風格", "ja": "ファッションスタイル", "en": "Fashion style"}, "holds": "recognisable looks of dress; a single garment belongs to clothing"},
+            {"id": "design/form", "name": {"zh": "造型與輪廓", "ja": "形とシルエット", "en": "Form and silhouette"}, "holds": "shapes and outlines of products, garments and buildings, such as unibody or A-line"},
+            {"id": "design/material", "name": {"zh": "材質", "ja": "素材", "en": "Material"}, "holds": "what a thing is made of, such as terrazzo; fabrics belong to clothing/pattern-fabric"},
+            {"id": "design/finish", "name": {"zh": "表面處理", "ja": "表面仕上げ", "en": "Finish"}, "holds": "how the surface of a thing is treated, such as anodising, and the marks of its making; the surface of the picture itself belongs to style/finish"}
+          ]
         }
       ]
     },

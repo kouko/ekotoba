@@ -29,6 +29,8 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
                   whose source is not listed for its field fails the build
 categories.json   {"domains": [domain]} of the output format, without "file". Each
                   subcategory of a category "style" names its "group"
+selection.jsonl   the rows that `pipeline.selection` describes. A "merged_into" must
+                  name an entry of the dataset, and only a retired row may have one
 decisions.jsonl   {"key", "domain", "category", "subcategory",
                   "secondary_categories": [id], "source", "origin",
                   "derived_from": [source id]} and "exception_reason", required
@@ -232,6 +234,7 @@ def build(inputs, claims, out):
     convert = _converter(inputs / "chinese-conversions.jsonl")
 
     selected = {normalise(row["key"]): row["id"] for row in selection if row["status"] == "selected"}
+    successors = {row["id"]: row["merged_into"] for row in selection if row.get("merged_into")}
     for key in selected:
         _check(key not in blocked, f"{key!r} is selected, but excluded or held")
     claims_by_key, matched = _group_claims(claims, register, selected, blocked, dropped)
@@ -246,6 +249,7 @@ def build(inputs, claims, out):
             _check(key in formerly_named, f"{key} has no name")
             newly_retired.append(entry_id)
     _check_tags_unique(entries)
+    _check_successors(successors, {entry["id"] for entry in entries})
     references = _read_references(inputs / "references.jsonl", entries, catalogue)
     categorised = [entry for entry in entries if entry["category"] and entry["subcategory"]]
     uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
@@ -265,7 +269,7 @@ def build(inputs, claims, out):
         "excluded.jsonl": _lines({"tag": row["tag"], "reason": row["reason"]} for row in _by_tag(exclusions)),
         "held.jsonl": _lines({"tag": row["tag"]} for row in _by_tag(held)),
         "retired.jsonl": _lines(
-            {"id": entry_id}
+            {"id": entry_id, "merged_into": successors.get(entry_id)}
             for entry_id in sorted([row["id"] for row in selection if row["status"] == "retired"] + newly_retired)
         ),
         "sources.json": _document({
@@ -354,6 +358,12 @@ def _read_selection(path):
     # A key may return with a new id after its old id was retired.
     _check_unique((normalise(row["key"]) for row in rows if row["status"] != "retired"), "selection key")
     return rows
+
+
+def _check_successors(successors, existing):
+    for entry_id, successor in sorted(successors.items()):
+        _check(entry_id not in existing, f"{entry_id} is merged into {successor}, but not retired")
+        _check(successor in existing, f"{entry_id} is merged into {successor}, which is retired or missing")
 
 
 def _read_decisions(path, sources, removed):

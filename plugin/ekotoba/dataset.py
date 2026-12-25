@@ -33,7 +33,8 @@ descriptions/<source>.jsonl {"id", "language", **value}: a description kept
 records/<kind>.jsonl        one record per line, sorted by id
 excluded.jsonl    {"tag", "reason"}
 held.jsonl        {"tag"}: awaiting exclusion review
-retired.jsonl     {"id"}
+retired.jsonl     {"id", "merged_into"}: the id of the entry that replaced it, or
+                  null; version 1 has no "merged_into"
 
 An entry has these fields, all present:
     id, domain                    strings
@@ -55,8 +56,9 @@ entry and joined to it by "id". An entry has at most one. Records of the kind
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
     visual_traits                 {"zh", "ja", "en"}: record value holding what is
-                                  visible, or null; one language at least, except in
-                                  a creator record as said below
+                                  visible, or null. A style has one language at
+                                  least, and so has a creator except as said below.
+                                  A term may lack all texts: then it is unverified
     historical_background         {"zh", "ja", "en"}: record value holding why it
                                   looks that way: the materials, equipment, process,
                                   limits or circumstances behind the visible traits;
@@ -155,6 +157,7 @@ class Dataset:
     excluded: dict  # normalised tag -> reason
     held: set  # normalised tags
     retired: set  # ids
+    successors: dict  # retired id -> id of the entry it was merged into; one merged into none is absent
     records: dict  # entry id -> its record; an entry without one is absent
     families: dict  # family id -> its name, in catalogue order
     groups: dict  # id of each subcategory of a category "style" -> its group; empty when the dataset has none
@@ -249,8 +252,14 @@ def load(root, local_wiki=None):
     with _blaming("held.jsonl"):
         held = {normalise(row["tag"]) for row in _rows(files["held.jsonl"])}
     with _blaming("retired.jsonl"):
-        retired = {row["id"] for row in _rows(files["retired.jsonl"])}
-    return Dataset(entries, domain_entries, catalogue, sources, excluded, held, retired, records, families, groups)
+        rows = _rows(files["retired.jsonl"])
+        retired = {row["id"] for row in rows}
+        successors = {row["id"]: row["merged_into"] for row in rows if version > 1 and row["merged_into"]}
+        for entry_id, successor in successors.items():
+            _check(successor in entries, f"{entry_id} was merged into {successor}, which is no entry")
+    return Dataset(
+        entries, domain_entries, catalogue, sources, excluded, held, retired, successors, records, families, groups
+    )
 
 
 @contextmanager
@@ -366,7 +375,9 @@ def _check_record(record, kind, entries, families, groups, sources):
     if is_creator:
         _check_creations(record, entries, sources)
     traits = [record["visual_traits"][language] for language in LANGUAGES]
-    is_exempt = is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"])
+    is_exempt = kind == "terms" or (
+        is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"])
+    )
     _check(any(traits) or is_exempt, f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:

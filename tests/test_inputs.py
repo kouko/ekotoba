@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from ekotoba.cli import main
+from ekotoba.cli import DESIGN_PLACES, main
 from ekotoba.dataset import CREATOR_DOMAIN, load, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
@@ -22,7 +22,7 @@ from test_selection import (  # noqa: F401 (root is a fixture)
 
 MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
-    "light-colour", "style", "symbols",
+    "light-colour", "style", "symbols", "design",
 ]
 CREATOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
 PLACED = {  # the examples of the spec for words that combine two parts
@@ -160,6 +160,13 @@ def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     for category in categories():
         for subcategory in category["subcategories"]:
             assert re.fullmatch(rf"{category['id']}/[a-z]+(-[a-z]+)*", subcategory["id"])
+
+
+def test_design_places_have_the_names_that_the_lookup_uses():
+    [design] = [category for category in categories() if category["id"] == "design"]
+
+    named = {place["id"]: place["name"]["zh"] for place in design["subcategories"]}
+    assert named == {f"design/{place}": name for place, name in DESIGN_PLACES.items()}
 
 
 def test_guide_names_only_existing_categories():

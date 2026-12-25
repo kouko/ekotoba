@@ -289,6 +289,16 @@ def test_traits_may_be_absent_only_without_pictures_or_with_creations(dataset, r
             load(dataset)
 
 
+@pytest.mark.parametrize("successor", ["ek-000007", "ek-000099"], ids=["retired", "missing"])
+def test_merged_into_an_entry_that_is_not_held_is_named(dataset, successor):
+    replace_once(dataset, "retired.jsonl", '"merged_into": null', f'"merged_into": "{successor}"')
+
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+
+    assert caught.value.file == "retired.jsonl"
+
+
 def test_technique_by_secondary_place_but_never_the_style_itself(dataset):
     place = {"value": "style/medium", "source": "ekotoba", "origin": "ai", "confirmed_by": None}
     edit_record(dataset, STYLE, "ek-000103", ["secondary_categories"], [place])
