@@ -362,7 +362,7 @@ def test_recorded_output_builds_and_loads(root):
     assert [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
         for domain in dataset.catalogue["domains"]
-    ] == [(14, 108), (1, 7)]  # visual-basics, visual-creators
+    ] == [(14, 108), (1, 11)]  # visual-basics, visual-creators
 
 
 def test_creator_is_selected_into_the_domain_of_its_category(root):

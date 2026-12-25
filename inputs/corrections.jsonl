@@ -251,12 +251,16 @@
 {"id": "ek-007716", "field": "synonyms", "language": "zh", "by": "ai", "add": "保羅·塞尚"}
 {"id": "ek-007716", "field": "names", "language": "en", "by": "ai", "value": "Paul Cézanne"}
 {"id": "ek-007716", "field": "synonyms", "language": "en", "by": "ai", "add": "Paul Cezanne"}
+{"id": "ek-007833", "field": "synonyms", "language": "zh", "by": "ai", "add": "埃羅·沙里寧"}
 {"id": "ek-007857", "field": "names", "language": "zh", "by": "ai", "value": "卡爾"}
 {"id": "ek-007930", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治・赫瑞爾"}
 {"id": "ek-007930", "field": "synonyms", "language": "ja", "by": "ai", "add": "ジョージ・ハレル"}
 {"id": "ek-007932", "field": "names", "language": "zh", "by": "ai", "value": "布拉克"}
 {"id": "ek-007932", "field": "synonyms", "language": "zh", "by": "ai", "add": "喬治·布拉克"}
 {"id": "ek-008008", "field": "synonyms", "language": "zh", "by": "ai", "add": "艾爾吉"}
+{"id": "ek-008100", "field": "names", "language": "zh", "by": "ai", "value": "伊利唐卡"}
+{"id": "ek-008100", "field": "synonyms", "language": "zh", "by": "ai", "add": "伊裡·特恩卡"}
+{"id": "ek-008100", "field": "synonyms", "language": "zh", "by": "ai", "add": "伊裏·特恩卡"}
 {"id": "ek-008185", "field": "names", "language": "zh", "by": "ai", "value": "金煥基"}
 {"id": "ek-008205", "field": "names", "language": "zh", "by": "ai", "value": "拉斯洛．莫侯利－納吉"}
 {"id": "ek-008205", "field": "synonyms", "language": "zh", "by": "ai", "add": "莫霍利-納吉·拉斯洛"}
@@ -266,6 +270,8 @@
 {"id": "ek-008230", "field": "names", "language": "zh", "by": "ai", "value": "羅伊・李奇登斯坦"}
 {"id": "ek-008230", "field": "synonyms", "language": "zh", "by": "ai", "add": "羅伊·利希滕斯坦"}
 {"id": "ek-008241", "field": "synonyms", "language": "zh", "by": "ai", "add": "洛特・雷妮格"}
+{"id": "ek-008276", "field": "names", "language": "zh", "by": "ai", "value": "馬里奧·巴瓦"}
+{"id": "ek-008276", "field": "synonyms", "language": "zh", "by": "ai", "add": "馬裡奧·巴瓦"}
 {"id": "ek-008343", "field": "synonyms", "language": "zh", "by": "ai", "add": "阿爾豐斯·穆夏"}
 {"id": "ek-008345", "field": "names", "language": "zh", "by": "ai", "value": "納達爾"}
 {"id": "ek-008372", "field": "synonyms", "language": "zh", "by": "ai", "add": "諾曼・麥克拉倫"}

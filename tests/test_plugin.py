@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from ekotoba.cli import PLUGIN, main
+from ekotoba.cli import PLUGIN, _verifier, main
 from ekotoba.dataset import load
 from test_sources import rows_in
 
@@ -124,6 +124,7 @@ def test_readme_counts_are_those_of_the_dataset():
         ) for record in rows)
         for kind, rows in records.items()
     }
+    verified["creators"] = sum(_verifier(record) is not None for record in records["creators"])  # some have no traits
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert verified["styles"] == common

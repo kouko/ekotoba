@@ -70,13 +70,15 @@ def test_role_shown(run, dataset):  # noqa: F811
         ({}, "ai"),
         ({"role": [linked("inventor"), linked("company", None)]}, None),
         ({"created": [linked(TOP_LIGHT, None)]}, None),
+        ({"role": [linked("architect")], "created": []}, None),
+        ({"role": [linked("theorist")], "created": []}, "ai"),
         ({"historical_background": {"zh": linked("甲"), "ja": linked("乙"), "en": linked("c", None)}}, None),
     ],
-    ids=["all-verified", "role-unverified", "creation-unverified", "background-unverified"],
+    ids=["all-verified", "role-unverified", "creation-unverified", "maker-without-creation", "theorist", "background-unverified"],
 )
 def test_creator_without_traits_is_verified_by_all_the_rest(run, dataset, changes, verified_by):  # noqa: F811
     fields = {"role": [linked("inventor")], "created": [linked(TOP_LIGHT)], "visual_traits": NOTHING, **changes}
-    set_creator(dataset, **fields)
+    set_creator(dataset, **{field: content for field, content in fields.items() if content})  # nothing created as it is
 
     assert show(run, SHINKAI, dataset)["record"]["verified_by"] == verified_by
     line = run("search", "新海誠", "--domain", "visual-creators", root=dataset)[1]
@@ -157,6 +159,16 @@ def test_piece_shows_designer(run, dataset):  # noqa: F811
     lines = run("show", SHINKAI, root=dataset)[1].splitlines()
     [start] = [number for number, line in enumerate(lines) if line.startswith(f"設計的作品：頂光（{TOP_LIGHT}）［")]
     assert lines[start + 1] == f"  中文視覺特徵：頭頂與肩膀明亮，眼窩落在陰影裡。［{CHECKED}］"
+
+
+def test_credit_note_shown_on_both_sides(run, dataset):  # noqa: F811
+    note = "與另一人合作，分工有爭議。"
+    set_creator(dataset, role=[linked("product-designer")], created=[{**linked(TOP_LIGHT), "credit_note": note}])
+
+    assert f"\n設計者：新海誠（{SHINKAI}）［{CHECKED}；歸屬說明：{note}］\n" in run("show", TOP_LIGHT, root=dataset)[1]
+    assert f"；依據 1；歸屬說明：{note}］\n" in run("show", SHINKAI, root=dataset)[1]
+    [originator] = show(run, TOP_LIGHT, dataset)["originators"]
+    assert originator["credit_note"] == note
 
 
 def test_no_designer_recorded(run, dataset):  # noqa: F811

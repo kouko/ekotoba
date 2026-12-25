@@ -22,8 +22,9 @@ The optional extract stylebook.jsonl, which `pipeline.stylebook` describes, need
 no mapping: an entry made from one of its rows has the key of that row, which no
 tag has. A row that belongs to an entry with another key names nothing here.
 
-The optional extract design-words.jsonl holds the reviewed design words, whose
-names come from many sources. It needs no mapping either:
+The optional extract design-words.jsonl holds the reviewed design words, and the
+creators added with them (keys "author:..."), whose names come from many sources.
+It needs no mapping either:
 
 design-words.jsonl    {"key", "names": {language: name}, "synonyms": {language:
                   [name]}}, or {"key", "left_out": reason} for a word that gives

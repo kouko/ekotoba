@@ -20,6 +20,8 @@ research.jsonl    one researched value per row:
                           read; "retrieved" is a date like "2026-12-24"
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
+    "credit_note"         only with the field "created", and optional: a text in Chinese
+                          on who shares, limits or disputes the credit
 
     field         language               value
     "visual_traits"
@@ -82,8 +84,8 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
                   link of a common style to a technique or creator, but it may
                   have none. A creator named by a common style is required
                   without a row, like a term; a technique is not. Its roles and
-                  creations must be verified too, and it needs no traits where a
-                  creator record may lack them
+                  creations must be verified too, and it needs no traits where
+                  `may_lack_traits` says so
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
@@ -132,9 +134,11 @@ An entry gets a style record when it has a value that only styles have, is
 required as a style, or is in the main category "style", whatever its group. A
 style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
-a record when they have a trait text, and a creator also when `may_lack_traits`
-says that it needs none; one with other values only fails the build in the same way. So does historical background, or conditions, in some languages
-only. A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
+a record when they have a trait text, and a creator also when it has a role or a
+creation; one with other values only fails the build in the same way. So does
+historical background, or conditions, in some languages only, and a creator with the
+role "inventor" without a creation, unless a removed source or a retired entry took it.
+A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
 style nor a creator, always gets a record of the kind "terms", also without any
 value, which marks it as unverified. It needs a trait text only beside a background.
 The same holds for both words of a link in "regional_form_of", whatever their ids.
@@ -148,7 +152,7 @@ Research counts as verified by the AI when a check with its hash says
 languages at least, and one is in the origin language or the note says why not.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
-own language. Any change to the value, its references, origin language or note
+own language. Any change to the value, its references, origin language or notes
 changes the hash. An unverified value is published without its references.
 
 A quote is outside the hash: it adds evidence and changes no statement. It is on
@@ -164,8 +168,8 @@ loses its record, and so does any other entry without a trait text, unless it
 is a new word or still in a link of "regional_form_of". Conditions
 that lose a language count as not assessed, and historical background that loses
 one is left out in every language. Links to a technique, creator, creation or generic word whose
-entry is gone are dropped, and a creator that needs traits without that creation, but
-has none, loses its record; a link to an entry that is no technique, to the style itself or
+entry is gone are dropped, and a creator without traits and roles loses its record with
+its last creation; a link to an entry that is no technique, to the style itself or
 to an unknown id fails the build. References are pages, not register sources.
 """
 
@@ -247,7 +251,8 @@ def research_hash(row):
     """The hash that a check of this row of research.jsonl holds; the order of families and references is ignored."""
     value = sorted(row["value"]) if row["field"] == "families" else row["value"]
     references = sorted(json.dumps(reference, sort_keys=True) for reference in row["references"])
-    content = json.dumps([value, references, row["origin_language"], row["origin_language_note"]])
+    notes = [row["origin_language_note"], *([row["credit_note"]] if "credit_note" in row else [])]
+    content = json.dumps([value, references, row["origin_language"], *notes])
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 
@@ -362,6 +367,8 @@ def _values(rows, removed):
         value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
+        if "credit_note" in row:
+            value["credit_note"] = row["credit_note"]
         if slot not in LISTS:
             values[entry_id][slot] = value
             continue
@@ -454,14 +461,19 @@ def _unverified_slots(slots, is_style):
 
 
 def _is_without_traits(slots):
-    """Return whether these are the values of a creator that has no trait text and needs none."""
+    """Return whether these are the values of a creator that has no trait text and needs none to be verified."""
     roles = [role["value"] for role in slots.get(ROLE, [])]
     return not any(slot in slots for slot in TRAITS) and may_lack_traits(roles, slots.get(CREATED))
 
 
+def _may_have_no_text(slots, needs_no_text):
+    """Return whether an entry with these values has a record without a trait text; only creators have CREATOR_SLOTS."""
+    return needs_no_text or any(slots.get(slot) for slot in CREATOR_SLOTS)
+
+
 def _check_complete(entry_id, slots, is_style, needs_no_text):
     absent = [FAMILY] if is_style and FAMILY not in slots else []
-    may_lack = _is_without_traits(slots) or (needs_no_text and not any(slot in slots for slot in BACKGROUND))
+    may_lack = _may_have_no_text(slots, needs_no_text and not any(slot in slots for slot in BACKGROUND))
     if not any(slot in slots for slot in TRAITS) and not may_lack:
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
@@ -470,12 +482,14 @@ def _check_complete(entry_id, slots, is_style, needs_no_text):
     names = ", ".join(" ".join(filter(None, slot)) for slot in absent)
     if absent:
         raise BuildError(f"records/: {'the style ' if is_style else ''}{entry_id} has some values, but lacks {names}")
+    if any(role["value"] == "inventor" for role in slots.get(ROLE, [])) and not slots.get(CREATED):
+        raise BuildError(f"records/: {entry_id} is an inventor, but no technique or piece of theirs is recorded as created")
 
 
 def _with_texts(record, slots, needs_no_text=False):
     """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs."""
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    if not any(traits.values()) and not needs_no_text and not _is_without_traits(slots):
+    if not any(traits.values()) and not _may_have_no_text(slots, needs_no_text):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):
@@ -655,8 +669,10 @@ class _Files:
     def _research_key(self, row):
         _check_fields(
             row, "id", "field", "language", "value", "derived_from", "origin_language", "references",
-            "origin_language_note",
+            "origin_language_note", optional=("credit_note",) if row.get("field") == "created" else (),
         )
+        if "credit_note" in row:
+            _check_text(row["credit_note"])
         self._check_slot(row)
         is_item = slot_of(row["field"], row["language"]) in LISTS
         if is_item:

@@ -50,7 +50,8 @@ Without --domain, creators are counted but not listed. The exit code is 0 when
 user) or null (unverified, or no record). It is null when the trait text of one
 language is unverified; otherwise it is that of the first text there is, in the
 order Chinese, Japanese, English. That of a creator without trait texts is null when
-a role, a link to what it created or its background is unverified; otherwise it is
+a role, a link to what it created or its background is unverified, or when it makes
+pictures or objects and none of its creations is recorded; otherwise it is
 that of the first of these. It is independent of "confirmed", which covers
 the fields of the entry only.
 
@@ -66,7 +67,8 @@ show:
                                                 that link;
                                                 null unless the entry is a technique
      "originators": [{"id", "names",            the creators who originated or designed
-                      "verified_by"}],          it, and the mark of that link
+                      "verified_by"}],          it, and the mark of that link; with a
+                                                "credit_note" when the link has one
      "regional_forms": [{"id", "names",         the versions of single regions of this
                          "verified_by"}],       generic word, and the mark of each word
      "regional_form_of": [{"id", "names",       the generic words that this is a regional
@@ -184,6 +186,7 @@ from ekotoba.dataset import (
     DatasetError,
     entry_groups,
     load,
+    may_lack_traits,
     normalise,
 )
 
@@ -489,10 +492,12 @@ def _trait_values(record):
 def _verifier(record):
     """Return the "verified_by" of the word: one for the trait texts; one unverified text makes it null.
 
-    For a creator without them the roles, creations and background count instead.
+    For a creator without them the roles, creations and background count instead,
+    unless it is one that `may_lack_traits` says needs them.
     """
     values = [value for _, _, value in _trait_values(record)]
-    if not values and record and "role" in record:
+    is_creator = record is not None and "role" in record
+    if not values and is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"]):
         background = filter(None, record["historical_background"].values())
         values = [*record["role"], *record["created"], *background]
     verifiers = [value["verified_by"] for value in values]
@@ -736,7 +741,10 @@ def _users_of(technique_id, dataset):
 def _linking_to(linked_id, field, dataset):
     """Return the entries whose record names `linked_id` in `field`, each with the mark of that link, sorted by id."""
     return [
-        {"id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": link["verified_by"]}
+        {
+            "id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": link["verified_by"],
+            **{field: link[field] for field in ("credit_note",) if field in link},
+        }
         for entry_id, record in sorted(dataset.records.items())
         for link in record.get(field, [])
         if link["value"] == linked_id
@@ -752,7 +760,13 @@ def _linked_words(entry_ids, dataset):
 
 
 def _marked_line(label, item):
-    return f"{label}：{_linked_name(item, item['id'])}［{VERIFICATIONS[item['verified_by']]}］"
+    notes = [VERIFICATIONS[item["verified_by"]], *_credit_notes(item)]
+    return f"{label}：{_linked_name(item, item['id'])}［{'；'.join(notes)}］"
+
+
+def _credit_notes(link):
+    """Return the note on who shares or disputes the credit for a creation, as a list of at most one text."""
+    return [f"歸屬說明：{link['credit_note']}"] if "credit_note" in link else []
 
 
 def _is_invention(creator, entry, dataset):
@@ -900,6 +914,7 @@ def _record_text(record, groups, link_lines, dataset):
             notes.append(f"依據 {'、'.join(map(str, numbers))}")
         if value["origin_language_note"]:
             notes.append(f"沒有可用的原生語言來源：{value['origin_language_note']}")
+        notes += _credit_notes(value)
         return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
 
     is_style, is_creator = "families" in record, "role" in record

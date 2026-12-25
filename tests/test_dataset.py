@@ -274,16 +274,17 @@ def test_damaged_record_is_named(dataset, file, entry_id, path, content):
 
 @pytest.mark.parametrize(
     ("role", "created", "is_accepted"),
-    [("theorist", [], True), ("architect", [], False), ("architect", ["ek-000104"], True)],
+    [("architect", [], True), (None, [], False), (None, ["ek-000104"], True)],
 )
-def test_traits_may_be_absent_only_without_pictures_or_with_creations(dataset, role, created, is_accepted):
-    edit_record(dataset, CREATORS, "ek-000105", ["role"], [{**LINK, "value": role}])
+def test_traits_may_be_absent_only_with_a_role_or_a_creation(dataset, role, created, is_accepted):
+    if role:
+        edit_record(dataset, CREATORS, "ek-000105", ["role"], [{**LINK, "value": role}])
     if created:
         edit_record(dataset, CREATORS, "ek-000105", ["created"], [{**LINK, "value": entry_id} for entry_id in created])
     edit_record(dataset, CREATORS, "ek-000105", ["visual_traits"], {"zh": None, "ja": None, "en": None})
 
     if is_accepted:
-        assert load(dataset).records["ek-000105"]["role"][0]["value"] == role
+        assert load(dataset).records["ek-000105"]["visual_traits"]["en"] is None
     else:
         with pytest.raises(DatasetError, match="ek-000105 has no trait text"):
             load(dataset)

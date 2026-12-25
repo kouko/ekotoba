@@ -99,7 +99,9 @@ and in the kind "creators" only:
     created                       list of record values, each holding the id of a
                                   technique or named piece that the creator
                                   originated or designed, never that of a creator.
-                                  The other direction is not stored
+                                  It may have one more field "credit_note": a text in
+                                  Chinese on who shares, limits or disputes the
+                                  credit. The other direction is not stored
 and in the kind "terms" only:
     regional_form_of              list of record values, each holding the id of the
                                   generic word that this one is the version of one
@@ -107,8 +109,8 @@ and in the kind "terms" only:
                                   "verified_by" is never null here. The generic word
                                   has a record of the kind "terms" too, and is itself
                                   no regional form. The other direction is not stored
-The traits of a creator may be null in every language when "created" is not empty,
-or when there is a role and none of them is one of MAKER_ROLES.
+The traits of a creator may be null in every language when "created" or "role" is
+not empty. Without traits and creations, one of MAKER_ROLES leaves it unverified.
 
 A record value is {"value", "source", "origin": as in a value,
 "verified_by": "ai" | "user" | null, "references": [reference],
@@ -182,7 +184,7 @@ def entry_groups(entry, groups):
 
 
 def may_lack_traits(roles, created):
-    """Return whether a creator with these role ids and created entries needs no trait text."""
+    """Return whether a creator with these role ids and created entries needs no trait text to be verified."""
     return bool(created) or (bool(roles) and MAKER_ROLES.isdisjoint(roles))
 
 
@@ -384,9 +386,7 @@ def _check_record(record, kind, entries, families, groups, sources):
     if is_creator:
         _check_creations(record, entries, sources)
     traits = [record["visual_traits"][language] for language in LANGUAGES]
-    is_exempt = kind == "terms" or (
-        is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"])
-    )
+    is_exempt = kind == "terms" or (is_creator and (record["role"] or record["created"]))
     _check(any(traits) or is_exempt, f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:
@@ -446,6 +446,8 @@ def _check_creations(record, entries, sources):
         _check(role["value"] in ROLES, f"{record['id']} has an unknown role {role['value']!r}")
     for link in record["created"]:
         _check(entries[link["value"]]["domain"] != CREATOR_DOMAIN, f"{link['value']} is a creator, not a creation")
+        if "credit_note" in link:
+            _check_content(link["credit_note"])
 
 
 def _check_regional_forms(records):

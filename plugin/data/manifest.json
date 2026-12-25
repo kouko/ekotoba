@@ -1,12 +1,12 @@
 {
   "files": {
-    "catalogue.json": "3d0039aa62d640be5b1512ee57618c33b9ae8586f83c6944707af20ba1dbca8b",
+    "catalogue.json": "a8519826f0c3a9214290e678dc8b538f6a89e0a2f3428585b6f500ffec951c29",
     "descriptions/amenorira.jsonl": "ea62832a3f4323b5d1511afc99e62eb63c93c733a1dabe2376c4d8f3ff177f6b",
     "descriptions/wikipedia.jsonl": "6ba8238e7d8fc739c180327bfc269727f8d71d9ef99462e096ccb86a371b434c",
     "excluded.jsonl": "4253447a2a5686fd187cd6b93df95bb91500ea23b560ee1932c178b83f348303",
     "held.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "records/creators.jsonl": "1fd2ecbb98be35fad76b47e8580b8b2f8eaf9e77f17fad3b358815970a37b456",
-    "records/styles.jsonl": "7442b22357a4d0abd30607367aefaa415bcd7ef15afc9560bab2686c032acffd",
+    "records/creators.jsonl": "a0f609bf9e2f28aab0f40c6cf606c571daec819bf76af338d978410722c8c8e7",
+    "records/styles.jsonl": "e170e66cae2415568f793613c80b9702edb0169cd27f6315c26812854bdfd1f3",
     "records/terms.jsonl": "5b2ff795f7d62b3923f33f3230d82fae2df25950c4bcaeba2c984e585724390c",
     "retired.jsonl": "03860908869c835dfb36bec424b483316e65d58c91e051291d1d352faa0bc18c",
     "sources.json": "016d76e4d5579a6558d8093a3de069bf57d4bd343f10b65437c33d485fbdc3fa",
@@ -25,7 +25,7 @@
     "visual-basics/style.jsonl": "9436f8a6033ce650a6b0ee07241b29d63bed04abd3b04e9677e7ff4b1c92da3d",
     "visual-basics/subject.jsonl": "54620869afa88faff892dae53add84ab5f7f2beecdff8374a998eb4f7a50efe3",
     "visual-basics/symbols.jsonl": "0d2f9bf3bd5270f1e236e3b630e2ef6b8a20f821fc6aee5861167b18d8d58eca",
-    "visual-creators/creator.jsonl": "9b905d9e992a6ccd66ed4bf2052198545e63f70579ff421e21e52f35e788af20",
+    "visual-creators/creator.jsonl": "a0ca066b20a2dad7c9b573f72ff0dc1814cdbab90da3f53f019d433e1212d683",
     "visual-creators/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "schema_version": 3

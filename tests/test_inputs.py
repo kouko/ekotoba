@@ -26,7 +26,10 @@ MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
     "light-colour", "style", "symbols", "design",
 ]
-CREATOR_FIELDS = ["fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital"]
+CREATOR_FIELDS = [
+    "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",
+    "interior", "product", "fashion",
+]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -401,7 +404,7 @@ def test_style_terms_below_the_threshold_are_kept():
 
 def test_1150_to_1277_design_words_have_a_name_with_its_source(built):
     keys = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
-    words = {row["key"] for row in stored("design-words") if "left_out" not in row}
+    words = {row["key"] for row in stored("design-words") if "left_out" not in row and row["key"].startswith("design:")}
     dataset = load(built[1])
     entries = [dataset.entries[keys[key]] for key in sorted(words)]
     names = [name for entry in entries for name in entry["names"].values() if name]
@@ -838,7 +841,8 @@ def test_every_creator_has_a_field(built):
 
     assert {key for key, row in creators.items() if "omitted" in row} == {DUPLICATE_CREATOR, *SEXUALISES_MINORS}
     assert {entry["domain"] for entry in entries} == {CREATOR_DOMAIN}
-    assert {entry["subcategory"]["value"] for entry in entries} == fields
+    everyone = [dataset.entries[entry_id]["subcategory"]["value"] for entry_id in dataset.domain_entries[CREATOR_DOMAIN]]
+    assert set(everyone) == fields
 
 
 def test_biography_text_is_removed():
@@ -859,3 +863,134 @@ def test_science_fiction_left_the_movements():
 
     assert {decisions[key]["subcategory"] for key in FORMER_MOVEMENTS} == {"style/concept"}
     assert not any("style/movement" in decisions[key]["secondary_categories"] for key in FORMER_MOVEMENTS)
+
+
+NAMED_PEOPLE = {  # name in research/named-people.md -> a name of its creator, where the two differ
+    "photographers of the magazine Provoke": "Provoke", "Shaw studio": "Shaw Brothers Studio", "Pili series": "Pili",
+    "Alois Senefelder": "Aloys Senefelder", "Tomoya Asano": "浅野智也", "Robert W. Wood": "Robert Williams Wood",
+    "Louis Daguerre": "路易・達蓋爾", "Fuji (Instax)": "FUJIFILM", "LOMO / Lomography": "LOMO",
+}
+PASSED_OVER = {"Netflix", "Facebook", "IBM", "KOCCA", "Clip Studio", "Chinese Communist Party"}  # the list in the spec
+MAKERS_NOW_NAMED = {  # the texts of the last round described them without a name
+    "Kazuo Miyagawa", "Arnaldo Ginna", "Bruno Corra", "Max Fleischer", "Te Wei", "Wan Guchan", "Will Vinton",
+    "Gisèle Ansorge", "Nag Ansorge", "Ernst Keller", "Armin Hofmann", "Wes Wilson", "Victor Moscoso",
+}
+DESIGNERS = ("architect", "interior-designer", "product-designer", "fashion-designer")
+
+
+def creators_of(dataset):
+    return {entry_id: dataset.records.get(entry_id) for entry_id in dataset.domain_entries[CREATOR_DOMAIN]}
+
+
+def without_a_role(dataset):
+    return {entry_id for entry_id, record in creators_of(dataset).items() if not (record and record["role"])}
+
+
+def test_every_creator_has_a_role(built):
+    dataset = load(built[1])
+
+    assert len(creators_of(dataset)) > 1217 + 150
+    assert without_a_role(dataset) == set()
+
+
+def test_creator_without_a_role_is_named(built):
+    dataset = load(built[1])
+    dataset.records["ek-008008"]["role"] = []
+
+    assert without_a_role(dataset) == {"ek-008008"}
+
+
+def creator_words(built):
+    dataset = load(built[1])
+    entries = [dataset.entries[entry_id] for entry_id in creators_of(dataset)]
+    return {normalise(word) for entry in entries for language in ("zh", "ja", "en") for word in words(entry, language)}
+
+
+def test_everyone_named_in_the_last_round_is_a_creator(built):
+    table = (DESIGN_RESEARCH / "named-people.md").read_text(encoding="utf-8")
+    named = {NAMED_PEOPLE.get(name, name) for name in re.findall(r"^\| ek-\d{6} \| ([^|]+) \|", table, re.MULTILINE)}
+    held = creator_words(built)
+
+    assert len(named) > 55 and PASSED_OVER < named
+    assert {name for name in named | MAKERS_NOW_NAMED if normalise(name) not in held} == PASSED_OVER
+
+
+def test_people_mentioned_in_passing_are_no_creators(built):
+    held = creator_words(built)
+
+    assert {name for name in PASSED_OVER | {"André Courrèges", "Sen no Rikyu"} if normalise(name) in held} == set()
+
+
+def test_every_invention_has_a_visible_effect(built):
+    dataset = load(built[1])
+    inventors = {
+        entry_id: record for entry_id, record in creators_of(dataset).items()
+        if "inventor" in [role["value"] for role in record["role"]]
+    }
+
+    assert len(inventors) >= 15
+    for entry_id, record in inventors.items():
+        effects = [any(dataset.records[link["value"]]["visual_traits"].values()) for link in record["created"]]
+        assert effects and all(effects), entry_id
+
+
+def test_inventor_without_an_invention_is_named(cache, tmp_path):
+    inputs = copied_inputs(tmp_path)
+    [inventor] = [row["id"] for row in stored("selection") if row["key"] == "author:harry_brearley"]
+    path = inputs / "records" / "research.jsonl"
+    write_rows(path, *[row for row in read_rows(path) if (row["id"], row["field"]) != (inventor, "created")])
+
+    with pytest.raises(BuildError, match=f"{inventor} is an inventor"):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+
+def verified_by_role(built, capsys):
+    """Return {role: English names of the verified creators that a search for the role lists}."""
+    found = {}
+    for role in DESIGNERS:
+        assert main(["search", role, "--domain", CREATOR_DOMAIN, "--all", "--json"], root=built[1]) == 0
+        results = json.loads(capsys.readouterr().out)["results"]
+        found[role] = {result["names"]["en"] for result in results if result["verified_by"]}
+    return found
+
+
+def test_ten_verified_creators_for_each_design_role(built, capsys):
+    found = verified_by_role(built, capsys)
+
+    assert {role: len(names) for role, names in found.items() if len(names) < 10} == {}
+    assert "Zaha Hadid" in found["architect"] and "Eileen Gray" in found["interior-designer"]
+    assert "Hans J. Wegner" in found["product-designer"] and "Issey Miyake" in found["fashion-designer"]
+
+
+def test_designer_whose_role_has_one_page_is_not_counted(built, capsys):
+    found = verified_by_role(built, capsys)
+
+    assert normalise("Gerrit Rietveld") in creator_words(built)
+    assert "Gerrit Rietveld" not in found["architect"] | found["product-designer"]
+    assert "Lilly Reich" not in found["interior-designer"]
+
+
+def lines_shown(built, capsys, key, *starts):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
+    assert main(["show", entry_id], root=built[1]) == 0
+    return [line for line in capsys.readouterr().out.splitlines() if line.startswith(starts)]
+
+
+def test_piece_and_its_designers_show_each_other(built, capsys):
+    [designer] = lines_shown(built, capsys, "design:wassily_chair", "設計者：")
+    assert designer.startswith("設計者：馬塞爾·布勞耶")
+    assert any("瓦西里B3椅" in line for line in lines_shown(built, capsys, "author:marcel_breuer", "設計的作品："))
+    assert len(lines_shown(built, capsys, "design:lc4_chaise_longue", "設計者：")) == 3  # all who shared the design
+
+
+def test_disputed_credit_is_noted_where_the_reader_meets_it(built, capsys):
+    for key in ("design:brno_chair", "design:barcelona_chair", "miniskirt", "design:stainless_steel"):
+        credited = lines_shown(built, capsys, key, "設計者：", "發明者：")
+        assert credited and all("歸屬說明：" in line and "爭議" in line for line in credited), key
+    [carbon] = lines_shown(built, capsys, "design:carbon_fiber", "設計者：", "發明者：")
+    assert "進藤昭男" in carbon and "聚丙烯腈" in carbon  # he made one kind of it
+
+    noted = {(row["id"], row["value"]) for row in stored("records/research") if row.get("credit_note")}
+    outcomes = read_rows(DESIGN_RESEARCH / "creator-outcomes.jsonl")
+    disputed = {(row["id"], row["link"]) for row in outcomes if row["outcome"] == "disputed credit"}
+    assert disputed and disputed <= noted

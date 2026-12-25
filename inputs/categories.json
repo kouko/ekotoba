@@ -233,7 +233,7 @@
         {
           "id": "creator",
           "name": {"zh": "創作者", "ja": "クリエイター", "en": "Creator"},
-          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "holds": "People, studios, groups and companies who make, design, invent, publish or explain what this dataset describes, by the field they are best known for.",
           "serves": {"image-prompt": "whose visible manner the picture follows"},
           "subcategories": [
             {"id": "creator/fine-art", "name": {"zh": "美術", "ja": "美術", "en": "Fine art"}},
@@ -242,7 +242,11 @@
             {"id": "creator/animation", "name": {"zh": "動畫", "ja": "アニメーション", "en": "Animation"}},
             {"id": "creator/comics", "name": {"zh": "漫畫", "ja": "漫画", "en": "Comics"}},
             {"id": "creator/illustration", "name": {"zh": "插畫", "ja": "イラストレーション", "en": "Illustration"}},
-            {"id": "creator/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}}
+            {"id": "creator/graphic-digital", "name": {"zh": "平面與數位", "ja": "グラフィック・デジタル", "en": "Graphic and digital"}},
+            {"id": "creator/architecture", "name": {"zh": "建築", "ja": "建築", "en": "Architecture"}},
+            {"id": "creator/interior", "name": {"zh": "室內設計", "ja": "インテリアデザイン", "en": "Interior design"}},
+            {"id": "creator/product", "name": {"zh": "產品與家具", "ja": "プロダクト・家具", "en": "Products and furniture"}},
+            {"id": "creator/fashion", "name": {"zh": "時尚", "ja": "ファッション", "en": "Fashion"}}
           ]
         }
       ]

@@ -449,10 +449,30 @@ def test_roles_and_creations_are_built(stored, out):  # noqa: F811
     assert (built(OTHER_CREATOR, "role"), built(OTHER_CREATOR, "created")) == (
         [("product-designer", "user")], [(TERM, None)])
 
-    # Without its only creation, a maker without traits has nothing left to show.
+    # A maker without traits keeps its role when its only creation goes.
     edit_rows(stored / "selection.jsonl", "key", "top light", status="retired")
     build(stored, RECORD_CLAIMS, out)
-    assert load(out).records.keys() == {CREATOR}
+    assert (built(OTHER_CREATOR, "role"), built(OTHER_CREATOR, "created")) == ([("product-designer", "user")], [])
+
+
+def test_inventor_without_a_creation_is_named(stored, out):  # noqa: F811
+    add_checked(stored, research(CREATOR, "role", None, "inventor"))
+
+    with pytest.raises(BuildError, match=f"{CREATOR} is an inventor, but no technique or piece of theirs is recorded"):
+        build(stored, RECORD_CLAIMS, out)
+
+
+def test_credit_note_of_a_creation_is_built_and_part_of_the_check(stored, out):  # noqa: F811
+    noted = research(CREATOR, "created", None, GLAZE, credit_note="兩人合作。")
+    add_checked(stored, noted)
+    add_rows(stored, "records/research.jsonl", research(CREATOR, "created", None, TERM))
+
+    build(stored, RECORD_CLAIMS, out)
+
+    links = {link["value"]: link for link in load(out).records[CREATOR]["created"]}
+    assert (links[GLAZE]["credit_note"], links[GLAZE]["verified_by"]) == ("兩人合作。", "ai")
+    assert "credit_note" not in links[TERM]
+    assert research_hash(noted) != research_hash({**noted, "credit_note": "單獨設計。"})
 
 
 def test_named_creator_without_traits_needs_the_rest_verified(stored, out):  # noqa: F811
@@ -766,6 +786,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("source-paraphrases", source_paraphrase(url="https://github.com/x/visual-style-compendium"),
          "visual-style-compendium"),
         ("source-paraphrases", source_paraphrase(), "does not cite"),
+        ("research", {**research(CREATOR, "role", None, "artist"), "credit_note": "兩人合作。"}, "credit_note"),
         ("source-paraphrases", source_paraphrase(check={"result": "supported"}), "hash"),
     ],
 )
@@ -814,10 +835,10 @@ def test_incomplete_style_is_named(stored, out, left_out, named):  # noqa: F811
     ("row", "named"),
     [
         (original_name(), "visual_traits"),
-        (research(CREATOR, "role", None, "architect"), "visual_traits"),
+        (original_name(CREATOR), "visual_traits"),
         (research(TERM, "historical_background", "zh", "玻璃屋頂採光。"), "historical_background ja"),
     ],
-    ids=["no-trait-text", "maker-without-traits-or-creations", "background-in-one-language"],
+    ids=["no-trait-text", "creator-without-traits-role-or-creations", "background-in-one-language"],
 )
 def test_incomplete_term_or_creator_is_named(stored, out, row, named):  # noqa: F811
     add_checked(stored, row)

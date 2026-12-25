@@ -1066,7 +1066,7 @@
       "categories": [
         {
           "file": "visual-creators/creator.jsonl",
-          "holds": "People and studios whose visible manner of making pictures is described, by the field they are best known for.",
+          "holds": "People, studios, groups and companies who make, design, invent, publish or explain what this dataset describes, by the field they are best known for.",
           "id": "creator",
           "name": {
             "en": "Creator",
@@ -1086,11 +1086,27 @@
               }
             },
             {
+              "id": "creator/architecture",
+              "name": {
+                "en": "Architecture",
+                "ja": "建築",
+                "zh": "建築"
+              }
+            },
+            {
               "id": "creator/comics",
               "name": {
                 "en": "Comics",
                 "ja": "漫画",
                 "zh": "漫畫"
+              }
+            },
+            {
+              "id": "creator/fashion",
+              "name": {
+                "en": "Fashion",
+                "ja": "ファッション",
+                "zh": "時尚"
               }
             },
             {
@@ -1126,11 +1142,27 @@
               }
             },
             {
+              "id": "creator/interior",
+              "name": {
+                "en": "Interior design",
+                "ja": "インテリアデザイン",
+                "zh": "室內設計"
+              }
+            },
+            {
               "id": "creator/photography",
               "name": {
                 "en": "Photography",
                 "ja": "写真",
                 "zh": "攝影"
+              }
+            },
+            {
+              "id": "creator/product",
+              "name": {
+                "en": "Products and furniture",
+                "ja": "プロダクト・家具",
+                "zh": "產品與家具"
               }
             }
           ]
