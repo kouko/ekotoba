@@ -159,6 +159,9 @@ that says it, **at the same scope**:
   one, unless it is marked "citation needed" (user, 2026-12-25). In other editions it
   supports nothing alone, and two such passages together support nothing either. Two
   Wikipedia editions are never independent of each other.
+- When you use Wikipedia, read and cite the edition of the origin language wherever it
+  has the page; other editions are often shortened. Cite another edition only for what
+  the origin edition lacks (user, 2026-12-25).
 - When a usable source contradicts a statement, name the disagreement or leave the
   statement out. A passage without a source of its own, such as one marked "citation
   needed", contradicts nothing and supports nothing.
