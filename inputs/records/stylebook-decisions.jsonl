@@ -1480,7 +1480,7 @@
 {"key": "style:gelatin_silver", "id": "ek-009055", "families": ["photography"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-006572"]}
 {"key": "style:generative_ai_image", "id": "ek-009056", "families": ["3d-games"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:genga_sketch", "id": "ek-009057", "families": ["animation", "drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
-{"key": "style:german_expressionism", "id": "ek-009058", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"], "techniques": ["ek-008801"]}
+{"key": "style:german_expressionism", "id": "ek-009058", "families": ["film-tv"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook", "ekotoba-research"]}
 {"key": "style:gesture_drawing", "id": "ek-009059", "families": ["drawing-painting"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}
 {"key": "style:ghibli_studio", "id": "ek-009060", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"], "techniques": ["ek-001533", "ek-008777"]}
 {"key": "style:ghost_in_the_shell", "id": "ek-009061", "families": ["animation"], "conditions": {"zh": [], "ja": [], "en": []}, "derived_from": ["comfyui-stylebook"]}

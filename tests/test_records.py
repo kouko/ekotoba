@@ -65,6 +65,10 @@ def page(language, host=None):
     }
 
 
+def wikipedia(language):
+    return {**page(language), "url": f"https://{language}.wikipedia.org/wiki/Hair"}
+
+
 def research(entry_id, field, language, value, **changes):
     return {
         "id": entry_id, "field": field, "language": language, "value": value, "derived_from": [],
@@ -308,13 +312,15 @@ def test_change_after_the_check_makes_a_value_unverified(stored, out, changes): 
     [
         ({"references": [page("ja"), page("ja", "other")]}, {}, None),
         ({"references": [page("ja"), {**page("en", "ja"), "url": "https://ja.example.org/en"}]}, {}, None),
+        ({"references": [wikipedia("ja"), wikipedia("en")]}, {}, None),
+        ({"references": [wikipedia("ja"), page("en")]}, {}, "ai"),
         ({"references": [page("zh"), page("en")]}, {}, None),
         ({"references": [page("zh"), page("en")], "origin_language_note": "The only page is gone."}, {}, "ai"),
         ({}, {"independent": [page("ja")["url"]]}, None),
         ({}, {"result": "unsupported", "reason": "No page mentions hair."}, None),
         ({}, {}, "ai"),
     ],
-    ids=["one-language", "one-host", "no-origin-language", "origin-language-explained", "copied-page", "unsupported",
+    ids=["one-language", "one-host", "two-wikipedias", "wikipedia-and-another", "no-origin-language", "origin-language-explained", "copied-page", "unsupported",
          "two-sources"],
 )
 def test_source_rule(stored, out, changes, result, verified_by):  # noqa: F811

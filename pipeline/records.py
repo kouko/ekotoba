@@ -150,6 +150,7 @@ regional form fails the build, and so does a style on either side.
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
 languages at least, and one is in the origin language or the note says why not.
+All editions of Wikipedia count as one host.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
 own language. Any change to the value, its references, origin language or notes
@@ -427,6 +428,12 @@ def _researched(row, check):
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
 
 
+def _site(url):
+    """Return the host of the address; the Wikipedias of all languages are one, as they copy from each other."""
+    host = _page(url)[0]
+    return "wikipedia.org" if host.endswith(".wikipedia.org") else host
+
+
 def _is_verified(row, check):
     if check is None or check["result"] != "supported":
         return False
@@ -437,7 +444,7 @@ def _is_verified(row, check):
     if row["field"] == "original_name":
         return _main_language(row["language"]) in languages
     # With two hosts and two languages, some two pages differ in both.
-    hosts = {_page(page["url"])[0] for page in pages}
+    hosts = {_site(page["url"]) for page in pages}
     origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
     return len(hosts) > 1 and len(languages) > 1 and origin_settled
 

@@ -120,7 +120,7 @@ was printed is part of the look. A 3D animated film is `animation` and
 A value counts as verified only if its references hold
 
 1. at least two independent sources,
-2. on at least two web hosts,
+2. on at least two web hosts, where all Wikipedia editions count as one,
 3. in at least two languages, and
 4. at least one in the **origin language**.
 
