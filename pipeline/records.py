@@ -38,6 +38,10 @@ research.jsonl    one researched value per row:
     "techniques"  null                   id of one entry in the group "technique" that the
                                          style habitually uses; a row for each technique
     "creators"    null                   id of one creator entry; a row for each creator
+    "role"        null                   one id of `ekotoba.dataset.ROLES`, only for a creator;
+                                         a row for each role
+    "created"     null                   id of one technique or named piece that the creator
+                                         originated or designed; a row for each
 
 checks.jsonl      the checker's result for one value of research.jsonl:
     "id", "field", "language"   as in the row that was checked
@@ -61,8 +65,8 @@ stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, eit
                           techniques
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
-                  research.jsonl, except that the value of "techniques" or "creators" is
-                  the list of all their ids. A correction replaces the value of its field and
+                  research.jsonl, except that the value of "techniques", "creators",
+                  "role" or "created" is the list of all their ids. A correction replaces the value of its field and
                   language, or gives one that was missing. That of "original_name"
                   replaces the name in whatever language it was
 
@@ -73,7 +77,9 @@ required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the ch
                   original name, but what is there must be verified. So must every
                   link of a common style to a technique or creator, but it may
                   have none. A creator named by a common style is required
-                  without a row, like a term; a technique is not
+                  without a row, like a term; a technique is not. Its roles and
+                  creations must be verified too, and it needs no traits where a
+                  creator record may lack them
 
 synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: whether a
                   name or synonym, given as the dataset shows it, names the entry.
@@ -116,13 +122,14 @@ FORBIDDEN_PROJECT. Quotes and paraphrases are one line each.
 
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. The links to techniques count as one value here, and so do
-those to creators: one row of research replaces all techniques of the decision.
+those to creators, the roles and the creations: one row of research replaces all
+techniques of the decision.
 An entry gets a style record when it has a value that only styles have, is
 required as a style, or is in the main category "style", whatever its group. A
 style record needs families and a trait text: a style with only some of
 them fails the build, unless a removed source took the others. Other entries get
-a record when they have a trait text; one with other values only fails the build
-in the same way. So does historical background, or conditions, in some languages
+a record when they have a trait text, and a creator also when `may_lack_traits`
+says that it needs none; one with other values only fails the build in the same way. So does historical background, or conditions, in some languages
 only.
 
 Research counts as verified by the AI when a check with its hash says
@@ -144,8 +151,9 @@ Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text. Conditions
 that lose a language count as not assessed, and historical background that loses
-one is left out in every language. Links to a technique or creator whose entry is
-gone are dropped; a link to an entry that is no technique, to the style itself or
+one is left out in every language. Links to a technique, creator or creation whose
+entry is gone are dropped, and a creator that needs traits without that creation, but
+has none, loses its record; a link to an entry that is no technique, to the style itself or
 to an unknown id fails the build. References are pages, not register sources.
 """
 
@@ -159,8 +167,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, STYLE_CATEGORY, entry_groups,
-    normalise,
+    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, entry_groups,
+    may_lack_traits, normalise,
 )
 from pipeline.files import read_rows
 
@@ -183,12 +191,15 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
 # That of the original name is without its language, because an entry has only one.
 FAMILY, TECHNIQUES, CREATORS = ("families", None), ("techniques", None), ("creators", None)
-LINKS = (TECHNIQUES, CREATORS)  # each holds a list of record values
+ROLE, CREATED = ("role", None), ("created", None)
+LINKS = (TECHNIQUES, CREATORS)  # of a style
+CREATOR_SLOTS = (ROLE, CREATED)
+LISTS = (*LINKS, *CREATOR_SLOTS)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in LANGUAGES]
 TRAITS = [("visual_traits", language) for language in LANGUAGES]
 CONDITIONS = [("conditions", language) for language in LANGUAGES]
-SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LINKS]
+SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *LISTS]
 STYLE_SLOTS = {FAMILY, *CONDITIONS, *LINKS}
 
 
@@ -253,9 +264,10 @@ def read_records(inputs, entries, removed):
             _check_complete(entry_id, slots, is_style)
         if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
+        elif rows.entries[entry_id]["domain"] == CREATOR_DOMAIN:
+            kind, record = "creators", _creator(entry_id, slots)
         else:
-            kind = "creators" if rows.entries[entry_id]["domain"] == CREATOR_DOMAIN else "terms"
-            record = _with_texts({"id": entry_id}, slots)
+            kind, record = "terms", _with_texts({"id": entry_id}, slots)
         if record:
             by_kind[kind].append(record)
     records = {record["id"]: record for kind in by_kind.values() for record in kind}
@@ -275,8 +287,8 @@ def read_records(inputs, entries, removed):
 
 
 def _values(rows, removed):
-    """Return {entry id: {slot: record value}}, with a list of them for each of LINKS, and the ids that lost a
-    value to a removed source.
+    """Return {entry id: {slot: record value}}, with a list of them for each of LISTS, and the ids that lost a
+    value to a removed source or a creation to a retired entry.
     """
     values, shortened = defaultdict(dict), set()
     for row in rows.decisions:
@@ -311,12 +323,14 @@ def _values(rows, removed):
         value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
-        if slot not in LINKS:
+        if slot not in LISTS:
             values[entry_id][slot] = value
             continue
         found = links[entry_id, slot]  # stays empty when no linked entry is left, and still replaces the decision
-        if row["value"] in rows.entries:
+        if slot == ROLE or row["value"] in rows.entries:
             found.append(value)
+        elif slot == CREATED:
+            shortened.add(entry_id)
     for (entry_id, slot), found in links.items():
         if found or slot in values[entry_id]:
             values[entry_id][slot] = found
@@ -330,8 +344,11 @@ def _values(rows, removed):
 
         content = row["value"]
         slot = slot_of(row["field"], row["language"])
-        if slot in LINKS:
-            content = [corrected(linked) for linked in content if linked in rows.entries]
+        if slot in LISTS:
+            kept = [item for item in content if slot == ROLE or item in rows.entries]
+            if slot == CREATED and kept != content:
+                shortened.add(row["id"])
+            content = [corrected(item) for item in kept]
         else:
             content = corrected(_in_order(content) if row["field"] == "families" else content)
         if slot == ORIGINAL_NAME:
@@ -383,20 +400,27 @@ def _main_language(code):
 
 def _unverified_slots(slots, is_style):
     """Return the (field, language) of the values that a required entry needs, but that are missing or unverified."""
-    needed = [FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS] if is_style else TRAITS
-    if not is_style and all(slot in slots for slot in BACKGROUND):
-        needed = [*BACKGROUND, *TRAITS]
+    needed = [FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS]
+    if not is_style:
+        background = BACKGROUND if all(slot in slots for slot in BACKGROUND) else []
+        needed = [*background, *([] if _is_without_traits(slots) else TRAITS)]
     unverified = [slot for slot in needed if slot not in slots or not slots[slot]["verified_by"]]
-    unverified += [slot for slot in LINKS if not all(link["verified_by"] for link in slots.get(slot, []))]
+    unverified += [slot for slot in LISTS if not all(item["verified_by"] for item in slots.get(slot, []))]
     name = slots.get(ORIGINAL_NAME)
     if name and not name["verified_by"]:
         unverified.insert(0, ("original_name", name["language"]))
     return unverified
 
 
+def _is_without_traits(slots):
+    """Return whether these are the values of a creator that has no trait text and needs none."""
+    roles = [role["value"] for role in slots.get(ROLE, [])]
+    return not any(slot in slots for slot in TRAITS) and may_lack_traits(roles, slots.get(CREATED))
+
+
 def _check_complete(entry_id, slots, is_style):
     absent = [FAMILY] if is_style and FAMILY not in slots else []
-    if not any(slot in slots for slot in TRAITS):
+    if not any(slot in slots for slot in TRAITS) and not _is_without_traits(slots):
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
         if any(slot in slots for slot in group):
@@ -407,9 +431,9 @@ def _check_complete(entry_id, slots, is_style):
 
 
 def _with_texts(record, slots):
-    """Return the record with the fields that every kind has, or None when there is no trait text."""
+    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs."""
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    if not any(traits.values()):
+    if not any(traits.values()) and not _is_without_traits(slots):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):
@@ -429,8 +453,18 @@ def _style(entry_id, slots, common):
     return record and {
         **record,
         "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
-        **{slot[0]: sorted(slots.get(slot, []), key=lambda link: link["value"]) for slot in LINKS},
+        **_lists(slots, LINKS),
     }
+
+
+def _creator(entry_id, slots):
+    """Return the record, or None when it lacks a trait text that it needs."""
+    record = _with_texts({"id": entry_id}, slots)
+    return record and {**record, **_lists(slots, CREATOR_SLOTS)}
+
+
+def _lists(slots, names):
+    return {slot[0]: sorted(slots.get(slot, []), key=lambda item: item["value"]) for slot in names}
 
 
 def _passages(rows, entries):
@@ -564,7 +598,7 @@ class _Files:
             return  # without the entry it is unknown whether the item is a style
         _check_value("families", row["families"])
         for technique in techniques:
-            self._check_link("techniques", row["id"], technique)
+            self._check_item("techniques", row["id"], technique)
         if row["conditions"] is not None:
             _check_fields(row["conditions"], *LANGUAGES)
             for texts in row["conditions"].values():
@@ -576,9 +610,9 @@ class _Files:
             "origin_language_note",
         )
         self._check_slot(row)
-        is_link = slot_of(row["field"], row["language"]) in LINKS
-        if is_link:
-            self._check_link(row["field"], row["id"], row["value"])
+        is_item = slot_of(row["field"], row["language"]) in LISTS
+        if is_item:
+            self._check_item(row["field"], row["id"], row["value"])
         else:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
@@ -593,7 +627,7 @@ class _Files:
         if slot == ORIGINAL_NAME:
             is_same = _main_language(row["origin_language"]) == _main_language(row["language"])
             _check(is_same, "an original name is in another language than origin_language")
-        return row["id"], *slot, row["value"] if is_link else None
+        return row["id"], *slot, row["value"] if is_item else None
 
     def _check_key(self, row):
         _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
@@ -607,9 +641,9 @@ class _Files:
         _check_fields(row, "id", "field", "language", "value")
         self._check_slot(row)
         _check_value(row["field"], row["value"])
-        if slot_of(row["field"], row["language"]) in LINKS:
-            for linked in row["value"]:
-                self._check_link(row["field"], row["id"], linked)
+        if slot_of(row["field"], row["language"]) in LISTS:
+            for item in row["value"]:
+                self._check_item(row["field"], row["id"], item)
         return row["id"], *slot_of(row["field"], row["language"])
 
     def _required_key(self, row):
@@ -665,7 +699,7 @@ class _Files:
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
         _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
-        self._check_entry(row["id"], is_creator=False if slot in STYLE_SLOTS else None)
+        self._check_entry(row["id"], is_creator=False if slot in STYLE_SLOTS else True if slot in CREATOR_SLOTS else None)
 
     def _check_entry(self, entry_id, is_creator=None):
         """Check that the id was given once and, unless `is_creator` is None, whether the entry is a creator."""
@@ -674,10 +708,13 @@ class _Files:
             in_domain = self.entries[entry_id]["domain"] == CREATOR_DOMAIN
             _check(in_domain == is_creator, f"{entry_id} is {'a' if in_domain else 'no'} creator")
 
-    def _check_link(self, field, entry_id, linked):
-        """Check the id `linked` that the entry `entry_id` names as one of its techniques or creators."""
-        if field == "creators":
-            self._check_entry(linked, is_creator=True)
+    def _check_item(self, field, entry_id, linked):
+        """Check the id `linked` that the entry `entry_id` names in one of LISTS."""
+        if field == "role":
+            _check(linked in ROLES, f"unknown role {linked!r}")
+            return
+        if field in ("creators", "created"):
+            self._check_entry(linked, is_creator=field == "creators")
             return
         self._check_entry(linked)
         _check(linked != entry_id, f"{entry_id} is its own technique")

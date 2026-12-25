@@ -430,6 +430,42 @@ def test_creator_named_by_a_common_style_is_required(stored, out):  # noqa: F811
     assert records[OTHER_CREATOR]["visual_traits"]["en"]["verified_by"] is None
 
 
+def test_roles_and_creations_are_built(stored, out):  # noqa: F811
+    unchecked = research(CREATOR, "role", None, "artist", references=[])
+    add_checked(stored, research(CREATOR, "role", None, "inventor"), research(CREATOR, "created", None, GLAZE))
+    add_rows(stored, "records/research.jsonl", unchecked, research(OTHER_CREATOR, "created", None, TERM))
+    add_rows(
+        stored, "records/corrections.jsonl",
+        {"id": OTHER_CREATOR, "field": "role", "language": None, "value": ["product-designer"]},
+    )
+
+    build(stored, RECORD_CLAIMS, out)
+
+    def built(entry_id, field):
+        return [(item["value"], item["verified_by"]) for item in load(out).records[entry_id][field]]
+
+    assert (built(CREATOR, "role"), built(CREATOR, "created")) == ([("artist", None), ("inventor", "ai")], [(GLAZE, "ai")])
+    assert (built(OTHER_CREATOR, "role"), built(OTHER_CREATOR, "created")) == (
+        [("product-designer", "user")], [(TERM, None)])
+
+    # Without its only creation, a maker without traits has nothing left to show.
+    edit_rows(stored / "selection.jsonl", "key", "top light", status="retired")
+    build(stored, RECORD_CLAIMS, out)
+    assert load(out).records.keys() == {CREATOR}
+
+
+def test_named_creator_without_traits_needs_the_rest_verified(stored, out):  # noqa: F811
+    role = research(CREATOR, "role", None, "company")
+    add_checked(stored, *camera_rows(), research(CAMERA, "creators", None, CREATOR))
+    add_rows(stored, "records/research.jsonl", role)
+    require(stored, CAMERA)
+
+    assert build(stored, RECORD_CLAIMS, out).unverified_required == [missing(CREATOR, "role")]
+
+    add_rows(stored, "records/checks.jsonl", check(role))
+    assert build(stored, RECORD_CLAIMS, out).unverified_required == []
+
+
 def test_technique_links_are_built(stored, out):  # noqa: F811
     decision = {**FOG_DECISION, "techniques": [GLAZE, FLASH]}
     add_rows(stored, "stylebook.jsonl", *STYLEBOOK)
@@ -511,6 +547,8 @@ def test_stylebook_style_is_unverified(stored, out):  # noqa: F811
             "source_paraphrase": [],
             "historical_background": {"zh": None, "ja": None, "en": None},
             "visual_traits": {"zh": None, "ja": None, "en": unverified("Long static shots.", "comfyui-stylebook", "source")},
+            "role": [],
+            "created": [],
         },
     }
 
@@ -634,6 +672,12 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("research", research(CAMERA, "era", None, "both"), "'era'"),
         ("research", research(CAMERA, "creators", None, TERM), TERM),
         ("research", research(CREATOR, "families", None, ["film-tv"]), CREATOR),
+        pytest.param("research", research(CREATOR, "role", None, "sculptor"), "sculptor", id="unknown-role-rejected"),
+        ("research", research(TERM, "role", None, "architect"), TERM),
+        pytest.param("research", research(CREATOR, "created", None, "ek-999999"), "ek-999999",
+                     id="link-to-missing-entry-rejected"),
+        ("research", research(CREATOR, "created", None, OTHER_CREATOR), OTHER_CREATOR),
+        ("corrections", {"id": CREATOR, "field": "role", "language": None, "value": ["sculptor"]}, "sculptor"),
         ("research", research(CAMERA, "techniques", None, FOG), FOG),
         ("research", research(FLASH, "techniques", None, FLASH), "its own technique"),
         ("research", research(CAMERA, "techniques", None, "ek-999999"), "ek-999999"),
@@ -720,12 +764,13 @@ def test_incomplete_style_is_named(stored, out, left_out, named):  # noqa: F811
     ("row", "named"),
     [
         (original_name(), "visual_traits"),
+        (research(CREATOR, "role", None, "architect"), "visual_traits"),
         (research(TERM, "historical_background", "zh", "玻璃屋頂採光。"), "historical_background ja"),
     ],
-    ids=["no-trait-text", "background-in-one-language"],
+    ids=["no-trait-text", "maker-without-traits-or-creations", "background-in-one-language"],
 )
-def test_incomplete_term_is_named(stored, out, row, named):  # noqa: F811
+def test_incomplete_term_or_creator_is_named(stored, out, row, named):  # noqa: F811
     add_checked(stored, row)
 
-    with pytest.raises(BuildError, match=f"{TERM}.*{named}"):
+    with pytest.raises(BuildError, match=f"{row['id']}.*{named}"):
         build(stored, RECORD_CLAIMS, out)

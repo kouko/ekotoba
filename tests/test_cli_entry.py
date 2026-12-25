@@ -98,6 +98,7 @@ def test_show_json(run, dataset):
         },
         "record": None,
         "used_by": [],
+        "originators": [],
     }
 
 
@@ -145,7 +146,8 @@ def test_show_nothing(run, query, status, reason, text):
     code, output = run("show", query, "--json")
     assert code == 1
     assert json.loads(output) == {
-        "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None}
+        "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None,
+        "originators": []}
 
 
 def test_sources_listed(run):

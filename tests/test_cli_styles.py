@@ -191,6 +191,7 @@ def test_missing_origin_language_source_is_explained(run):  # noqa: F811
 
 def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
     camera = json.loads(run("show", "ek-000101", "--json")[1])["record"]
+    assert camera.pop("verified_by") == "ai"
     assert camera == json.loads((dataset / STYLES).read_text(encoding="utf-8").splitlines()[0])
     assert camera["original_name"]["language"] == "ko" and camera["historical_background"]["ja"]["verified_by"] == "ai"
 
@@ -200,7 +201,7 @@ def test_show_json_holds_the_stored_record(run, dataset):  # noqa: F811
     [technique] = stored["techniques"]
     technique["names"] = {"zh": "厚塗", "ja": "厚塗り", "en": None}
 
-    assert json.loads(run("show", "ek-000103", "--json")[1])["record"] == stored
+    assert json.loads(run("show", "ek-000103", "--json")[1])["record"] == {**stored, "verified_by": "user"}
 
 
 def test_mark_in_lists_is_that_of_the_traits_only(run, dataset):  # noqa: F811

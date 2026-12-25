@@ -18,6 +18,9 @@ STYLES = "records/styles.jsonl"
 TERMS = "records/terms.jsonl"
 CREATORS = "records/creators.jsonl"
 
+LINK = {"value": "sculptor", "source": "ekotoba", "origin": "ai", "verified_by": None, "references": [],
+        "origin_language_note": None}
+
 
 @pytest.fixture
 def dataset(tmp_path):
@@ -240,6 +243,11 @@ def test_conditions_not_assessed_differ_from_none():
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "source"], "nowhere", id="record-with-unknown-source"),
         pytest.param(TERMS, "ek-000104", ["visual_traits", "en", "origin_language_note"], "", id="blank-note"),
         pytest.param(CREATORS, "ek-000105", ["visual_traits", "zh", "verified_by"], "nobody", id="unknown-verified-by"),
+        pytest.param(CREATORS, "ek-000105", ["role"], [LINK], id="unknown-role-rejected"),
+        pytest.param(CREATORS, "ek-000105", ["created"], [{**LINK, "value": "ek-000099"}], id="link-to-missing-entry-rejected"),
+        pytest.param(CREATORS, "ek-000105", ["created"], [{**LINK, "value": "ek-000105"}], id="creation-is-a-creator"),
+        pytest.param(CREATORS, "ek-000105", ["visual_traits"], {"zh": None, "ja": None, "en": None},
+                     id="creator-without-traits-or-role"),
         # The Korean page is cited by the original name only.
         pytest.param(STYLES, "ek-000101", ["source_quotes", 0, "url"], "https://example.org/ko/disposable-camera",
                      id="quote-for-an-uncited-page"),
@@ -262,6 +270,23 @@ def test_damaged_record_is_named(dataset, file, entry_id, path, content):
         load(dataset)
 
     assert caught.value.file == file
+
+
+@pytest.mark.parametrize(
+    ("role", "created", "is_accepted"),
+    [("theorist", [], True), ("architect", [], False), ("architect", ["ek-000104"], True)],
+)
+def test_traits_may_be_absent_only_without_pictures_or_with_creations(dataset, role, created, is_accepted):
+    edit_record(dataset, CREATORS, "ek-000105", ["role"], [{**LINK, "value": role}])
+    if created:
+        edit_record(dataset, CREATORS, "ek-000105", ["created"], [{**LINK, "value": entry_id} for entry_id in created])
+    edit_record(dataset, CREATORS, "ek-000105", ["visual_traits"], {"zh": None, "ja": None, "en": None})
+
+    if is_accepted:
+        assert load(dataset).records["ek-000105"]["role"][0]["value"] == role
+    else:
+        with pytest.raises(DatasetError, match="ek-000105 has no trait text"):
+            load(dataset)
 
 
 def test_technique_by_secondary_place_but_never_the_style_itself(dataset):

@@ -55,7 +55,8 @@ entry and joined to it by "id". An entry has at most one. Records of the kind
 entries of other domains. All fields of its kind are present:
     id                            string, the id of the entry
     visual_traits                 {"zh", "ja", "en"}: record value holding what is
-                                  visible, or null; one language at least
+                                  visible, or null; one language at least, except in
+                                  a creator record as said below
     historical_background         {"zh", "ja", "en"}: record value holding why it
                                   looks that way: the materials, equipment, process,
                                   limits or circumstances behind the visible traits;
@@ -90,6 +91,15 @@ and in the kind "styles" only:
                                   record itself
     creators                      list of record values, each holding the id of an
                                   entry of "visual-creators"
+and in the kind "creators" only:
+    role                          list of record values, each holding an id of ROLES;
+                                  empty when nobody has judged it
+    created                       list of record values, each holding the id of a
+                                  technique or named piece that the creator
+                                  originated or designed, never that of a creator.
+                                  The other direction is not stored
+The traits of a creator may be null in every language when "created" is not empty,
+or when there is a role and none of them is one of MAKER_ROLES.
 
 A record value is {"value", "source", "origin": as in a value,
 "verified_by": "ai" | "user" | null, "references": [reference],
@@ -115,6 +125,14 @@ LANGUAGES = ("zh", "ja", "en")
 CREATOR_DOMAIN = "visual-creators"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
+ROLES = {  # id -> its Chinese label
+    "artist": "藝術家", "architect": "建築師", "interior-designer": "室內設計師", "product-designer": "產品設計師",
+    "fashion-designer": "時尚設計師", "studio": "工作室", "group": "團體", "inventor": "發明者", "theorist": "理論家",
+    "publisher": "出版者", "producer": "製作者", "company": "公司",
+}
+MAKER_ROLES = {  # those whose holders make pictures or objects
+    "artist", "architect", "interior-designer", "product-designer", "fashion-designer", "studio", "group",
+}
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
 QUOTE_LIMIT = 300  # characters, also of a paraphrase
 REUSE_BANNED = "reuse not allowed"  # the reason of a missing quote that a paraphrase may stand in for
@@ -151,6 +169,11 @@ def entry_groups(entry, groups):
     """Return the set of groups `entry` is in; `groups` is that of its Dataset."""
     places = [entry["subcategory"], *entry["secondary_categories"]]
     return {groups[place["value"]] for place in places if place["value"] in groups}
+
+
+def may_lack_traits(roles, created):
+    """Return whether a creator with these role ids and created entries needs no trait text."""
+    return bool(created) or (bool(roles) and MAKER_ROLES.isdisjoint(roles))
 
 
 def load(root, local_wiki=None):
@@ -340,8 +363,11 @@ def _check_record(record, kind, entries, families, groups, sources):
     record_id = record["id"]
     is_creator = entries[record_id]["domain"] == CREATOR_DOMAIN
     _check(is_creator == (kind == "creators"), f"{record_id} does not belong in the {kind} records")
+    if is_creator:
+        _check_creations(record, entries, sources)
     traits = [record["visual_traits"][language] for language in LANGUAGES]
-    _check(any(traits), f"{record_id} has no trait text in any language")
+    is_exempt = is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"])
+    _check(any(traits) or is_exempt, f"{record_id} has no trait text in any language")
     for value in traits:
         if value is not None:
             _check_record_value(value, sources)
@@ -383,6 +409,18 @@ def _check_record(record, kind, entries, families, groups, sources):
     for creator in record["creators"]:
         _check_record_value(creator, sources)
         _check(entries[creator["value"]]["domain"] == CREATOR_DOMAIN, f"{creator['value']} is no creator entry")
+
+
+def _check_creations(record, entries, sources):
+    """Check the roles of a creator and the links to what it created."""
+    for field in ("role", "created"):
+        _check_content(record[field], list)
+        for value in record[field]:
+            _check_record_value(value, sources)
+    for role in record["role"]:
+        _check(role["value"] in ROLES, f"{record['id']} has an unknown role {role['value']!r}")
+    for link in record["created"]:
+        _check(entries[link["value"]]["domain"] != CREATOR_DOMAIN, f"{link['value']} is a creator, not a creation")
 
 
 def _check_source_quote(item, record):

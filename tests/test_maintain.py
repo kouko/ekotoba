@@ -761,8 +761,14 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     assert code == 1 and f"{CATS} is no technique" in text
     assert run("correct", CATS, "secondary_categories", "--add", "style/medium", "--by", "user")[0] == 0
     assert f"新：{CATS}（人工修正）" in run(*techniques, "--add", CATS)[1]
+    creations = ("correct", PERSON, "created", "--by", "user")
+    batch_rows = [("role", ["inventor"]), ("created", [CATS])]
+    write(batch, *({"id": PERSON, "field": field, "language": None, "value": value} for field, value in batch_rows))
+    assert run("correct", "--file", str(batch), "--by", "user")[0] == 0
+    assert run(*creations, "--add", WATERCOLOUR)[0] == 0
     assert run("rebuild")[0] == 0
     data = load(out)
+    assert [link["value"] for link in data.records[PERSON]["created"]] == sorted([CATS, WATERCOLOUR])
     record = data.records[WATERCOLOUR]
     assert record["families"]["value"] == ["photography"] and record["conditions"]["zh"]["value"] == []
     assert [link["value"] for link in record["creators"]] == [PERSON]
