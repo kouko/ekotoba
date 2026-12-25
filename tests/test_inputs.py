@@ -1012,6 +1012,15 @@ def test_piece_and_its_designers_show_each_other(built, capsys):
     assert len(lines_shown(built, capsys, "design:lc4_chaise_longue", "設計者：")) == 3  # all who shared the design
 
 
+def test_style_by_inventors_is_their_invention(built, capsys):
+    makers = lines_shown(built, capsys, "ink_wash_animation", "設計者：", "發明者：")
+    assert len(makers) == 4 and all(line.startswith("發明者：") for line in makers)
+    [created] = lines_shown(built, capsys, "author:qian_jiajun", "創造的技術：", "設計的作品：")
+    assert created.startswith("創造的技術：水墨動畫")
+    # An inventor's named piece stays a design.
+    assert lines_shown(built, capsys, "design:chair_no_14", "設計者：", "發明者：")[0].startswith("設計者：")
+
+
 def test_disputed_credit_is_noted_where_the_reader_meets_it(built, capsys):
     for key in ("design:brno_chair", "design:barcelona_chair", "design:marshmallow_sofa", "design:stainless_steel"):
         credited = lines_shown(built, capsys, key, "設計者：", "發明者：")

@@ -771,8 +771,12 @@ def _credit_notes(link):
 
 
 def _is_invention(creator, entry, dataset):
-    """Return whether `entry`, which the creator with this record created, is a technique or material by an inventor."""
-    can_be_invented = _subcategories(entry) & INVENTED_PLACES or "technique" in entry_groups(entry, dataset.groups)
+    """Return whether `entry`, which the creator with this record created, is a technique, style or material by an inventor."""
+    can_be_invented = (
+        entry["category"]["value"] == "style"
+        or _subcategories(entry) & INVENTED_PLACES
+        or "technique" in entry_groups(entry, dataset.groups)
+    )
     return bool(can_be_invented) and any(role["value"] == "inventor" for role in creator["role"])
 
 
