@@ -38,7 +38,8 @@ search:
 domain of the creators and the query is the id or Chinese label of a role: then the
 matches are exactly the creators with that role, those with a "verified_by" first. An original name counts like a synonym, the other texts of the
 record like descriptions. `matched_text` is the text stored there, also when the
-query matched its Simplified form or writes the dot inside a name differently. It
+query matched its Simplified form, writes the dot inside a name differently, or is a
+whole name or synonym apart from its dots and spaces. It
 is "search_forms", with the form itself, when the stored text behind a form cannot
 be determined. A text that is "local_only" comes from the local wiki file, as in an
 entry of `show`; it is unconfirmed and does not count for "confirmed".
@@ -207,7 +208,7 @@ NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
 
 # How well an entry matches, best first.
-EXACT_NAME, EXACT_SYNONYM, PARTIAL, DESCRIPTION = range(4)
+EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, DESCRIPTION = range(5)
 
 # The dot between the parts of a name, in the ways it is written. It touches a letter,
 # so tags such as •_• stay as they are. A full stop counts only between two letters
@@ -395,6 +396,11 @@ def _search_form(text):
     return normalise(MIDDLE_DOT.sub("・", text))
 
 
+def _joined(form):
+    """Return a search form without the dots and spaces of a name."""
+    return MIDDLE_DOT.sub("", form.replace(" ", "")).replace("・", "")
+
+
 def _role_match(record, role):
     """Return what `_match` does for a creator with this role, or None. A verified creator has the better level."""
     if any(value["value"] == role for value in (record or {}).get("role", [])):
@@ -405,14 +411,19 @@ def _role_match(record, role):
 def _match(entry, record, words):
     """Return (level, field, stored text) of the best match, or None."""
     query = " ".join(words)
+    joined_query = _joined(query)
     missing = set(words)
     found = []
     for level, field, text, spellings in _searched_texts(entry, record):
         contained = {word for word in words if any(word in spelling for spelling in spellings)}
+        is_name = level < PARTIAL
+        is_joined_name = is_name and joined_query and any(_joined(spelling) == joined_query for spelling in spellings)
+        if is_joined_name:
+            contained = set(words)
         if contained:
             missing -= contained
             if query not in spellings:
-                level = max(level, PARTIAL)
+                level = max(level, JOINED_NAME if is_joined_name else PARTIAL)
             found.append((level, -len(contained), field, text))
     if missing:
         return None

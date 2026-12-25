@@ -84,6 +84,33 @@ def test_dot_that_joins_no_two_words_stays_what_it_is(search, dataset):
         assert ids(search(query, root=dataset)[1])[0] == entry_id, query
 
 
+@pytest.mark.parametrize(
+    ("name", "query"),
+    [("安娜·範例", "安娜範例"), ("安娜 範例", "安娜・範例"), ("安娜 · 範例", "安娜範例"), ("アンナチェア", "アンナ・チェア")],
+)
+def test_whole_name_is_found_without_its_dots_and_spaces(search, dataset, name, query):
+    file = "visual-creators/creator.jsonl"
+    creator = json.loads((dataset / file).read_text(encoding="utf-8").splitlines()[0])["id"]
+    edit_record(dataset, file, creator, ["names", "zh"], value(name))
+    add_entry(dataset, 10, "甲", synonyms=[name])
+
+    for entry_id, options in [("ek-000010", []), (creator, ["--domain", "visual-creators"])]:
+        results = json.loads(search(query, *options, "--json", root=dataset)[1])["results"]
+        assert [(result["id"], result["matched_text"]) for result in results] == [(entry_id, name)]
+
+
+def test_name_without_dots_ranks_between_exact_and_partial_and_only_when_whole(search, dataset):
+    add_entry(dataset, 10, "星星燈", count=9000)
+    add_entry(dataset, 11, "星・星", count=8000)
+    add_entry(dataset, 12, "甲", synonyms=["星星"])
+    add_entry(dataset, 13, "星・星眼", count=9000)
+    add_entry(dataset, 14, "乙", description="星・星", count=9000)
+    add_entry(dataset, 15, "・ ・")
+
+    assert ids(search("星星", root=dataset)[1]) == ["ek-000012", "ek-000011", "ek-000010"]
+    assert ids(search("・", root=dataset)[1]) == ["ek-000013", "ek-000011", "ek-000015", "ek-000014"]
+
+
 def test_json_reports_the_stored_text_that_matched(search):
     code, output = search("轻蔑的眼神", "--json")
 
