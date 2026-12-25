@@ -10506,6 +10506,7 @@
 {"id": "ek-009821", "field": "category", "language": null, "hash": "b5807af8f51a24323270cadf92fae2272eed72f25fc32ca01dcaffcf56a8d498", "confirmed_by": "ai"}
 {"id": "ek-009821", "field": "descriptions", "language": "en", "hash": "ba40d7cf54f22c04483be801fc43faffdd0e5bbc9fc34f6ceeda19b975c49fd2", "confirmed_by": "ai"}
 {"id": "ek-009821", "field": "names", "language": "en", "hash": "ba736ef7e148fba0a38bb805726d7f84e6cb691ef3fbb9e4e77ceb6346f47f57", "confirmed_by": "ai"}
+{"id": "ek-009821", "field": "names", "language": "ja", "hash": "b7bfa8fba3b7f74f5999b1422fb6eb6e9a643db149a8813991d8b168c1ddc8de", "confirmed_by": "ai"}
 {"id": "ek-009821", "field": "names", "language": "zh", "hash": "afac85b74aad1c88c9115f2d1755b8d159e26106ce8a28dbc98f76281075aa90", "confirmed_by": "ai"}
 {"id": "ek-009821", "field": "subcategory", "language": null, "hash": "e0cb0cd8df42be6afcab809e73c7143a8f2c7a8752534401ccde5c86ad70a194", "confirmed_by": "ai"}
 {"id": "ek-009832", "field": "category", "language": null, "hash": "24fc858244a414f1bb49f4e1e19a56c3b3951358aaffaf125ef5d2df874e7849", "confirmed_by": "ai"}
