@@ -153,7 +153,6 @@ NAMES_OF_ANOTHER_THING = {  # key -> language -> names that a source gave it, bu
     "design:scalloped": {"zh": {"扇形"}},  # the shape of a fan
     "design:exposed_concrete": {"zh": {"混凝土"}},  # any concrete
     "design:coffered_ceiling": {"ja": {"格天井"}},  # the flat Japanese lattice ceiling
-    "design:andon": {"zh": {"行燈"}},  # a lantern carried by hand
     "design:taishi_chair": {"ja": {"太師椅"}},  # the folding armchair of the Song dynasty
 }
 EXAMPLES = {  # the searches that the spec names -> the English name of the word that each means
@@ -719,6 +718,7 @@ def test_name_of_another_thing_is_removed(built):
         for language, wrong in languages.items():
             assert not words(entries[ids[key]], language) & wrong, key
     assert words(entries[ids["design:washitsu"]], "zh") == {"和室"}
+    assert words(entries[ids["design:andon"]], "zh") == {"行燈"}
 
 
 def priority_words(file):
