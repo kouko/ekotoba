@@ -11,8 +11,8 @@ decisions. New words enter through `inputs/style-terms.jsonl` and
 verified and grows as items pass, so the inputs build after every task. A task that
 changes the data format changes loader and build together and rebuilds `plugin/data/`.
 Research runs beside waves 0 to 2, outside the repository; it enters in wave 3.
-Between W2-01 and W3-03 the comparison of a real rebuild with `plugin/data/` is
-expected to differ.
+Every task that changes `inputs/` rebuilds `plugin/data/`, so the comparison of a real
+rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 
 ### Wave 0 — rename
 
@@ -36,19 +36,19 @@ expected to differ.
 ### Wave 2 — the lists enter
 
 **W2-01 New words and their sources**  after: W1-02  acceptance: 5, 10
-- Files: inputs/, pipeline/sources.py, plugin/NOTICES.md, plugin/data/sources.json, tests/test_inputs.py, tests/test_sources.py
+- Files: inputs/, pipeline/sources.py, plugin/NOTICES.md, plugin/data/, tests/test_inputs.py, tests/test_sources.py
 - Test: A5 positive: 1150-to-1277-words; negative: unsourced-word-left-out-with-reason. A10 positive: wardrobe-and-sofa-bed-moved; negative: other-old-name-moved-is-named.
 - Risk: One committed extract with a source id per value and one reader for it (REQ-5, REQ-10). Notes and shape sentences are not imported. Overlaps are judged one by one; a match keeps the old id.
 
 ### Wave 3 — checked content
 
 **W3-01 Checked texts and names of the priority words**  after: W2-01  acceptance: 2, 4
-- Files: inputs/records/, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Files: plugin/data/, inputs/records/, inputs/corrections.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
 - Test: A2 positive: seven-examples-find-their-word; negative: name-of-another-thing-removed. A4 positive: 270-verified-with-80-furniture; negative: unsupported-text-stays-unverified; boundary: word-without-background-is-listed.
 - Risk: Research and check by separate agents, in 26 packets (REQ-2, REQ-4). A rejected text is rewritten at most twice, then the word stays unverified with its reason.
 
 **W3-02 Roles, missed creators, designers and inventors**  after: W3-01  acceptance: 6, 7, 8, 9, 12
-- Files: inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
+- Files: plugin/data/, inputs/records/, inputs/style-terms.jsonl, inputs/selection.jsonl, inputs/decisions.jsonl, inputs/confirmations.jsonl, tests/test_inputs.py
 - Test: A6 positive: every-creator-has-role; negative: missing-role-is-named. A7 positive: named-people-held; boundary: listed-exceptions-absent. A8 positive: invented-technique-has-trait; negative: inventor-without-technique-is-named. A9 positive: ten-verified-per-role; negative: unverified-not-counted. A12 positive: credited-designers-linked; boundary: disputed-credit-noted.
 - Risk: Bulk roles are AI-judged and unverified (REQ-6 to REQ-9, REQ-12). Unnamed makers no source names go to the acceptance report. Texts cover the work only, never private facts.
 
