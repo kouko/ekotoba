@@ -86,7 +86,8 @@ def test_dot_that_joins_no_two_words_stays_what_it_is(search, dataset):
 
 @pytest.mark.parametrize(
     ("name", "query"),
-    [("安娜·範例", "安娜範例"), ("安娜 範例", "安娜・範例"), ("安娜 · 範例", "安娜範例"), ("アンナチェア", "アンナ・チェア")],
+    [("安娜·範例", "安娜範例"), ("安娜 範例", "安娜・範例"), ("安娜 · 範例", "安娜範例"), ("アンナチェア", "アンナ・チェア"),
+     ("M.C. Example", "MC Example")],
 )
 def test_whole_name_is_found_without_its_dots_and_spaces(search, dataset, name, query):
     file = "visual-creators/creator.jsonl"
@@ -236,7 +237,7 @@ def test_original_name_is_searched_like_a_synonym_and_background_like_descriptio
     assert ids(search("緊貼鏡頭", root=dataset)[1]) == ["ek-000012", "ek-000101", "ek-000201"]
 
 
-def test_original_name_of_an_creator_follows_the_rules_on_domains(search, dataset):
+def test_original_name_of_a_creator_follows_the_rules_on_domains(search, dataset):
     name = {
         "value": "가상 감독", "source": "ekotoba", "origin": "manual", "verified_by": "user", "references": [],
         "origin_language_note": None, "language": "ko",

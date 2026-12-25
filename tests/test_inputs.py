@@ -1081,11 +1081,6 @@ def words_added_for_regions():
     return {key for key in selected_keys() if key.startswith("regional:")}
 
 
-def beyond_the_limit(added):
-    """Return the words over the 20 that the spec allows for the regional forms, generic words included."""
-    return sorted(added)[20:]
-
-
 def regional_outcomes(outcome):
     rows = [row for row in read_rows(DESIGN_RESEARCH / "regional-outcomes.jsonl") if row["outcome"] == outcome]
     assert [row for row in rows if not row["reason"].strip()] == []
@@ -1143,9 +1138,8 @@ def test_generic_word_without_a_shared_look_is_listed(built):
     assert without == {row["generic"] for row in regional_outcomes("no shared look")}
 
 
-def test_more_than_20_words_added_for_regions_are_named():
-    assert beyond_the_limit(words_added_for_regions()) == []
-    assert beyond_the_limit({f"regional:{number:02}" for number in range(21)}) == ["regional:20"]
+def test_at_most_20_words_are_added_for_regions():
+    assert len(words_added_for_regions()) <= 20  # generic words included
 
 
 def test_words_added_for_regions_stay_out_of_the_other_counts():

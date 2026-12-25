@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from ekotoba.cli import PLUGIN, _verifier, main
+from ekotoba.cli import PLUGIN, main
 from ekotoba.dataset import load
 from test_cli_creators import linked, show
 from test_cli_design import design  # noqa: F401 (a fixture)
@@ -195,7 +195,7 @@ def test_word_without_regional_forms_has_none_without_scripts(run, design):  # n
     assert found_with_pattern("LINKED", "ek-000201", TERMS, root=design) == {}
 
 
-def test_readme_counts_are_those_of_the_dataset():
+def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
     dataset = load(PLUGIN / "data")
     records = {kind: rows_in(PLUGIN / "data" / "records" / f"{kind}.jsonl") for kind in ("styles", "terms", "creators")}
     words, creators = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-creators"))
@@ -206,7 +206,13 @@ def test_readme_counts_are_those_of_the_dataset():
         ) for record in rows)
         for kind, rows in records.items()
     }
-    verified["creators"] = sum(_verifier(record) is not None for record in records["creators"])  # some have no traits
+    found = {  # the search tells whether a creator is verified, since some have no traits
+        result["id"]: result["verified_by"]
+        for role in {role["value"] for record in records["creators"] for role in record["role"]}
+        for result in json.loads(run("search", role, "--domain", "visual-creators", "--all", "--json", root=PLUGIN / "data")[1])["results"]
+    }
+    assert len(found) == creators
+    verified["creators"] = sum(verifier is not None for verifier in found.values())
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert common == sum(all(

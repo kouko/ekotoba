@@ -216,6 +216,7 @@ EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, DESCRIPTION = range(5)
 MIDDLE_DOT = re.compile(
     r"[·･‧•˙∙⋅ꞏ.．](?:(?<=[^\W_][^.．])|(?<=[^.．])(?=[^\W_])|(?<=[^\W\x00-\x7f].)(?=[^\W\x00-\x7f]))"
 )
+INITIAL_DOT = re.compile(r"(?<=[^\W\d_])\.")
 
 LANGUAGE_NAMES = {  # another language is shown by its code
     "zh": "中文", "ja": "日文", "en": "英文", "ko": "韓文", "fr": "法文", "de": "德文", "it": "義大利文",
@@ -397,8 +398,8 @@ def _search_form(text):
 
 
 def _joined(form):
-    """Return a search form without the dots and spaces of a name."""
-    return MIDDLE_DOT.sub("", form.replace(" ", "")).replace("・", "")
+    """Return a search form without the dots and spaces of a name, the full stops of ASCII initials included."""
+    return INITIAL_DOT.sub("", MIDDLE_DOT.sub("", form.replace(" ", "")).replace("・", ""))
 
 
 def _role_match(record, role):
