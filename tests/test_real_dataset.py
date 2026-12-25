@@ -223,6 +223,7 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("阿爾豐斯·穆夏", "author:much_cover", None),
     ("赫歇爾", "author:john_herschel", None),
     ("アップル", "author:apple", None),
+    ("柯比意", "author:le_corbusier", None),
 ])
 def test_creator_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
     [creator] = [row["id"] for row in stored("selection") if row["key"] == key]

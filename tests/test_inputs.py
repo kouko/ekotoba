@@ -168,6 +168,8 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
     "流線型": "Streamline Moderne",
     "翼背椅": "wing chair",
     "A字輪廓": "A-line",
+    "軒蛇腹": "cornice",
+    "anodized aluminum": "anodized",
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 
@@ -1034,6 +1036,12 @@ def test_style_by_inventors_is_their_invention(built, capsys):
     [created] = lines_shown(built, capsys, "author:qian_jiajun", "創造的技術：", "設計的作品：")
     assert created.startswith("創造的技術：水墨動畫")
     assert lines_shown(built, capsys, "design:weathering_steel", "設計者：", "發明者：")[0].startswith("發明者：美國鋼鐵公司")
+    [inventor] = lines_shown(built, capsys, "graphite_(medium)", "設計者：", "發明者：")
+    assert inventor.startswith("發明者：") and "ek-010908" in inventor and "Joseph Hardtmuth" in inventor
+    [created] = lines_shown(built, capsys, "author:nicolas_jacques_conte", "創造的技術：", "設計的作品：")
+    assert created.startswith("創造的技術：") and "ek-001876" in created and "Joseph Hardtmuth" in created
+    [role] = lines_shown(built, capsys, "author:michael_thonet", "角色：發明者")
+    assert "已查證" in role
     # An inventor's named piece stays a design.
     assert lines_shown(built, capsys, "design:chair_no_14", "設計者：", "發明者：")[0].startswith("設計者：")
 
@@ -1055,10 +1063,14 @@ REGIONAL_FORMS = {  # generic word -> its regional forms, each link found on pag
     # Gassho-zukuri is none: its pages describe a house with a thatched roof, not a kind of thatched roof.
     "design:thatched_roof": {"regional:english_thatched_roof"},
     "design:stilt_house": {"regional:diaojiaolou", "regional:malay_stilt_house"},
-    "canopy_bed": {"design:canopy_bed_jiazichuang", "design:alcove_bed", "design:taiwanese_red_canopy_bed"},
+    "canopy_bed": {
+        "design:canopy_bed_jiazichuang", "design:alcove_bed", "design:taiwanese_red_canopy_bed",
+        "design:peranakan_wedding_bed",
+    },
+    "design:rocking_chair": {"design:boston_rocker"},
     "regional:screen_furniture": {
         "design:folding_screen", "design:tsuitate", "design:chinese_folding_screen", "design:coromandel_screen",
-        "design:sun_moon_and_five_peaks_screen",
+        "design:sun_moon_and_five_peaks_screen", "design:single_panel_screen_on_stand",
     },
     "regional:mirror_stand": {"design:kyodai", "design:gyeongdae", "design:five_panel_mirror_stand"},
     "regional:medicine_chest": {"design:japanese_medicine_chest", "design:yakjang"},
@@ -1087,7 +1099,7 @@ def test_every_checked_link_joins_a_form_to_its_generic_word(built):
         for record in load(built[1]).records.values() for link in record.get("regional_form_of", [])
     ]
 
-    assert len(links) == 16
+    assert len(links) == 19
     assert sorted(links) == sorted((form, generic, "ai") for generic, forms in REGIONAL_FORMS.items() for form in forms)
     left_out = {(row["form"], row["generic"]) for row in regional_outcomes("link left out")}
     assert ("design:gassho_zukuri", "design:thatched_roof") in left_out
@@ -1099,9 +1111,12 @@ def test_generic_word_shows_shared_look_differences_and_forms(built, capsys):
     assert "English thatched roof" in form and "已查證" in form
     [generic] = lines_shown(built, capsys, "regional:english_thatched_roof", "通用詞：")
     assert "茅草屋頂" in generic and "已查證" in generic
+    [rocker] = lines_shown(built, capsys, "design:rocking_chair", "地區版本：")
+    assert "ek-009717" in rocker and "ek-010475" in lines_shown(built, capsys, "design:boston_rocker", "通用詞：")[0]
     beds = lines_shown(built, capsys, "canopy_bed", "地區版本：")
     assert {bed.split("（")[0]: "未查證" in bed for bed in beds} == {
-        "地區版本：拔步床": False, "地區版本：架子床": True, "地區版本：紅眠床": False,  # each with its own mark
+        "地區版本：拔步床": False, "地區版本：架子床": True, "地區版本：紅眠床": False,
+        "地區版本：Peranakan wedding bed": True,  # each with its own mark
     }
 
     [stand] = [row["id"] for row in stored("selection") if row["key"] == "regional:mirror_stand"]
