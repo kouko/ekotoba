@@ -43,6 +43,10 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
 BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}}  # search forms of REFUTED names
+MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
+    "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
+    "couch": ("沙發床", "沙发床", "design:sofa_bed"),
+}
 WORDS_FOR_MINORS = ("ロリ(?!ポップ)", "ショタ", "幼女", "蘿莉", "萝莉", "正太")
 
 
@@ -253,6 +257,7 @@ def test_former_words_are_found_except_the_refuted_ones(dataset):
     corrected = {ids[key]: set().union(*names.values()) for key, names in REFUTED.items()}
     for key, names in SIMPLIFIED_REFUTED.items():
         corrected[ids[key]] |= names
+    corrected |= {ids[key]: set(names) for key, (*names, _) in MOVED.items()}
 
     lost = {
         key: words
@@ -360,14 +365,31 @@ def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
 
     assert len(before) == 9591
-    assert lost(before, dataset) == {}
+    assert lost(before, dataset) == moved_words()
 
 
-def test_lost_id_is_named(dataset):
+def moved_words():
+    """Return what `lost` gives when only the names in MOVED left their entries."""
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    return {ids[key]: {spelling_hash(name) for name in names} for key, (*names, _) in MOVED.items()}
+
+
+@pytest.mark.parametrize(("name", "key"), [(name, key) for *names, key in MOVED.values() for name in names])
+def test_moved_name_finds_its_new_word(lookup, name, key):
+    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
+    results = lookup("search", name, "--all")[1]["results"]
+
+    exact = {result["id"] for result in results if result["matched_text"] in (name, "衣櫃", "沙發床")}
+    assert results[0]["id"] == entry_id and exact == {entry_id}
+
+
+def test_lost_id_or_other_moved_name_is_named(dataset):
     before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
     remaining = {key: entry for key, entry in dataset.entries.items() if key != "ek-008008"}
+    lounge = remaining["ek-004658"]
+    remaining["ek-004658"] = {**lounge, "synonyms": {**lounge["synonyms"], "zh": []}, "search_forms": []}
 
-    assert lost(before, replace(dataset, entries=remaining)).keys() == {"ek-008008"}
+    assert lost(before, replace(dataset, entries=remaining)).keys() == {*moved_words(), "ek-008008", "ek-004658"}
 
 
 def test_every_old_author_is_found_as_a_creator(dataset, lookup):

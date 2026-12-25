@@ -41,6 +41,34 @@
     "url": null,
     "version": "1"
   },
+  "fashionpedia": {
+    "derived_from": [],
+    "licence": "CC BY 4.0",
+    "name": "Fashionpedia",
+    "retrieved": "2026-12-25",
+    "url": "https://fashionpedia.github.io/home/"
+  },
+  "getty-aat": {
+    "derived_from": [],
+    "licence": "CC0-1.0",
+    "name": "Getty Art & Architecture Thesaurus",
+    "retrieved": "2026-12-25",
+    "url": "https://www.getty.edu/research/tools/vocabularies/aat/"
+  },
+  "jta-glossary": {
+    "derived_from": [],
+    "licence": "公共データ利用規約（第1.0版）（PDL1.0）",
+    "name": "観光庁 地域観光資源の多言語解説 用語集",
+    "retrieved": "2026-12-25",
+    "url": "https://www.mlit.go.jp/kankocho/content/001998733.xlsm"
+  },
+  "naer-terms": {
+    "derived_from": [],
+    "licence": "樂詞網學術名詞開放授權：免費使用，須註明出處",
+    "name": "國家教育研究院 樂詞網",
+    "retrieved": "2026-12-25",
+    "url": "https://terms.naer.edu.tw/"
+  },
   "tagcomplete": {
     "derived_from": [],
     "licence": "MIT",
@@ -66,6 +94,13 @@
     "name": "danbooru-zh-dict",
     "url": "https://github.com/wangjue520/danbooru-zh-dict",
     "version": "7054ae0949d88e5c39fe0754ad0d5798c783a4c4"
+  },
+  "web-page": {
+    "derived_from": [],
+    "licence": null,
+    "name": "網頁",
+    "url": null,
+    "version": "address of the page, shown with each value"
   },
   "wikidata": {
     "derived_from": [],

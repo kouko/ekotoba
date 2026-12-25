@@ -18,6 +18,7 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000615", "field": "synonyms", "language": "zh", "by": "user", "remove": "沙發床"}
 {"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
@@ -48,6 +49,7 @@
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
+{"id": "ek-004851", "field": "synonyms", "language": "zh", "by": "user", "remove": "衣櫃"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}

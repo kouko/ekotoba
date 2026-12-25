@@ -12,6 +12,7 @@ A claim is one fact read from a source, a dict of
     value         the source's own text, or an integer for "usage_count"
     source        source id
     article_url, revision   optional
+    origin        optional: "ai" for a name in our own words; otherwise "source"
 A source makes at most one claim per key for each field other than "synonyms"
 and "tag_aliases". Claims for a key that is not selected are ignored once
 their field and source are checked.
@@ -632,7 +633,7 @@ def _value(claim, convert, language=None):
     """Return the output value of a claim; Chinese text becomes Traditional."""
     text = claim["value"]
     shown = convert(text) if language == "zh" else text
-    value = {"value": shown, "source": claim["source"], "origin": "source", "confirmed_by": None}
+    value = {"value": shown, "source": claim["source"], "origin": claim.get("origin", "source"), "confirmed_by": None}
     if shown != text:
         value["original"] = text
     for name in ("article_url", "revision"):

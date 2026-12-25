@@ -64,6 +64,18 @@ def inputs(tmp_path, cache):
         {"key": "style:cat_ears", "kind": "style", "name": "Cat Ears", "aliases": ["not a synonym"], "traits": "Ears."},
         {"key": "author:ren_sample", "kind": "author", "name": "Ren Sample", "aliases": [], "traits": None},
     )
+    write(
+        folder / "design-words.jsonl",
+        {
+            "key": "design:round_table",
+            "names": {
+                "zh": {"value": "圆桌", "source": "getty-aat", "url": "https://vocab.getty.edu/aat/1"},
+                "en": {"value": "round table", "source": "ekotoba"},
+            },
+            "synonyms": {"ja": [{"value": "円卓", "source": "web-page", "url": "https://example.org/table"}]},
+        },
+        {"key": "design:invented_table", "left_out": "no source uses it"},
+    )
     shutil.copy(Path(__file__).parents[1] / "inputs" / "exclusion-rules.json", folder)
     snapshots = {
         source: [
@@ -178,6 +190,9 @@ READ = {
         ("style:cat_ears", "names", "en", "Cat Ears", {}),
         ("author:ren_sample", "names", "en", "Ren Sample", {}),
     ],
+    "getty-aat": [("design:round_table", "names", "zh", "圆桌", {"article_url": "https://vocab.getty.edu/aat/1"})],
+    "web-page": [("design:round_table", "synonyms", "ja", "円卓", {"article_url": "https://example.org/table"})],
+    "ekotoba": [("design:round_table", "names", "en", "round table", {"origin": "ai"})],
 }
 
 
@@ -190,6 +205,17 @@ def test_mapping_to_an_article_not_in_the_extract_is_rejected(inputs, cache):
     write(inputs / "mappings.jsonl", {"key": "cat_ears", "wikipedia": {"en": "Absent article"}})
 
     with pytest.raises(SourceError, match="Absent article"):
+        read_claims(inputs, cache)
+
+
+@pytest.mark.parametrize("row", [
+    {"names": {"zh": {"value": "圆桌", "source": "web-page"}}},  # a page without its address
+    {"names": {}},  # neither a name nor a reason for leaving it out
+])
+def test_design_word_without_a_source_or_a_reason_is_rejected(row, inputs, cache):
+    write(inputs / "design-words.jsonl", {"key": "design:round_table", **row})
+
+    with pytest.raises(SourceError, match="design:round_table"):
         read_claims(inputs, cache)
 
 

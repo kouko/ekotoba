@@ -142,7 +142,7 @@ def test_every_source_has_a_notice():
 
     sections = {part.split("\n", 1)[0].strip(): part for part in re.split(r"^## ", notices, flags=re.MULTILINE)[1:]}
     for source_id, source in SOURCES.items():
-        needed = [source[field] for field in ("name", "url", "licence", "version") if source[field]]
+        needed = [source[field] for field in ("name", "url", "licence", "version", "retrieved") if source.get(field)]
         if source["licence"] == "MIT":
             needed += ["Copyright (c) ", "Permission is hereby granted", 'THE SOFTWARE IS PROVIDED "AS IS"']
         assert [text for text in needed if text not in sections.get(source_id, "")] == [], source_id

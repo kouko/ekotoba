@@ -58,6 +58,41 @@
       "version": "d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8",
       "derived_from": []
     },
+    "getty-aat": {
+      "name": "Getty Art & Architecture Thesaurus",
+      "url": "https://www.getty.edu/research/tools/vocabularies/aat/",
+      "licence": "CC0-1.0",
+      "retrieved": "2026-12-25",
+      "derived_from": []
+    },
+    "jta-glossary": {
+      "name": "観光庁 地域観光資源の多言語解説 用語集",
+      "url": "https://www.mlit.go.jp/kankocho/content/001998733.xlsm",
+      "licence": "公共データ利用規約（第1.0版）（PDL1.0）",
+      "retrieved": "2026-12-25",
+      "derived_from": []
+    },
+    "naer-terms": {
+      "name": "國家教育研究院 樂詞網",
+      "url": "https://terms.naer.edu.tw/",
+      "licence": "樂詞網學術名詞開放授權：免費使用，須註明出處",
+      "retrieved": "2026-12-25",
+      "derived_from": []
+    },
+    "fashionpedia": {
+      "name": "Fashionpedia",
+      "url": "https://fashionpedia.github.io/home/",
+      "licence": "CC BY 4.0",
+      "retrieved": "2026-12-25",
+      "derived_from": []
+    },
+    "web-page": {
+      "name": "網頁",
+      "url": null,
+      "licence": null,
+      "version": "address of the page, shown with each value",
+      "derived_from": []
+    },
     "danbooru-wiki": {
       "name": "Danbooru wiki, from danbooru-db",
       "url": "https://huggingface.co/datasets/JackBinary/danbooru-db",
@@ -81,9 +116,12 @@
     }
   },
   "priority": {
-    "names.zh": ["wikidata", "wangjue520", "amenorira"],
-    "names.ja": ["wikidata", "boorutan", "tagdb-updater"],
-    "names.en": ["comfyui-stylebook", "wikidata", "tagcomplete"],
+    "names.zh": ["wikidata", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary", "web-page"],
+    "names.ja": ["wikidata", "boorutan", "tagdb-updater", "getty-aat", "jta-glossary", "web-page"],
+    "names.en": [
+      "comfyui-stylebook", "wikidata", "tagcomplete", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
+      "wangjue520", "web-page", "ekotoba"
+    ],
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia"],

@@ -15,6 +15,7 @@ from ekotoba.cli import DESIGN_PLACES, main
 from ekotoba.dataset import CREATOR_DOMAIN, load, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
+from pipeline.records import LAST_ID_BEFORE_DESIGN
 from pipeline.sources import SourceError, read_claims
 from test_selection import (  # noqa: F401 (root is a fixture)
     INPUTS, listed, read_rows, root, save, select, write_rows, write_sources,
@@ -220,7 +221,7 @@ def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
 
 
 def copy_style_inputs(root):  # noqa: F811
-    for name in ("style-terms", "mappings", "wikidata", "wikipedia"):
+    for name in ("style-terms", "mappings", "wikidata", "wikipedia", "design-words"):
         shutil.copy(INPUTS / f"{name}.jsonl", root / "inputs")
 
 
@@ -373,6 +374,26 @@ def test_the_five_style_groups_are_filled():
 
 def test_style_terms_below_the_threshold_are_kept():
     assert {row["key"] for row in stored("style-terms")} <= selected_keys()
+
+
+def test_1150_to_1277_design_words_have_a_name_with_its_source(built):
+    keys = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    words = {row["key"] for row in stored("design-words") if "left_out" not in row}
+    dataset = load(built[1])
+    entries = [dataset.entries[keys[key]] for key in sorted(words)]
+    names = [name for entry in entries for name in entry["names"].values() if name]
+
+    assert 1150 <= len(entries) <= 1277
+    assert min(entry["id"] for entry in entries) > LAST_ID_BEFORE_DESIGN
+    assert [entry["id"] for entry in entries if not entry["names"]["en"]] == []
+    assert [name["value"] for name in names if name["source"] == "web-page" and not name.get("article_url")] == []
+
+
+def test_unsourced_design_word_is_left_out_with_a_reason():
+    left_out = {row["key"]: row["left_out"] for row in stored("design-words") if "left_out" in row}
+
+    assert left_out and all(reason.strip() for reason in left_out.values())
+    assert left_out.keys() & (selected_keys() | {row["key"] for row in stored("style-terms")}) == set()
 
 
 def copied_inputs(folder):

@@ -22,6 +22,19 @@ The optional extract stylebook.jsonl, which `pipeline.stylebook` describes, need
 no mapping: an entry made from one of its rows has the key of that row, which no
 tag has. A row that belongs to an entry with another key names nothing here.
 
+The optional extract design-words.jsonl holds the reviewed design words, whose
+names come from many sources. It needs no mapping either:
+
+design-words.jsonl    {"key", "names": {language: name}, "synonyms": {language:
+                  [name]}}, or {"key", "left_out": reason} for a word that gives
+                  no claim: no reliable source uses it, or an entry has it
+    name          {"value", "source": source id} and, if known, "url": the page
+                  or item that uses the name. The source "web-page" stands for
+                  any page without a source of its own, so there "url" is
+                  required. A name of the source "ekotoba" is our own wording
+                  for a thing that its sources name only in another language or
+                  in other words
+
 The local wiki file holds English text of the Danbooru wiki, which has no reuse
 licence. It is private to this machine and never becomes a claim. It covers
 tags of every kind, adult ones too; the lookup joins only the rows of tags that
@@ -54,6 +67,8 @@ from pipeline.rules import finder, read_rules
 
 COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
 WIKI_SOURCE = "danbooru-wiki"
+PAGE_SOURCE = "web-page"  # a page is known by its address, which each of its values carries
+OWN_SOURCE = "ekotoba"
 GENERAL, META = "0", "5"  # Danbooru's category numbers
 
 BATCH = 10  # items or titles per request
@@ -129,6 +144,8 @@ def read_claims(inputs, cache):
     for source, read in EXTRACT_READERS.items():
         if source not in register.get("removed", []):
             claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
+    words = _read_design_words(read_rows(Path(inputs, "design-words.jsonl"), optional=True))
+    claims += [claim for claim in words if claim["source"] not in register.get("removed", [])]
     if STYLEBOOK_SOURCE not in register.get("removed", []):
         claims += _named(STYLEBOOK_SOURCE, _read_stylebook(read_rows(Path(inputs, "stylebook.jsonl"), optional=True)))
     return claims
@@ -381,6 +398,24 @@ def _mapped(rows, mapping, wanted):
 def _read_stylebook(rows):
     for row in rows:
         yield row["key"], "names", "en", row["name"]
+
+
+def _read_design_words(rows):
+    """Yield whole claims, because each name has its own source."""
+    for row in rows:
+        names = [("names", language, name) for language, name in row.get("names", {}).items()]
+        others = row.get("synonyms", {}).items()
+        names += [("synonyms", language, name) for language, listed in others for name in listed]
+        if bool(names) == bool(row.get("left_out")):
+            raise SourceError(f"{row['key']} needs either a name or the reason why it is left out")
+        for field, language, name in names:
+            source, url = name["source"], name.get("url")
+            if source == PAGE_SOURCE and not url:
+                raise SourceError(f"{row['key']}: the name {name['value']!r} has no address of its page")
+            further = {"article_url": url} if url else {}
+            if source == OWN_SOURCE:
+                further["origin"] = "ai"
+            yield from _named(source, [(row["key"], field, language, name["value"], further)])
 
 
 EXTRACT_READERS = {"wikidata": _read_wikidata, "wikipedia": _read_wikipedia}
