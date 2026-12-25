@@ -28,10 +28,11 @@ is two folders above the one that holds this file. The commands need Python
 and `--domain visual-basics` limits it to one domain. Creators are listed only with
 `--domain visual-creators`. `ekotoba` without arguments prints the usage.
 
-Exit code 1 means that nothing was found, which is an answer. Exit code 2 means
-that the command failed: if it names a missing or damaged file, tell the user
-which file and the recovery step it prints, and stop. A Python traceback is a
-failure too, whatever the exit code.
+Exit code 1 means that nothing was found, which is an answer. `show` of a merged id
+also exits with 1: open the id that its message names. Exit code 2 means that the
+command failed: if it names a missing or damaged file, tell the user which
+file and the recovery step it prints, and stop. A Python traceback is a failure too,
+whatever the exit code.
 
 ## Find a word
 
@@ -75,12 +76,14 @@ unverified ones there are, and list them with `--all` when the user wants them.
 **The design styles of a field.** Use `design` with architecture-style, interior-style,
 product-style or fashion-style; `design` also takes form, material and finish. Name the
 verified words, each with one line of its traits, and treat the mark and the unverified
-ones as in a list of styles. 「風格」 of a building, a room, a product or clothes is a design
-style; `styles` is about how a whole picture is rendered.
+ones as in a list of styles. The list holds no traits: take them from `show <id> --json`
+of each word, run in one loop, never from memory. 「風格」 of a building, a room, a
+product or clothes is a design style; `styles` is about how a whole picture is rendered.
 
 **One style, technique, design word or checked term.** Search the name, then `show` the
 entry. Give the historical background, then the visible traits, the necessary conditions
-and the usual techniques, each with its mark. A design word has only the first two.
+and the usual techniques, each with its mark. A design word that is not also a
+picture style has only the first two.
 
 **A word with regional forms**, such as a thatched roof. When `show` lists 地區版本, give
 the shared look, the regional differences that the texts name, then each form with its
@@ -166,7 +169,9 @@ category files are too large to read whole.
    (·, ・, ．, ‧, •): search for one part of the name, or use a pattern with `.` for the
    dot, like `洛特.雷妮格`.
 3. A line in a description or record file has an `id` but not the names. Find its
-   entry by that `id` in the category files. For styles, design words, creators, roles
+   entry by that `id` in the category files. An `id` that is in none of them may be in
+   `data/retired.jsonl`: open the id in its `merged_into`, where null means that the
+   entry was removed and nothing replaced it. For styles, design words, creators, roles
    and regional forms, follow the last section of
    [styles, design words and creators](references/styles-and-authors.md).
 4. In an entry, every value has its `source`, `origin` and `confirmed_by`. The

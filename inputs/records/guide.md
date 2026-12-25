@@ -163,8 +163,9 @@ that says it, **at the same scope**:
   has the page; other editions are often shortened. Cite another edition only for what
   the origin edition lacks (user, 2026-12-25).
 - When a usable source contradicts a statement, name the disagreement or leave the
-  statement out. A passage without a source of its own, such as one marked "citation
-  needed", contradicts nothing and supports nothing.
+  statement out. A passage marked "citation needed", or one without a footnote in a
+  Wikipedia edition other than that of the origin language, contradicts nothing and
+  supports nothing.
 - A contrast, such as "bold in the south, fine in the north", needs a page that makes
   it. One page for each half is not enough.
 
@@ -358,6 +359,8 @@ These are links and ids, not texts. The rule of part 3 applies to each row.
 
 - `role`: in what capacity the creator made or shaped something. The pages must show this
   capacity for work of that kind; one name can have several roles, each in its own row.
+  Return a role that only one page supports too, with that page: it stays 未查證 until the
+  two-source rule of part 3 is met.
 - `created`: a technique, material or named piece that the pages say this creator
   originated or designed. A maker or workshop that only produced it gets no row. Name all
   joint designers, each with a row. Every `inventor` needs at least one `created`.

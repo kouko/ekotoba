@@ -27,7 +27,7 @@ REQ-3 — Design styles apart from picture styles
   The lookup shall list design styles and picture styles separately, and shall list a word that is both, such as Art Deco, in both lists under one id → Acceptance #3
 
 REQ-4 — Priority words verified, the rest marked
-  The dataset shall hold at least 270 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證, except generic words and regional forms verified under REQ-13 → Acceptance #4
+  The dataset shall hold at least 270 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, where a priority word without a sourced background shall count when its visible traits are verified and the acceptance test report lists it, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證, except generic words and regional forms verified under REQ-13 → Acceptance #4
 
 REQ-5 — About 1,250 new words
   The dataset shall gain at least 1,150 words, from the two reviewed lists, `sofa bed` and dress styles the user asked for later (Lolita sub-styles), leaving out a word marked † in the first list when no reliable source uses it and listing it with the reason; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #5

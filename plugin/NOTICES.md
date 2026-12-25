@@ -175,7 +175,7 @@ SOFTWARE.
 - Version: d7dad2ca4a8cd00d642bac9fb9238f9eddce37a8
 - Licence: MIT
 
-Used for English names and trait texts of styles, terms and authors, taken from
+Used for English names and trait texts of styles, terms and creators, taken from
 `inputs/stylebook.jsonl` in the repository, which holds only a part of each item.
 
 ```text
@@ -228,7 +228,7 @@ researched, marked as made by AI or by hand. No licence is stated for it.
 - Name: ekotoba-research
 - Version: 1
 
-The project's own texts about styles, terms and authors in `data/records/`, written
+The project's own texts about styles, terms and creators in `data/records/`, written
 and checked by AI. Each names the web pages that support it. No licence is stated
 for these texts.
 

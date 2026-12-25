@@ -49,9 +49,10 @@ them, so search for them by name or description:
 | lamps | `objects/household` |
 | fabrics and patterns | `clothing/pattern-fabric` |
 
-A design word has a background, traits and an original name, but no families, conditions
-or techniques. Many have no text yet: `show` then prints 未查證 on a line of its own. Give
-the names and any 來源說明, and say that the dataset does not describe the look.
+A design word that is not also a picture style has a background, traits and an original
+name, but no families, conditions or techniques. Many have no text yet: `show` then prints
+未查證 on a line of its own. Give the names and any 來源說明, and say that the dataset does
+not describe the look.
 
 Variants of a dress style, such as those of Lolita, are not linked to it, and their
 Chinese names may be written differently. Search the English name of the style too.
