@@ -31,7 +31,8 @@ design-words.jsonl    {"key", "names": {language: name}, "synonyms": {language:
                   no claim: no reliable source uses it, or an entry has it.
                   A word with a name can have "descriptions": {language: text},
                   each text with the members of a name. It is only there if the
-                  record of the source is about the same thing as the word
+                  record of the source is about the same thing as the word.
+                  A Chinese one must be Traditional and is not converted
     name          {"value", "source": source id} and, if known, "url": the page
                   or item that uses the name. The source "web-page" stands for
                   any page without a source of its own, so there "url" is
@@ -420,6 +421,8 @@ def _read_design_words(rows):
             further = {"article_url": url} if url else {}
             if source == OWN_SOURCE:
                 further["origin"] = "ai"
+            if (field, language) == ("descriptions", "zh"):
+                further["traditional"] = True
             yield from _named(source, [(row["key"], field, language, name["value"], further)])
 
 

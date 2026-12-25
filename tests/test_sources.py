@@ -74,6 +74,7 @@ def inputs(tmp_path, cache):
             },
             "synonyms": {"ja": [{"value": "円卓", "source": "web-page", "url": "https://example.org/table"}]},
             "descriptions": {
+                "zh": {"value": "圓形的家具。", "source": "getty-aat", "url": "https://vocab.getty.edu/aat/1"},
                 "en": {"value": "Tables that are round.", "source": "getty-aat", "url": "https://vocab.getty.edu/aat/1"},
             },
         },
@@ -195,6 +196,10 @@ READ = {
     ],
     "getty-aat": [
         ("design:round_table", "names", "zh", "圆桌", {"article_url": "https://vocab.getty.edu/aat/1"}),
+        (
+            "design:round_table", "descriptions", "zh", "圓形的家具。",
+            {"article_url": "https://vocab.getty.edu/aat/1", "traditional": True},
+        ),
         (
             "design:round_table", "descriptions", "en", "Tables that are round.",
             {"article_url": "https://vocab.getty.edu/aat/1"},

@@ -268,8 +268,8 @@ data of the J. Paul Getty Trust, which makes the Getty vocabularies available un
 (https://data.getty.edu/vocabularies/docs):
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Changed: Chinese scope notes had their characters converted to the Traditional forms of this
-dataset, and a scope note that held its whole text twice is given once.
+Changed: some Chinese names had characters converted to the Traditional forms of this dataset,
+and a scope note that held its whole text twice is given once.
 
 ## jta-glossary
 

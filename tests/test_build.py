@@ -100,6 +100,13 @@ def test_priority_and_conversion(out):
     }
 
 
+def test_text_known_to_be_traditional_stays_as_its_source_gives_it(inputs, out):
+    text = claim("glare", "descriptions", "遠征用的家具。", "amenorira", "zh", traditional=True)
+    build(inputs, CLAIMS + [text], out)
+
+    assert load(out).entries["ek-000007"]["descriptions"]["zh"] == value("遠征用的家具。", "amenorira")
+
+
 def test_stored_phrase_replaces_a_wrong_conversion(inputs, out):
     rows = [
         {"source": "粉发", "traditional": "粉髮"},

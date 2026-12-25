@@ -63,7 +63,8 @@ records/          optional, with stylebook.jsonl: the records of styles, terms a
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
-Chinese becomes Traditional by OpenCC, except where a phrase of
+Chinese becomes Traditional by OpenCC, except in a claim with "traditional": true,
+whose text is Traditional already and stays as it is, and where a phrase of
 chinese-conversions.jsonl occurs in the source text. Where phrases overlap, the
 one that begins first counts, and of those the longest. So a longer phrase can
 protect a word, as "粉发光" does from the rule for "粉发".
@@ -630,9 +631,9 @@ def _correct(entry, corrections, blocked):
 
 
 def _value(claim, convert, language=None):
-    """Return the output value of a claim; Chinese text becomes Traditional."""
+    """Return the output value of a claim; Chinese text becomes Traditional, unless the claim says it is."""
     text = claim["value"]
-    shown = convert(text) if language == "zh" else text
+    shown = convert(text) if language == "zh" and not claim.get("traditional") else text
     value = {"value": shown, "source": claim["source"], "origin": claim.get("origin", "source"), "confirmed_by": None}
     if shown != text:
         value["original"] = text
