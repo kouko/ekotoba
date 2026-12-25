@@ -1,6 +1,5 @@
 # Design vocabulary and creators — spec
 intent: 2026-12-25-expand-design-fields@a043052
-confirmed-behavior: 2026-12-25 @ad9c891
 pre-build-review: required — the domain id, record fields and JSON output that image-prompt and later skills read are renamed and extended, a public contract
 
 Terms: a **design word** is a word of the new main category `design`. A **design
@@ -27,7 +26,7 @@ REQ-3 — Design styles apart from picture styles
   The lookup shall list design styles and picture styles separately, and shall list a word that is both, such as Art Deco, in both lists under one id → Acceptance #3
 
 REQ-4 — Priority words verified, the rest marked
-  The dataset shall hold between 270 and 305 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證 → Acceptance #4
+  The dataset shall hold between 270 and 305 priority words, at least 80 of them furniture words, whose historical background and visible traits are verified, and WHEN the user opens one, the lookup shall show the background, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證, except generic words and regional forms verified under REQ-13 → Acceptance #4
 
 REQ-5 — About 1,250 new words
   The dataset shall gain between 1,150 and 1,277 words from the two reviewed lists and `sofa bed`, leaving out a word marked † in the first list when no reliable source uses it and listing it with the reason; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #5
@@ -72,7 +71,7 @@ REQ-13 — Generic words and regional forms
 - H-line, I-line, plain weave and twill are left out. user-decided (2026-12-25).
 - Names in the list are raw. Those of priority words are checked in all three languages. A name that names something else is corrected or left empty: 壁龕 for tokonoma stays only if sources use it, and 床之間 is added from a source. Spellings that differ from the user's seven examples enter as synonyms only from a source; if none has one, the wording goes back to the user before the build ends.
 - Two earlier matches are taken back: `balloon silhouette` is not the bubble skirt `ek-002408`, and `sportswear style` is not the garment `ek-001085`. Each may enter as an unverified word beyond the list, under the same source rule; they are not counted in REQ-5. Possible overlaps with `ek-006568`, `ek-009499`, `ek-009010` and `ek-008866` are judged one by one through the reviewed mapping.
-- Rename: domain `visual-authors` to `visual-creators`, category `author` to `creator` with its subcategories, record kind and field `authors` to `creators`, `author_total` to `creator_total`, label 作者 to 創作者. `SKILL.md` and `references/styles-and-authors.md`, with the part on reading files without the command, move to the new names and describe `design`, `role` and `created`. `schema_version` becomes 3 for the output and the dataset. user-decided for `creator` and `role` (2026-12-24, 2026-12-25). The old names are not kept as aliases. agent-decided: nothing outside this repository reads them yet, and two names would have to be kept in step. Plugin metadata keeps its own `author` field.
+- Rename: domain `visual-authors` to `visual-creators`, category `author` to `creator` with its subcategories, record kind and field `authors` to `creators`, `author_total` to `creator_total`, label 作者 to 創作者. `SKILL.md` and `references/styles-and-authors.md`, with the part on reading files without the command, move to the new names and describe `design`, `role`, `created` and `regional_form_of`, with how to find the forms of a generic word by reading the files. `schema_version` becomes 3 for the output and the dataset. user-decided for `creator` and `role` (2026-12-24, 2026-12-25). The old names are not kept as aliases. agent-decided: nothing outside this repository reads them yet, and two names would have to be kept in step. Plugin metadata keeps its own `author` field.
 - New subcategories `creator/architecture`, `creator/interior`, `creator/product` and `creator/fashion`. The 16 architects and 4 product designers now filed elsewhere move there; ids stay. An inventor is filed under the field where the technique is used. agent-decided.
 - `role` is a list, since one person can be artist and inventor. Ids and labels: `artist` 藝術家, `architect` 建築師, `interior-designer` 室內設計師, `product-designer` 產品設計師, `fashion-designer` 時尚設計師, `studio` 工作室, `group` 團體, `inventor` 發明者, `theorist` 理論家, `publisher` 出版者, `producer` 製作者, `company` 公司. `artist` covers photographers, directors, comic artists and graphic designers, whom the subcategory tells apart. `theorist` and `company` are added to the roles proposed earlier, because Chevreul and Apple fit none of them. In the creator domain a query equal to a role label or id returns exactly the creators holding that role, verified ones first, and no one whose texts merely contain the word. Role labels do not count toward `creator_total`.
 - `created` holds the ids of techniques and named pieces that a creator originated or designed, each link a record value checked like a named creator. The effect shown is the trait text of the linked entry, never a second copy. The originator of a technique is derived by the lookup, as `used_by` is. Every creator with the role `inventor` has at least one. The label of an originator is 發明者 when that creator is an inventor and the entry is a technique, otherwise 設計者. Boulle marquetry counts as a technique here.
@@ -85,25 +84,27 @@ REQ-13 — Generic words and regional forms
 - `retired.jsonl` gains `merged_into`, null when nothing replaced the entry. Both ids now retired get theirs from the recorded merge.
 - Creator texts cover the work only: no private facts. The minors boundary applies to all new words.
 - Sources: Getty AAT and ULAN, Wikidata, the glossaries of 観光庁, 樂詞網 and Fashionpedia, each under the terms recorded in `research/`. A site that refused access earlier is not asked again.
-- Not doing: prompt output, image tests, model recognition, bulk appliance or garment names, furniture beyond the reviewed list, `sofa bed` and REQ-13, links from design styles to creators.
+- Not doing: prompt output, image tests, model recognition, bulk appliance or garment names, furniture other than the reviewed list, `sofa bed` and the words added under REQ-13; links from design styles to creators.
 
 ### Output and data, schema version 3
 
 | place | change |
 |---|---|
 | `search` | `author_total` becomes `creator_total`; `matched_field` gains `role` |
-| `show` | every record gains a word-level `verified_by`, null when unverified; `record.authors` becomes `record.creators`; a creator record adds `role`, a list of values each with `value`, the Chinese `label` and `verified_by`, and `created`, the latter with `names` and `visual_traits` of each entry; `originators`: list of `id`, `names`, `verified_by`, empty when none is recorded; `regional_forms` and `regional_form_of`: lists of the same shape, empty when none is recorded; `merged_into`: null, or `id` and `names` |
+| `show` | every record gains a word-level `verified_by`, null when unverified; `record.authors` becomes `record.creators`; a creator record adds `role`, a list of values each with `value`, the Chinese `label` and `verified_by`, and `created`, the latter with `names` and `visual_traits` of each entry; `originators`: list of `id`, `names`, `verified_by`, empty when none is recorded; `regional_forms` and `regional_form_of`: lists of `id`, `names`, `verified_by`, empty when none is recorded, where `verified_by` is that of the listed word itself; `record.regional_form_of` holds the stored links with their references, empty when there are none; `merged_into`: null, or `id` and `names` |
 | `design` alone | `places`: list of `id`, `name`, `verified_total`, `unverified_total` |
 | `design` with a place | `place`, `verified_total`, `unverified_total`, `results`: list of `id`, `names`, `has_record`, `verified_by`; unverified ones only with `--all` |
 | errors | `unknown_place` adds `places`, list of `id` and `name` |
 
 ### Regional forms
 
-- All four points are in: one shared entry per generic word with its regional differences, an own entry with own sources for each clearly different regional form, a link between them, and only generic words among the priority words. user-decided (2026-12-25).
+- All four points are in: one shared entry per generic word with its regional differences, an own entry with own sources for each clearly different regional form, a link between them, and only generic words among the priority words or needed to group several of them. user-decided (2026-12-25).
 - A generic text states only what holds in every region its sources cover. What holds in one region is told as a difference that names the region, or moves to the regional form.
-- A regional form becomes an entry when a source describes a look or history of its own. It has record kind `terms`, passes the same research and check as a priority word, and otherwise stays unverified. At most 20 words are added for this, generic ones included. They are counted apart from REQ-4 and REQ-5.
-- The link is stored once, on the regional form, as `regional_form_of`: a list of ids of generic words, each a record value checked like a link in `created`. A source must describe the form as a kind of that generic thing. The generic side is derived, as `originators` is. A regional form cannot have forms of its own, so no chains arise. agent-decided.
+- A regional form becomes an entry when a source describes a look or history of its own. It has record kind `terms`, passes the same research and check as a priority word, and otherwise stays unverified. Every generic word in the table passes them too, those that are no priority words included; `ek-006202` gains a `terms` record and keeps its id and names. A generic word whose shared look cannot be sourced is shown as 未查證 without that text and listed with the reason in the acceptance test report. A word that is no priority word never counts toward the 270 to 305 of REQ-4, also when it becomes verified. At most 20 words are added for this, generic ones included. They are counted apart from REQ-4 and REQ-5.
+- The link is stored once, on the regional form, as `regional_form_of`: a list of ids of generic words, each a record value checked like a link in `created`. A source must describe the form as a kind of that generic thing. Only a checked link is stored, so the mark shown beside a linked word is always the mark of that word. The generic side is derived, as `originators` is. A regional form cannot have forms of its own, so no chains arise. agent-decided.
 - `screen (furniture)`, `mirror stand` and `medicine chest` enter as generic words, because several priority words are their regional forms and no entry holds the generic sense. agent-decided.
+- A generic word and a form may share a Chinese or Japanese name, such as 屏風. Each keeps the names its sources give; both are found by the name, and `show` tells them apart. agent-decided.
+- The table is not exhaustive: every word of the two reviewed lists that a checked source describes as a regional kind of a generic word in the table is linked. A variant of a form, such as the single-column soban, is not linked again.
 - The candidates below are proposals from general knowledge. Sources decide; a candidate or link without one is left out and listed with the reason in the acceptance test report. agent-decided.
 - Regional questions about words held before, such as 屋頂 with the Japanese name 屋上 (`ek-002951`), are listed in the research notes and not changed. user-decided (2026-12-25).
 
@@ -117,11 +118,12 @@ REQ-13 — Generic words and regional forms
 | chaise longue | none | guifei ta |
 | table lamp, floor lamp | andon | none |
 | sideboard | Welsh dresser | none |
-| canopy bed (`ek-006202`) | canopy bed (jiazichuang), alcove bed, moon-gate canopy bed, Taiwanese red canopy bed | none |
-| screen (furniture), new | byobu, tsuitate, chaping, Coromandel screen, Irworobongdo | none |
-| mirror stand, new | kyodai, gyeongdae, five-panel mirror stand | none |
+| canopy bed (`ek-006202`) | canopy bed (jiazichuang), alcove bed, moon-gate canopy bed, Taiwanese red canopy bed, Peranakan wedding bed, tester bed | none |
+| screen (furniture), new | byobu, tsuitate, kicho, weiping, chaping, Coromandel screen, Irworobongdo | none |
+| mirror stand, new | kyodai, gyeongdae, five-panel mirror stand, Taiwanese mirror box | none |
 | medicine chest, new | kusuri-dansu, yakjang, Wanli medicine cabinet | none |
-| dome, bay window, rocking chair, bunk bed | none | none; differences noted where sources name them |
+| rocking chair | Boston rocker | none |
+| dome, bay window, bunk bed | none | none; differences noted where sources name them |
 
 ## Alternatives considered
 - One entry per generic word holding the text of every region — a search for one region would show the look of the others.
@@ -172,8 +174,8 @@ REQ-13 — Generic words and regional forms
 | Success, creator details | `ekotoba show <id>` | 角色, each role with 已查證 or 未查證, then the existing fields; for an inventor also 創造的技術 with name, id and visible effect; exit 0 |
 | Success, a technique | `ekotoba show <id>` | as before, and 發明者 with name and id when one is recorded; exit 0 |
 | Success, furniture | `ekotoba search 圈椅` | the entry with its names and mark; exit 0 |
-| Success, a generic word | `ekotoba show <id>` of thatched roof | as for one word, then 地區版本, one per line with name, id and mark; exit 0 |
-| Success, a regional form | `ekotoba show <id>` of Gassho-zukuri | as for one word, then 通用詞 with name and id; exit 0 |
+| Success, a generic word | `ekotoba show <id>` of thatched roof | as for one word, then 地區版本, one per line with name, id and the mark of that word; exit 0 |
+| Success, a regional form | `ekotoba show <id>` of Gassho-zukuri | as for one word, then 通用詞 with name, id and the mark of that word; exit 0 |
 | Success, a named piece | `ekotoba show <id>` of the Wassily Chair | names, 歷史背景, 視覺特徵, mark, 設計者 with name and id, sources; exit 0 |
 | Success, a designer | `ekotoba show <id>` of Marcel Breuer | 角色, then 設計的作品 with name, id and visible traits; exit 0 |
 | Success, general search | `ekotoba search 達蓋爾` | words as before, then "另有 N 位創作者相符；加上 --domain visual-creators 可查看"; exit 0 |
