@@ -154,9 +154,11 @@ that says it, **at the same scope**:
   contradiction as well as support. Regional and period details fail most often; the
   text needs none if the general traits tell the style.
 - A footnote on a Wikipedia page covers the sentences before it in the same paragraph,
-  unless its title plainly concerns only the last of them. A Wikipedia passage
-  without a footnote supports nothing alone, and two such passages together support
-  nothing either.
+  unless its title plainly concerns only the last of them. In the edition of the
+  origin language, a passage without a footnote counts as one source, as if it had
+  one, unless it is marked "citation needed" (user, 2026-12-25). In other editions it
+  supports nothing alone, and two such passages together support nothing either. Two
+  Wikipedia editions are never independent of each other.
 - When a usable source contradicts a statement, name the disagreement or leave the
   statement out. A passage without a source of its own, such as one marked "citation
   needed", contradicts nothing and supports nothing.
@@ -168,7 +170,8 @@ In the evidence file, mark every statement that rests on a single page with
 
 **Names** are exempt from the rule on two languages. A name needs one page in its own
 language that uses it for this very item: for the look, not only for the device, the
-company or a whole game. A name that only Wikipedia gives needs a second page. For
+company or a whole game. A name that only Wikipedia gives needs a second page, except
+a name in the item's origin language from the edition of that language. For
 Chinese prefer a page from Taiwan. If sources name only the device or the process,
 use that; never invent a name for the style. A page that may be written by AI, or a
 promotional post under an invented persona, supports no name. A missing Chinese or
