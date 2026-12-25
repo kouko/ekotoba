@@ -3368,7 +3368,7 @@
 {"key": "design:bell_shaped", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:bell_silhouette", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["fashionpedia", "getty-aat"]}
 {"key": "design:belle_epoque_fashion", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
-{"key": "design:bentwood", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
+{"key": "design:bentwood", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": ["design/material"], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:bergere", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "web-page"]}
 {"key": "design:beveled", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["naer-terms"]}
 {"key": "design:bias_cut", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["naer-terms", "wikidata"]}

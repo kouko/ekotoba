@@ -971,7 +971,7 @@ def test_people_mentioned_in_passing_are_no_creators(built):
     assert {name for name in PASSED_OVER | {"André Courrèges", "Sen no Rikyu"} if normalise(name) in held} == set()
 
 
-def test_every_invention_has_a_visible_effect(built):
+def test_every_invention_has_a_visible_effect(built, capsys):
     dataset = load(built[1])
     inventors = {
         entry_id: record for entry_id, record in creators_of(dataset).items()
@@ -982,6 +982,8 @@ def test_every_invention_has_a_visible_effect(built):
     for entry_id, record in inventors.items():
         effects = [any(dataset.records[link["value"]]["visual_traits"].values()) for link in record["created"]]
         assert effects and all(effects), entry_id
+        assert main(["show", entry_id], root=built[1]) == 0
+        assert "\n創造的技術：" in capsys.readouterr().out, entry_id  # else each of them is shown as a designed work
 
 
 def test_inventor_without_an_invention_is_named(cache, tmp_path):
