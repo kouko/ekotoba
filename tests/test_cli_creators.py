@@ -106,9 +106,10 @@ def test_inventor_shows_technique_effect(run, dataset):  # noqa: F811
     assert f"\n發明者：新海誠（{SHINKAI}）［{CHECKED}］\n" in run("show", TOP_LIGHT, root=dataset)[1]
 
 
-def test_finish_counts_as_a_technique(run, dataset):  # noqa: F811
-    replace_once(dataset, "catalogue.json", "light-colour/direction", "design/finish")
-    edit_entry(dataset, LIGHT, TOP_LIGHT, subcategory=value("design/finish", "ekotoba", "ai"))
+@pytest.mark.parametrize("subcategory", ["design/finish", "design/material"])
+def test_finish_or_material_counts_as_an_invention(run, dataset, subcategory):  # noqa: F811
+    replace_once(dataset, "catalogue.json", "light-colour/direction", subcategory)
+    edit_entry(dataset, LIGHT, TOP_LIGHT, subcategory=value(subcategory, "ekotoba", "ai"))
     set_creator(dataset, role=[linked("inventor")], created=[linked(TOP_LIGHT)])
 
     assert f"\n發明者：新海誠（{SHINKAI}）" in run("show", TOP_LIGHT, root=dataset)[1]

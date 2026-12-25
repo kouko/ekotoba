@@ -239,7 +239,8 @@ DESIGN_PLACES = {  # the subcategories of "design", in the order shown
     "architecture-style": "建築風格", "interior-style": "室內風格", "product-style": "產品風格",
     "fashion-style": "時尚風格", "form": "造型與輪廓", "material": "材質", "finish": "表面處理",
 }
-FINISHES = "design/finish"  # a subcategory whose words are techniques, such as Boulle marquetry
+# Subcategories whose words can be inventions, such as Boulle marquetry and stainless steel.
+INVENTED_PLACES = {"design/finish", "design/material"}
 NO_STYLES = "這份資料集還沒有畫風資料"
 
 
@@ -770,9 +771,9 @@ def _credit_notes(link):
 
 
 def _is_invention(creator, entry, dataset):
-    """Return whether `entry`, which the creator with this record created, is a technique by an inventor."""
-    is_technique = FINISHES in _subcategories(entry) or "technique" in entry_groups(entry, dataset.groups)
-    return is_technique and any(role["value"] == "inventor" for role in creator["role"])
+    """Return whether `entry`, which the creator with this record created, is a technique or material by an inventor."""
+    can_be_invented = _subcategories(entry) & INVENTED_PLACES or "technique" in entry_groups(entry, dataset.groups)
+    return bool(can_be_invented) and any(role["value"] == "inventor" for role in creator["role"])
 
 
 def _subcategories(entry):
