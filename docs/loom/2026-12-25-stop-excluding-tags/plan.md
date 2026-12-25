@@ -6,8 +6,9 @@ charter: 1.1
 ## Task DAG
 
 No code module changes (spec Design decision): every task below edits data,
-criteria or docs. The README count is the rebuilt count, so the doc task waits
-for the rebuild.
+criteria or docs. The README count is the rebuilt count: W2-01 runs in parallel
+in its own worktree (user-decided, 2026-12-25) writing the expected count, and
+the merge verifies it against W1-01's rebuild.
 
 ### Wave 1 — the dataset
 
@@ -18,7 +19,7 @@ for the rebuild.
 
 ### Wave 2 — the documents
 
-**W2-01 The criteria and the docs stop stating the exclusion**  after: W1-01  acceptance: 4, 5, 6
+**W2-01 The criteria and the docs stop stating the exclusion**  after: none  acceptance: 4, 5, 6
 - Files: inputs/judging-guide.md, PRINCIPLES.md, README.md, plugin/skills/visual-vocabulary/SKILL.md, docs/loom/intent/2026-12-23-image-prompt-v1.md
 - Test: A4 positive: guide-has-no-exclude-step; negative: guide-names-only-existing-categories. A5 positive: no-doc-states-the-exclusion; negative: adult-words-sentences-remain. A6 positive: both-image-prompt-clauses-gone; negative: other-acceptance-lines-intact.
 - Risk: SPEC REQ-4/5/6. The guide's exclude row and check-rule paragraph, and SKILL.md's training-bra example, dangle with the removals (REQ-4/5); the minor note re-anchors inline. test_guide_names_only_existing_categories preserved; the README count is W1-01's rebuilt count.
