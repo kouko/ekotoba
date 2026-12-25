@@ -1094,6 +1094,17 @@ def test_generic_word_shows_shared_look_differences_and_forms(built, capsys):
         assert part in shown
 
 
+def test_thatched_roof_shows_how_regions_differ(built, capsys):
+    [roof] = [row["id"] for row in stored("selection") if row["key"] == "design:thatched_roof"]
+    assert main(["show", roof], root=built[1]) == 0
+    [look] = [line for line in capsys.readouterr().out.splitlines() if line.startswith("中文視覺特徵：")]
+
+    assert "已查證" in look
+    for part in ("通常坡度陡", "英格蘭過去最常見的長麥稈屋頂", "東安格利亞傳統上也用蘆葦", "以芒草為主要材料", "連牆面也是植物材料"):
+        assert part in look
+    assert len(regional_outcomes("difference shown")) == 4 and len(regional_outcomes("difference left out")) == 2
+
+
 def test_generic_word_without_a_shared_look_is_listed(built):
     without = REGIONAL_FORMS.keys() - verified_words(built, REGIONAL_FORMS).keys()
 
