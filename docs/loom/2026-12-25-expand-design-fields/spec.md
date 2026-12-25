@@ -1,5 +1,6 @@
 # Design vocabulary and creators — spec
 intent: 2026-12-25-expand-design-fields@cb2231b
+confirmed-behavior: 2026-12-25 @7d613f1
 pre-build-review: required — the domain id, record fields and JSON output that image-prompt and later skills read are renamed and extended, a public contract
 
 Terms: a **design word** is a word of the new main category `design`. A **design
@@ -62,6 +63,7 @@ REQ-12 — Furniture and its designers
 - Every word this change adds has a record of kind `terms`, even when no text is held; a `terms` record may have all texts null. `search`, `show` and `design` then mark it 未查證, in text and in JSON, by the rule that already applies to words with a record. For a record without texts `show` prints 未查證 on its own line. Words held before without a record keep 未確認. agent-decided.
 - Words not chosen for checking get the source's own description where it has one under a usable licence (Getty AAT scope notes, Wikidata), and no text otherwise. The short notes in the word list are AI knowledge and are never imported. pinned by `PRINCIPLES.md`: no content without a stated source.
 - A † word needs one page by a party that knows the field and uses the term in this sense; without one it is left out. user-decided (2026-12-25: 「可以」 to that proposal). A priority word that cannot be verified becomes unverified, with the reason stored; the floor of 270 guards against too many.
+- A priority word without a sourced background can still count as verified; the acceptance test report lists every such word. user-decided (2026-12-25).
 - H-line, I-line, plain weave and twill are left out. user-decided (2026-12-25).
 - Names in the list are raw. Those of priority words are checked in all three languages. A name that names something else is corrected or left empty: 壁龕 for tokonoma stays only if sources use it, and 床之間 is added from a source. Spellings that differ from the user's seven examples enter as synonyms only from a source; if none has one, the wording goes back to the user before the build ends.
 - Two earlier matches are taken back: `balloon silhouette` is not the bubble skirt `ek-002408`, and `sportswear style` is not the garment `ek-001085`. Each may enter as an unverified word beyond the list, under the same source rule; they are not counted in REQ-5. Possible overlaps with `ek-006568`, `ek-009499`, `ek-009010` and `ek-008866` are judged one by one through the reviewed mapping.
