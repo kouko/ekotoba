@@ -1,6 +1,6 @@
 # Design vocabulary and creators — plan
 intent: 2026-12-25-expand-design-fields@a043052
-spec: docs/loom/2026-12-25-expand-design-fields/spec.md@7e03f6e
+spec: docs/loom/2026-12-25-expand-design-fields/spec.md@3b718d2
 charter: 1.1
 
 ## Task DAG
@@ -37,7 +37,7 @@ rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 
 **W2-01 New words and their sources**  after: W1-02  acceptance: 5, 10
 - Files: inputs/, pipeline/sources.py, plugin/NOTICES.md, plugin/data/, tests/test_inputs.py, tests/test_sources.py
-- Test: A5 positive: 1150-to-1277-words; negative: unsourced-word-left-out-with-reason. A10 positive: wardrobe-and-sofa-bed-moved; negative: other-old-name-moved-is-named.
+- Test: A5 positive: at-least-1150-words; negative: unsourced-word-left-out-with-reason. A10 positive: wardrobe-and-sofa-bed-moved; negative: other-old-name-moved-is-named.
 - Risk: One committed extract with a source id per value and one reader for it (REQ-5, REQ-10). Notes and shape sentences are not imported. Overlaps are judged one by one; a match keeps the old id.
 
 **W2-02 Regional forms in the format and the lookup**  after: W2-01  acceptance: 13
@@ -93,6 +93,7 @@ rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 ② — behaviour — 「那些改動，加上「在驗收報告列出缺少歷史背景的詞」，這樣可以嗎？」 (answer: 「可以，開始規劃並製作」)
 ① — what — 「這是你要的嗎？有沒有想新增或刪除的詞？」 (regional forms; answer: 「地區版本先這樣做吧」)
 ② — behaviour — 「這三點可以嗎？」 (own mark beside each linked word; a generic word without a sourced shared look stays unverified; entries may share a name; answer: 「ＯＫ」)
+② — behaviour — 「要拿掉這兩個上限嗎？」 (305 verified and 1,277 new words; answer: 「數量上限拿掉吧」)
 
 ## Risks
 1. Risk: a new name or text sexualises minors or states private facts about a creator; boundary test W3-03 in `tests/test_real_dataset.py`.
@@ -100,3 +101,4 @@ rebuild with it stays green; W3-03 is the final rebuild and its boundary checks.
 3. Museum and encyclopedia sites limit automated reading. Fewer than 270 verified words would miss Acceptance 4 and goes back to the user.
 4. Site terms and the project licence are settled before the repository or the dataset goes public, not in this change.
 5. Requirement change confirmed 2026-12-25: Acceptance 13 added, owned by new tasks W2-02 and W3-04, and W4-01. Acceptance 1 to 12 are unchanged, so W0-01, W1-01, W1-02 and their evidence stay valid.
+6. Requirement change confirmed 2026-12-25: REQ-4 and REQ-5 lose their upper limits, their floors stay. Evidence for the floors stays valid; W3-02's follow-up changes the two test cases.
