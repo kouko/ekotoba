@@ -629,6 +629,40 @@ def test_only_a_new_word_without_texts_gets_a_record(stored, out):  # noqa: F811
     assert data.entries["ek-000001"] and "ek-000001" not in data.records  # held before the design words
 
 
+def test_only_checked_regional_links_are_built(stored, out):  # noqa: F811
+    generic, unchecked = "ek-000001", "ek-000007"  # held before the design words, without any text
+    add_checked(stored, research(TERM, "regional_form_of", None, generic))
+    add_rows(stored, "records/research.jsonl", research(TERM, "regional_form_of", None, unchecked))
+
+    build(stored, RECORD_CLAIMS, out)
+
+    records = load(out).records
+    assert records.keys() == {TERM, generic}
+    assert [(link["value"], link["verified_by"]) for link in records[TERM]["regional_form_of"]] == [(generic, "ai")]
+    assert (records[generic]["regional_form_of"], records[generic]["visual_traits"]) == (
+        [], {"zh": None, "ja": None, "en": None})
+
+    edit_rows(stored / "selection.jsonl", "key", "jitome", status="retired")
+    build(stored, RECORD_CLAIMS, out)
+    assert load(out).records == {}
+
+
+@pytest.mark.parametrize(
+    ("links", "named"),
+    [
+        ([(TERM, "ek-000001"), ("ek-000001", "ek-000007")], f"{TERM} .*ek-000001, which is itself a regional form"),
+        ([(CAMERA, TERM)], f"{CAMERA} is a style"),
+        ([(TERM, CAMERA)], f"{CAMERA} is a style"),
+    ],
+    ids=["form-of-a-form", "style-as-form", "style-as-generic"],
+)
+def test_impossible_regional_link_is_named(stored, out, links, named):  # noqa: F811
+    add_checked(stored, *camera_rows(), *(research(form, "regional_form_of", None, generic) for form, generic in links))
+
+    with pytest.raises(BuildError, match=named):
+        build(stored, RECORD_CLAIMS, out)
+
+
 def test_link_to_a_retired_entry_is_dropped(stored, out):  # noqa: F811
     links = [research(CAMERA, "creators", None, CREATOR), research(CAMERA, "techniques", None, FLASH)]
     add_checked(stored, *camera_rows(), *links)
@@ -692,6 +726,7 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         pytest.param("research", research(CREATOR, "created", None, "ek-999999"), "ek-999999",
                      id="link-to-missing-entry-rejected"),
         ("research", research(CREATOR, "created", None, OTHER_CREATOR), OTHER_CREATOR),
+        ("research", research(TERM, "regional_form_of", None, CREATOR), CREATOR),
         ("corrections", {"id": CREATOR, "field": "role", "language": None, "value": ["sculptor"]}, "sculptor"),
         ("research", research(CAMERA, "techniques", None, FOG), FOG),
         ("research", research(FLASH, "techniques", None, FLASH), "its own technique"),

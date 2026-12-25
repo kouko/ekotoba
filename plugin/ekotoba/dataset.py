@@ -100,6 +100,13 @@ and in the kind "creators" only:
                                   technique or named piece that the creator
                                   originated or designed, never that of a creator.
                                   The other direction is not stored
+and in the kind "terms" only:
+    regional_form_of              list of record values, each holding the id of the
+                                  generic word that this one is the version of one
+                                  region of, such as thatched roof for Gassho-zukuri.
+                                  "verified_by" is never null here. The generic word
+                                  has a record of the kind "terms" too, and is itself
+                                  no regional form. The other direction is not stored
 The traits of a creator may be null in every language when "created" is not empty,
 or when there is a role and none of them is one of MAKER_ROLES.
 
@@ -243,6 +250,8 @@ def load(root, local_wiki=None):
                 _check(record["id"] not in records, f"{record['id']} has two records")
                 _check_record(record, kind, entries, families, groups, sources)
                 records[record["id"]] = record
+            if kind == "terms":
+                _check_regional_forms(records)
 
     if local_wiki is not None and Path(local_wiki).exists():
         _join_local_wiki(Path(local_wiki), entries, sources)
@@ -397,6 +406,11 @@ def _check_record(record, kind, entries, families, groups, sources):
     for item in record["source_quotes"]:
         _check_source_quote(item, record)
     _check_paraphrases(record)
+    if kind == "terms":
+        _check_content(record["regional_form_of"], list)
+        for link in record["regional_form_of"]:
+            _check_record_value(link, sources)
+            _check(link["verified_by"], f"{record_id} has an unverified link to the generic word {link['value']}")
     if kind != "styles":
         return
 
@@ -432,6 +446,15 @@ def _check_creations(record, entries, sources):
         _check(role["value"] in ROLES, f"{record['id']} has an unknown role {role['value']!r}")
     for link in record["created"]:
         _check(entries[link["value"]]["domain"] != CREATOR_DOMAIN, f"{link['value']} is a creator, not a creation")
+
+
+def _check_regional_forms(records):
+    """Check that every generic word named in `records` has a record of the kind terms and no generic word of its own."""
+    for record in records.values():
+        for link in record.get("regional_form_of", []):
+            generic = records.get(link["value"], {})
+            _check("regional_form_of" in generic, f"{link['value']} has no record of the kind terms")
+            _check(not generic["regional_form_of"], f"{link['value']} is itself a regional form")
 
 
 def _check_source_quote(item, record):

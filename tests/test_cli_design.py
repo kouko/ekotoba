@@ -4,10 +4,11 @@ import json
 
 import pytest
 
+from ekotoba.dataset import DatasetError, load
 from test_cli_creators import NOTHING, linked, show
 from test_cli_entry import edit_entry, run, value  # noqa: F401 (run is a fixture)
 from test_cli_styles import CAMERA, record_lines
-from test_dataset import STYLE, TERMS, dataset, update_checksum  # noqa: F401 (dataset is a fixture)
+from test_dataset import STYLE, TERMS, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
 DESIGN = "visual-basics/design.jsonl"
 PLACES = [
@@ -36,7 +37,7 @@ def design(dataset):  # noqa: F811
     })
     [entry], [record] = rows_in(dataset, "visual-basics/light-colour.jsonl"), rows_in(dataset, TERMS)
     texts = {**record, "original_name": None, "historical_background": NOTHING, "visual_traits": NOTHING,
-             "source_quotes": [], "source_paraphrase": []}
+             "source_quotes": [], "source_paraphrase": [], "regional_form_of": []}
 
     def word(number, zh, en=None):
         names = {"zh": value(zh, "wikidata"), "ja": None, "en": en and value(en, "wikidata")}
@@ -120,3 +121,49 @@ def test_record_without_text_unverified(run, design):  # noqa: F811
     record = show(run, "ek-000201", design)["record"]
     assert (record["verified_by"], record["visual_traits"]) == (None, NOTHING)
     assert "\n未查證\n" not in run("show", "ek-000202", root=design)[1]
+
+
+# Acceptance 13
+
+
+@pytest.mark.parametrize(("generic", "form"), [("ek-000201", "ek-000202"), ("ek-000202", "ek-000201")])
+def test_generic_and_form_name_each_other_with_their_own_marks(run, design, generic, form):  # noqa: F811
+    """In each direction one word is unverified, though the link itself is verified."""
+    link = linked(generic)
+    edit_record(design, TERMS, form, ["regional_form_of"], [link])
+    names = {"ek-000201": {"zh": "高技派", "ja": None, "en": "high-tech"},
+             "ek-000202": {"zh": "粗獷主義", "ja": None, "en": "brutalism"}}
+    lines = {"ek-000201": "高技派（ek-000201）［未查證］", "ek-000202": "粗獷主義（ek-000202）［已查證（AI 依來源核對）］"}
+    marks = {"ek-000201": None, "ek-000202": "ai"}
+
+    def item(entry_id):
+        return {"id": entry_id, "names": names[entry_id], "verified_by": marks[entry_id]}
+
+    report = show(run, generic, design)
+    assert (report["regional_forms"], report["regional_form_of"]) == ([item(form)], [])
+    assert report["record"]["regional_form_of"] == []
+    report = show(run, form, design)
+    assert (report["regional_forms"], report["regional_form_of"]) == ([], [item(generic)])
+    assert report["record"]["regional_form_of"] == [link]
+
+    of_generic, of_form = (run("show", entry_id, root=design)[1].splitlines() for entry_id in (generic, form))
+    assert f"地區版本：{lines[form]}" in of_generic and "通用詞" not in "".join(of_generic)
+    assert f"通用詞：{lines[generic]}" in of_form and "地區版本" not in "".join(of_form)
+
+
+@pytest.mark.parametrize(
+    ("generic", "verified_by", "named"),
+    [
+        pytest.param("ek-000202", "ai", "ek-000202 is itself a regional form", id="form-of-a-form"),
+        pytest.param("ek-000104", None, "unverified", id="unchecked-link"),
+        pytest.param("ek-000203", "ai", "ek-000203 has no record of the kind terms", id="generic-without-record"),
+    ],
+)
+def test_unusable_regional_link_rejected(design, generic, verified_by, named):
+    edit_record(design, TERMS, "ek-000202", ["regional_form_of"], [linked("ek-000104")])
+    edit_record(design, TERMS, "ek-000201", ["regional_form_of"], [linked(generic, verified_by)])
+
+    with pytest.raises(DatasetError, match=named) as caught:
+        load(design)
+
+    assert caught.value.file == TERMS

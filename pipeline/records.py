@@ -42,6 +42,9 @@ research.jsonl    one researched value per row:
                                          a row for each role
     "created"     null                   id of one technique or named piece that the creator
                                          originated or designed; a row for each
+    "regional_form_of"
+                  null                   id of one generic word that the entry is the version
+                                         of one region of; a row for each generic word
 
 checks.jsonl      the checker's result for one value of research.jsonl:
     "id", "field", "language"   as in the row that was checked
@@ -66,8 +69,9 @@ stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, eit
 
 corrections.jsonl   what the user decided: {"id", "field", "language", "value"} as in
                   research.jsonl, except that the value of "techniques", "creators",
-                  "role" or "created" is the list of all their ids. A correction replaces the value of its field and
-                  language, or gives one that was missing. That of "original_name"
+                  "role", "created" or "regional_form_of" is the list of all their
+                  ids. A correction replaces the value of its field and language, or
+                  gives one that was missing. That of "original_name"
                   replaces the name in whatever language it was
 
 required.jsonl    {"id", "kind": "style" | "term"}: the common styles and the checked
@@ -122,7 +126,7 @@ FORBIDDEN_PROJECT. Quotes and paraphrases are one line each.
 
 A value comes from the correction, else the research, else the stylebook and the
 decision about it. The links to techniques count as one value here, and so do
-those to creators, the roles and the creations: one row of research replaces all
+those to creators, the roles, the creations and the generic words: one row of research replaces all
 techniques of the decision.
 An entry gets a style record when it has a value that only styles have, is
 required as a style, or is in the main category "style", whatever its group. A
@@ -133,6 +137,11 @@ says that it needs none; one with other values only fails the build in the same 
 only. A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
 style nor a creator, always gets a record of the kind "terms", also without any
 value, which marks it as unverified. It needs a trait text only beside a background.
+The same holds for both words of a link in "regional_form_of", whatever their ids.
+
+A link in "regional_form_of" enters the record only when it is verified; another one
+is left out, which does not fail the build. A regional form of a word that is itself a
+regional form fails the build, and so does a style on either side.
 
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
@@ -152,9 +161,9 @@ and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 Removing a source removes its texts and every value with that id in
 "derived_from". A style that thereby loses its families or all trait texts
 loses its record, and so does any other entry without a trait text, unless it
-is a new word. Conditions
+is a new word or still in a link of "regional_form_of". Conditions
 that lose a language count as not assessed, and historical background that loses
-one is left out in every language. Links to a technique, creator or creation whose
+one is left out in every language. Links to a technique, creator, creation or generic word whose
 entry is gone are dropped, and a creator that needs traits without that creation, but
 has none, loses its record; a link to an entry that is no technique, to the style itself or
 to an unknown id fails the build. References are pages, not register sources.
@@ -198,9 +207,10 @@ FAMILY_IDS = [family["id"] for family in FAMILIES]
 # That of the original name is without its language, because an entry has only one.
 FAMILY, TECHNIQUES, CREATORS = ("families", None), ("techniques", None), ("creators", None)
 ROLE, CREATED = ("role", None), ("created", None)
+REGIONAL = ("regional_form_of", None)  # of a term
 LINKS = (TECHNIQUES, CREATORS)  # of a style
 CREATOR_SLOTS = (ROLE, CREATED)
-LISTS = (*LINKS, *CREATOR_SLOTS)  # each holds a list of record values
+LISTS = (*LINKS, *CREATOR_SLOTS, REGIONAL)  # each holds a list of record values
 ORIGINAL_NAME = ("original_name", None)
 BACKGROUND = [("historical_background", language) for language in LANGUAGES]
 TRAITS = [("visual_traits", language) for language in LANGUAGES]
@@ -263,22 +273,23 @@ def read_records(inputs, entries, removed):
         entry_id for entry_id, entry in rows.entries.items()
         if entry_id > LAST_ID_BEFORE_DESIGN and entry["domain"] != CREATOR_DOMAIN and entry_id not in styles
     }
+    always_recorded = new_words | _regional_words(values, styles)
 
     by_kind = {"styles": [], "terms": [], "creators": []}
-    for entry_id in sorted(values.keys() | new_words):
-        slots, is_new = values.get(entry_id, {}), entry_id in new_words
+    for entry_id in sorted(values.keys() | always_recorded):
+        slots, needs_no_text = values.get(entry_id, {}), entry_id in always_recorded
         is_style = entry_id in styles
         if is_style and kinds.get(entry_id) == "term":
             reason = f"is a term, but has style values or is in the category {STYLE_CATEGORY}"
             raise BuildError(f"records/required.jsonl: {entry_id} {reason}")
         if slots and entry_id not in shortened:
-            _check_complete(entry_id, slots, is_style, is_new)
+            _check_complete(entry_id, slots, is_style, needs_no_text)
         if is_style:
             kind, record = "styles", _style(entry_id, slots, common=entry_id in kinds)
         elif rows.entries[entry_id]["domain"] == CREATOR_DOMAIN:
             kind, record = "creators", _creator(entry_id, slots)
         else:
-            kind, record = "terms", _with_texts({"id": entry_id}, slots, is_new)
+            kind, record = "terms", _term(entry_id, slots, needs_no_text)
         if record:
             by_kind[kind].append(record)
     records = {record["id"]: record for kind in by_kind.values() for record in kind}
@@ -294,12 +305,29 @@ def read_records(inputs, entries, removed):
     return Records(by_kind, required, techniques, unverified, verdicts, left_off_quotes, left_off_paraphrases)
 
 
+def _regional_words(values, styles):
+    """Return the ids of all regional forms and their generic words, or raise BuildError for an impossible link."""
+    generics = {
+        entry_id: [link["value"] for link in slots[REGIONAL]] for entry_id, slots in values.items() if REGIONAL in slots
+    }
+    words = set()
+    for form in sorted(generics):
+        for generic in generics[form]:
+            if generics.get(generic):
+                reason = f"is a regional form of {generic}, which is itself a regional form"
+                raise BuildError(f"records/: {form} {reason}")
+            words |= {form, generic}
+    for word in sorted(words & styles):
+        raise BuildError(f"records/: {word} is a style, so it can be neither a regional form nor have one")
+    return words
+
+
 # Joining the rows
 
 
 def _values(rows, removed):
     """Return {entry id: {slot: record value}}, with a list of them for each of LISTS, and the ids that lost a
-    value to a removed source or a creation to a retired entry.
+    value to a removed source, or a creation or generic word to a retired entry.
     """
     values, shortened = defaultdict(dict), set()
     for row in rows.decisions:
@@ -338,9 +366,11 @@ def _values(rows, removed):
             values[entry_id][slot] = value
             continue
         found = links[entry_id, slot]  # stays empty when no linked entry is left, and still replaces the decision
+        if slot == REGIONAL and not value["verified_by"]:
+            continue  # the dataset holds only verified links between regions
         if slot == ROLE or row["value"] in rows.entries:
             found.append(value)
-        elif slot == CREATED:
+        elif slot in (CREATED, REGIONAL):
             shortened.add(entry_id)
     for (entry_id, slot), found in links.items():
         if found or slot in values[entry_id]:
@@ -357,7 +387,7 @@ def _values(rows, removed):
         slot = slot_of(row["field"], row["language"])
         if slot in LISTS:
             kept = [item for item in content if slot == ROLE or item in rows.entries]
-            if slot == CREATED and kept != content:
+            if slot in (CREATED, REGIONAL) and kept != content:
                 shortened.add(row["id"])
             content = [corrected(item) for item in kept]
         else:
@@ -429,9 +459,9 @@ def _is_without_traits(slots):
     return not any(slot in slots for slot in TRAITS) and may_lack_traits(roles, slots.get(CREATED))
 
 
-def _check_complete(entry_id, slots, is_style, is_new):
+def _check_complete(entry_id, slots, is_style, needs_no_text):
     absent = [FAMILY] if is_style and FAMILY not in slots else []
-    may_lack = _is_without_traits(slots) or (is_new and not any(slot in slots for slot in BACKGROUND))
+    may_lack = _is_without_traits(slots) or (needs_no_text and not any(slot in slots for slot in BACKGROUND))
     if not any(slot in slots for slot in TRAITS) and not may_lack:
         absent.append(("visual_traits", None))
     for group in (BACKGROUND, CONDITIONS):
@@ -442,13 +472,10 @@ def _check_complete(entry_id, slots, is_style, is_new):
         raise BuildError(f"records/: {'the style ' if is_style else ''}{entry_id} has some values, but lacks {names}")
 
 
-def _with_texts(record, slots, is_new=False):
-    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs.
-
-    A new word needs none.
-    """
+def _with_texts(record, slots, needs_no_text=False):
+    """Return the record with the fields that every kind has, or None when it lacks a trait text that it needs."""
     traits = {language: slots.get((field, language)) for field, language in TRAITS}
-    if not any(traits.values()) and not is_new and not _is_without_traits(slots):
+    if not any(traits.values()) and not needs_no_text and not _is_without_traits(slots):
         return None
     background = {language: slots.get((field, language)) for field, language in BACKGROUND}
     if not all(background.values()):
@@ -470,6 +497,12 @@ def _style(entry_id, slots, common):
         "conditions": {language: slots[field, language] for field, language in CONDITIONS} if assessed else None,
         **_lists(slots, LINKS),
     }
+
+
+def _term(entry_id, slots, needs_no_text):
+    """Return the record, or None when it lacks a trait text that it needs."""
+    record = _with_texts({"id": entry_id}, slots, needs_no_text)
+    return record and {**record, **_lists(slots, (REGIONAL,))}
 
 
 def _creator(entry_id, slots):
@@ -714,7 +747,8 @@ class _Files:
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
         _check(slot, f"unknown field {row['field']!r} with language {row['language']!r}")
-        self._check_entry(row["id"], is_creator=False if slot in STYLE_SLOTS else True if slot in CREATOR_SLOTS else None)
+        is_creator = False if slot in {*STYLE_SLOTS, REGIONAL} else True if slot in CREATOR_SLOTS else None
+        self._check_entry(row["id"], is_creator)
 
     def _check_entry(self, entry_id, is_creator=None):
         """Check that the id was given once and, unless `is_creator` is None, whether the entry is a creator."""
@@ -728,7 +762,7 @@ class _Files:
         if field == "role":
             _check(linked in ROLES, f"unknown role {linked!r}")
             return
-        if field in ("creators", "created"):
+        if field in ("creators", "created", "regional_form_of"):
             self._check_entry(linked, is_creator=field == "creators")
             return
         self._check_entry(linked)

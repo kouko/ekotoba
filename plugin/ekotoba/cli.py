@@ -67,6 +67,10 @@ show:
                                                 null unless the entry is a technique
      "originators": [{"id", "names",            the creators who originated or designed
                       "verified_by"}],          it, and the mark of that link
+     "regional_forms": [{"id", "names",         the versions of single regions of this
+                         "verified_by"}],       generic word, and the mark of each word
+     "regional_form_of": [{"id", "names",       the generic words that this is a regional
+                           "verified_by"}],     form of, and the mark of each word
      "merged_into": {"id", "names"}}            the entry that replaced a retired one;
                                                 null when there is none
 
@@ -81,8 +85,11 @@ each item of "creators" and "techniques" also has the "names" of that entry, as 
 a search result. It also has the "verified_by" of the word, as in a search result. In
 the record of a creator, each item of "role" also has its Chinese "label", and each of
 "created" the "names" of that entry and its "visual_traits", null in every language when
-it has none. "used_by" and "originators" are computed from all records; a technique that
-names another is left out of "used_by".
+it has none. "used_by", "originators" and "regional_forms" are computed from all records;
+a technique that names another is left out of "used_by". A link between a regional form
+and its generic word is always verified, so both lists give the "verified_by" of the
+listed word, as in a search result; the link itself, with its references, is in the
+"regional_form_of" of the record of the form.
 
 styles, without a family or a group:
 
@@ -680,25 +687,34 @@ def _show(arguments, dataset):
             entry = _entry_with_tag(dataset, query)
         status, text = "found" if entry else "not_found", "找不到這筆詞彙"
     record = used_by = None
-    originators = []
+    originators, regional_forms, regional_form_of = [], [], []
     if entry:
         groups = entry_groups(entry, dataset.groups)
         record = _record_details(dataset.records.get(entry["id"]), dataset)
         originators = _linking_to(entry["id"], "created", dataset)
-        originator_lines = _originator_lines(originators, entry, dataset)
+        forms = _linking_to(entry["id"], "regional_form_of", dataset)
+        regional_forms = _linked_words((form["id"] for form in forms), dataset)
+        generics = record.get("regional_form_of", []) if record else []
+        regional_form_of = _linked_words((link["value"] for link in generics), dataset)
+        link_lines = [
+            *_originator_lines(originators, entry, dataset),
+            *(_marked_line("地區版本", word) for word in regional_forms),
+            *(_marked_line("通用詞", word) for word in regional_form_of),
+        ]
         if "technique" in groups:
             used_by = _users_of(entry["id"], dataset)
         entry = _details(entry, dataset.catalogue)
         text = _details_text(entry, dataset.sources)
         if record:
-            text += "\n" + _record_text(record, groups, originator_lines, dataset)
+            text += "\n" + _record_text(record, groups, link_lines, dataset)
         else:
-            text = "\n".join([text, *originator_lines])
+            text = "\n".join([text, *link_lines])
         if used_by is not None:
             text += "\n" + _users_text(used_by)
     report = {
         "status": status, "reason": reason, "entry": entry, "record": record, "used_by": used_by,
-        "originators": originators, "merged_into": merged_into,
+        "originators": originators, "regional_forms": regional_forms, "regional_form_of": regional_form_of,
+        "merged_into": merged_into,
     }
     return 0 if entry else 1, report, text
 
@@ -722,6 +738,18 @@ def _linking_to(linked_id, field, dataset):
     ]
 
 
+def _linked_words(entry_ids, dataset):
+    """Return these entries, each with the mark of the word itself, in the given order."""
+    return [
+        {"id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": _verifier(dataset.records[entry_id])}
+        for entry_id in entry_ids
+    ]
+
+
+def _marked_line(label, item):
+    return f"{label}：{_linked_name(item, item['id'])}［{VERIFICATIONS[item['verified_by']]}］"
+
+
 def _is_invention(creator, entry, dataset):
     """Return whether `entry`, which the creator with this record created, is a technique by an inventor."""
     is_technique = FINISHES in _subcategories(entry) or "technique" in entry_groups(entry, dataset.groups)
@@ -737,14 +765,13 @@ def _originator_lines(originators, entry, dataset):
     lines = []
     for creator in originators:
         label = "發明者" if _is_invention(dataset.records[creator["id"]], entry, dataset) else "設計者"
-        lines.append(f"{label}：{_linked_name(creator, creator['id'])}［{VERIFICATIONS[creator['verified_by']]}］")
+        lines.append(_marked_line(label, creator))
     return lines
 
 
 def _users_text(used_by):
     label = "慣用此技法的風格"
-    lines = [f"{label}：{_linked_name(user, user['id'])}［{VERIFICATIONS[user['verified_by']]}］" for user in used_by]
-    return "\n".join(lines) or f"{label}：{NO_DATA}"
+    return "\n".join(_marked_line(label, user) for user in used_by) or f"{label}：{NO_DATA}"
 
 
 def _linked_name(item, entry_id):
@@ -851,8 +878,8 @@ def _value_text(value, sources):
     return f"{value.get('name', value['value'])}［{'；'.join(note for note in notes if note)}］"
 
 
-def _record_text(record, groups, originator_lines, dataset):
-    """Return the lines of a record; `groups` are those of its entry. The sources come last."""
+def _record_text(record, groups, link_lines, dataset):
+    """Return the lines of a record; `groups` are those of its entry. `link_lines` come before the sources."""
     references = {}  # url -> its page as first cited; the order gives the numbers
 
     def line(label, text, value):
@@ -907,7 +934,7 @@ def _record_text(record, groups, originator_lines, dataset):
         label, title = ("創造的技術", "視覺效果") if is_invention else ("設計的作品", "視覺特徵")
         lines.append(line(label, _linked_name(link, link["value"]), link))
         lines.extend(_effect_lines(title, link["visual_traits"]))
-    lines.extend(originator_lines)
+    lines.extend(link_lines)
     passages = {}  # url -> its lines, each once, also when it supports several fields
     for item in record["source_paraphrase"]:
         passages.setdefault(item["url"], {})[f"來源改寫（非原文）：{item['text']}"] = None

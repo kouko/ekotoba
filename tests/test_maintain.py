@@ -774,6 +774,8 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     assert [link["value"] for link in record["creators"]] == [PERSON]
     assert [link["value"] for link in record["techniques"]] == [CATS]
     assert "新：（無資料）" in run(*techniques, "--empty")[1]
+    region = run("correct", "ek-000003", "regional_form_of", "--add", "ek-000005", "--by", "user")
+    assert "新：ek-000005（人工修正）" in region[1]
     assert data.entries[CATS]["names"]["ja"]["value"] == "ねこみみ"
 
 

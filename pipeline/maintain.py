@@ -16,7 +16,7 @@
                The fields of a record are "visual_traits", "historical_background" and
                "conditions", with a language, "original_name", with the code of
                its own language, such as ko, and "families", "techniques",
-               "creators", "role" and "created", without one.
+               "creators", "role", "created" and "regional_form_of", without one.
     correct --file FILE --by ai | user
                Store the corrections of FILE.
     drop --file FILE [--undo]
@@ -39,8 +39,8 @@ A correction of a record is always the user's, goes to records/corrections.jsonl
 and makes the value verified, also when it repeats the present text. What the AI
 finds belongs in records/research.jsonl and checks.jsonl instead, and `confirm`
 is for the fields of an entry only. "families", "conditions", "techniques",
-"creators", "role" and "created" take --add, --remove and --empty, the others --set; a
-technique, creator, role or creation is given by id. An entry
+"creators", "role", "created" and "regional_form_of" take --add, --remove and --empty,
+the others --set; a technique, creator, role, creation or generic word is given by id. An entry
 has one original name, so a correction replaces it also in another language. A new
 style needs its families and a trait text at once, historical background must
 be there in every language at once, and conditions must be there, or be none, in
@@ -169,7 +169,7 @@ SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
 SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
 RECORD_CORRECTIONS = "records/corrections.jsonl"
 RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
-RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created")
+RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created", "regional_form_of")
 KINDS = {
     "core": "未確認的重點內容",
     "record": "未查證的必要紀錄內容",

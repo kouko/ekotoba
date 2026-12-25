@@ -99,6 +99,8 @@ def test_show_json(run, dataset):
         "record": None,
         "used_by": [],
         "originators": [],
+        "regional_forms": [],
+        "regional_form_of": [],
         "merged_into": None,
     }
 
@@ -148,7 +150,7 @@ def test_show_nothing(run, query, status, reason, text):
     assert code == 1
     assert json.loads(output) == {
         "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None,
-        "originators": [], "merged_into": None}
+        "originators": [], "regional_forms": [], "regional_form_of": [], "merged_into": None}
 
 
 def test_sources_listed(run):
