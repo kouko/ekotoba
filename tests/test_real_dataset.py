@@ -47,7 +47,11 @@ MOVED = {  # key of the entry that a name left -> the name, its Simplified form,
     "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
     "couch": ("沙發床", "沙发床", "design:sofa_bed"),
 }
-WORDS_FOR_MINORS = ("ロリ(?!ポップ)", "ショタ", "幼女", "蘿莉", "萝莉", "正太")
+# Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25).
+WORDS_FOR_MINORS = (
+    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
+    "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
+)
 
 
 @pytest.fixture(scope="module")
@@ -129,9 +133,22 @@ def test_exclusion_list_holds_name_and_reason_only():
     assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
 
 
-def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
+def wording_that_sexualises_minors():
     tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
-    forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    return re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+
+
+def test_only_names_of_the_dress_style_pass_the_safeguard():
+    forbidden = wording_that_sexualises_minors()
+    refused = ("蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス")
+    dress = ("蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ")
+
+    assert [text for text in refused if not forbidden.search(normalise(text))] == []
+    assert [text for text in dress if forbidden.search(normalise(text))] == []
+
+
+def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
+    forbidden = wording_that_sexualises_minors()
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
 
     found = [
