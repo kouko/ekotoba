@@ -51,6 +51,10 @@
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
 {"id": "ek-004851", "field": "synonyms", "language": "zh", "by": "user", "remove": "衣櫃"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
+{"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉文様"}
+{"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉模様"}
+{"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "asanoha"}
+{"id": "ek-004992", "field": "synonyms", "language": "en", "by": "ai", "add": "hemp leaf pattern"}
 {"id": "ek-005147", "field": "names", "language": "zh", "by": "ai", "value": "蒸汽龐克"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}

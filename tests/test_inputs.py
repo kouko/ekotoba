@@ -7,6 +7,7 @@ test that compares the decisions with the real candidates needs the snapshots.
 import json
 import re
 import shutil
+import unicodedata
 from urllib.parse import urlsplit
 
 import pytest
@@ -140,6 +141,27 @@ REFUTED = {  # tag or term -> language -> the names of something else that the s
     "blueprint_(medium)": {"ja": {"図面"}, "en": {"pellet print (positive)"}},  # any drawing; another process
     "backlighting": {"zh": {"輪廓光"}},  # rim light
 }
+
+
+NAMES_OF_ANOTHER_THING = {  # key -> language -> names that a source gave it, but that mean something else
+    "design:japanese_traditional_style": {"zh": {"和室"}, "ja": {"和室"}, "en": {"washitsu"}},  # the room
+    "design:hammered_finish": {"ja": {"鎚起"}},  # raising a vessel from a sheet
+    "design:powder_coating": {"zh": {"粉末塗料"}},  # the powder
+    "design:scalloped": {"zh": {"扇形"}},  # the shape of a fan
+    "design:exposed_concrete": {"zh": {"混凝土"}},  # any concrete
+    "design:coffered_ceiling": {"ja": {"格天井"}},  # the flat Japanese lattice ceiling
+    "design:andon": {"zh": {"行燈"}},  # a lantern carried by hand
+    "design:taishi_chair": {"ja": {"太師椅"}},  # the folding armchair of the Song dynasty
+}
+EXAMPLES = {  # the searches that the spec names -> the English name of the word that each means
+    "簷口": "cornice",
+    "床之間": "tokonoma",
+    "一體成型機身": "unibody",
+    "粗花呢": "tweed",
+    "千鳥格": "houndstooth",
+    "陽極氧化鋁": "anodized",
+}
+DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 
 
 def categories():
@@ -594,7 +616,9 @@ def terms_without_a_name(result):
     """Return (key, language) of each name that a checked term lacks in the Build `result`."""
     entries = {entry["id"]: entry for entry in result.entries}
     keys = {row["id"]: row["key"] for row in stored("selection")}
-    terms = [row["id"] for row in stored("records/required") if row["kind"] == "term"]
+    # The words of 2026-12-25-expand-design-fields may lack a Chinese or Japanese name (its REQ-5).
+    terms = [row["id"] for row in stored("records/required")
+             if row["kind"] == "term" and row["id"] <= LAST_ID_BEFORE_DESIGN]
     return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items() if not name]
 
 
@@ -652,6 +676,85 @@ def test_refuted_synonym_is_gone(built):
     for key, languages in REFUTED.items():
         for language, refuted in languages.items():
             assert not words(entries[ids[key]], language) & refuted, key
+
+
+@pytest.mark.parametrize(("search", "name"), EXAMPLES.items())
+def test_example_of_the_request_finds_its_word(built, capsys, search, name):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+
+    assert main(["search", search], root=built[1]) == 0
+    found = capsys.readouterr().out.split("\t")[0]
+    assert entries[found]["names"]["en"]["value"] == name
+
+
+def test_name_of_another_thing_is_removed(built):
+    entries = {entry["id"]: entry for entry in built[0].entries}
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+
+    for key, languages in NAMES_OF_ANOTHER_THING.items():
+        for language, wrong in languages.items():
+            assert not words(entries[ids[key]], language) & wrong, key
+    assert words(entries[ids["design:washitsu"]], "zh") == {"和室"}
+
+
+def priority_words(file):
+    """Return the keys of the words that this reviewed list marks for checking."""
+    keys = set()
+    for row in read_rows(DESIGN_RESEARCH / file):
+        if row["priority"]:
+            plain = unicodedata.normalize("NFKD", re.sub(r"\s*\([^)]*\)|'", "", row["en"]))
+            slug = re.sub("[^a-z0-9]+", "_", re.sub("[\u0300-\u036f]", "", plain).lower()).strip("_")
+            keys.add("asa_no_ha_(pattern)" if slug == "asanoha" else f"design:{slug}")
+    return keys
+
+
+def verified_words(built, keys):
+    """Return {key: its record} of the words whose traits, and background if any, are all verified."""
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+    held = {key: records[ids[key]] for key in keys if ids.get(key) in records}
+    return {
+        key: record for key, record in held.items()
+        if all(text and text["verified_by"] for text in record["visual_traits"].values())
+        and all(text["verified_by"] for text in record["historical_background"].values() if text)
+    }
+
+
+def test_270_to_305_priority_words_are_verified_and_80_are_furniture(built):
+    furniture = priority_words("furniture/list.jsonl")
+    others = priority_words("word-list.jsonl")
+
+    assert (len(furniture), len(others)) == (90, 215)
+    assert 270 <= len(verified_words(built, furniture | others)) <= 305
+    assert len(verified_words(built, furniture)) >= 80
+
+
+def priority_outcomes(outcome):
+    rows = read_rows(DESIGN_RESEARCH / "priority-outcomes.jsonl")
+    assert [row["key"] for row in rows if not row["reason"].strip()] == []
+    return {row["key"] for row in rows if row["outcome"] == outcome}
+
+
+def test_priority_word_with_unsupported_text_stays_unverified(built, capsys):
+    priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
+    unverified = priority_outcomes("unverified")
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+
+    assert {"design:khmer_architecture", "design:o_line"} <= unverified
+    assert priority - verified_words(built, priority).keys() == unverified
+    for key in unverified & ids.keys():
+        assert set(records[ids[key]]["visual_traits"].values()) == {None}, key
+        assert main(["show", ids[key]], root=built[1]) == 0
+        assert "未查證" in capsys.readouterr().out.splitlines(), key
+
+
+def test_verified_word_without_background_is_listed(built):
+    priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
+    without = {
+        key for key, record in verified_words(built, priority).items() if not any(record["historical_background"].values())
+    }
+
+    assert "design:shabby_chic" in without
+    assert without == priority_outcomes("no background")
 
 
 def test_no_kept_synonym_contains_a_refuted_one(built):

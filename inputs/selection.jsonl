@@ -3573,6 +3573,7 @@
 {"id": "ek-009941", "key": "design:etfe_membrane", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009942", "key": "design:ethiopian_architecture", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009943", "key": "design:exposed_aggregate", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010808", "key": "design:exposed_beams", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009944", "key": "design:exposed_concrete", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009945", "key": "design:exposed_mortise_and_tenon", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009946", "key": "design:expressionist_architecture", "status": "selected", "reason": null, "core": false}
@@ -3908,6 +3909,7 @@
 {"id": "ek-010276", "key": "design:mod", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010277", "key": "design:modernist_architecture", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010278", "key": "design:modest_fashion", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010809", "key": "design:modular", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010279", "key": "design:moga", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010280", "key": "design:mokoshi_skirt_roof", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010281", "key": "design:mokume_gane", "status": "selected", "reason": null, "core": false}
@@ -3964,6 +3966,7 @@
 {"id": "ek-010332", "key": "design:nordic_knit_pattern", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010333", "key": "design:noren", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010334", "key": "design:normcore", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010810", "key": "design:o_line", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010335", "key": "design:oak", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010336", "key": "design:obelisk", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010337", "key": "design:obsidian", "status": "selected", "reason": null, "core": false}
@@ -4129,6 +4132,7 @@
 {"id": "ek-010497", "key": "design:saber_leg", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010498", "key": "design:sacco", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010499", "key": "design:saddle_stitching", "status": "selected", "reason": null, "core": false}
+{"id": "ek-010811", "key": "design:saekdong_stripes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010500", "key": "design:safari_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010501", "key": "design:salon_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-010502", "key": "design:salt_glaze", "status": "selected", "reason": null, "core": false}

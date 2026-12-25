@@ -3467,6 +3467,7 @@
 {"key": "design:etfe_membrane", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:ethiopian_architecture", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:exposed_aggregate", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["naer-terms"]}
+{"key": "design:exposed_beams", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:exposed_concrete", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": ["scene/city"], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:exposed_mortise_and_tenon", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:expressionist_architecture", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
@@ -3802,6 +3803,7 @@
 {"key": "design:mod", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:modernist_architecture", "domain": "visual-basics", "category": "design", "subcategory": "design/architecture-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:modest_fashion", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
+{"key": "design:modular", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:moga", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:mokoshi_skirt_roof", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["jta-glossary"]}
 {"key": "design:mokume_gane", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
@@ -3858,6 +3860,7 @@
 {"key": "design:nordic_knit_pattern", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:noren", "domain": "visual-basics", "category": "scene", "subcategory": "scene/indoors", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["tagdb-updater", "wangjue520"]}
 {"key": "design:normcore", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
+{"key": "design:o_line", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:oak", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "naer-terms"]}
 {"key": "design:obelisk", "domain": "visual-basics", "category": "scene", "subcategory": "scene/city", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "wikidata"]}
 {"key": "design:obsidian", "domain": "visual-basics", "category": "design", "subcategory": "design/material", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat", "jta-glossary"]}
@@ -4023,6 +4026,7 @@
 {"key": "design:saber_leg", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}
 {"key": "design:sacco", "domain": "visual-basics", "category": "objects", "subcategory": "objects/furniture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:saddle_stitching", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "naer-terms", "web-page"]}
+{"key": "design:saekdong_stripes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "design:safari_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["ekotoba", "web-page"]}
 {"key": "design:salon_style", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["wikidata"]}
 {"key": "design:salt_glaze", "domain": "visual-basics", "category": "design", "subcategory": "design/finish", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["getty-aat"]}

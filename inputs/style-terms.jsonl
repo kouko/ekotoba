@@ -1646,6 +1646,7 @@
 {"key": "design:etfe_membrane"}
 {"key": "design:ethiopian_architecture"}
 {"key": "design:exposed_aggregate"}
+{"key": "design:exposed_beams"}
 {"key": "design:exposed_concrete"}
 {"key": "design:exposed_mortise_and_tenon"}
 {"key": "design:expressionist_architecture"}
@@ -1981,6 +1982,7 @@
 {"key": "design:mod"}
 {"key": "design:modernist_architecture"}
 {"key": "design:modest_fashion"}
+{"key": "design:modular"}
 {"key": "design:moga"}
 {"key": "design:mokoshi_skirt_roof"}
 {"key": "design:mokume_gane"}
@@ -2037,6 +2039,7 @@
 {"key": "design:nordic_knit_pattern"}
 {"key": "design:noren"}
 {"key": "design:normcore"}
+{"key": "design:o_line"}
 {"key": "design:oak"}
 {"key": "design:obelisk"}
 {"key": "design:obsidian"}
@@ -2202,6 +2205,7 @@
 {"key": "design:saber_leg"}
 {"key": "design:sacco"}
 {"key": "design:saddle_stitching"}
+{"key": "design:saekdong_stripes"}
 {"key": "design:safari_style"}
 {"key": "design:salon_style"}
 {"key": "design:salt_glaze"}

@@ -38,6 +38,11 @@
 {"id": "ek-004152", "language": "zh", "value": "對稱構圖", "verdict": "supported", "references": [{"title": "樂詞網", "url": "https://terms.naer.edu.tw/search/?&query_term=symmetrical%20composition&query_field=title&query_op=and", "language": "zh-TW", "retrieved": "2026-12-24"}, {"title": "單車攝影構圖技巧：10 個讓你的騎行照片脫穎而出的方法 - 運動知識｜CT Yeh 公路車基地", "url": "https://ctyeh.com/articles/1225", "language": "zh-TW", "retrieved": "2026-12-24"}]}
 {"id": "ek-004152", "language": "ja", "value": "シンメトリー構図", "verdict": "supported", "references": [{"title": "Lesson12：写真がより良くなるフレーミングと構図 | カメラレッスン | 学ぶ | ニコン", "url": "https://nij.nikon.com/learn/phototech/cameralesson/lesson12.html", "language": "ja", "retrieved": "2026-12-24"}, {"title": "【カメラ用語事典】構図パターン | CAPA CAMERA WEB", "url": "https://getnavi.jp/capa/?p=285078", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-004152", "language": "en", "value": "symmetry", "verdict": "supported", "references": [{"title": "Harmony and Tension in Symmetrical Shots – Movie and TV Examples | CineD", "url": "https://www.cined.com/harmony-and-tension-in-symmetrical-shots-movie-and-tv-examples/", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-004992", "language": "en", "value": "asanoha", "verdict": "supported", "references": [{"title": "Monyo 紋様 Exploring traditional kimono patterns | NGV", "url": "https://www.ngv.vic.gov.au/essay/monyo-exploring-traditional-kimono-patterns/", "language": "en", "retrieved": "2026-12-25"}]}
+{"id": "ek-004992", "language": "en", "value": "hemp leaf pattern", "verdict": "supported", "references": [{"title": "Monyo 紋様 Exploring traditional kimono patterns | NGV", "url": "https://www.ngv.vic.gov.au/essay/monyo-exploring-traditional-kimono-patterns/", "language": "en", "retrieved": "2026-12-25"}]}
+{"id": "ek-004992", "language": "ja", "value": "麻の葉", "verdict": "supported", "references": [{"title": "日本の伝統文様 | nippon.com", "url": "https://www.nippon.com/ja/japan-data/h00478/", "language": "ja", "retrieved": "2026-12-25"}]}
+{"id": "ek-004992", "language": "ja", "value": "麻の葉文様", "verdict": "supported", "references": [{"title": "禰豆子の着物で再注目！「麻の葉模様」は、江戸の女子にも大人気だったこと、知ってた？ ｜ 和樂web 美の国ニッポンをもっと知る！", "url": "https://intojapanwaraku.com/rock/culture-rock/127824/", "language": "ja", "retrieved": "2026-12-25"}]}
+{"id": "ek-004992", "language": "ja", "value": "麻の葉模様", "verdict": "supported", "references": [{"title": "禰豆子の着物で再注目！「麻の葉模様」は、江戸の女子にも大人気だったこと、知ってた？ ｜ 和樂web 美の国ニッポンをもっと知る！", "url": "https://intojapanwaraku.com/rock/culture-rock/127824/", "language": "ja", "retrieved": "2026-12-25"}]}
 {"id": "ek-006117", "language": "zh", "value": "負空間", "verdict": "supported", "references": [{"title": "樂詞網：negative space", "url": "https://terms.naer.edu.tw/search/?&query_term=negative%20space&query_field=title&query_op=and", "language": "zh-TW", "retrieved": "2026-12-24"}, {"title": "Personal Brand Studio#4: 負空間運用", "url": "https://vocus.cc/article/5c5d0b5ffd89780001c82fef", "language": "zh-TW", "retrieved": "2026-12-24"}]}
 {"id": "ek-006117", "language": "ja", "value": "ネガティブスペース", "verdict": "supported", "references": [{"title": "ネガティブスペースとは?", "url": "https://www.uxpin.com/studio/jp/blog-jp/%E3%83%8D%E3%82%AC%E3%83%86%E3%82%A3%E3%83%96%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%81%A8%E3%81%AF%EF%BC%9F/", "language": "ja", "retrieved": "2026-12-24"}, {"title": "ネガティブスペースを使った見ているだけで面白いロゴデザイン35種類", "url": "https://gigazine.net/news/20130325-logo-negative-space", "language": "ja", "retrieved": "2026-12-24"}, {"title": "ネガティブスペース写真", "url": "https://www.adobe.com/jp/creativecloud/photography/discover/negative-space-photography.html", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-006117", "language": "en", "value": "negative space", "verdict": "supported", "references": [{"title": "Negative space photography", "url": "https://www.adobe.com/creativecloud/photography/type/negative-space-photography.html", "language": "en", "retrieved": "2026-12-24"}, {"title": "How to Use Negative Space in Photography", "url": "https://www.adorama.com/alc/negative-space-in-photography/", "language": "en", "retrieved": "2026-12-24"}, {"title": "Negative space", "url": "https://en.wikipedia.org/wiki/Negative_space", "language": "en", "retrieved": "2026-12-24"}]}
@@ -624,3 +629,227 @@
 {"id": "ek-009593", "language": "zh", "value": "鄭曼陀", "verdict": "supported", "references": [{"title": "馆刊 | 月份牌的兴起与代表画家 - 史话阅览 - 中国近现代新闻出版博物馆", "url": "https://www.publishingmuseum.net/historical_story/103.html", "language": "zh-CN", "retrieved": "2026-12-24"}]}
 {"id": "ek-009593", "language": "ja", "value": "鄭曼陀", "verdict": "supported", "references": [{"title": "『研究断章――日中のデザイン史』-中山修一著作集１０", "url": "https://www2.kobe-u.ac.jp/~shuichin/work10/ex2-04.html", "language": "ja", "retrieved": "2026-12-24"}]}
 {"id": "ek-009593", "language": "en", "value": "Zheng Mantuo", "verdict": "supported", "references": [{"title": "Development of the calendar painting (Advances in Social Science, Education and Humanities Research 554) - Atlantis Press", "url": "https://www.atlantis-press.com/article/125956768.pdf", "language": "en", "retrieved": "2026-12-24"}]}
+{"id": "ek-009613", "language": "en", "value": "babuchuang", "verdict": "unsettled", "references": []}
+{"id": "ek-009623", "language": "en", "value": "Ancient Roman architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-009623", "language": "ja", "value": "ローマ建築", "verdict": "unsettled", "references": []}
+{"id": "ek-009625", "language": "en", "value": "Anglepoise Lamp", "verdict": "unsettled", "references": []}
+{"id": "ek-009640", "language": "en", "value": "Arco Floor Lamp", "verdict": "unsettled", "references": []}
+{"id": "ek-009649", "language": "zh", "value": "運動休閒風", "verdict": "unsettled", "references": []}
+{"id": "ek-009664", "language": "en", "value": "Globe Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-009669", "language": "en", "value": "bamboo mother-and-child chair", "verdict": "unsettled", "references": []}
+{"id": "ek-009672", "language": "en", "value": "drop-front chest", "verdict": "unsettled", "references": []}
+{"id": "ek-009677", "language": "en", "value": "MR 90", "verdict": "unsettled", "references": []}
+{"id": "ek-009690", "language": "ja", "value": "ベルジェール", "verdict": "unsettled", "references": []}
+{"id": "ek-009710", "language": "en", "value": "bojagi patchwork", "verdict": "unsettled", "references": []}
+{"id": "ek-009727", "language": "ja", "value": "錦", "verdict": "unsettled", "references": []}
+{"id": "ek-009730", "language": "en", "value": "Brutalist architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-009730", "language": "zh", "value": "粗野主義", "verdict": "unsettled", "references": []}
+{"id": "ek-009737", "language": "zh", "value": "雙層床", "verdict": "unsettled", "references": []}
+{"id": "ek-009738", "language": "en", "value": "bureau à cylindre", "verdict": "unsettled", "references": []}
+{"id": "ek-009738", "language": "ja", "value": "ビューロー・ア・シランドル", "verdict": "unsettled", "references": []}
+{"id": "ek-009738", "language": "zh", "value": "法式圓筒掀蓋寫字臺", "verdict": "unsettled", "references": []}
+{"id": "ek-009746", "language": "en", "value": "bustle silhouette", "verdict": "unsettled", "references": []}
+{"id": "ek-009746", "language": "zh", "value": "裙撐", "verdict": "unsettled", "references": []}
+{"id": "ek-009749", "language": "ja", "value": "ビザンティン建築", "verdict": "unsettled", "references": []}
+{"id": "ek-009751", "language": "en", "value": "caisson ceiling", "verdict": "unsettled", "references": []}
+{"id": "ek-009756", "language": "en", "value": "cantilevered", "verdict": "unsettled", "references": []}
+{"id": "ek-009763", "language": "en", "value": "Carlton Room Divider", "verdict": "unsettled", "references": []}
+{"id": "ek-009767", "language": "zh", "value": "卡索尼櫃", "verdict": "unsettled", "references": []}
+{"id": "ek-009775", "language": "en", "value": "B32", "verdict": "unsettled", "references": []}
+{"id": "ek-009775", "language": "en", "value": "B64", "verdict": "unsettled", "references": []}
+{"id": "ek-009776", "language": "en", "value": "chabudai", "verdict": "unsettled", "references": []}
+{"id": "ek-009776", "language": "zh", "value": "桌袱臺", "verdict": "unsettled", "references": []}
+{"id": "ek-009777", "language": "en", "value": "Chair No. 14", "verdict": "unsettled", "references": []}
+{"id": "ek-009779", "language": "ja", "value": "シェーズ・ロング", "verdict": "unsettled", "references": []}
+{"id": "ek-009780", "language": "en", "value": "chamfered", "verdict": "unsettled", "references": []}
+{"id": "ek-009784", "language": "en", "value": "tea house", "verdict": "unsettled", "references": []}
+{"id": "ek-009789", "language": "zh", "value": "柴斯特非沙發", "verdict": "unsettled", "references": []}
+{"id": "ek-009793", "language": "zh", "value": "雪紡綢", "verdict": "unsettled", "references": []}
+{"id": "ek-009805", "language": "zh", "value": "印花棉布", "verdict": "unsettled", "references": []}
+{"id": "ek-009813", "language": "en", "value": "Classical Greek architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-009813", "language": "ja", "value": "ギリシア建築", "verdict": "unsettled", "references": []}
+{"id": "ek-009837", "language": "zh", "value": "柯林斯柱式", "verdict": "unsettled", "references": []}
+{"id": "ek-009851", "language": "zh", "value": "碎紋瓷", "verdict": "unsettled", "references": []}
+{"id": "ek-009858", "language": "en", "value": "crinoline silhouette", "verdict": "unsettled", "references": []}
+{"id": "ek-009858", "language": "zh", "value": "克里諾林裙襯", "verdict": "unsettled", "references": []}
+{"id": "ek-009870", "language": "en", "value": "cypress ice chest", "verdict": "unsettled", "references": []}
+{"id": "ek-009874", "language": "ja", "value": "ダマスク織", "verdict": "unsettled", "references": []}
+{"id": "ek-009877", "language": "ja", "value": "ダーク・アカデミア", "verdict": "unsettled", "references": []}
+{"id": "ek-009881", "language": "en", "value": "Deconstructivist architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-009881", "language": "ja", "value": "脱構築主義建築", "verdict": "unsettled", "references": []}
+{"id": "ek-009891", "language": "en", "value": "display cabinet with open top shelf", "verdict": "unsettled", "references": []}
+{"id": "ek-009891", "language": "en", "value": "lianggegui", "verdict": "unsettled", "references": []}
+{"id": "ek-009897", "language": "en", "value": "dougong bracket set", "verdict": "unsettled", "references": []}
+{"id": "ek-009897", "language": "zh", "value": "枓栱", "verdict": "unsettled", "references": []}
+{"id": "ek-009912", "language": "en", "value": "raised grain chest", "verdict": "unsettled", "references": []}
+{"id": "ek-009918", "language": "en", "value": "DAR", "verdict": "unsettled", "references": []}
+{"id": "ek-009918", "language": "en", "value": "DAW", "verdict": "unsettled", "references": []}
+{"id": "ek-009918", "language": "en", "value": "DSR", "verdict": "unsettled", "references": []}
+{"id": "ek-009918", "language": "en", "value": "Eames Plastic Shell Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-009927", "language": "en", "value": "Egg Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-009929", "language": "en", "value": "eight immortals table", "verdict": "unsettled", "references": []}
+{"id": "ek-009933", "language": "en", "value": "empire silhouette", "verdict": "unsettled", "references": []}
+{"id": "ek-009933", "language": "zh", "value": "帝政風格服裝", "verdict": "unsettled", "references": []}
+{"id": "ek-009966", "language": "en", "value": "five-panel mirror stand", "verdict": "unsettled", "references": []}
+{"id": "ek-009967", "language": "en", "value": "five-storied pagoda", "verdict": "unsettled", "references": []}
+{"id": "ek-009972", "language": "ja", "value": "フラッパー", "verdict": "unsettled", "references": []}
+{"id": "ek-009972", "language": "zh", "value": "飛來波女郎", "verdict": "unsettled", "references": []}
+{"id": "ek-009986", "language": "en", "value": "byobu", "verdict": "unsettled", "references": []}
+{"id": "ek-009995", "language": "en", "value": "French doors", "verdict": "unsettled", "references": []}
+{"id": "ek-009995", "language": "zh", "value": "法蘭西式門", "verdict": "unsettled", "references": []}
+{"id": "ek-010009", "language": "zh", "value": "黑膚辣妹", "verdict": "unsettled", "references": []}
+{"id": "ek-010015", "language": "zh", "value": "玄関", "verdict": "unsettled", "references": []}
+{"id": "ek-010023", "language": "en", "value": "Giyofu architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-010029", "language": "en", "value": "glassmorphism", "verdict": "unsettled", "references": []}
+{"id": "ek-010034", "language": "en", "value": "god's hand palanquin", "verdict": "unsettled", "references": []}
+{"id": "ek-010040", "language": "zh", "value": "哥德式", "verdict": "unsettled", "references": []}
+{"id": "ek-010051", "language": "en", "value": "grunge fashion", "verdict": "unsettled", "references": []}
+{"id": "ek-010051", "language": "ja", "value": "グランジ・ファッション", "verdict": "unsettled", "references": []}
+{"id": "ek-010051", "language": "zh", "value": "垃圾時尚", "verdict": "unsettled", "references": []}
+{"id": "ek-010055", "language": "en", "value": "Korean mirror stand", "verdict": "unsettled", "references": []}
+{"id": "ek-010055", "language": "en", "value": "gyeongdae", "verdict": "unsettled", "references": []}
+{"id": "ek-010069", "language": "en", "value": "hammered finish", "verdict": "unsettled", "references": []}
+{"id": "ek-010072", "language": "ja", "value": "韓屋", "verdict": "unsettled", "references": []}
+{"id": "ek-010072", "language": "zh", "value": "韓屋", "verdict": "unsettled", "references": []}
+{"id": "ek-010075", "language": "ja", "value": "オート・クチュール", "verdict": "unsettled", "references": []}
+{"id": "ek-010079", "language": "zh", "value": "人字紋", "verdict": "unsettled", "references": []}
+{"id": "ek-010103", "language": "en", "value": "hwagak cabinet", "verdict": "unsettled", "references": []}
+{"id": "ek-010103", "language": "en", "value": "painted ox-horn", "verdict": "unsettled", "references": []}
+{"id": "ek-010109", "language": "zh", "value": "帝冠樣式", "verdict": "unsettled", "references": []}
+{"id": "ek-010118", "language": "en", "value": "industrial style", "verdict": "unsettled", "references": []}
+{"id": "ek-010118", "language": "zh", "value": "工業風格", "verdict": "unsettled", "references": []}
+{"id": "ek-010124", "language": "zh", "value": "圍爐裡", "verdict": "unsettled", "references": []}
+{"id": "ek-010129", "language": "zh", "value": "常春藤聯盟風格", "verdict": "unsettled", "references": []}
+{"id": "ek-010138", "language": "en", "value": "Japanese castle tenshu", "verdict": "unsettled", "references": []}
+{"id": "ek-010139", "language": "en", "value": "Japanese colonial architecture in Taiwan", "verdict": "unsettled", "references": []}
+{"id": "ek-010141", "language": "en", "value": "Japanese medicine chest", "verdict": "unsettled", "references": []}
+{"id": "ek-010141", "language": "en", "value": "kusuri-dansu", "verdict": "unsettled", "references": []}
+{"id": "ek-010143", "language": "en", "value": "Japanese traditional style", "verdict": "unsettled", "references": []}
+{"id": "ek-010149", "language": "en", "value": "Joseon royal throne ensemble", "verdict": "unsettled", "references": []}
+{"id": "ek-010177", "language": "en", "value": "kitchen cupboard chest", "verdict": "unsettled", "references": []}
+{"id": "ek-010177", "language": "en", "value": "mizuya-dansu", "verdict": "unsettled", "references": []}
+{"id": "ek-010180", "language": "ja", "value": "クリスモス", "verdict": "unsettled", "references": []}
+{"id": "ek-010185", "language": "ja", "value": "朝鮮半島の建築", "verdict": "unsettled", "references": []}
+{"id": "ek-010185", "language": "zh", "value": "朝鮮半島建築", "verdict": "unsettled", "references": []}
+{"id": "ek-010189", "language": "en", "value": "kura storehouse", "verdict": "unsettled", "references": []}
+{"id": "ek-010189", "language": "zh", "value": "倉", "verdict": "unsettled", "references": []}
+{"id": "ek-010191", "language": "en", "value": "Japanese mirror stand", "verdict": "unsettled", "references": []}
+{"id": "ek-010191", "language": "en", "value": "kyodai", "verdict": "unsettled", "references": []}
+{"id": "ek-010193", "language": "en", "value": "Japanese armrest", "verdict": "unsettled", "references": []}
+{"id": "ek-010193", "language": "en", "value": "kyosoku", "verdict": "unsettled", "references": []}
+{"id": "ek-010198", "language": "en", "value": "dengguayi", "verdict": "unsettled", "references": []}
+{"id": "ek-010198", "language": "en", "value": "lamp-hanger chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010203", "language": "en", "value": "B306", "verdict": "unsettled", "references": []}
+{"id": "ek-010203", "language": "en", "value": "LC4 Chaise Longue", "verdict": "unsettled", "references": []}
+{"id": "ek-010216", "language": "en", "value": "loft style", "verdict": "unsettled", "references": []}
+{"id": "ek-010219", "language": "en", "value": "long hibachi", "verdict": "unsettled", "references": []}
+{"id": "ek-010219", "language": "en", "value": "naga-hibachi", "verdict": "unsettled", "references": []}
+{"id": "ek-010220", "language": "ja", "value": "グランドファーザークロック", "verdict": "unsettled", "references": []}
+{"id": "ek-010220", "language": "zh", "value": "老爺鐘", "verdict": "unsettled", "references": []}
+{"id": "ek-010222", "language": "en", "value": "Louis Ghost Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010225", "language": "en", "value": "Louis XV style", "verdict": "unsettled", "references": []}
+{"id": "ek-010228", "language": "en", "value": "luohan bed", "verdict": "unsettled", "references": []}
+{"id": "ek-010228", "language": "ja", "value": "羅漢牀", "verdict": "unsettled", "references": []}
+{"id": "ek-010243", "language": "en", "value": "Marble Throne", "verdict": "unsettled", "references": []}
+{"id": "ek-010243", "language": "en", "value": "Takht-e Marmar", "verdict": "unsettled", "references": []}
+{"id": "ek-010249", "language": "zh", "value": "瑪雅建築物", "verdict": "unsettled", "references": []}
+{"id": "ek-010255", "language": "en", "value": "mermaid line", "verdict": "unsettled", "references": []}
+{"id": "ek-010262", "language": "ja", "value": "ミッドセンチュリー・モダン", "verdict": "unsettled", "references": []}
+{"id": "ek-010262", "language": "zh", "value": "世紀中期現代主義", "verdict": "unsettled", "references": []}
+{"id": "ek-010267", "language": "en", "value": "Ming-style furniture", "verdict": "unsettled", "references": []}
+{"id": "ek-010277", "language": "en", "value": "Modernist architecture", "verdict": "unsettled", "references": []}
+{"id": "ek-010279", "language": "zh", "value": "新時代女性", "verdict": "unsettled", "references": []}
+{"id": "ek-010287", "language": "ja", "value": "月亮門", "verdict": "unsettled", "references": []}
+{"id": "ek-010292", "language": "en", "value": "Moroccan style", "verdict": "unsettled", "references": []}
+{"id": "ek-010292", "language": "zh", "value": "摩洛哥風格", "verdict": "unsettled", "references": []}
+{"id": "ek-010297", "language": "en", "value": "Mughal style", "verdict": "unsettled", "references": []}
+{"id": "ek-010297", "language": "zh", "value": "莫臥兒建築", "verdict": "unsettled", "references": []}
+{"id": "ek-010299", "language": "ja", "value": "ムカルナス", "verdict": "unsettled", "references": []}
+{"id": "ek-010302", "language": "en", "value": "Naderi Throne", "verdict": "unsettled", "references": []}
+{"id": "ek-010318", "language": "en", "value": "neumorphism", "verdict": "unsettled", "references": []}
+{"id": "ek-010320", "language": "en", "value": "new Chinese style", "verdict": "unsettled", "references": []}
+{"id": "ek-010323", "language": "en", "value": "Nguyen dynasty throne", "verdict": "unsettled", "references": []}
+{"id": "ek-010328", "language": "en", "value": "Nishijin brocade", "verdict": "unsettled", "references": []}
+{"id": "ek-010329", "language": "en", "value": "IN-50", "verdict": "unsettled", "references": []}
+{"id": "ek-010329", "language": "en", "value": "Noguchi Coffee Table", "verdict": "unsettled", "references": []}
+{"id": "ek-010346", "language": "en", "value": "onigawara ridge tile", "verdict": "unsettled", "references": []}
+{"id": "ek-010347", "language": "ja", "value": "玉ねぎ型ドーム", "verdict": "unsettled", "references": []}
+{"id": "ek-010362", "language": "en", "value": "oversized silhouette", "verdict": "unsettled", "references": []}
+{"id": "ek-010367", "language": "zh", "value": "佩斯利花紋狀", "verdict": "unsettled", "references": []}
+{"id": "ek-010372", "language": "ja", "value": "パントンチェア", "verdict": "unsettled", "references": []}
+{"id": "ek-010372", "language": "zh", "value": "潘頓椅", "verdict": "unsettled", "references": []}
+{"id": "ek-010380", "language": "en", "value": "parquet floor", "verdict": "unsettled", "references": []}
+{"id": "ek-010400", "language": "zh", "value": "松果吊燈", "verdict": "unsettled", "references": []}
+{"id": "ek-010411", "language": "en", "value": "long-arm reclining chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010424", "language": "zh", "value": "瓷", "verdict": "unsettled", "references": []}
+{"id": "ek-010426", "language": "en", "value": "postmodern design", "verdict": "unsettled", "references": []}
+{"id": "ek-010429", "language": "ja", "value": "プレーリー派", "verdict": "unsettled", "references": []}
+{"id": "ek-010439", "language": "en", "value": "Qianlong antler chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010446", "language": "en", "value": "raden", "verdict": "unsettled", "references": []}
+{"id": "ek-010452", "language": "en", "value": "Ranjit Singh's golden throne", "verdict": "unsettled", "references": []}
+{"id": "ek-010453", "language": "zh", "value": "楣窗", "verdict": "unsettled", "references": []}
+{"id": "ek-010459", "language": "en", "value": "Red and Blue Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010475", "language": "zh", "value": "搖椅", "verdict": "unsettled", "references": []}
+{"id": "ek-010479", "language": "zh", "value": "羅馬式", "verdict": "unsettled", "references": []}
+{"id": "ek-010483", "language": "zh", "value": "圓花窗", "verdict": "unsettled", "references": []}
+{"id": "ek-010486", "language": "ja", "value": "圈椅", "verdict": "unsettled", "references": []}
+{"id": "ek-010491", "language": "en", "value": "rustic style", "verdict": "unsettled", "references": []}
+{"id": "ek-010496", "language": "en", "value": "four-sided open shelf", "verdict": "unsettled", "references": []}
+{"id": "ek-010496", "language": "en", "value": "sabang takja", "verdict": "unsettled", "references": []}
+{"id": "ek-010511", "language": "ja", "value": "サボナローラ", "verdict": "unsettled", "references": []}
+{"id": "ek-010515", "language": "zh", "value": "北歐現代式", "verdict": "unsettled", "references": []}
+{"id": "ek-010522", "language": "en", "value": "Sendai chest", "verdict": "unsettled", "references": []}
+{"id": "ek-010526", "language": "en", "value": "Series 7 Chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010542", "language": "en", "value": "shikkui plaster", "verdict": "unsettled", "references": []}
+{"id": "ek-010543", "language": "en", "value": "shikumen lane house", "verdict": "unsettled", "references": []}
+{"id": "ek-010550", "language": "en", "value": "funadansu", "verdict": "unsettled", "references": []}
+{"id": "ek-010550", "language": "en", "value": "ship's chest", "verdict": "unsettled", "references": []}
+{"id": "ek-010553", "language": "ja", "value": "書院造り", "verdict": "unsettled", "references": []}
+{"id": "ek-010561", "language": "zh", "value": "餐邊櫃", "verdict": "unsettled", "references": []}
+{"id": "ek-010562", "language": "en", "value": "siheyuan courtyard house", "verdict": "unsettled", "references": []}
+{"id": "ek-010566", "language": "en", "value": "chaping", "verdict": "unsettled", "references": []}
+{"id": "ek-010566", "language": "en", "value": "single-panel screen on stand", "verdict": "unsettled", "references": []}
+{"id": "ek-010571", "language": "en", "value": "skeuomorphism", "verdict": "unsettled", "references": []}
+{"id": "ek-010571", "language": "zh", "value": "設計擬物主義", "verdict": "unsettled", "references": []}
+{"id": "ek-010580", "language": "en", "value": "small tray table", "verdict": "unsettled", "references": []}
+{"id": "ek-010586", "language": "zh", "value": "太空時代", "verdict": "unsettled", "references": []}
+{"id": "ek-010597", "language": "zh", "value": "不銹鋼", "verdict": "unsettled", "references": []}
+{"id": "ek-010603", "language": "en", "value": "step chest", "verdict": "unsettled", "references": []}
+{"id": "ek-010606", "language": "zh", "value": "干欄屋", "verdict": "unsettled", "references": []}
+{"id": "ek-010610", "language": "ja", "value": "ストリームライン・モダン", "verdict": "unsettled", "references": []}
+{"id": "ek-010610", "language": "zh", "value": "現代流線", "verdict": "unsettled", "references": []}
+{"id": "ek-010616", "language": "ja", "value": "スーダーン様式", "verdict": "unsettled", "references": []}
+{"id": "ek-010619", "language": "zh", "value": "數寄屋", "verdict": "unsettled", "references": []}
+{"id": "ek-010621", "language": "en", "value": "Sun, Moon and Five Peaks screen", "verdict": "unsettled", "references": []}
+{"id": "ek-010628", "language": "en", "value": "swallowtail ridge", "verdict": "unsettled", "references": []}
+{"id": "ek-010636", "language": "en", "value": "taishi chair", "verdict": "unsettled", "references": []}
+{"id": "ek-010638", "language": "en", "value": "Taiwanese club style", "verdict": "unsettled", "references": []}
+{"id": "ek-010638", "language": "ja", "value": "台客", "verdict": "unsettled", "references": []}
+{"id": "ek-010640", "language": "en", "value": "Taiwanese floral cloth", "verdict": "unsettled", "references": []}
+{"id": "ek-010642", "language": "en", "value": "Taiwanese red canopy bed", "verdict": "unsettled", "references": []}
+{"id": "ek-010642", "language": "en", "value": "hong-min-chuang", "verdict": "unsettled", "references": []}
+{"id": "ek-010645", "language": "en", "value": "Tamamushi Shrine", "verdict": "unsettled", "references": []}
+{"id": "ek-010655", "language": "en", "value": "tenmoku glaze", "verdict": "unsettled", "references": []}
+{"id": "ek-010658", "language": "zh", "value": "赤陶", "verdict": "unsettled", "references": []}
+{"id": "ek-010666", "language": "zh", "value": "草頂房", "verdict": "unsettled", "references": []}
+{"id": "ek-010676", "language": "en", "value": "tile-back bamboo armchair", "verdict": "unsettled", "references": []}
+{"id": "ek-010684", "language": "en", "value": "Togo Sofa", "verdict": "unsettled", "references": []}
+{"id": "ek-010693", "language": "en", "value": "traditional Chinese interior", "verdict": "unsettled", "references": []}
+{"id": "ek-010703", "language": "en", "value": "single-panel standing screen", "verdict": "unsettled", "references": []}
+{"id": "ek-010706", "language": "zh", "value": "管狀的", "verdict": "unsettled", "references": []}
+{"id": "ek-010710", "language": "zh", "value": "絹紗", "verdict": "unsettled", "references": []}
+{"id": "ek-010711", "language": "en", "value": "tulou earthen building", "verdict": "unsettled", "references": []}
+{"id": "ek-010711", "language": "ja", "value": "福建土楼", "verdict": "unsettled", "references": []}
+{"id": "ek-010729", "language": "ja", "value": "ボールト", "verdict": "unsettled", "references": []}
+{"id": "ek-010732", "language": "en", "value": "Victorian fashion", "verdict": "unsettled", "references": []}
+{"id": "ek-010732", "language": "ja", "value": "ヴィクトリア朝の服飾", "verdict": "unsettled", "references": []}
+{"id": "ek-010732", "language": "zh", "value": "維多利亞時代潮流", "verdict": "unsettled", "references": []}
+{"id": "ek-010733", "language": "en", "value": "Victorian style", "verdict": "unsettled", "references": []}
+{"id": "ek-010733", "language": "ja", "value": "ヴィクトリア建築", "verdict": "unsettled", "references": []}
+{"id": "ek-010733", "language": "zh", "value": "維多利亞式", "verdict": "unsettled", "references": []}
+{"id": "ek-010737", "language": "en", "value": "wabi-sabi", "verdict": "unsettled", "references": []}
+{"id": "ek-010742", "language": "en", "value": "walnut wood", "verdict": "unsettled", "references": []}
+{"id": "ek-010746", "language": "en", "value": "washbasin stand with towel rack", "verdict": "unsettled", "references": []}
+{"id": "ek-010748", "language": "en", "value": "Model B3", "verdict": "unsettled", "references": []}
+{"id": "ek-010755", "language": "zh", "value": "耐候鋼", "verdict": "unsettled", "references": []}
+{"id": "ek-010788", "language": "en", "value": "Korean medicine chest", "verdict": "unsettled", "references": []}
