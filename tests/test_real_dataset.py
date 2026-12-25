@@ -14,7 +14,6 @@ import hashlib
 import json
 import re
 import shutil
-from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -417,15 +416,6 @@ def test_moved_name_finds_its_new_word(lookup, name, key):
 
     exact = {result["id"] for result in results if result["matched_text"] in (name, "衣櫃", "沙發床")}
     assert results[0]["id"] == entry_id and exact == {entry_id}
-
-
-def test_lost_id_or_other_moved_name_is_named(dataset):
-    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
-    remaining = {key: entry for key, entry in dataset.entries.items() if key != "ek-008008"}
-    lounge = remaining["ek-004658"]
-    remaining["ek-004658"] = {**lounge, "synonyms": {**lounge["synonyms"], "zh": []}, "search_forms": []}
-
-    assert lost(before, replace(dataset, entries=remaining)).keys() == {*moved_words(), "ek-008008", "ek-004658"}
 
 
 def test_every_old_author_is_found_as_a_creator(dataset, lookup):

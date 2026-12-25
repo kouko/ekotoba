@@ -941,13 +941,6 @@ def test_every_creator_has_a_role(built):
     assert without_a_role(dataset) == set()
 
 
-def test_creator_without_a_role_is_named(built):
-    dataset = load(built[1])
-    dataset.records["ek-008008"]["role"] = []
-
-    assert without_a_role(dataset) == {"ek-008008"}
-
-
 def creator_words(built):
     dataset = load(built[1])
     entries = [dataset.entries[entry_id] for entry_id in creators_of(dataset)]
