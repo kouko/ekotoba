@@ -1013,7 +1013,7 @@ def test_piece_and_its_designers_show_each_other(built, capsys):
 
 
 def test_disputed_credit_is_noted_where_the_reader_meets_it(built, capsys):
-    for key in ("design:brno_chair", "design:barcelona_chair", "miniskirt", "design:stainless_steel"):
+    for key in ("design:brno_chair", "design:barcelona_chair", "design:marshmallow_sofa", "design:stainless_steel"):
         credited = lines_shown(built, capsys, key, "設計者：", "發明者：")
         assert credited and all("歸屬說明：" in line and "爭議" in line for line in credited), key
     [carbon] = lines_shown(built, capsys, "design:carbon_fiber", "設計者：", "發明者：")
