@@ -190,12 +190,14 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
   names than `original_name`: find its `id` in the category files, which for creators
   is `data/visual-creators/creator.jsonl`.
 - To list the verified styles of a family, search `data/records/styles.jsonl` for this
-  pattern, with the id of the family for `FAMILY`. `"common": true` marks a style that
-  must be verified. With `false` instead, the pattern finds the unverified ones, so
-  counting the matches of each gives both numbers:
+  pattern, with the id of the family for `FAMILY`. A style is verified when its visual
+  traits are. With `"zh": null` instead of everything after `"visual_traits": \{`, the
+  pattern finds the unverified ones, so counting the matches of each gives both numbers.
+  The place of a verified style in a family can itself be unverified: `show` then marks
+  畫風大類 as 未查證, and the `families` of the record have `"verified_by": null`:
 
 ```regex
-"id": "ek-[0-9]{6}", "common": true, "families": \{"value": \[("[a-z0-9-]+", )*"FAMILY"
+"id": "ek-[0-9]{6}", "common": (true|false), "families": \{"value": \[("[a-z0-9-]+", )*"FAMILY".*"visual_traits": \{[^}]*"verified_by": "(ai|user)"
 ```
 
 - To list a group, take its subcategories from the catalogue and find them in

@@ -17,7 +17,7 @@ suspicion to check, and other subcategories may hold more.
 | ek-002759 | american_flag_print | ja アメリカ国旗の印刷 | 印刷 is the act of printing, not a pattern |
 | ek-002535 | armchair | ja ひじ掛け | Means the armrest |
 | ek-002323 | school_chair | ja 椅子 | Means any chair |
-| ek-003673 | church | ja チャペル | Means a chapel |
+| ek-003657 | church | ja チャペル | Means a chapel |
 | ek-002663 | doorway | ja ドア | Means the door itself |
 | ek-005863 | porch | ja 縁側 | Means the Japanese veranda; zh is 門廊 |
 | ek-005855 | windowsill | ja 窓辺 | Means the place by the window |

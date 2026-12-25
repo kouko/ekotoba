@@ -172,9 +172,15 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
         for entry_id, entry in dataset.entries.items()
         if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
     ]
+    added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    worded = [
+        entry_id
+        for entry_id in sorted(added)
+        if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
+    ]
 
-    assert len(names) == 2 and dataset.records
-    assert (found, named) == ([], [])
+    assert len(names) == 2 and dataset.records and len(added) > 1150
+    assert (found, named, worded) == ([], [], [])
 
 
 # Acceptance 1 of the first dataset
@@ -432,7 +438,47 @@ def test_every_old_author_is_found_as_a_creator(dataset, lookup):
             assert creator in [result["id"] for result in report["results"]], name["value"]
 
 
+# Acceptance 1, 3 and 5 of the design change
+
+
+def test_all_four_design_fields_hold_verified_styles(lookup):
+    code, report = lookup("design")
+    fields = {place["id"]: place["verified_total"] for place in report["places"] if place["id"].endswith("-style")}
+
+    assert (code, fields.keys()) == (0, {"architecture-style", "interior-style", "product-style", "fashion-style"})
+    assert [field for field, total in fields.items() if not total] == []
+
+
+def test_art_deco_is_one_word_in_both_lists(lookup):
+    listed = [lookup("design", "architecture-style"), lookup("styles", "print-graphic")]
+
+    found = [[row["id"] for row in report["results"] if row["names"]["en"] == "Art Deco"] for _, report in listed]
+    assert found == [["ek-006508"], ["ek-006508"]]
+
+
+def test_picture_only_style_is_in_no_design_list(lookup):
+    places = [place["id"] for place in lookup("design")[1]["places"]]
+    impressionism = "ek-006471"
+
+    assert impressionism in [row["id"] for row in lookup("styles", "drawing-painting")[1]["results"]]
+    assert places
+    for place in places:
+        assert impressionism not in [row["id"] for row in lookup("design", place, "--all")[1]["results"]], place
+
+
+def test_unverified_design_word_without_chinese_name_is_found_in_english(lookup):
+    [word] = [row for row in lookup("search", "Atomic Age design", "--all")[1]["results"] if row["id"] == "ek-009652"]
+
+    assert (word["names"]["zh"], word["has_record"], word["verified_by"]) == (None, True, None)
+
+
 # Acceptance 11 of the design change
+
+
+def test_id_never_given_names_no_successor(lookup):
+    code, report = lookup("show", "ek-999999")
+
+    assert (code, report["status"], report["merged_into"]) == (1, "not_found", None)
 
 
 @pytest.mark.parametrize(

@@ -740,12 +740,13 @@ def priority_outcomes(outcome):
 
 def test_priority_word_with_unsupported_text_stays_unverified(built, capsys):
     priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
-    unverified = priority_outcomes("unverified")
+    unverified, left_out = priority_outcomes("unverified"), priority_outcomes("left out")
     ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
 
     assert {"design:khmer_architecture", "design:o_line"} <= unverified
-    assert priority - verified_words(built, priority).keys() == unverified
-    for key in unverified & ids.keys():
+    assert priority - verified_words(built, priority).keys() == unverified | left_out
+    assert (unverified - ids.keys(), left_out & ids.keys()) == (set(), set())
+    for key in unverified:
         assert set(records[ids[key]]["visual_traits"].values()) == {None}, key
         assert main(["show", ids[key]], root=built[1]) == 0
         assert "未查證" in capsys.readouterr().out.splitlines(), key

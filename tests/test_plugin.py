@@ -209,10 +209,14 @@ def test_readme_counts_are_those_of_the_dataset():
     verified["creators"] = sum(_verifier(record) is not None for record in records["creators"])  # some have no traits
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert verified["styles"] == common
+    assert common == sum(all(
+        text and text["verified_by"]
+        for field in ("historical_background", "visual_traits", "conditions") for text in record[field].values()
+    ) for record in records["styles"])
     for text in (
         f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
-        f"其中 {common} 種常用畫風", f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
+        f"其中 {common} 種常用畫風", f"還有 {verified['styles'] - common} 種畫風只查證了特徵",
+        f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
     ):
         assert text in readme, text
 
