@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from ekotoba.dataset import load, normalise
+from pipeline import selection
 from pipeline.build import build
 from pipeline.selection import SelectionError, list_candidates, record
 from pipeline.sources import read_claims
@@ -311,6 +312,11 @@ def test_held_tag_and_its_aliases_wait_until_decided(root):
     save(root, select("jitome"))
     assert {"jitome", "scornful_eyes"}.isdisjoint(row["tag"] for row in read_rows(root / "inputs" / "exclusions.jsonl"))
     assert ids(root)["jitome"] == ("ek-000003", "selected")
+
+
+def test_hold_doc_says_the_tag_awaits_exclusion_review():
+    hold = next(line for line in selection.__doc__.splitlines() if line.strip().startswith('"hold"'))
+    assert "the tag awaits exclusion review" in hold
 
 
 def test_merged_id_keeps_its_successor_until_its_word_returns(root):

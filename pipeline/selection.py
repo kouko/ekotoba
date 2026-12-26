@@ -25,7 +25,7 @@ A verdict is a dict of "key", "verdict" and, depending on the verdict,
                   optionally "secondary_categories": [id], "exception_reason",
                   which more than two of them need, and "reason"
     "reject", "exclude", "review"   "reason", which must not quote the wiki
-    "hold"        optionally "reason": undecided whether it sexualises minors
+    "hold"        optionally "reason": the tag awaits exclusion review
 
 The inputs folder holds, besides the files that `pipeline.build` describes:
 
