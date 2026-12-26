@@ -249,7 +249,7 @@ def test_guide_has_no_exclude_step():
 def test_no_doc_states_the_exclusion():
     principles = (INPUTS.parent / "PRINCIPLES.md").read_text(encoding="utf-8")
     readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
-    skill = (INPUTS.parent / "plugin" / "skills" / "visual-vocabulary" / "SKILL.md").read_text(encoding="utf-8")
+    skill = (INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "SKILL.md").read_text(encoding="utf-8")
 
     assert "把未成年人性化的內容" not in principles
     assert "排除把未成年人性化的標籤" not in readme
@@ -258,7 +258,7 @@ def test_no_doc_states_the_exclusion():
 
 def test_adult_words_sentences_remain():
     readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
-    skill = (INPUTS.parent / "plugin" / "skills" / "visual-vocabulary" / "SKILL.md").read_text(encoding="utf-8")
+    skill = (INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "SKILL.md").read_text(encoding="utf-8")
 
     assert "收錄成人詞彙，也會出現在一般搜尋結果中。" in readme
     assert "**Adult words** are part of the dataset and appear in ordinary results." in skill
@@ -412,7 +412,7 @@ def test_arrangement_and_work_form_are_apart():
 
 def test_every_published_id_keeps_its_word():
     selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
-    published = load(INPUTS.parent / "plugin" / "data").entries.values()
+    published = load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
     tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
 
     assert {entry["id"] for entry in published} - selected.keys() == set()

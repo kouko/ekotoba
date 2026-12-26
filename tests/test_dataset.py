@@ -11,12 +11,12 @@ import pytest
 from ekotoba.dataset import DatasetError, load, normalise
 
 FIXTURE = Path(__file__).parent / "fixtures" / "dataset"
-FACE = "visual-basics/face.jsonl"
-STYLE = "visual-basics/style.jsonl"
-WIKIPEDIA = "descriptions/wikipedia.jsonl"
-STYLES = "records/styles.jsonl"
-TERMS = "records/terms.jsonl"
-CREATORS = "records/creators.jsonl"
+FACE = "visual-basics-face.jsonl"
+STYLE = "visual-basics-style.jsonl"
+WIKIPEDIA = "descriptions-wikipedia.jsonl"
+STYLES = "records-styles.jsonl"
+TERMS = "records-terms.jsonl"
+CREATORS = "records-creators.jsonl"
 
 LINK = {"value": "sculptor", "source": "ekotoba", "origin": "ai", "verified_by": None, "references": [],
         "origin_language_note": None}
@@ -24,7 +24,7 @@ LINK = {"value": "sculptor", "source": "ekotoba", "origin": "ai", "verified_by":
 
 @pytest.fixture
 def dataset(tmp_path):
-    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "data"))
+    return Path(shutil.copytree(FIXTURE, tmp_path / "plugin" / "skills" / "visual-lexicon" / "data"))
 
 
 def update_checksum(root, file):
@@ -130,7 +130,7 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("manifest.json", '"schema_version": 3', '"schema_version": 4', id="unsupported-schema-version"),
         pytest.param("manifest.json", '"schema_version": 3', '"schema_version": 2', id="version-with-the-old-names"),
         pytest.param(FACE, '{"id": "ek-000002"', '{"id" "ek-000002"', id="unreadable-json"),
-        pytest.param("catalogue.json", FACE, "visual-basics/gone.jsonl", id="file-not-in-manifest"),
+        pytest.param("catalogue.json", FACE, "visual-basics-gone.jsonl", id="file-not-in-manifest"),
         pytest.param(FACE, '"id": "ek-000002"', '"id": "ek-000001"', id="duplicate-id"),
         pytest.param(FACE, '"id": "ek-000002", ', "", id="missing-field"),
         pytest.param(FACE, '"ジト目"', '" "', id="blank-value"),
@@ -150,11 +150,11 @@ def test_checksum_mismatch_is_named(dataset):
         pytest.param("sources.json", '"licence": "CC0-1.0",', "", id="source-without-licence"),
         pytest.param("sources.json", '"name": "wikidata"', '"name": ""', id="source-without-name"),
         pytest.param("sources.json", '"version": "1"', '"version": null', id="source-without-version-or-date"),
-        pytest.param("storyboard/references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
-        pytest.param("storyboard/references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
+        pytest.param("storyboard-references.jsonl", "ek-000004", "ek-000099", id="reference-to-unknown-entry"),
+        pytest.param("storyboard-references.jsonl", "visual-basics", "storyboard", id="reference-with-wrong-home"),
         pytest.param("catalogue.json", '"group": "concept"', '"group": "theme"', id="unknown-group"),
         pytest.param("catalogue.json", '"group": "concept"', '"holds": "themes"', id="subcategory-without-group"),
-        pytest.param("catalogue.json", '"terms": "records/terms.jsonl",', "", id="record-kind-missing"),
+        pytest.param("catalogue.json", '"terms": "records-terms.jsonl",', "", id="record-kind-missing"),
         pytest.param(TERMS, '"ja": {"value": "頭頂と', '"jp": {"value": "頭頂と', id="traits-without-japanese-field"),
         pytest.param(TERMS, '"original_name": null, ', "", id="record-without-original-name-field"),
         pytest.param(CREATORS, ', "source_quotes": []', "", id="record-without-source-quotes-field"),

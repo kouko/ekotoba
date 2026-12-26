@@ -5,10 +5,10 @@
     ekotoba styles [family] [--group GROUP] [--all] [--json]
     ekotoba design [place] [--all] [--json]
     ekotoba sources [--json]
-    ekotoba check <tag> [--json]
+    ekotoba check <tag...> [--json]
 
 Exit codes: 0 found, 1 nothing found, 2 the command could not be carried out.
-For `check`, 0 means in the dataset.
+For `check`, 0 means that every given tag is in the dataset.
 
 With --json, stdout holds one object. All fields are always present unless
 stated otherwise.
@@ -149,12 +149,23 @@ sources:
 
 check:
 
-    {"schema_version": 3,
-     "status": "in_dataset" | "excluded" | "not_in_dataset",
-     "canonical_tag": the stored tag, also for an alias; null unless in_dataset,
-     "reason": why the tag is excluded, else null,
-     "entry_id": the entry of the tag or, with "no_anime_tag", of the name,
-     "note": "no_anime_tag" | "awaiting_exclusion_review" | null}
+    {"schema_version": 4,
+     "results": [{"query",                      the given tag, each run of spaces as one
+                  "status": "confirmed" | "candidate" | "not_found",
+                  "canonical_tag",              the stored tag, also for an alias, and its
+                  "entry_id",                   entry; both null unless confirmed
+                  "reason": why the tag is excluded, else null,
+                  "note": "awaiting_exclusion_review" | null,
+                  "candidates": [{"id", "names", "anime_tag"}]}]}   as in a search result
+
+`results` has one object for each given tag, in the order given, repeats included.
+"confirmed" says that the tag is in the dataset, not that the fields of its entry are
+confirmed. "candidates" is empty unless the status is "candidate". It holds at most 5
+entries, nearest first, that are only similar in form or name: those with this very name
+or synonym, then those with a name, synonym, tag or alias spelled much like it, then those
+with one that contains all words of a query of two or more. "not_found" means absent from
+this dataset; the tag may exist elsewhere. An excluded tag is "not_found" with its reason,
+and one awaiting exclusion review with that note.
 
 `show` and `check` compare a query with an entry's anime tag and its aliases,
 and with the excluded and held tags, with hyphens and underscores as spaces,
@@ -177,6 +188,7 @@ When the command could not be carried out (exit code 2):
 """
 
 import argparse
+import difflib
 import json
 import re
 from pathlib import Path
@@ -193,19 +205,25 @@ from ekotoba.dataset import (
     normalise,
 )
 
-PLUGIN = Path(__file__).resolve().parent.parent
-DATA = PLUGIN / "data"
-LOCAL_WIKI = PLUGIN.parent / ".local" / "danbooru-wiki.jsonl"
+SKILL = Path(__file__).resolve().parent.parent
+DATA = SKILL / "data"
+LOCAL_WIKI = SKILL.parent.parent.parent / ".local" / "danbooru-wiki.jsonl"
 
 SCHEMA_VERSION = 3
+CHECK_SCHEMA_VERSION = 4
 SHOWN = 10
+CANDIDATES_SHOWN = 5
+# The least difflib ratio of a similar spelling. At 0.80, masterpiece resembles mantelpiece.
+SIMILAR = 0.85
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba sources [--json]
-      ekotoba check <標籤> [--json]"""
+      ekotoba check <標籤...> [--json]
+每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤中的每個單引號寫成 '\\''，例如 'valentine'\\''s_day'
+以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面"""
 NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
 
@@ -263,7 +281,8 @@ def main(argv, root=DATA, local_wiki=LOCAL_WIKI):
         code, report, text = arguments.run(arguments, _load(Path(root), local_wiki))
     except CommandError as error:
         code, report, text = 2, error.report, str(error)
-    if "--json" in argv:
+    options = argv[:argv.index("--")] if "--" in argv else argv  # behind a lone --, --json is a tag
+    if "--json" in options:
         text = json.dumps({"schema_version": SCHEMA_VERSION, **report}, ensure_ascii=False)
     print(text)
     return code
@@ -297,7 +316,7 @@ def _parse(argv):
     design.add_argument("place", nargs="*")
     design.add_argument("--all", action="store_true")
     add_command("sources", _sources)
-    add_command("check", _check).add_argument("query", type=_query)
+    add_command("check", _check).add_argument("tags", nargs="+", type=_tag)
     if argv[:1] in (["styles"], ["design"]):
         argv = _options_last(argv)
     # Every option starts with two hyphens. A leading space, which normalise()
@@ -338,14 +357,19 @@ def _query(text):
     return query
 
 
+def _tag(text):
+    _query(text)
+    return " ".join(text.split())  # a line break would look like another result
+
+
 def _load(root, local_wiki):
     try:
         return load(root, local_wiki)
     except DatasetError as error:
-        plugin = root.resolve().parent
+        plugin = root.resolve().parent.parent.parent
         if error.file == str(local_wiki):
             recovery, advice = "fetch", "請執行 uv run python -m pipeline.maintain fetch"
-        elif (plugin.parent / "pipeline").is_dir():
+        elif plugin.name == "plugin" and (plugin.parent / "pipeline").is_dir():  # not a copy in another project
             recovery, advice = "rebuild", "請執行 uv run python -m pipeline.maintain rebuild"
         else:
             recovery, advice = "reinstall_or_update", "請重新安裝或更新 plugin"
@@ -1032,25 +1056,68 @@ def _sources(arguments, dataset):
 
 
 def _check(arguments, dataset):
-    query = _known_spelling(dataset, arguments.query)
-    report = {"status": "not_in_dataset", "canonical_tag": None, "reason": None, "entry_id": None, "note": None}
-    text = "不在資料集中；Danbooru 上仍可能有這個標籤"
+    spellings = _spellings(dataset)
+    results = [_checked(tag, spellings, dataset) for tag in arguments.tags]
+    code = 0 if all(result["status"] == "confirmed" for result in results) else 1
+    report = {"schema_version": CHECK_SCHEMA_VERSION, "results": results}
+    return code, report, "\n".join(_checked_text(result) for result in results)
+
+
+def _checked(tag, spellings, dataset):
+    """Return the result of the check report for one tag."""
+    result = {
+        "query": tag, "status": "not_found", "canonical_tag": None, "entry_id": None,
+        "reason": None, "note": None, "candidates": [],
+    }
+    query = _known_spelling(dataset, normalise(tag))
     if query in dataset.excluded:
-        report.update(status="excluded", reason=dataset.excluded[query])
-        return 1, report, f"已排除：{report['reason']}"
+        return {**result, "reason": dataset.excluded[query]}
     if query in dataset.held:
-        report.update(note="awaiting_exclusion_review")
-        return 1, report, f"{text}。等待排除審查"
+        return {**result, "note": "awaiting_exclusion_review"}
     entry = _entry_with_tag(dataset, query)
     if entry:
-        tag = entry["anime_tag"]["value"]
-        report.update(status="in_dataset", canonical_tag=tag, entry_id=entry["id"])
-        return 0, report, "在資料集中" if normalise(tag) == query else f"在資料集中\n對應的標籤：{tag}"
-    entry_id = _untagged_entry_named(dataset, query)
-    if entry_id:
-        report.update(note="no_anime_tag", entry_id=entry_id)
-        return 1, report, f"{text}。這個名稱有收錄，但沒有對應的動漫標籤：{entry_id}"
-    return 1, report, text
+        return {**result, "status": "confirmed", "canonical_tag": entry["anime_tag"]["value"], "entry_id": entry["id"]}
+    candidates = [
+        {"id": entry["id"], "names": _names(entry), "anime_tag": _content(entry["anime_tag"])}
+        for entry in _similar_entries(_tag_form(query), spellings)
+    ]
+    return {**result, "status": "candidate", "candidates": candidates} if candidates else result
+
+
+def _spellings(dataset):
+    """Return {spelling: [entry]} of all names, synonyms, tags and aliases, the most used entries first."""
+    spellings = {}
+    for entry in sorted(dataset.entries.values(), key=lambda entry: -(_content(entry["usage_count"]) or 0)):
+        values = [entry["anime_tag"], *entry["tag_aliases"], *entry["names"].values(), *sum(entry["synonyms"].values(), [])]
+        for form in {_tag_form(value["value"]): None for value in values if value}:
+            spellings.setdefault(form, []).append(entry)
+    return spellings
+
+
+def _similar_entries(form, spellings):
+    """Return the entries that `check` offers for a tag form that is no tag, nearest first."""
+    words = set(form.split())
+    close = difflib.get_close_matches(form, spellings, n=len(spellings), cutoff=SIMILAR)
+    containing = [spelling for spelling in spellings if len(words) > 1 and words <= set(spelling.split())]
+    nearest = [form, *close, *sorted(containing, key=len)]
+    entries = {entry["id"]: entry for spelling in nearest for entry in spellings.get(spelling, [])}
+    return list(entries.values())[:CANDIDATES_SHOWN]
+
+
+def _checked_text(result):
+    tag = result["query"]
+    if result["status"] == "confirmed":
+        return f"確認\t{tag}\t{result['canonical_tag']}"
+    if result["status"] == "candidate":
+        lines = [
+            f"  {found['anime_tag'] or '沒有對應的動漫標籤'}\t{_linked_name(found, found['id'])}"
+            for found in result["candidates"]
+        ]
+        return "\n".join([f"候選\t{tag}\t未獲確認，只是寫法或名稱相近", *lines])
+    if result["reason"] is not None:
+        return f"找不到\t{tag}\t已排除：{result['reason']}"
+    review = "。等待排除審查" if result["note"] else ""
+    return f"找不到\t{tag}\t這只代表資料集中沒有，不代表標籤不存在{review}"
 
 
 def _untagged_entry_named(dataset, query):

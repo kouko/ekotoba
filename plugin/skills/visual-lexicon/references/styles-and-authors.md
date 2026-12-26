@@ -188,11 +188,11 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 
 - `data/catalogue.json` lists the families, the design places among the subcategories of
   `design`, and the group of each subcategory.
-- `data/records/styles.jsonl`, `data/records/terms.jsonl` and
-  `data/records/creators.jsonl` hold the records, one per line. A record has no other
+- `data/records-styles.jsonl`, `data/records-terms.jsonl` and
+  `data/records-creators.jsonl` hold the records, one per line. A record has no other
   names than `original_name`: find its `id` in the category files, which for creators
-  is `data/visual-creators/creator.jsonl`.
-- To list the verified styles of a family, search `data/records/styles.jsonl` for this
+  is `data/visual-creators-creator.jsonl`.
+- To list the verified styles of a family, search `data/records-styles.jsonl` for this
   pattern, with the id of the family for `FAMILY`. A style is verified when its visual
   traits are. With `"zh": null` instead of everything after `"visual_traits": \{`, the
   pattern finds the unverified ones, so counting the matches of each gives both numbers.
@@ -204,7 +204,7 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 ```
 
 - To list a group, take its subcategories from the catalogue and find them in
-  `subcategory` and `secondary_categories` in `data/visual-basics/style.jsonl`.
+  `subcategory` and `secondary_categories` in `data/visual-basics-style.jsonl`.
 - To list the words of a design place, search every category file for this pattern, with
   the id of the place for `PLACE`. The words can be in any category:
 
@@ -212,15 +212,15 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 "id": "ek-[0-9]{6}".*"value": "design/PLACE"
 ```
 
-- To find which of these words are verified, search `data/records/terms.jsonl` and
-  `data/records/styles.jsonl` for this pattern, with their ids for `IDS`, separated by `|`.
+- To find which of these words are verified, search `data/records-terms.jsonl` and
+  `data/records-styles.jsonl` for this pattern, with their ids for `IDS`, separated by `|`.
   The others are unverified. The trait texts follow in the same line:
 
 ```regex
 "id": "(IDS)".*"visual_traits": \{[^}]*"verified_by": "(ai|user)"
 ```
 
-- To list the creators with a role, search `data/records/creators.jsonl` for this pattern,
+- To list the creators with a role, search `data/records-creators.jsonl` for this pattern,
   with the id of the role for `ROLE`. The end of the match is the mark of that role: `null`
   is 未查證.
 
@@ -231,7 +231,7 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 - What a creator made is in `created` of its record, and the generic words of a regional
   form in `regional_form_of`: each `value` is an id. The other direction is not stored.
   Search for this pattern, with the id of the word for `LINKED`: in
-  `data/records/creators.jsonl` for its makers, in `data/records/terms.jsonl` for its
+  `data/records-creators.jsonl` for its makers, in `data/records-terms.jsonl` for its
   regional forms. No match means that none is recorded.
 
 ```regex
@@ -258,4 +258,4 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
 - `origin_language_note`, when not null, says why no source in the language of origin
   could be used.
 - A technique does not list the styles that use it: search for its `id` in
-  `data/records/styles.jsonl`.
+  `data/records-styles.jsonl`.

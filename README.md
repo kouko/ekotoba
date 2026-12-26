@@ -9,7 +9,8 @@
   - 「基礎視覺」共 9,812 筆詞彙，分成 14 類，包含畫風、構圖、打光和設計。
   - 「視覺創作者」共 1,373 位創作者，說明作品看得見的特徵。
 - **查詢指令** `ekotoba`：只需要 Python 3.9 或更新版本，不需要網路。
-- **`visual-vocabulary` skill**：讓 agent 用上面兩者回答問題。
+- **`visual-lexicon` skill**：讓 agent 用上面兩者回答問題。兩者都在它的資料夾 `plugin/skills/visual-lexicon/` 中，
+  只複製這個資料夾也能查詢。
 
 資料集有 734 筆畫風紀錄，其中 149 種常用畫風的歷史背景、特徵、必要條件和慣用技法都已依來源查證；
 還有 39 種畫風只查證了特徵。另有 469 個構圖、打光、攝影、配色和設計詞彙，以及 133 位創作者已查證。其餘的特徵敘述標為「未查證」。
@@ -47,6 +48,7 @@ claude plugin update ekotoba@ekotoba
 - 「ジト目 是哪個標籤？」
 - 「很不屑的眼神有哪些詞？」
 - 「`jitome` 是真的標籤嗎？」
+- 「幫我檢查這些標籤：`dappled_sunlight`、`neon_light`、`cat ears`」
 - 「攝影有哪些畫風？」
 - 「即可拍的照片有什麼特徵？」
 - 「新海誠的畫面有什麼特色？」
@@ -59,25 +61,37 @@ claude plugin update ekotoba@ekotoba
 也可以在 repo 資料夾直接執行指令：
 
 ```sh
-plugin/bin/ekotoba search ジト目      # 找詞彙；加上 --all 看全部
-plugin/bin/ekotoba show jitome        # 看一筆的所有欄位、來源和確認狀態
-plugin/bin/ekotoba styles             # 六個畫風大類各有多少已查證和未查證的畫風
-plugin/bin/ekotoba styles 攝影        # 列出一個大類的畫風；加上 --all 也列出未查證的
-plugin/bin/ekotoba styles --group 技法    # 列出技法；也可以用「風格」或「概念」
-plugin/bin/ekotoba design             # 七個設計分類各有多少已查證和未查證的詞
-plugin/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
-plugin/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
-plugin/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
-plugin/bin/ekotoba check jitome       # 確認標籤是否在資料集中
-plugin/bin/ekotoba sources            # 列出來源、授權和版本
+plugin/skills/visual-lexicon/bin/ekotoba search ジト目      # 找詞彙；加上 --all 看全部
+plugin/skills/visual-lexicon/bin/ekotoba show 'jitome'      # 看一筆的所有欄位、來源和確認狀態
+plugin/skills/visual-lexicon/bin/ekotoba styles             # 六個畫風大類各有多少已查證和未查證的畫風
+plugin/skills/visual-lexicon/bin/ekotoba styles 攝影        # 列出一個大類的畫風；加上 --all 也列出未查證的
+plugin/skills/visual-lexicon/bin/ekotoba styles --group 技法    # 列出技法；也可以用「風格」或「概念」
+plugin/skills/visual-lexicon/bin/ekotoba design             # 七個設計分類各有多少已查證和未查證的詞
+plugin/skills/visual-lexicon/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
+plugin/skills/visual-lexicon/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
+plugin/skills/visual-lexicon/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
+plugin/skills/visual-lexicon/bin/ekotoba check 'jitome' 'cat ears' '>:)'   # 檢查一個或多個標籤是否在資料集中
+plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授權和版本
 ```
 
 建築構件、室內元素、家具、燈具、布料和花紋不在 `design` 的清單中，用 `search` 查詢。
 鏡頭、攝影技法與配色詞彙沒有專用的清單，也用 `search` 查詢。
 `show` 會列出詞彙的發明者或設計者、地區版本和通用詞，以及創作者的角色和作品；沒有記錄的就不列出。
 
+`check` 會依輸入順序，給每個標籤一個結果。
+每個標籤都要用單引號括住，否則 shell 會處理 `>:)`、`|_|`、`?` 這類標籤中的符號，可能漏掉標籤而不報錯。
+不要用雙引號，shell 仍會執行其中的 `$(...)`。標籤中的每個單引號寫成 `'\''`，例如 `'valentine'\''s_day'`。
+以 `--` 開頭的標籤放在單獨的 `--` 之後，`--json` 放在它前面。
+檢查後，請核對結果的數量與輸入的標籤數量是否相同。
+
+- **確認**：標籤或它的別名在資料集中，並列出資料集中的寫法。這不代表該筆詞彙的每個欄位都「已確認」。
+- **候選**：標籤不在資料集中，但有寫法或名稱相近的詞，最多列出 5 個。這些詞未獲確認。
+- **找不到**：資料集中沒有這個標籤，也沒有相近的詞。這不代表標籤不存在。
+
+全部都是「確認」時，結束代碼是 0；有任何一個不是時是 1；用法錯誤或資料集損壞時是 2。
+
 指令只比對文字。沒有說出名稱的描述，要由 agent 換成多個短詞再查。
-每個指令都可以加 `--json`，格式寫在 `plugin/ekotoba/cli.py` 開頭。
+每個指令都可以加 `--json`，格式寫在 `plugin/skills/visual-lexicon/ekotoba/cli.py` 開頭。
 
 ## 內容可以相信到什麼程度
 
@@ -113,7 +127,7 @@ plugin/bin/ekotoba sources            # 列出來源、授權和版本
 ## 維護資料集
 
 需要 [uv](https://docs.astral.sh/uv/)。通常請 agent 代為執行，在 repo 資料夾中操作。
-修改的是 `inputs/`；`plugin/data/` 由程式產生，不要手動修改。
+修改的是 `inputs/`；`plugin/skills/visual-lexicon/data/` 由程式產生，不要手動修改。
 修改 `inputs/` 後，要重建才會生效：
 
 ```sh
@@ -167,7 +181,7 @@ uv run python -m pipeline.maintain confirm jitome --by user
 
 ### 更新來源
 
-1. 確認新版本的授權，需要時更新 `plugin/NOTICES.md`。`amenorira` 不要更新：
+1. 確認新版本的授權，需要時更新 `plugin/skills/visual-lexicon/NOTICES.md`。`amenorira` 不要更新：
    較新的版本改用其他授權。
 2. 在 `inputs/sources.json` 修改該來源的 `version`，以及 `snapshots` 中的 `url` 和 `sha256`。
 3. 執行 `fetch`，再執行 `rebuild`。
@@ -207,8 +221,8 @@ uv run pytest
 
 ## 授權
 
-各來源的授權和聲明在 [`plugin/NOTICES.md`](plugin/NOTICES.md)。
+各來源的授權和聲明在 [`plugin/skills/visual-lexicon/NOTICES.md`](plugin/skills/visual-lexicon/NOTICES.md)。
 取自 Wikipedia 的說明採 CC BY-SA 4.0，另外存成一個檔案。
-查證紀錄另外附有各網頁的短引文，包括 Wikipedia 條目，存放在 `plugin/data/records/`。
+查證紀錄另外附有各網頁的短引文，包括 Wikipedia 條目，存放在 `plugin/skills/visual-lexicon/data/records-*.jsonl`。
 Danbooru wiki 的英文說明沒有再利用授權，只會由 `fetch` 存到本機的 `.local/`，不在 Git 和 plugin 中。
 本專案自己的內容尚未指定授權。

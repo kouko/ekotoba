@@ -1,0 +1,123 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-26-self-contained-skill-and-batch-check",
+  "content_digest": "3a73f346b37ca632961eed042745d89487aaeb8d",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "73c36dae8843224fb569327361e3e9ced86ac122",
+        "ran_at": "2026-12-26T14:36:19.873973+00:00",
+        "content_digest": "3a73f346b37ca632961eed042745d89487aaeb8d"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "The attacks found only loud refusals, one traceback on invalid bytes and wording gaps; none is a wrong or misassigned result, so no case was kept."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "claude-code-reviewer",
+      "lens": "code",
+      "vendor": "claude",
+      "verdict": "PASS",
+      "findings": [],
+      "reviewed_sha": "d0cc7f1666b334ae292ff02d013e6c3671e1e790",
+      "review_target_sha": "290b4c86366b302467509aca132eb509d37b35e7"
+    },
+    {
+      "verdict": "PASS",
+      "lens": "code",
+      "reviewed_sha": "d0cc7f1666b334ae292ff02d013e6c3671e1e790",
+      "review_target_sha": "290b4c86366b302467509aca132eb509d37b35e7",
+      "dimension_scores": {
+        "security": "PASS — CLI input handling collapses whitespace in _tag and dataset loading verifies SHA-256 checksums without network or shell calls; 73c36da removes double-quote tag advice across SKILL.md:60-62, cli.py:225, and README.md:83 in favor of single quotes with '\\'' escaping so POSIX shell expansion stays disabled on untrusted tags.",
+        "architecture": "PASS — visual-lexicon remains self-contained with one-level data files, clean dependency direction from pipeline to ekotoba.dataset, and injectable paths in cli.main and dataset.load.",
+        "correctness": "PASS — REQ-1 through REQ-10 match the implementation; 73c36da fixes --json detection in cli.py:284-285 to inspect only arguments before a lone --, and SKILL.md:193-194 accurately documents JSON escaping for backslash/quote tags (verified against \\m/ in visual-basics-pose.jsonl:253).",
+        "naming": "PASS — new helpers, constants, and the added options slice in cli.py:284 are short, single-purpose, and consistent with surrounding code.",
+        "tests": "PASS — both test files touched by 73c36da (tests/test_cli_entry.py and tests/test_plugin.py) ran and passed (59 passed); test_tag_starting_with_a_hyphen covers ['--', '--json'] and ['--json', '--', '--json'] through main, and the non-compliant bare substring prose-pin assertion in test_plugin.py was removed.",
+        "refactoring": "PASS — _check reuses existing lookup helpers without duplicating logic, and cli.py:284-285 handles the -- terminator inline without redundant branching.",
+        "cross-task-coherence": "PASS — W0-01, W1-01, and the 73c36da quoting/terminator fixes align across SKILL.md, cli.py, README.md, and tests, while 290b4c8 updates only the acceptance test report and evidence for 73c36da.",
+        "external-surface-grounding": "PASS — runtime uses Python standard library only (difflib, argparse, json, pathlib) and SKILL.md provides an explicit local-folder fallback when CLAUDE_SKILL_DIR is unset.",
+        "principles-conformance": "PASS — conforms to PRINCIPLES.md: unconfirmed candidates are explicitly marked, NOTICES.md moves with the skill, lookup runs offline with stdlib difflib, and one shared dataset remains in git-diffable text files.",
+        "architecture-conformance": "N/A — no ratified ARCHITECTURE.md exists in the repository.",
+        "deliberate-simplification": "PASS — threshold choice (SIMILAR = 0.85) and single-level folder bytecode guards keep their documented rationale, and 73c36da introduces no unannotated shortcuts or 'later' placeholders.",
+        "deletion-first": "PASS — old paths remain removed with no forwarding wrappers, and 73c36da deletes the non-compliant prose-pin line while adding only the minimal two-line -- terminator guard and its focused test cases."
+      },
+      "findings": [],
+      "notes": [
+        "Finding 1 (security, SKILL.md:60) — fixed: 73c36da forbids double quotes for tags and standardizes single-quote escaping ('valentine'\\''s_day') across plugin/skills/visual-lexicon/SKILL.md:60-62, plugin/skills/visual-lexicon/ekotoba/cli.py:225, and README.md:83.",
+        "Finding 2 (correctness, cli.py:276) — fixed: plugin/skills/visual-lexicon/ekotoba/cli.py:284-285 limits --json detection to arguments before any lone --, and tests/test_cli_entry.py:283 verifies ['--', '--json'] (text) and ['--json', '--', '--json'] (JSON) for check, show, and search.",
+        "Finding 3 (tests, test_plugin.py:118) — fixed: 73c36da deleted the bare substring prose-pin assertion in tests/test_plugin.py (test_tags_checked_without_scripts_get_the_same_results), leaving data-backed assertions; tests/test_cli_entry.py and tests/test_plugin.py passed (59 passed)."
+      ],
+      "reviewer": "gemini-code-reviewer",
+      "vendor": "gemini",
+      "model": "gemini-4-neon-high",
+      "external_review": {
+        "status": "completed",
+        "executor": "agy",
+        "model": "gemini-4-neon-high",
+        "effort": "high",
+        "family": "google",
+        "evidence_level": "accepted-explicit-settings",
+        "observed_model": null,
+        "observed_effort": null,
+        "output_digest": "2ede92dbd32a3dfa52616ce2fc473f0c5c0fc283210b341017e8d1238785ce02",
+        "reviewer": "gemini-code-reviewer",
+        "review_target_sha": "290b4c86366b302467509aca132eb509d37b35e7"
+      }
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "76d9a576d0c16624b477756b04ec8dd6a061d84f",
+  "tested_commit": "73c36da",
+  "reviewed_commit": "290b4c86366b302467509aca132eb509d37b35e7",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    }
+  ]
+}

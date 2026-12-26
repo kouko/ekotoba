@@ -13,7 +13,7 @@ from ekotoba.cli import main
 from test_cli_entry import run  # noqa: F401 (a fixture)
 from test_dataset import CREATORS, FACE, FIXTURE, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
-PLUGIN = Path(__file__).parent.parent / "plugin"
+SKILL = Path(__file__).parent.parent / "plugin" / "skills" / "visual-lexicon"
 
 
 @pytest.fixture
@@ -90,7 +90,7 @@ def test_dot_that_joins_no_two_words_stays_what_it_is(search, dataset):
      ("M.C. Example", "MC Example")],
 )
 def test_whole_name_is_found_without_its_dots_and_spaces(search, dataset, name, query):
-    file = "visual-creators/creator.jsonl"
+    file = "visual-creators-creator.jsonl"
     creator = json.loads((dataset / file).read_text(encoding="utf-8").splitlines()[0])["id"]
     edit_record(dataset, file, creator, ["names", "zh"], value(name))
     add_entry(dataset, 10, "甲", synonyms=[name])
@@ -360,7 +360,7 @@ def test_no_match(search, query):
 @pytest.mark.parametrize(
     "argv",
     [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
-     ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
+     ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", " "],
      ["check", "jitome", "--all"], ["sources", "extra"], ["styles", " "], ["sources", "-_-"],
      ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
@@ -369,6 +369,7 @@ def test_incomplete_command(capsys, tmp_path, argv):
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
     assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
+    assert "<標籤...>" in output and "單引號" in output
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out
@@ -425,15 +426,15 @@ def test_damaged_local_wiki_names_the_fetch_command(search, dataset, tmp_path):
 
 
 def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
-    plugin = tmp_path / "repo" / "plugin"
-    shutil.copytree(PLUGIN, plugin, ignore=shutil.ignore_patterns("__pycache__", "data"))
-    shutil.copytree(FIXTURE, plugin / "data")
+    skill = tmp_path / "repo" / "plugin" / "skills" / "visual-lexicon"
+    shutil.copytree(SKILL, skill, ignore=shutil.ignore_patterns("__pycache__", "data"))
+    shutil.copytree(FIXTURE, skill / "data")
     wiki = tmp_path / "repo" / ".local" / "danbooru-wiki.jsonl"
     wiki.parent.mkdir()
     row = {"tag": "jitome", **value("Invented half-lidded text."), "source": "danbooru-wiki"}
     wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
     link = tmp_path / "ekotoba"
-    link.symlink_to(plugin / "bin" / "ekotoba")
+    link.symlink_to(skill / "bin" / "ekotoba")
     before = sorted(tmp_path.rglob("*"))
 
     environment = {name: text for name, text in os.environ.items() if not name.startswith("PYTHON")}

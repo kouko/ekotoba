@@ -1,21 +1,21 @@
 {
   "schema_version": 3,
   "files": {
-    "catalogue.json": "f61c63c6c891f0f9e9f68c72d93353eeea273ac4df57fe28e51bd409a002baa1",
-    "descriptions/wikipedia.jsonl": "b6fc9376c899fbe655183782f9fa90df90fcb30e8b824847b2265f34dedfa3b6",
+    "catalogue.json": "b2759a8bd32d9fad0181a193a48cd311d858ff44739b1c5f64475101bd2f04f8",
+    "descriptions-wikipedia.jsonl": "b6fc9376c899fbe655183782f9fa90df90fcb30e8b824847b2265f34dedfa3b6",
     "excluded.jsonl": "2c1370f0967201f99b25ab0becef7ba17a1f9620d3256c1377432ac2935916a0",
     "held.jsonl": "2e1bbc849a317abd5246ed5865faaf7bd5fd5bfe64144285613fa0ecfeb5a66d",
-    "records/creators.jsonl": "4529c3a3dbedceb03698f756e151bee00f4286ea237e65c039880fb1d5d17526",
-    "records/styles.jsonl": "c09ddebc2e91f2156d79d01ced94418699c7a99d72c36f43f4403dc2926902c0",
-    "records/terms.jsonl": "da270a3b301ba990b54df69b55752595f05c0cc8399be60b3d6dcc1bb8a5e462",
+    "records-creators.jsonl": "4529c3a3dbedceb03698f756e151bee00f4286ea237e65c039880fb1d5d17526",
+    "records-styles.jsonl": "c09ddebc2e91f2156d79d01ced94418699c7a99d72c36f43f4403dc2926902c0",
+    "records-terms.jsonl": "da270a3b301ba990b54df69b55752595f05c0cc8399be60b3d6dcc1bb8a5e462",
     "retired.jsonl": "d77914487f5a671b7c4848c499fab4e411496b3ded7307be9f1985c32c0c5e27",
     "sources.json": "94ce0ac5e06f1908eb621df70e8bed6dc0f2d80f486037d3c9e3c99f20a916e3",
-    "storyboard/references.jsonl": "ad00a29262a2d28d2af1c2efdbae11a7abc6987c9db065281b2d4ae232b4b6b2",
-    "visual-basics/face.jsonl": "ca850b30d7d271fb6ac403b0487607ff3e338ccd1616035f3cf5720154dd7695",
-    "visual-basics/light-colour.jsonl": "f6e036f4c218856508360ad82fd060ea6931646c1670445caa88a492c25bf5da",
-    "visual-basics/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "visual-basics/style.jsonl": "717320f5dbfc2bb93ec2838fedc86abc6fee34f3809f8d31dc5e83ca8bbb84a7",
-    "visual-creators/creator.jsonl": "b4c25a25ee00f61782d4bfcba80a4b5b21ea84317746b983c029863bae8289b6",
-    "visual-creators/references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    "storyboard-references.jsonl": "ad00a29262a2d28d2af1c2efdbae11a7abc6987c9db065281b2d4ae232b4b6b2",
+    "visual-basics-face.jsonl": "ca850b30d7d271fb6ac403b0487607ff3e338ccd1616035f3cf5720154dd7695",
+    "visual-basics-light-colour.jsonl": "f6e036f4c218856508360ad82fd060ea6931646c1670445caa88a492c25bf5da",
+    "visual-basics-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visual-basics-style.jsonl": "717320f5dbfc2bb93ec2838fedc86abc6fee34f3809f8d31dc5e83ca8bbb84a7",
+    "visual-creators-creator.jsonl": "b4c25a25ee00f61782d4bfcba80a4b5b21ea84317746b983c029863bae8289b6",
+    "visual-creators-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 }

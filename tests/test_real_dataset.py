@@ -1,4 +1,4 @@
-"""The committed dataset in plugin/data, as it ships.
+"""The committed dataset in plugin/skills/visual-lexicon/data, as it ships.
 
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message. The exception: a test that checks what
@@ -127,19 +127,20 @@ def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
 @pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
 def test_formerly_excluded_tag_is_a_full_entry(lookup, tag):
     """The 17 tags the dataset excluded until 2026-12-25 are entries now, so check shows one, not 「已排除」."""
-    shown, checked = lookup("show", tag), lookup("check", tag)
+    shown = lookup("show", tag)
+    [checked] = lookup("check", tag)[1]["results"]
 
-    assert [report["status"] for _, report in (shown, checked)] == ["found", "in_dataset"], tag
+    assert [shown[1]["status"], checked["status"]] == ["found", "confirmed"], tag
     entry = shown[1]["entry"]
     assert all(entry["names"][language]["source"] for language in LANGUAGES), tag
     assert entry["category"]["name"] and entry["subcategory"]["name"], tag
-    assert entry["id"] == checked[1]["entry_id"], tag
+    assert entry["id"] == checked["entry_id"], tag
 
 
 @pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
 def test_formerly_excluded_tag_is_found_by_search(lookup, tag):
     """A search by the tag, by an alias of it or by any of its names lists its entry."""
-    entry_id = lookup("check", tag)[1]["entry_id"]
+    entry_id = lookup("check", tag)[1]["results"][0]["entry_id"]
     names = lookup("show", tag)[1]["entry"]["names"]
 
     for query in sorted({tag, *(name["value"] for name in names.values() if name)}):
@@ -151,7 +152,17 @@ def test_a_rare_tag_is_still_not_collected(lookup):
     """The 17 came back; a tag below the threshold that no entry names is still missing."""
     code, report = lookup("check", "lolidom")  # 894 posts, and an alias of no entry
 
-    assert (code, report["status"]) == (1, "not_in_dataset")
+    assert (code, report["results"][0]["status"]) == (1, "not_found")
+
+
+def test_check_offers_near_spellings_but_no_unrelated_word(lookup):
+    code, report = lookup("check", "dappled_sunlight", "neon_light", "looking_at_the_viewer", "masterpiece", "xqzzy")
+
+    assert code == 1
+    assert [(result["status"], [found["anime_tag"] for found in result["candidates"]]) for result in report["results"]] == [
+        ("confirmed", []), ("candidate", ["neon_lights"]), ("candidate", ["looking_at_viewer"]),
+        ("not_found", []), ("not_found", []),  # masterpiece is spelled much like mantelpiece
+    ]
 
 
 def test_the_exclusion_list_is_empty():
@@ -302,7 +313,7 @@ def test_creator_without_a_sourced_chinese_name_has_none(dataset):
 
 @pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
 def test_known_bad_names_absent(lookup, tag, name):
-    assert lookup("check", tag)[1]["status"] == "in_dataset"
+    assert lookup("check", tag)[1]["results"][0]["status"] == "confirmed"
     assert tag not in [result["anime_tag"] for result in lookup("search", name, "--all")[1]["results"]]
 
 
@@ -447,7 +458,7 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
     assert maintain.main(["rebuild"], inputs=inputs, cache=cache, out=out) == 0
     changed = differing(contents(out), contents(DATA))
 
-    assert changed == ["manifest.json", "visual-basics/face.jsonl"]
+    assert changed == ["manifest.json", "visual-basics-face.jsonl"]
 
 
 # Acceptance 6 and 10 of the design change

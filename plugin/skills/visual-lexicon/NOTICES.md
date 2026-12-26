@@ -11,7 +11,7 @@ id. The licence texts are copied from the sources at the versions named here, un
 - Version: 1dbec95e6610eab4ea2afa84a422abca15d0995b
 - Licence: MIT
 
-Used for Chinese descriptions, in `data/descriptions/amenorira.jsonl`, and for Chinese names and synonyms.
+Used for Chinese descriptions, in `data/descriptions-amenorira.jsonl`, and for Chinese names and synonyms.
 Changed: converted from Simplified to Traditional Chinese.
 
 This version was published under this MIT licence:
@@ -228,7 +228,7 @@ researched, marked as made by AI or by hand. No licence is stated for it.
 - Name: ekotoba-research
 - Version: 1
 
-The project's own texts about styles, terms and creators in `data/records/`, written
+The project's own texts about styles, terms and creators in `data/records-*.jsonl`, written
 and checked by AI. Each names the web pages that support it. No licence is stated
 for these texts.
 
@@ -262,7 +262,7 @@ Changed: a few names were selected and reworded. Its images and annotations are 
 - Licence: CC0-1.0
 
 Used for names of design, camera and colour-scheme words, and for descriptions of design words in
-`data/descriptions/getty-aat.jsonl`, which are the English and Chinese scope notes of the
+`data/descriptions-getty-aat.jsonl`, which are the English and Chinese scope notes of the
 AAT. Each has the address of its AAT record. This dataset uses
 data of the J. Paul Getty Trust, which makes the Getty vocabularies available under CC0 1.0
 (https://data.getty.edu/vocabularies/docs):
@@ -482,7 +482,7 @@ https://creativecommons.org/publicdomain/zero/1.0/
 - Version: revision per article, shown with each value
 - Licence: CC BY-SA 4.0
 
-Used for descriptions, in `data/descriptions/wikipedia.jsonl`, and for the short
+Used for descriptions, in `data/descriptions-wikipedia.jsonl`, and for the short
 quotations described at the end of this section. The descriptions are by the
 contributors of the Wikipedia articles. Each one is stored and shown with its
 article URL and revision number, which lead to the article and its authors.
@@ -494,7 +494,7 @@ Changed: the texts were shortened to the introduction of the article, and
 Chinese texts were converted to Traditional Chinese. The adapted texts in that file remain
 under CC BY-SA 4.0.
 
-Word-for-word passages of Wikipedia articles also stand in `data/records/*.jsonl`, as
+Word-for-word passages of Wikipedia articles also stand in `data/records-*.jsonl`, as
 `source_quotes` of the researched texts. They are not in the file above and are
 unchanged. Each has the address of its article in `url`, without a revision number;
 the date on which the article was read stands with the same address in `references`.

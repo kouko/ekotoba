@@ -191,28 +191,38 @@ def test_sources_json(run):
     }
 
 
-NOT_COLLECTED = "不在資料集中；Danbooru 上仍可能有這個標籤"
-NO_ANIME_TAG = NOT_COLLECTED + "。這個名稱有收錄，但沒有對應的動漫標籤：ek-000006"
+NOT_COLLECTED = "這只代表資料集中沒有，不代表標籤不存在"
+SIMILAR = "未獲確認，只是寫法或名稱相近"
+JITOME_NAMES = {"zh": "鄙視眼", "ja": "ジト目", "en": "jitome"}
+JITOME_CANDIDATE = {"id": "ek-000001", "names": JITOME_NAMES, "anime_tag": "jitome"}
+WATERCOLOR_NAMES = {"zh": "水彩", "ja": "水彩", "en": "watercolor"}
+UNTAGGED_CANDIDATE = {"id": "ek-000006", "names": {"zh": "濕畫法", "ja": None, "en": "wet-on-wet"}, "anime_tag": None}
+UNTAGGED_LINE = "  沒有對應的動漫標籤\t濕畫法（ek-000006）"
 
 
 @pytest.mark.parametrize(
     ("query", "code", "text", "answer"),
     [
-        pytest.param("Jitome", 0, "在資料集中",
-                     {"status": "in_dataset", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="tag"),
-        pytest.param("scornful  _eyes", 0, "在資料集中\n對應的標籤：jitome",
-                     {"status": "in_dataset", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="alias"),
-        pytest.param("inseki", 1, "已排除：成人內容", {"status": "excluded", "reason": "成人內容"}, id="excluded-reason"),
-        pytest.param("not_a_real_tag", 1, NOT_COLLECTED, {"status": "not_in_dataset"}, id="unknown"),
-        pytest.param("jitom", 1, NOT_COLLECTED, {"status": "not_in_dataset"}, id="part-of-a-tag"),
+        pytest.param("Jitome", 0, "確認\tJitome\tjitome",
+                     {"status": "confirmed", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="tag"),
+        pytest.param("scornful  _eyes", 0, "確認\tscornful _eyes\tjitome",
+                     {"status": "confirmed", "canonical_tag": "jitome", "entry_id": "ek-000001"}, id="alias"),
+        pytest.param("inseki", 1, "找不到\tinseki\t已排除：成人內容",
+                     {"status": "not_found", "reason": "成人內容"}, id="excluded-reason"),
+        pytest.param("not_a_real_tag", 1, f"找不到\tnot_a_real_tag\t{NOT_COLLECTED}", {"status": "not_found"}, id="unknown"),
+        pytest.param("jitom", 1, f"候選\tjitom\t{SIMILAR}\n  jitome\t鄙視眼（ek-000001）",
+                     {"status": "candidate", "candidates": [JITOME_CANDIDATE]}, id="part-of-a-tag"),
         # The English name of an entry whose tag is watercolor_(medium).
-        pytest.param("watercolor", 1, NOT_COLLECTED, {"status": "not_in_dataset"}, id="name-of-a-tagged-entry"),
-        pytest.param("Wet-on-wet", 1, NO_ANIME_TAG,
-                     {"status": "not_in_dataset", "entry_id": "ek-000006", "note": "no_anime_tag"}, id="name-without-tag"),
-        pytest.param("wet_technique", 1, NO_ANIME_TAG,
-                     {"status": "not_in_dataset", "entry_id": "ek-000006", "note": "no_anime_tag"}, id="synonym-without-tag"),
-        pytest.param("wet-clothes", 1, NOT_COLLECTED + "。等待排除審查",
-                     {"status": "not_in_dataset", "note": "awaiting_exclusion_review"}, id="held-with-a-hyphen"),
+        pytest.param("watercolor", 1, f"候選\twatercolor\t{SIMILAR}\n  watercolor_(medium)\t水彩（ek-000003）",
+                     {"status": "candidate",
+                      "candidates": [{"id": "ek-000003", "names": WATERCOLOR_NAMES, "anime_tag": "watercolor_(medium)"}]},
+                     id="name-of-a-tagged-entry"),
+        pytest.param("Wet-on-wet", 1, f"候選\tWet-on-wet\t{SIMILAR}\n{UNTAGGED_LINE}",
+                     {"status": "candidate", "candidates": [UNTAGGED_CANDIDATE]}, id="name-without-tag"),
+        pytest.param("wet_technique", 1, f"候選\twet_technique\t{SIMILAR}\n{UNTAGGED_LINE}",
+                     {"status": "candidate", "candidates": [UNTAGGED_CANDIDATE]}, id="synonym-without-tag"),
+        pytest.param("wet-clothes", 1, f"找不到\twet-clothes\t{NOT_COLLECTED}。等待排除審查",
+                     {"status": "not_found", "note": "awaiting_exclusion_review"}, id="held-with-a-hyphen"),
     ],
 )
 def test_check_tag(run, dataset, query, code, text, answer):
@@ -223,31 +233,69 @@ def test_check_tag(run, dataset, query, code, text, answer):
 
     json_code, output = run("check", query, "--json", root=dataset)
     assert json_code == code
-    empty = {"canonical_tag": None, "reason": None, "entry_id": None, "note": None}
-    assert json.loads(output) == {"schema_version": 3, **empty, **answer}
+    empty = {"canonical_tag": None, "entry_id": None, "reason": None, "note": None, "candidates": []}
+    result = {"query": " ".join(query.split()), **empty, **answer}
+    assert json.loads(output) == {"schema_version": 4, "results": [result]}
+
+
+def test_check_answers_every_tag_in_order(run):
+    tags = ["xqzzy", "jitome", "jitom", "xqzzy", "-_-", "jitome"]
+    labels = ["找不到", "確認", "候選", "找不到", "找不到", "確認"]
+    text_code, text = run("check", *tags)
+    json_code, output = run("check", *tags, "--json")
+
+    assert text_code == json_code == 1
+    lines = [line.split("\t")[:2] for line in text.splitlines() if not line.startswith("  ")]
+    assert lines == [list(pair) for pair in zip(labels, tags)]
+    assert [result["query"] for result in json.loads(output)["results"]] == tags
+
+
+def test_check_lists_the_five_nearest_entries_once(run, dataset):
+    def named(text):
+        return {"zh": None, "ja": None, "en": value(text, "wikidata")}
+
+    edit_entry(dataset, STYLE, "ek-000006", synonyms={"zh": [], "ja": [value("Soft Glow", "wikidata")], "en": []})
+    edit_entry(dataset, FACE, "ek-000001", names=named("soft glowed"))
+    edit_entry(dataset, FACE, "ek-000002", anime_tag=value("soft_glows", "tagcomplete"), names=named("soft-glowy"))
+    edit_entry(dataset, STYLE, "ek-000003", names=named("glow of a very large and soft lamp"))
+    edit_entry(dataset, STYLE, "ek-000005", names=named("glow of a soft lamp"))
+    edit_entry(dataset, STYLE, "ek-000102", names=named("glow of a large soft lamp"))
+
+    report = json.loads(run("check", "soft_glow", "--json", root=dataset)[1])
+
+    [result] = report["results"]
+    # The same name, then near spellings, then names with both words; the longest of these is the sixth.
+    assert [found["id"] for found in result["candidates"]] == ["ek-000006", "ek-000002", "ek-000001", "ek-000005", "ek-000102"]
 
 
 def test_held_tag_is_not_answered_from_an_alias(run, dataset):
     edit_entry(dataset, FACE, "ek-000001", tag_aliases=[value(tag, "tagcomplete") for tag in ("wet_clothes", "wet-clothes")])
 
     assert run("show", "wet_clothes", root=dataset) == (1, "找不到這筆詞彙\n")
-    assert run("check", "wet_clothes", root=dataset) == (1, NOT_COLLECTED + "。等待排除審查\n")
+    assert run("check", "wet_clothes", root=dataset) == (1, f"找不到\twet_clothes\t{NOT_COLLECTED}。等待排除審查\n")
     assert run("check", "wet-clothes", root=dataset)[0] == run("show", "wet-clothes", root=dataset)[0] == 0
 
 
-@pytest.mark.parametrize("words", [["-_-"], ["--", "-_-"], ["-_-", "--json"], ["--json", "-_-"]])
-def test_tag_starting_with_a_hyphen(run, dataset, words):
-    edit_entry(dataset, FACE, "ek-000001", anime_tag=value("-_-", "tagcomplete"))
+@pytest.mark.parametrize(
+    ("words", "as_json"),
+    [
+        (["-_-"], False), (["--", "-_-"], False), (["-_-", "--json"], True), (["--json", "-_-"], True),
+        (["--", "--json"], False), (["--json", "--", "--json"], True),  # behind a lone --, --json is a tag
+    ],
+)
+def test_tag_starting_with_a_hyphen(run, dataset, words, as_json):
+    tags = {"anime_tag": value("-_-", "tagcomplete"), "tag_aliases": [value("--json", "tagcomplete")]}
+    edit_entry(dataset, FACE, "ek-000001", **tags)
 
     for command in ("check", "show", "search"):
         code, output = run(command, *words, root=dataset)
         assert code == 0
-        assert output.startswith("{") == ("--json" in words)
+        assert output.startswith("{") == as_json
     assert run("search", "-_-", "--domain", "visual-basics", "--all", root=dataset)[0] == 0
 
 
 def test_search_omits_excluded_and_held_tags(run):
-    assert run("check", "inseki")[1].startswith("已排除")
+    assert "已排除" in run("check", "inseki")[1]
     assert run("search", "inse")[0] == 1
 
     # wet_clothes is held; only the collected wet-on-wet may be listed.
