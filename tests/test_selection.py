@@ -1,6 +1,7 @@
 """Listing candidates and recording verdicts, with the real rules, categories and priorities.
 
-The snapshots are invented. EXCLUDED_KEY is a tag that the real rules exclude.
+The snapshots are invented. EXCLUDED_KEY is excluded by a stored verdict, because
+no rule excludes a tag any more.
 """
 
 import csv
@@ -13,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from ekotoba.dataset import load, normalise
+from pipeline import selection
 from pipeline.build import build
 from pipeline.selection import SelectionError, list_candidates, record
 from pipeline.sources import read_claims
@@ -74,6 +76,8 @@ def root(tmp_path):
         shutil.copy(INPUTS / name, inputs)
     for name in ("mappings", "wikidata", "wikipedia", "corrections", "confirmations", "references"):
         write_rows(inputs / f"{name}.jsonl")
+    # No rule excludes a tag any more, so the exclusion these tests need is a stored one.
+    write_rows(inputs / "exclusions.jsonl", {"tag": EXCLUDED_KEY, "reason": "把未成年人性化的標籤", "origin": "ai"})
     write_sources(tmp_path, TAGS)
     return tmp_path
 
@@ -137,15 +141,21 @@ def test_removed_source_is_neither_listed_nor_accepted(root):
 
 
 def test_excluded_tag_takes_its_aliases_along(root):
-    assert listed(root)[EXCLUDED_KEY]["rule"]["result"] == "exclude"
-    with pytest.raises(SelectionError, match=EXCLUDED_KEY):
-        save(root, select(EXCLUDED_KEY), partial=True)
+    assert listed(root)[EXCLUDED_KEY]["rule"] is None  # a stored verdict, not a rule
 
     save(root, *map(select, JUDGED))
 
     excluded = read_rows(root / "inputs" / "exclusions.jsonl")
     assert sorted(row["tag"] for row in excluded) == sorted(["other_alias", "plain_alias", EXCLUDED_KEY])
     assert all(row["reason"] for row in excluded)
+
+    # A select verdict releases the tag together with its aliases.
+    save(root, select(EXCLUDED_KEY, "subject/relationship"))
+
+    assert read_rows(root / "inputs" / "exclusions.jsonl") == []
+    assert ids(root) == {key: (f"ek-00000{number}", "selected") for number, key in enumerate(JUDGED, 1)} | {
+        EXCLUDED_KEY: ("ek-000005", "selected"),
+    }
 
 
 def test_work_specific_clothing_kept(root):
@@ -251,8 +261,8 @@ def test_partial_set_reports_counts_and_keeps_the_rest(root):
     assert report == {
         "candidates": 7,
         "undecided": ["sailor_senshi_uniform"],
-        "rules": {"exclude": 1, "reject": 2},
-        "verdicts": {"review": 1, "select": 2},
+        "rules": {"reject": 2},
+        "verdicts": {"exclude": 1, "review": 1, "select": 2},
         "categories": {"face": 1, "objects": 1},
         "subcategories": {"face/look": 1, "objects/food-tableware": 1},
         "new_ids": 1,
@@ -302,6 +312,17 @@ def test_held_tag_and_its_aliases_wait_until_decided(root):
     save(root, select("jitome"))
     assert {"jitome", "scornful_eyes"}.isdisjoint(row["tag"] for row in read_rows(root / "inputs" / "exclusions.jsonl"))
     assert ids(root)["jitome"] == ("ek-000003", "selected")
+
+
+def test_hold_doc_says_the_tag_awaits_exclusion_review():
+    hold = next(line for line in selection.__doc__.splitlines() if line.strip().startswith('"hold"'))
+    assert "the tag awaits exclusion review" in hold
+
+
+def test_rule_result_docs_stop_stating_the_retired_minor_question():
+    doc = selection.__doc__
+    assert '"exclude": kept out of the dataset' in doc
+    assert "sexualises minors" not in doc
 
 
 def test_merged_id_keeps_its_successor_until_its_word_returns(root):

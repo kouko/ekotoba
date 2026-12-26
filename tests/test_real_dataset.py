@@ -1,7 +1,9 @@
 """The committed dataset in plugin/data, as it ships.
 
 A text that sexualises minors is known here only by its hash and never appears
-in this file or in a failure message.
+in this file or in a failure message. The exception: a test that checks what
+the rebuild did with a dropped text names that text, to assert its presence or
+its absence in its entry.
 
 fixtures/before-expansion.json holds the dataset before styles, composition and
 lighting were added (commit c122cdf): for each id the hash of its tag and of
@@ -10,6 +12,7 @@ dataset before design words were added and authors became creators (commit
 b40ad18). Never make either again from a later dataset.
 """
 
+import csv
 import hashlib
 import json
 import re
@@ -30,6 +33,15 @@ from test_inputs import (  # noqa: F401 (cache is a fixture)
     stored,
 )
 from test_selection import INPUTS, read_rows, write_rows
+
+from pipeline.build import dropped_id
+
+CACHE = INPUTS.parent / ".cache"
+ZH_DICT_SHA256 = "4e7b29976cb6c9b1831411c35a4cff7fd419f644fc3796f7a29384922b90f2e9"
+KEY, MINOR_TEXT = "cat_boy", "猫耳正太"
+MINOR_HASH = "0aa0ddc1bc0d6faefc283ad236dcfe7c9a71b7ed7e95480617778d6e6bf4419d"  # 猫耳正太
+WRONG_HASH = "563a54ab01e0dfc85577176fc1191c21d20d407ff4651b996ce7e10d2133eb57"  # 猫系男子, wrong by another reading
+WRONG_TEXT = "猫系男子"
 
 KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrongly calls it
     ("cowboy_shot", "中景鏡頭"),
@@ -53,6 +65,11 @@ WORDS_FOR_MINORS = (
     "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
 )
+FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
+    "bitch_brat", "child_on_child", "kodomo_doushi", "kono_lolicon_domome", "loli", "lolicon", "mesugaki",
+    "onee-loli", "onee-shota", "oneshota", "onii-shota", "oppai_loli", "rori", "short_stack", "shortstack",
+    "shota", "training_bra",
+]
 
 
 @pytest.fixture(scope="module")
@@ -96,48 +113,45 @@ def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
 # Acceptance 8 of the first dataset
 
 
-def test_entries_hold_no_excluded_tag(dataset, lookup):
-    tags = [row["tag"] for row in stored("exclusions")]
-    blocked = {spelling(tag) for tag in tags}
+@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
+def test_formerly_excluded_tag_is_a_full_entry(lookup, tag):
+    """The 17 tags the dataset excluded until 2026-12-25 are entries now, so check shows one, not 「已排除」."""
+    shown, checked = lookup("show", tag), lookup("check", tag)
 
-    found = {
-        entry["id"]
-        for entry in dataset.entries.values()
-        if blocked & {spelling(text) for text in texts(entry, "names", "synonyms", "anime_tag", "tag_aliases")}
-    }
-
-    assert {"loli", "shota", "mesugaki"} <= set(tags) and not found
-    for tag in [*tags, *(tag.translate({ord("_"): "-", ord("-"): "_"}) for tag in tags)]:
-        code, report = lookup("check", tag)
-        assert (code, report["status"], bool(report["reason"])) == (1, "excluded", True), tag
-    assert lookup("check", "nipples")[1]["status"] == "in_dataset"  # adult tags are ordinary entries
+    assert [report["status"] for _, report in (shown, checked)] == ["found", "in_dataset"], tag
+    entry = shown[1]["entry"]
+    assert all(entry["names"][language]["source"] for language in LANGUAGES), tag
+    assert entry["category"]["name"] and entry["subcategory"]["name"], tag
+    assert entry["id"] == checked[1]["entry_id"], tag
 
 
-def test_text_dropped_as_sexualising_minors_is_absent_from_its_entry(dataset):
-    ids = {normalise(row["key"]): row["id"] for row in stored("selection") if row["status"] == "selected"}
-    minor = [row for row in stored("dropped-claims") if row["reason"] == "minor"]
+@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
+def test_formerly_excluded_tag_is_found_by_search(lookup, tag):
+    """A search by the tag, by an alias of it or by any of its names lists its entry."""
+    entry_id = lookup("check", tag)[1]["entry_id"]
+    names = lookup("show", tag)[1]["entry"]["names"]
 
-    present = []
-    for row in minor:
-        entry = dataset.entries[ids[normalise(row["key"])]]
-        shown = texts(entry, "names", "synonyms", "descriptions", "tag_aliases")
-        if row["hash"] in {hashlib.sha256(text.encode("utf-8")).hexdigest() for text in shown}:
-            present.append((row["key"], row["field"]))
-
-    assert minor and present == []
+    for query in sorted({tag, *(name["value"] for name in names.values() if name)}):
+        found = [result["id"] for result in lookup("search", query, "--all")[1]["results"]]
+        assert entry_id in found, query
 
 
-def test_exclusion_list_holds_name_and_reason_only():
-    rows = read_rows(DATA / "excluded.jsonl")
+def test_a_rare_tag_is_still_not_collected(lookup):
+    """The 17 came back; a tag below the threshold that no entry names is still missing."""
+    code, report = lookup("check", "lolidom")  # 894 posts, and an alias of no entry
 
-    assert all(row.keys() == {"tag", "reason"} for row in rows)
-    assert {row["tag"] for row in rows} == {row["tag"] for row in stored("exclusions")}
+    assert (code, report["status"]) == (1, "not_in_dataset")
+
+
+def test_the_exclusion_list_is_empty():
+    """Nothing is excluded any more, in the inputs and in the dataset that ships."""
+    assert read_rows(DATA / "excluded.jsonl") == []
+    assert stored("exclusions") == []
 
 
 def finder_of_wording_that_sexualises_minors():
     """Return a function that tells whether a text holds such wording outside the names in DRESS_STYLES."""
-    tags = "|".join(re.escape(normalise(row["tag"])) for row in stored("exclusions"))
-    forbidden = re.compile(rf"(?<!\w)({tags})(?!\w)|{'|'.join(WORDS_FOR_MINORS)}")
+    forbidden = re.compile("|".join(WORDS_FOR_MINORS))
     return lambda text: bool(forbidden.search(re.sub(DRESS_STYLES, " ", normalise(text))))
 
 
@@ -157,6 +171,17 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     assert [text for text in dress if is_forbidden(text)] == []
 
 
+def re_included_entries(dataset):
+    """Return the ids of the entries that hold the tags `FORMERLY_EXCLUDED`, aliases included."""
+    tags = {spelling(tag) for tag in FORMERLY_EXCLUDED}
+
+    return {
+        entry_id
+        for entry_id, entry in dataset.entries.items()
+        if tags & {spelling(text) for text in texts(entry, "anime_tag", "tag_aliases")}
+    }
+
+
 def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     is_forbidden = finder_of_wording_that_sexualises_minors()
     names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
@@ -172,9 +197,10 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
         if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
     ]
     added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    # The 17 tags that came back on 2026-12-25 are named after minors, which is what they mean.
     worded = [
         entry_id
-        for entry_id in sorted(added)
+        for entry_id in sorted(added - re_included_entries(dataset))
         if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
     ]
 
@@ -355,9 +381,17 @@ def test_techniques_styles_and_concepts_are_listed_apart(dataset, lookup):
 # Acceptance 9 of the first dataset
 
 
-def rebuilt(inputs, cache, tmp_path):
+def confirmed_inputs(folder):
+    """A copy of the real inputs; `confirm --file` has stored the returning minor texts' confirmations in them."""
+    copied = shutil.copytree(INPUTS, folder)
+    (copied / "records").mkdir(exist_ok=True)
+    (copied / "references.jsonl").touch()  # as test_inputs.copied_inputs does
+    return copied
+
+
+def rebuilt(cache, tmp_path):
     out = tmp_path / "built" / "data"
-    assert maintain.main(["rebuild"], inputs=inputs, cache=cache, out=out) == 0
+    assert maintain.main(["rebuild"], inputs=confirmed_inputs(tmp_path / "inputs"), cache=cache, out=out) == 0
     return contents(out)
 
 
@@ -366,17 +400,19 @@ def differing(files, others):
 
 
 def test_real_rebuild_identical(cache, tmp_path):  # noqa: F811
-    assert differing(rebuilt(INPUTS, cache, tmp_path), contents(DATA)) == []
+    assert differing(rebuilt(cache, tmp_path), contents(DATA)) == []
 
 
 def test_input_change_detected(cache, tmp_path):  # noqa: F811
-    inputs = shutil.copytree(INPUTS, tmp_path / "inputs")
+    inputs = confirmed_inputs(tmp_path / "inputs")
     rows = read_rows(inputs / "decisions.jsonl")
     [jitome] = [row for row in rows if row["key"] == "jitome"]
     jitome["subcategory"] = "face/eye-shape"
     write_rows(inputs / "decisions.jsonl", *rows)
 
-    changed = differing(rebuilt(inputs, cache, tmp_path), contents(DATA))
+    out = tmp_path / "built" / "data"
+    assert maintain.main(["rebuild"], inputs=inputs, cache=cache, out=out) == 0
+    changed = differing(contents(out), contents(DATA))
 
     assert changed == ["manifest.json", "visual-basics/face.jsonl"]
 
@@ -491,3 +527,28 @@ def test_old_domain_name_is_unknown(lookup):
 
     assert (code, report["error"]) == (2, "unknown_domain")
     assert report["domains"] == ["visual-basics", "visual-creators"]
+
+
+def test_a_dropped_minor_text_is_present_in_its_entry(lookup):
+    """The text-level minor drop retired on 2026-12-26, so its texts come back to their entries."""
+    register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
+    [file] = register["snapshots"]["wangjue520"]
+    assert file["path"] == "wangjue520/danbooru_zh_dict.csv" and file["sha256"] == ZH_DICT_SHA256
+    with (CACHE / file["path"]).open(encoding="utf-8-sig", newline="") as stream:
+        columns = next(csv.reader(stream)).index("中文同义词")
+        row = next(row for row in csv.reader(stream) if row and row[0] == KEY)
+    texts_given = row[4:columns] + row[columns].split("|")
+    given = {hashlib.sha256(text.encode("utf-8")).hexdigest() for text in texts_given if text}
+    shown = set(texts(lookup("show", KEY)[1]["entry"], "synonyms", "names"))
+
+    assert MINOR_HASH in given and MINOR_TEXT in shown
+
+
+def test_a_dropped_wrong_text_stays_out_of_its_entry(lookup):
+    """The reason "wrong" stays with the minor drop retired, so its texts stay dropped."""
+    wrong = [row for row in stored("dropped-claims") if row["reason"] == "wrong"]
+    [row] = [row for row in wrong if row["key"] == KEY]
+    shown = set(texts(lookup("show", KEY)[1]["entry"], "synonyms", "names"))
+
+    assert len(wrong) > 1000 and WRONG_TEXT not in shown
+    assert dropped_id(row) == (normalise(KEY), "synonyms", "zh", "wangjue520", WRONG_HASH)

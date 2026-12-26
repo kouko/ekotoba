@@ -280,15 +280,24 @@ def test_local_wiki_text_absent_from_built_files(inputs, cache, tmp_path):
     write_local_wiki(inputs, cache, wiki)
     build(inputs, read_claims(inputs, cache), tmp_path / "data")
 
+    # No rule excludes a tag any more, so no sentence is kept out: every page is written, its text cleaned.
     assert [json.loads(line) for line in wiki.read_text(encoding="utf-8").splitlines()] == [
         {
-            "tag": "cat_ears",
-            "value": "An invented wiki text about cats and fake ears, a.k.a. nekomimi.\n\n"
-            "See this page or that one.\n* Paw: only when visible. Lolita stays.",
+            "tag": "bow",
+            "value": "Seen on lolis.",
             "source": "danbooru-wiki",
             "origin": "source",
             "confirmed_by": None,
-        }
+        },
+        {
+            "tag": "cat_ears",
+            "value": "An invented wiki text about cats and fake ears, a.k.a. nekomimi.\n\n"
+            "See this page or that one.\n* Paw: only when visible. Common on a training bras (e.g. a cat). "
+            "Lolita stays.",
+            "source": "danbooru-wiki",
+            "origin": "source",
+            "confirmed_by": None,
+        },
     ]
     built = [path.read_text(encoding="utf-8") for path in (tmp_path / "data").rglob("*") if path.is_file()]
     assert built and not any("invented wiki text" in text for text in built)

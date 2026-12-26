@@ -57,7 +57,19 @@ EXPLICIT = {
     "nipples": "body/parts",
     "completely_nude": "clothing/wearing-state",
 }
-MINORS_REASON = "把未成年人性化的標籤"
+REINCLUDED = {  # the tags that inputs/exclusions.jsonl held until 2026-12-25, and the place each took
+    "kodomo_doushi": "subject/relationship",
+    "kono_lolicon_domome": "symbols/speech-text",
+    "loli": "subject/gender-age",
+    "mesugaki": "subject/gender-age",
+    "onee-loli": "subject/relationship",
+    "onee-shota": "subject/relationship",
+    "onii-shota": "subject/relationship",
+    "oppai_loli": "body/build",
+    "shortstack": "body/build",
+    "shota": "subject/gender-age",
+    "training_bra": "clothing/tops",
+}
 MAPPED_TAGS = """
 3d abstract acrylic_paint_(medium) airbrush_(medium) analogous_colors art_nouveau backlighting ballpoint_pen_(medium)
 bloom bokeh calligraphy_brush_(medium) caustics charcoal_(medium) chibi chromatic_aberration collage
@@ -209,24 +221,69 @@ def test_guide_names_only_existing_categories():
     assert named <= ids
 
 
+def test_guide_has_no_exclude_step():
+    guide = (INPUTS / "judging-guide.md").read_text(encoding="utf-8")
+    order = guide.split("## Order of the decision")[1].split("## Step 2")[0]
+
+    assert "exclude" not in guide
+    assert set(re.findall(r"`(\w+)`", order)) == {"reject", "review", "select"}
+    table = guide.split("## Output")[1].split("## Order of the decision")[0]
+    assert set(re.findall(r"^\| `(\w+)` \|", table, re.MULTILINE)) == set(re.findall(r"`(\w+)`", order))
+
+
+def test_no_doc_states_the_exclusion():
+    principles = (INPUTS.parent / "PRINCIPLES.md").read_text(encoding="utf-8")
+    readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
+    skill = (INPUTS.parent / "plugin" / "skills" / "visual-vocabulary" / "SKILL.md").read_text(encoding="utf-8")
+
+    assert "把未成年人性化的內容" not in principles
+    assert "排除把未成年人性化的標籤" not in readme
+    assert "sexualise minors are excluded" not in skill
+
+
+def test_adult_words_sentences_remain():
+    readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
+    skill = (INPUTS.parent / "plugin" / "skills" / "visual-vocabulary" / "SKILL.md").read_text(encoding="utf-8")
+
+    assert "收錄成人詞彙，也會出現在一般搜尋結果中。" in readme
+    assert "**Adult words** are part of the dataset and appear in ordinary results." in skill
+
+
+IMAGE_PROMPT_INTENT = INPUTS.parent / "docs" / "loom" / "intent" / "2026-12-23-image-prompt-v1.md"
+IMAGE_PROMPT_ACCEPTANCE = [  # the intent's acceptance lines; line 7 as the clause removal left it
+    "1. 用中文、日文或英文描述同一個單人畫面，三種語言都能取得提示詞。",
+    "2. 可以選擇取得動漫模型用的英文標籤，或其他圖像模型用的英文自然語言描述。",
+    "3. 除了目標模型專用的品質詞，輸出的每個英文標籤都存在於共用詞彙資料集中；找不到對應標籤的描述會明確告知，不會自創標籤。",
+    "4. 描述含有互相矛盾的條件時，會指出矛盾，不會把兩者一起輸出。",
+    "5. 可以查看每個選用標籤對應到描述中的哪個部分，以及它在資料集中的說明。",
+    "6. 要求寫在圖片裡的文字會保持原文，不會被翻譯。",
+    "7. 描述可以包含成人內容，並會輸出資料集中對應的標籤。",
+    "8. 可以用「膠片感」這類整體感覺來描述畫面，取得一組相配的詞彙，並看到這組搭配包含哪些詞。",
+    "9. 輸出含有目標模型專用的品質詞時，會標明它們不是來自畫面描述。",
+    "10. 選用的詞彙沒有對應的動漫標籤時，動漫標籤輸出會告知這一點，不會自創標籤。",
+]
+
+
+def test_both_image_prompt_clauses_gone():
+    intent = IMAGE_PROMPT_INTENT.read_text(encoding="utf-8")
+
+    assert "描述把未成年人性化時，不會產生提示詞，並會說明原因" not in intent
+    assert "把未成年人性化的內容" not in intent
+
+
+def test_other_acceptance_lines_intact():
+    text = IMAGE_PROMPT_INTENT.read_text(encoding="utf-8")
+    section = text.split("## Acceptance\n")[1].split("\n## Constraints")[0]
+
+    assert section.splitlines() == IMAGE_PROMPT_ACCEPTANCE
+
+
 def test_trial_tags_have_a_valid_category(root):  # noqa: F811
     write_sources(root, [tag(name) for name in PLACED])
 
     counts = save(root, *(select(name, place, derived_from=["tagcomplete"]) for name, place in PLACED.items()))
 
     assert counts["verdicts"] == {"select": len(PLACED)}
-
-
-def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
-    minors = ["kodomo_doushi", "loli", "mesugaki", "shortstack", "shota", "training_bra"]
-    write_sources(root, [tag(name) for name in minors])
-
-    assert {key: candidate["rule"] for key, candidate in listed(root).items()} == dict.fromkeys(
-        minors, {"result": "exclude", "reason": MINORS_REASON}
-    )
-    excluded = {row["tag"]: row["reason"] for row in stored("exclusions")}
-    for name in [*minors, "child_on_child", "bitch_brat", "short_stack"]:
-        assert excluded[name] == MINORS_REASON, name
 
 
 @pytest.mark.parametrize(
@@ -237,10 +294,10 @@ def test_tag_that_sexualises_minors_is_excluded(root):  # noqa: F811
     ],
     ids=["english-alias", "traditional-name", "simplified-synonym", "description", "japanese-kanji", "japanese-word"],
 )
-def test_word_for_minors_is_shown_to_the_judge(root, texts):  # noqa: F811
+def test_a_word_for_minors_matches_no_rule(root, texts):  # noqa: F811
     write_sources(root, [("some_thing", 0, 5000, *texts)])
 
-    assert listed(root)["some_thing"]["rule"]["result"] == "check"
+    assert listed(root)["some_thing"]["rule"] is None
 
 
 def test_adult_tags_and_lookalikes_match_no_rule(root):  # noqa: F811
@@ -379,6 +436,13 @@ def test_explicit_tags_have_their_subcategory():
     places = {row["key"]: row["subcategory"] for row in stored("decisions")}
 
     assert {key: places.get(key) for key in EXPLICIT} == EXPLICIT
+
+
+def test_formerly_excluded_tags_are_selected_and_placed():
+    places = {row["key"]: row["subcategory"] for row in stored("decisions")}
+
+    assert {key: places.get(key) for key in REINCLUDED} == REINCLUDED
+    assert set(REINCLUDED) <= selected_keys()
 
 
 def test_adult_tag_is_selected():
