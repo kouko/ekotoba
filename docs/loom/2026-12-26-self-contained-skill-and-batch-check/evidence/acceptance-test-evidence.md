@@ -536,3 +536,86 @@ Covering tests, run in the clone:
 - `uv run pytest -q tests/test_real_dataset.py -k "check_offers or rare_tag"`: 2 passed.
 
 The full suite was not run by this tester. `git status --short` in the clone after all runs: empty.
+
+## Re-run on 2026-12-26, at 73c36da
+
+Tried in a clean clone at 73c36dae8843224fb569327361e3e9ced86ac122. `git diff --stat 30edc16..73c36da`: README.md, SKILL.md,
+`ekotoba/cli.py`, `tests/test_cli_entry.py`, `tests/test_plugin.py`; no data file and nothing in `pipeline/`.
+`ekotoba` is `<clone>/plugin/skills/visual-lexicon/bin/ekotoba`. **No verdict changed: 1 to 10, A and B are all `works`.**
+
+- 1: re-tested — the skill folder alone was copied to a path with a space and run with `sandbox-exec`: no network, and no reading of the
+  repository, the clone or the installed plugins. `search`, `show`, `styles`, `design`, `sources` and `check` (12 commands) gave
+  their normal answers with an empty stderr; Python 3.9 of macOS works too. Controls: `cat` of the repository's README ->
+  `Operation not permitted`; `curl` -> `Could not resolve host`. The copy was unchanged afterwards.
+- 2: carried over — the fix changes no data file; in `cli.py` it changes only the usage text and how `--json` behind a lone `--` is read.
+  Quick check: 27 of 29 data files are identical to those before the move, the other two list the new names, as before; 18 sample
+  queries of the five other commands gave the same output and exit code in the old and the new version. One intended difference:
+  `search -- --json` now searches for the text `--json` and answers as text; the old version answered in JSON.
+- 3: re-tested — 11 tags in one command in the real shell with the new quoting, one of them repeated: 11 results in the order given. The 22-tag
+  prompt gave 22 results, and its JSON is byte-identical to the first run.
+
+```text
+$ ekotoba check 'dappled_sunlight' 'valentine'\''s_day' 'st._gloriana'\''s_(emblem)' '>:)' '|_|' '?' '\m/' 'h&k_ump' 'neon_light' 'xqzzy' 'dappled_sunlight'
+確認	dappled_sunlight	dappled_sunlight
+確認	valentine's_day	valentine
+確認	st._gloriana's_(emblem)	st._gloriana's_(emblem)
+確認	>:)	>:)
+確認	|_|	|_|
+確認	?	?
+確認	\m/	\m/
+確認	h&k_ump	h&k_ump
+候選	neon_light	未獲確認，只是寫法或名稱相近
+  neon_lights	霓虹燈（ek-004136）
+找不到	xqzzy	這只代表資料集中沒有，不代表標籤不存在
+確認	dappled_sunlight	dappled_sunlight
+[exit 1]
+$ ekotoba check 'it'\''s_$(touch <W>/canary1)' 'cat ears' '`touch <W>/canary2`'      (<W> = the full work folder path)
+找不到	it's_$(touch <W>/canary1)	這只代表資料集中沒有，不代表標籤不存在
+確認	cat ears	cat_ears
+找不到	`touch <W>/canary2`	這只代表資料集中沒有，不代表標籤不存在
+[exit 1]
+$ ls canary1 canary2      -> both: No such file or directory
+$ ekotoba check -- --json
+找不到	--json	這只代表資料集中沒有，不代表標籤不存在
+[exit 1]
+$ ekotoba check --json -- --json
+{"schema_version": 4, "results": [{"query": "--json", "status": "not_found", "canonical_tag": null, "entry_id": null, "reason": null, "note": null, "candidates": []}]}
+[exit 1]
+```
+
+- 4: re-tested — every tag in this re-run got exactly one of the three results, in text and in JSON, including `--json` as a tag, `$HOME`, `*` and `|_|`.
+- 5: re-tested — with the new quoting, `valentine'\''s_day` -> `valentine` and `st._gloriana'\''s_(emblem)` -> itself. `bellybutton`,
+  `shippo` and `clavicle` -> `navel`, `tail` and `collarbone`; `half closed eyes` and `HALF_CLOSED_EYES` -> `half-closed_eyes`; exit 0. The first
+  run's check of all 12,030 tags and aliases was not repeated: data and matching code are unchanged.
+- 6: re-tested — `neon_light` -> `neon_lights`; `木漏れ日` -> `dappled_sunlight`; `Cameo Brooch` -> 沒有對應的動漫標籤; `hair` -> `hairy`, `chair`; each
+  marked 未獲確認，只是寫法或名稱相近.
+- 7: re-tested — `xqzzy`, `masterpiece`, `sunset light` and `--json` -> 找不到 with 這只代表資料集中沒有，不代表標籤不存在.
+- 8: re-tested — `check 'valentine'\''s_day'` -> 確認 `valentine`, exit 0, also with `--json`; `check 'neon_light'` and `check 'xqzzy'` -> 候選 and
+  找不到, exit 1. `check` alone, `check --json` and `check --json --` -> usage, exit 2, the last two as JSON. The usage text shows the new form
+  `'valentine'\''s_day'`.
+- 9: re-tested — text search only, following SKILL.md. `"\\m/"`, the doubled form that step 5 now gives, finds the `anime_tag` of one entry in
+  `visual-basics-pose.jsonl` (line 253); `"\m/"` finds nothing, so the new sentence is needed. `"\\o/"` and `"\\||/"` are found too.
+  By reading: `dappled_sunlight` 確認; `flat_gaze` 確認 (`jitome`); `valentine's_day` 確認 (`valentine`); `neon_light` 候選 (`neon_lights`); `xqzzy`
+  找不到; 貓耳 -> `cat_ears`; 浮世繪 -> ek-006463 with its style record. `check` gave the same result for the eight tags compared.
+  Run 3 of flow B did the same with an AI.
+- 10: re-tested — all README lookup examples ran as written, `check 'jitome' 'cat ears' '>:)'` -> three 確認, exit 0, and the two new README
+  forms (`'valentine'\''s_day'`; `--json -- '--foo'`) work; so does the SKILL.md form with `CLAUDE_SKILL_DIR`. In a separate clone with the
+  repository's downloaded sources: `fetch` -> 來源檔案都是指定的版本, `rebuild` -> 11185 筆：新增 0 筆、變更 0 筆、移除 0 筆, no file changed. `correct jitome` to 鄙視眼 and a rebuild
+  -> `show` gives 鄙視眼; undo and a rebuild -> the old name. After the undo `inputs/corrections.jsonl` holds the same 849 rows in another
+  order, as the first run already noted; this is not from the fix. The other maintenance examples and a fresh download were not run again.
+- A: re-tested — one data file damaged, then one removed, in a clone and in the skill folder alone; `check` with three tags and `search`, each with
+  and without `--json`: 16 of 16 runs name the file, advise `pipeline.maintain rebuild` (clone) or 重新安裝或更新 plugin (copy), and exit with 2.
+- B: re-tested — four new Claude Code conversations, model `claude-sonnet-5-6`, set up as in the first run. All were offered and used only
+  `ekotoba:visual-lexicon`.
+  - Run 1 (`dappled_sunlight`, `neon_light`, `xqzzy`): one `check`; 確認, 候選, 找不到; `neon_lights` 「不能直接當成同一個標籤」.
+  - Run 2 (貓耳): `cat_ears`, with its sources.
+  - Run 3, no Bash (the three tags and `\m/`): searched for `\\m/` and answered 確認; the other three as in run 1. It said 「我是直接搜尋資料檔，結果可能不完整，也沒有檢查檔案是否損壞」.
+  - Run 4, new (`valentine's_day`, `\m/`, `neon_light`): the AI typed `check 'valentine'\''s_day' '\m/' 'neon_light' --json`, the new quoting, and gave each tag its result.
+  - In runs 2 and 4 the CLI refused one call that used a shell variable; the AI then used the full path.
+  - One run per prompt, one model. Streams: `conv2/r1.jsonl` to `conv2/r4.jsonl`.
+
+Covering tests in the clone: `tests/test_cli_entry.py -k "check or tag"` 20 passed; `tests/test_plugin.py -k "without_scripts"` 14 passed. The full
+suite was not run here. The dropped assertion only looked for the three labels in the no-command section; SKILL.md still has all three there.
+
+A comparison of old and new answers over all entries was started and stopped at the coordinator's request; no result of it is used.
+Nothing was written in the repository. New findings: none.
