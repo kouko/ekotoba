@@ -57,9 +57,10 @@ meaning, so one search is not enough:
 
 **The user asks whether tags exist.** Give all of them to one `check`, each as its own
 argument in single quotes: the shell acts on signs in tags such as `>:)`, `|_|` and `?`,
-and can drop tags without an error. A tag that holds a single quote goes in double
-quotes: `"valentine's_day"`. Quote a tag for `show` and `search` too. A tag that starts
-with `--` goes after a lone `--`, with `--json` before that. Compare the number of
+and can drop tags without an error. Never put a tag in double quotes: the shell still
+runs `$(...)` in them. Write each single quote inside a tag as `'\''`:
+`'valentine'\''s_day'`. Quote a tag for `show` and `search` too. A tag that starts with
+`--` goes after a lone `--`, with `--json` before that. Compare the number of
 results with the number of tags you gave. Upper case, and spaces, underscores or
 hyphens, make no difference: `half-closed_eyes` and `half_closed_eyes` are both found.
 Exit code 1 means only that some tag is not 確認. Give every tag its own result:
@@ -189,8 +190,9 @@ searches; the category files are too large to read whole.
 4. In an entry, every value has its `source`, `origin` and `confirmed_by`. The
    entry is confirmed only if no `confirmed_by` is null, those of its separate
    descriptions included. `data/sources.json` explains the source ids.
-5. To check tags, give each one the first result that applies. Ignore case, and treat
-   hyphens and underscores as spaces:
+5. The files are JSON, so `\` in a tag is stored as `\\` and `"` as `\"`: `\m/` is stored
+   as `\\m/`. To check tags, give each one the first result that applies. Ignore case, and
+   treat hyphens and underscores as spaces:
    - The whole tag is in `data/excluded.jsonl` or `data/held.jsonl`: **找不到**, with the
      reason, or awaiting exclusion review. List no similar words.
    - It equals a whole `anime_tag` or one of the `tag_aliases` in a category file:

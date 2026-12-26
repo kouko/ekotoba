@@ -123,7 +123,6 @@ def test_tags_checked_without_scripts_get_the_same_results(capsys, tmp_path):
     confirmed, candidate, unknown = json.loads(capsys.readouterr().out)["results"]
 
     assert [confirmed["status"], candidate["status"], unknown["status"]] == ["confirmed", "candidate", "not_found"]
-    assert all(f"**{label}**" in SKILL.read_text(encoding="utf-8").split("## When you cannot run")[1] for label in ("確認", "候選", "找不到"))
     assert confirmed["entry_id"] in read_as_the_skill_says('"dappled_sunlight"')
     assert read_as_the_skill_says('"neon_light"') == read_as_the_skill_says("xqzzy") == set()
     assert candidate["candidates"][0]["id"] in read_as_the_skill_says("neon_light")

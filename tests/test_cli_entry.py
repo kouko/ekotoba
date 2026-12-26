@@ -276,14 +276,21 @@ def test_held_tag_is_not_answered_from_an_alias(run, dataset):
     assert run("check", "wet-clothes", root=dataset)[0] == run("show", "wet-clothes", root=dataset)[0] == 0
 
 
-@pytest.mark.parametrize("words", [["-_-"], ["--", "-_-"], ["-_-", "--json"], ["--json", "-_-"]])
-def test_tag_starting_with_a_hyphen(run, dataset, words):
-    edit_entry(dataset, FACE, "ek-000001", anime_tag=value("-_-", "tagcomplete"))
+@pytest.mark.parametrize(
+    ("words", "as_json"),
+    [
+        (["-_-"], False), (["--", "-_-"], False), (["-_-", "--json"], True), (["--json", "-_-"], True),
+        (["--", "--json"], False), (["--json", "--", "--json"], True),  # behind a lone --, --json is a tag
+    ],
+)
+def test_tag_starting_with_a_hyphen(run, dataset, words, as_json):
+    tags = {"anime_tag": value("-_-", "tagcomplete"), "tag_aliases": [value("--json", "tagcomplete")]}
+    edit_entry(dataset, FACE, "ek-000001", **tags)
 
     for command in ("check", "show", "search"):
         code, output = run(command, *words, root=dataset)
         assert code == 0
-        assert output.startswith("{") == ("--json" in words)
+        assert output.startswith("{") == as_json
     assert run("search", "-_-", "--domain", "visual-basics", "--all", root=dataset)[0] == 0
 
 

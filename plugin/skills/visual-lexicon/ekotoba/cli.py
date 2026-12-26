@@ -222,7 +222,7 @@ USAGE = """\
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
-每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤含有單引號時改用雙引號，例如 "valentine's_day"
+每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤中的每個單引號寫成 '\\''，例如 'valentine'\\''s_day'
 以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面"""
 NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
@@ -281,7 +281,8 @@ def main(argv, root=DATA, local_wiki=LOCAL_WIKI):
         code, report, text = arguments.run(arguments, _load(Path(root), local_wiki))
     except CommandError as error:
         code, report, text = 2, error.report, str(error)
-    if "--json" in argv:
+    options = argv[:argv.index("--")] if "--" in argv else argv  # behind a lone --, --json is a tag
+    if "--json" in options:
         text = json.dumps({"schema_version": SCHEMA_VERSION, **report}, ensure_ascii=False)
     print(text)
     return code
