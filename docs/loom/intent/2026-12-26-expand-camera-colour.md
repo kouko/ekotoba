@@ -2,7 +2,7 @@
 originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新增的鏡頭、攝影與配色詞彙，目前的文件沒有定義這些內容怎麼分類與呈現
-status: confirmed 2026-12-26
+status: confirmed 2026-12-26 # reconfirmed 2026-12-26 without amounts; canonical confirmation record
 intent_confirmed_sha: 103e83e417dcd7e7b66fa0aefdb243172ef944c7
 publication: automatic — authorized 2026-12-26 by kouko
 
