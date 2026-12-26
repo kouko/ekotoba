@@ -70,7 +70,7 @@ Two ways to place motif details:
 | Way | What to do | Suits | Source |
 |---|---|---|---|
 | Concentrate | put several cues into one item | one bold item; less suited to a very simple design | 双木樹 p.142 |
-| Repeat | put small cues at head, body and feet | balance over the whole figure | 双木樹 p.57, 141 |
+| Repeat | put small cues at head, body and feet | unity over the whole figure | 双木樹 p.57, 141 |
 
 If an accessory competes with the face for attention, simplify it (双木樹 p.58).
 

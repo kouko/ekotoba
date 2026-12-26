@@ -24,7 +24,7 @@ Examples from 双木樹 p.18–23, shortened. They show possible builds, not a s
 |---|---|---|---|
 | Early teens (10代前半) | Narrow shoulders, fine limbs, round face | Slender limbs, round face | Slight frame |
 | Late teens (10代後半) | Slim, somewhat firmer limbs | No example given here; describe height, shoulders, face and limbs | Thin frame |
-| Early 20s (20代前半) | Lean, clear lines, moderate muscle | Clearer waist line | Slim, little visible muscle |
+| Early 20s (20代前半) | Lean, clear lines, modest muscle | Clearer waist line | Slim, little visible muscle |
 | Late 20s (20代後半) | Muscular example: thick neck, chest and arms | Fuller example: rounder chest and hips | Long frame, little difference between shoulders and waist |
 
 The late-20s row shows two body types, muscular and full-figured: 双木樹 p.19, 21. It does not mean that people of that age look so. `[own suggestion]`
