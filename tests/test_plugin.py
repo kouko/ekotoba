@@ -52,7 +52,7 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "show", "styles", "design", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {"search", "find", "show", "styles", "design", "check", "sources"}
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_SKILL_DIR}", str(SKILL.parent))) == SKILL.parent / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
@@ -75,6 +75,7 @@ def test_copied_folder_runs_every_command(tmp_path):
     for arguments, expected in (
         (["search", "ジト目"], "jitome"), (["show", "jitome"], "動漫標籤：jitome"), (["styles", "攝影"], "ek-"),
         (["design", "建築風格"], "ek-"), (["check", "jitome", "film grain"], "確認\tfilm grain\tfilm_grain"), (["sources"], "tagcomplete"),
+        (["find", "空椅子|椅子|chair", "留聲機"], "物品／家具\t由「椅子」找到"),
     ):
         done = run_offline(copy, *arguments)
         assert (done.returncode, done.stderr, expected in done.stdout) == (0, "", True), arguments
