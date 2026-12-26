@@ -20,7 +20,7 @@ How far a statement can be trusted:
   page was read for it. Use it as a search lead, never as a fact.
 
 Words used below: an **item** is one style, term or author. A **term** is a word of
-composition, lighting or design. An **author** is any creator, companies and groups
+composition, lighting, photography, colour schemes or design. An **author** is any creator, companies and groups
 included. An **entry** is the item's word in the dataset, with an id such as
 `ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
 page you opened and read.
@@ -178,8 +178,9 @@ company or a whole game. A name that only Wikipedia gives needs a second page, e
 a name in the item's origin language from the edition of that language. For
 Chinese prefer a page from Taiwan. If sources name only the device or the process,
 use that; never invent a name for the style. A page that may be written by AI, or a
-promotional post under an invented persona, supports no name. A missing Chinese or
-Japanese name is allowed: leave it out and say what you searched.
+promotional post under an invented persona, supports no name. A missing name is
+allowed in any language: leave it out and say what you searched. Never fill it with a
+translation of your own (user, 2026-12-26) or with a romanisation of your own.
 
 **The original name** (`original_name`) is the item's name in its own language, when
 that is not Chinese, Japanese or English, such as Korean or French. It helps to find
@@ -227,6 +228,9 @@ Never use:
 The research notes found that pixiv, nicovideo and metmuseum.org refused automatic
 reading [N]. If a site refuses, do not work around it and do not try again; take
 another page.
+
+Before you use a page for a new row, read the `robots.txt` of its host. If its rules keep
+Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take another page.
 
 ### Conduct
 
