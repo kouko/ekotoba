@@ -156,8 +156,9 @@ check:
      "entry_id": the entry of the tag or, with "no_anime_tag", of the name,
      "note": "no_anime_tag" | "awaiting_exclusion_review" | null}
 
-`show` and `check` compare a query that matches nothing with the excluded and
-held tags again, with hyphens as spaces, so that the reason is shown.
+`show` and `check` compare a query with an entry's anime tag and its aliases,
+and with the excluded and held tags, with hyphens and underscores as spaces,
+so that the reason is shown.
 
 When the command could not be carried out (exit code 2):
 
@@ -814,8 +815,16 @@ def _linked_name(item, entry_id):
     return f"{next(filter(None, item['names'].values()))}（{entry_id}）"
 
 
+def _tag_form(text):
+    """Return `text` normalised for a tag comparison, with hyphens and underscores as spaces."""
+    return normalise(text.replace("-", " "))
+
+
 def _known_spelling(dataset, query):
-    """Return `query` or, if nothing has that name, the excluded or held tag that differs in hyphens only."""
+    """Return `query` or, if nothing has that name, the excluded or held tag that differs in delimiters only.
+
+    A name covers an entry's anime tag or alias under either delimiter spelling.
+    """
     exact = (dataset.excluded, dataset.held, dataset.retired, dataset.entries)
     if (
         any(query in names for names in exact)
@@ -823,18 +832,18 @@ def _known_spelling(dataset, query):
         or _untagged_entry_named(dataset, query)
     ):
         return query
-    blocked = {normalise(tag.replace("-", " ")): tag for tag in [*sorted(dataset.held), *dataset.excluded]}
-    return blocked.get(normalise(query.replace("-", " ")), query)
+    blocked = {_tag_form(tag): tag for tag in [*sorted(dataset.held), *dataset.excluded]}
+    return blocked.get(_tag_form(query), query)
 
 
 def _entry_with_tag(dataset, query):
-    """Return the entry whose anime tag or, failing that, tag alias is `query`, or None."""
+    """Return the entry whose anime tag or, failing that, tag alias is `query` or differs from it only in delimiters, or None."""
     tagged = [entry for entry in dataset.entries.values() if entry["anime_tag"]]
     for entry in tagged:
-        if normalise(entry["anime_tag"]["value"]) == query:
+        if _tag_form(entry["anime_tag"]["value"]) == _tag_form(query):
             return entry
     for entry in tagged:
-        if any(normalise(alias["value"]) == query for alias in entry["tag_aliases"]):
+        if any(_tag_form(alias["value"]) == _tag_form(query) for alias in entry["tag_aliases"]):
             return entry
     return None
 

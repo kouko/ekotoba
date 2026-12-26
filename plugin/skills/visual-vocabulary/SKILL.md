@@ -55,12 +55,11 @@ meaning, so one search is not enough:
    unconfirmed, whatever `confirmed` says; say so if you rely on it.
 4. If few are left, use the words in the good entries for another round.
 
-**The user asks whether a tag exists.** Use `check`. Upper case, and spaces or
-underscores, make no difference, but a hyphen does: `half-closed_eyes` is found
-and `half_closed_eyes` is not. Try the variants with and without hyphens before
-you say that a tag is absent. Excluded and held tags are recognised whatever the
-hyphens. Absent means absent from this dataset; the tag may still exist on
-Danbooru. For an alias, give the tag it stands for.
+**The user asks whether a tag exists.** Use `check`. Upper case, and spaces,
+underscores or hyphens, make no difference: `half-closed_eyes` and
+`half_closed_eyes` are both found. Excluded and held tags are recognised
+whatever the hyphens. Absent means absent from this dataset; the tag may still
+exist on Danbooru. For an alias, give the tag it stands for.
 
 ## Styles, design words and creators
 
@@ -175,10 +174,10 @@ category files are too large to read whole.
 4. In an entry, every value has its `source`, `origin` and `confirmed_by`. The
    entry is confirmed only if no `confirmed_by` is null, those of its separate
    descriptions included. `data/sources.json` explains the source ids.
-5. To check a tag, compare whole values only, in this order: `data/excluded.jsonl`,
-   `data/held.jsonl` (not in the dataset, awaiting exclusion review), then
-   `anime_tag` and `tag_aliases` in every category file. If nothing matches,
-   compare with the first two files again, with hyphens as spaces.
+5. To check a tag, compare whole values only, with hyphens and underscores as
+   spaces, in this order: `data/excluded.jsonl`, `data/held.jsonl` (not in the
+   dataset, awaiting exclusion review), then `anime_tag` and `tag_aliases` in
+   every category file.
 
 Answer as above, and add that you read the files directly, that the result may
 be incomplete, and that the files were not checked for damage.
