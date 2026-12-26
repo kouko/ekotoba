@@ -1,0 +1,99 @@
+# Camera, photography and colour vocabulary — spec
+intent: 2026-12-26-expand-camera-colour@f4f2915
+confirmed-behavior: 2026-12-26 @39e63c0
+pre-build-review: required — the record fields and JSON output that image-prompt and later skills read are extended, a public contract
+
+Terms: a **camera word** names a lens, focus, exposure, filter, optical fault, film,
+process, camera type or shooting technique whose effect is visible in one still
+picture. A **colour name** names one colour. A **scheme word** names a relation
+between colours or a colour treatment of the whole picture. A **reference colour** is
+a sourced hex value given as an approximation of a colour name. A **priority word** is
+a common word marked for checking in `research/word-list.jsonl`. **Verified**,
+**unverified**, **record**, **entry** and **lookup** mean what the specs of the
+earlier changes say.
+
+## Requirements
+REQ-1 — Camera words
+  WHEN the user searches a checked priority camera word by its recorded Chinese, Japanese or English name, the lookup shall find its entry; each of the eight groups (lenses and optics, focus and depth of field, exposure and shutter, filters, optical faults, film and processing, camera types, special techniques) shall hold at least five words, and 長焦 and 長曝光 shall each find the word they name → Acceptance #1
+
+REQ-2 — Colour names
+  WHEN the user searches a checked priority colour name by its recorded Chinese, Japanese or English name, the lookup shall find its entry; Western colours and pigments, Japanese traditional colours and Chinese traditional colours shall each hold at least twenty words, and 朱紅, 靛藍 and 赭色 shall each find the colour they name → Acceptance #2
+
+REQ-3 — Scheme words
+  WHEN the user searches a checked priority scheme word by its recorded Chinese, Japanese or English name, the lookup shall find its entry; 分裂補色, 三角配色 and 青橙色調 shall each find the word they name → Acceptance #3
+
+REQ-4 — About 450 new words
+  The dataset shall gain at least 400 words from the word list; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #4
+
+REQ-5 — Priority words verified, the rest marked
+  The dataset shall hold at least 135 priority words whose visible traits are verified, counting words held before the change that are verified in it, and WHEN the user opens one, the lookup shall show the historical background where one is sourced, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證 → Acceptance #5
+
+REQ-6 — What a colour name shows
+  WHEN the user opens a verified colour name, the lookup shall show in words its hue, its lightness and vividness, how it differs from a named close colour, and its historical background: the period and place of the name, the dye, pigment or other material that gave the colour, and the occasions, objects or people it was used for, each as far as sources state it, with at least the origin of the name or the material, and at least one use; WHEN the user opens any colour name, the lookup shall show its reference colour as a hex value marked as a reference value with its source, or （無資料） when no usable source gives one, the hex value agreeing with the description; an unverified colour name may lack any of the texts, and no Pantone number is held → Acceptance #6
+
+REQ-7 — Existing words stay
+  WHEN the expanded dataset is built, every entry id held before the change shall still open the same word, every name, synonym and tag that found it before shall still find it, and no word of the word list that the dataset already holds shall gain a second entry → Acceptance #7
+
+## Design decision
+- One new subcategory, `light-colour/colour-name` (色名). Scheme words go to `light-colour/tone`; film and processes to `style/medium`; image faults and processing effects to `style/effects` or `light-colour/effects`; other camera words to `composition/lens`, whose label already reads 鏡頭、對焦與攝影效果. agent-decided: the existing places fit, and only colour names have none.
+- The groups of REQ-1 and REQ-2 are a field of the word list, used for counting. They are not stored in the dataset. agent-decided: no Acceptance line lists words by group.
+- Every new word has a record of kind `terms`. Hue, lightness and vividness, and the difference from a close colour are the `visual_traits` text, in that order; period, material and occasions of use are the `historical_background` text, which states the period and region of each custom and gives a cause only when a source does. A colour name without a historical material, such as a modern one, says where the name comes from. agent-decided: existing fields hold all four, so no new text fields.
+- `reference_colour` is a new field of `terms` records: null, or one record value whose `value` is `#RRGGBB` in capitals, with source and references. `show` prints it as 參考色碼 with （參考值） for colour names only. JSON gives it in `record` for every `terms` record, null when absent. user-decided to have it (2026-12-26); agent-decided form. Writing the value into the trait text was rejected, since the source and licence could not then be stated per value.
+- One value per colour. When usable sources differ, take the one of the colour's place of origin, else Wikidata; the difference is recorded in the research notes. agent-decided.
+- A source is usable when its origin and licence are stated. Values from JIS Z 8102 tables, NIPPON COLORS copies, and repositories without a licence or stated origin are not taken. user-decided (2026-12-26).
+- Hue, lightness and vividness are checked against the hex value by a separate checker for verified words; a contradiction sends the word back to research. For all words the build checks only the format.
+- A colour name counts as verified only when its traits and its background are both verified, because REQ-6 owes all four texts. Other priority words may lack a background; the acceptance test report lists them.
+- `schema_version` stays 3: the field is added and nothing is renamed or removed. agent-decided.
+- `search`, `styles` and `design` do not change. No listing command for colours or camera words. agent-decided: not asked for.
+- Before a word is added, it is matched against existing names, synonyms and tags in all languages; a match gains sourced names or a record and keeps its id. Known ones: `ek-006600` long exposure, `ek-006645` tilt-shift, `ek-000774` lens flare, `ek-006593` instant film. An object (a camera, `ek-001186`), a cloth or a pigment as material is a different sense from the look or the colour and does not count as the same word.
+- Camera types are described by the pictures they give, not by their mechanism. Shot-to-shot terms are out. A film stock or brand name is allowed as an unverified or verified word like any other.
+- Sources first, then own research. user-decided. Names: NAER 視覺藝術名詞, 設計學 and 新聞傳播學名詞, Getty AAT, Wikidata. English definitions: MovieLabs v1.1 (CC BY 4.0). Canon, Nikon and Wikipedia lists are for checking word by word only. Licences not yet opened (Wikidata) are confirmed before import.
+- Research and checking follow the earlier changes: two independent sources in two languages, origin language first, all Wikipedia editions count as one source, a separate checker, quotes found word for word, paraphrases for pages that forbid reprinting, no text from sites that ban AI use, retold foreign material traced to the original. user-decided.
+- A word with no source for its name is left out. Text of unverified words comes only from a source under a usable licence; AI knowledge is never imported. pinned by `PRINCIPLES.md`.
+- The floors are 400 new and 135 verified for the user's "about 450" and "about 150". There are no ceilings. agent-decided.
+- `SKILL.md` explains `reference_colour`: names and description come first in a prompt, and the hex value is an addition for models that accept one. README counts are updated.
+
+## Alternatives considered
+- A new main category for photography — would split lens and focus words that already have a place.
+- Separate fields for hue, lightness and vividness — four fields for what one short text says, and no Acceptance line searches by them.
+- Several reference colours per name — more to read, without saying which to use.
+- Pantone numbers — no evidence that they help, terms unread; the user agreed to leave them out.
+- Importing colour lists from Wikipedia or unlicensed repositories in bulk — share-alike terms or unknown origin.
+
+## Current state evidence
+- Forward: `plugin/ekotoba/cli.py` `_show` and `_record_text` — print names, background, traits and sources of a `terms` record; no colour value
+- Reverse: `plugin/skills/visual-vocabulary/SKILL.md` — tells agents how to search and read a record
+- Error: `plugin/ekotoba/cli.py` `_search` — 長焦 and 三角配色 have no entry; the search prints 找不到相符的詞 and exits 1
+- Data: `plugin/data/catalogue.json` has `composition/lens` (8 words) and `light-colour/tone` (28), and no place for colour names; `plugin/ekotoba/dataset.py` `_check_record` and `pipeline/records.py` `_term` define `terms` records
+- Boundary: `docs/loom/intent/2026-12-26-expand-camera-colour.md` "Out of scope" — stops before faces and make-up, storyboards, Pantone, the Taiwan wording table, prompt output and image tests
+
+## UI flows
+
+### Asking the agent in chat
+
+| case | what the user does | what they see |
+|---|---|---|
+| Success, a camera word | asks "長焦拍出來是什麼樣子" | what it looks like in the picture, background if known, 已查證 or 未查證, sources |
+| Success, a colour | asks "利休鼠是什麼顏色" | hue, lightness and vividness, difference from a close colour, period, material and occasions of use, the reference hex value with its source, the mark |
+| Success, by description | asks "帶一點綠的灰色有哪些名稱" | matching colour names, each with one line of description and the mark |
+| Success, unverified word | asks about one | names and any source description, marked 未查證; an explanation by the agent is marked as its own |
+| Success, no reference colour | asks about such a colour | the texts, and that no usable hex value was found; the agent does not supply one as if it were from the dataset |
+| Empty | asks for something not held | "資料集中找不到相符的詞" and the words tried; nothing is made up |
+| In progress | waits | a short statement that the dataset is being searched |
+| Error, dataset missing or damaged | asks anything | which file, and to rebuild, reinstall or update |
+
+### Looking up directly by command, also offline
+
+| case | what the user does | what they see |
+|---|---|---|
+| Success, search | `ekotoba search 朱紅` | the matching words, one per line, with id, names and mark; exit 0 |
+| Success, a colour | `ekotoba show <id>` | as for other words today: names, 歷史背景 (period, material, occasions of use), 視覺特徵 (hue, lightness and vividness, difference); in addition 參考色碼：#RRGGBB（參考值） with its source; then the sources with passages; exit 0 |
+| Success, no reference colour | `ekotoba show <id>` | 參考色碼：（無資料）; exit 0 |
+| Success, a camera or scheme word | `ekotoba show <id>` | as for other words today, without the line 參考色碼; exit 0 |
+| Success, JSON | adds `--json` | the same content with `reference_colour`, null when there is none; exit 0 |
+| Empty | searches a word not held | 找不到相符的詞, and the advice to try another word or to describe it to the agent; exit 1 |
+| In progress | waits | nothing; the answer comes in about a second |
+| Error, dataset missing or damaged | any command | which file is at fault, and to rebuild, reinstall or update; exit 2 |
+
+### Paths
+Every command stands alone: after any result or error the user is back at the prompt and nothing is stored. `search` gives the id that `show` takes. No step rewrites or deletes existing data of the user.
