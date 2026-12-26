@@ -1,5 +1,6 @@
 # Camera, photography and colour-scheme vocabulary — spec
-intent: 2026-12-26-expand-camera-colour@<sha7>
+intent: 2026-12-26-expand-camera-colour@e0cafb2
+confirmed-behavior: 2026-12-26 @e3f69be
 pre-build-review: not-required — only words are added, in existing categories, fields and commands; no output or record format changes
 
 Terms: a **camera word** names a lens, focus, exposure, filter, optical fault, film,
@@ -31,7 +32,10 @@ REQ-5 — Existing words stay
 - Every new word has a record of kind `terms`, also when no text is held, so that it is marked 未查證.
 - `schema_version`, record fields, JSON output and commands do not change. agent-decided: nothing in the Acceptance needs it.
 - Before a word is added, it is matched against existing names, synonyms and tags in all languages; a match gains sourced names or a record and keeps its id. Known ones: `ek-006600` long exposure, `ek-006645` tilt-shift, `ek-000774` lens flare, `ek-006593` instant film. A camera as an object (`ek-001186`) is a different sense from the look of its pictures and does not count as the same word.
-- Camera types are described by the pictures they give, not by their mechanism. A scheme word says how the colours relate and how that looks, with no fixed set of colours. Shot-to-shot terms are out. A film stock or brand name is allowed like any other word.
+- Camera types are described by the pictures they give, not by their mechanism. A scheme word says how the colours relate and how that looks, with no fixed set of colours. Shot-to-shot terms are out.
+- Visible effects come first. A few common film stocks and camera types with a clear picture quality, such as disposable cameras, are entries; camera body models are not; focal lengths and apertures appear in the text of an effect, not as entries. user-decided (2026-12-26): current models read gear names as a general look and do not follow the numbers (`research/camera-names-in-prompts.md`).
+- Effects that ordinary photography also has, such as diffusion, star filters, flare, double exposure, graduated filters and patterned glass, are in, named and described from photography sources. Words of the photography stage of cel animation, such as 透過光, パラ and 密着マルチ, wait for the animation round. user-decided (2026-12-26); findings in `research/cel-animation-photography.md`.
+- A Chinese, Japanese or English name is recorded only when a source uses it for that word. No name is translated by us or by an agent; without a suitable one the field stays empty. user-decided (2026-12-26).
 - Single colours, traditional combinations, regions, periods, cultural meaning and hex values belong to the next change, `2026-12-26-expand-colour-culture`. user-decided (2026-12-26).
 - Sources first, then own research. user-decided. Names: NAER 新聞傳播學名詞, 視覺藝術名詞 and 設計學, Getty AAT, Wikidata. English definitions: MovieLabs v1.1 (CC BY 4.0). Canon, Nikon and Wikipedia lists are for checking word by word only. The licence page of each source not yet in `inputs/sources.json` is opened and recorded before import.
 - Research and checking follow the earlier changes: two independent sources in two languages, origin language first, all Wikipedia editions count as one source, a separate checker, quotes found word for word, paraphrases for pages that forbid reprinting, no text from sites that ban AI use, retold foreign material traced to the original. user-decided.
