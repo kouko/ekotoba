@@ -894,9 +894,8 @@ one of `print-graphic`; they are not part of the 149.
 
 ### Composition and lighting terms
 
-30 terms, all researched. Each checked term needs a name in zh, ja and en besides the
-three trait texts. The two marked "no ... name" lack one that a page supports, so they
-have a record but are not checked terms; 28 are. The first ten are required by the
+30 terms, all researched; all but 蚌殼光 are checked terms. A checked term needs the three
+trait texts; a name that no page supports stays empty. The first ten are required by the
 specification; the others are chosen [K]. The words in the table are working names.
 
 | zh | en | Entry | Place | Watch |
@@ -930,7 +929,7 @@ specification; the others are chosen [K]. The words in the table are working nam
 | 柔光 | soft light | ek-006631 | keeps its place | |
 | 明調燈光 | high-key lighting | ek-006588 | keeps its place | not overexposure [N] |
 | 暗調燈光 | low-key lighting | ek-006602 | keeps its place | not underexposure [N] |
-| 機頂直閃 | direct on-camera flash | ek-009574 | `light-colour/source` | no ja name |
+| 機頂直閃 | direct on-camera flash | ek-009574 | `light-colour/source` | |
 
 ### Trial
 

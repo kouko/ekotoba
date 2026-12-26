@@ -40,4 +40,4 @@
 - The Gemini API image docs were only partly read and showed no lens advice in that part.
 - No controlled, multi-seed test of camera body or film stock names on any current model. A small paired-seed test of our own would settle it.
 
-I changed no project files. The only file I made is a copy of the OpenAI guide, `/private/tmp/claude-501/s/679686810313/scratchpad/oa/g.md`; the fetch tool also saved one paper PDF in its own results folder.
+I changed no project files. The only file I made is a temporary copy of the OpenAI guide; the fetch tool also saved one paper PDF in its own results folder.

@@ -37,6 +37,7 @@ def test_marketplace_offers_the_plugin_with_its_skill():
     assert plugin.resolve() == PLUGIN
     assert read_json(plugin / ".claude-plugin" / "plugin.json")["name"] == offered["name"] == "ekotoba"
     assert "\nname: visual-vocabulary\n" in header and "\ndescription: " in header
+    assert [field for field in ("lenses", "photography", "colour schemes") if field not in header] == []
 
 
 # Acceptance 2
