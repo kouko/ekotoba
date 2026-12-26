@@ -167,7 +167,8 @@ Environment (transcribed from the two testers' own notes): the CLI/data group ra
   tag has value+source in all three languages; (c) empty fields — all 11 new entries: `descriptions.ja/en`,
   `synonyms.ja/en`, record `historical_background`/`visual_traits`; (d) `search <en name>` for all 11;
   (e) rori — `check rori`, `show rori`, `search rori`.
-- What came back: placements match the guide's tables (training_bra→clothing/tops, loli/shota/mesugaki→
+- What came back: placements match the guide's Step-4 principle and tables — the tags no row names
+  took the nearest place under their recorded reasons (training_bra→clothing/tops, loli/shota/mesugaki→
   subject/gender-age, onee-loli/onee-shota/onii-shota/kodomo_doushi→subject/relationship, oppai_loli/
   shortstack→body/build, kono_lolicon_domome→symbols/speech-text). Names sourced (wangjue520 /
   boorutan / tagcomplete / amenorira; simplified forms keep 「由簡體轉換，原文：…」).
@@ -189,8 +190,9 @@ Environment (transcribed from the two testers' own notes): the CLI/data group ra
   `wrong=3747` (base 3746; the +1 is the new drop below). `minor texts returned: 18/18` — e.g.
   cat_boy 猫耳正太→ek-001947, 3boys 三个正太→ek-000469, child 幼女→ek-000596, pubic hair 生えかけ→
   ek-006684, randoseru naked_randoseru alias→ek-001546, flat chest/flat_chest titty_buds+tsurupeta
-  aliases→ek-006679. One nuance: dark-skinned female's 褐色ロリ returns to ek-000214 as a ja
-  *synonym* (its names/ja was already held by another source), still inside the entry.
+  aliases→ek-006679. Two nuances: dark-skinned female's 褐色ロリ returns to ek-000214 and pubic
+  hair's 生えかけ returns to ek-006684, each landing as a ja *synonym* because the entry's names/ja
+  was already held by another source (黒肌の女の子, 陰毛) — still inside the entry.
   New wrong drop: `key=loli synonyms/zh text='萝莉塔' in-entry=False` — the one synonym this change
   dropped (wrong, not minor).
 - Verdict: works
