@@ -1,0 +1,122 @@
+"""The character-design skill's files: what a character file can hold, and where each method comes from.
+
+Whether a conversation leads to a good character is a question of meaning, so
+fresh agents check that. Here the fields and the sources are really there.
+"""
+
+import re
+from pathlib import Path
+
+import pytest
+
+SKILL = Path(__file__).resolve().parent.parent / "plugin" / "skills" / "character-design"
+TEMPLATE = SKILL / "templates" / "character-file.md"
+MARKS = {"你決定的", "AI 補的", "還沒決定"}
+RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
+SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
+
+
+def sections(text):
+    """Return the text under each `## ` heading, by heading."""
+    return dict(re.findall(r"^## (.+)\n((?:(?!## ).*(?:\n|\Z))*)", text, re.MULTILINE))
+
+
+def tables(text):
+    """Return every table row of `text` as a dict of its column names and cells."""
+    rows, header = [], None
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            header = None
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if header is None:
+            header = cells
+        elif set(line) - set("|-: "):
+            rows.append(dict(zip(header, cells, strict=True)))
+    return rows
+
+
+def unsourced(text):
+    """Return the headings of the sections that give no source, or say that there is no section."""
+    return [heading for heading, body in sections(text).items() if not SOURCE.search(body)] if sections(text) else ["(no section)"]
+
+
+@pytest.fixture
+def template():
+    return TEMPLATE.read_text(encoding="utf-8")
+
+
+# Acceptance 1, 5, 6, 16, 18
+
+
+@pytest.mark.parametrize(("section", "fields"), [
+    ("基本資料", ["名字", "年齡", "性別", "年代與世界", "身分", "個性"]),
+    ("印象", ["印象"]),
+    ("辨識特徵", ["特徵 1"]),
+    ("身體", ["體型", "頭身比例", "剪影"]),
+    ("臉與頭髮", ["眼型", "平常的眉型", "髮型", "髮色", "瞳色", "膚色"]),
+    ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
+    ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
+    ("表情", ["混合表情"]),
+    ("配色", ["主色", "副色", "重點色"]),
+    ("服裝", ["上半身", "下半身", "連身", "鞋子"]),
+    ("可以改和不能改的", ["可以改", "不能改"]),
+])
+def test_template_has_the_fields(template, section, fields):
+    [body] = [body for heading, body in sections(template).items() if heading.removesuffix("（可省略）") == section]
+    labels = [row["項目"].removesuffix("（可省略）") for row in tables(body)]
+
+    assert [field for field in fields if field not in labels] == []
+
+
+@pytest.mark.parametrize(("section", "columns"), [
+    ("痣、傷疤與固定配件", {"位置", "左右", "數量", "目前狀態"}),
+    ("配色", {"比例"}),
+    ("服裝", {"軟硬", "厚薄", "貼身或寬鬆", "光澤"}),
+])
+def test_template_asks_for_the_details_of_an_item(template, section, columns):
+    for row in tables(sections(template)[section]):
+        assert columns <= row.keys(), row
+
+
+# Acceptance 2, 9
+
+
+def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
+    rows = tables(template)
+
+    assert rows
+    for row in rows:
+        assert row["誰決定的"] in MARKS, row
+        assert row["詞彙庫的詞：標籤（結果）"] == "—" or "未確認" in row["詞彙庫的詞：標籤（結果）"], row
+    assert [word for word in MARKS | RESULTS if word not in template] == []
+    assert re.findall(r"Provisional|Locked|暫定|定案|(?:ID|LOOK)-v", template) == []
+
+
+# Acceptance 7, 19
+
+
+def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
+    names = [*sections(template), *(row["項目"] for row in tables(template))]
+
+    assert [name for name in names if re.search("畫風|風格|心情|氣氛|鏡頭|光線|打光", name)] == []
+
+
+# Acceptance 12
+
+
+@pytest.mark.parametrize("name", [
+    "concept.md", "body.md", "face-and-hair.md", "costume.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
+])
+def test_every_section_of_a_method_file_has_a_source(name):
+    path = SKILL / "references" / name
+
+    assert path.is_file(), f"{name} does not exist"
+    assert unsourced(path.read_text(encoding="utf-8")) == [], f"sections of {name} without a source"
+
+
+def test_a_section_without_a_source_is_named():
+    text = "# T\n\n## Book\n360° p.154–155\n\n## Page\nhttps://example.org/a\n\n## Own\n[own suggestion]\n\n## Bare\n双木樹 says so\n\n### Part\nno page\n"
+
+    assert unsourced(text) == ["Bare"]
+    assert unsourced("no heading, 双木樹 p.48") == ["(no section)"]

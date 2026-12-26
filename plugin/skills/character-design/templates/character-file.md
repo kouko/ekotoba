@@ -1,0 +1,127 @@
+# 角色設定：{名字}
+
+<!--
+For the AI. Remove every comment from the finished file.
+- Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
+- Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
+- Write each value as something that can be seen in a picture; basics, such as a name, are plain facts.
+- 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
+- The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up.
+- Left and right are the character's own, not the viewer's.
+- Leave out the drawing style, and the mood, camera and light of one picture.
+-->
+
+## 基本資料
+
+| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 名字 | | 還沒決定 | — |
+| 年齡 | | 還沒決定 | （未確認） |
+| 性別 | | 還沒決定 | （未確認） |
+| 年代與世界 | | 還沒決定 | （未確認） |
+| 身分 | | 還沒決定 | （未確認） |
+| 個性 | | 還沒決定 | — |
+
+## 印象
+
+<!-- One row per impression, such as 冷淡, always with the features that show it. -->
+
+| 項目 | 印象 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|
+| 印象 | | | 還沒決定 | （未確認） |
+
+## 辨識特徵
+
+<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. -->
+
+| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 特徵 1 | | 還沒決定 | （未確認） |
+| 特徵 2（可省略） | | 還沒決定 | （未確認） |
+
+## 身體
+
+| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 體型 | | 還沒決定 | （未確認） |
+| 頭身比例 | | 還沒決定 | （未確認） |
+| 剪影 | | 還沒決定 | （未確認） |
+
+## 臉與頭髮
+
+<!-- Brows: only their usual shape; a feeling goes under 表情. Colours: hue plus light, dark or muted, such as 偏灰的淺棕色. -->
+
+| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 眼型 | | 還沒決定 | （未確認） |
+| 平常的眉型 | | 還沒決定 | （未確認） |
+| 髮型 | | 還沒決定 | （未確認） |
+| 髮色 | | 還沒決定 | （未確認） |
+| 瞳色 | | 還沒決定 | （未確認） |
+| 膚色 | | 還沒決定 | （未確認） |
+| 妝容（可省略） | | 還沒決定 | （未確認） |
+
+## 痣、傷疤與固定配件
+
+<!-- One row for each. If there is none, keep the row, write 沒有 under 看得見的特徵 and — in the four columns after it. State: such as 癒合多年，比膚色略淺. -->
+
+| 項目 | 看得見的特徵 | 位置 | 左右 | 數量 | 目前狀態 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|---|---|---|
+| 痣 | | | | | | 還沒決定 | （未確認） |
+| 傷疤 | | | | | | 還沒決定 | （未確認） |
+| 固定配件 | | | | | | 還沒決定 | （未確認） |
+
+## 平常的習慣
+
+| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 站姿 | | 還沒決定 | （未確認） |
+| 視線 | | 還沒決定 | （未確認） |
+| 表情 | | 還沒決定 | （未確認） |
+| 手的習慣動作 | | 還沒決定 | （未確認） |
+
+## 表情（可省略）
+
+<!-- Expressions typical of the character. In a mixed one, write in each part of the face which emotion it shows, such as 眉尾上揚（生氣）. -->
+
+| 項目 | 情緒 | 眉毛 | 眼睛 | 嘴巴 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|---|---|
+| 單一表情（可省略） | | | | | 還沒決定 | （未確認） |
+| 混合表情（可省略） | | | | | 還沒決定 | （未確認） |
+
+## 配色
+
+| 項目 | 顏色和用在哪裡 | 比例 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|
+| 主色 | | | 還沒決定 | （未確認） |
+| 副色 | | | 還沒決定 | （未確認） |
+| 重點色 | | | 還沒決定 | （未確認） |
+
+## 服裝
+
+<!-- One `###` heading and table per outfit, each with its own name. A one-piece garment replaces the rows 上半身 and 下半身; otherwise delete the row 連身. -->
+
+### {這套服裝的名稱}
+
+| 項目 | 看得見的特徵 | 軟硬 | 厚薄 | 貼身或寬鬆 | 光澤 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|---|---|---|
+| 上半身 | | | | | | 還沒決定 | （未確認） |
+| 下半身 | | | | | | 還沒決定 | （未確認） |
+| 連身 | | | | | | 還沒決定 | （未確認） |
+| 外套（可省略） | | | | | | 還沒決定 | （未確認） |
+| 鞋子 | | | | | | 還沒決定 | （未確認） |
+| 配件（可省略） | | | | | | 還沒決定 | （未確認） |
+| 平常的穿法（可省略） | | — | — | — | — | 還沒決定 | （未確認） |
+
+## 可以改和不能改的（可省略）
+
+| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 可以改 | | 還沒決定 | — |
+| 不能改 | | 還沒決定 | — |
+
+## 參考圖（可省略）
+
+<!-- Only a picture that the user approved. This file stays the master. -->
+
+- 圖片位置：
