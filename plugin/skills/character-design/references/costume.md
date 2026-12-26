@@ -6,7 +6,7 @@ Turn who the character is into garments that can be seen, item by item. Colours 
 
 Clothes tell the viewer who someone is and what part they play (https://cinapse.co/how-costume-design-shapes-the-way-we-see-characters-in-film/).
 
-Take the job, era, place and habits already known, and give each important one a visible garment or detail. Example: "often works outdoors" becomes a knee-length coat with large flap pockets and worn boots. `[own suggestion]`
+Take the job, era, place and habits already known, and give each important one a visible garment or detail. Ask what this person's days need from the garment and what they have done to it. Example, for one person only: a piano tuner's waistcoat has one deep pocket, pulled long by the tuning lever. `[own suggestion]`
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
 
@@ -27,8 +27,6 @@ For each main garment, describe the material in four points:
 | Fit | close-fitting / loose | loose at the waist, sleeves cover the wrists |
 | Shine | matt / shiny | matt, no highlights |
 
-Example: "thick, stiff, matt wool coat, straight and loose, down to the knee".
-
 ## How the clothes are worn
 
 Optional, for the usual way this character dresses. `[own suggestion]`
@@ -43,27 +41,24 @@ The same shirt says different things when it is buttoned to the neck or worn ope
 
 ## Base garment and modifier
 
-A plain garment plus one changed detail shifts the impression (双木樹 p.145, 149, 159). These are tendencies, not rules: write the visible detail beside the impression.
+A plain garment plus one changed detail shifts the impression (双木樹 p.145, 149, 159). These are tendencies, not rules: write the visible detail in the garment's row.
 
 | Base | Visible detail | Tends to look | Source |
 |---|---|---|---|
 | Shirt | round collar | cute | 双木樹 p.138 |
 | Shirt | sharp collar | cool | 双木樹 p.138 |
-| Coat | draped over the shoulders | commanding | `[own suggestion]` |
-| Uniform | loosened tie | relaxed, rebellious | `[own suggestion]` |
 
 Footwear also helps to show use and personality (双木樹 p.158–159).
 
 ## Motifs in the clothes
 
-When the character has a motif, decide which part of the outfit carries it (双木樹 p.56–57). The motif goes under 圖案主題; a garment that carries it is described in its own row of the outfit. `[own suggestion]`
+When the character has a motif, decide which part of the outfit carries it (双木樹 p.56–57). The motif goes under 圖案主題; a garment that carries it is described only in its own row of the outfit. `[own suggestion]`
 
 | Part of the outfit | What it takes from the motif | Why there |
 |---|---|---|
-| top hat | the rim of a teacup and saucer | puts the tea motif in the head outline |
-| coat hem | the wavy rim of porcelain | repeats the cup edge lower down |
+| belt buckle | a short rod with sliding beads | the hands can count on it |
 
-The two rows are examples. `[own suggestion]`
+The row only shows the form, for an abacus motif. `[own suggestion]`
 
 Two ways to place motif details:
 
@@ -101,7 +96,7 @@ The order of work follows 双木樹 p.137:
 
 In the character file: `[own suggestion]`
 
-- Give the new outfit its own name and add it beside the earlier outfits. Do not overwrite or edit those.
+- Give the new outfit its own name. Show it first; "Change a saved character" in `../SKILL.md` says when to write it. Add it beside the earlier outfits, and do not overwrite or edit those.
 - Leave build, face, hair, eye and skin colour, marks of the body and fixed accessories as they are.
 - If the outfit needs another hairstyle or a fixed accessory taken off, ask the user first, unless they already said so. Write the difference under this outfit only.
 

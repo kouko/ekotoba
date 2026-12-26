@@ -68,18 +68,19 @@ When every part has been covered, finish with "Make the settings" from step 2.
    - An expression that mixes emotions names them, and which part of the face shows each. An
      intended mix is not a mistake. An expression that the user asks for goes under 表情, not in
      place of the usual one.
-   - Nothing contradicts anything else, no value is an open choice, "A or B", and every row that
-     needs a lookup has a result.
-   - The character is distinct: if the description would also fit others of the same kind, add a
-     visible feature that sets this one apart, marked AI 補的.
+   - No value is an open choice, "A or B", and every row that needs a lookup has a result.
+   - Nothing contradicts anything else. Imagine the usual stance, gaze, expression and hand habit
+     all at once, in each outfit with what is carried. Each hand does one thing at a time, or the
+     row says when. No garment hides what must be seen, or its row says which is on top.
+   - The character is distinct without the clothes: if the rest would also fit others of the same
+     kind, add a visible feature that sets this one apart in every outfit, marked AI 補的.
 
 **Who decided.** What the user said is 你決定的 and keeps its meaning; what you add or infer is AI 補的.
 
-- Details that you add to something the user decided get a row of their own below it: 「髮型：短髮」
-  stays 你決定的, and 「髮型的細節：髮尾外翹」 is AI 補的. If the user decides one part of your row, split it in
-  the same way.
+- Details that you add to something the user decided get a row of their own below it: 「髮型」 stays
+  你決定的, and 「髮型的細節」 is AI 補的. If the user decides one part of your row, split it in the same way.
 - A mark, scar, accessory or garment keeps one row. Its mark is that of the thing itself, and
-  the cells say which points are yours: 「長外套，立領（AI 補的）」.
+  the cells say which points are yours: 「長外套，{領型}（AI 補的）」.
 - Under 印象 the mark is for the impression only; each of its features also stands in its own
   section, with its own mark there. A feature has the same words and mark wherever it is
   repeated; if it would join items with different marks, make two rows.
@@ -165,8 +166,8 @@ A new character is shown first; nothing is written unless the user agrees.
 ## Change a saved character
 
 Read the file. If the user has not said what to change, ask only that. Write the change to the
-file at once, and show each changed item with its old and new value. For 「試試看」 or 「先不要改檔案」 show
-only the changed rows, and leave the file until the user agrees.
+file at once, unless it is another outfit, and show each changed item with its old and new value.
+For 「試試看」 or 「先不要改檔案」 show only the changed rows, and leave the file until the user agrees.
 
 - Change what was asked and what it directly contradicts, such as the same hair colour under
   辨識特徵. The request also wins over 不能改: update that row too. All else stays word for word.
@@ -175,9 +176,11 @@ only the changed rows, and leave the file until the user agrees.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定 wherever it
   stands, and ask in the same reply what should happen to it.
-- For the changed rows, set who decided them, look them up again, and repeat the checks above.
-- Another outfit gets its own name and its own table beside the earlier ones. The earlier
-  outfits and the character's own settings stay as they are.
+- For changed rows and for another outfit, set who decided each row, look it up, and repeat the
+  checks above together with the rows that stay.
+- Another outfit is shown first, whole, with its own name and table. Invite changes and ask whether
+  to add it to the file. Write it only after the user agrees, or at once if they already said to
+  put it straight in the file. The earlier outfits and the character's own settings stay as they are.
 - If a visible feature changes and there is a reference picture or a saved sheet, say that it
   may no longer match and offer to make a new one.
 

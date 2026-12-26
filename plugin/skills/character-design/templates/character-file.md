@@ -4,7 +4,7 @@
 For the AI. Remove every comment from the finished file.
 - Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
-- Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a colour or a shape in the outline, stands under that outfit.
+- Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline, stands under that outfit, also when the user named it. If it is always worn or carried, it is a 固定配件.
 - Write each value as something that can be seen in a picture; basics, such as a name, are plain facts.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up or the row is 還沒決定.
@@ -37,7 +37,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 辨識特徵
 
-<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it. -->
+<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it in every outfit. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -55,7 +55,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 臉與頭髮
 
-<!-- Brows: only their usual shape; a feeling goes under 表情. Colours: hue plus light, dark or muted, such as 偏灰的淺棕色. -->
+<!-- Brows: only their usual shape; a feeling goes under 表情. Colours: hue plus light, dark or muted. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -69,7 +69,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 痣、傷疤與固定配件
 
-<!-- One row for each. If there is none, keep the row, write 沒有 under 看得見的特徵 and — in the four columns after it. State: such as 癒合多年，比膚色略淺. -->
+<!-- One row for each. If there is none, keep the row, write 沒有 under 看得見的特徵 and — in the four columns after it. State: its age and how it differs now from what is around it. -->
 
 | 項目 | 看得見的特徵 | 位置 | 左右 | 數量 | 目前狀態 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|---|---|---|---|
@@ -89,7 +89,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 表情（可省略）
 
-<!-- Expressions typical of the character or asked for by the user; the usual one stands under 平常的習慣. 眼睛 also holds pupils, highlights and a blush. In a mixed one, write in each part of the face which emotion it shows, such as 眉尾上揚（生氣）. -->
+<!-- Expressions typical of the character or asked for by the user; the usual one stands under 平常的習慣. 眼睛 also holds pupils, highlights and a blush. In a mixed one, write in each part of the face which emotion it shows, as 看得見的樣子（情緒）. -->
 
 | 項目 | 情緒 | 眉毛 | 眼睛 | 嘴巴 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|---|---|---|

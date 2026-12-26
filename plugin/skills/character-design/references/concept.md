@@ -23,7 +23,7 @@ An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products
 
 | Way | How | Source |
 |---|---|---|
-| Role plus something unrelated | Put a role or species beside an element from another field, such as police officer and cake | 双木樹 p.47 |
+| Role plus something unrelated | Put a role or species beside an element from another field | 双木樹 p.47 |
 | Known story plus a twist | Start from a fairy tale, myth or familiar type, then add a personal trait of its own | 双木樹 p.46–47 |
 | Either-or question | When a short idea leaves a visible point open, ask one question with two concrete answers, such as "worn work clothes or spotless ones?" | `[own suggestion]` |
 
@@ -36,30 +36,27 @@ The sources differ on how many themes one character can carry:
 
 Two fit both. If the user wants a third, accept it and say that it is harder to unify. `[own suggestion]`
 
-Work from theme to associations, to motifs, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The entries below are examples. `[own suggestion]`
+Work from theme to associations, to motifs, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The row below only shows the form; fill it from this character's theme. `[own suggestion]`
 
 | Theme | Shapes and parts | Objects and actions | Impression | Colours |
 |---|---|---|---|---|
-| Black tea | Cup rim, saucer, curved handle | Pouring, holding a cup | Calm, refined | Amber, cream, navy |
-| Butterfly | Paired wings, thin antennae | Perching, fluttering | Delicate, elusive | Sky blue, black |
+| Abacus | Beads in rows, thin rods, divided frame | Sliding, flicking, counting | Exact, quick | Dark wood, black |
 
 Then:
 
 1. Let one theme lead and the others support it, at about 70:20:10 for three themes: 双木樹 p.45.
-2. Pick a few parts and give each a place on the character, for example "amber buttons shaped like small cups" instead of "tea-like". `[own suggestion]`
+2. Pick a few parts and give each a place on the character, for example "a hairpin made of a rod with five sliding beads" instead of "abacus-like". `[own suggestion]`
 3. If the result is crowded, group similar parts, merge them, remove what adds nothing, and keep the most important. `[own suggestion]`
 
 ## From impression to visible feature
 
-Put every impression into visible terms: 双木樹 p.101. Write the visible features beside every impression. The links below are examples and tendencies, not rules. `[own suggestion]`
+Put every impression into visible terms: 双木樹 p.101. An impression with nothing beside it is unfinished. Derive its features from this person: `[own suggestion]`
 
-| Impression | Features that can show it |
-|---|---|
-| Cold | Narrow eyes, level brows, closed lips, collar fastened to the top |
-| Reliable | Broad shoulders, upright back, sturdy shoes, sleeves ready for work |
-| Absent-minded | Drooping eyes, a loose strand of hair, one button in the wrong hole |
+1. Ask what in their work, day, past or theme makes them seem so.
+2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace.
+3. If the same features would come to mind for anyone with this impression, go back to 1.
 
-An impression with nothing beside it is unfinished. Choose features that suit this character rather than copying a row.
+Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
 
 ## When the user does not know
 
@@ -73,26 +70,17 @@ Offer several directions, usually three `[own suggestion]`. For each one, say (�
 
 A change of colour or hairstyle alone is not another direction: 双木樹 p.106.
 
-Example for "a cold detective, about 30, modern" `[own suggestion]`:
-
-| Direction | What changes | Impression |
-|---|---|---|
-| A | Tall and thin, smooth chin-length hair, long buttoned coat | Precise and distant |
-| B | Compact and broad, cropped hair, worn short jacket | Blunt and tired |
-| C | Slight, long fringe over one eye, oversized knitwear | Quiet and hard to read |
+Start each direction from a different reason why this person is as the user says, and let the changed features follow from that reason. `[own suggestion]`
 
 The user may choose one, mix them, or leave the choice to you. Settle a mix into one look before you write it down.
 
 ## Is the character distinct?
 
-Ask yourself: would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one. `[own suggestion]`
-
-- Too general: "a detective in a long coat with short black hair".
-- Distinct: the same, with "a white streak above the left temple, and a coat whose second button was replaced by a brass one".
+Ask yourself: would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived in the same way as the features of an impression. `[own suggestion]`
 
 As a second test, leave out the clothes. Hair, face, colours and outline should still tell the character apart: 双木樹 p.138.
 
-Tie the added feature to the role, past or theme where possible. One or two strong features are easier to remember than many small ones. `[own suggestion]`
+One or two strong features are easier to remember than many small ones. `[own suggestion]`
 
 ## Several characters together
 
