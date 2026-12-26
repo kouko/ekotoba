@@ -73,6 +73,14 @@
       "retrieved": "2026-12-25",
       "derived_from": []
     },
+    "movielabs": {
+      "name": "MovieLabs Creative Vocabulary",
+      "url": "https://cv-mc.movielabs.com/",
+      "licence": "CC BY 4.0",
+      "version": "1.1",
+      "retrieved": "2026-12-26",
+      "derived_from": []
+    },
     "naer-terms": {
       "name": "國家教育研究院 樂詞網",
       "url": "https://terms.naer.edu.tw/",
@@ -121,7 +129,7 @@
     "names.ja": ["wikidata", "boorutan", "tagdb-updater", "getty-aat", "jta-glossary", "web-page"],
     "names.en": [
       "comfyui-stylebook", "wikidata", "tagcomplete", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
-      "wangjue520", "web-page", "ekotoba"
+      "wangjue520", "movielabs", "web-page", "ekotoba"
     ],
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia", "getty-aat"],
     "descriptions.ja": ["wikipedia"],

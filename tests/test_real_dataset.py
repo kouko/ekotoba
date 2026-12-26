@@ -7,7 +7,9 @@ fixtures/before-expansion.json holds the dataset before styles, composition and
 lighting were added (commit c122cdf): for each id the hash of its tag and of
 every spelling that found it. fixtures/before-design.json holds the same for the
 dataset before design words were added and authors became creators (commit
-b40ad18). Never make either again from a later dataset.
+b40ad18), and fixtures/before-camera.json before camera, photography and
+colour-scheme words were added (commit 8e82ee1). Never make any of them again
+from a later dataset.
 """
 
 import hashlib
@@ -41,6 +43,13 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
 ]
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
 BEFORE_DESIGN = BEFORE.with_name("before-design.json")
+BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
+CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
+CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
+CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
+NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
+    "camcorder": "ek-005078", "square": "ek-005240", "ガラス越し": "ek-002509", "鋸齒狀": "ek-010527",
+}
 SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}}  # search forms of REFUTED names
 MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
     "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
@@ -459,10 +468,18 @@ def test_picture_only_style_is_in_no_design_list(lookup):
         assert impressionism not in [row["id"] for row in lookup("design", place, "--all")[1]["results"]], place
 
 
-def test_unverified_design_word_without_chinese_name_is_found_in_english(lookup):
-    [word] = [row for row in lookup("search", "Atomic Age design", "--all")[1]["results"] if row["id"] == "ek-009652"]
+@pytest.mark.parametrize(("name", "key", "missing"), [
+    ("Atomic Age design", "design:atomic_age_design", "zh"),
+    ("freelensing", "camera:freelensing", "zh"),
+    ("ペンタード配色", "scheme:pentad", "en"),
+])
+def test_unverified_word_without_a_name_is_found_by_another(lookup, capsys, tmp_path, name, key, missing):
+    [word] = [row for row in lookup("search", name, "--all")[1]["results"] if row["id"] == selected_ids().get(key)]
 
-    assert (word["names"]["zh"], word["has_record"], word["verified_by"]) == (None, True, None)
+    assert (word["names"][missing], word["has_record"], word["verified_by"]) == (None, True, None)
+    assert main(["show", word["id"]], local_wiki=tmp_path / "absent.jsonl") == 0
+    shown = capsys.readouterr().out
+    assert "（無資料）" in shown and "未查證" in shown
 
 
 # Acceptance 11 of the design change
@@ -491,3 +508,101 @@ def test_old_domain_name_is_unknown(lookup):
 
     assert (code, report["error"]) == (2, "unknown_domain")
     assert report["domains"] == ["visual-basics", "visual-creators"]
+
+
+# Acceptance 1, 2, 3 and 5 of the camera change
+
+
+def selected_ids():
+    return {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+
+
+def camera_words(dataset):
+    """Return [(row of the word list, its entry or None)]."""
+    ids = selected_ids()
+    rows = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
+    return [(row, dataset.entries.get(row.get("id") or ids.get(row["key"]))) for row in rows]
+
+
+@pytest.mark.parametrize(("name", "key"), [
+    ("長焦", "camera:telephoto_lens"),
+    ("望遠レンズ", "camera:telephoto_lens"),
+    ("telephoto lens", "camera:telephoto_lens"),
+    ("長曝光", "long_exposure"),
+    ("分裂補色", "scheme:split_complementary"),
+    ("スプリット・コンプリメンタリー配色", "scheme:split_complementary"),
+    ("split-complementary", "scheme:split_complementary"),
+    ("三角配色", "scheme:triadic"),
+    ("青橙色調", "scheme:teal_and_orange"),
+])
+def test_camera_or_scheme_word_is_found_by_name(lookup, name, key):
+    results = lookup("search", name)[1]["results"]
+
+    assert [result["id"] for result in results[:1]] == [selected_ids().get(key)]
+
+
+def test_each_camera_group_holds_words(dataset):
+    def empty(words):
+        return CAMERA_GROUPS - {row["group"] for row, entry in words if entry}
+
+    words = camera_words(dataset)
+    assert empty(words) == set()
+    assert empty([(row, entry) for row, entry in words if row["group"] != "filters"]) == {"filters"}
+
+
+@pytest.mark.parametrize("name", ["胭脂色", "鴇色", "襲の色目", "vermilion"])
+def test_colour_names_wait_for_their_own_change(lookup, name):
+    results = lookup("search", name, "--all")[1]["results"]
+
+    assert [row["id"] for row in results if row["matched_field"].split(".")[0] in ("names", "synonyms")] == []
+
+
+def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
+    ids = selected_ids()
+
+    def unsettled(rows):
+        return [
+            row["row"] for row in rows
+            if not (row["outcome"] == "added" and ids.get(row["key_or_id"]) in dataset.entries)
+            and not (row["outcome"] == "held" and row["key_or_id"] in dataset.entries)
+            and not (row["outcome"] == "left-out" and row["reason"].strip())
+        ]
+
+    rows = read_rows(CAMERA_RESEARCH / "list-review.jsonl")
+    assert {row["list"] for row in rows} == CHOSEN_LISTS
+    assert unsettled(rows) == []
+    assert unsettled([*rows, {**rows[0], "row": "no outcome", "outcome": ""}]) == ["no outcome"]
+
+
+def test_every_name_of_the_word_list_is_held(dataset):
+    missing = {}
+    for row, entry in camera_words(dataset):
+        names = [*row["names"].values(), *sum(row["synonyms"].values(), [])]
+        held = {normalise(text) for text in texts(entry, "names", "synonyms")} if entry else set()
+        if entry is None or {normalise(name["value"]) for name in names} - held:
+            missing[row.get("key") or row["id"]] = [name["value"] for name in names if normalise(name["value"]) not in held]
+
+    assert missing == {}
+
+
+def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
+    before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
+
+    assert len(before) == 10984 and len(dataset.entries) > len(before)
+    assert lost(before, dataset) == {}
+
+
+def test_held_word_is_not_added_twice(dataset):
+    before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8")).keys()
+    owners = {}
+    for entry_id in sorted(before & dataset.domain_entries["visual-basics"]):
+        for name in filter(None, dataset.entries[entry_id]["names"].values()):
+            owners.setdefault(normalise(name["value"]), entry_id)
+    added = [entry for row, entry in camera_words(dataset) if "key" in row and entry]
+    shared = {
+        normalise(name["value"]): owners[normalise(name["value"])]
+        for entry in added for name in filter(None, entry["names"].values()) if normalise(name["value"]) in owners
+    }
+
+    assert added and not {entry["id"] for entry in added} & before
+    assert shared == NAMES_WITH_TWO_SENSES

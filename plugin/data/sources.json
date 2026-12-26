@@ -62,6 +62,14 @@
     "retrieved": "2026-12-25",
     "url": "https://www.mlit.go.jp/kankocho/content/001998733.xlsm"
   },
+  "movielabs": {
+    "derived_from": [],
+    "licence": "CC BY 4.0",
+    "name": "MovieLabs Creative Vocabulary",
+    "retrieved": "2026-12-26",
+    "url": "https://cv-mc.movielabs.com/",
+    "version": "1.1"
+  },
   "naer-terms": {
     "derived_from": [],
     "licence": "樂詞網學術名詞開放授權：免費使用，須註明出處",
