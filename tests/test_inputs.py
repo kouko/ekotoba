@@ -227,6 +227,8 @@ def test_guide_has_no_exclude_step():
 
     assert "exclude" not in guide
     assert set(re.findall(r"`(\w+)`", order)) == {"reject", "review", "select"}
+    table = guide.split("## Output")[1].split("## Order of the decision")[0]
+    assert set(re.findall(r"^\| `(\w+)` \|", table, re.MULTILINE)) == set(re.findall(r"`(\w+)`", order))
 
 
 def test_no_doc_states_the_exclusion():

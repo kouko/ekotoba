@@ -32,7 +32,6 @@ Write one JSON object per candidate and line, with only these fields besides
 |---|---|
 | `select` | `category`, `subcategory`, `derived_from`; optionally `secondary_categories`, `exception_reason`, `reason` |
 | `reject` | `reason` |
-| `hold` | `reason`: what is unclear, in a few words |
 | `review` | `reason` |
 
 ```json
