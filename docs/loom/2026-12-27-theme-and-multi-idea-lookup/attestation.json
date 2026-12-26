@@ -1,0 +1,175 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-theme-and-multi-idea-lookup",
+  "content_digest": "a5d92c19ec9b91f0b6478efc9d8e01ff92c04799",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "114b99e13d7a1fe2f6ac5c1ec1a03d6443d70b68",
+        "ran_at": "2026-12-26T18:01:42.478930+00:00",
+        "content_digest": "a5d92c19ec9b91f0b6478efc9d8e01ff92c04799"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest -p tests.conftest docs/loom/2026-12-27-theme-and-multi-idea-lookup/evidence/probes/test_find_full_width_bar.py",
+      "artifact": "docs/loom/2026-12-27-theme-and-multi-idea-lookup/evidence/probes/test_find_full_width_bar.py",
+      "result": "pass",
+      "command_digest": "b5fdf276b17c1ec7ca93fca476276de6f5ac03b20966bbe1c7592e5dbb82a743"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "413af5d531321cc20cc632c7152129790435697b",
+      "review_target_sha": "5b4c88ee6e161f16fd275334ec8c321221aabcdd",
+      "dimension_scores": {
+        "security": "PASS — read-only lookup of local data; line breaks in an idea are collapsed, so input cannot forge a result line; no shell, network or deserialization surface was added",
+        "architecture": "PASS — find reuses the ranking, matching and result builders of search; the prepared texts are passed in, and rendering stays separate from the report",
+        "correctness": "PASS — for seven sample queries, find gave the same totals, creator totals and first five results as search; merged, repeated, empty, full-width-bar and hyphen-led phrasings also behaved as documented",
+        "naming": "PASS",
+        "tests": "PASS — tests/test_cli_search.py and tests/test_plugin.py: 112 passed, none skipped; tests go through main or the script with literal expectations, and the full-width bar case was committed failing before its fix",
+        "refactoring": "PASS — _order and _category_names each replace logic that now has two real callers",
+        "cross-task-coherence": "PASS — the command, SKILL.md, README and usage text agree on separator, limit and wording; the spec differs in one nit",
+        "external-surface-grounding": "N/A — the change calls only the standard library and the repository's own modules",
+        "principles-conformance": "PASS — only stored tags are printed, absence is stated, verification marks are kept, and lookup stays offline",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS — substring matching is the owner's confirmed choice, and SKILL.md states its effect",
+        "deletion-first": "PASS — one command with no new flag, config or forwarding-only function; the delivered behaviour beyond the spec text is small and recorded as a nit"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "anchor": "docs/loom/2026-12-27-theme-and-multi-idea-lookup/spec.md:46",
+          "text": "nitpick (non-blocking): the spec lists only query, total and candidates for each find result, and line 43 names only `|` as separator. The command also returns creator_total, prints a line about matching creators, and splits at the full-width bar.",
+          "fix": "Add creator_total and the matching-creators line to the find design decision at line 46, and name the full-width bar beside `|` at line 43."
+        }
+      ]
+    },
+    {
+      "reviewer": "reviewer-skill",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "413af5d531321cc20cc632c7152129790435697b",
+      "review_target_sha": "5b4c88ee6e161f16fd275334ec8c321221aabcdd",
+      "dimension_scores": {
+        "omission": "PASS — three nits; each gap leaves the answer true or conservative, and none leads to an unconfirmed tag",
+        "ambiguity": "PASS — one nit on the general exit-code sentence, which find now makes too broad",
+        "inconsistency": "PASS — no polarity clause of the base is dropped or reversed; narrowing 'a description' to 'one description' matches the new paragraph for theme, variant and multi-idea answers",
+        "incorrect-fact": "PASS — ran find on the documented cases; the pubic_hair example, five-candidate limit, category names, absent-word text and exit codes match, and the word counts I recounted in the report (28, 24, 31, 13) match the transcribed answers",
+        "missing-population": "PASS — the timing, tag and word counts in the report and evidence state what they cover",
+        "user-judgment-leak": "PASS — the instructions ask the user no technical question, and the report asks only an outcome preference about future vocabulary",
+        "deletion-first": "PASS — each new paragraph maps to an Acceptance line or an observed failure (inside-word matches, cut-off output); no exclusion list, filter or extra mechanism was added"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/visual-lexicon/SKILL.md:108-110",
+          "text": "suggestion (non-blocking): The variants section says to mark a variant without a word as absent, but does not carry over the partial-match rule. Tester A marked 露天咖啡座 absent without naming the held word 戶外 `outdoors`; the absence statement is still true.",
+          "fix": "After 'marked 「詞彙庫沒有這個詞」', add: 'If a word covers part of such a variant, name that word and the part without one, as in step 3 of several ideas.'"
+        },
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/visual-lexicon/SKILL.md:106-111",
+          "text": "suggestion (non-blocking): Period lookups mostly return whole-picture styles such as `1950s_(style)`, and nothing tells the reader to say so. The tag is real and its category 畫風與質感／年代風格 is printed by find, but the user may expect it to change only the cafe.",
+          "fix": "Add one sentence: 'A period word under 畫風與質感 changes how the whole picture is drawn, not only the theme; say so.'"
+        },
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/visual-lexicon/SKILL.md:176-178",
+          "text": "suggestion (non-blocking): The paragraph asks for the mark 'in the output of `find`' but does not explain that 已查證／未查證 and 已確認／未確認 cover different things. A file-only reader has no such output, and steps 4 and 6 do not say which pair to use; following step 4 alone gives a true but different mark.",
+          "fix": "Add here: 'If both pairs occur, say that 已查證 is about the researched text and 已確認 about the entry.' Add to step 6: 'For an entry with a record, give 已查證 or 未查證 from its record; for any other, 已確認 or 未確認.'"
+        },
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "plugin/skills/visual-lexicon/SKILL.md:32",
+          "text": "suggestion (non-blocking): 'Exit code 1 means that nothing was found' is too broad for `find`, which exits 1 when only one of several ideas has no word. `check` states its own exception and `find` does not. The printed per-idea results still lead the reader to the right answer.",
+          "fix": "Add to the 'Several ideas at once' paragraph: 'Exit code 1 means only that some idea has no word; read the result of each idea.'"
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "58948fa05addf4de7864e002242fbb26deeca8a8",
+  "tested_commit": "114b99e",
+  "reviewed_commit": "5b4c88ee6e161f16fd275334ec8c321221aabcdd",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "works"
+    },
+    {
+      "acceptance": 13,
+      "status": "works"
+    },
+    {
+      "acceptance": 14,
+      "status": "works"
+    },
+    {
+      "acceptance": 15,
+      "status": "works"
+    }
+  ]
+}
