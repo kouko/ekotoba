@@ -1,0 +1,159 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-character-design-skill",
+  "content_digest": "b0708ff8e64e8bd8c721239427a0147ee00d8899",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
+        "ran_at": "2026-12-26T20:34:16.628362+00:00",
+        "content_digest": "b0708ff8e64e8bd8c721239427a0147ee00d8899"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "The adversary found three important and four minor gaps in the skill's instructions (who decides, consent for the sheet, a missing name, taken file names). They are text an AI follows, not program behaviour, so no executable case was kept. All were fixed in e81be26."
+    }
+  ],
+  "verdicts": [
+    {
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
+      "review_target_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
+      "findings": [],
+      "reviewer": "reviewer-skill",
+      "lens": "skill",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      }
+    },
+    {
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
+      "review_target_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
+      "findings": [],
+      "reviewer": "reviewer-code",
+      "lens": "code",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      }
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "30fd5440e4247f0d830d170e6240c374017ba537",
+  "tested_commit": "13b0fcb",
+  "reviewed_commit": "5c1f80f5358be341c7b2fabb5ba2cb8a12134aef",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "works"
+    },
+    {
+      "acceptance": 13,
+      "status": "works"
+    },
+    {
+      "acceptance": 14,
+      "status": "works"
+    },
+    {
+      "acceptance": 15,
+      "status": "works"
+    },
+    {
+      "acceptance": 16,
+      "status": "works"
+    },
+    {
+      "acceptance": 17,
+      "status": "works"
+    },
+    {
+      "acceptance": 18,
+      "status": "works"
+    },
+    {
+      "acceptance": 19,
+      "status": "works"
+    },
+    {
+      "acceptance": 20,
+      "status": "partly"
+    },
+    {
+      "acceptance": 21,
+      "status": "works"
+    }
+  ]
+}
