@@ -900,6 +900,18 @@ def test_verified_camera_word_without_background_is_listed(built):
     assert without == priority_outcomes("no background", CAMERA_RESEARCH)
 
 
+def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(built):
+    entries = load(built[1]).entries
+    explained = {row["key"] for row in read_rows(CAMERA_RESEARCH / "priority-outcomes.jsonl") if "main name" in row["reason"]}
+    lacking = {
+        key
+        for key, entry_id in priority_camera_words().items()
+        if not (entries[entry_id]["names"].get("zh") and entries[entry_id]["names"].get("ja"))
+    }
+
+    assert lacking <= explained
+
+
 def test_no_word_of_the_camera_list_rests_on_a_site_that_forbids_automated_reading():
     ids = {row["key"]: row["id"] for row in stored("selection")}
     listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")

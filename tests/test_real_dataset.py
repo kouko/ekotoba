@@ -533,7 +533,7 @@ def test_picture_only_style_is_in_no_design_list(lookup):
 @pytest.mark.parametrize(("name", "key", "missing"), [
     ("Atomic Age design", "design:atomic_age_design", "zh"),
     ("freelensing", "camera:freelensing", "zh"),
-    ("ペンタード配色", "scheme:pentad", "en"),
+    ("Pentadic", "scheme:pentad", "zh"),
 ])
 def test_unverified_word_without_a_name_is_found_by_another(lookup, capsys, tmp_path, name, key, missing):
     [word] = [row for row in lookup("search", name, "--all")[1]["results"] if row["id"] == selected_ids().get(key)]
@@ -641,6 +641,13 @@ def test_each_camera_group_holds_words(dataset):
     words = camera_words(dataset)
     assert empty(words) == set()
     assert empty([(row, entry) for row, entry in words if row["group"] != "filters"]) == {"filters"}
+
+
+def test_the_angle_family_uses_one_group_label(dataset):
+    # The word list groups the angle words together; one family, one spelling of its group. style:aerial
+    # shares the subcategory but is filed under the camera taxonomy, so it is not part of this family.
+    rows = [row for row, entry in camera_words(dataset) if row.get("subcategory") == "composition/angle"]
+    assert {row["group"] for row in rows if row["group"] not in CAMERA_GROUPS} == {"angles"}
 
 
 @pytest.mark.parametrize("name", ["胭脂色", "鴇色", "襲の色目", "vermilion"])
