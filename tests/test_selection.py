@@ -319,6 +319,12 @@ def test_hold_doc_says_the_tag_awaits_exclusion_review():
     assert "the tag awaits exclusion review" in hold
 
 
+def test_rule_result_docs_stop_stating_the_retired_minor_question():
+    doc = selection.__doc__
+    assert '"exclude": kept out of the dataset' in doc
+    assert "sexualises minors" not in doc
+
+
 def test_merged_id_keeps_its_successor_until_its_word_returns(root):
     def successors():
         rows = read_rows(root / "inputs" / "selection.jsonl")

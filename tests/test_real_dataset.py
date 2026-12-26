@@ -1,7 +1,9 @@
 """The committed dataset in plugin/data, as it ships.
 
 A text that sexualises minors is known here only by its hash and never appears
-in this file or in a failure message.
+in this file or in a failure message. The exception: a test that checks what
+the rebuild did with a dropped text names that text, to assert its presence or
+its absence in its entry.
 
 fixtures/before-expansion.json holds the dataset before styles, composition and
 lighting were added (commit c122cdf): for each id the hash of its tag and of

@@ -35,9 +35,9 @@ exclusion-rules.json  {"rules": [rule], "harmless": [term], "reviewed": [review]
                   the keys, or with a term in one of the parts: "key",
                   "aliases", "names", "synonyms", "descriptions". The first
                   rule that matches counts
-    result        "exclude": sexualises minors for certain. "reject": not
-                  vocabulary. Both are final. "check": the judge decides
-                  whether it sexualises minors
+    result        "exclude": kept out of the dataset. "reject": not
+                  vocabulary. Both are final. "check": the rule flags the
+                  candidate for the judge's decision
     term          matches whole words if it is ASCII, else any part of the text
     harmless      phrases that are taken out of the text before it is matched
     review        {"key", "reason"}: this tag was looked at, so an "exclude"
