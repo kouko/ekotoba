@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會輸入主題或多個想法並讀取分組結果，目前的文件沒有定義這種輸入與結果
 status: confirmed 2026-12-27
-intent_confirmed_sha: 8aca48a9d781cbbd6cb9a933437122f1e831f356
+intent_confirmed_sha: 58948fa05addf4de7864e002242fbb26deeca8a8
 publication: automatic — authorized 2026-12-27 by kouko
 
 ## Problem
@@ -26,9 +26,12 @@ publication: automatic — authorized 2026-12-27 by kouko
 11. 只複製查詞 skill 的資料夾到別的位置，也能離線查詞。
 12. 不能執行程式的 AI 環境，仍可照 skill 的說明直接讀檔完成這兩種查詢。
 13. 原有的查詢功能仍可照常使用。
+14. 主題查詞的結果會列出這個主題可以往哪些方向變化，例如咖啡店可以有不同的地區、年代和時段。
+15. 詢問一個主題有哪些變種時，可以取得每個變化方向在詞彙庫中的詞；詞彙庫沒有的變種也會列出並註明沒有，並說明這些方向是 AI 的判斷。
 
 ## Constraints
 - user-decided — `visual-lexicon` 只負責查詞；解讀情緒、構思故事、往不同方向聯想，以及區分常見與少見的選擇，都由 `concept-design` 負責。
+- user-decided — `visual-lexicon` 列出主題可以變化的方向和各方向的詞，但不替使用者挑選或組合；挑選與組合由 `concept-design` 負責。
 - user-decided — 不加入標籤共同出現的統計資料。
 - user-decided — 不另外建立排除名單或過濾規則。
 - user-decided — 主題查詞預設給精簡結果。
