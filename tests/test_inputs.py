@@ -810,7 +810,7 @@ def test_every_priority_camera_word_is_verified_or_explained(built):
     required = {row["id"] for row in stored("records/required")}
 
     assert len(words) == 178
-    assert {"camera:telephoto_lens", "scheme:triadic", "bokeh", "fisheye", "lens_flare"} <= verified.keys()
+    assert {"camera:telephoto_lens", "scheme:triadic", "bokeh", "fisheye", "lens_flare", "film_grain", "halation"} <= verified.keys()
     assert words.keys() - verified.keys() == priority_outcomes("unverified", CAMERA_RESEARCH)
     # The build stops when a required word loses its check, so a verified word that is not required has a reason.
     assert {key for key in verified if words[key] not in required} == priority_outcomes("not required", CAMERA_RESEARCH)
@@ -820,10 +820,11 @@ def test_priority_camera_word_with_unsupported_text_stays_unverified(built, caps
     words, unverified = priority_camera_words(), priority_outcomes("unverified", CAMERA_RESEARCH)
 
     assert {"neon_palette", "camera:spirit_photography", "scheme:dominant_color"} <= unverified
-    for key in unverified - {"halation"}:  # only its background is unverified
+    for key in unverified:
         assert main(["show", words[key]], root=built[1]) == 0
         shown = capsys.readouterr().out
-        assert "未查證" in shown or "視覺特徵：" not in shown, key  # an older word without texts has no record
+        # neon_palette is an older word whose texts were not accepted, so it has no record to mark.
+        assert ("未查證" in shown) != (key == "neon_palette"), key
         assert [line for line in shown.splitlines() if "視覺特徵：" in line and "已查證" in line] == [], key
 
 
@@ -831,7 +832,7 @@ def test_verified_camera_word_without_background_is_listed(built):
     verified = verified_words(built, priority_camera_words())
     without = {key for key, record in verified.items() if not any(record["historical_background"].values())}
 
-    assert "camera:lensball_photography" in without and "camera:telephoto_lens" not in without
+    assert "camera:lensball_photography" in without and not {"camera:telephoto_lens", "camera:catchlight"} & without
     assert without == priority_outcomes("no background", CAMERA_RESEARCH)
 
 

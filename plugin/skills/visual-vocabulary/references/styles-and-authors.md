@@ -96,10 +96,12 @@ and that words whose texts do not mention it may be missing.
 
 ## Marks
 
-- **已查證**: AI compared the value with several independent sources. No person did.
+- **已查證**: AI compared the value with independent sources in at least two languages. No
+  person did.
 - **人工修正**: the user set this value. Do not call it checked against sources.
-- **未查證**: taken from one dataset or judged by AI, and not compared with sources. It
-  may be wrong.
+- **未查證**: not compared with other sources, or the sources found do not settle it, for
+  example because the independent ones are all in one language. It may be wrong. Most such
+  values come from one dataset or from AI.
 
 Another pair of marks concerns other things:
 
