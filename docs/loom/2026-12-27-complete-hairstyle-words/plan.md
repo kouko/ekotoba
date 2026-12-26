@@ -48,3 +48,5 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 2. A page image can be misread. A second agent compares every book-based statement with the page.
 3. The branch holds the unmerged character-design change (PR #8), and the colour-culture branch edits the same data files; whichever merges later rebuilds the data.
 4. The books lie on an external drive; if it is unplugged, book work stops and web work continues.
+5. user-decided 2026-12-27: men's hair must not be missed (「男性髮型也不要漏掉歐」). agent-decided: two independent list pages of men's styles also make a word common; W0-02 imports, W1-01 verifies.
+6. agent-decided: each book is registered as its own source in `inputs/sources.json`, so a name taken from it shows the book title without new code.
