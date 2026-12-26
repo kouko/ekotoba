@@ -39,7 +39,8 @@ saved one, or use another name for the new one?
 
 Ask one question per message, about one thing. Start with age, then gender, then era, if they
 cannot be inferred; go on in the order of the table in "Methods", and ask for the name last.
-Skip what is already known. "Questions for the user" in the methods are for this way.
+Skip what is already known. After each part of that table, name briefly the parts that remain and
+say that 「其他都你決定」 settles them. "Questions for the user" in the methods are for this way.
 
 | The user answers | Do |
 |---|---|
@@ -47,7 +48,7 @@ Skip what is already known. "Questions for the user" in the methods are for this
 | 「不知道」 | Offer several clearly different directions, all about this question, and ask them to choose |
 | 「你決定」 | Decide it and mark it AI 補的. If they mean all the rest, go on as in the quick way |
 | Skips it | Mark it 還沒決定 |
-| 「先這樣」 | Stop asking and look up nothing more. Show the settings so far, the rest 還沒決定, and ask whether to save them |
+| 「先這樣」 | Stop asking and look up nothing more. Show the settings so far, the rest 還沒決定. If any of it is not saved yet, ask whether to save it |
 
 When every part has been covered, finish with "Make the settings" from step 2.
 
@@ -56,8 +57,7 @@ When every part has been covered, finish with "Make the settings" from step 2.
 1. **Decide the look first**, from the user's idea and the methods, in your own words. Do not
    open the word dataset yet and never begin from a list of its entries: that narrows the idea.
    The same holds for the directions that you offer.
-2. **Then look up each detail**, as in "Look words up", and make the wording more exact. Say
-   briefly that you are doing so.
+2. **Then look up each detail** as in "Look words up", say so briefly, and make the wording exact.
 3. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
    the files in `templates/`.
 4. **Check** before you show it:
@@ -68,12 +68,12 @@ When every part has been covered, finish with "Make the settings" from step 2.
    - An expression that mixes emotions names them, and which part of the face shows each. An
      intended mix is not a mistake. An expression that the user asks for goes under 表情, not in
      place of the usual one.
-   - Nothing contradicts anything else, and no value is an open choice, "A or B".
+   - Nothing contradicts anything else, no value is an open choice, "A or B", and every row that
+     needs a lookup has a result.
    - The character is distinct: if the description would also fit others of the same kind, add a
      visible feature that sets this one apart, marked AI 補的.
 
-**Who decided.** What the user said is 你決定的 and keeps their meaning; what you add or infer is AI
-補的.
+**Who decided.** What the user said is 你決定的 and keeps its meaning; what you add or infer is AI 補的.
 
 - Details that you add to something the user decided get a row of their own below it: 「髮型：短髮」
   stays 你決定的, and 「髮型的細節：髮尾外翹」 is AI 補的. If the user decides one part of your row, split it in
@@ -151,8 +151,8 @@ A new character is shown first; nothing is written unless the user agrees.
    propose one in the same question.
 2. Save when the user agrees, or at any time when they say 「先存」: then look up nothing more and
    mark the open items 還沒決定. If the name is missing or taken, ask for it first and write after
-   the answer. Use another place if they name one. Give the path of the saved file, and go on if
-   the discussion is not finished.
+   the answer. Use another place if they name one. Give the path of the saved file. If the
+   discussion goes on, write each later answer to it at once, as in "Change a saved character".
 
 - Never overwrite a file that is not this character's own, whatever it holds: say that the name
   is taken and ask for another. This holds for sheets and pictures too.
@@ -169,7 +169,7 @@ file at once, and show each changed item with its old and new value. For 「試�
 only the changed rows, and leave the file until the user agrees.
 
 - Change what was asked and what it directly contradicts, such as the same hair colour under
-  辨識特徵. Everything else stays word for word.
+  辨識特徵. The request also wins over 不能改: update that row too. All else stays word for word.
 - A changed personality or impression also changes the features that showed the old one, under
   印象 and 平常的習慣. Keep those that the user decided, and ask about them.
 - If the change makes something else impossible, such as short hair and the ribbon of a
@@ -201,7 +201,8 @@ at the tools you have now for one that makes images.
 1. Before the first picture, say that the character's description goes to the platform's image
    service and may use its quota. Their request is the permission; do not wait.
 2. Make one picture from the settings: front view, full body, natural expression, plain
-   background. If the user names a style, use it for this picture only.
+   background. Leave out what is 還沒決定, and say so. A style that the user names is for this
+   picture only.
 3. Look at the picture and say what differs from the settings. If you cannot see it, say so and
    ask the user to compare; never describe a picture you did not see.
 4. Ask whether it is right. Before approval, enter nothing.
@@ -215,8 +216,7 @@ at the tools you have now for one that makes images.
 
 **There is none**, or the tool fails: say so plainly, 「這裡沒有產圖工具」 or the reason it gave. Then
 give a description to copy to another platform: one paragraph in plain words with the whole
-look, and the same view, expression and background as above. Add no model's commands or quality
-words.
+look, and view, expression, background and omissions as above. No model's commands, no quality words.
 
 ## Sources of the methods
 
@@ -227,5 +227,5 @@ plugin's own advice `[own suggestion]`. Give these when the user asks. Short nam
 |---|---|
 | 双木樹 | 双木樹『双木樹のキャラクターデザイン流技 世界観と個性が伝わる唯一無二のキャラづくり』, エムディエヌコーポレーション, 2025, ISBN 978-4-295-20751-1 |
 | カリマリカ | カリマリカ『キャラクターイラストの引き出しを増やす ポーズと表情の演出テクニック』, 翔泳社, 2022, ISBN 978-4-7981-7329-0 |
-| 360° | 中村仁聡 監修『360°どんな角度もカンペキマスター！ マンガキャラ顔・髪型・表情入門』, 西東社 |
-| ポーズの定理 | 篠房六郎『ポーズの定理』 |
+| 360° | 中村仁聡 監修『360°どんな角度もカンペキマスター！ マンガキャラ顔・髪型・表情入門』, 西東社, ISBN 978-4-7916-2850-6 |
+| ポーズの定理 | 篠房六郎『ポーズの定理』, 2021 (the imprint names no publisher or ISBN) |

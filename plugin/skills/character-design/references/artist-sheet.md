@@ -27,7 +27,7 @@ They are different documents; do not mix their layouts.
 
 - Show front, side and back in flat colour (単色平塗). 双木樹 gives two views as the minimum for commercial work; this is that author's statement, not an industry standard (双木樹 p.70–71, 73–74).
 - The outline of the back view can be drafted by flipping the front outline (双木樹 p.70–71, 73–74). Then check every one-sided item: a mole, a scar, a parting or an accessory must stay on the character's own side. [own suggestion]
-- Left and right are the character's own. In the front view the character's left is on the right of the picture (https://litmemo.com/ja/blog/manga-character-sheet). In the back view it is on the left of the picture. [own suggestion]
+- Left and right are the character's own. In the front view the character's left is on the right of the picture, in the back view on the left (https://litmemo.com/ja/blog/manga-character-sheet).
 - Add a detail drawing for anything that hair, a coat or an arm hides in all views. [own suggestion]
 
 ## Checks when a picture exists
@@ -37,7 +37,7 @@ Skip these when there is only text.
 | Check | What to look for | Source |
 |---|---|---|
 | Silhouette | the shape is clear and no part is mistaken for another, such as wings for a tail | 双木樹 p.55, 138 |
-| Quick reading | the character is understood in about 3 seconds; one author's figure, only a reference | https://80.lv/articles/character-design-development-from-concept-to-final-illustration |
+| Quick reading | the character is recognisable from the silhouette alone within three seconds; one author's figure, only a reference | https://80.lv/articles/character-design-development-from-concept-to-final-illustration |
 | Can be drawn again | details too fine to repeat the same way are simplified | 双木樹 p.80 |
 | Light and dark | a pure white layer in the `Color` blend mode shows whether the values differ enough | 双木樹 p.85 |
 | Reduced size | still recognisable as this character when the picture is made small | [own suggestion] |
@@ -49,4 +49,4 @@ Only when the character will be rigged.
 
 - Paint the neck under the head up to near the nose (双木樹 p.124).
 - Follow the rigger's own way of naming layers. The book's examples put left or right at the end, such as `袖_右` (双木樹 p.121, 133).
-- Export one flattened picture for each expression and variant (差分) as a reference (within 双木樹 p.121, 124, 133; the exact page is not recorded).
+- Export one flattened picture for each expression and variant (差分) as a reference (双木樹 p.112–113).

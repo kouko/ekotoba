@@ -4,7 +4,7 @@ Turn who the character is into garments that can be seen, item by item. Colours 
 
 ## Start from identity
 
-Clothes tell the viewer who someone is and what part they play (https://cinapse.co/how-costume-design-shapes-the-way-we-see-characters-in-film/ , https://80.lv/articles/character-design-development-from-concept-to-final-illustration).
+Clothes tell the viewer who someone is and what part they play (https://cinapse.co/how-costume-design-shapes-the-way-we-see-characters-in-film/).
 
 Take the job, era, place and habits already known, and give each important one a visible garment or detail. Example: "often works outdoors" becomes a knee-length coat with large flap pockets and worn boots. `[own suggestion]`
 

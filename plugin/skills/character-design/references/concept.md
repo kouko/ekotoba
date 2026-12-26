@@ -17,7 +17,7 @@ Source: 双木樹 p.15, 44, except where a row says otherwise.
 
 Age, gender and era must be known before the file is written. Ask only for those that cannot be inferred. `[own suggestion]`
 
-An archetype, such as mentor or rebel, is only one possible starting point. Give it a personal trait and visible features of its own. The first sentence rests on https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html, the second is `[own suggestion]`.
+An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html), is only one possible starting point. Give it a personal trait and visible features of its own. `[own suggestion]`
 
 ## Ways to start an idea
 
@@ -32,11 +32,11 @@ An archetype, such as mentor or rebel, is only one possible starting point. Give
 The sources differ on how many themes one character can carry:
 
 - 2 to 3 themes; four or more are hard to unify: 双木樹 p.44
-- at most 2 themes: https://note.com/jam_nsg/n/nea13b61f89aa
+- one broad theme, with at most 2 main motifs taken from it: https://note.com/jam_nsg/n/nea13b61f89aa
 
-Both allow two. If the user wants a third, accept it and say that it is harder to unify. `[own suggestion]`
+Two fit both. If the user wants a third, accept it and say that it is harder to unify. `[own suggestion]`
 
-Work from theme to associations, to single elements, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The entries below are examples.
+Work from theme to associations, to motifs, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The entries below are examples.
 
 | Theme | Shapes and parts | Objects and actions | Impression | Colours |
 |---|---|---|---|---|

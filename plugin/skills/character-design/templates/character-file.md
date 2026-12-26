@@ -8,9 +8,11 @@ For the AI. Remove every comment from the finished file.
 - Write each value as something that can be seen in a picture; basics, such as a name, are plain facts.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up or the row is 還沒決定.
-- Left and right are the character's own, not the viewer's.
+- Keep the two sentences that stand outside the comments, about left and right and about 印象.
 - Leave out the drawing style, and the mood, camera and light of one picture.
 -->
+
+左右一律以角色自己為準，不是看圖的人的左右。
 
 ## 基本資料
 
@@ -26,6 +28,8 @@ For the AI. Remove every comment from the finished file.
 ## 印象
 
 <!-- One row per impression, such as 冷淡, always with the features that show it. -->
+
+這裡的「誰決定的」只指印象本身；每個特徵是誰決定的，看它自己的段落。
 
 | 項目 | 印象 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|---|

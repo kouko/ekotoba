@@ -4,7 +4,7 @@ Use this file to describe the body in words that can be seen. Usual posture and 
 
 ## Shape language
 
-Circles, squares and triangles tend to give the impressions below. This is a tendency, not a rule: https://www.21-draw.com/shape-language-for-strong-character-design/. The features in the last column are `[own suggestion]`.
+Circles, squares and triangles tend to give the impressions below: https://www.21-draw.com/shape-language-for-strong-character-design/. That this is a tendency and not a rule, and the features in the last column, are `[own suggestion]`.
 
 | Shape | Tends to feel | Features that carry it |
 |---|---|---|
