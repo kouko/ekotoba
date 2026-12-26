@@ -360,7 +360,7 @@ def test_no_match(search, query):
 @pytest.mark.parametrize(
     "argv",
     [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
-     ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", "smile"],
+     ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", " "],
      ["check", "jitome", "--all"], ["sources", "extra"], ["styles", " "], ["sources", "-_-"],
      ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
 )
@@ -369,6 +369,7 @@ def test_incomplete_command(capsys, tmp_path, argv):
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
     assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
+    assert "<標籤...>" in output and "引號" in output and "底線" in output
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out

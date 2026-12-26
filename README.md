@@ -48,6 +48,7 @@ claude plugin update ekotoba@ekotoba
 - 「ジト目 是哪個標籤？」
 - 「很不屑的眼神有哪些詞？」
 - 「`jitome` 是真的標籤嗎？」
+- 「幫我檢查這些標籤：`dappled_sunlight`、`neon_light`、`cat ears`」
 - 「攝影有哪些畫風？」
 - 「即可拍的照片有什麼特徵？」
 - 「新海誠的畫面有什麼特色？」
@@ -69,13 +70,21 @@ plugin/skills/visual-lexicon/bin/ekotoba design             # 七個設計分類
 plugin/skills/visual-lexicon/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
 plugin/skills/visual-lexicon/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
 plugin/skills/visual-lexicon/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
-plugin/skills/visual-lexicon/bin/ekotoba check jitome       # 確認標籤是否在資料集中
+plugin/skills/visual-lexicon/bin/ekotoba check jitome "cat ears"   # 檢查一個或多個標籤是否在資料集中
 plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授權和版本
 ```
 
 建築構件、室內元素、家具、燈具、布料和花紋不在 `design` 的清單中，用 `search` 查詢。
 鏡頭、攝影技法與配色詞彙沒有專用的清單，也用 `search` 查詢。
 `show` 會列出詞彙的發明者或設計者、地區版本和通用詞，以及創作者的角色和作品；沒有記錄的就不列出。
+
+`check` 會依輸入順序，給每個標籤一個結果。標籤含有空格時，請加上引號或改用底線。
+
+- **確認**：標籤或它的別名在資料集中，並列出資料集中的寫法。這不代表該筆詞彙的每個欄位都「已確認」。
+- **候選**：標籤不在資料集中，但有寫法或名稱相近的詞，最多列出 5 個。這些詞未獲確認。
+- **找不到**：資料集中沒有這個標籤，也沒有相近的詞。這不代表標籤不存在。
+
+全部都是「確認」時，結束代碼是 0；有任何一個不是時是 1；用法錯誤或資料集損壞時是 2。
 
 指令只比對文字。沒有說出名稱的描述，要由 agent 換成多個短詞再查。
 每個指令都可以加 `--json`，格式寫在 `plugin/skills/visual-lexicon/ekotoba/cli.py` 開頭。

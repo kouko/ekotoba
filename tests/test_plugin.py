@@ -74,7 +74,7 @@ def test_copied_folder_runs_every_command(tmp_path):
 
     for arguments, expected in (
         (["search", "ジト目"], "jitome"), (["show", "jitome"], "動漫標籤：jitome"), (["styles", "攝影"], "ek-"),
-        (["design", "建築風格"], "ek-"), (["check", "jitome"], "在資料集中"), (["sources"], "tagcomplete"),
+        (["design", "建築風格"], "ek-"), (["check", "jitome", "film grain"], "確認\tfilm grain\tfilm_grain"), (["sources"], "tagcomplete"),
     ):
         done = run_offline(copy, *arguments)
         assert (done.returncode, done.stderr, expected in done.stdout) == (0, "", True), arguments
@@ -116,6 +116,17 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
 
     assert found["anime_tag"] == "jitome"
     assert found["id"] in read_as_the_skill_says(text)
+
+
+def test_tags_checked_without_scripts_get_the_same_results(capsys, tmp_path):
+    main(["check", "dappled_sunlight", "neon_light", "xqzzy", "--json"], local_wiki=tmp_path / "absent.jsonl")
+    confirmed, candidate, unknown = json.loads(capsys.readouterr().out)["results"]
+
+    assert [confirmed["status"], candidate["status"], unknown["status"]] == ["confirmed", "candidate", "not_found"]
+    assert all(f"**{label}**" in SKILL.read_text(encoding="utf-8").split("## When you cannot run")[1] for label in ("確認", "候選", "找不到"))
+    assert confirmed["entry_id"] in read_as_the_skill_says('"dappled_sunlight"')
+    assert read_as_the_skill_says('"neon_light"') == read_as_the_skill_says("xqzzy") == set()
+    assert candidate["candidates"][0]["id"] in read_as_the_skill_says("neon_light")
 
 
 def test_pattern_for_a_middle_dot_finds_the_name_without_scripts():
