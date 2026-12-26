@@ -3745,3 +3745,7 @@
 {"key": "style:wanted_poster", "field": "synonyms", "language": "zh", "source": "wikidata", "hash": "1112e3e3846aaaacb0a58dd5c2db1ffb91f17bd144a1d4a0d24137941a74d339", "reason": "wrong"}
 {"key": "style:wanted_poster", "field": "synonyms", "language": "zh", "source": "wikidata", "hash": "33e3d316756144ef2147ad8c7e0909b695947d82b4019509726e47916535b1dc", "reason": "wrong"}
 {"key": "style:zx_attribute_clash", "field": "synonyms", "language": "en", "source": "wikidata", "hash": "44660f869e4e519d4b0bcb0697d9075568886a501ddc0f3c608b83b4f39e364b", "reason": "wrong"}
+{"key": "complementary_colors", "field": "descriptions", "language": "zh", "source": "amenorira", "hash": "9e692f21ec9275543d9ec6cec60a3db841a491d14ac6a9ffa4dc0a66ed9b338a", "reason": "wrong"}
+{"key": "soft_focus", "field": "descriptions", "language": "zh", "source": "amenorira", "hash": "5713e70d12a7b1fc422b03eed2d1362c09857b8ef2848f49c15faeb05b802660", "reason": "wrong"}
+{"key": "close-up", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "30a5ac89867ce1e290dca4e6838623a10311ae358f42b20d7ccb4e4518faa66e", "reason": "wrong"}
+{"key": "wide_shot", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "6c8fdaea6bfd432bc47775c979f584762568751411fbacc4a9f9dc04b53e4e85", "reason": "wrong"}

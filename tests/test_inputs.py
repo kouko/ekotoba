@@ -135,7 +135,20 @@ NAMED_CREATORS = {  # common style -> the creators that its texts name as its ma
 }
 GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
 # They forbid reprinting.
-BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp"}
+BANNED_SITES = {
+    "www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp", "fstoppers.com", "personal.canon.jp",
+    "global.canon",
+}
+# They forbid automated reading. The entries were verified before the scan of 2026-12-26 found that.
+BARRED_SITES = {
+    "fashionsnap.com", "slrlounge.com", "photographylife.com", "analoguewonderland.co.uk", "royaltalens.com", "order.capture.com",
+    "hackaday.com", "digitalcameraworld.com", "treccani.it", "popsci.com", "astronomy.com", "tate.org.uk", "studiobinder.com",
+    "nationalgeographic.com", "fashionunited.com", "richardphotolab.com", "cinestillfilm.com", "minnacamera.com",
+    "dictionnaire-academie.fr", "skylum.com", "color-meanings.com", "glass.photo",
+}
+VERIFIED_BEFORE_THE_SCAN = {
+    "style:super8_home_movie", "style:y2k_digicam", "high-key_lighting", "direct_on_camera_flash",
+}
 NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
 TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
     "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),
@@ -155,6 +168,7 @@ REFUTED = {  # tag or term -> language -> the names of something else that the s
     "blue_hour": {"zh": {"魔幻時刻"}},  # magic hour, of which the blue hour is one part
     "blueprint_(medium)": {"ja": {"図面"}, "en": {"pellet print (positive)"}},  # any drawing; another process
     "backlighting": {"zh": {"輪廓光"}},  # rim light
+    "close-up": {"zh": {"大特寫"}},  # extreme close-up
 }
 
 
@@ -182,6 +196,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
     "anodized aluminum": "anodized",
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
+CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
 
 
 def categories():
@@ -816,8 +831,8 @@ def test_at_least_270_priority_words_are_verified_and_80_are_furniture(built):
     assert len(verified_words(built, furniture)) >= 80
 
 
-def priority_outcomes(outcome):
-    rows = read_rows(DESIGN_RESEARCH / "priority-outcomes.jsonl")
+def priority_outcomes(outcome, folder=DESIGN_RESEARCH):
+    rows = read_rows(folder / "priority-outcomes.jsonl")
     assert [row["key"] for row in rows if not row["reason"].strip()] == []
     return {row["key"] for row in rows if row["outcome"] == outcome}
 
@@ -844,6 +859,69 @@ def test_verified_word_without_background_is_listed(built):
 
     assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
     assert without == priority_outcomes("no background")
+
+
+def priority_camera_words():
+    """Return {key: its id} of the camera and colour-scheme words marked for checking."""
+    ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    listed = {row.get("id") or ids[row["key"]] for row in read_rows(CAMERA_RESEARCH / "word-list.jsonl") if row["priority"]}
+    return {key: entry_id for key, entry_id in ids.items() if entry_id in listed}
+
+
+def test_every_priority_camera_word_is_verified_or_explained(built):
+    words = priority_camera_words()
+    verified = verified_words(built, words)
+    required = {row["id"] for row in stored("records/required")}
+
+    assert len(words) == 178
+    assert {"camera:telephoto_lens", "scheme:triadic", "bokeh", "fisheye", "lens_flare", "film_grain", "halation"} <= verified.keys()
+    assert words.keys() - verified.keys() == priority_outcomes("unverified", CAMERA_RESEARCH)
+    # The build stops when a required word loses its check, so a verified word that is not required has a reason.
+    assert {key for key in verified if words[key] not in required} == priority_outcomes("not required", CAMERA_RESEARCH)
+
+
+def test_priority_camera_word_with_unsupported_text_stays_unverified(built, capsys):
+    words, unverified = priority_camera_words(), priority_outcomes("unverified", CAMERA_RESEARCH)
+
+    assert {"neon_palette", "camera:spirit_photography", "scheme:dominant_color"} <= unverified
+    for key in unverified:
+        assert main(["show", words[key]], root=built[1]) == 0
+        shown = capsys.readouterr().out
+        # neon_palette is an older word whose texts were not accepted, so it has no record to mark.
+        assert ("未查證" in shown) != (key == "neon_palette"), key
+        assert [line for line in shown.splitlines() if "視覺特徵：" in line and "已查證" in line] == [], key
+
+
+def test_verified_camera_word_without_background_is_listed(built):
+    verified = verified_words(built, priority_camera_words())
+    without = {key for key, record in verified.items() if not any(record["historical_background"].values())}
+
+    assert "camera:lensball_photography" in without and not {"camera:telephoto_lens", "camera:catchlight"} & without
+    assert without == priority_outcomes("no background", CAMERA_RESEARCH)
+
+
+def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(built):
+    entries = load(built[1]).entries
+    explained = {row["key"] for row in read_rows(CAMERA_RESEARCH / "priority-outcomes.jsonl") if "main name" in row["reason"]}
+    lacking = {
+        key
+        for key, entry_id in priority_camera_words().items()
+        if not (entries[entry_id]["names"].get("zh") and entries[entry_id]["names"].get("ja"))
+    }
+
+    assert lacking <= explained
+
+
+def test_no_word_of_the_camera_list_rests_on_a_site_that_forbids_automated_reading():
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
+    of_list = {row.get("id") or ids[row["key"]] for row in listed} - {ids[key] for key in VERIFIED_BEFORE_THE_SCAN}
+    files = ("research", "source-quotes", "source-paraphrases")
+    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list]
+    hosts = {urlsplit(url).hostname for url in re.findall(r'https?://[^\s"]+', json.dumps([*rows, *listed]))}
+
+    assert len(rows) > 1000
+    assert {host for host in hosts for site in BARRED_SITES if f".{host}".endswith(f".{site}")} == set()
 
 
 LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}

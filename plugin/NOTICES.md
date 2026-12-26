@@ -261,7 +261,7 @@ Changed: a few names were selected and reworded. Its images and annotations are 
 - Retrieved: 2026-12-25
 - Licence: CC0-1.0
 
-Used for names of design words, and for their descriptions in
+Used for names of design, camera and colour-scheme words, and for descriptions of design words in
 `data/descriptions/getty-aat.jsonl`, which are the English and Chinese scope notes of the
 AAT. Each has the address of its AAT record. This dataset uses
 data of the J. Paul Getty Trust, which makes the Getty vocabularies available under CC0 1.0
@@ -286,15 +286,35 @@ Terms: https://www.mlit.go.jp/kankocho/sitepolicy.html
 The names were selected and edited by this project, not by the Japan Tourism Agency. Its
 example sentences are not used.
 
+## movielabs
+
+- Name: MovieLabs Creative Vocabulary
+- URL: https://cv-mc.movielabs.com/
+- Version: 1.1
+- Retrieved: 2026-12-26
+- Licence: CC BY 4.0
+
+Used for English names of camera words, from the MovieLabs Creative Vocabulary, © 2026 MovieLabs.
+Licence: Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/, as stated on the licence page of the vocabulary.
+
+Changed: a few names were selected. Its definitions are not used.
+
 ## naer-terms
 
 - Name: 國家教育研究院 樂詞網
 - URL: https://terms.naer.edu.tw/
 - Retrieved: 2026-12-25
-- Licence: 樂詞網學術名詞開放授權：免費使用，須註明出處
+- Licence: 樂詞網學術名詞開放授權：免費使用，須註明出處；其中「國家教育研究院-新聞傳播學學術名詞」資料集：政府資料開放授權條款-第1版（https://data.gov.tw/license）
 
-Used for Chinese and some English names of design words. 資料出處：國家教育研究院樂詞網。
+Used for Chinese and some English names of design, camera and colour-scheme words. 資料出處：國家教育研究院樂詞網。
 Terms: https://terms.naer.edu.tw/mysite/about/2/
+
+The names whose address is https://data.gov.tw/dataset/15403 come from an open dataset with its own licence:
+
+國家教育研究院 2015 年上架「國家教育研究院-新聞傳播學學術名詞」（資料集頁面未標示版本號；取得日期 2026-12-26）
+此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+政府資料開放授權條款：https://data.gov.tw/license
 
 ## tagcomplete
 

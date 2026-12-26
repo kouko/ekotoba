@@ -1,0 +1,77 @@
+{"key": "analogous_colors", "outcome": "no background", "reason": "historical_background insufficient: the pages held give only the origin of a colour theory, or a definition and its effect; none names a cause of how the look arose"}
+{"key": "camera:advertising_photography", "outcome": "unverified", "reason": "visual_traits insufficient: the general pages say how such pictures are made, not what is seen; MBA智库 is an unreferenced wiki. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:flat_lay", "outcome": "no background", "reason": "background: pages state the overhead viewpoint but no two sources give a cause of how the look arose; the one historical claim (photogram influence) stands on a single page"}
+{"key": "camera:forced_perspective", "outcome": "no background", "reason": "historical_background: no source outside English gives the history"}
+{"key": "camera:headshot", "outcome": "no background", "reason": "historical_background insufficient: no source says how the headshot look arose"}
+{"key": "camera:lensball_photography", "outcome": "no background", "reason": "no background: no origin or cause stated on a usable page in two languages.  No page read gives a Chinese main name."}
+{"key": "camera:multiple_image_filter", "outcome": "no background", "reason": "background: only one source (the Wikipedia lens-filter article) describes the multi-image filter's construction; no page naming this filter was found in a second language"}
+{"key": "camera:press_photography", "outcome": "unverified", "reason": "visual_traits: no source names a feature seen in the picture itself. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:ring_flash", "outcome": "no background", "reason": "historical_background: the only pages with a cause are the maker's own page and Wikipedia; no second language was found besides them"}
+{"key": "camera:spirit_photography", "outcome": "unverified", "reason": "visual_traits: the ghostly figure is described by one source only (Getty, on Mumler); no second source in another language bears it. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:stock_photo", "outcome": "no background", "reason": "historical_background insufficient: the sources read link no cause to a visible result in stock pictures"}
+{"key": "camera:worms_eye_view", "outcome": "no background", "reason": "new, more extreme than held ek-000422; no page ties a cause to the look"}
+{"key": "chromatic_aberration", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "double_exposure", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "film_grain", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "film_photography", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "film_tinting", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style. No page read gives a Japanese main name."}
+{"key": "from_above", "outcome": "no background", "reason": "historical_background: no page explains how or why the high-angle look arose"}
+{"key": "from_below", "outcome": "no background", "reason": "historical_background: no page ties a cause to the low-angle look beyond one film's example (Citizen Kane, on Wikipedia only)"}
+{"key": "halation", "outcome": "not required", "reason": "Traits and background are verified. No page read gives a Chinese main name, and a required word of the older entries needs a name in Chinese, Japanese and English."}
+{"key": "hand-coloured_photograph", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "image_noise", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "levitation", "outcome": "no background", "reason": "entry means a floating figure in general (pose), not the photo trick; no background: history pages are Wikipedia only"}
+{"key": "moire_pattern", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "muted_color", "outcome": "no background", "reason": "no source for a history of the term.  This word holds two rows on purpose: its missing background and its missing Japanese main name are separate facts, each recorded on its own row."}
+{"key": "muted_color", "outcome": "not required", "reason": "The traits are verified. No page read gives a Japanese main name, and a required word of the older entries needs a name in Chinese, Japanese and English."}
+{"key": "negative", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "neon_palette", "outcome": "unverified", "reason": "The traits were closed after the last allowed rewrite: the pages that support the entry's purple and blue are an AI tool's page, a machine-translated tutorial and an interior-design site. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "pov", "outcome": "no background", "reason": "historical_background: the only sources with a cause and a result (Gance's Napoléon; Wikipedia and BFI) are both in English; no second-language source found"}
+{"key": "scheme:accent_colour", "outcome": "no background", "reason": "no source for a history of the term"}
+{"key": "scheme:dominant_color", "outcome": "unverified", "reason": "visual_traits: only Japanese sources (megasoft); color-site bars ClaudeBot and its English edition is a translation; no independent source first written in another language found.  No page read gives a Chinese main name."}
+{"key": "scheme:neutral_colours", "outcome": "no background", "reason": "background: no page read gives a cause and a visible result; pages only define the colours or advise on decorating"}
+{"key": "scheme:tone_in_tone", "outcome": "no background", "reason": "background (Judd similarity principle) stated only in Japanese sources.  No page read gives a Chinese main name."}
+{"key": "scheme:tone_on_tone", "outcome": "no background", "reason": "background (Judd similarity principle) stated only in Japanese sources.  No page read gives a Chinese main name."}
+{"key": "silhouette", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "solarization", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "spot_color", "outcome": "no background", "reason": "meaning researched: colour accent in a monochrome picture; no page ties a historical cause to it"}
+{"key": "style:astrophotography", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:candid", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style. No page read gives a Chinese main name."}
+{"key": "style:documentary", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:fashion", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:high_speed", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:light_painting", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:night", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:panoramic", "outcome": "not required", "reason": "Traits and background are verified. No page read gives a Japanese main name, and a required word of the older entries needs a name in Chinese, Japanese and English."}
+{"key": "style:pinhole", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:portrait", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:street", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:thermal_imaging", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:underwater", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:wildlife_photography", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "style:xray_radiograph", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "tilt-shift_photography", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
+{"key": "wide_shot", "outcome": "no background", "reason": "historical_background: no page ties a cause to the shot with a small figure in its surroundings; the pages on early stage-like framing speak of full-length or knee-up figures"}
+{"key": "scheme:camaieu", "outcome": "no name", "reason": "No English name: en.wikipedia and en.wiktionary give Camaïeu for a monochrome painting technique, not for this scheme of near-identical hues."}
+{"key": "scheme:faux_camaieu", "outcome": "no name", "reason": "No English name: over every saved page the only English use of faux camaieu is en.color-site.com, whose robots.txt bars ClaudeBot; the other hits are Chinese, Japanese and Korean pages."}
+{"key": "scheme:dominant_tone", "outcome": "no name", "reason": "No English name: no saved English page uses dominant tone for this scheme; the NAER row for it is another field's 主色調, and the two uses found are en.color-site.com and fashionsnap.com, both barred."}
+{"key": "camera:backscatter", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:cinestill_800t", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:crushed_blacks", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:custom_bokeh_shape", "outcome": "no name", "reason": "No page read gives a Chinese or Japanese main name."}
+{"key": "camera:extension_distortion", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:kodachrome", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:kodak_portra", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:kodak_tri_x", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:mugshot", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:night_vision", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:panning", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:prism_photography", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:raking_light", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:soap_bubble_bokeh", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:steel_wool_photography", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:studio_portrait", "outcome": "no name", "reason": "No page read gives a Japanese main name."}
+{"key": "camera:veiling_glare", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "camera:zoom_burst", "outcome": "no name", "reason": "No page read gives a Chinese main name."}
+{"key": "faded_social_media_filter", "outcome": "no name", "reason": "No page read gives a Japanese main name."}
+{"key": "style:super8_home_movie", "outcome": "no name", "reason": "No page read gives a Chinese main name."}

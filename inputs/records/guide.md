@@ -20,7 +20,7 @@ How far a statement can be trusted:
   page was read for it. Use it as a search lead, never as a fact.
 
 Words used below: an **item** is one style, term or author. A **term** is a word of
-composition, lighting or design. An **author** is any creator, companies and groups
+composition, lighting, photography, colour schemes or design. An **author** is any creator, companies and groups
 included. An **entry** is the item's word in the dataset, with an id such as
 `ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
 page you opened and read.
@@ -178,8 +178,9 @@ company or a whole game. A name that only Wikipedia gives needs a second page, e
 a name in the item's origin language from the edition of that language. For
 Chinese prefer a page from Taiwan. If sources name only the device or the process,
 use that; never invent a name for the style. A page that may be written by AI, or a
-promotional post under an invented persona, supports no name. A missing Chinese or
-Japanese name is allowed: leave it out and say what you searched.
+promotional post under an invented persona, supports no name. A missing name is
+allowed in any language: leave it out and say what you searched. Never fill it with a
+translation of your own (user, 2026-12-26) or with a romanisation of your own.
 
 **The original name** (`original_name`) is the item's name in its own language, when
 that is not Chinese, Japanese or English, such as Korean or French. It helps to find
@@ -227,6 +228,9 @@ Never use:
 The research notes found that pixiv, nicovideo and metmuseum.org refused automatic
 reading [N]. If a site refuses, do not work around it and do not try again; take
 another page.
+
+Before you use a page for a new row, read the `robots.txt` of its host. If its rules keep
+Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take another page.
 
 ### Conduct
 
@@ -665,20 +669,20 @@ An id or a key is a proposed match. Before writing, open the entry
 
 ### Common styles
 
-147 styles. A style with several families is listed once, under its first, and counts
+149 styles. A style with several families is listed once, under its first, and counts
 in each:
 
 | Family | Styles | Analogue | Digital | Both | Spares |
 |---|---|---|---|---|---|
-| `photography` | 27 | 16 | 8 | 3 | 3 |
-| `film-tv` | 27 | 18 | 6 | 3 | 3 |
-| `animation` | 27 | 14 | 10 | 3 | 3 |
+| `photography` | 29 | 16 | 8 | 5 | 3 |
+| `film-tv` | 28 | 18 | 6 | 4 | 3 |
+| `animation` | 28 | 14 | 10 | 4 | 3 |
 | `drawing-painting` | 38 | 31 | 7 | 0 | 3 |
 | `print-graphic` | 32 | 25 | 6 | 1 | 1 |
-| `3d-games` | 24 | 0 | 24 | 0 | 3 |
+| `3d-games` | 25 | 0 | 24 | 1 | 3 |
 
 The family `3d-games` has no analogue style, because its pictures are computed. By
-origin language: `en` 57, `ja` 37, `fr` 12, `zh-CN` 12, `de` 11, `ko` 5, `zh-HK` 3, `zh-TW` 3, `it` 2, `ru` 2, `cs` 1, `fa` 1, `nl` 1.
+origin language: `en` 59, `ja` 37, `fr` 12, `zh-CN` 12, `de` 11, `ko` 5, `zh-HK` 3, `zh-TW` 3, `it` 2, `ru` 2, `cs` 1, `fa` 1, `nl` 1.
 
 Seven earlier candidates are no common styles. The sources did not describe the look of
 新彩色攝影, 報導閃光燈, 90 年代日劇, 臺灣偶像劇 and 水墨風 3D 遊戲 well enough; 絹印海報 and
@@ -714,6 +718,8 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 | 大頭貼 | purikura | ek-009558 | - | P | d | ja | K |  |
 | 人生四格 | Korean four-cut photo booth | ek-009549 | - | P | d | ko | K |  |
 | 好萊塢明星肖像 | Hollywood glamour portrait | ek-009093 | `hollywood_glamour_portrait` | P | a | en | K |  |
+| 長時間曝光攝影 | long-exposure photography | ek-006600 | `long_exposure` | P | b | en | K |  |
+| 動態模糊 | motion blur | ek-001079 | - | P F A T | b | en | K |  |
 
 #### film-tv
 
@@ -865,7 +871,7 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 
 A common style that cannot be verified is replaced by a spare of the same family, so
 that the family keeps its number and its eras. 16 spares, three per family but
-one of `print-graphic`; they are not part of the 147.
+one of `print-graphic`; they are not part of the 149.
 
 | zh | en | Entry | Stylebook | Families | Era | Origin | Basis | Watch |
 |---|---|---|---|---|---|---|---|---|
@@ -888,9 +894,8 @@ one of `print-graphic`; they are not part of the 147.
 
 ### Composition and lighting terms
 
-30 terms, all researched. Each checked term needs a name in zh, ja and en besides the
-three trait texts. The two marked "no ... name" lack one that a page supports, so they
-have a record but are not checked terms; 28 are. The first ten are required by the
+30 terms, all researched; all but 蚌殼光 are checked terms. A checked term needs the three
+trait texts; a name that no page supports stays empty. The first ten are required by the
 specification; the others are chosen [K]. The words in the table are working names.
 
 | zh | en | Entry | Place | Watch |
@@ -924,7 +929,7 @@ specification; the others are chosen [K]. The words in the table are working nam
 | 柔光 | soft light | ek-006631 | keeps its place | |
 | 明調燈光 | high-key lighting | ek-006588 | keeps its place | not overexposure [N] |
 | 暗調燈光 | low-key lighting | ek-006602 | keeps its place | not underexposure [N] |
-| 機頂直閃 | direct on-camera flash | ek-009574 | `light-colour/source` | no ja name |
+| 機頂直閃 | direct on-camera flash | ek-009574 | `light-colour/source` | |
 
 ### Trial
 

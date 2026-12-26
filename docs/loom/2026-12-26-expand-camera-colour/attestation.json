@@ -1,0 +1,118 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-26-expand-camera-colour",
+  "content_digest": "63cac00b1a141915cb76c49fb7ce6334f1b852ac",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "ef810351147cf9107143fd965b9192a555df3044",
+        "ran_at": "2026-12-26T10:49:59.848885+00:00",
+        "content_digest": "63cac00b1a141915cb76c49fb7ce6334f1b852ac"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Build's adversary ran 14 attack probes against the cumulative change and found no behaviour defect the change introduced; the three findings it returned were a research-file group-label drift, a pre-existing English-only check fallback and a duplicated test kept on both sides of the merge - wording and hygiene items fixed without a kept case"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-1",
+      "vendor": "claude-code",
+      "model": "opus",
+      "lens": "spec+adversarial",
+      "verdict": "PASS",
+      "reviewed_sha": "6c00289cd94fe975bd003a44c4a0bfc828a7ae1d",
+      "review_target_sha": "e2f1174680a3559b17f41701489b018956de7bf6",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "deletion-first": "PASS",
+        "spec-conformance": "PASS",
+        "design-conformance": "PASS",
+        "principles-conformance": "PASS",
+        "user-judgment-leak": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "acceptance-test-report.md :: A4",
+          "text": "Design decision promises the acceptance test report lists verified words without historical background and priority words without a Chinese or Japanese name each with the reason; the report gives counts and pointers but does not list each word individually.",
+          "fix": "Add the 20 verified-words-without-background keys and the 29 priority-words-without-zh/ja keys with their reasons from priority-outcomes.jsonl to the acceptance test report, or explicitly cite priority-outcomes.jsonl as the source for these lists."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "reviewer": "reviewer-2",
+      "vendor": "claude-code",
+      "model": "opus",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "6c00289cd94fe975bd003a44c4a0bfc828a7ae1d",
+      "review_target_sha": "e2f1174680a3559b17f41701489b018956de7bf6",
+      "dimension_scores": {
+        "security": "PASS — changed paths are static JSONL, research records and tests; no injection, secrets, unsafe deserialization or encoding confusion; no exec/eval/pickle in the delta",
+        "architecture": "PASS — words enter through the existing inputs → pipeline → plugin/data flow and existing categories; no new module, no forwarding function, no boundary change",
+        "correctness": "PASS — ran tests/test_inputs.py (107 passed) and tests/test_real_dataset.py + tests/test_plugin.py (153 passed); independently recomputed: 190 new ids ek-010998..ek-011187 all above pre-change max, zero duplicate or lost ids; 178 priority words match the literal; two-sense names resolve exactly as NAMES_WITH_TWO_SENSES pins; RED→GREEN visible in history",
+        "naming": "PASS — keys camera:*/scheme:*, group label normalised to angles; test names follow the file's descriptive convention",
+        "tests": "PASS — every new A1–A5 test executes and passes at HEAD; the A4 snapshot skip is legitimate — snapshots are external datasets in .cache fetched once by pipeline.maintain fetch, an established repo precondition",
+        "refactoring": "PASS — priority_outcomes(folder=) and corrected_words(*keys) each gain a second concrete caller; no duplication added",
+        "cross-task-coherence": "PASS — word-list ↔ design-words/style-terms ↔ rebuilt data ↔ README counts ↔ tests all agree; the four researched-reason stores cross-check without contradiction",
+        "external-surface-grounding": "PASS — sampled new entries all carry source + url; MovieLabs CC BY 4.0 and NAER licence recorded in NOTICES.md and inputs/sources.json; barred sites moved to paraphrases, enforced by a >1000-row scan test",
+        "principles-conformance": "PASS — every name sourced, unverified words marked 未查證 with recorded reasons, offline CLI untouched, no self-translated names",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md exists in the repository (ratified or draft)",
+        "deliberate-simplification": "PASS — the VERIFIED_BEFORE_THE_SCAN grandfather set is a closed, commented provenance carve-out, not an open-ended shortcut",
+        "deletion-first": "PASS — no new abstraction, flag or extension point; the third before-* fixture and the new constants each have concrete users"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "anchor": "docs/loom/2026-12-26-expand-camera-colour/spec.md:43",
+          "text": "nitpick (non-blocking): the spec's Design decision says \"English definitions: MovieLabs v1.1 (CC BY 4.0)\" but the delivered data uses MovieLabs only for 9 English names (0 descriptions; NOTICES.md: \"Its definitions are not used\"). The operative licence record is accurate and no acceptance line depends on it, so nothing acts wrongly — the two documents just state the source's role differently.",
+          "fix": "Add one line to the acceptance report's 「我替你決定的事」 recording that MovieLabs supplied names only and its definitions were not taken; publication-only wording, no data or test change."
+        }
+      ],
+      "notes": [
+        "Acceptance-report nits (double spaces, ek-006458 未確認, 8 unpinned shared spellings) are either outside this delta's code or pre-existing patterns, already recorded with reasons; none is a code-lens defect."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "103e83e417dcd7e7b66fa0aefdb243172ef944c7",
+  "tested_commit": "ef81035",
+  "reviewed_commit": "09dba2ddd4b7ea100ca082303bed22b9e6918da2",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}

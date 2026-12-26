@@ -872,3 +872,59 @@
 {"id": "ek-010788", "language": "en", "value": "Korean medicine chest", "verdict": "unsettled", "references": []}
 {"id": "ek-010981", "language": "en", "value": "diaojiaolou", "verdict": "unsettled", "references": []}
 {"id": "ek-010983", "language": "en", "value": "Malay stilt house", "verdict": "unsettled", "references": []}
+{"id": "ek-009566", "language": "zh", "value": "染色", "verdict": "unsettled", "references": []}
+{"id": "ek-000349", "language": "zh", "value": "前景虛化", "verdict": "unsettled", "references": []}
+{"id": "ek-000349", "language": "ja", "value": "ピント", "verdict": "unsettled", "references": []}
+{"id": "ek-000759", "language": "zh", "value": "單色基調", "verdict": "unsettled", "references": []}
+{"id": "ek-000759", "language": "zh", "value": "點綴色", "verdict": "unsettled", "references": []}
+{"id": "ek-002254", "language": "zh", "value": "黃褐色", "verdict": "unsettled", "references": []}
+{"id": "ek-003073", "language": "zh", "value": "光條", "verdict": "unsettled", "references": []}
+{"id": "ek-003073", "language": "zh", "value": "放射光芒", "verdict": "unsettled", "references": []}
+{"id": "ek-003960", "language": "zh", "value": "粉彩", "verdict": "unsettled", "references": []}
+{"id": "ek-006477", "language": "zh", "value": "邊緣模糊", "verdict": "unsettled", "references": []}
+{"id": "ek-006477", "language": "zh", "value": "柔焦濾鏡", "verdict": "unsettled", "references": []}
+{"id": "ek-006557", "language": "zh", "value": "對比色", "verdict": "unsettled", "references": []}
+{"id": "ek-006557", "language": "zh", "value": "撞色", "verdict": "unsettled", "references": []}
+{"id": "ek-000365", "language": "zh", "value": "鳥瞰鏡頭", "verdict": "unsettled", "references": []}
+{"id": "ek-000365", "language": "en", "value": "bird's-eye view", "verdict": "unsettled", "references": []}
+{"id": "ek-008836", "language": "ja", "value": "ドローン撮影", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "en", "value": "macro lens", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "ja", "value": "マクロレンズ", "verdict": "unsettled", "references": []}
+{"id": "ek-009282", "language": "zh", "value": "針孔相機", "verdict": "unsettled", "references": []}
+{"id": "ek-009282", "language": "en", "value": "pinhole camera", "verdict": "unsettled", "references": []}
+{"id": "ek-008864", "language": "zh", "value": "星空攝影", "verdict": "unsettled", "references": []}
+{"id": "ek-006572", "language": "ja", "value": "フィルム写真", "verdict": "unsettled", "references": []}
+{"id": "ek-011093", "language": "zh", "value": "終點攝影", "verdict": "unsettled", "references": []}
+{"id": "ek-011170", "language": "zh", "value": "正方形配色", "verdict": "unsettled", "references": []}
+{"id": "ek-008864", "language": "ja", "value": "星空写真", "verdict": "unsettled", "references": []}
+{"id": "ek-011073", "language": "ja", "value": "レンズボール", "verdict": "unsettled", "references": []}
+{"id": "ek-011146", "language": "en", "value": "Worm's Eye View", "verdict": "unsettled", "references": []}
+{"id": "ek-000294", "language": "zh", "value": "代入視角", "verdict": "unsettled", "references": []}
+{"id": "ek-000303", "language": "zh", "value": "斜角", "verdict": "unsettled", "references": []}
+{"id": "ek-000365", "language": "zh", "value": "頂視圖", "verdict": "unsettled", "references": []}
+{"id": "ek-000365", "language": "zh", "value": "鳥瞰", "verdict": "unsettled", "references": []}
+{"id": "ek-000422", "language": "zh", "value": "低機位", "verdict": "unsettled", "references": []}
+{"id": "ek-000675", "language": "zh", "value": "近景", "verdict": "unsettled", "references": []}
+{"id": "ek-000675", "language": "zh", "value": "近距離", "verdict": "unsettled", "references": []}
+{"id": "ek-000675", "language": "zh", "value": "貼近拍攝", "verdict": "unsettled", "references": []}
+{"id": "ek-001466", "language": "zh", "value": "全景鏡頭", "verdict": "unsettled", "references": []}
+{"id": "ek-002206", "language": "zh", "value": "光斑", "verdict": "unsettled", "references": []}
+{"id": "ek-002206", "language": "zh", "value": "散焦", "verdict": "unsettled", "references": []}
+{"id": "ek-002849", "language": "zh", "value": "廣角畸變", "verdict": "unsettled", "references": []}
+{"id": "ek-005867", "language": "zh", "value": "同類色", "verdict": "unsettled", "references": []}
+{"id": "ek-006483", "language": "zh", "value": "光影效果", "verdict": "unsettled", "references": []}
+{"id": "ek-006483", "language": "zh", "value": "光影對比", "verdict": "unsettled", "references": []}
+{"id": "ek-006483", "language": "zh", "value": "強烈明暗", "verdict": "unsettled", "references": []}
+{"id": "ek-006483", "language": "zh", "value": "暗部亮部對比", "verdict": "unsettled", "references": []}
+{"id": "ek-006483", "language": "en", "value": "light-dark", "verdict": "unsettled", "references": []}
+{"id": "ek-008848", "language": "zh", "value": "2.39:1", "verdict": "unsettled", "references": []}
+{"id": "ek-008848", "language": "zh", "value": "失真鏡頭", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "zh", "value": "微距鏡頭", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "ja", "value": "マクロモード", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "ja", "value": "接写モード", "verdict": "unsettled", "references": []}
+{"id": "ek-009164", "language": "ja", "value": "接写機能", "verdict": "unsettled", "references": []}
+{"id": "ek-011066", "language": "en", "value": "aliasing", "verdict": "unsettled", "references": []}
+{"id": "ek-011184", "language": "ja", "value": "鏡自撮り", "verdict": "unsettled", "references": []}
+{"id": "ek-011184", "language": "zh", "value": "鏡子自拍", "verdict": "unsettled", "references": []}
+{"id": "ek-011183", "language": "zh", "value": "泛光打法", "verdict": "unsettled", "references": []}
+{"id": "ek-011172", "language": "en", "value": "Rectangle", "verdict": "unsettled", "references": []}

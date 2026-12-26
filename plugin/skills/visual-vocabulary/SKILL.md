@@ -1,6 +1,6 @@
 ---
 name: visual-vocabulary
-description: Finds the word or Danbooru tag for something seen in a picture, from a Chinese, Japanese or English name or from a description of how it looks; lists and explains visual styles, techniques, composition and lighting terms, the design of buildings, rooms, furniture, products and fashion, and the manner and role of artists, designers and inventors, with sources; and checks whether a tag is in the ekotoba dataset. Use for questions such as 「ジト目是哪個標籤」, 「很不屑的眼神有哪些詞」, 「這種光線英文怎麼說」, 「この表情のタグは？」, 「攝影有哪些畫風」, 「即可拍的照片有什麼特徵」, 「新海誠的畫面有什麼特色」, 「有哪些室內設計風格」, 「圈椅長什麼樣子」, 「石版印刷是誰發明的」, "what is the tag for dappled light" or "is this tag real", and before writing an image tag from memory. Does not write whole prompts.
+description: Finds the word or Danbooru tag for something seen in a picture, from a Chinese, Japanese or English name or from a description of how it looks; lists and explains visual styles, techniques, composition and lighting terms, lenses, photography and colour schemes, the design of buildings, rooms, furniture, products and fashion, and the manner and role of artists, designers and inventors, with sources; and checks whether a tag is in the ekotoba dataset. Use for questions such as 「ジト目是哪個標籤」, 「很不屑的眼神有哪些詞」, 「這種光線英文怎麼說」, 「この表情のタグは？」, 「攝影有哪些畫風」, 「即可拍的照片有什麼特徵」, 「新海誠的畫面有什麼特色」, 「有哪些室內設計風格」, 「圈椅長什麼樣子」, 「石版印刷是誰發明的」, 「長焦拍出來是什麼樣子」, 「三角配色是什麼」, "what is the tag for dappled light" or "is this tag real", and before writing an image tag from memory. Does not write whole prompts.
 ---
 
 # Visual vocabulary
@@ -141,8 +141,12 @@ those you recommend. For each:
   access date;
 - for an entry with a record: whether its traits are 已查證, 未查證 or 人工修正, with the
   sources. A passage marked 來源改寫（非原文） is a paraphrase, never a quote.
+  Without visual traits, do not say only 未查證: say that no checked description of the
+  look is held.
 
-Leave an empty field empty. You may explain a stored text in the user's
+Leave an empty field empty. When a main name is empty but the entry has a synonym in that
+language, give the synonym, say that it is one, and say that no sourced main name exists.
+Never translate a name yourself. You may explain a stored text in the user's
 language, but mark that as your explanation.
 
 **Nothing matches:** say 「資料集中找不到相符的詞」 in the user's language, list

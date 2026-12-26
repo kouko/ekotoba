@@ -37,6 +37,7 @@ def test_marketplace_offers_the_plugin_with_its_skill():
     assert plugin.resolve() == PLUGIN
     assert read_json(plugin / ".claude-plugin" / "plugin.json")["name"] == offered["name"] == "ekotoba"
     assert "\nname: visual-vocabulary\n" in header and "\ndescription: " in header
+    assert [field for field in ("lenses", "photography", "colour schemes") if field not in header] == []
 
 
 # Acceptance 2
@@ -217,7 +218,8 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
 
     assert common == sum(all(
         text and text["verified_by"]
-        for field in ("historical_background", "visual_traits", "conditions") for text in record[field].values()
+        for field in ("historical_background", "visual_traits", "conditions")
+        for text in (record[field] or {"not researched": None}).values()
     ) for record in records["styles"])
     for text in (
         f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
