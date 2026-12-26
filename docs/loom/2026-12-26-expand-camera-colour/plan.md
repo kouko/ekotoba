@@ -27,9 +27,14 @@ several at a time.
 - Test: A4 positive: every-priority-word-verified-or-explained; negative: unsupported-text-stays-unverified; boundary: word-without-background-is-listed.
 - Risk: REQ-4. Researcher and checker are separate agents. A rejected text is rewritten at most twice, then the word stays unverified with its reason. Existing cases preserved.
 
+**W1-02 Common words that were already held, with corrections from the audit**  after: W1-01  acceptance: 3, 4
+- Files: inputs/, docs/loom/2026-12-26-expand-camera-colour/research/, plugin/data/, README.md, tests/test_inputs.py, tests/test_real_dataset.py
+- Test: A3 positive: common-search-word-finds-its-entry; negative: contradicting-outcome-is-named. A4 positive: held-common-word-verified-or-explained; negative: barred-site-not-cited.
+- Risk: REQ-3, REQ-4. agent-decided: common words held before this change count as priority words, since Acceptance 4 excludes none. agent-decided: a site whose robots.txt or terms forbid automated reading gives no new source. Existing cases preserved.
+
 ### Wave 2 — documents
 
-**W2-01 Documents and trial of the skill**  after: W1-01  acceptance: 1, 2
+**W2-01 Documents and trial of the skill**  after: W1-02  acceptance: 1, 2
 - Files: README.md, plugin/.claude-plugin/plugin.json, inputs/records/guide.md, plugin/skills/visual-vocabulary/, tests/test_plugin.py
 - Test: A1 positive: long-lens-look-answered; negative: absent-word-not-invented. A2 positive: triadic-scheme-answered; boundary: unverified-word-is-marked.
 - Risk: REQ-1, REQ-2. Fresh agents run the chat cases, since code cannot test wording. The skill changes only if a trial fails.
