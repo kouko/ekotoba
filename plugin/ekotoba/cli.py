@@ -158,7 +158,8 @@ check:
 
 `show` and `check` compare a query with an entry's anime tag and its aliases,
 and with the excluded and held tags, with hyphens and underscores as spaces,
-so that the reason is shown.
+so that an excluded or held tag's reason is shown, and a tag or alias
+resolves to its entry.
 
 When the command could not be carried out (exit code 2):
 
