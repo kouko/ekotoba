@@ -10,7 +10,7 @@ lighting were added (commit c122cdf): for each id the hash of its tag and of
 every spelling that found it. fixtures/before-design.json holds the same for the
 dataset before design words were added and authors became creators (commit
 b40ad18), and fixtures/before-camera.json before camera, photography and
-colour-scheme words were added (commit 8e82ee1). Never make any of them again
+colour-scheme words were added (commit 6c00289). Never make any of them again
 from a later dataset.
 """
 
@@ -226,12 +226,13 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
 
 
 def test_wording_that_sexualises_minors_is_caught_in_a_camera_word(dataset):
-    excluded = "shota"
+    # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
+    forbidden = "ショタ"
     word = selected_ids()["camera:telephoto_lens"]
     entry, record = dataset.entries[word], dataset.records[word]
     traits = record["visual_traits"]
-    bad_record = {**record, "visual_traits": {**traits, "en": {**traits["en"], "value": f"{traits['en']['value']} {excluded}"}}}
-    bad_entry = {**entry, "names": {**entry["names"], "en": {**entry["names"]["en"], "value": excluded}}}
+    bad_record = {**record, "visual_traits": {**traits, "en": {**traits["en"], "value": f"{traits['en']['value']} {forbidden}"}}}
+    bad_entry = {**entry, "names": {**entry["names"], "en": {**entry["names"]["en"], "value": forbidden}}}
 
     planted = replace(
         dataset, records={**dataset.records, word: bad_record}, entries={**dataset.entries, word: bad_entry}
@@ -698,7 +699,7 @@ def test_every_name_of_the_word_list_is_held(dataset):
 def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
 
-    assert len(before) == 10984 and len(dataset.entries) > len(before)
+    assert len(before) == 10995 and len(dataset.entries) > len(before)
     assert lost(before, dataset) == corrected_words("close-up", "wide_shot")
 
 

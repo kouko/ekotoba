@@ -894,11 +894,11 @@
 {"id": "ek-009282", "language": "en", "value": "pinhole camera", "verdict": "unsettled", "references": []}
 {"id": "ek-008864", "language": "zh", "value": "星空攝影", "verdict": "unsettled", "references": []}
 {"id": "ek-006572", "language": "ja", "value": "フィルム写真", "verdict": "unsettled", "references": []}
-{"id": "ek-011082", "language": "zh", "value": "終點攝影", "verdict": "unsettled", "references": []}
-{"id": "ek-011159", "language": "zh", "value": "正方形配色", "verdict": "unsettled", "references": []}
+{"id": "ek-011093", "language": "zh", "value": "終點攝影", "verdict": "unsettled", "references": []}
+{"id": "ek-011170", "language": "zh", "value": "正方形配色", "verdict": "unsettled", "references": []}
 {"id": "ek-008864", "language": "ja", "value": "星空写真", "verdict": "unsettled", "references": []}
-{"id": "ek-011062", "language": "ja", "value": "レンズボール", "verdict": "unsettled", "references": []}
-{"id": "ek-011135", "language": "en", "value": "Worm's Eye View", "verdict": "unsettled", "references": []}
+{"id": "ek-011073", "language": "ja", "value": "レンズボール", "verdict": "unsettled", "references": []}
+{"id": "ek-011146", "language": "en", "value": "Worm's Eye View", "verdict": "unsettled", "references": []}
 {"id": "ek-000294", "language": "zh", "value": "代入視角", "verdict": "unsettled", "references": []}
 {"id": "ek-000303", "language": "zh", "value": "斜角", "verdict": "unsettled", "references": []}
 {"id": "ek-000365", "language": "zh", "value": "頂視圖", "verdict": "unsettled", "references": []}
@@ -923,8 +923,8 @@
 {"id": "ek-009164", "language": "ja", "value": "マクロモード", "verdict": "unsettled", "references": []}
 {"id": "ek-009164", "language": "ja", "value": "接写モード", "verdict": "unsettled", "references": []}
 {"id": "ek-009164", "language": "ja", "value": "接写機能", "verdict": "unsettled", "references": []}
-{"id": "ek-011055", "language": "en", "value": "aliasing", "verdict": "unsettled", "references": []}
-{"id": "ek-011173", "language": "ja", "value": "鏡自撮り", "verdict": "unsettled", "references": []}
-{"id": "ek-011173", "language": "zh", "value": "鏡子自拍", "verdict": "unsettled", "references": []}
-{"id": "ek-011172", "language": "zh", "value": "泛光打法", "verdict": "unsettled", "references": []}
-{"id": "ek-011161", "language": "en", "value": "Rectangle", "verdict": "unsettled", "references": []}
+{"id": "ek-011066", "language": "en", "value": "aliasing", "verdict": "unsettled", "references": []}
+{"id": "ek-011184", "language": "ja", "value": "鏡自撮り", "verdict": "unsettled", "references": []}
+{"id": "ek-011184", "language": "zh", "value": "鏡子自拍", "verdict": "unsettled", "references": []}
+{"id": "ek-011183", "language": "zh", "value": "泛光打法", "verdict": "unsettled", "references": []}
+{"id": "ek-011172", "language": "en", "value": "Rectangle", "verdict": "unsettled", "references": []}
