@@ -305,10 +305,16 @@ Changed: a few names were selected. Its definitions are not used.
 - Name: 國家教育研究院 樂詞網
 - URL: https://terms.naer.edu.tw/
 - Retrieved: 2026-12-25
-- Licence: 樂詞網學術名詞開放授權：免費使用，須註明出處
+- Licence: 樂詞網學術名詞開放授權：免費使用，須註明出處；其中「國家教育研究院-新聞傳播學學術名詞」資料集：政府資料開放授權條款-第1版（https://data.gov.tw/license）
 
 Used for Chinese and some English names of design, camera and colour-scheme words. 資料出處：國家教育研究院樂詞網。
 Terms: https://terms.naer.edu.tw/mysite/about/2/
+
+The names whose address is https://data.gov.tw/dataset/15403 come from an open dataset with its own licence:
+
+國家教育研究院 2015 年上架「國家教育研究院-新聞傳播學學術名詞」（資料集頁面未標示版本號；取得日期 2026-12-26）
+此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+政府資料開放授權條款：https://data.gov.tw/license
 
 ## tagcomplete
 
