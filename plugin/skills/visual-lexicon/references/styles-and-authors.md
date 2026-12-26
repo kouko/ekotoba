@@ -130,7 +130,9 @@ In these columns 已查證 also covers 人工修正; `show` tells which it is.
 
 ## Sources and their passages
 
-`show` lists each source with its title, address, language and date. Below it stands
+`show` lists each source with its title, address, language and date. A book has its page
+and ISBN in place of an address: give the user title and page, not the date. An unverified
+text lists only the books that it rests on. Below each source stands
 one of these, or nothing when no passage was collected:
 
 - 來源原句: the words of the page, never translated. Quote it exactly; add a
@@ -138,7 +140,7 @@ one of these, or nothing when no passage was collected:
 - 來源改寫（非原文）: a paraphrase, because the page forbids reprinting. Keep this label,
   and never put the text in quotation marks or call it a quote. Quotation marks that
   stand inside it stay as they are.
-- （無原句：…）: neither exists, with the reason. The link still counts as a source.
+- （無原句：…）: neither exists, with the reason. The link or book still counts as a source.
 
 ## Creators
 
@@ -255,6 +257,8 @@ in `grep -E`. Print only the matching part (`-o`), because the lines are long.
   its `field` and `url`. Where `quote` is null, use the paraphrase with the same `url`; if
   there is none, `reason` is the reason of （無原句：…）. A page in `references` that is in
   neither list has no collected passage.
+- A `url` like `urn:isbn:9780000000002#page=12` is page 12 of the printed book with that
+  ISBN; `title` is the title of the book.
 - `origin_language_note`, when not null, says why no source in the language of origin
   could be used.
 - A technique does not list the styles that use it: search for its `id` in

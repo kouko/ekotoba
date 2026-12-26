@@ -191,7 +191,7 @@ those you recommend. For each:
 - the source of the text you rely on; also say if it is AI-made (AI 產生) or
   corrected by hand (人工修正). For a Wikipedia description (來源說明) add the
   article URL and revision. A source of a record has no revision: give its URL and
-  access date;
+  access date, or for a book its title and page instead;
 - for an entry with a record: whether its traits are 已查證, 未查證 or 人工修正, with the
   sources. A passage marked 來源改寫（非原文） is a paraphrase, never a quote.
   Without visual traits, do not say only 未查證: say that no checked description of the

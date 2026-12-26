@@ -215,6 +215,7 @@ import re
 from pathlib import Path
 
 from ekotoba.dataset import (
+    BOOK_ADDRESS,
     CREATOR_DOMAIN,
     LANGUAGES,
     REUSE_BANNED,
@@ -1034,11 +1035,22 @@ def _value_text(value, sources):
         ORIGIN_MARKS[value["origin"]],
         CONFIRMATIONS[value["confirmed_by"]],
         f"由簡體轉換，原文：{value['original']}" if value.get("original") else None,
-        f"條目：{value['article_url']}" if value.get("article_url") else None,
+        _article_text(value["article_url"]) if value.get("article_url") else None,
         f"版本：{value['revision']}" if value.get("revision") else None,
         LOCAL_ONLY if value.get("local_only") else None,
     ]
     return f"{value.get('name', value['value'])}［{'；'.join(note for note in notes if note)}］"
+
+
+def _article_text(url):
+    book = _book_page(url)
+    return f"書籍：{'，'.join(book)}" if book else f"條目：{url}"
+
+
+def _book_page(url):
+    """Return the page and ISBN of a book address as shown to the user, or None for a web address."""
+    book = BOOK_ADDRESS.fullmatch(url)
+    return (f"第 {book[2]} 頁", f"ISBN {book[1]}") if book else None
 
 
 def _record_text(record, groups, link_lines, dataset):
@@ -1112,13 +1124,16 @@ def _record_text(record, groups, link_lines, dataset):
         ):
             continue  # a longer quote of the same page holds these words
         if item["quote"] is None:
-            text = f"（無原句：{NO_QUOTE_REASONS.get(item['reason'], item['reason'])}）"
+            is_banned_book = item["reason"] == REUSE_BANNED and _book_page(item["url"])
+            reason = "不收錄書籍原文" if is_banned_book else NO_QUOTE_REASONS.get(item["reason"], item["reason"])
+            text = f"（無原句：{reason}）"
         else:
             text = f"來源原句：{item['quote']}"
         passages.setdefault(item["url"], {})[text] = None
     for number, page in enumerate(references.values(), 1):
         language = LANGUAGE_NAMES.get(page["language"], page["language"])
-        lines.append(f"依據 {number}：{page['title']}\t{page['url']}\t{language}\t取得日期 {page['retrieved']}")
+        address = "\t".join(_book_page(page["url"]) or [page["url"]])
+        lines.append(f"依據 {number}：{page['title']}\t{address}\t{language}\t取得日期 {page['retrieved']}")
         lines.extend(passages.pop(page["url"], ()))
     return "\n".join(lines)
 

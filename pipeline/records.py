@@ -17,7 +17,10 @@ research.jsonl    one researched value per row:
     "origin_language"     language of the subject's place of origin, or the
                           native language of a creator, such as "ja"
     "references"          [{"title", "url", "language", "retrieved"}], the pages
-                          read; "retrieved" is a date like "2026-12-24"
+                          read; "retrieved" is a date like "2026-12-24". A page of a
+                          printed book has the url
+                          "urn:isbn:<ISBN-13, digits only>#page=<printed page>" and
+                          the title of the book. So may every "url" below
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
     "credit_note"         only with the field "created", and optional: a text in Chinese
@@ -150,16 +153,16 @@ regional form fails the build, and so does a style on either side.
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
 languages at least, and one is in the origin language or the note says why not.
-All editions of Wikipedia count as one host.
+All editions of Wikipedia count as one host, and so do all pages of one ISBN.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
 own language. Any change to the value, its references, origin language or notes
-changes the hash. An unverified value is published without its references.
+changes the hash. An unverified value is published with its references to books only.
 
 A quote is outside the hash: it adds evidence and changes no statement. It is on
 the record while a published value of its field, in any language, has the page in
-its references. A quote whose page left them, or whose values are all unverified,
-is left off, which does not fail the build; `Records.left_off_quotes` names it.
+its references. A quote whose page left them, or a web page whose values are all
+unverified, is left off, which does not fail the build; `Records.left_off_quotes` names it.
 The same holds for a paraphrase. It is also left off unless its check has its hash
 and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 
@@ -184,8 +187,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, entry_groups,
-    may_lack_traits, normalise,
+    BOOK_ADDRESS, CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY,
+    entry_groups, may_lack_traits, normalise,
 )
 from pipeline.files import read_rows
 
@@ -419,17 +422,21 @@ def _in_order(families):
 
 def _researched(row, check):
     content = _in_order(row["value"]) if row["field"] == "families" else row["value"]
-    if not _is_verified(row, check):
-        return _value(content, RESEARCH_SOURCE, "ai")
     origin = _main_language(row["origin_language"])
     references = sorted(
         row["references"], key=lambda page: (_main_language(page["language"]) != origin, page["language"], page["url"])
     )
+    if not _is_verified(row, check):
+        books = [page for page in references if _is_book(page["url"])]
+        return _value(content, RESEARCH_SOURCE, "ai", references=books)
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
 
 
 def _site(url):
-    """Return the host of the address; the Wikipedias of all languages are one, as they copy from each other."""
+    """Return the host of the address, or the ISBN of a book.
+
+    The Wikipedias of all languages are one, as they copy from each other.
+    """
     host = _page(url)[0]
     return "wikipedia.org" if host.endswith(".wikipedia.org") else host
 
@@ -853,7 +860,21 @@ def _check_language(code):
     _check(_is_language(code), f"{code!r} is no language code")
 
 
+def _is_book(url):
+    return urlsplit(url).scheme == "urn"
+
+
+def _check_book(url):
+    book = BOOK_ADDRESS.fullmatch(url)
+    _check(book, f"{url!r} is not of the form urn:isbn:<ISBN-13>#page=<printed page>")
+    weighted = sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(book[1]))
+    _check(weighted % 10 == 0, f"the ISBN of {url!r} has a wrong check digit")
+
+
 def _check_address(url):
+    if _is_book(url):
+        _check_book(url)
+        return
     address = urlsplit(url)
     _check(address.scheme in ("http", "https") and address.hostname, f"{url!r} is no web address")
     host, path, query = _page(url)
@@ -862,7 +883,12 @@ def _check_address(url):
 
 
 def _page(url):
-    """Return the host, path and query, the same for each spelling of the address of one page."""
+    """Return the host, path and query, the same for each spelling of the address of one page.
+
+    A book is one page here, whose host is its ISBN.
+    """
+    if _is_book(url):
+        return BOOK_ADDRESS.fullmatch(url)[1], "", ""
     address = urlsplit(url)
     return address.hostname.rstrip(".").removeprefix("www."), unquote(address.path).rstrip("/"), unquote(address.query)
 

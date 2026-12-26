@@ -69,6 +69,10 @@ def wikipedia(language):
     return {**page(language), "url": f"https://{language}.wikipedia.org/wiki/Hair"}
 
 
+def book(page_number=12, isbn="9780000000002", **changes):
+    return {**page("ja"), "title": "架空の髪型図鑑", "url": f"urn:isbn:{isbn}#page={page_number}", **changes}
+
+
 def research(entry_id, field, language, value, **changes):
     return {
         "id": entry_id, "field": field, "language": language, "value": value, "derived_from": [],
@@ -307,12 +311,29 @@ def test_change_after_the_check_makes_a_value_unverified(stored, out, changes): 
     assert (trait["verified_by"], trait["references"]) == (None, [])
 
 
+def test_unverified_text_keeps_its_book(stored, out):  # noqa: F811
+    row = research(TERM, "visual_traits", "en", "Bright hair.", references=[page("ja"), book(), page("en")])
+    add_rows(stored, "records/research.jsonl", row)
+    add_rows(stored, "records/checks.jsonl", check(row, result="unsupported", reason="No page mentions hair."))
+    add_rows(stored, "records/source-quotes.jsonl", banned_page(url=book()["url"]), banned_page())
+
+    assert [quote["url"] for quote in build(stored, RECORD_CLAIMS, out).left_off_quotes] == [page("ja")["url"]]
+
+    record = load(out).records[TERM]
+    trait = record["visual_traits"]["en"]
+    assert (trait["verified_by"], trait["references"]) == (None, [book()])
+    assert [quote["url"] for quote in record["source_quotes"]] == ["urn:isbn:9780000000002#page=12"]
+
+
 @pytest.mark.parametrize(
     ("changes", "result", "verified_by"),
     [
         ({"references": [page("ja"), page("ja", "other")]}, {}, None),
         ({"references": [page("ja"), {**page("en", "ja"), "url": "https://ja.example.org/en"}]}, {}, None),
         ({"references": [wikipedia("ja"), wikipedia("en")]}, {}, None),
+        ({"references": [book(), book(isbn="9780000000019")]}, {}, None),
+        ({"references": [book(), book(13, language="en")]}, {}, None),
+        ({"references": [book(), page("en")]}, {}, "ai"),
         ({"references": [wikipedia("ja"), page("en")]}, {}, "ai"),
         ({"references": [page("zh"), page("en")]}, {}, None),
         ({"references": [page("zh"), page("en")], "origin_language_note": "The only page is gone."}, {}, "ai"),
@@ -320,7 +341,8 @@ def test_change_after_the_check_makes_a_value_unverified(stored, out, changes): 
         ({}, {"result": "unsupported", "reason": "No page mentions hair."}, None),
         ({}, {}, "ai"),
     ],
-    ids=["one-language", "one-host", "two-wikipedias", "wikipedia-and-another", "no-origin-language", "origin-language-explained", "copied-page", "unsupported",
+    ids=["one-language", "one-host", "two-wikipedias", "books-of-one-language", "pages-of-one-book",
+         "book-and-web-page", "wikipedia-and-another", "no-origin-language", "origin-language-explained", "copied-page", "unsupported",
          "two-sources"],
 )
 def test_source_rule(stored, out, changes, result, verified_by):  # noqa: F811
@@ -738,6 +760,10 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         ("research", {name: TRAIT[name] for name in TRAIT if name != "origin_language"}, "origin_language"),
         ("research", {**TRAIT, "derived_from": ["nowhere"]}, "nowhere"),
         ("research", {**TRAIT, "references": [{**page("ja"), "url": "a book"}]}, "a book"),
+        ("research", {**TRAIT, "references": [{**page("ja"), "url": "ftp://ja.example.org/page"}]}, "no web address"),
+        pytest.param("research", {**TRAIT, "references": [book(isbn="9780000000003")]}, "check digit", id="isbn-check-digit"),
+        pytest.param("research", {**TRAIT, "references": [book("")]}, "printed page", id="book-page-malformed"),
+        pytest.param("source-quotes", source_quote(url="urn:isbn:9780000000002"), "printed page", id="book-page-missing"),
         ("research", {**TRAIT, "references": [{**page("ja"), "retrieved": "yesterday"}]}, "yesterday"),
         ("research", {**TRAIT, "origin_language_note": "No page."}, "origin_language_note"),
         ("research", original_name(language="ja"), "'ja'"),

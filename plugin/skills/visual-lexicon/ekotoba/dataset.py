@@ -118,7 +118,9 @@ A record value is {"value", "source", "origin": as in a value,
 "references" is never empty when "verified_by" is "ai", unless the value itself
 is an empty list. The note says why no source in the language of the subject's
 place of origin was usable. A reference is {"title", "url", "language",
-"retrieved"}, all texts: a language code such as "ja", and a date.
+"retrieved"}, all texts: a language code such as "ja", and a date. The "url" of a
+printed book has the form of BOOK_ADDRESS, and its "title" is that of the book. The
+references of an unverified value name only the books that it rests on.
 
 The local Danbooru wiki file is not part of the folder. Its rows are
 {"tag", **value} with an English description. A value joined from it is not part
@@ -127,6 +129,7 @@ of the dataset: it is unconfirmed and carries "local_only": true.
 
 import hashlib
 import json
+import re
 import unicodedata
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -146,6 +149,8 @@ MAKER_ROLES = {  # those whose holders make pictures or objects
 }
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
 QUOTE_LIMIT = 300  # characters, also of a paraphrase
+# A page of a printed book: its ISBN-13 and the printed page number.
+BOOK_ADDRESS = re.compile("urn:isbn:(97[89][0-9]{10})#page=([1-9][0-9]*)")
 REUSE_BANNED = "reuse not allowed"  # the reason of a missing quote that a paraphrase may stand in for
 
 
