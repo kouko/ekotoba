@@ -34,4 +34,4 @@ The move comes first and changes no answer, so that any later difference comes f
 1. The colour-culture branch names old paths; its documents need the new ones after the merge. It holds no dataset change.
 2. Installed copies of the plugin keep the old skill name until the plugin is updated.
 
-user-decided — second-vendor selection-confirmed: google
+user-decided — second-vendor selection-confirmed: gemini
