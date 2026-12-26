@@ -1,11 +1,11 @@
 # Character design skill — acceptance test evidence
 
-Tried on 2026-12-27, in a clean copy of the project at b5e70e3.
+Tried on 2026-12-27, in a clean copy of the project at 13b0fcb.
 
 Four testers who did not build the change each judged their own rows, first at e81be26 and again,
 after one fix (e81be26..8a4a05b), at 8a4a05b. The closing review then found a wrong book
 citation; after its fix (b5e70e3) tester D tried rows 4, 5, 8, 12 and 13 again. 13b0fcb changes two
-words that tester D named and was not tried again. Each tester played both the user (fixed messages) and
+words that tester D named; there tester D tried row 12 again and carried over the rest. Each tester played both the user (fixed messages) and
 the AI. The complete package suite passed at every one of these commits (`uv run pytest`, through `package-tests`).
 The rows below point to the testers' own records, which follow unchanged. File names in them are
 relative to each tester's temporary folder and are not committed.
@@ -549,3 +549,20 @@ Tool: verify.py, 30 distinct tags, all 確認, stored tag and name agree. First 
 ##### Carried over
 - 1, 2, 3, 6, 7, 9, 10, 11, 15-21: SKILL.md and templates/character-file.md have an empty diff; the changed method files altered only wording, sources and impressions, no rule on who decides, asking, lookup, saving, changing or pictures.
 - 14: diff e916809..b5e70e3 over plugin/skills/visual-lexicon is 0 bytes.
+
+#### Re-run at 13b0fcb
+2026-12-27, clone c1 at 13b0fcb38a4517d362b75afb9e48f04e13e97c56, clean; the skill files are present and the lookup answers (`check makeup`: 確認).
+Diff b5e70e3..13b0fcb: two files, one word each: body.md:27 "moderate" -> "modest", costume.md:73 "balance" -> "unity".
+
+##### Row 12 - re-tested: works
+- body.md:27 against 双木樹 p.19 (page image): early-20s male, little thickness, muscle restrained. Holds.
+- costume.md:73 against 双木樹 p.57 and 141 (page images): both say repeated motifs give unity. Holds.
+  The three page images were opened in the run at b5e70e3 and compared again with the new wording; they were not reopened.
+- Section scan: 46 sections, none without a source or own-suggestion mark.
+- All other citations are byte-identical to b5e70e3, where they were judged; both nits are closed.
+
+##### Carried over
+- 4, 5, 8, 13: no text these rows depend on changed. "modest" concerns only the build of a man in his early 20s; "unity" only the stated effect of repeated motif cues. The character used at b5e70e3 is a woman without a motif, so neither line was used. Habits, expressions, impressions and the sheet template are unchanged.
+- 1: a man's build may now be worded slightly leaner, but the row asks that a build is present, which does not depend on the word.
+- 2, 3, 6, 7, 9, 10, 11, 15-21: SKILL.md, both templates and all rules are unchanged.
+- 14: diff e916809..13b0fcb over plugin/skills/visual-lexicon is 0 bytes.
