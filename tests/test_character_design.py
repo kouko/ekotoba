@@ -4,6 +4,7 @@ Whether a conversation leads to a good character is a question of meaning, so
 fresh agents check that. Here the fields and the sources are really there.
 """
 
+import json
 import re
 from pathlib import Path
 
@@ -144,3 +145,11 @@ def test_instructions_name_every_method_and_template_and_only_files_that_exist()
 
     assert held - named == set()
     assert [path for path in sorted(named) if not (SKILL / path).exists()] == []
+
+
+def test_plugin_manifest_and_readme_mention_the_skill():
+    plugin = SKILL.parents[1]
+    manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+
+    assert "character" in manifest["description"] and SKILL.name in manifest["keywords"]
+    assert f"`{SKILL.name}`" in (plugin.parent / "README.md").read_text(encoding="utf-8")
