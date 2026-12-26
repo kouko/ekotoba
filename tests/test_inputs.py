@@ -123,7 +123,10 @@ NAMED_CREATORS = {  # common style -> the creators that its texts name as its ma
 }
 GENERAL_NOTICE_SITES = {"www.ithome.com", "www.scantips.com"}  # "all rights reserved", and nothing on quoting
 # They forbid reprinting.
-BANNED_SITES = {"www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp"}
+BANNED_SITES = {
+    "www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp", "fstoppers.com", "personal.canon.jp",
+    "global.canon",
+}
 NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
 TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
     "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),
@@ -170,6 +173,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
     "anodized aluminum": "anodized",
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
+CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
 
 
 def categories():
@@ -752,8 +756,8 @@ def test_at_least_270_priority_words_are_verified_and_80_are_furniture(built):
     assert len(verified_words(built, furniture)) >= 80
 
 
-def priority_outcomes(outcome):
-    rows = read_rows(DESIGN_RESEARCH / "priority-outcomes.jsonl")
+def priority_outcomes(outcome, folder=DESIGN_RESEARCH):
+    rows = read_rows(folder / "priority-outcomes.jsonl")
     assert [row["key"] for row in rows if not row["reason"].strip()] == []
     return {row["key"] for row in rows if row["outcome"] == outcome}
 
@@ -780,6 +784,44 @@ def test_verified_word_without_background_is_listed(built):
 
     assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
     assert without == priority_outcomes("no background")
+
+
+def priority_camera_words():
+    """Return {key: its id} of the camera and colour-scheme words marked for checking."""
+    ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    listed = {row.get("id") or ids[row["key"]] for row in read_rows(CAMERA_RESEARCH / "word-list.jsonl") if row["priority"]}
+    return {key: entry_id for key, entry_id in ids.items() if entry_id in listed}
+
+
+def test_every_priority_camera_word_is_verified_or_explained(built):
+    words = priority_camera_words()
+    verified = verified_words(built, words)
+    required = {row["id"] for row in stored("records/required")}
+
+    assert len(words) == 118
+    assert {"camera:telephoto_lens", "scheme:triadic", "long_exposure", "motion_blur"} <= verified.keys()
+    assert words.keys() - verified.keys() == priority_outcomes("unverified", CAMERA_RESEARCH)
+    # The build stops when a required word loses its check, so a verified word that is not required has a reason.
+    assert {key for key in verified if words[key] not in required} == priority_outcomes("not required", CAMERA_RESEARCH)
+
+
+def test_priority_camera_word_with_unsupported_text_stays_unverified(built, capsys):
+    words, unverified = priority_camera_words(), priority_outcomes("unverified", CAMERA_RESEARCH)
+
+    assert {"camera:passport_photo", "camera:spirit_photography", "scheme:dominant_color"} <= unverified
+    for key in unverified:
+        assert main(["show", words[key]], root=built[1]) == 0
+        shown = capsys.readouterr().out
+        assert "未查證" in shown, key
+        assert [line for line in shown.splitlines() if "視覺特徵：" in line and "已查證" in line] == [], key
+
+
+def test_verified_camera_word_without_background_is_listed(built):
+    verified = verified_words(built, priority_camera_words())
+    without = {key for key, record in verified.items() if not any(record["historical_background"].values())}
+
+    assert "camera:lensball_photography" in without and "camera:telephoto_lens" not in without
+    assert without == priority_outcomes("no background", CAMERA_RESEARCH)
 
 
 LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}

@@ -343,7 +343,7 @@
 {"id": "ek-000346", "language": "zh", "value": "腳底，大部分腳底可見時使用", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脚底，大部分脚底可见时使用"}
 {"id": "ek-000347", "language": "zh", "value": "由金屬環相連的鎖鏈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由金属环相连的锁链"}
 {"id": "ek-000348", "language": "zh", "value": "現實中存在或曾存在的動物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "现实中存在或曾存在的动物"}
-{"id": "ek-000349", "language": "zh", "value": "部分畫面失焦模糊的景深效果", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "部分画面失焦模糊的景深效果"}
+{"id": "ek-000349", "language": "zh", "value": "部分畫面失焦模糊的景深效果", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "部分画面失焦模糊的景深效果"}
 {"id": "ek-000350", "language": "zh", "value": "穿著花花公子兔女郎制服的女性", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿着花花公子兔女郎制服的女性"}
 {"id": "ek-000351", "language": "zh", "value": "畫成實心圓或橢圓的塊狀腮紅", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "画成实心圆或椭圆的块状腮红"}
 {"id": "ek-000352", "language": "zh", "value": "扁平圓頂、無帽簷的貝雷帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扁平圆顶、无帽檐的贝雷帽"}
@@ -748,7 +748,7 @@
 {"id": "ek-000756", "language": "zh", "value": "用來喝冷飲的玻璃杯", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用来喝冷饮的玻璃杯"}
 {"id": "ek-000757", "language": "zh", "value": "球形物體，常用於體育運動和遊戲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "球形物体，常用于体育运动和游戏"}
 {"id": "ek-000758", "language": "zh", "value": "把一隻或兩隻袖子捲起來，如為降溫或防髒", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把一只或两只袖子卷起来，如为降温或防脏"}
-{"id": "ek-000759", "language": "zh", "value": "以單色為主、僅局部用彩色突出的圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以单色为主、仅局部用彩色突出的图"}
+{"id": "ek-000759", "language": "zh", "value": "以單色為主、僅局部用彩色突出的圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以单色为主、仅局部用彩色突出的图"}
 {"id": "ek-000760", "language": "zh", "value": "閉嘴向下吐舌的表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "闭嘴向下吐舌的表情"}
 {"id": "ek-000761", "language": "zh", "value": "各種款式的白色長褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "各种款式的白色长裤"}
 {"id": "ek-000762", "language": "zh", "value": "縫在衣物上用來裝小物件的口袋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "缝在衣物上用来装小物件的口袋"}
@@ -2215,7 +2215,7 @@
 {"id": "ek-002251", "language": "zh", "value": "繫在腰部正前方、收緊腰身的蝴蝶結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在腰部正前方、收紧腰身的蝴蝶结"}
 {"id": "ek-002252", "language": "zh", "value": "天然形成的大型流動水體", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "天然形成的大型流动水体"}
 {"id": "ek-002253", "language": "zh", "value": "束在下巴下方胸前的馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "束在下巴下方胸前的马尾"}
-{"id": "ek-002254", "language": "zh", "value": "以棕褐色調呈現、仿舊照片質感的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以棕褐色调呈现、仿旧照片质感的画面"}
+{"id": "ek-002254", "language": "zh", "value": "以棕褐色調呈現、仿舊照片質感的畫面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以棕褐色调呈现、仿旧照片质感的画面"}
 {"id": "ek-002255", "language": "zh", "value": "襯衫領下打結的粉色領帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衬衫领下打结的粉色领带"}
 {"id": "ek-002256", "language": "zh", "value": "帶條紋圖案的襪子或及膝襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带条纹图案的袜子或及膝袜"}
 {"id": "ek-002257", "language": "zh", "value": "嘴角下撇、形似側向3的皺眉表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "嘴角下撇、形似侧向3的皱眉表情"}
@@ -3020,7 +3020,7 @@
 {"id": "ek-003070", "language": "zh", "value": "單臂環住他人後頸", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单臂环住他人后颈"}
 {"id": "ek-003071", "language": "zh", "value": "用於娛樂的物品，常為某物的模型或復刻", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于娱乐的物品，常为某物的模型或复刻"}
 {"id": "ek-003072", "language": "zh", "value": "半閉或天生細長的眼睛，並非用力眯起", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "半闭或天生细长的眼睛，并非用力眯起"}
-{"id": "ek-003073", "language": "zh", "value": "光源向外放射出的多條細長光芒", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "光源向外放射出的多条细长光芒"}
+{"id": "ek-003073", "language": "zh", "value": "光源向外放射出的多條細長光芒", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "光源向外放射出的多条细长光芒"}
 {"id": "ek-003074", "language": "zh", "value": "帶假角的頭飾，頭盔另計", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带假角的头饰，头盔另计"}
 {"id": "ek-003075", "language": "zh", "value": "紫色外套，長度蓋過腰部的上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "紫色外套，长度盖过腰部的上衣"}
 {"id": "ek-003076", "language": "zh", "value": "竹骨糊紙或絹的日式圓形團扇", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "竹骨糊纸或绢的日式圆形团扇"}
@@ -3892,7 +3892,7 @@
 {"id": "ek-003957", "language": "zh", "value": "招手示意對方過來的動作", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "招手示意对方过来的动作"}
 {"id": "ek-003958", "language": "zh", "value": "天亮到中午之間的早晨時段", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "天亮到中午之间的早晨时段"}
 {"id": "ek-003959", "language": "zh", "value": "廚房浴室中放水的固定龍頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "厨房浴室中放水的固定龙头"}
-{"id": "ek-003960", "language": "zh", "value": "以低對比、低飽和度、高明度的淺淡色系（粉彩/馬卡龍色）為主的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以低对比、低饱和度、高明度的浅淡色系（粉彩/马卡龙色）为主的画面"}
+{"id": "ek-003960", "language": "zh", "value": "以低對比、低飽和度、高明度的淺淡色系（粉彩/馬卡龍色）為主的畫面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以低对比、低饱和度、高明度的浅淡色系（粉彩/马卡龙色）为主的画面"}
 {"id": "ek-003961", "language": "zh", "value": "襪口帶蕾絲邊的過膝襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "袜口带蕾丝边的过膝袜"}
 {"id": "ek-003962", "language": "zh", "value": "貼身直筒剪裁的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "贴身直筒剪裁的连衣裙"}
 {"id": "ek-003963", "language": "zh", "value": "套在手上使用的利爪狀武器", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "套在手上使用的利爪状武器"}
@@ -5524,7 +5524,7 @@
 {"id": "ek-005637", "language": "zh", "value": "方形開口的衣領", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "方形开口的衣领"}
 {"id": "ek-005638", "language": "zh", "value": "豆莢中生長的各種豆類蔬菜", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "豆荚中生长的各种豆类蔬菜"}
 {"id": "ek-005639", "language": "zh", "value": "眼睛下方突出的顴骨", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "眼睛下方突出的颧骨"}
-{"id": "ek-005640", "language": "zh", "value": "用超自然力量使物體或人懸停空中", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用超自然力量使物体或人悬停空中"}
+{"id": "ek-005640", "language": "zh", "value": "用超自然力量使物體或人懸停空中", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用超自然力量使物体或人悬停空中"}
 {"id": "ek-005641", "language": "zh", "value": "紅色皮膚的鬼，常與藍鬼成對出現", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "红色皮肤的鬼，常与蓝鬼成对出现"}
 {"id": "ek-005642", "language": "zh", "value": "漂浮在天空中的自然陸地", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "漂浮在天空中的自然陆地"}
 {"id": "ek-005643", "language": "zh", "value": "帶多條條紋的髮帶，只有兩色時改用雙色髮帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带多条条纹的发带，只有两色时改用双色发带"}
@@ -6338,7 +6338,6 @@
 {"id": "ek-006474", "language": "zh", "value": "畫面中出現的筆刷痕跡", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画面中出现的笔刷痕迹"}
 {"id": "ek-006475", "language": "zh", "value": "整張圖配色被反相處理", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "整张图配色被反相处理"}
 {"id": "ek-006476", "language": "zh", "value": "用彩色墨水繪製的作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用彩色墨水绘制的作品"}
-{"id": "ek-006477", "language": "zh", "value": "模擬鏡頭柔焦、主體清晰而邊緣模糊的手法", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "模拟镜头柔焦、主体清晰而边缘模糊的手法"}
 {"id": "ek-006478", "language": "zh", "value": "用3D建模軟件ZBrush製作或編輯的作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用3D建模软件ZBrush制作或编辑的作品"}
 {"id": "ek-006479", "language": "zh", "value": "帶有八九十年代懷舊感的蒸汽波美術風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "带有八九十年代怀旧感的蒸汽波美术风格"}
 {"id": "ek-006480", "language": "zh", "value": "用不同濃淡的墨繪製的畫作，也包括日本等地的水墨畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用不同浓淡的墨绘制的画作，也包括日本等地的水墨画"}
@@ -6393,7 +6392,6 @@
 {"id": "ek-006533", "language": "zh", "value": "做成明信片樣式的圖片", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "做成明信片样式的图片"}
 {"id": "ek-006535", "language": "zh", "value": "由點線曲線等幾何形狀直接生成的矢量圖形", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "由点线曲线等几何形状直接生成的矢量图形"}
 {"id": "ek-006536", "language": "zh", "value": "把部分區域壓成純黑以突出受光部位的強烈明暗對比畫法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "把部分区域压成纯黑以突出受光部位的强烈明暗对比画法"}
-{"id": "ek-006557", "language": "zh", "value": "以冷暖對比為主、色彩強烈對照的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以冷暖对比为主、色彩强烈对照的画面"}
 {"id": "ek-006619", "language": "zh", "value": "以過去人們想像的未來為主題的復古未來主義", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以过去人们想象的未来为主题的复古未来主义"}
 {"id": "ek-006633", "language": "zh", "value": "強調可持續、環保與樂觀未來的科幻流派", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "强调可持续、环保与乐观未来的科幻流派"}
 {"id": "ek-006636", "language": "zh", "value": "村上隆創立、受漫畫動畫影響的後現代藝術流派", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "村上隆创立、受漫画动画影响的后现代艺术流派"}

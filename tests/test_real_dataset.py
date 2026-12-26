@@ -16,6 +16,7 @@ import hashlib
 import json
 import re
 import shutil
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,7 @@ from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, norma
 from pipeline import maintain
 from test_build import contents
 from test_inputs import (  # noqa: F401 (cache is a fixture)
+    CAMERA_RESEARCH,
     ERAS,
     REFUTED,
     SEXUALISES_MINORS,
@@ -44,7 +46,6 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
 BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
-CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
@@ -166,29 +167,50 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     assert [text for text in dress if is_forbidden(text)] == []
 
 
-def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
+def ids_with_wording_that_sexualises_minors(dataset):
+    """Return the ids of such records, and of such entries among those added since before the design words."""
     is_forbidden = finder_of_wording_that_sexualises_minors()
-    names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
-
-    found = [
+    added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    assert dataset.records and len(added) > 1150
+    records = [
         entry_id
         for entry_id, record in dataset.records.items()
         if is_forbidden(json.dumps(record, ensure_ascii=False))
     ]
+    entries = [
+        entry_id
+        for entry_id in sorted(added)
+        if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
+    ]
+    return records, entries
+
+
+def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
+    names = {normalise(row["name"]) for row in stored("stylebook") if row["key"] in SEXUALISES_MINORS}
+
     named = [
         entry_id
         for entry_id, entry in dataset.entries.items()
         if names & {normalise(text) for text in texts(entry, "names", "synonyms")}
     ]
-    added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
-    worded = [
-        entry_id
-        for entry_id in sorted(added)
-        if any(map(is_forbidden, texts(dataset.entries[entry_id], "names", "synonyms", "descriptions")))
-    ]
 
-    assert len(names) == 2 and dataset.records and len(added) > 1150
-    assert (found, named, worded) == ([], [], [])
+    assert len(names) == 2 and named == []
+    assert ids_with_wording_that_sexualises_minors(dataset) == ([], [])
+
+
+def test_wording_that_sexualises_minors_is_caught_in_a_camera_word(dataset):
+    excluded = "shota"
+    word = selected_ids()["camera:telephoto_lens"]
+    entry, record = dataset.entries[word], dataset.records[word]
+    traits = record["visual_traits"]
+    bad_record = {**record, "visual_traits": {**traits, "en": {**traits["en"], "value": f"{traits['en']['value']} {excluded}"}}}
+    bad_entry = {**entry, "names": {**entry["names"], "en": {**entry["names"]["en"], "value": excluded}}}
+
+    planted = replace(
+        dataset, records={**dataset.records, word: bad_record}, entries={**dataset.entries, word: bad_entry}
+    )
+
+    assert ids_with_wording_that_sexualises_minors(planted) == ([word], [word])
 
 
 # Acceptance 1 of the first dataset

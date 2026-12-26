@@ -1,0 +1,26 @@
+{"key": "camera:advertising_photography", "outcome": "unverified", "reason": "visual_traits insufficient: the general pages say how such pictures are made, not what is seen; MBA智库 is an unreferenced wiki. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:catchlight", "outcome": "no background", "reason": "The researcher entered no background and recorded no reason."}
+{"key": "camera:eye_level_shot", "outcome": "no background", "reason": "The researcher entered no background and recorded no reason."}
+{"key": "camera:forced_perspective", "outcome": "no background", "reason": "historical_background: no source outside English gives the history"}
+{"key": "camera:headshot", "outcome": "no background", "reason": "historical_background insufficient: no source says how the headshot look arose"}
+{"key": "camera:jaggies", "outcome": "unverified", "reason": "Not researched: the duplicate check found it to be the same thing as the held word jaggy_lines (ek-002064)."}
+{"key": "camera:lensball_photography", "outcome": "no background", "reason": "no background: no origin or cause stated on a usable page in two languages"}
+{"key": "camera:multiple_image_filter", "outcome": "no background", "reason": "background: only one source (the Wikipedia lens-filter article) describes the multi-image filter's construction; no page naming this filter was found in a second language"}
+{"key": "camera:passport_photo", "outcome": "unverified", "reason": "The background is verified. The checker supported the traits, but they rest on a Taiwanese and a Japanese page, while the research names English as the language of origin and gives no note on why it has no English page, so they stay unverified."}
+{"key": "camera:press_photography", "outcome": "unverified", "reason": "visual_traits: no source names a feature seen in the picture itself. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:spirit_photography", "outcome": "unverified", "reason": "visual_traits: the ghostly figure is described by one source only (Getty, on Mumler); no second source in another language bears it. A supported background exists in the research, but a record without traits cannot hold one."}
+{"key": "camera:stock_photo", "outcome": "no background", "reason": "historical_background insufficient: the sources read link no cause to a visible result in stock pictures"}
+{"key": "camera:super_telephoto_lens", "outcome": "no background", "reason": "The researcher entered no background and recorded no reason."}
+{"key": "camera:two_shot", "outcome": "no background", "reason": "The researcher entered no background and recorded no reason."}
+{"key": "camera:ultra_wide_angle_lens", "outcome": "no background", "reason": "The researcher entered no background and recorded no reason."}
+{"key": "camera:worms_eye_view", "outcome": "no background", "reason": "new, more extreme than held ek-000422; no page ties a cause to the look"}
+{"key": "levitation", "outcome": "no background", "reason": "entry means a floating figure in general (pose), not the photo trick; no background: history pages are Wikipedia only"}
+{"key": "muted_color", "outcome": "no background", "reason": "no source for a history of the term"}
+{"key": "muted_color", "outcome": "not required", "reason": "The traits are verified. No page read gives a Japanese main name, and a required word of the older entries needs a name in Chinese, Japanese and English."}
+{"key": "scheme:accent_colour", "outcome": "no background", "reason": "no source for a history of the term"}
+{"key": "scheme:dominant_color", "outcome": "unverified", "reason": "visual_traits: only Japanese sources (megasoft); color-site bars ClaudeBot and its English edition is a translation; no independent source first written in another language found"}
+{"key": "scheme:tone_in_tone", "outcome": "no background", "reason": "background (Judd similarity principle) stated only in Japanese sources"}
+{"key": "scheme:tone_on_tone", "outcome": "no background", "reason": "background (Judd similarity principle) stated only in Japanese sources"}
+{"key": "spot_color", "outcome": "no background", "reason": "meaning researched: colour accent in a monochrome picture; no page ties a historical cause to it"}
+{"key": "style:panoramic", "outcome": "not required", "reason": "The texts are verified. No page read gives a Japanese main name, and a required word of the older entries needs a name in Chinese, Japanese and English."}
+{"key": "tilt-shift_photography", "outcome": "not required", "reason": "Traits and background are verified. It is a style entry, and its families and necessary conditions were not researched, so it is not a required style."}
