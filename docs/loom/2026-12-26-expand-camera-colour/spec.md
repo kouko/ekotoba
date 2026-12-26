@@ -1,27 +1,30 @@
 # Camera, photography and colour-scheme vocabulary — spec
-intent: 2026-12-26-expand-camera-colour@e0cafb2
-confirmed-behavior: 2026-12-26 @e3f69be
+intent: 2026-12-26-expand-camera-colour@3fcb239
+confirmed-behavior: 2026-12-26 @ec4cb8d
 pre-build-review: not-required — only words are added, in existing categories, fields and commands; no output or record format changes
 
 Terms: a **camera word** names a lens, focus, exposure, filter, optical fault, film,
 process, camera type or shooting technique whose effect is visible in one still
 picture. A **scheme word** names a method of choosing colours that go together, or a
 colour treatment of the whole picture. A **priority word** is a common word marked for
-checking in `research/word-list.jsonl`. **Verified**, **unverified**, **record**,
+checking in `research/word-list.jsonl`. The **chosen term lists** are the photography, lens,
+light, film and colour-scheme rows of the NAER lists 新聞傳播學名詞, 視覺藝術名詞 and
+設計學, the photography and colour branches of Getty AAT, and the camera, lens, image and
+colour terms of the MovieLabs vocabulary v1.1. **Verified**, **unverified**, **record**,
 **entry** and **lookup** mean what the specs of the earlier changes say.
 
 ## Requirements
 REQ-1 — Camera words
-  WHEN the user searches a checked priority camera word by its recorded Chinese, Japanese or English name, the lookup shall find its entry; each of the eight groups (lenses and optics, focus and depth of field, exposure and shutter, filters, optical faults, film and processing, camera types, special techniques) shall hold at least five words, and 長焦 and 長曝光 shall each find the word they name → Acceptance #1
+  WHEN the user searches a checked priority camera word by its recorded Chinese, Japanese or English name, the lookup shall find its entry; each of the eight groups (lenses and optics, focus and depth of field, exposure and shutter, filters, optical faults, film and processing, camera types, special techniques) shall hold words, and 長焦 and 長曝光 shall each find the word they name → Acceptance #1
 
 REQ-2 — Scheme words
   WHEN the user searches a checked priority scheme word by its recorded Chinese, Japanese or English name, the lookup shall find its entry; 分裂補色, 三角配色 and 青橙色調 shall each find the word they name → Acceptance #2
 
-REQ-3 — About 200 new words
-  The dataset shall gain at least 180 words from the word list; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #3
+REQ-3 — The chosen term lists are covered
+  Every row of the chosen term lists shall have an outcome in `research/list-review.jsonl`: added, already held with its id, or left out with a reason; the dataset shall hold every word marked as added; a missing Chinese or Japanese name shall be shown as （無資料） and the word shall still be found by its English name → Acceptance #3
 
 REQ-4 — Priority words verified, the rest marked
-  The dataset shall hold at least 72 priority words whose visible traits are verified, counting words held before the change that are verified in it, and WHEN the user opens one, the lookup shall show the historical background where one is sourced, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證 → Acceptance #4
+  Every priority word shall either have verified visible traits or be listed with the reason why its sources do not suffice, and WHEN the user opens a verified one, the lookup shall show the historical background where one is sourced, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證 → Acceptance #4
 
 REQ-5 — Existing words stay
   WHEN the expanded dataset is built, every entry id held before the change shall still open the same word, every name, synonym and tag that found it before shall still find it, and no word of the word list that the dataset already holds shall gain a second entry → Acceptance #5
@@ -41,7 +44,7 @@ REQ-5 — Existing words stay
 - Research and checking follow the earlier changes: two independent sources in two languages, origin language first, all Wikipedia editions count as one source, a separate checker, quotes found word for word, paraphrases for pages that forbid reprinting, no text from sites that ban AI use, retold foreign material traced to the original. user-decided.
 - A word with no source for its name is left out. Text of unverified words comes only from a source under a usable licence; AI knowledge is never imported. pinned by `PRINCIPLES.md`.
 - The acceptance test report lists verified words without a historical background, and priority words without a Chinese or Japanese name, each with the reason.
-- The floors are 180 new and 72 verified for "about 200" and "about 80". There are no ceilings. agent-decided.
+- There is no target for the number of new or verified words. A row of a list is added when its effect shows in one still picture, a person would ask for it, a source uses its name and no entry holds its meaning. Words found outside the lists follow the same rule. The acceptance test report states the counts as they came out. user-decided (2026-12-26): the first draft's 180 and 72 were estimates and pushed the search towards padding.
 - README counts and examples are updated. `SKILL.md` changes only if a trial shows that an agent does not find the new words.
 
 ## Alternatives considered

@@ -17,14 +17,14 @@ several at a time.
 
 **W0-01 Word list, names and import**  after: none  acceptance: 1, 2, 3, 5
 - Files: docs/loom/2026-12-26-expand-camera-colour/research/, inputs/, plugin/NOTICES.md, plugin/data/, README.md, tests/test_inputs.py, tests/test_real_dataset.py, tests/fixtures/before-camera.json
-- Test: A1 positive: long-lens-by-three-names; negative: empty-group-is-named. A2 positive: split-complementary-by-name; negative: colour-name-absent. A3 positive: at-least-180-new; boundary: word-without-chinese-found-in-english. A5 positive: old-ids-and-names-kept; negative: held-word-not-added-twice.
+- Test: A1 positive: long-lens-by-three-names; negative: empty-group-is-named. A2 positive: split-complementary-by-name; negative: colour-name-absent. A3 positive: every-added-row-is-held; negative: row-without-outcome-is-named; boundary: word-without-chinese-found-in-english. A5 positive: old-ids-and-names-kept; negative: held-word-not-added-twice.
 - Risk: REQ-1, REQ-2, REQ-3, REQ-5. agent-decided: reuse the extract and reader of the design words, whose per-name sources fit. The fixture records the dataset first. Existing cases preserved.
 
 ### Wave 1 — checked content
 
 **W1-01 Checked texts of the priority words, with boundary test for excluded content**  after: W0-01  acceptance: 4
 - Files: inputs/, docs/loom/2026-12-26-expand-camera-colour/research/, plugin/data/, README.md, tests/test_inputs.py, tests/test_real_dataset.py
-- Test: A4 positive: at-least-72-verified; negative: unsupported-text-stays-unverified; boundary: word-without-background-is-listed.
+- Test: A4 positive: every-priority-word-verified-or-explained; negative: unsupported-text-stays-unverified; boundary: word-without-background-is-listed.
 - Risk: REQ-4. Researcher and checker are separate agents. A rejected text is rewritten at most twice, then the word stays unverified with its reason. Existing cases preserved.
 
 ### Wave 2 — documents
@@ -51,10 +51,11 @@ several at a time.
 ① — what — 歐洲共用的色名放同一筆，可以嗎？
 ② — behaviour — 這是你要的嗎？（縮小後的範圍與畫面）
 ② — behaviour — 這是你要的嗎？（型號與動畫攝影詞的最終範圍）
+① — what — 要改成這樣嗎？（拿掉數量目標，改成檢查常用詞有沒有收齊）
 
 ## Risks
 1. Risk: a new name or text sexualises minors; boundary test W1-01, the existing scan in `tests/test_real_dataset.py`.
 2. AI checks compare texts with sources but may still err. The marks say who checked, and each verified text shows its sources.
-3. Fewer than 180 new or 72 verified words would miss Acceptance 3 or 4 and goes back to the user.
+3. Requirement change confirmed 2026-12-26: Acceptance 3 and 4 lose their amounts and ask for coverage of the chosen lists. No task had landed; the word lists gathered so far stay valid as candidates.
 4. Names without a sourced translation stay empty, so more words than before may lack Chinese or Japanese. The acceptance report counts them.
 5. Licences of newly registered sources are opened and recorded before import; a source without clear terms gives names only, word by word.
