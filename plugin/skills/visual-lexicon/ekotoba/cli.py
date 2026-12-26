@@ -1,6 +1,7 @@
 """The lookup command.
 
     ekotoba search <words...> [--domain DOMAIN] [--all] [--json]
+    ekotoba find <idea...> [--json]
     ekotoba show <id | anime tag | tag alias> [--json]
     ekotoba styles [family] [--group GROUP] [--all] [--json]
     ekotoba design [place] [--all] [--json]
@@ -8,7 +9,8 @@
     ekotoba check <tag...> [--json]
 
 Exit codes: 0 found, 1 nothing found, 2 the command could not be carried out.
-For `check`, 0 means that every given tag is in the dataset.
+For `check`, 0 means that every given tag is in the dataset, and for `find` that every
+idea has a matching word.
 
 With --json, stdout holds one object. All fields are always present unless
 stated otherwise.
@@ -55,6 +57,24 @@ a role, a link to what it created or its background is unverified, or when it ma
 pictures or objects and none of its creations is recorded; otherwise it is
 that of the first of these. It is independent of "confirmed", which covers
 the fields of the entry only.
+
+find, with one argument for each idea, whose phrasings are separated by "|":
+
+    {"schema_version": 3,
+     "results": [{"query",                      the given idea, each run of spaces as one
+                  "total": number of words that match any phrasing, also when
+                           fewer are listed,
+                  "creator_total": number of matching creators, which are left out of
+                                   "total" and "candidates",
+                  "candidates": [{...,          all fields of a search result
+                                  "category", "subcategory": {"id", "name"},
+                                                the main ones; the name is Chinese
+                                  "matched_query"}]}]}   the phrasing that found it
+
+`results` has one object for each idea, in the order given, repeats included. Each
+phrasing matches as the query of a search without --domain. "candidates" holds the
+first 5 words in the order of a search, each once, under the phrasing that matches it
+best or, among equals, the first of them. An idea that only creators match has no word.
 
 show:
 
@@ -217,11 +237,13 @@ CANDIDATES_SHOWN = 5
 SIMILAR = 0.85
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
+      ekotoba find <想法...> [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
+每個想法都用單引號括住，同一個想法的幾種說法用 | 隔開，例如 ekotoba find '留聲機' '空椅子|椅子|chair'
 每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤中的每個單引號寫成 '\\''，例如 'valentine'\\''s_day'
 以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面"""
 NO_DATA = "（無資料）"
@@ -229,6 +251,7 @@ LOCAL_ONLY = "僅存本機，不屬於資料集"
 
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, DESCRIPTION = range(5)
+TEXT_FIELDS = {"descriptions", "visual_traits", "historical_background"}  # those that match at the level DESCRIPTION
 
 # The dot between the parts of a name, in the ways it is written. It touches a letter,
 # so tags such as •_• stay as they are. A full stop counts only between two letters
@@ -307,6 +330,7 @@ def _parse(argv):
     search.add_argument("words", nargs="+")
     search.add_argument("--domain")
     search.add_argument("--all", action="store_true")
+    add_command("find", _find).add_argument("ideas", nargs="+", type=_idea)
     add_command("show", _show).add_argument("query", type=_query)
     styles = add_command("styles", _styles)
     styles.add_argument("family", nargs="*")
@@ -362,6 +386,14 @@ def _tag(text):
     return " ".join(text.split())  # a line break would look like another result
 
 
+def _idea(text):
+    """Return the idea and its phrasings, {phrasing: its words}."""
+    words = {_tag(phrasing): _search_form(phrasing).split() for phrasing in text.split("|") if normalise(phrasing)}
+    if not words:
+        raise ValueError("empty idea")
+    return " ".join(text.split()), words
+
+
 def _load(root, local_wiki):
     try:
         return load(root, local_wiki)
@@ -392,14 +424,12 @@ def _search(arguments, dataset):
     for entry_id in visible:
         entry = dataset.entries[entry_id]
         record = dataset.records.get(entry_id)
-        match = _role_match(record, role) if role else _match(entry, record, arguments.words)
+        match = _role_match(record, role) if role else _match(_searched_texts(entry, record), arguments.words)
         if match and arguments.domain is None and entry["domain"] == CREATOR_DOMAIN:
             creator_total += 1
         elif match:
             level, field, text = match
-            count = _content(entry["usage_count"])
-            order = (level, count is None, -(count or 0), entry_id)
-            ranked.append((order, _result(entry, record, field, text)))
+            ranked.append((_order(level, entry), _result(entry, record, field, text)))
     ranked.sort(key=lambda item: item[0])
 
     total = len(ranked)
@@ -413,6 +443,63 @@ def _search(arguments, dataset):
     if creator_total:
         lines.append(f"另有 {creator_total} 位創作者相符；加上 --domain {CREATOR_DOMAIN} 可查看")
     return 0, report, "\n".join(lines)
+
+
+def _order(level, entry):
+    """Return the sort key of an entry that matches at this level: the better match, then the more used."""
+    count = _content(entry["usage_count"])
+    return level, count is None, -(count or 0), entry["id"]
+
+
+def _find(arguments, dataset):
+    names = {domain["id"]: _category_names(domain) for domain in dataset.catalogue["domains"]}
+    searched = []  # prepared once, because normalising the texts takes most of the time of a search
+    for entry_id, entry in dataset.entries.items():
+        record = dataset.records.get(entry_id)
+        searched.append((entry, record, _searched_texts(entry, record)))
+    results = [_found(query, phrasings, searched, names) for query, phrasings in arguments.ideas]
+    code = 0 if all(result["total"] for result in results) else 1
+    return code, {"results": results}, "\n".join(_found_text(result) for result in results)
+
+
+def _found(query, phrasings, searched, names):
+    """Return the result of the find report for one idea."""
+    ranked = []
+    creator_total = 0
+    for entry, record, texts in searched:
+        matches = [(match, phrasing) for phrasing, words in phrasings.items() if (match := _match(texts, words))]
+        if matches and entry["domain"] == CREATOR_DOMAIN:
+            creator_total += 1
+        elif matches:
+            (level, field, text), phrasing = min(matches, key=lambda match: match[0][0])
+            ranked.append((_order(level, entry), entry, record, field, text, phrasing))
+    ranked.sort(key=lambda item: item[0])
+    candidates = []
+    for _, entry, record, field, text, phrasing in ranked[:CANDIDATES_SHOWN]:
+        places = {
+            part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
+            for part in ("category", "subcategory")
+        }
+        candidates.append({**_result(entry, record, field, text), **places, "matched_query": phrasing})
+    return {"query": query, "total": len(ranked), "creator_total": creator_total, "candidates": candidates}
+
+
+def _found_text(result):
+    total, candidates = result["total"], result["candidates"]
+    if total:
+        shown = f"，顯示前 {len(candidates)} 筆" if total > len(candidates) else ""
+        lines = [f"{result['query']}\t{total} 筆相符{shown}"]
+    else:
+        lines = [f"{result['query']}\t找不到對應的詞"]
+    for found in candidates:
+        place = f"{found['category']['name']}／{found['subcategory']['name']}"
+        text_mark = ["只在說明文字中提到"] if found["matched_field"].partition(".")[0] in TEXT_FIELDS else []
+        lines.append("\t".join([f"  {_line(found)}", place, f"由「{found['matched_query']}」找到", *text_mark]))
+    if result["creator_total"]:
+        lines.append(
+            f"  另有 {result['creator_total']} 位創作者相符；用 ekotoba search 加上 --domain {CREATOR_DOMAIN} 可查看"
+        )
+    return "\n".join(lines)
 
 
 def _search_form(text):
@@ -435,16 +522,15 @@ def _role_match(record, role):
     return None
 
 
-def _match(entry, record, words):
-    """Return (level, field, stored text) of the best match, or None."""
+def _match(texts, words):
+    """Return (level, field, stored text) of the best match in the `_searched_texts` of an entry, or None."""
     query = " ".join(words)
     joined_query = _joined(query)
     missing = set(words)
     found = []
-    for level, field, text, spellings in _searched_texts(entry, record):
+    for level, field, text, spellings, joined_names in texts:
         contained = {word for word in words if any(word in spelling for spelling in spellings)}
-        is_name = level < PARTIAL
-        is_joined_name = is_name and joined_query and any(_joined(spelling) == joined_query for spelling in spellings)
+        is_joined_name = joined_query and joined_query in joined_names
         if is_joined_name:
             contained = set(words)
         if contained:
@@ -459,7 +545,7 @@ def _match(entry, record, words):
 
 
 def _searched_texts(entry, record):
-    """Return (level of an exact match, field, stored text, its spellings) for each text."""
+    """Return (level of an exact match, field, stored text, its spellings, those of a name joined) for each text."""
     texts = []
     for level, field, value in [*_searched_values(entry), *_searched_record_values(record)]:
         spellings = {_search_form(value["value"]), _search_form(value.get("original") or value["value"])}
@@ -474,7 +560,7 @@ def _searched_texts(entry, record):
         else:
             level = min((source[0] for source in sources), default=EXACT_SYNONYM)
             texts.append((level, "search_forms", form, {spelling}))
-    return texts
+    return [(*text, {_joined(spelling) for spelling in text[3]} if text[0] < PARTIAL else ()) for text in texts]
 
 
 def _possible_sources(form, texts):
@@ -873,13 +959,18 @@ def _entry_with_tag(dataset, query):
     return None
 
 
+def _category_names(domain):
+    """Return {id: Chinese name} of the categories and subcategories."""
+    return {
+        item["id"]: item["name"]["zh"]
+        for category in domain["categories"] for item in (category, *category["subcategories"])
+    }
+
+
 def _details(entry, catalogue):
     """Return the `entry` object of the show report."""
     domain = next(domain for domain in catalogue["domains"] if domain["id"] == entry["domain"])
-    names = {}
-    for category in domain["categories"]:
-        for item in (category, *category["subcategories"]):
-            names[item["id"]] = item["name"]["zh"]
+    names = _category_names(domain)
 
     def named(value):
         return {**value, "name": names[value["value"]]}

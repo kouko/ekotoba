@@ -357,9 +357,92 @@ def test_no_match(search, query):
     assert json.loads(output) == {"schema_version": 3, "total": 0, "creator_total": 0, "results": []}
 
 
+# The find command
+
+
+@pytest.fixture
+def find(run):  # noqa: F811
+    return partial(run, "find")
+
+
+def found_by(output):
+    """Return [(id, matched phrasing)] of the candidates of each idea."""
+    return [[(found["id"], found["matched_query"]) for found in result["candidates"]] for result in json.loads(output)["results"]]
+
+
+def test_find_shows_each_idea_in_the_given_order(find):
+    wash = "濕畫法\t1 筆相符\n  ek-000006\t濕畫法\t（無資料）\t無動漫標籤\t無使用次數\t未確認\t畫風與質感／媒材\t由「濕畫法」找到\n"
+    jitome = "沒有這種詞| |jitome\t1 筆相符\n  " + JITOME_LINE.replace("\n", "\t臉部與表情／眼神\t由「jitome」找到\n")
+
+    assert find("濕畫法", "沒有這種詞| |jitome", "濕畫法") == (0, wash + jitome + wash)
+    assert find("沒有這種詞|也沒有", "濕畫法") == (1, "沒有這種詞|也沒有\t找不到對應的詞\n" + wash)
+
+
+def test_find_json(search, find):
+    [jitome] = json.loads(search("scornful eyes", "--json")[1])["results"]
+    category = {"category": {"id": "face", "name": "臉部與表情"}, "subcategory": {"id": "face/look", "name": "眼神"}}
+
+    code, output = find("沒有這種詞", " bad  idea | scornful  eyes", "--json")
+
+    assert (code, json.loads(output)) == (1, {
+        "schema_version": 3,
+        "results": [
+            {"query": "沒有這種詞", "total": 0, "creator_total": 0, "candidates": []},
+            {"query": "bad idea | scornful eyes", "total": 1, "creator_total": 0,
+             "candidates": [{**jitome, **category, "matched_query": "scornful eyes"}]},
+        ],
+    })
+
+
+def test_find_lists_each_word_once_under_its_best_match_and_five_at_most(find, dataset):
+    add_entry(dataset, 10, "星星燈", synonyms=["月亮"], count=5)
+    add_entry(dataset, 11, "月亮星星", count=9000)
+    add_entry(dataset, 12, "甲", description="星星", count=99999)
+    add_entry(dataset, 13, "月亮燈")
+    add_entry(dataset, 14, "星星", count=1)
+    ranked = [("ek-000014", "星星"), ("ek-000010", "月亮"), ("ek-000011", "星星"), ("ek-000013", "月亮"), ("ek-000012", "星星")]
+
+    code, output = find("星星|月亮", "--json", root=dataset)
+    assert (code, found_by(output)) == (0, [ranked])
+
+    add_entry(dataset, 15, "大月亮", count=7)
+    first, *words = find("星星|月亮", root=dataset)[1].splitlines()
+    assert first == "星星|月亮\t6 筆相符，顯示前 5 筆"
+    assert [word.split("\t")[0].strip() for word in words] == [f"ek-0000{n}" for n in (14, 10, 11, 15, 13)]
+
+
+def test_find_marks_a_word_that_only_a_text_mentions(find, tmp_path):
+    wiki = tmp_path / "wiki.jsonl"
+    row = {"tag": "jitome", **value("Invented half-lidded text."), "source": "danbooru-wiki"}
+    wiki.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    mark = "\t只在說明文字中提到\n"
+
+    for query in ("懷疑", "眼窩", "緊貼鏡頭"):  # a description, a trait and a background
+        assert find(query)[1].endswith(mark), query
+    assert mark not in find("jitome")[1]
+    output = find("half-lidded", local_wiki=wiki)[1]
+    assert LOCAL_MATCH.strip() in output and output.endswith(mark)
+
+
+def test_find_counts_creators_and_lists_none(find):
+    code, output = find("新海誠|makoto shinkai")
+
+    assert code == 1
+    assert output == "新海誠|makoto shinkai\t找不到對應的詞\n  " + CREATOR_LEFT.replace("加上", "用 ekotoba search 加上")
+    assert json.loads(find("新海誠|makoto shinkai", "--json")[1])["results"][0]["creator_total"] == 1
+
+
+def test_find_takes_an_idea_that_starts_with_a_hyphen(find, dataset):
+    add_entry(dataset, 10, "甲", tag="-_-")
+    add_entry(dataset, 11, "乙", tag="--x")
+
+    assert found_by(find("-_-|沒有", "--json", root=dataset)[1])[0][0] == ("ek-000010", "-_-")
+    assert found_by(find("--json", "--", "--x", root=dataset)[1]) == [[("ek-000011", "--x")]]
+
+
 @pytest.mark.parametrize(
     "argv",
-    [[], ["find", "眼"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
+    [[], ["seek", "眼"], ["find"], ["find", "眼", " "], ["find", "|_ "], ["find", "眼", "--all"], ["search"], ["search", ""], ["search", "_ "], ["search", "眼", "--domain"], ["search", "眼", "--al"],
      ["show"], ["show", "_"], ["show", "jitome", "smile"], ["check"], ["check", " "], ["check", "jitome", " "],
      ["check", "jitome", "--all"], ["sources", "extra"], ["styles", " "], ["sources", "-_-"],
      ["check", "jitome", "--jsn"], ["show", "jitome", "--jsn"], ["search", "jitome", "--jsn"]],
@@ -369,14 +452,14 @@ def test_incomplete_command(capsys, tmp_path, argv):
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
     assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
-    assert "<標籤...>" in output and "單引號" in output
+    assert "<標籤...>" in output and "單引號" in output and "ekotoba find '留聲機' '空椅子|椅子|chair'" in output
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out
     assert json.loads(output) == {"schema_version": 3, "error": "usage", "message": output_message(output)}
 
 
-def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
+def test_damaged_dataset_names_file_and_recovery(search, find, dataset, tmp_path):
     (dataset / FACE).write_text("damaged", encoding="utf-8")
     rebuild = "uv run python -m pipeline.maintain rebuild"
 
@@ -385,6 +468,7 @@ def test_damaged_dataset_names_file_and_recovery(search, dataset, tmp_path):
     assert FACE in output
     assert "重新安裝或更新" in output
     assert rebuild not in output
+    assert find("眼", root=dataset) == (code, output)
 
     (tmp_path / "pipeline").mkdir()
     code, output = search("眼", root=dataset)
@@ -442,6 +526,8 @@ def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
     done = subprocess.run([link, "search", "half-lidded"], cwd="/", env=environment, capture_output=True, encoding="utf-8")
 
     assert (done.returncode, done.stdout, done.stderr) == (0, JITOME_LINE.replace("\n", LOCAL_MATCH), "")
+    found = subprocess.run([link, "find", "half-lidded"], cwd="/", env=environment, capture_output=True, encoding="utf-8")
+    assert (found.returncode, "\tjitome\t" in found.stdout, found.stderr) == (0, True, "")
     assert sorted(tmp_path.rglob("*")) == before
 
     reader, writer = os.pipe()
