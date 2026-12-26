@@ -62,7 +62,7 @@ claude plugin update ekotoba@ekotoba
 
 ```sh
 plugin/skills/visual-lexicon/bin/ekotoba search ジト目      # 找詞彙；加上 --all 看全部
-plugin/skills/visual-lexicon/bin/ekotoba show jitome        # 看一筆的所有欄位、來源和確認狀態
+plugin/skills/visual-lexicon/bin/ekotoba show 'jitome'      # 看一筆的所有欄位、來源和確認狀態
 plugin/skills/visual-lexicon/bin/ekotoba styles             # 六個畫風大類各有多少已查證和未查證的畫風
 plugin/skills/visual-lexicon/bin/ekotoba styles 攝影        # 列出一個大類的畫風；加上 --all 也列出未查證的
 plugin/skills/visual-lexicon/bin/ekotoba styles --group 技法    # 列出技法；也可以用「風格」或「概念」
@@ -70,7 +70,7 @@ plugin/skills/visual-lexicon/bin/ekotoba design             # 七個設計分類
 plugin/skills/visual-lexicon/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
 plugin/skills/visual-lexicon/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
 plugin/skills/visual-lexicon/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
-plugin/skills/visual-lexicon/bin/ekotoba check jitome "cat ears"   # 檢查一個或多個標籤是否在資料集中
+plugin/skills/visual-lexicon/bin/ekotoba check 'jitome' 'cat ears' '>:)'   # 檢查一個或多個標籤是否在資料集中
 plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授權和版本
 ```
 
@@ -78,7 +78,10 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 鏡頭、攝影技法與配色詞彙沒有專用的清單，也用 `search` 查詢。
 `show` 會列出詞彙的發明者或設計者、地區版本和通用詞，以及創作者的角色和作品；沒有記錄的就不列出。
 
-`check` 會依輸入順序，給每個標籤一個結果。標籤含有空格時，請加上引號或改用底線。
+`check` 會依輸入順序，給每個標籤一個結果。
+每個標籤都要用單引號括住，否則 shell 會處理 `>:)`、`|_|`、`?` 這類標籤中的符號，可能漏掉標籤而不報錯。
+標籤含有單引號時改用雙引號，例如 `"valentine's_day"`。以 `--` 開頭的標籤放在單獨的 `--` 之後，`--json` 放在它前面。
+檢查後，請核對結果的數量與輸入的標籤數量是否相同。
 
 - **確認**：標籤或它的別名在資料集中，並列出資料集中的寫法。這不代表該筆詞彙的每個欄位都「已確認」。
 - **候選**：標籤不在資料集中，但有寫法或名稱相近的詞，最多列出 5 個。這些詞未獲確認。

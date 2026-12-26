@@ -222,7 +222,8 @@ USAGE = """\
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
-標籤含有空格時，請加上引號或改用底線，例如："cat ears" 或 cat_ears"""
+每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤含有單引號時改用雙引號，例如 "valentine's_day"
+以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面"""
 NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
 

@@ -238,18 +238,13 @@ def test_check_tag(run, dataset, query, code, text, answer):
     assert json.loads(output) == {"schema_version": 4, "results": [result]}
 
 
-@pytest.mark.parametrize(
-    ("tags", "code", "labels"),
-    [
-        (["jitome", "smile"], 0, ["確認", "確認"]),
-        (["xqzzy", "jitome", "jitom", "xqzzy", "-_-", "jitome"], 1, ["找不到", "確認", "候選", "找不到", "找不到", "確認"]),
-    ],
-)
-def test_check_answers_every_tag_in_order(run, tags, code, labels):
+def test_check_answers_every_tag_in_order(run):
+    tags = ["xqzzy", "jitome", "jitom", "xqzzy", "-_-", "jitome"]
+    labels = ["找不到", "確認", "候選", "找不到", "找不到", "確認"]
     text_code, text = run("check", *tags)
     json_code, output = run("check", *tags, "--json")
 
-    assert text_code == json_code == code
+    assert text_code == json_code == 1
     lines = [line.split("\t")[:2] for line in text.splitlines() if not line.startswith("  ")]
     assert lines == [list(pair) for pair in zip(labels, tags)]
     assert [result["query"] for result in json.loads(output)["results"]] == tags

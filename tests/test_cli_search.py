@@ -369,7 +369,7 @@ def test_incomplete_command(capsys, tmp_path, argv):
     assert main(argv, root=tmp_path) == 2
     output = capsys.readouterr().out
     assert output.startswith("用法：ekotoba search") and all(f"ekotoba {name}" in output for name in ("show", "styles", "sources", "check"))
-    assert "<標籤...>" in output and "引號" in output and "底線" in output
+    assert "<標籤...>" in output and "單引號" in output
 
     assert main([*argv, "--json"], root=tmp_path) == 2
     output = capsys.readouterr().out
