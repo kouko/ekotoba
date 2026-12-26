@@ -1,6 +1,6 @@
 # 資料集完全不排除任何標籤 — acceptance test evidence
 
-Tried on 2026-12-26, in a clean copy of the project at 12124d8.
+Tried on 2026-12-26, in a clean copy of the project at eeb409b. The numbered sections below record the first run at 12124d8; the re-run at eeb409b is recorded in the dated section at the end.
 
 Environment (transcribed from the two testers' own notes): the CLI/data group ran on clean detached copies — `/tmp/ekotoba-acc-head` at HEAD 12124d8 and `/tmp/ekotoba-acc-base` at base 8e82ee1 — with the gitignored `.cache/` and `.local/` copied into both; sweeps driven by `/tmp/ekotoba-acc-scripts/{sweep,check_minor_returns,harmless_compare,cmp_entries}.py`. The docs group read the same commit in place (read-only). CLI: `uv run plugin/bin/ekotoba …` or in-process `ekotoba.cli.main(…, --json)`. Suite: `uv run pytest` → 777 passed (recorded by the checker; `finalize-review` re-runs it after this report).
 
@@ -247,3 +247,77 @@ What the change did to data the user already owned (all measured on 12124d8 vs 8
 ## Data paragraph material (docs group)
 
 讀者在這些文件裡現在看到什麼，取代原本的排除：判斷標準只按「是不是詞彙、意思清不清楚、放在哪」給出 select／reject／review 三種判定，成人與未成年相關的字詞不再被排除，而是由 Step 4 的表給一個位置（例如内衣 → `clothing/tops`／`bottoms-dresses`、年齡帶詞 → `subject/gender-age`），只有品質詞與網站／檔案資訊詞被 reject — 含未成年字樣的詞比對任何規則都不命中（`test_a_word_for_minors_matches_no_rule`）。Standing docs 改成正面陳述收錄：README「收錄成人詞彙，也會出現在一般搜尋結果中。」、SKILL.md「Adult words are part of the dataset and appear in ordinary results.」；PRINCIPLES 的 Won't do 只剩「收錄未標明來源的內容」；image-prompt 需求的第 7 條就只是「描述可以包含成人內容，並會輸出資料集中對應的標籤。」
+
+## Re-run on 2026-12-26, at eeb409b
+
+The fix range 12124d8..eeb409b is docstring-only plus one new pin test and two doc lines:
+`pipeline/selection.py`'s rule-result doc re-anchored (`"exclude": kept out of the dataset`;
+`"check": the rule flags the candidate for the judge's decision` — no "sexualises minors");
+`plugin/ekotoba/cli.py`'s show/check comparison doc's purpose clause reworded ("so that an
+excluded or held tag's reason is shown, and a tag or alias resolves to its entry");
+`tests/test_real_dataset.py`'s module doc gains the exception for a test that names a dropped
+text; new pin test `tests/test_selection.py::test_rule_result_docs_stop_stating_the_retired_minor_question`;
+plus a spec design-decision line (the delimiter equivalence) and the intent's trailing newline.
+No behaviour change. The numbered sections above record the first run at 12124d8 and stand for
+every carried-over row; this section records what was re-tested at eeb409b, each in full.
+
+Setup: fresh detached worktree at eeb409b (`git worktree add --detach /tmp/ekotoba-acc-rerun eeb409b`),
+`.cache/` and `.local/` copied in; the change loads and is usable there — the real CLI
+(`uv run plugin/bin/ekotoba …`) and `uv run pytest` both run from the clean copy. Suite command:
+`uv run pytest` (never run in full here — the automated test suite, which runs before the change
+is accepted and blocks it on failure, is re-run by `finalize-review` after this report; the first
+run recorded 777 passed at 12124d8 and the fix adds exactly one test).
+
+- 2: re-tested — `uv run pytest` on `tests/test_real_dataset.py::test_formerly_excluded_tag_is_a_full_entry`
+  (17 params) and the probe `docs/loom/2026-12-25-stop-excluding-tags/evidence/probes/test_reincluded_tags.py::test_formerly_excluded_tag_is_a_full_entry`
+  (34 params, both delimiter spellings) — passed (with the line-10 pair below, 53 passed in one run).
+  Real-CLI sweep over all 17 tags: `show <tag>` for bitch_brat, child_on_child, kodomo_doushi,
+  kono_lolicon_domome, loli, lolicon, mesugaki, onee-loli, onee-shota, oneshota, onii-shota,
+  oppai_loli, rori, short_stack, shortstack, shota, training_bra — every output a full entry
+  (id line, 分類／子分類 with sources, per-language names with sources); 「已排除」 in none of the 17.
+  Sample (`show rori`): `ek-010987 有動漫標籤 未確認 … 分類：人物與主體［來源：ekotoba；AI 產生；未確認］ …`.
+  works.
+- 4: re-tested — re-read `inputs/judging-guide.md`'s verdict table (select／reject／review only),
+  `inputs/exclusion-rules.json` (the two reject rules; `harmless` list intact; `reviewed` empty),
+  and the reworded `pipeline/selection.py` docstring (`"exclude": kept out of the dataset. "reject":
+  not vocabulary. Both are final. "check": the rule flags the candidate for the judge's decision`;
+  no "sexualises minors" anywhere in it). `uv run pytest` on `test_guide_has_no_exclude_step`,
+  `test_guide_names_only_existing_categories`, `test_a_word_for_minors_matches_no_rule` (6 params),
+  `test_adult_tags_and_lookalikes_match_no_rule` and the new pin test
+  `test_rule_result_docs_stop_stating_the_retired_minor_question` — 10 passed. works.
+- 10: re-tested — `pipeline/build.py:152` `DROP_REASONS = ("wrong",)`; `inputs/dropped-claims.jsonl`
+  reason counts `{wrong: 3747}`, minor 0. `uv run pytest` on
+  `test_real_dataset.py::test_a_dropped_minor_text_is_present_in_its_entry` and
+  `::test_a_dropped_wrong_text_stays_out_of_its_entry` — passed; these two name the dropped texts
+  (猫耳正太 / 猫系男子, tests/test_real_dataset.py:41-44), exactly the case the fix's
+  module-docstring exception covers. works.
+- UI·check: re-tested — real CLI in the clean copy: `check loli` → 在資料集中 (exit 0); the
+  delimiter spellings `check onee_loli` / `check onee-loli` / `check "onee loli"` /
+  `check ONEE_LOLI` all → 在資料集中（對應的標籤：onee-loli）; alias `check bitch_brat` →
+  在資料集中, canonical tag mesugaki; `check masterpiece` → 不在資料集中；Danbooru 上仍可能有這個標籤
+  (exit 1); the retired message `show ek-008921` → 這筆詞彙已併入：卡通渲染（ek-006552）；用 ekotoba
+  show ek-006552 查看. The reworded cli.py doc (hyphens and underscores as spaces, so an excluded or
+  held tag's reason is shown, and a tag or alias resolves to its entry) matches every observed
+  behaviour. works.
+- UI·show: re-tested — `show` by key for all 17 (line 2 above); the search→show path in full:
+  `search loli` lists `ek-010987 蘿莉 ロリ loli 使用 147683 次 未查證` first, `show ek-010987`
+  returns the same full entry; `show ek-010995` (training_bra's entry by the id a search returns)
+  full entry. works.
+- 1: carried over — the fix touches no search code or data: cli.py's reworded doc describes the
+  show/check comparison; selection.py's and the test module's changes are docstrings. The first
+  run's three-language sweep stands.
+- 3: carried over — rebuild code and exclusion data untouched by the fix; both exclusion lists
+  re-counted at 0 rows during this re-run (`wc -l inputs/exclusions.jsonl plugin/data/excluded.jsonl`
+  → 0, 0; `plugin/data/held.jsonl` → 0); the rebuild run itself stands from the first run.
+- 5: carried over — PRINCIPLES.md, README.md and plugin/skills/visual-vocabulary/SKILL.md untouched
+  in 12124d8..eeb409b.
+- 6: carried over — docs/loom/intent/2026-12-23-image-prompt-v1.md untouched in the range.
+- 7: carried over — the rule-result docstring's "reject" wording and both rules' data are verbatim
+  unchanged (exclusion-rules.json re-read during the line-4 re-test: two reject rules, harmless
+  list intact).
+- 8: carried over — search code and dataset untouched; the fix is docstrings plus one test.
+- 9: carried over — the placement, name and translation data and the record flow untouched; the fix
+  is docstrings plus one test.
+- UI·search: carried over — the search surfaces are untouched; cli.py's docstring change describes
+  the show/check comparison.
+- UI·Rebuild: carried over — rebuild code and data untouched by the fix.

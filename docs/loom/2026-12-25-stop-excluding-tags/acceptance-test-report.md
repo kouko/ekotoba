@@ -1,25 +1,25 @@
 # 資料集完全不排除任何標籤 — 我試了什麼、發生了什麼
 
-Tried on 2026-12-26, in a clean copy of the project at 12124d8. 每一行怎麼試、回來什麼，都記在：`docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md`。
+Tried on 2026-12-26, in a clean copy of the project at eeb409b. 每一行怎麼試、回來什麼，都記在：`docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md`。
 
 ## 逐條對照：你要的事 × 結果
 
 | # | 你要的事 | Verdict | 發生了什麼 | Re-run |
 |---|---|---|---|---|
-| 1 | 用中文、日文或英文搜尋原本被排除的 17 個標籤中的任何一个，都找得到該標籤，顯示的欄位與其他標籤相同。 | works | 17 個全部找得到（落在 11 個條目＋6 個別名，別名也解析到同一條目）；三語搜尋全 hit，欄位與從未被排除的詞一模一樣。 | — |
-| 2 | 單獨查看這 17 個標籤中的任何一個，顯示完整條目（名稱、分類、來源、確認與查證狀態），不是「已排除」。 | works | 17 個 show 全部完整條目：名稱逐語有來源、分類子分類齊、確認狀態在；「已排除」零次出現。 | — |
-| 3 | 資料集的排除清單是空的，重建檢查通過。 | works | 兩份排除清單 0 列；重建 exit 0、新增／變更／移除全 0，重出來的資料與 committed 完全一致。 | — |
-| 4 | 收錄判斷標準裡沒有「性化未成年就排除」這條規則，新判斷的標籤不會因為這個理由被排除。 | works | 判斷標準只剩 select／reject／review 三種判定；規則檔只剩兩條 reject；含未成年字樣的詞比對任何規則都不命中。 | — |
-| 5 | 產品原則、README 和 skill 說明不再寫「排除把未成年人性化的標籤」。 | works | 產品原則的 Won't do 只剩「收錄未標明來源的內容」；README 留著成人詞彙條目、數字更新為重建後的 9,622（有測試釘住與資料一致）；skill 說明兩句排除與 training-bra 例子已刪。 | — |
-| 6 | `image-prompt` 需求檔的「描述把未成年人性化時，不會產生提示詞，並會說明原因」验收条件与 Out of scope 的「把未成年人性化的內容」條目都被移除。 | works | 兩條都刪；該檔相對 base 只有這兩個 hunk，其餘 9 條驗收條件與 5 條 out-of-scope 逐行完好。 | — |
-| 7 | 品質詞（masterpiece 等）和網站、檔案資訊詞仍然不收錄，兩條規則不變。 | works | 兩條 reject 規則與 base 逐字相同；masterpiece、watermark 等七個試查全部仍不收錄。 | — |
-| 8 | 含「loli／蘿莉」但不性化未成年的字詞（例如 ゴスロリ、蘿莉塔）搜尋結果不變。 | works | 六個無害詞全部與 base 逐詞對比：結果 id 與順序完全相同；蘿莉塔／萝莉塔不再 hit loli。 | — |
-| 9 | 17 個標籤的分類、名稱與譯名依現有收錄標準和來源資料決定；沒有來源內容的欄位留空，仍可用英文名稱查到。 | works | 分類依判斷標準的原則與表安置，表沒點名的詞取最近位置、附記錄理由；名稱全有來源；無來源的日英欄位留空；11 個條目全部用英文名稱查得到；最裸露的 rori（沒有 committed 文字）完整解析。 | — |
-| 10 | 重建不再因「性化未成年」移除文字；此前因此移除的文字回到其條目中。 | works | minor 理由隨 enum 退役；18/18 段文字用 sha256 逐段驗證回到條目（其中兩段——褐色ロリ、生えかけ——因名稱欄已被別來源佔用而落在同義詞欄，仍在條目內）；wrong 移除不受影響（3,747 列）。 | — |
-| UI·search | 搜一個曾被打排的詞，結果裡有它、欄位與他詞相同；無害詞結果不變；查無此詞的提示與其他搜尋行為不變。 | works | 17 詞×三語名稱全 hit；六個無害詞與 base 逐詞相同；不變部分由套件釘住（777 passed）。 | — |
-| UI·check | 查一個曾被打排的詞，看到完整條目而非「已排除」；查不在資料集的詞、已退役的詞，提示不變。 | works | 17 詞全 in_dataset 且 id 與 show 一致；品質詞等七個試查仍 not_in_dataset；rori 解析正常。 | — |
-| UI·show | 查看 17 詞之一（按 key 或按搜尋回來的 id），得到與他詞相同的完整條目。 | works | 17 詞全完整條目；search 列→show id 同一條路徑走通。 | — |
-| UI·Rebuild | 你改完 inputs 後跑重建：通過的檢查輸出＋重生的資料集；失敗時資料集不動、點名失敗項。 | works | 重建 exit 0、零新增零變更零移除、與 committed 一致；與 base 對比顯示待決 queue（150 項）不受這個 change 影響。 | — |
+| 1 | 用中文、日文或英文搜尋原本被排除的 17 個標籤中的任何一个，都找得到該標籤，顯示的欄位與其他標籤相同。 | works | 17 個全部找得到（落在 11 個條目＋6 個別名，別名也解析到同一條目）；三語搜尋全 hit，欄位與從未被排除的詞一模一樣。 | carried over — 修復只改 show／check 的說明文字、rule-result docstring 與測試檔 docstring；search 的比對程式與資料未動。 |
+| 2 | 單獨查看這 17 個標籤中的任何一個，顯示完整條目（名稱、分類、來源、確認與查證狀態），不是「已排除」。 | works | 17 個 show 全部完整條目：名稱逐語有來源、分類子分類齊、確認狀態在；「已排除」零次出現。 | re-tested |
+| 3 | 資料集的排除清單是空的，重建檢查通過。 | works | 兩份排除清單 0 列；重建 exit 0、新增／變更／移除全 0，重出來的資料與 committed 完全一致。 | carried over — 修復未動 rebuild 程式與排除資料；兩份排除清單本次重測時再點名仍為 0 列。 |
+| 4 | 收錄判斷標準裡沒有「性化未成年就排除」這條規則，新判斷的標籤不會因為這個理由被排除。 | works | 判斷標準只剩 select／reject／review 三種判定；規則檔只剩兩條 reject；含未成年字樣的詞比對任何規則都不命中。 | re-tested |
+| 5 | 產品原則、README 和 skill 說明不再寫「排除把未成年人性化的標籤」。 | works | 產品原則的 Won't do 只剩「收錄未標明來源的內容」；README 留著成人詞彙條目、數字更新為重建後的 9,622（有測試釘住與資料一致）；skill 說明兩句排除與 training-bra 例子已刪。 | carried over — 12124d8..eeb409b 未動 PRINCIPLES.md、README.md 與 SKILL.md。 |
+| 6 | `image-prompt` 需求檔的「描述把未成年人性化時，不會產生提示詞，並會說明原因」验收条件与 Out of scope 的「把未成年人性化的內容」條目都被移除。 | works | 兩條都刪；該檔相對 base 只有這兩個 hunk，其餘 9 條驗收條件與 5 條 out-of-scope 逐行完好。 | carried over — image-prompt 需求檔在修復範圍內未動。 |
+| 7 | 品質詞（masterpiece 等）和網站、檔案資訊詞仍然不收錄，兩條規則不變。 | works | 兩條 reject 規則與 base 逐字相同；masterpiece、watermark 等七個試查全部仍不收錄。 | carried over — rule-result docstring 的 reject 措辭與兩條規則資料逐字未變（規則檔已於本次重讀確認）。 |
+| 8 | 含「loli／蘿莉」但不性化未成年的字詞（例如 ゴスロリ、蘿莉塔）搜尋結果不變。 | works | 六個無害詞全部與 base 逐詞對比：結果 id 與順序完全相同；蘿莉塔／萝莉塔不再 hit loli。 | carried over — search 程式與資料未動；修復只有 docstring 與一支新測試。 |
+| 9 | 17 個標籤的分類、名稱與譯名依現有收錄標準和來源資料決定；沒有來源內容的欄位留空，仍可用英文名稱查到。 | works | 分類依判斷標準的原則與表安置，表沒點名的詞取最近位置、附記錄理由；名稱全有來源；無來源的日英欄位留空；11 個條目全部用英文名稱查得到；最裸露的 rori（沒有 committed 文字）完整解析。 | carried over — 安置、名稱與譯名的資料和 record 流程未動；修復只有 docstring 與一支新測試。 |
+| 10 | 重建不再因「性化未成年」移除文字；此前因此移除的文字回到其條目中。 | works | minor 理由隨 enum 退役；18/18 段文字用 sha256 逐段驗證回到條目（其中兩段——褐色ロリ、生えかけ——因名稱欄已被別來源佔用而落在同義詞欄，仍在條目內）；wrong 移除不受影響（3,747 列）。 | re-tested |
+| UI·search | 搜一個曾被打排的詞，結果裡有它、欄位與他詞相同；無害詞結果不變；查無此詞的提示與其他搜尋行為不變。 | works | 17 詞×三語名稱全 hit；六個無害詞與 base 逐詞相同；不變部分由套件釘住（777 passed）。 | carried over — search 表面未動；cli.py 改的是 show／check 比較的說明文字。 |
+| UI·check | 查一個曾被打排的詞，看到完整條目而非「已排除」；查不在資料集的詞、已退役的詞，提示不變。 | works | 17 詞全 in_dataset 且 id 與 show 一致；品質詞等七個試查仍 not_in_dataset；rori 解析正常。 | re-tested |
+| UI·show | 查看 17 詞之一（按 key 或按搜尋回來的 id），得到與他詞相同的完整條目。 | works | 17 詞全完整條目；search 列→show id 同一條路徑走通。 | re-tested |
+| UI·Rebuild | 你改完 inputs 後跑重建：通過的檢查輸出＋重生的資料集；失敗時資料集不動、點名失敗項。 | works | 重建 exit 0、零新增零變更零移除、與 committed 一致；與 base 對比顯示待決 queue（150 項）不受這個 change 影響。 | carried over — rebuild 程式與資料未動。 |
 
 ## 對你既有的資料做了什麼
 
