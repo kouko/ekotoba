@@ -64,3 +64,4 @@ several at a time.
 3. Requirement change confirmed 2026-12-26: Acceptance 3 and 4 lose their amounts and ask for coverage of the chosen lists. No task had landed; the word lists gathered so far stay valid as candidates.
 4. Names without a sourced translation stay empty, so more words than before may lack Chinese or Japanese. The acceptance report counts them.
 5. Licences of newly registered sources are opened and recorded before import; a source without clear terms gives names only, word by word.
+6. user-decided 2026-12-26 (kouko): merge trunk as it stands — main keeps PR #4 (the exclusion rule stays retired, the 17 tags stay entries, PRINCIPLES.md and the image-prompt acceptance line stay exactly as main has them); no restoring change. 「直接先合併回 main」「幫我直接合併」
