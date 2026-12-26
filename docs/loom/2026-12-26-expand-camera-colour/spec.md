@@ -1,6 +1,5 @@
 # Camera, photography and colour vocabulary — spec
 intent: 2026-12-26-expand-camera-colour@f4f2915
-confirmed-behavior: 2026-12-26 @39e63c0
 pre-build-review: required — the record fields and JSON output that image-prompt and later skills read are extended, a public contract
 
 Terms: a **camera word** names a lens, focus, exposure, filter, optical fault, film,
@@ -29,7 +28,7 @@ REQ-5 — Priority words verified, the rest marked
   The dataset shall hold at least 135 priority words whose visible traits are verified, counting words held before the change that are verified in it, and WHEN the user opens one, the lookup shall show the historical background where one is sourced, then the traits, then the sources with their supporting passages; every other new word shall be marked 未查證 → Acceptance #5
 
 REQ-6 — What a colour name shows
-  WHEN the user opens a verified colour name, the lookup shall show in words its hue, its lightness and vividness, how it differs from a named close colour, and its historical background: the period and place of the name, the dye, pigment or other material that gave the colour, and the occasions, objects or people it was used for, each as far as sources state it, with at least the origin of the name or the material, and at least one use; WHEN the user opens any colour name, the lookup shall show its reference colour as a hex value marked as a reference value with its source, or （無資料） when no usable source gives one, the hex value agreeing with the description; an unverified colour name may lack any of the texts, and no Pantone number is held → Acceptance #6
+  WHEN the user opens a verified colour name, the lookup shall show in words its hue, its lightness and vividness, how it differs from a named close colour, and its historical background: the period and place of the name, the dye, pigment or other material that gave the colour, and the occasions, objects or people it was used for, each as far as sources state it, with at least the origin of the name or the material, and at least one use; WHEN the user opens any colour name, the lookup shall show each country or region whose colour tradition the name belongs to, with its source, or （無資料） when no source states one, and its reference colour as a hex value marked as a reference value with its source, or （無資料） when no usable source gives one, the hex value agreeing with the description; an unverified colour name may lack any of the texts, and no Pantone number is held → Acceptance #6
 
 REQ-7 — Existing words stay
   WHEN the expanded dataset is built, every entry id held before the change shall still open the same word, every name, synonym and tag that found it before shall still find it, and no word of the word list that the dataset already holds shall gain a second entry → Acceptance #7
@@ -39,6 +38,9 @@ REQ-7 — Existing words stay
 - The groups of REQ-1 and REQ-2 are a field of the word list, used for counting. They are not stored in the dataset. agent-decided: no Acceptance line lists words by group.
 - Every new word has a record of kind `terms`. Hue, lightness and vividness, and the difference from a close colour are the `visual_traits` text, in that order; period, material and occasions of use are the `historical_background` text, which states the period and region of each custom and gives a cause only when a source does. A colour name without a historical material, such as a modern one, says where the name comes from. agent-decided: existing fields hold all four, so no new text fields.
 - `reference_colour` is a new field of `terms` records: null, or one record value whose `value` is `#RRGGBB` in capitals, with source and references. `show` prints it as 參考色碼 with （參考值） for colour names only. JSON gives it in `record` for every `terms` record, null when absent. user-decided to have it (2026-12-26); agent-decided form. Writing the value into the trait text was rejected, since the source and licence could not then be stated per value.
+- `regions` is a second new field of `terms` records: a list of record values, each with the Chinese `label` of a country or region, source and references; empty when none is known. `show` prints it as 國家或地區 for colour names only; JSON gives it for every `terms` record. user-decided to have it (2026-12-26); agent-decided form. It names where the colour name is or was used as a named colour, not where the material was mined. A period such as 江戶 belongs in the background text.
+- A colour named in several regions is one entry with several regions when sources give the same colour; when the look or history clearly differs, each region has its own entry, and each may hold the shared name. agent-decided, after the rule for regional forms of the previous change.
+- The agent answers "which colours are Japanese" by reading `regions` in the data files, as `SKILL.md` explains. `search` stays unchanged.
 - One value per colour. When usable sources differ, take the one of the colour's place of origin, else Wikidata; the difference is recorded in the research notes. agent-decided.
 - A source is usable when its origin and licence are stated. Values from JIS Z 8102 tables, NIPPON COLORS copies, and repositories without a licence or stated origin are not taken. user-decided (2026-12-26).
 - Hue, lightness and vividness are checked against the hex value by a separate checker for verified words; a contradiction sends the word back to research. For all words the build checks only the format.
@@ -76,6 +78,7 @@ REQ-7 — Existing words stay
 | Success, a camera word | asks "長焦拍出來是什麼樣子" | what it looks like in the picture, background if known, 已查證 or 未查證, sources |
 | Success, a colour | asks "利休鼠是什麼顏色" | hue, lightness and vividness, difference from a close colour, period, material and occasions of use, the reference hex value with its source, the mark |
 | Success, by description | asks "帶一點綠的灰色有哪些名稱" | matching colour names, each with one line of description and the mark |
+| Success, by region | asks "有哪些日本的色名" | colour names whose recorded region is Japan, verified ones first, each with one line of description and the mark, and how many there are in all |
 | Success, unverified word | asks about one | names and any source description, marked 未查證; an explanation by the agent is marked as its own |
 | Success, no reference colour | asks about such a colour | the texts, and that no usable hex value was found; the agent does not supply one as if it were from the dataset |
 | Empty | asks for something not held | "資料集中找不到相符的詞" and the words tried; nothing is made up |
@@ -87,10 +90,10 @@ REQ-7 — Existing words stay
 | case | what the user does | what they see |
 |---|---|---|
 | Success, search | `ekotoba search 朱紅` | the matching words, one per line, with id, names and mark; exit 0 |
-| Success, a colour | `ekotoba show <id>` | as for other words today: names, 歷史背景 (period, material, occasions of use), 視覺特徵 (hue, lightness and vividness, difference); in addition 參考色碼：#RRGGBB（參考值） with its source; then the sources with passages; exit 0 |
-| Success, no reference colour | `ekotoba show <id>` | 參考色碼：（無資料）; exit 0 |
-| Success, a camera or scheme word | `ekotoba show <id>` | as for other words today, without the line 參考色碼; exit 0 |
-| Success, JSON | adds `--json` | the same content with `reference_colour`, null when there is none; exit 0 |
+| Success, a colour | `ekotoba show <id>` | as for other words today: names, 歷史背景 (period, material, occasions of use), 視覺特徵 (hue, lightness and vividness, difference); in addition 國家或地區 with its source, and 參考色碼：#RRGGBB（參考值） with its source; then the sources with passages; exit 0 |
+| Success, no reference colour or region | `ekotoba show <id>` | 參考色碼：（無資料） or 國家或地區：（無資料）; exit 0 |
+| Success, a camera or scheme word | `ekotoba show <id>` | as for other words today, without the lines 國家或地區 and 參考色碼; exit 0 |
+| Success, JSON | adds `--json` | the same content with `reference_colour`, null when there is none, and `regions`, empty when there are none; exit 0 |
 | Empty | searches a word not held | 找不到相符的詞, and the advice to try another word or to describe it to the agent; exit 1 |
 | In progress | waits | nothing; the answer comes in about a second |
 | Error, dataset missing or damaged | any command | which file is at fault, and to rebuild, reinstall or update; exit 2 |
