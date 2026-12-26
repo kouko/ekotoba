@@ -24,7 +24,7 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
                   and optionally "removed": [source id]
     source        a source of the output format, and optionally
                   "separate_descriptions": true to keep its descriptions in
-                  descriptions/<source id>.jsonl
+                  descriptions-<source id>.jsonl
     priority      first source wins; fields are "names.zh", "descriptions.zh",
                   "anime_tag" and so on. "names.*" also ranks synonyms. A claim
                   whose source is not listed for its field fails the build
@@ -157,7 +157,7 @@ STYLE_CATEGORY = ("visual-basics", "style")
 # the hundreds of unverified styles that came later.
 LAST_ID_BEFORE_RECORDS = "ek-007517"
 SCHEMA_VERSION = 3
-RECORD_FILES = {kind: f"records/{kind}.jsonl" for kind in ("styles", "terms", "creators")}
+RECORD_FILES = {kind: f"records-{kind}.jsonl" for kind in ("styles", "terms", "creators")}
 
 # Script and character variants only; the "p" configurations also replace words.
 # Configurations: https://github.com/BYVoid/OpenCC
@@ -492,7 +492,7 @@ def _catalogue(categories):
                 "categories": [
                     {
                         **category,
-                        "file": f"{domain['id']}/{category['id']}.jsonl",
+                        "file": f"{domain['id']}-{category['id']}.jsonl",
                         "subcategories": sorted(category["subcategories"], key=by_id),
                     }
                     for category in sorted(domain["categories"], key=by_id)
@@ -749,7 +749,7 @@ def _split_descriptions(entries, separate):
                 rows.setdefault(value["source"], []).append({"id": entry["id"], "language": language, **value})
                 descriptions[language] = None
         stored.append({**entry, "descriptions": descriptions})
-    return stored, {f"descriptions/{source}.jsonl": _lines(source_rows) for source, source_rows in rows.items()}
+    return stored, {f"descriptions-{source}.jsonl": _lines(source_rows) for source, source_rows in rows.items()}
 
 
 def _category_files(entries, catalogue):
@@ -768,7 +768,7 @@ def _category_files(entries, catalogue):
 def _reference_files(references, entries, catalogue):
     homes = {entry["id"]: entry["domain"] for entry in entries}
     return {
-        f"{domain['id']}/references.jsonl": _lines(
+        f"{domain['id']}-references.jsonl": _lines(
             {"domain": homes[entry_id], "id": entry_id}
             for entry_id in sorted(row["id"] for row in references if row["domain"] == domain["id"])
             if entry_id in homes
@@ -782,11 +782,11 @@ def _replace(out, files, only_check):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f".{out.name}-", dir=out.parent) as temporary:
         new, old = Path(temporary, "new"), Path(temporary, "old")
+        new.mkdir()
         checksums = {}
         for path, text in files.items():
             content = text.encode("utf-8")
             checksums[path] = hashlib.sha256(content).hexdigest()
-            (new / path).parent.mkdir(parents=True, exist_ok=True)
             (new / path).write_bytes(content)
         (new / "manifest.json").write_bytes(_document({"schema_version": SCHEMA_VERSION, "files": checksums}).encode("utf-8"))
         load(new)

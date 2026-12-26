@@ -125,7 +125,7 @@ def test_invalid_reference_is_named(inputs, out, row):
 
 def test_removed_source_has_no_values(inputs, out):
     build(inputs, CLAIMS, out)
-    assert "半闭着眼" in (out / "descriptions" / "amenorira.jsonl").read_text(encoding="utf-8")
+    assert "半闭着眼" in (out / "descriptions-amenorira.jsonl").read_text(encoding="utf-8")
     remove_sources(inputs, "amenorira", "tagcomplete")
 
     result = build(inputs, CLAIMS, out)

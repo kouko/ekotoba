@@ -558,7 +558,7 @@ up. From the root of the repository, with the research rows in `rows.jsonl`:
 ```sh
 .venv/bin/python -c "
 import json, sys
-sys.path[:0] = ['.', 'plugin']
+sys.path[:0] = ['.', 'plugin/skills/visual-lexicon']
 from pipeline.records import research_hash
 for row in map(json.loads, sys.stdin):
     print(row['id'], row['field'], row['language'], research_hash(row))
@@ -664,8 +664,8 @@ Columns:
   notes' own description, so research it in full.
 
 An id or a key is a proposed match. Before writing, open the entry
-(`plugin/bin/ekotoba show <id>`) and compare the meaning. The notes in the column
-**Watch** say where it may be too wide or too narrow.
+(`plugin/skills/visual-lexicon/bin/ekotoba show <id>`) and compare the meaning. The
+notes in the column **Watch** say where it may be too wide or too narrow.
 
 ### Common styles
 

@@ -14,7 +14,7 @@
             "en": "Face and expression"
           },
           "holds": "eyes, look, mouth, expression",
-          "file": "visual-basics/face.jsonl",
+          "file": "visual-basics-face.jsonl",
           "subcategories": [
             {
               "id": "face/look",
@@ -39,7 +39,7 @@
             "en": "Style and texture"
           },
           "holds": "medium, brushwork, colouring, picture effects",
-          "file": "visual-basics/style.jsonl",
+          "file": "visual-basics-style.jsonl",
           "subcategories": [
             {
               "id": "style/medium",
@@ -90,7 +90,7 @@
             "en": "Light and colour"
           },
           "holds": "light direction",
-          "file": "visual-basics/light-colour.jsonl",
+          "file": "visual-basics-light-colour.jsonl",
           "subcategories": [
             {
               "id": "light-colour/direction",
@@ -125,7 +125,7 @@
             "en": "Creators"
           },
           "holds": "creators by field",
-          "file": "visual-creators/creator.jsonl",
+          "file": "visual-creators-creator.jsonl",
           "subcategories": [
             {
               "id": "creator/animation",
@@ -140,12 +140,12 @@
     }
   ],
   "description_files": [
-    "descriptions/wikipedia.jsonl"
+    "descriptions-wikipedia.jsonl"
   ],
   "record_files": {
-    "styles": "records/styles.jsonl",
-    "terms": "records/terms.jsonl",
-    "creators": "records/creators.jsonl"
+    "styles": "records-styles.jsonl",
+    "terms": "records-terms.jsonl",
+    "creators": "records-creators.jsonl"
   },
   "families": [
     {

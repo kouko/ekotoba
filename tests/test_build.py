@@ -60,7 +60,9 @@ def value(text, source, origin="source", **extra):
 
 
 def contents(folder):
-    return {str(path.relative_to(folder)): path.read_bytes() for path in folder.rglob("*") if path.is_file()}
+    """Return {path: bytes} of the files in `folder`, without those that the macOS Finder adds."""
+    files = (path for path in folder.rglob("*") if path.is_file() and path.name != ".DS_Store")
+    return {str(path.relative_to(folder)): path.read_bytes() for path in files}
 
 
 @pytest.fixture
@@ -158,10 +160,10 @@ def test_separately_licensed_descriptions_have_own_file(out):
     entries = [
         json.loads(line)
         for file in ("face", "style")
-        for line in (out / "visual-basics" / f"{file}.jsonl").read_text(encoding="utf-8").splitlines()
+        for line in (out / f"visual-basics-{file}.jsonl").read_text(encoding="utf-8").splitlines()
     ]
     assert [entry["descriptions"] for entry in entries] == [{"zh": None, "ja": None, "en": None}] * 3
-    wikipedia = (out / "descriptions" / "wikipedia.jsonl").read_text(encoding="utf-8")
+    wikipedia = (out / "descriptions-wikipedia.jsonl").read_text(encoding="utf-8")
     assert json.loads(wikipedia) == {
         "id": "ek-000002",
         "language": "en",
@@ -206,11 +208,11 @@ def test_two_builds_byte_identical(inputs, tmp_path):
         subprocess.run(
             [sys.executable, "-c", script, str(folder), str(tmp_path / seed)],
             input=json.dumps(claims), text=True, check=True, cwd=ROOT,
-            env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": f"{ROOT}{os.pathsep}{ROOT / 'plugin'}"},
+            env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": f"{ROOT}{os.pathsep}{ROOT / 'plugin' / 'skills' / 'visual-lexicon'}"},
         )
         results.append(contents(tmp_path / seed))
 
-    assert "visual-basics/face.jsonl" in results[0]
+    assert "visual-basics-face.jsonl" in results[0]
     assert results[0] == results[1]
 
 

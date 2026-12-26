@@ -10,7 +10,7 @@ from test_cli_entry import edit_entry, run, value  # noqa: F401 (run is a fixtur
 from test_cli_styles import CAMERA, record_lines
 from test_dataset import STYLE, TERMS, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
-DESIGN = "visual-basics/design.jsonl"
+DESIGN = "visual-basics-design.jsonl"
 PLACES = [
     ("architecture-style", "建築風格"), ("interior-style", "室內風格"), ("product-style", "產品風格"),
     ("fashion-style", "時尚風格"), ("form", "造型與輪廓"), ("material", "材質"), ("finish", "表面處理"),
@@ -35,7 +35,7 @@ def design(dataset):  # noqa: F811
         "id": "design", "name": {"zh": "設計", "en": "Design"}, "holds": "x", "serves": {}, "file": DESIGN,
         "subcategories": [{"id": f"design/{place}", "name": {"zh": name, "en": place}} for place, name in PLACES],
     })
-    [entry], [record] = rows_in(dataset, "visual-basics/light-colour.jsonl"), rows_in(dataset, TERMS)
+    [entry], [record] = rows_in(dataset, "visual-basics-light-colour.jsonl"), rows_in(dataset, TERMS)
     texts = {**record, "original_name": None, "historical_background": NOTHING, "visual_traits": NOTHING,
              "source_quotes": [], "source_paraphrase": [], "regional_form_of": []}
 

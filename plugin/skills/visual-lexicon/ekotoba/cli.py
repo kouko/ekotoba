@@ -193,9 +193,9 @@ from ekotoba.dataset import (
     normalise,
 )
 
-PLUGIN = Path(__file__).resolve().parent.parent
-DATA = PLUGIN / "data"
-LOCAL_WIKI = PLUGIN.parent / ".local" / "danbooru-wiki.jsonl"
+SKILL = Path(__file__).resolve().parent.parent
+DATA = SKILL / "data"
+LOCAL_WIKI = SKILL.parent.parent.parent / ".local" / "danbooru-wiki.jsonl"
 
 SCHEMA_VERSION = 3
 SHOWN = 10
@@ -342,10 +342,10 @@ def _load(root, local_wiki):
     try:
         return load(root, local_wiki)
     except DatasetError as error:
-        plugin = root.resolve().parent
+        plugin = root.resolve().parent.parent.parent
         if error.file == str(local_wiki):
             recovery, advice = "fetch", "請執行 uv run python -m pipeline.maintain fetch"
-        elif (plugin.parent / "pipeline").is_dir():
+        elif plugin.name == "plugin" and (plugin.parent / "pipeline").is_dir():  # not a copy in another project
             recovery, advice = "rebuild", "請執行 uv run python -m pipeline.maintain rebuild"
         else:
             recovery, advice = "reinstall_or_update", "請重新安裝或更新 plugin"

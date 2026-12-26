@@ -1,14 +1,14 @@
 {
   "description_files": [
-    "descriptions/amenorira.jsonl",
-    "descriptions/getty-aat.jsonl",
-    "descriptions/wikipedia.jsonl"
+    "descriptions-amenorira.jsonl",
+    "descriptions-getty-aat.jsonl",
+    "descriptions-wikipedia.jsonl"
   ],
   "domains": [
     {
       "categories": [
         {
-          "file": "visual-basics/body.jsonl",
+          "file": "visual-basics-body.jsonl",
           "holds": "The body itself: build, skin, body parts, marks, and features people do not have. Hair and face have their own categories.",
           "id": "body",
           "name": {
@@ -69,7 +69,7 @@
           ]
         },
         {
-          "file": "visual-basics/clothing.jsonl",
+          "file": "visual-basics-clothing.jsonl",
           "holds": "Everything worn, its details, pattern and fabric, and how it is worn or damaged. An object held in the hand belongs to pose or objects.",
           "id": "clothing",
           "name": {
@@ -206,7 +206,7 @@
           ]
         },
         {
-          "file": "visual-basics/composition.jsonl",
+          "file": "visual-basics-composition.jsonl",
           "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus; also how the picture is arranged and what form of work it is.",
           "id": "composition",
           "name": {
@@ -261,7 +261,7 @@
           ]
         },
         {
-          "file": "visual-basics/design.jsonl",
+          "file": "visual-basics-design.jsonl",
           "holds": "How built and made things look: recognisable styles of architecture, interiors, products and fashion, and the forms, materials and finishes they share. How the whole picture is rendered belongs to style. Building types and parts go to scene/city, rooms and interior parts to scene/indoors, furniture and lamps to objects, fabrics and patterns to clothing/pattern-fabric.",
           "id": "design",
           "name": {
@@ -339,7 +339,7 @@
           ]
         },
         {
-          "file": "visual-basics/face.jsonl",
+          "file": "visual-basics-face.jsonl",
           "holds": "Eyes, mouth, eyebrows, make-up, and the look or emotion a face shows. Where the eyes point belongs to pose.",
           "id": "face",
           "name": {
@@ -405,7 +405,7 @@
           ]
         },
         {
-          "file": "visual-basics/hair.jsonl",
+          "file": "visual-basics-hair.jsonl",
           "holds": "Hair of the head and face: length, style, bangs, colour, texture. Ornaments worn in it belong to clothing.",
           "id": "hair",
           "name": {
@@ -465,7 +465,7 @@
           ]
         },
         {
-          "file": "visual-basics/light-colour.jsonl",
+          "file": "visual-basics-light-colour.jsonl",
           "holds": "Light and colour of the whole picture: source, direction, effects, tone, contrast, particles. The colour of one object belongs to that object.",
           "id": "light-colour",
           "name": {
@@ -523,7 +523,7 @@
           ]
         },
         {
-          "file": "visual-basics/nature.jsonl",
+          "file": "visual-basics-nature.jsonl",
           "holds": "Living things that are not characters: animals, fantasy creatures, flowers, trees. Landscapes belong to scene.",
           "id": "nature",
           "name": {
@@ -590,7 +590,7 @@
           ]
         },
         {
-          "file": "visual-basics/objects.jsonl",
+          "file": "visual-basics-objects.jsonl",
           "holds": "Things that are made and not worn as clothing, from weapons and food to furniture and props.",
           "id": "objects",
           "name": {
@@ -697,7 +697,7 @@
           ]
         },
         {
-          "file": "visual-basics/pose.jsonl",
+          "file": "visual-basics-pose.jsonl",
           "holds": "How a body is held and what it does, alone or with others: posture, hands, gaze direction, action, holding.",
           "id": "pose",
           "name": {
@@ -775,7 +775,7 @@
           ]
         },
         {
-          "file": "visual-basics/scene.jsonl",
+          "file": "visual-basics-scene.jsonl",
           "holds": "The place and moment around the subject: indoors, landscape, city, weather, time, season, background type.",
           "id": "scene",
           "name": {
@@ -842,7 +842,7 @@
           ]
         },
         {
-          "file": "visual-basics/style.jsonl",
+          "file": "visual-basics-style.jsonl",
           "holds": "How the picture is made, what overall look it has, and which theme or idea it shows. Each subcategory is in one of three groups. Technique, how a picture is made: medium, line, brushwork, colouring, effects, finish, motion. Style, a recognisable overall look: movement, period, look. Concept, a theme, genre, idea or feeling: concept.",
           "id": "style",
           "name": {
@@ -954,7 +954,7 @@
           ]
         },
         {
-          "file": "visual-basics/subject.jsonl",
+          "file": "visual-basics-subject.jsonl",
           "holds": "How many people or creatures there are, and what they are: gender, age group, occupation, species, relationship.",
           "id": "subject",
           "name": {
@@ -1007,7 +1007,7 @@
           ]
         },
         {
-          "file": "visual-basics/symbols.jsonl",
+          "file": "visual-basics-symbols.jsonl",
           "holds": "Marks drawn into the picture that are not things in the scene: symbols, manga marks, text, motion lines, interface.",
           "id": "symbols",
           "name": {
@@ -1066,7 +1066,7 @@
     {
       "categories": [
         {
-          "file": "visual-creators/creator.jsonl",
+          "file": "visual-creators-creator.jsonl",
           "holds": "People, studios, groups and companies who make, design, invent, publish or explain what this dataset describes, by the field they are best known for.",
           "id": "creator",
           "name": {
@@ -1222,8 +1222,8 @@
     }
   ],
   "record_files": {
-    "creators": "records/creators.jsonl",
-    "styles": "records/styles.jsonl",
-    "terms": "records/terms.jsonl"
+    "creators": "records-creators.jsonl",
+    "styles": "records-styles.jsonl",
+    "terms": "records-terms.jsonl"
   }
 }

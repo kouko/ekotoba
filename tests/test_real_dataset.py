@@ -1,4 +1,4 @@
-"""The committed dataset in plugin/data, as it ships.
+"""The committed dataset in plugin/skills/visual-lexicon/data, as it ships.
 
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message. The exception: a test that checks what
@@ -447,7 +447,7 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
     assert maintain.main(["rebuild"], inputs=inputs, cache=cache, out=out) == 0
     changed = differing(contents(out), contents(DATA))
 
-    assert changed == ["manifest.json", "visual-basics/face.jsonl"]
+    assert changed == ["manifest.json", "visual-basics-face.jsonl"]
 
 
 # Acceptance 6 and 10 of the design change

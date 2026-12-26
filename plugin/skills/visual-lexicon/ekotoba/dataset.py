@@ -1,8 +1,8 @@
 """Load and check a dataset folder.
 
 All files are UTF-8. A `.jsonl` file holds one JSON object per line, each line
-ending in a newline; it may be empty. Paths are relative to the folder, with
-forward slashes.
+ending in a newline; it may be empty. A path is the name of a file in the folder,
+which holds no other folder.
 
 manifest.json     {"schema_version": 3, "files": {path: sha256 hex}}, covering
                   every other file of the dataset. Version 1 is also read: it
@@ -25,12 +25,12 @@ sources.json      {source id: {"name", "url", "licence", "derived_from": [source
                   every source id used by a value is listed, including those of
                   AI, manual and local wiki values; "url" and "licence" are null
                   for the project's own content
-<domain>/<category>.jsonl   entries, in the file its category names
-<domain>/references.jsonl   {"domain", "id"}: an entry of another domain, with
+<domain>-<category>.jsonl   entries, in the file its category names
+<domain>-references.jsonl   {"domain", "id"}: an entry of another domain, with
                   that entry's home domain; present for every domain
-descriptions/<source>.jsonl {"id", "language", **value}: a description kept
+descriptions-<source>.jsonl {"id", "language", **value}: a description kept
                   apart for its licence; the entry's own field is null
-records/<kind>.jsonl        one record per line, sorted by id
+records-<kind>.jsonl        one record per line, sorted by id
 excluded.jsonl    {"tag", "reason"}
 held.jsonl        {"tag"}: awaiting exclusion review
 retired.jsonl     {"id", "merged_into"}: the id of the entry that replaced it, or
@@ -207,7 +207,7 @@ def load(root, local_wiki=None):
             for category in domain["categories"]
         ]
         reference_files = {
-            domain["id"]: files[f"{domain['id']}/references.jsonl"]
+            domain["id"]: files[f"{domain['id']}-references.jsonl"]
             for domain in catalogue["domains"]
         }
         description_files = {path: files[path] for path in catalogue["description_files"]}
@@ -230,7 +230,7 @@ def load(root, local_wiki=None):
                 domain_entries[domain].add(entry["id"])
 
     for domain, text in reference_files.items():
-        with _blaming(f"{domain}/references.jsonl"):
+        with _blaming(f"{domain}-references.jsonl"):
             for row in _rows(text):
                 home = entries[row["id"]]["domain"]
                 _check(home == row["domain"], f"{row['id']} belongs to {home}")

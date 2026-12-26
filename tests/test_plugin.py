@@ -7,22 +7,27 @@ so fresh agents check that. Here the examples and paths in the skill are real.
 import json
 import re
 import shlex
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-from ekotoba.cli import PLUGIN, main
+from ekotoba.cli import DATA, main
 from ekotoba.dataset import load
+from pipeline import maintain
 from test_cli_creators import linked, show
 from test_cli_design import design  # noqa: F401 (a fixture)
 from test_cli_entry import run  # noqa: F401 (a fixture)
 from test_dataset import TERMS, dataset, edit_record  # noqa: F401 (dataset is a fixture)
 from test_sources import rows_in
 
-ROOT = PLUGIN.parent
-SKILL = PLUGIN / "skills" / "visual-vocabulary" / "SKILL.md"
+ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugin"
+SKILL = PLUGIN / "skills" / "visual-lexicon" / "SKILL.md"
 RECORDS_GUIDE = SKILL.parent / "references" / "styles-and-authors.md"
-SOURCES = json.loads((PLUGIN / "data" / "sources.json").read_text(encoding="utf-8"))
+SOURCES = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
 
 
 def read_json(path):
@@ -36,7 +41,7 @@ def test_marketplace_offers_the_plugin_with_its_skill():
 
     assert plugin.resolve() == PLUGIN
     assert read_json(plugin / ".claude-plugin" / "plugin.json")["name"] == offered["name"] == "ekotoba"
-    assert "\nname: visual-vocabulary\n" in header and "\ndescription: " in header
+    assert "\nname: visual-lexicon\n" in header and "\ndescription: " in header
     assert [field for field in ("lenses", "photography", "colour schemes") if field not in header] == []
 
 
@@ -49,8 +54,48 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
 
     assert {arguments[1] for arguments in commands} == {"search", "show", "styles", "design", "check", "sources"}
     for program, *arguments in commands:
-        assert Path(program.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN))) == PLUGIN / "bin" / "ekotoba"
+        assert Path(program.replace("${CLAUDE_SKILL_DIR}", str(SKILL.parent))) == SKILL.parent / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
+
+
+# The skill folder on its own
+
+
+def run_offline(skill, *arguments):
+    """Run the command of the skill folder `skill` in a Python that cannot open a connection."""
+    program = "import runpy, sys; sys.modules['socket'] = None; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')"
+    return subprocess.run(
+        [sys.executable, "-I", "-c", program, skill / "bin" / "ekotoba", *arguments], cwd="/", capture_output=True, encoding="utf-8",
+    )
+
+
+def test_copied_folder_runs_every_command(tmp_path):
+    copy = shutil.copytree(SKILL.parent, tmp_path / "visual-lexicon")
+
+    for arguments, expected in (
+        (["search", "ジト目"], "jitome"), (["show", "jitome"], "動漫標籤：jitome"), (["styles", "攝影"], "ek-"),
+        (["design", "建築風格"], "ek-"), (["check", "jitome"], "在資料集中"), (["sources"], "tagcomplete"),
+    ):
+        done = run_offline(copy, *arguments)
+        assert (done.returncode, done.stderr, expected in done.stdout) == (0, "", True), arguments
+
+
+def test_copied_folder_with_damaged_data_says_reinstall(tmp_path):
+    (tmp_path / "pipeline").mkdir()  # of another project, which cannot rebuild this dataset
+    copy = shutil.copytree(SKILL.parent, tmp_path / ".claude" / "skills" / "visual-lexicon")
+    (copy / "data" / "catalogue.json").write_text("damaged", encoding="utf-8")
+
+    done = run_offline(copy, "check", "jitome")
+    assert (done.returncode, done.stderr) == (2, "")
+    assert "catalogue.json" in done.stdout and "重新安裝或更新" in done.stdout and "rebuild" not in done.stdout
+
+
+def test_skill_folder_has_one_level_of_folders():
+    assert [path for path in SKILL.parent.glob("*/*") if path.is_dir()] == []
+
+
+def test_rebuild_writes_the_data_that_the_command_reads():
+    assert maintain.OUT == DATA == SKILL.parent / "data"
 
 
 # Acceptance 10
@@ -58,10 +103,9 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
 
 def read_as_the_skill_says(text):
     """Return the ids of the entries whose lines, or whose separate descriptions, hold `text`."""
-    data = PLUGIN / "data"
-    catalogue = read_json(data / "catalogue.json")
+    catalogue = read_json(DATA / "catalogue.json")
     files = [category["file"] for domain in catalogue["domains"] for category in domain["categories"]]
-    return {row["id"] for file in files + catalogue["description_files"] for row in rows_in(data / file)
+    return {row["id"] for file in files + catalogue["description_files"] for row in rows_in(DATA / file)
             if text in json.dumps(row, ensure_ascii=False)}
 
 
@@ -76,7 +120,7 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
 
 def test_pattern_for_a_middle_dot_finds_the_name_without_scripts():
     pattern = re.search(r"like `(\S+\.\S+)`", SKILL.read_text(encoding="utf-8")).group(1)
-    creators = (PLUGIN / "data" / "visual-creators" / "creator.jsonl").read_text(encoding="utf-8").splitlines()
+    creators = (DATA / "visual-creators-creator.jsonl").read_text(encoding="utf-8").splitlines()
 
     assert ["Lotte Reiniger"] == [json.loads(line)["names"]["en"]["value"] for line in creators if re.search(pattern, line)]
 
@@ -87,14 +131,14 @@ def test_files_named_by_the_skill_exist():
 
     assert f"({RECORDS_GUIDE.relative_to(SKILL.parent)})" in texts[0]
     assert {"data/catalogue.json", "data/excluded.jsonl", "data/held.jsonl"} <= named
-    assert {f"data/records/{name}.jsonl" for name in ("styles", "terms", "creators")} <= named
-    assert [path for path in sorted(named) if not (PLUGIN / path).exists()] == []
+    assert {f"data/records-{name}.jsonl" for name in ("styles", "terms", "creators")} <= named
+    assert [path for path in sorted(named) if not (SKILL.parent / path).exists()] == []
 
 
 # Acceptance 1 and 9 of the expansion
 
 
-def found_with_pattern(placeholder, text, *files, root=PLUGIN / "data"):
+def found_with_pattern(placeholder, text, *files, root=DATA):
     """Return {id: match} of the lines that the pattern of the guide with this placeholder finds in `files`."""
     patterns = re.findall(r"```regex\n(.*)\n```", RECORDS_GUIDE.read_text(encoding="utf-8"))
     [pattern] = [pattern for pattern in patterns if placeholder in pattern]
@@ -108,7 +152,7 @@ def test_pattern_for_a_family_finds_its_verified_styles_without_scripts(capsys, 
     listed = {style["id"] for style in json.loads(capsys.readouterr().out)["results"]}
 
     assert listed
-    assert set(found_with_pattern("FAMILY", family, "records/styles.jsonl")) == listed
+    assert set(found_with_pattern("FAMILY", family, "records-styles.jsonl")) == listed
 
 
 def test_creator_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_path):
@@ -128,9 +172,9 @@ def test_creator_is_found_only_in_the_domain_that_the_skill_names(capsys, tmp_pa
 
 
 CATEGORY_FILES = [
-    category["file"] for domain in read_json(PLUGIN / "data" / "catalogue.json")["domains"] for category in domain["categories"]
+    category["file"] for domain in read_json(DATA / "catalogue.json")["domains"] for category in domain["categories"]
 ]
-RECORDS_OF_WORDS = ("records/styles.jsonl", "records/terms.jsonl")
+RECORDS_OF_WORDS = ("records-styles.jsonl", "records-terms.jsonl")
 
 
 def report_of(capsys, tmp_path, *arguments):
@@ -157,7 +201,7 @@ def test_design_style_that_is_not_held_is_not_found_without_scripts(capsys, tmp_
 
 
 def test_pattern_for_a_role_finds_its_holders_and_the_pattern_for_links_the_designer(capsys, tmp_path):
-    creators = "records/creators.jsonl"
+    creators = "records-creators.jsonl"
     _, report = report_of(capsys, tmp_path, "search", "建築師", "--domain", "visual-creators", "--all")
     _, piece = report_of(capsys, tmp_path, "show", "ek-010202")
 
@@ -167,7 +211,7 @@ def test_pattern_for_a_role_finds_its_holders_and_the_pattern_for_links_the_desi
 
 def test_pattern_for_a_role_tells_verified_from_unverified(capsys, tmp_path):
     marks = {}
-    for creator_id, match in found_with_pattern("ROLE", "product-designer", "records/creators.jsonl").items():
+    for creator_id, match in found_with_pattern("ROLE", "product-designer", "records-creators.jsonl").items():
         _, report = report_of(capsys, tmp_path, "show", creator_id)
         [role] = [role for role in report["record"]["role"] if role["value"] == "product-designer"]
         marks[creator_id] = json.loads(match.group(1))
@@ -197,8 +241,8 @@ def test_word_without_regional_forms_has_none_without_scripts(run, design):  # n
 
 
 def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
-    dataset = load(PLUGIN / "data")
-    records = {kind: rows_in(PLUGIN / "data" / "records" / f"{kind}.jsonl") for kind in ("styles", "terms", "creators")}
+    dataset = load(DATA)
+    records = {kind: rows_in(DATA / f"records-{kind}.jsonl") for kind in ("styles", "terms", "creators")}
     words, creators = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-creators"))
     common = sum(record["common"] for record in records["styles"])
     verified = {
@@ -210,7 +254,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
     found = {  # the search tells whether a creator is verified, since some have no traits
         result["id"]: result["verified_by"]
         for role in {role["value"] for record in records["creators"] for role in record["role"]}
-        for result in json.loads(run("search", role, "--domain", "visual-creators", "--all", "--json", root=PLUGIN / "data")[1])["results"]
+        for result in json.loads(run("search", role, "--domain", "visual-creators", "--all", "--json", root=DATA)[1])["results"]
     }
     assert len(found) == creators
     verified["creators"] = sum(verifier is not None for verifier in found.values())
@@ -233,7 +277,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
 
 
 def test_every_source_has_a_notice():
-    notices = (PLUGIN / "NOTICES.md").read_text(encoding="utf-8")
+    notices = (SKILL.parent / "NOTICES.md").read_text(encoding="utf-8")
 
     sections = {part.split("\n", 1)[0].strip(): part for part in re.split(r"^## ", notices, flags=re.MULTILINE)[1:]}
     for source_id, source in SOURCES.items():

@@ -9,7 +9,7 @@ from test_cli_search import add_entry, ids
 from test_cli_styles import record_lines
 from test_dataset import CREATORS, TERMS, dataset, edit_record, replace_once, update_checksum  # noqa: F401 (dataset is a fixture)
 
-LIGHT = "visual-basics/light-colour.jsonl"
+LIGHT = "visual-basics-light-colour.jsonl"
 SHINKAI, TOP_LIGHT = "ek-000105", "ek-000104"
 CHECKED, UNCHECKED = "已查證（AI 依來源核對）", "未查證"
 NOTHING = {"zh": None, "ja": None, "en": None}
@@ -28,7 +28,7 @@ def set_creator(root, **fields):
 
 def add_creator(root, number, name, roles, **fields):
     """Add a creator like the one of the fixture, with other names and `fields` of the record."""
-    entries, records = root / "visual-creators/creator.jsonl", root / CREATORS
+    entries, records = root / "visual-creators-creator.jsonl", root / CREATORS
     entry, record = (json.loads(path.read_text(encoding="utf-8").splitlines()[0]) for path in (entries, records))
     entry_id = f"ek-{number:06}"
     entry.update(id=entry_id, names={**NOTHING, "zh": value(name, "wikidata")}, search_forms=[name])

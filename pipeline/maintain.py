@@ -125,7 +125,8 @@ from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "plugin"))  # `python -m` finds only the packages in the repository root
+SKILL = ROOT / "plugin" / "skills" / "visual-lexicon"
+sys.path.insert(0, str(SKILL))  # `python -m` finds only the packages in the repository root
 
 from ekotoba.dataset import LANGUAGES, DatasetError, load, normalise
 from pipeline.build import (
@@ -142,7 +143,7 @@ from pipeline.sources import (
 
 INPUTS = ROOT / "inputs"
 CACHE = ROOT / ".cache"
-OUT = ROOT / "plugin" / "data"
+OUT = SKILL / "data"
 LOCAL_WIKI = ROOT / ".local" / "danbooru-wiki.jsonl"
 
 COMMAND = "uv run python -m pipeline.maintain"
