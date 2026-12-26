@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 SKILL = Path(__file__).resolve().parent.parent / "plugin" / "skills" / "character-design"
+INSTRUCTIONS = SKILL / "SKILL.md"
 TEMPLATE = SKILL / "templates" / "character-file.md"
 MARKS = {"你決定的", "AI 補的", "還沒決定"}
 RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
@@ -120,3 +121,26 @@ def test_a_section_without_a_source_is_named():
 
     assert unsourced(text) == ["Bare"]
     assert unsourced("no heading, 双木樹 p.48") == ["(no section)"]
+
+
+# The skill's own instructions
+
+
+def named_paths(text):
+    """Return the files that `text` names in backticks or links, as written from the skill's folder."""
+    return set(re.findall(r"[`(]((?:\.\./|references/|templates/)[\w./-]+)[`)]", text))
+
+
+def test_header_gives_the_name_of_the_folder_and_a_description():
+    header = INSTRUCTIONS.read_text(encoding="utf-8").split("---")[1]
+
+    assert re.search(r"^name: (.+)$", header, re.MULTILINE).group(1) == SKILL.name
+    assert re.search(r"^description: \S", header, re.MULTILINE)
+
+
+def test_instructions_name_every_method_and_template_and_only_files_that_exist():
+    named = named_paths(INSTRUCTIONS.read_text(encoding="utf-8"))
+    held = {str(path.relative_to(SKILL)) for folder in ("references", "templates") for path in (SKILL / folder).glob("*.md")}
+
+    assert held - named == set()
+    assert [path for path in sorted(named) if not (SKILL / path).exists()] == []

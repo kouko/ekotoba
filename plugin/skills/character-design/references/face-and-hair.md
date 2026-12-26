@@ -108,9 +108,3 @@ Write "none" if the bare face matters to the character. Make-up for one event be
 | Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species, group or theme | 双木樹 p.33 |
 
 For each one, write the place, side and count, with left and right from the character's own view. For moles, scars and similar features, also write the present state, such as "old scar, healed for years, slightly paler than the skin". `[own suggestion]`
-
-## Books used
-
-- 双木樹『双木樹のキャラクターデザイン流技』, エムディエヌコーポレーション, 2025, ISBN 978-4-295-20751-1. Short name: 双木樹, with the printed page, such as 双木樹 p.16.
-- カリマリカ『キャラクターイラストの引き出しを増やす ポーズと表情の演出テクニック』, 翔泳社, 2022, ISBN 978-4-7981-7329-0. Short name: カリマリカ, such as カリマリカ p.186.
-- 中村仁聡 監修『360°どんな角度もカンペキマスター！ マンガキャラ顔・髪型・表情入門』, 西東社. Short name: 360°, such as 360° p.155.

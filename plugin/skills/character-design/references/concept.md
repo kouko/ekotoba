@@ -102,7 +102,3 @@ When characters are designed as a group, write for each one `[own suggestion]`:
 - one contrast with the others, such as height, outline or hair length.
 
 Both must be visible. Differences of personality count only when a feature shows them.
-
-## Book used
-
-双木樹『双木樹のキャラクターデザイン流技』, エムディエヌコーポレーション, 2025, ISBN 978-4-295-20751-1. Short name in this file: 双木樹, with the printed page, such as 双木樹 p.15.

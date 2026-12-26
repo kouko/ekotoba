@@ -60,7 +60,3 @@ The ratio (頭身) is the total height counted in heads. The whole table is a ro
 
 - Record a ratio only when the character is meant to have it in every picture. A miniature version for one picture belongs to that picture.
 - With a beginner, ask for the visible result, such as "large head and short legs, or tall with long legs?", not for a number.
-
-## Book used
-
-双木樹『双木樹のキャラクターデザイン流技』, エムディエヌコーポレーション, 2025, ISBN 978-4-295-20751-1. Short name in this file: 双木樹, with the printed page, such as 双木樹 p.19.
