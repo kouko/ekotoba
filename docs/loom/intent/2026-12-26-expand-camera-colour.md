@@ -2,8 +2,8 @@
 originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新增的鏡頭、攝影與配色詞彙，目前的文件沒有定義這些內容怎麼分類與呈現
-status: open
-intent_confirmed_sha: <sha7>
+status: confirmed 2026-12-26
+intent_confirmed_sha: 9149a6a636cc2fe4334b5f19ba9c498f226e4f4f
 publication: automatic — authorized 2026-12-26 by kouko
 
 ## Problem
@@ -21,6 +21,9 @@ publication: automatic — authorized 2026-12-26 by kouko
 
 ## Constraints
 - user-decided — 這一輪先做鏡頭與攝影技法、配色方法和調色；各文化的色名與傳統配色緊接著另做一輪。
+- user-decided — 以看得見的效果為主；只收少量常用底片，以及有明顯畫質特徵的相機種類；機身型號原則上不收，焦段與光圈數字寫在說明裡。
+- user-decided — 一般攝影也有的效果這一輪收；賽璐珞動畫專用的攝影詞留到動畫那一輪。
+- user-decided — 沒有適當譯名時留空，不自行翻譯。
 - user-decided — 先找現成資料集，再自行蒐集。
 - user-decided — 查證對照多個來源與多種語言，以該詞彙原生地的語言優先。
 - user-decided — 保存來源的關鍵原句，保留原語言；明文禁止引用或轉載的網頁改以原語言改寫。
@@ -37,6 +40,7 @@ publication: automatic — authorized 2026-12-26 by kouko
 ## Out of scope
 - 單一色名、參考色碼、文化意義與傳統配色組合
 - 臉型五官與彩妝
+- 賽璐珞動畫專用的攝影詞
 - 分鏡，以及描述多個畫面之間關係的詞
 - 台灣用語對照表
 - 產生提示詞，以及實際生圖測試
