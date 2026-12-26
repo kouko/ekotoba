@@ -1,0 +1,198 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-25-stop-excluding-tags",
+  "content_digest": "f1e54f9c6ba00fda96c98a05f8493608f420c366",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8"
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-25-stop-excluding-tags/evidence/probes/test_reincluded_tags.py -q",
+      "artifact": "docs/loom/2026-12-25-stop-excluding-tags/evidence/probes/test_reincluded_tags.py",
+      "result": "pass",
+      "command_digest": "bef8c1b1543cf4b5fe73d7f4f95dc152d9d70f485f26e72882342c4373ea2e51"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-1",
+      "vendor": "claude-code",
+      "model": "opus",
+      "lens": "spec+adversarial",
+      "verdict": "PASS",
+      "reviewed_sha": "8e82ee1",
+      "review_target_sha": "eeb409b",
+      "dimension_scores": {
+        "omission": "PASS — unchanged from Round 1; the delta adds no obligation the docs lack (the spec's new design-decision line and the report's new open item each carry their reason and the user's choice).",
+        "ambiguity": "PASS — the reworded cli.py help text (5a0078a) names both outcomes without a fork (reason for excluded/held; resolution for tag/alias), matching _known_spelling and _entry_with_tag; no new absolute introduced.",
+        "inconsistency": "PASS — Round 1's three nits all closed and verified: selection.py's rule-result docs re-anchored to the mechanism (11eacfa, pinned by the new test asserting the whole docstring carries no \"sexualises minors\", passing in my run); test_real_dataset.py's docstring exception sentence accurate for both A10 tests (presence and absence); the report's own prose fully traditional at HEAD — the only residual simplified hits are the verbatim intent quotes (任何一个, 验收条件与) and the data word 萝莉塔, both legitimate per the template.",
+        "incorrect-fact": "PASS — Round 1's three nits all closed and verified: \"+5 rows\" with the enumeration summing to five and 11,990→11,995 re-derived from git; \"Two nuances\" naming both texts and both name-slot holders (黒肌の女の子, 陰毛), matching body.jsonl; the placement wording now reads \"Step-4 principle and tables — the tags no row names took the nearest place under their recorded reasons\", matching ad096af. The spec's \"34 delimiter rows\" is the probe's actual parameter count (row-accurate, 27 distinct tags).",
+        "missing-population": "PASS — unchanged; every measured number still names its population.",
+        "deletion-first": "PASS — Round 1's excess finding closed the way its fix named: the delimiter equivalence now rides the spec's design decisions (0e777da) with reason, mechanism, pin count and the adjudication, and the report discloses it with cost and reversal; the keep adjudication stands. The retained no-op mechanisms (_without_sentences, blocked checks, held.jsonl) and the newly surfaced dormant kept_out reason string stay per the spec's mechanism ruling (notes).",
+        "spec-conformance": "PASS — unchanged; all ten REQs still satisfied (the delta touches no data or behaviour surface); the spec's new design-decision line is consistent with the delivered cli.py behaviour and the probe.",
+        "design-conformance": "PASS — unchanged; the four UI flows still hold; the reworded help text describes the same flows the spec defines.",
+        "principles-conformance": "PASS — unchanged; PRINCIPLES.md honoured; the intent's content is byte-identical apart from the trailing newline (eeb409b).",
+        "user-judgment-leak": "PASS — the delta's disclosures are legitimate: the report's new decision bullet states the choice, its cost and its reversal; the new open item (dormant kept_out string) is a \"what do you want\" with the agent's judgement shown; eeb409b re-confirms the intent rather than re-asking a pinned choice."
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md:240",
+          "text": "fixed (f4f15b5): the count now reads \"+5 rows: ek-000214, ek-000255, ek-006679 ×2, ek-006684 — ek-006679 gained two, titty_buds and tsurupeta\", and the report's data paragraph reads \"多了共 5 列再確認記錄——ek-006679 兩列\"; inputs/confirmations.jsonl measures 11,990 at base and 11,995 at HEAD, re-derived from git.",
+          "fix": "closed — the enumeration and the total now agree with the sorted base→head diff."
+        },
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md:192",
+          "text": "fixed (39d7f85): \"Two nuances: dark-skinned female's 褐色ロリ returns to ek-000214 and pubic hair's 生えかけ returns to ek-006684, each landing as a ja synonym because the entry's names/ja was already held by another source (黒肌の女の子, 陰毛)\"; the report's line 10 reads \"其中兩段——褐色ロリ、生えかけ——因名稱欄已被別來源佔用而落在同義詞欄\". Both holders verified in body.jsonl.",
+          "fix": "closed — both returned-text landings stated, count-accurate."
+        },
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md:170",
+          "text": "fixed (39d7f85): \"placements match the guide's Step-4 principle and tables — the tags no row names took the nearest place under their recorded reasons\"; the report's line 9 matches (\"分類依判斷標準的原則與表安置，表沒點名的詞取最近位置、附記錄理由\").",
+          "fix": "closed — the wording now matches what the guide's tables and the recorded reasons actually support."
+        },
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "pipeline/selection.py:38",
+          "text": "fixed (11eacfa): the rule-result docs read '\"exclude\": kept out of the dataset. \"reject\": not vocabulary. Both are final. \"check\": the rule flags the candidate for the judge's decision' — the retired minor question is gone, exactly the re-anchor the Round 1 fix named; the new pin test (tests/test_selection.py::test_rule_result_docs_stop_stating_the_retired_minor_question) asserts the new line and the whole-docstring absence of \"sexualises minors\", and passes in my run.",
+          "fix": "closed — docs re-anchored to the mechanism that stays, with a pin."
+        },
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "tests/test_real_dataset.py:3",
+          "text": "fixed (11eacfa): the module docstring gains \"The exception: a test that checks what the rebuild did with a dropped text names that text, to assert its presence or its absence in its entry\" — accurate for both A10 tests (貓耳正太 present, 猫系男子 absent).",
+          "fix": "closed — the convention now names its exception."
+        },
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "docs/loom/2026-12-25-stop-excluding-tags/acceptance-test-report.md:30",
+          "text": "fixed (39d7f85): the report's own prose is normalised to traditional (别名→別名, 删→刪, 冲突→衝突, 过滤→過濾, 确实→確實, 偏离→偏離, 恢复→恢復, 读得回来→讀得回來, 判断→判斷, 与→與, and the rest); a scan at HEAD leaves only the verbatim intent quotes (任何一个, 验收条件与) and the data word 萝莉塔 in simplified — both legitimate.",
+          "fix": "closed — quotes and data words kept, own prose consistent."
+        },
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "plugin/ekotoba/cli.py:839",
+          "text": "fixed (0e777da, disclosed in 39d7f85): the spec's design decisions now record the delimiter equivalence as an agent-decided line — _tag_form normalises both sides, the probe's 34 rows pin it, the reason is the pre-fix self-contradiction (search onee_loli → ek-010992 while check onee_loli said 不在資料集中) and the orphaned blocked-map equivalence, and the reviewer's keep adjudication is cited; the report's \"我替你決定的事\" gains a matching bullet with its cost and reversal. The keep adjudication stands.",
+          "fix": "closed — the equivalence rides the spec as the fix named; the smaller exact-match shape remains on record as the alternative."
+        }
+      ],
+      "notes": [
+        "The report's third open item (dormant kept_out reason string, pipeline/selection.py:415 — \"性化未成年人的用語，不列為 X 的名稱\") adjudicated keep: it fires only when a reviewed-list tag plus an exclude-rule match populate kept_out, so with zero exclude rules and an empty reviewed list it never runs; it is the same mechanism family the spec's design decision keeps with empty data, and the report offers re-anchoring when rules return. The report's claim about it verifies against the code.",
+        "The report's and evidence's \"777 passed\" is the historical record of the 12124d8 acceptance run and stays correct as a record; the suite is now 778 with the new pin test. My runs cover the delta's whole touched surface: 131 tests (test_selection, test_real_dataset) + 254 (the other five changed files) green; the full suite and the probe re-run mechanically at finalization per the lens.",
+        "Two delta fixes outside my nits verified consistent: 5a0078a's help-text reword names both outcomes accurately against _known_spelling/_entry_with_tag (no test pins the string); eeb409b's trailing newline makes the checker's raw-byte content identity equal the recorded pin — reproduced with the checker's own formula (blob sha of the file minus its status and pin lines): c9e3f020 before, 0a88c979 after, equal to intent_confirmed_sha; the intent's content is otherwise byte-identical."
+      ]
+    },
+    {
+      "reviewer": "reviewer-2",
+      "vendor": "claude-code",
+      "model": "opus",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "8e82ee1",
+      "review_target_sha": "eeb409b",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md in the repo (ratified or draft)",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "tests/test_inputs.py:244",
+          "text": "recorded, not fixed (Round 2 accepted the rebuttal): the doc pins carry no synthetic self-test, which tests-standard §5 requires of a prose-pin test; the repo's convention (074d9d5) mutation-verifies prose pins (9 mutations, every pin RED), the convention is repo-wide and predates the change, and a §5-compliant closure would be larger than the nit — the bare substring pin passes its own negated variant (「不收錄成人詞彙…」 contains the literal), so the required self-test would fail the current matcher and force a matcher redesign, not an added test.",
+          "fix": "Recorded per the nit convention; the seventh pin (tests/test_selection.py:322, 11eacfa) joins the same convention. A future change that reworks a pin's matcher to reject negated forms should add the §5 self-test then."
+        },
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "docs/loom/2026-12-25-stop-excluding-tags/evidence/acceptance-test-evidence.md:242",
+          "text": "fixed (f4f15b5 + 39d7f85): the evidence now states 「+5 rows: ek-000214, ek-000255, ek-006679 ×2, ek-006684 — ek-006679 gained two, titty_buds and tsurupeta」 and the report :26 now reads 「4 個條目多了共 5 列再確認記錄——ek-006679 兩列」 — both match the measured 11,990 → 11,995 line delta.",
+          "fix": "Closed: f4f15b5 (evidence) and 39d7f85 (report), publication-only paths."
+        },
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "plugin/ekotoba/cli.py:161",
+          "text": "fixed (5a0078a): the purpose clause now names both outcomes — 「so that an excluded or held tag's reason is shown, and a tag or alias resolves to its entry」 — the Round 1 proposed wording, verified in context.",
+          "fix": "Closed: 5a0078a."
+        }
+      ],
+      "notes": [
+        "Delta scrutiny found no new finding: the selection.py:38-40 re-anchor is accurate mechanism semantics and removes the asymmetry with 12124d8's hold-doc fix (the spec's 「rules.py and its docs need no change」 is permissive, and the re-anchor completes the same retirement); the test_real_dataset docstring exception matches what the A10 pair actually asserts; eeb409b's pin claim recomputes exactly (pipeline(+newline) = aee1d8a1 at 194eadc and 0a88c979 at 79b989b; eeb409b raw identity = 0a88c979).",
+        "spec.md:53's citation 「The spec+adversarial reviewer adjudicated keep over the smaller exact-match shape (its deletion-first finding)」 refers to a review round whose full record is not committed in the repo; every verifiable component of the line is true (_tag_form both sides, 34 delimiter rows, the pre-fix search/check disagreement, the rebuttal's search/check agreement). Noted, not a finding — the line's reason stands on its own verifiable content.",
+        "Checked vs recorded: I ran tests/test_selection.py + tests/test_real_dataset.py (131 passed, no skips) at eeb409b; the 778-pass suite and the parallel acceptance re-test are the checker's/tester's records; the probe's 35/35 was at 5d8fc6d and the delta touches no probe or behaviour (docstrings and docs only), pending finalize's re-run."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "0a88c9796c0c81b97786b0293cae59d371b7ec0d",
+  "tested_commit": "eeb409b",
+  "reviewed_commit": "f83d7991c79924bfe5c492d1a2dd7d0be6adf4be",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    }
+  ]
+}
