@@ -57,11 +57,15 @@ claude plugin update ekotoba@ekotoba
 - 「石版印刷是誰發明的？」
 - 「長焦拍出來是什麼樣子？」
 - 「三角配色是什麼？」
+- 「咖啡店有哪些相關的詞？」
+- 「咖啡店有哪些變種？」
+- 「幫我替這些畫面找詞：留聲機、空椅子、起霧的玻璃」
 
 也可以在 repo 資料夾直接執行指令：
 
 ```sh
 plugin/skills/visual-lexicon/bin/ekotoba search ジト目      # 找詞彙；加上 --all 看全部
+plugin/skills/visual-lexicon/bin/ekotoba find '留聲機' '空椅子|椅子|chair'   # 一次查多個想法，同一個想法的幾種說法用 | 隔開
 plugin/skills/visual-lexicon/bin/ekotoba show 'jitome'      # 看一筆的所有欄位、來源和確認狀態
 plugin/skills/visual-lexicon/bin/ekotoba styles             # 六個畫風大類各有多少已查證和未查證的畫風
 plugin/skills/visual-lexicon/bin/ekotoba styles 攝影        # 列出一個大類的畫風；加上 --all 也列出未查證的
@@ -77,6 +81,10 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 建築構件、室內元素、家具、燈具、布料和花紋不在 `design` 的清單中，用 `search` 查詢。
 鏡頭、攝影技法與配色詞彙沒有專用的清單，也用 `search` 查詢。
 `show` 會列出詞彙的發明者或設計者、地區版本和通用詞，以及創作者的角色和作品；沒有記錄的就不列出。
+
+`find` 給每個想法各自的結果，最多列出 5 個詞和它們的分類；沒有相符的詞時寫明「找不到對應的詞」。
+每個想法都要用單引號括住。
+詢問主題的相關詞或變種時，由 agent 列出具體的事物，再用 `find` 查詢；是否相關、有哪些變化方向，都是 AI 的判斷。
 
 `check` 會依輸入順序，給每個標籤一個結果。
 每個標籤都要用單引號括住，否則 shell 會處理 `>:)`、`|_|`、`?` 這類標籤中的符號，可能漏掉標籤而不報錯。
