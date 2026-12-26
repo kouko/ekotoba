@@ -274,7 +274,7 @@ def test_dropped_claim_lets_next_source_win(inputs, out):
     add_rows(
         inputs, "dropped-claims.jsonl",
         dropped("names", "ja", "boorutan", JITOME_JA_TEXT_HASH),
-        dropped("tag_aliases", None, "tagcomplete", SCORNFUL_EYES_TEXT_HASH, reason="minor"),
+        dropped("tag_aliases", None, "tagcomplete", SCORNFUL_EYES_TEXT_HASH),
     )
 
     assert build(inputs, CLAIMS, out).unmatched_drops == []

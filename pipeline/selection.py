@@ -25,7 +25,7 @@ A verdict is a dict of "key", "verdict" and, depending on the verdict,
                   optionally "secondary_categories": [id], "exception_reason",
                   which more than two of them need, and "reason"
     "reject", "exclude", "review"   "reason", which must not quote the wiki
-    "hold"        optionally "reason": undecided whether it sexualises minors
+    "hold"        optionally "reason": the tag awaits exclusion review
 
 The inputs folder holds, besides the files that `pipeline.build` describes:
 
@@ -35,9 +35,9 @@ exclusion-rules.json  {"rules": [rule], "harmless": [term], "reviewed": [review]
                   the keys, or with a term in one of the parts: "key",
                   "aliases", "names", "synonyms", "descriptions". The first
                   rule that matches counts
-    result        "exclude": sexualises minors for certain. "reject": not
-                  vocabulary. Both are final. "check": the judge decides
-                  whether it sexualises minors
+    result        "exclude": kept out of the dataset. "reject": not
+                  vocabulary. Both are final. "check": the rule flags the
+                  candidate for the judge's decision
     term          matches whole words if it is ASCII, else any part of the text
     harmless      phrases that are taken out of the text before it is matched
     review        {"key", "reason"}: this tag was looked at, so an "exclude"

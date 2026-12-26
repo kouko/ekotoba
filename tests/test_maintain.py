@@ -240,7 +240,7 @@ def test_dropped_claims_are_stored_and_withdrawn(run, inputs, out, tmp_path):
     make_watercolour_core(inputs)
     batch = tmp_path / "batch.jsonl"
     name = dropped_claim("watercolor_(medium)", "names", "wangjue520", WATERCOLOUR_TEXT_HASH)
-    synonym = dropped_claim("cat ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH, reason="minor")
+    synonym = dropped_claim("cat ears", "synonyms", "wangjue520", ANIMAL_EARS_TEXT_HASH)
     write(batch, {**name, "note": "ignored"}, synonym)
 
     code, text = run("drop", "--file", str(batch))
@@ -266,8 +266,9 @@ def test_drop_of_a_text_that_no_source_has_is_refused(run, inputs, tmp_path):
     code, text = run("drop", "--file", str(batch))
     assert code == 1 and "glassy" in text
     assert run("drop", "--file", str(batch), "--undo")[0] == 1
-    write(batch, {**good, "reason": "minor"}, good)  # a text is never relabelled
-    assert run("drop", "--file", str(batch))[0] == 1
+    write(batch, {**good, "reason": "minor"})  # a reason the build no longer knows
+    code, text = run("drop", "--file", str(batch))
+    assert code == 1 and "reasons" in text
     assert contents(inputs) == before
 
 
