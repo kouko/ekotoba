@@ -1,0 +1,50 @@
+# Complete hairstyle vocabulary from books and the web — plan
+intent: 2026-12-27-complete-hairstyle-words@c049f80
+spec: docs/loom/2026-12-27-complete-hairstyle-words/spec.md@f4301bc
+charter: 1.1
+
+## Task DAG
+
+New words enter as in the camera change: rows in `inputs/design-words.jsonl` with the key
+prefix `hair:`, then `inputs/style-terms.jsonl` and `pipeline.selection.record`. A held word
+gets sourced names under its existing key and keeps its id. Every task that changes `inputs/`
+rebuilds the plugin data and corrects the counts in README.md. Reading the books, research
+and checks run outside the repository, by separate agents, several at a time; only the task's
+implementer writes `inputs/`. Page images stay in the session's scratch folder.
+
+### Wave 0 — the format and the words
+
+**W0-01 Books as references**  after: none  acceptance: 4
+- Files: pipeline/records.py, plugin/skills/visual-lexicon/ekotoba/cli.py, plugin/skills/visual-lexicon/SKILL.md, plugin/skills/visual-lexicon/references/styles-and-authors.md, inputs/records/guide.md, tests/test_records.py, tests/test_cli_entry.py
+- Test: A4 positive: book-title-and-page-shown, unverified-text-keeps-its-book; negative: books-of-one-language-stay-unverified; boundary: malformed-isbn-or-page-is-named.
+- Risk: REQ-4. Entries: `records.build` and the `show` command. agent-decided: `_page` returns the ISBN as host, so one book is one source; texts cite the Japanese edition only, by a guide rule. Existing cases preserved.
+
+**W0-02 Word list, names and import**  after: none  acceptance: 1, 2, 5, 6
+- Files: docs/loom/2026-12-27-complete-hairstyle-words/research/, inputs/, plugin/skills/visual-lexicon/data/, plugin/skills/visual-lexicon/NOTICES.md, README.md, tests/test_inputs.py, tests/test_real_dataset.py, tests/fixtures/before-hair.json
+- Test: A1 positive: every-book-word-has-an-outcome; negative: added-row-missing-from-data-is-named. A2 positive: french-braid-by-name; boundary: word-without-chinese-found-in-english. A5 positive: missing-name-filled-or-explained; negative: gap-without-reason-is-named. A6 positive: old-ids-and-names-kept; negative: held-word-not-added-twice.
+- Risk: REQ-1, REQ-2, REQ-5, REQ-6. The fixture records the dataset first. agent-decided: common words are marked before research. Existing cases preserved.
+
+### Wave 1 — checked content
+
+**W1-01 Checked texts of the common words, with boundary test for excluded content**  after: W0-01, W0-02  acceptance: 3, 4
+- Files: inputs/, docs/loom/2026-12-27-complete-hairstyle-words/research/, plugin/skills/visual-lexicon/data/, README.md, plugin/.claude-plugin/plugin.json, tests/test_inputs.py, tests/test_real_dataset.py
+- Test: A3 positive: every-common-word-verified-or-explained; negative: unsupported-text-stays-unverified; boundary: whole-hairstyle-tells-its-elements. A4 positive: book-based-text-names-its-page; negative: no-book-passage-and-no-chinese-edition-cited.
+- Risk: REQ-3, REQ-4. Researcher and checker are separate agents; the checker reads the page image. A rejected text is rewritten at most twice, then left out, and the word stays unverified with its reason.
+
+## Simplicity check
+- An unverified text keeps its book references whatever its check says, without a condition — taken
+- No code that joins the two ISBNs of a translation; a guide rule and one data test — taken
+- No separate documents task; closing acceptance testing runs the chat cases — taken
+- No new tests for cases that `tests/test_sources.py` and `test_source_rule` already hold — taken
+
+## Questions asked
+① — what — 只用書，或書＋網路查證並補上常用髮型？
+① — what — 收齊元素並用文字寫出組成，或另加細分類與連結？
+① — what — 這個範圍是你要的嗎？
+② — behaviour — 查詢與來源顯示的結果這樣對嗎？
+
+## Risks
+1. Risk: a new name or text sexualises minors; boundary test W1-01, the existing scan in `tests/test_real_dataset.py`.
+2. A page image can be misread. A second agent compares every book-based statement with the page.
+3. The branch holds the unmerged character-design change (PR #8), and the colour-culture branch edits the same data files; whichever merges later rebuilds the data.
+4. The books lie on an external drive; if it is unplugged, book work stops and web work continues.
