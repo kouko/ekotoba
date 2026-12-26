@@ -236,8 +236,9 @@ What the change did to data the user already owned (all measured on 12124d8 vs 8
   to 0; `inputs/exclusion-rules.json` loses its `exclude` and `check` rules, keeps both `reject`
   rules and the untouched harmless list.
 - **Texts returned: 18** — every text previously dropped for 「性化未成年」 is back in its entry
-  (names, synonyms or tag_aliases of 17 existing entries); 4 of those entries gained a re-confirmation
-  row (inputs/confirmations.jsonl +6 rows: ek-000214, ek-000255, ek-006679 ×2, ek-006684).
+  (names, synonyms or tag_aliases of 17 existing entries); 4 of those entries gained a total of five
+  re-confirmation rows (inputs/confirmations.jsonl +5 rows: ek-000214, ek-000255, ek-006679 ×2,
+  ek-006684 — ek-006679 gained two, titty_buds and tsurupeta).
 - **One synonym dropped**: loli's zh synonym 萝莉塔 (from wangjue520) is dropped as `wrong` —
   dropped-claims wrong rows 3,746 → 3,747; the `minor` reason leaves the enum entirely.
 
