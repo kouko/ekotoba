@@ -53,10 +53,9 @@ subcategory. A line for a record field has "value" only, as in
 records/corrections.jsonl. The FILE of `drop` holds one row of
 dropped-claims.jsonl per line: {"key", "field", "language", "source", "hash",
 "reason"}. Other fields are ignored and never stored. One line that cannot be applied refuses the whole
-FILE; a correction or drop that is stored already is no error. A text with the
-reason "minor" is never given another one. The build must accept the inputs with
-the new rows, not without them, so `correct --file` can give a name to entries
-that have none.
+FILE; a correction or drop that is stored already is no error. The build must
+accept the inputs with the new rows, not without them, so `correct --file` can
+give a name to entries that have none.
 
 Except with --file, `confirm` stores nothing unless --hash, or for one value
 --value, gives what was reviewed; without it the command shows that hash. If
@@ -634,14 +633,11 @@ def _drop(arguments, places):
         given = [
             {name: row[name] for name in DROP_FIELDS if name in row} for row in read_rows(Path(arguments.file))
         ]
-        minor = {dropped_id(row) for row in [*stored.values(), *given] if row.get("reason") == "minor"}
-        relabelled = [row for row in given if dropped_id(row) in minor and row.get("reason") != "minor"]
         given = {dropped_id(row): row for row in given}
         if arguments.undo:
             _refuse_drops("先前沒有儲存", [row for name, row in given.items() if name not in stored])
             rows = {name: row for name, row in stored.items() if name not in given}
         else:
-            _refuse_drops("這些內容的原因是 minor，不能改為其他原因", relabelled)
             rows = {**stored, **given}
         _write_rows(path, sorted(rows.values(), key=_json))
         result, dropped = _merge(stage, claims)

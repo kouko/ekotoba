@@ -2,7 +2,6 @@
 {"key": "1girl", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "7f80351a5df2a83687f7570dfea21dfe3ef0ff25729d5f36e2cc6e12d8314e9a", "reason": "wrong"}
 {"key": "1koma", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "209c0d21bc068e13f01c516f621bd1c6c5c93da396cfaba59831148c52fba9f4", "reason": "wrong"}
 {"key": "2000s (style)", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "61cdfc9b5dd2672a674b8f42b7b825fac0d265af7d83780334b94621f3e20885", "reason": "wrong"}
-{"key": "3boys", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "85d3e7a4e612c5892d2bb590f2894505c8f0bea8cdf40e9abc744acf9476095e", "reason": "minor"}
 {"key": "3d", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "effea38941a4dc373ab7a7f27ff56d88ef6a32c477de3b7f56024f79d50ebf7b", "reason": "wrong"}
 {"key": ":/", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "2a298bda3e53540f389da568a7dc51798db5398e5d7c62bbadab04f8980538bd", "reason": "wrong"}
 {"key": ":3", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "942ee2f035ed20182e154d08949739bbd9e6358bfe8f6233052772ee1ecd67d4", "reason": "wrong"}
@@ -244,7 +243,6 @@
 {"key": "bowing", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "8a3639e900e1fd54e22dc8f27e46fd1e7caf897c2848cdf1dfa51c3f0f41b69e", "reason": "wrong"}
 {"key": "bowler_hat", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "5d0209f75603441ae2309e96d0d6649d5a8a9e517f903ad75de0d2f5530491f6", "reason": "wrong"}
 {"key": "boxers", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "0823c1e49ec8df1d00edb1b96622b49fbf33c850faf085501cced6631f8f4fe7", "reason": "wrong"}
-{"key": "boy on top", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "de1f748e96389ae0939fa35892b4cd06d3c36d4fac787846582340081f7025b6", "reason": "minor"}
 {"key": "bracer", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "d85c584642cb38a1d28947c112a2c7d9845ae3d7d834c1138649e0d3b0e8fa40", "reason": "wrong"}
 {"key": "braided bangs", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "39b83fb6d6f847efb90de0af55ea0e04f51b1b1c703dd657c3137f31e82a2581", "reason": "wrong"}
 {"key": "braided bun", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "22df33f105eb3ed9a4ef814845e6a681917107793fb57a3c1ebc2df60b4a395c", "reason": "wrong"}
@@ -295,7 +293,6 @@
 {"key": "casual one-piece swimsuit", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "47e010a9c23a9136a050652902816dcce7270b64ca3e79d35f27df3d3e73ffae", "reason": "wrong"}
 {"key": "cat cutout", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "977d793626e32f42d49192056ae5cd4937d95638f8edbc4fc3d3cdce9320aa62", "reason": "wrong"}
 {"key": "cat tail", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "af0a60d8e8222b01869376eb1fba5155d658d5501cdd75f4105498e106dac7d3", "reason": "wrong"}
-{"key": "cat_boy", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "0aa0ddc1bc0d6faefc283ad236dcfe7c9a71b7ed7e95480617778d6e6bf4419d", "reason": "minor"}
 {"key": "cat_boy", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "563a54ab01e0dfc85577176fc1191c21d20d407ff4651b996ce7e10d2133eb57", "reason": "wrong"}
 {"key": "cat_ear_hairband", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "8b1bba1928d1a55f66852a0a092b239263c752647df39ca7abf30eeb50b476ad", "reason": "wrong"}
 {"key": "caustics", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "291a4df022786fdaf9de71e3ac0674afabd43dcbdaa417849dcc05d83258f6d8", "reason": "wrong"}
@@ -321,7 +318,6 @@
 {"key": "chibi inset", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "a5a41099e2e844097d9ac2c88cfa3499c47d40f5fc796c60726cdecc0d720ebf", "reason": "wrong"}
 {"key": "chibi", "field": "synonyms", "language": "zh", "source": "wikidata", "hash": "118084983d2750f1b6ee1a6c81f29bbdb30ab7601d2ac7d67da5c671a5a4c1c5", "reason": "wrong"}
 {"key": "child carry", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "de5ac54212a14612a743b2ef06d893fd653befd76f3032cc307b8c87a919a2e6", "reason": "wrong"}
-{"key": "child", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "64c2c582415e7cfc1d8db07ef82eccd89f5db38765664f794f14eb3969767ff9", "reason": "minor"}
 {"key": "child's drawing", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "ef1acfae2052db8fc7cfd94e32a13128d776f1f9d86730487d90911c004d2cc0", "reason": "wrong"}
 {"key": "chinese hairpin", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "514c553292d0e3b5637a615a7d9a1ca10f01ffbcc8ea7c1b7f6020812447fa75", "reason": "wrong"}
 {"key": "chinese knot", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "87ca02b6a42ae5eb0332e0b95554f96523ec9d1562684a1a7b1cff9a0b4671c5", "reason": "wrong"}
@@ -438,15 +434,11 @@
 {"key": "cyclops", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "e58d07a08fa615ed12ea967158ea64529eaf4d75eb641cc86db6ce5379810829", "reason": "wrong"}
 {"key": "daisy", "field": "tag_aliases", "language": null, "source": "tagcomplete", "hash": "f58ca3ee3a584faa3dc4e21e750fc7201e016f6502e07d07fb69744283de3079", "reason": "wrong"}
 {"key": "dark skin", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "344e2ad2fbfb08f74e1a95dc0fc3d190deebc13614c50d324690cfa1ef3d885d", "reason": "wrong"}
-{"key": "dark-skinned female", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "d6afa239d5407eadd368ee4315c54678ea00f123886bf13ab467ed37b70f8000", "reason": "minor"}
-{"key": "dark-skinned male", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "b0f38cd5ddc7e8cd4dcf0261b179dc31dca3d3f507869c5ebce79122c9deecf5", "reason": "minor"}
 {"key": "dark_skin", "field": "names", "language": "ja", "source": "boorutan", "hash": "bc279610e9aafc123696dc520bb24e007772bab65bc0278ce19122c23e724003", "reason": "wrong"}
 {"key": "dashed eyes", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "6785ed892e5e6ea6d50173de9e0852347b33cf4650036f5e34b802fffe426ba6", "reason": "wrong"}
 {"key": "deep skin", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "f43859bf7f59805b476090f064d04e4eace6ab6561cde965a3959162b31ae715", "reason": "wrong"}
 {"key": "deepthroat", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "7972fb3c70adc430caec0e4163036cd9b0182e0223b5c3b9c5e2c55f01524773", "reason": "wrong"}
 {"key": "demon horns", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "6d3f71a95fba7cfaf0b801d3f15657a648632702678c87f9875d79b8a22cc4a1", "reason": "wrong"}
-{"key": "demon_boy", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "5d7383d55e32b857394503758be07c11d25ab316210481f7d003b889e93e9e96", "reason": "minor"}
-{"key": "demon_girl", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "86eeba790cecc8b110a0f362d77d662c24921b0d1dd0d4699aed0efc68e1c6c2", "reason": "minor"}
 {"key": "depth_of_field", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "0852c20c58da58697ed46c4071be5ed5ae73f498942e7cf9374c2f071a2068ef", "reason": "wrong"}
 {"key": "depth_of_field", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "3f8e4a43261642e4575bb3e4dea58f31ecb16d92158fe6583a22764d3c088a3e", "reason": "wrong"}
 {"key": "depth_of_field", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "444f1ba4c3f96fcd64f295708ac9909c00fcb01f46f37ce5872dc7067d7bf125", "reason": "wrong"}
@@ -565,9 +557,7 @@
 {"key": "flag background", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "a4537a85c0d161d8931a05b285b40260fba6235770f3f6375aceec907ca15d9a", "reason": "wrong"}
 {"key": "flame print", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "6aad93ce8ac9c5b96bc016952cc6eb1e4fe4fa8ca882b9f6f6a31bb95722691a", "reason": "wrong"}
 {"key": "flashing", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "2f2b401da1a4d747d32d4b2cbfa09b972c1a18b2700987e19b0dbf73be7f1f77", "reason": "wrong"}
-{"key": "flat chest", "field": "tag_aliases", "source": "tagcomplete", "hash": "87bbad56589998c40e9de167b4d3fa3bf70a7e830a3641b550dd1e652cde4be6", "reason": "minor"}
 {"key": "flat color", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5b218cb197ff599bc63b6522a52a1d07b9d300516e30e2ffa41a575a8826735c", "reason": "wrong"}
-{"key": "flat_chest", "field": "tag_aliases", "language": null, "source": "tagcomplete", "hash": "030e0aa08247ebe748f7cd0271eabbd753c9601986aecf62edac16632747dafe", "reason": "minor"}
 {"key": "fleur de lapin uniform", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "b18e5031494743b706e69761d713e9281eb65f4aef111d901269e4d21d79cf1e", "reason": "wrong"}
 {"key": "flexible", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "93fd9a516c1590aadfa7721f9771434c0b5cba264c62b5875b72541c895245c7", "reason": "wrong"}
 {"key": "floating clothes", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "82cd596bed9a8149a418e1481131ab94b626ccff1770a85a60072724917496ad", "reason": "wrong"}
@@ -612,14 +602,12 @@
 {"key": "fur-trimmed dress", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5fe0b0320921f74f7558839488a1df2b49b34457f4ed95ee28e6c10f2c92e762", "reason": "wrong"}
 {"key": "fur-trimmed kimono", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5a888840a0c8876740946d197bc941376e4b126887d8939eb76f9393b96899d8", "reason": "wrong"}
 {"key": "fur-trimmed shorts", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "4625ee52997235a5ff7fef583ed5846dfc22e34889ca91a59ee5fdf743ff9c62", "reason": "wrong"}
-{"key": "furry male", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "f08f0883c91300045fc1973be24007e0ea8127550bc26533094775960c277392", "reason": "minor"}
 {"key": "furry with furry", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "f48eb665ce354dd51fb229414632e6063b1d219232d099578f56968ea22e4080", "reason": "wrong"}
 {"key": "furry with non-furry", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "a6cb5c2c2cfa77c82b299c792d1f42bd0bed7d3ff2a21440e1e0c6ab84c05faa", "reason": "wrong"}
 {"key": "futa without pussy", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "3558254b7b1959b0e4da2f489bad4fd36aec2d5d5757f2b8b847e29bd076c480", "reason": "wrong"}
 {"key": "futa_without_pussy", "field": "tag_aliases", "language": null, "source": "tagcomplete", "hash": "33740da8a87dc7defbdbb7d06549dd8d82a33000a25293ceb9af687eb16bef22", "reason": "wrong"}
 {"key": "futa_without_pussy", "field": "tag_aliases", "language": null, "source": "tagcomplete", "hash": "84350276cb129ce2af270d2ebbac94d821232aa439aa85aabaa7a3d0d24237e7", "reason": "wrong"}
 {"key": "futanari", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "859adaeb317afa2a585567939710791fe79149f9d19254ce8576993f8e81124d", "reason": "wrong"}
-{"key": "futanari", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "af1c707e936737a6a6447545849d973e856b65e7f2afb4bb76a6149f822fd262", "reason": "minor"}
 {"key": "gae_bolg_(fate)", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "b4043b0b8297e379bc559ab33b6ae9c7a9b4ef6519d3baee53270f0c0dd3d960", "reason": "wrong"}
 {"key": "gagged", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5e2a352201dc4e6dae9fda77579bcdad6448b9a29483873142b2e67d5e02a235", "reason": "wrong"}
 {"key": "garter straps", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "4fcecaf0c162b5067f52ec8b4bf7c2a0799cc2e55bc04a7210b15bd4b78b23ff", "reason": "wrong"}
@@ -884,7 +872,6 @@
 {"key": "inflatable raft", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "7c5e42603f953b3d74b4abba2f2268dc404d3dba206295853c9947df4e0733ed", "reason": "wrong"}
 {"key": "infrared_photography", "field": "synonyms", "language": "en", "source": "wikidata", "hash": "855434c94e016e8fae847abb33b02a6d0c490bcd7d57842bab585f991acf454a", "reason": "wrong"}
 {"key": "ink wash painting", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "e6f1e44310cf64aaad558d1a8cdc35c9794fca7dfd29996212c9af5601c30788", "reason": "wrong"}
-{"key": "interspecies", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "2e0ddccfc0958f319f645264390b0e4c29af85c4577d12ca1be84580abf42b39", "reason": "minor"}
 {"key": "inverted colors", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "475887af6742bf50892de08c1dcdb2d08ad3d2aec872ba65f7a7a796688ecc68", "reason": "wrong"}
 {"key": "invisible man", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "96f0e339a0d894e5d430a21d55025defabf5b2943f245ee38a0d712f84211a70", "reason": "wrong"}
 {"key": "invisible penis", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "1e2773835cad121d510b76e97da0c09cad09fcd26b64c6a2e9418a796462ce05", "reason": "wrong"}
@@ -928,7 +915,6 @@
 {"key": "lace-trimmed dress", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "4a1052d387690a08a95fd4039b79de89583bd6ee7bbf85a10f54cb4411c947ea", "reason": "wrong"}
 {"key": "lace-trimmed thighhighs", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "a2b36c8817971abcb788d15a58f4a51c9f4b74d234c372be8d7d2823a10b912c", "reason": "wrong"}
 {"key": "lace-trimmed_hairband", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "a6210df07fa083d23ef3bac9c72f6ea771acff5a2857df9ec8e11d6d74060140", "reason": "wrong"}
-{"key": "lactation", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "9cad95cd71e67fafafcada5d489b917f04d416522a0d5f623b9f3d49957baff0", "reason": "minor"}
 {"key": "landscape", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "cb174ed76e4c7fbce67dae26ad401a5b86eab2c6f14a37f7b93b6a3b5fa50a53", "reason": "wrong"}
 {"key": "lanyard", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "086a44a84c349f5650633817393a800d1f785103245f229766150acb20f5d4a6", "reason": "wrong"}
 {"key": "lap pillow invitation", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "ecc1b7520432db4606cc7d0787076518aea05e22f743fc6ae7ee95f43a72a80b", "reason": "wrong"}
@@ -995,7 +981,6 @@
 {"key": "lying on person", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "91f0d8496f9cde4a799d55448345b963b6a64d8f7bbdc1618c4189f8c273ae4f", "reason": "wrong"}
 {"key": "lyrics", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "9dbfa9b42bb307ef880c6347f3d07783fb711b0896032c4bb9fa1ad6061d0678", "reason": "wrong"}
 {"key": "m legs", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "06f091379151176f4f35db0ca8f9274626893af24fe788af5ced20c4bf2e2d6d", "reason": "wrong"}
-{"key": "magical_boy", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "158a905325af4cf906371fdfc71f8fa9adf52f5ae3aa4c4a8966c25bae01c159", "reason": "minor"}
 {"key": "mahjong tile", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "8b5afc0ed04826bb29fe5f586ff94eb96a30f4c46febbcdefe8dc87efbf5b7d0", "reason": "wrong"}
 {"key": "maid apron", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5d9889bbd395baef35487dcf33c725abad8b916cd13f321889bfc370652d42d9", "reason": "wrong"}
 {"key": "male focus", "field": "names", "language": "ja", "source": "boorutan", "hash": "a9c4f3d98f2412e195814e85fc5a2d0aea8d2b051c637b825041fe2a25cab749", "reason": "wrong"}
@@ -1059,7 +1044,6 @@
 {"key": "multiple views", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "ba8a6becf4aeccb127283a18af227197ef8e57b7e38dd1984cb6a6243d5e2b25", "reason": "wrong"}
 {"key": "multiple views", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "f18303be62adbe69f81a469b1fe91fef974a6a2e3ac58a5af62b981461a27cea", "reason": "wrong"}
 {"key": "muscular female", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "c8a6d2ce82e55c7b6c433d8a56a2981af57172ed6b0c8cd92799c25208274e81", "reason": "wrong"}
-{"key": "muscular", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "3149399395c1f55bffa5066790055104777571abecca61abbf5d74bb042982a7", "reason": "minor"}
 {"key": "musical note print", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "3c603b5b4f525d24b8c1f63c11c77d54281d46fa53addd0d3c6a072ba1ecbf85", "reason": "wrong"}
 {"key": "naginata", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "1881cc5e255a27d58449757cc587360af7743d9078b8708193ebfa8a741fe564", "reason": "wrong"}
 {"key": "narrow waist", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "984031f5edadb1149954e4d110d0b73ba390311c9f36187e15a046290baab316", "reason": "wrong"}
@@ -1273,7 +1257,6 @@
 {"key": "projected inset", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "c03f95af6c5eb23f6d9cf2d5207034fc8b917308c6ad70b6674a214d63c392df", "reason": "wrong"}
 {"key": "psychedelic", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "2a261528c72776ad5e9e86468bcf87c0c6507335436f0cc7d02013f7f0d49022", "reason": "wrong"}
 {"key": "psychedelic", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "45698eba93fd82e35200f60c5572c3425a59d2fcb866cadf6b62234816a8d4e9", "reason": "wrong"}
-{"key": "pubic hair", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "ebfc7156544e575ca522b75a712f0804a660a0b8f10e2ed6a52f49e6228a7321", "reason": "minor"}
 {"key": "puckered anus", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "469c4c2490d9a7a9dc2c8983bab1747c440fff944aa38d216c3fdce4593ec992", "reason": "wrong"}
 {"key": "puckered lips", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "1149af8699e9c7d0c73e278700de587a8ec175dabd92b119ae3309312966531c", "reason": "wrong"}
 {"key": "puffy long sleeves", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "51a6095d4016bba6f02d45cb3c534779639ab433442bbbcfe145c40c0b77d341", "reason": "wrong"}
@@ -1312,7 +1295,6 @@
 {"key": "raccoon ears", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "dd9b5890f330e4066177d05cbe26777746b354a6b17678b894ecadeab5e15be3", "reason": "wrong"}
 {"key": "raccoon tail", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "41ac92fcfdbe98d7cc8850bb22e8e5122b7c7c0d8495238eac6846c1d79a52a1", "reason": "wrong"}
 {"key": "rainbow hair", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "630247a5eeed26414335b335355ef9cb65a5bc492f68d22bb3785d5b697d2131", "reason": "wrong"}
-{"key": "randoseru", "field": "tag_aliases", "language": null, "source": "tagcomplete", "hash": "4b74d2799cc3c99b6af4ed4621dcce018c17193825f8b4e2d9ee0552356db102", "reason": "minor"}
 {"key": "reaching", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "79baec62b798f1e74f661e3b44d4d1d7a13ecdb9319aacde6dc1b11bf5bbe9fd", "reason": "wrong"}
 {"key": "ready to draw", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "33fd0f8ce6a98e008c0654387db4414b3a820ea2401affba0832feaa7a56f525", "reason": "wrong"}
 {"key": "recording", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "08e0acabbfa60f043976416b4afa53c16299b4dd3853974692b03a155d5f6175", "reason": "wrong"}

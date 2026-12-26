@@ -196,8 +196,8 @@ it is no reason. Use subcategory ids. More than two need an `exception_reason`.
 
 ## Notes on texts to correct
 
-A selected tag may have a name, synonym, alias or description that sexualises
-minors or is plainly wrong. Select the tag, and write one row per item to the notes file:
+A selected tag may have a name, synonym, alias or description that is plainly
+wrong. Select the tag, and write one row per item to the notes file:
 
 ```json
 {"key": "jitome", "field": "synonyms.zh", "source": "wangjue520", "item": "三白眼", "issue": "wrong"}
@@ -205,7 +205,7 @@ minors or is plainly wrong. Select the tag, and write one row per item to the no
 
 `field` is `aliases`, or `names`, `synonyms` or `descriptions` with `.zh`, `.ja`
 or `.en`. `source` is null for an alias. `item` is the exact text, for a
-description too. `issue` is `minor` or `wrong`. The notes file is not committed.
+description too. `issue` is `wrong`. The notes file is not committed.
 
 - `wrong` means another thing: a wrong object, a wrong sense of a word, or
   Chinese in a Japanese field. A text that is only broader, narrower or clumsy
@@ -213,9 +213,7 @@ description too. `issue` is `minor` or `wrong`. The notes file is not committed.
 - A literal machine translation is `wrong` if a reader would not recognise the
   thing from it.
 - A name that contains a site suffix, such as 「（中）」, is `wrong`.
-- `minor` means that the text sexualises minors: it describes a child, or a
-  person with the looks or body of a child, in a sexual act or as sexually
-  attractive. Vulgar or explicit words are not noted.
+- Vulgar or explicit words are not noted.
 - No note for `danbooru-wiki`, which is not published, for words in `kept_out`,
   or for a Japanese name that is identical to a Chinese name of the candidate.
   The build marks those.
