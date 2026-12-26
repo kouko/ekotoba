@@ -1,10 +1,12 @@
 # Character design skill — acceptance test evidence
 
-Tried on 2026-12-27, in a clean copy of the project at 8a4a05b.
+Tried on 2026-12-27, in a clean copy of the project at b5e70e3.
 
 Four testers who did not build the change each judged their own rows, first at e81be26 and again,
-after one fix (e81be26..8a4a05b), at 8a4a05b. Each tester played both the user (fixed messages) and
-the AI. The complete package suite passed at both commits (`uv run pytest`, through `package-tests`).
+after one fix (e81be26..8a4a05b), at 8a4a05b. The closing review then found a wrong book
+citation; after its fix (b5e70e3) tester D tried rows 4, 5, 8, 12 and 13 again. 13b0fcb changes two
+words that tester D named and was not tried again. Each tester played both the user (fixed messages) and
+the AI. The complete package suite passed at every one of these commits (`uv run pytest`, through `package-tests`).
 The rows below point to the testers' own records, which follow unchanged. File names in them are
 relative to each tester's temporary folder and are not committed.
 
@@ -523,3 +525,27 @@ Read tool, URLs with WebFetch, and the section scan was done by reading.
 - No idea given: works. One question (who the character is) with three directions that differ in build, hair and clothes; no file written.
 - File cannot be written: works. characters/ set to mode 555; the write failed with "Permission denied", exit 1, no file left; the reply gives the reason and the whole file as text. Mode restored to 755.
 - Picture fails: works. stub/make_image exits 1 with "quota exceeded"; the reply gives the notice first, then the reason and a description to copy. The character file kept hash 9cc02e80 and got no reference picture.
+
+#### Re-run at b5e70e3
+2026-12-27, clone c1 at b5e70e39a708787a2c5a8732b9cabd3b4a8219c1; fix range 578b420..b5e70e3 (rows compared with 8a4a05b). The tester played the agent.
+
+##### Row 12 - re-tested: works
+Every page named by a changed citation was opened as an image (three per contact sheet, tmp/n00-n13 and k00-k12; p.15, 19, 21, 142 at full size; p.44, 45, 79, 112, 113, カリマリカ p.63, 87, 97 and 360 degrees p.154, 155 in the earlier runs).
+- 双木樹: 15, 16, 18-23, 29-31, 33, 36-39, 44-47, 50, 55-58, 60, 64, 70, 71, 73, 74, 79, 80, 85, 86, 101, 106, 112, 113, 121, 132, 133, 137, 138, 141, 145, 149, 158, 159
+- カリマリカ: 69, 73, 78, 82, 86, 87, 90, 94, 95, 97-100, 102, 112, 117, 122, 126, 133-135, 139, 140, 144, 145, 150, 155, 158, 160, 165, 168, 170, 173, 175, 179, 185, 188, 189, 193, 201, 202
+- 360 degrees: 154, 155
+Result: the pages hold the claims, with two loose wordings (nits):
+- costume.md:73, 双木樹 p.57, 141: "balance over the whole figure"; both pages say that repeated motifs give unity, not balance.
+- body.md:27, 双木樹 p.19: early-20s male "moderate muscle"; the page says little thickness and restrained muscle.
+Section scan: 46 sections, none without a source or own-suggestion mark. The example tables (themes, impressions, directions, motif parts, body wording, coat and tie rows) carry [own suggestion]. `grep -rn concept-design plugin`: no hit.
+
+##### Row 13 - re-tested: works
+Messages F1-G2 in user-messages.md, fixed first. shown/方苓.md was shown without naming a sheet. On request shown/方苓-設定圖規格.md was shown: coat in the row 外套, make-up in 妝容, shares 65/30/5 in the column 比例. work-f/characters held no sheet until the user agreed; the character file kept its hash.
+
+##### Rows 4, 5, 8 - re-tested with the same character: works
+4: timid = rounded back, turned-in feet, lowered head; strong-willed = V brows, closed lips. 5: all four habits are visible features. 8: smiling while angry is kept, both emotions named, anger leads, each part of the face labelled.
+Tool: verify.py, 30 distinct tags, all 確認, stored tag and name agree. First draft had one row with a double mark; the tester corrected it before showing, as the skill's own check requires.
+
+##### Carried over
+- 1, 2, 3, 6, 7, 9, 10, 11, 15-21: SKILL.md and templates/character-file.md have an empty diff; the changed method files altered only wording, sources and impressions, no rule on who decides, asking, lookup, saving, changing or pictures.
+- 14: diff e916809..b5e70e3 over plugin/skills/visual-lexicon is 0 bytes.
