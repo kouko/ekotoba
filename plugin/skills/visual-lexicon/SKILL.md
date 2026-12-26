@@ -78,7 +78,8 @@ Exit code 1 means only that some tag is not 確認. Give every tag its own resul
 
 **Several ideas at once.** Give all of them to one `find`, each idea as one argument in
 single quotes, quoted as for `check`. Separate its phrasings with `|`: short words, not
-sentences, in Chinese, Japanese and English. If the output is cut off, split the ideas
+sentences, in Chinese, Japanese and English. Look up a tag that itself contains `|`, such
+as `|_|`, with `check` or `search`, not `find`. If the output is cut off, split the ideas
 over several calls.
 
 1. Choose by meaning, not by position: `find` also matches inside words, so `chair` finds

@@ -58,7 +58,8 @@ pictures or objects and none of its creations is recorded; otherwise it is
 that of the first of these. It is independent of "confirmed", which covers
 the fields of the entry only.
 
-find, with one argument for each idea, whose phrasings are separated by "|":
+find, with one argument for each idea, whose phrasings are separated by "|" or
+the full-width "｜":
 
     {"schema_version": 3,
      "results": [{"query",                      the given idea, each run of spaces as one
@@ -388,7 +389,8 @@ def _tag(text):
 
 def _idea(text):
     """Return the idea and its phrasings, {phrasing: its words}."""
-    words = {_tag(phrasing): _search_form(phrasing).split() for phrasing in text.split("|") if normalise(phrasing)}
+    phrasings = re.split("[|｜]", text)  # a Chinese or Japanese input method types the full-width bar
+    words = {_tag(phrasing): _search_form(phrasing).split() for phrasing in phrasings if normalise(phrasing)}
     if not words:
         raise ValueError("empty idea")
     return " ".join(text.split()), words
