@@ -42,6 +42,13 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 - Test: A2 positive: marked; negative: unmarked. A8 positive: accepted; negative: accidental. A10 positive: one-change; boundary: contradiction. A11 positive: outfit-added; negative: overwrite. A13 positive: asked; negative: unasked. A14 positive: existing-tests; negative: missing-tag. A20 positive: approved; negative: unasked. A21 positive: description; negative: tool-error.
 - Risk: REQ-10, REQ-11, REQ-14, REQ-20, REQ-21. `tests/test_plugin.py` stays as it is and proves the lookup skill unchanged. Cold agents try the conversations once, on the complete file (agent-decided).
 
+### Wave 2 — corrections after trial conversations
+
+**W2-01 Distinct examples, possible poses and outfits shown first**  after: W1-02  acceptance: 4, 11, 16
+- Files: plugin/skills/character-design/SKILL.md, plugin/skills/character-design/references/concept.md, plugin/skills/character-design/references/costume.md, plugin/skills/character-design/templates/character-file.md
+- Test: A4 positive: derived-features; negative: example-copied. A11 positive: agreed-then-written; negative: written-unasked. A16 positive: kept-in-every-outfit; negative: outfit-only-feature.
+- Risk: REQ-4, REQ-11, REQ-16. Wording only, so fresh agents try it; no permanent test, since a word check would tie to phrasing (agent-decided).
+
 ## Simplicity check
 - One task for all method files — declined: three writers in parallel are faster, and the shared test and packet keep the marks alike
 - One task for SKILL.md and the description — declined: its Test line would pass the word limit
@@ -54,6 +61,7 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 ② — behaviour — 這樣對嗎？
 ② — behaviour — 要把「先想，再用詞彙庫補強」加進規格，其他照上一則的內容開始製作嗎？
 ② — behaviour — 存檔要改成 B 嗎？
+② — behaviour — 要先修這 3 項再合併嗎？如果要，新增服裝也請選一種（A 先給你看，你同意才寫入；B 維持直接寫入）
 
 ## Risks
 1. Conversations depend on the AI model, so answers differ between runs; the trials check the obligations, not fixed wording.

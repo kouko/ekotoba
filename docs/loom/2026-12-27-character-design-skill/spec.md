@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — spec
 intent: 2026-12-27-character-design-skill@b8c3240
-confirmed-behavior: 2026-12-27 @29798dd
+confirmed-behavior: 2026-12-27 @b5f4d71
 pre-build-review: not-required — private repository, one added skill made of instructions and templates, no dataset change and no change to an existing command
 
 ## Requirements
@@ -25,7 +25,7 @@ REQ-9 — Details and tags looked up
 REQ-10 — Edits change only what was asked
   WHEN the user asks for a change to an existing character file, the skill shall change only the requested items and what they directly contradict, and shall name each changed item with its old and new value → Acceptance #10
 REQ-11 — Another outfit
-  WHEN the user adds an outfit, the skill shall add it to the character file under its own name and keep the earlier outfits and the character's own settings → Acceptance #11
+  WHEN the user asks for another outfit of a saved character, the skill shall first show the outfit, and WHEN the user agrees, the skill shall add it to the character file under its own name and keep the earlier outfits and the character's own settings → Acceptance #11
 REQ-12 — Methods with sources
   The skill shall give a book and page or a URL for each method it contains, and shall mark a method without one as its own suggestion → Acceptance #12
 REQ-13 — Sheet specifications on request
@@ -49,7 +49,7 @@ REQ-21 — No image tool
 
 ## Design decision
 - One Markdown file per character, `characters/<name>.md` in the folder the user works in, unless the user names another place. It is not saved inside the plugin, because an update replaces that folder (agent-decided).
-- A new character is shown in the conversation first and saved only when the user agrees or asks (user-decided), so that trying an idea leaves no file. A change to a saved character is written at once, unless the user only wants to try it (user-decided). Requirements that speak of the character file apply to the shown settings too.
+- A new character is shown in the conversation first and saved only when the user agrees or asks (user-decided), so that trying an idea leaves no file. A change to a saved character is written at once, unless the user only wants to try it (user-decided). A new outfit is mostly the AI's own invention, so it is shown first and written after the user agrees, as a new character is (user-decided 2026-12-27, after the trial conversations). Requirements that speak of the character file apply to the shown settings too.
 - The file is written in the language of the conversation; tags stay as stored. Section order and fields are fixed by the template so that `concept-design` and `image-prompt` can find them (agent-decided).
 - Everything of one character is in that one file, fixed features and outfits included. The v7 draft's separate constraint sheet and its `ID-vXX` / `LOOK-vXX` numbers are merged into it: two files can disagree, and outfits have names (agent-decided). This leaves two templates, not three: the character file and the artist's sheet.
 - v7's `Provisional / Locked` is replaced by the three marks of REQ-2 (user-decided).
@@ -95,7 +95,7 @@ Everything happens in the conversation. The AI says briefly what it is doing whi
 | Existing file | names a character that has a file, or gives the file | The AI reads it and asks only what to change; the change is saved at once, and each changed item is shown with old and new value |
 | Only trying a change | 「試試看紅頭髮，先不要改檔案」 | The changed settings in the conversation; the file stays as it was until the user agrees |
 | Same name, other character | a new character whose file name is taken | The AI says so and asks whether to change the existing one or use another name; the existing file is not overwritten |
-| New outfit | 「幫她加一套冬天的衣服」 | The new outfit under its own name; the earlier outfits stay |
+| New outfit | 「幫她加一套冬天的衣服」 | The new outfit in the conversation, with an invitation to change it and the question whether to add it to the file; nothing is written yet. After 「好」, it stands in the file under its own name; the earlier outfits stay |
 | One-picture content or style | 「她站在雨中，水彩風」 | The AI says that the rain is for planning that picture and the style for writing the prompt, and that neither is in the file |
 | Lookup not available | any | The character is finished; all tags are marked 未確認 and the AI says why |
 | File cannot be written | any | The whole file as text in the conversation, to be copied, and the reason |
