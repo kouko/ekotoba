@@ -1,11 +1,11 @@
 # Colours
 
-Choose the character's own colours, those that stay the same from picture to picture. The colour of light in a scene belongs to `concept-design`.
+Choose the character's own colours, those that stay the same from picture to picture. The colour of light in a scene belongs to the planning of a single picture.
 
 ## When to decide
 
 1. Choose the representative colours early, once motifs and personality are known (双木樹 p.48).
-2. After the clothes are written, return to the shares and to the secondary and accent colours (双木樹 p.54, 58, 60).
+2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle the shares and the secondary and accent colours then. `[own suggestion]`
 
 ## Hair, eye and skin colour
 
@@ -53,7 +53,7 @@ Any hue can take any role. The shares are starting points to judge by eye, not v
 
 ## Place of the accent
 
-Put the accent colour where the eye should go (双木樹 p.86). That can be near the face, but it does not have to be: it can also be on another part or spread over the body (双木樹 p.86, fig. p.36–39).
+Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations). Use the accent colour for this. `[own suggestion]` It can be near the face, but it does not have to be: it can also be on another part or spread over the body (seen in the drawings, 双木樹 p.36–39).
 
 First decide what people should notice, then write the exact place, under the outfit if it is a garment: "accent: bright yellow, only the lining of the coat and the shoelaces". `[own suggestion]`
 
@@ -67,7 +67,7 @@ Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
 | ダイアード (complementary) | two opposite hues | strong contrast; useful for a single lead |
 | Triad | three hues evenly spaced | rich and balanced |
 | Soft triad | three hues, not evenly spaced | vintage or earthy |
-| Neutral with accents | black, white or grey with one or two hues | focused, sleek; gothic or modern |
+| Neutral with accents | black, white or grey with one or two hues | focused, sleek; chic or pop (双木樹 p.50) |
 
 ## Questions for the user
 

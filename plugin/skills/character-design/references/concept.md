@@ -1,10 +1,10 @@
 # Concept: who the character is
 
-Use this file to turn a first idea into a clear character, to offer directions, and to check that the character is distinct. Everything here must end as a visible feature or as a short fact about the person. The story, mood, camera and light of one picture belong to `concept-design`.
+Use this file to turn a first idea into a clear character, to offer directions, and to check that the character is distinct. Everything here must end as a visible feature or as a short fact about the person. The story, mood, camera and light of one picture belong to the planning of that picture.
 
 ## Core elements
 
-Source: 双木樹 p.15, 44, except where a row says otherwise.
+The six elements: 双木樹 p.15, 44. The two right-hand columns are `[own suggestion]`.
 
 | Element | What to settle | What it decides in the look |
 |---|---|---|
@@ -12,7 +12,7 @@ Source: 双木樹 p.15, 44, except where a row says otherwise.
 | Role (職業・役割) | Work or social position | Clothes, tools carried, signs of work on the body |
 | Goal (目的) | What the character wants in the long run | Usual posture, what they always carry |
 | Theme (モチーフ) | A few themes, see below | Repeated shapes, colours, ornaments |
-| Personality (性格) | A few short traits; one contradiction can help `[own suggestion]` | Face, hair, habits |
+| Personality (性格) | A few short traits; one contradiction can help | Face, hair, habits |
 | Gender and build (性別・体格) | Gender, age band, frame | Body, see `body.md` |
 
 Age, gender and era must be known before the file is written. Ask only for those that cannot be inferred. `[own suggestion]`
@@ -24,7 +24,7 @@ An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products
 | Way | How | Source |
 |---|---|---|
 | Role plus something unrelated | Put a role or species beside an element from another field, such as police officer and cake | 双木樹 p.47 |
-| Known story plus a twist | Start from a fairy tale, myth or familiar type, then add a personal trait that contrasts with it | 双木樹 p.46 |
+| Known story plus a twist | Start from a fairy tale, myth or familiar type, then add a personal trait of its own | 双木樹 p.46–47 |
 | Either-or question | When a short idea leaves a visible point open, ask one question with two concrete answers, such as "worn work clothes or spotless ones?" | `[own suggestion]` |
 
 ## Themes and what they become
@@ -36,7 +36,7 @@ The sources differ on how many themes one character can carry:
 
 Two fit both. If the user wants a third, accept it and say that it is harder to unify. `[own suggestion]`
 
-Work from theme to associations, to motifs, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The entries below are examples.
+Work from theme to associations, to motifs, to the design: https://note.com/jam_nsg/n/nea13b61f89aa. Break each theme into parts (要素拆解表) before choosing: 双木樹 p.45. The entries below are examples. `[own suggestion]`
 
 | Theme | Shapes and parts | Objects and actions | Impression | Colours |
 |---|---|---|---|---|
@@ -45,13 +45,13 @@ Work from theme to associations, to motifs, to the design: https://note.com/jam_
 
 Then:
 
-1. Let one theme lead and the others support it, at about 70:20:10 for three themes: 双木樹 p.44–45.
+1. Let one theme lead and the others support it, at about 70:20:10 for three themes: 双木樹 p.45.
 2. Pick a few parts and give each a place on the character, for example "amber buttons shaped like small cups" instead of "tea-like". `[own suggestion]`
 3. If the result is crowded, group similar parts, merge them, remove what adds nothing, and keep the most important. `[own suggestion]`
 
 ## From impression to visible feature
 
-Write the visible features beside every impression: 双木樹 p.100–101, 114. The links below are examples and tendencies, not rules. `[own suggestion]`
+Put every impression into visible terms: 双木樹 p.101. Write the visible features beside every impression. The links below are examples and tendencies, not rules. `[own suggestion]`
 
 | Impression | Features that can show it |
 |---|---|
@@ -71,7 +71,7 @@ Offer several directions, usually three `[own suggestion]`. For each one, say (�
 | What changes | Visible features, such as build, hair, outline of the clothes |
 | How the impression differs | One short phrase, tied to the changed features |
 
-A change of colour alone is not another direction: 双木樹 p.106.
+A change of colour or hairstyle alone is not another direction: 双木樹 p.106.
 
 Example for "a cold detective, about 30, modern" `[own suggestion]`:
 

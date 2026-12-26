@@ -18,16 +18,16 @@ Circles, squares and triangles tend to give the impressions below: https://www.2
 
 ## Build by age
 
-Examples from 双木樹 p.19, 21, shortened. They show possible builds, not a standard for an age: people of the same age differ, and what the user says comes first.
+Examples from 双木樹 p.18–23, shortened. They show possible builds, not a standard for an age: people of the same age differ, and what the user says comes first. `[own suggestion]`
 
 | Age band | Male (男性) | Female (女性) | Androgynous (中性) |
 |---|---|---|---|
 | Early teens (10代前半) | Narrow shoulders, fine limbs, round face | Slender limbs, round face | Slight frame |
 | Late teens (10代後半) | Slim, somewhat firmer limbs | No example given here; describe height, shoulders, face and limbs | Thin frame |
-| Early 20s (20代前半) | Lean, clear lines, moderate muscle | Clearer waist line | Tall, little visible muscle |
+| Early 20s (20代前半) | Lean, clear lines, moderate muscle | Clearer waist line | Slim, little visible muscle |
 | Late 20s (20代後半) | Muscular example: thick neck, chest and arms | Fuller example: rounder chest and hips | Long frame, little difference between shoulders and waist |
 
-The late-20s row shows two body types, muscular and full-figured. It does not mean that people of that age look so: 双木樹 p.19, 21.
+The late-20s row shows two body types, muscular and full-figured: 双木樹 p.19, 21. It does not mean that people of that age look so. `[own suggestion]`
 
 For a child or teenager, describe only height, shoulders, face and limbs, in neutral words. Never sexualise a minor. `[own suggestion]`
 

@@ -43,20 +43,20 @@ The same shirt says different things when it is buttoned to the neck or worn ope
 
 ## Base garment and modifier
 
-A plain garment plus one changed detail shifts the impression (双木樹 p.144–159). These are tendencies, not rules: write the visible detail beside the impression.
+A plain garment plus one changed detail shifts the impression (双木樹 p.145, 149, 159). These are tendencies, not rules: write the visible detail beside the impression.
 
-| Base | Visible detail | Tends to look |
-|---|---|---|
-| Shirt | round collar | cute, soft |
-| Shirt | pointed collar | cool, sharp |
-| Coat | draped over the shoulders | commanding |
-| Uniform | loosened tie | relaxed, rebellious |
+| Base | Visible detail | Tends to look | Source |
+|---|---|---|---|
+| Shirt | round collar | cute | 双木樹 p.138 |
+| Shirt | sharp collar | cool | 双木樹 p.138 |
+| Coat | draped over the shoulders | commanding | `[own suggestion]` |
+| Uniform | loosened tie | relaxed, rebellious | `[own suggestion]` |
 
-Footwear, such as boots, heels or loafers, also helps to show era and status (双木樹 p.144–159).
+Footwear also helps to show use and personality (双木樹 p.158–159).
 
 ## Motifs in the clothes
 
-When the character has a motif, decide which part of the outfit carries it and why (双木樹 p.56–57). The motif goes under 圖案主題; a garment that carries it is described in its own row of the outfit. `[own suggestion]`
+When the character has a motif, decide which part of the outfit carries it (双木樹 p.56–57). The motif goes under 圖案主題; a garment that carries it is described in its own row of the outfit. `[own suggestion]`
 
 | Part of the outfit | What it takes from the motif | Why there |
 |---|---|---|
@@ -70,9 +70,9 @@ Two ways to place motif details:
 | Way | What to do | Suits | Source |
 |---|---|---|---|
 | Concentrate | put several cues into one item | one bold item; less suited to a very simple design | 双木樹 p.142 |
-| Repeat | put small cues at head, body and feet | balance over the whole figure | 双木樹 p.57–58, 141–142 |
+| Repeat | put small cues at head, body and feet | balance over the whole figure | 双木樹 p.57, 141 |
 
-If an accessory competes with the face for attention, simplify it (双木樹 p.57–58, 141–142).
+If an accessory competes with the face for attention, simplify it (双木樹 p.58).
 
 ## Places to check
 
@@ -90,14 +90,14 @@ The grouping into areas is `[own suggestion]`. Give the side of an accessory fro
 
 ## Add another outfit
 
-The order of work follows 双木樹 p.136–137:
+The order of work follows 双木樹 p.137:
 
-1. Choose the kind of outfit, such as kimono, casual clothes or armour.
+1. Choose the kind of outfit, such as Japanese or Western style.
 2. List what must stay from the character.
 3. List what the new kind of garment needs in order to be recognised.
 4. Describe the basic outline of the new outfit.
 5. Bring the character's motifs into it.
-6. Adjust the colour shares so that they still suit the character, and write them under the outfit.
+6. Adjust the colour shares so that they still suit the character. Write them under the outfit. `[own suggestion]`
 
 In the character file: `[own suggestion]`
 

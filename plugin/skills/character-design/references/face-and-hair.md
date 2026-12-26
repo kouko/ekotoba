@@ -8,7 +8,7 @@ Source: 双木樹 p.16.
 
 | Personality | Eyes | Brows | Hair |
 |---|---|---|---|
-| Bright, cute | Round, large irises | Short, softly arched | Short or medium, with bounce |
+| Bright, cute | Round, large irises | Short, softly arched | Short, with bounce |
 | Cool, sharp | Upturned (つり目), or narrow and long | Angled, with a clear edge | Short with sharp ends, or long and straight |
 | Mysterious | Half-closed, drooping (たれ目), or narrow and long | Long and level | Asymmetric, fringe over one or both eyes |
 
@@ -40,8 +40,8 @@ Record the brows at rest, with no strong emotion. Shapes and impressions: 双木
 | Strongly lowered (強めの下がり眉) | Timid, sorrowful |
 | Rounded arch (丸いアーチ状の眉) | Friendly, cheerful |
 | High arch (アーチが強い眉) | Elegant, noble |
-| Sharp V (V字型の鋭い眉, 逆八の字), inner ends low | Fierce |
-| Inner ends high (八の字眉) | Worried, sad |
+| Sharp V (V字型の鋭い眉), inner ends low | Dignified, strong-willed |
+| Inner ends high (八の字眉) | Sad, flustered |
 
 The last two can be someone's usual brows. In that case they describe the face and do not mean that the person is angry or sad all the time. `[own suggestion]`
 
@@ -51,13 +51,13 @@ Usual brows are part of the face; the brows of a moment belong to an expression.
 
 | Emotion | Brows | Source |
 |---|---|---|
-| Anger | Inner ends low, outer ends high, in a sharp V | 双木樹 p.29 |
+| Anger | Inner ends low, outer ends high, in a sharp V | 双木樹 p.30–31 |
 | Sadness, fluster | Inner ends high, outer ends low | 双木樹 p.29 |
 | Determination | Inner ends low, outer ends high, the line straight or slightly arched upward; a line that dips downward comes close to anger | カリマリカ p.186 |
 | Doubt | One brow arched up, the outer end of the other lowered | カリマリカ p.194 |
 | Strong doubt | One brow arched up, the other with its inner end low and outer end high; the steeper the angle, the stronger the doubt | カリマリカ p.194 |
 
-Read brows together with eyes and mouth. One part alone does not decide the emotion: カリマリカ p.186, 360° p.155.
+Read brows, eyes and mouth together; the mouth alone does not decide the emotion: カリマリカ p.133, 135; 360° p.155.
 
 ## Fringe and spacing of the eyes
 
@@ -105,6 +105,6 @@ Write "none" if the bare face matters to the character. Make-up that goes with o
 | Beard | Groomed: stylish. Rough: rugged | `[own suggestion]` |
 | Mole | Under an eye or beside the mouth: draws the look to that place | `[own suggestion]` |
 | Scar | Shape and length; hints at a past event | `[own suggestion]` |
-| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species, group or theme | 双木樹 p.33 |
+| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species | 双木樹 p.33 |
 
 For each one, write the place, side and count, with left and right from the character's own view. For moles, scars and similar features, also write the present state, such as "old scar, healed for years, slightly paler than the skin". `[own suggestion]`

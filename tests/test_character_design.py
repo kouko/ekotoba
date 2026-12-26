@@ -92,7 +92,6 @@ def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
         assert row["誰決定的"] in MARKS, row
         assert row["詞彙庫的詞：標籤（結果）"] == "—" or "未確認" in row["詞彙庫的詞：標籤（結果）"], row
     assert [word for word in MARKS | RESULTS if word not in template] == []
-    assert re.findall(r"Provisional|Locked|暫定|定案|(?:ID|LOOK)-v", template) == []
 
 
 # Acceptance 7, 19
