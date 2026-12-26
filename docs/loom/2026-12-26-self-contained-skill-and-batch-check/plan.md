@@ -11,8 +11,8 @@ The move comes first and changes no answer, so that any later difference comes f
 
 **W0-01 Move and rename the skill with its data, code and command**  after: none  acceptance: 1, 2, 10
 - Files: plugin/, pipeline/maintain.py, pyproject.toml, README.md, inputs/records/guide.md, tests/
-- Test: A1 positive: copied-folder-runs-every-command; negative: copied-folder-with-damaged-data-says-reinstall. A2 positive: data-tree-hash-equal; boundary: outputs-equal-to-d0cc7f1. A10 positive: build-target-is-the-lookup-data; negative: damaged-data-in-the-repository-says-rebuild.
-- Risk: REQ-1, REQ-2, REQ-10. Entry stays `ekotoba.cli.main`. agent-decided: `git mv`, old paths removed. `cli.py` finds `.local` and `pipeline` three levels higher, by chained `.parent`. Existing tests, `tests/test_dataset.py` included, change paths only; coverage preserved.
+- Test: A1 positive: copied-folder-runs-every-command; negative: copied-folder-with-damaged-data-says-reinstall. A2 positive: renamed-files-same-bytes; boundary: outputs-equal-to-d0cc7f1. A10 positive: build-target-is-the-lookup-data; negative: damaged-data-in-the-repository-says-rebuild.
+- Risk: REQ-1, REQ-2, REQ-10. Entry stays `ekotoba.cli.main`. agent-decided: `git mv`, old paths removed. `cli.py` finds `.local` and `pipeline` three levels higher, by chained `.parent`. `data/` becomes one level (user-decided). Existing tests change paths only; coverage preserved.
 
 ### Wave 1 — the batch check
 
@@ -28,7 +28,10 @@ The move comes first and changes no answer, so that any later difference comes f
 ## Questions asked
 ① — what — 這樣分三次可以嗎？
 ② — behaviour — 這樣對嗎？
+② — behaviour — 要怎麼處理？（詞彙資料夾有兩層，skill 資料夾規則不允許）
 
 ## Risks
 1. The colour-culture branch names old paths; its documents need the new ones after the merge. It holds no dataset change.
 2. Installed copies of the plugin keep the old skill name until the plugin is updated.
+
+user-decided — second-vendor selection-confirmed: google

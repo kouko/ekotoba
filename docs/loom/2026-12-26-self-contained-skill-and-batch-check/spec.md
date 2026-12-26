@@ -1,13 +1,13 @@
 # Self-contained lookup skill and batch tag check — spec
 intent: 2026-12-26-self-contained-skill-and-batch-check@fcc0bf9
-confirmed-behavior: 2026-12-26 @efc0ae3
+confirmed-behavior: 2026-12-26 @49ac12e
 pre-build-review: not-required — private repository, no other consumer of the command output exists yet, dataset files move unchanged and git can restore them
 
 ## Requirements
 REQ-1 — Works from its own folder
   WHEN only the `visual-lexicon` skill folder is copied to another location without network access, the skill shall carry out `search`, `show`, `styles`, `design`, `check` and `sources` from that copy → Acceptance #1
 REQ-2 — Same words, same answers
-  The skill shall hold dataset files byte-identical to those before the move, and `search`, `show`, `styles`, `design` and `sources` shall print the same output for the same query as before the move → Acceptance #2
+  The skill shall hold every dataset file with the same bytes as before the move, under a one-level file name, except `catalogue.json` and `manifest.json`, which list the new names, and `search`, `show`, `styles`, `design` and `sources` shall print the same output for the same query as before the move → Acceptance #2
 REQ-3 — Several tags at once
   WHEN the user gives `check` one or more tags, the command shall print one result for each given tag, in the order given, repeated tags included → Acceptance #3
 REQ-4 — Three results
@@ -27,6 +27,7 @@ REQ-10 — Documented steps work in the new place
 
 ## Design decision
 - Everything a lookup needs lives in `plugin/skills/visual-lexicon/`: `SKILL.md`, `references/`, `data/`, `ekotoba/`, `bin/ekotoba`, `NOTICES.md` — user-decided for name, data, code and command. `NOTICES.md` moves too, so that a copied folder keeps the attributions of its data (agent-decided).
+- `data/` has one level: `data/<folder>/<file>` becomes `data/<folder>-<file>`, for example `data/visual-basics-face.jsonl` — user-decided 2026-12-26, because the user's folder rule for skills reports an error at every edit when a subfolder holds a folder. Tests and the build leave no `__pycache__` in the skill folder for the same reason (agent-decided).
 - No copy, link or forwarding command stays at the old paths; the intent asks for one dataset, and nothing else uses the old paths (agent-decided). The colour-culture branch has no dataset change to carry over.
 - `SKILL.md` calls the command by the skill's own folder, not `CLAUDE_PLUGIN_ROOT`, so a copied folder works (agent-decided).
 - `check` is extended; there is no new command (agent-decided, one way to check a tag).
