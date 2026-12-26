@@ -167,8 +167,8 @@
 {"list": "naer-journalism", "row": "a flash point", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "a take", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
 {"list": "naer-journalism", "row": "aberration", "outcome": "left-out", "key_or_id": "", "reason": "optics or physics theory, not a look"}
-{"list": "naer-journalism", "row": "abrasion", "outcome": "held", "key_or_id": "ek-003370", "reason": ""}
-{"list": "naer-journalism", "row": "abrasion mark", "outcome": "held", "key_or_id": "ek-003370", "reason": ""}
+{"list": "naer-journalism", "row": "abrasion", "outcome": "held", "key_or_id": "ek-008759", "reason": ""}
+{"list": "naer-journalism", "row": "abrasion mark", "outcome": "held", "key_or_id": "ek-008759", "reason": ""}
 {"list": "naer-journalism", "row": "absolute film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "abstract film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "Academy aperture", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
@@ -277,7 +277,7 @@
 {"list": "naer-journalism", "row": "auxiliary lens", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
 {"list": "naer-journalism", "row": "available light", "outcome": "added", "key_or_id": "camera:available_light_photography", "reason": ""}
 {"list": "naer-journalism", "row": "averaged light measuring", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
-{"list": "naer-journalism", "row": "back focus", "outcome": "held", "key_or_id": "ek-004671", "reason": ""}
+{"list": "naer-journalism", "row": "back focus", "outcome": "left-out", "key_or_id": "", "reason": "focus distance behind the subject or lens (後焦點), not a look"}
 {"list": "naer-journalism", "row": "back focus distance", "outcome": "left-out", "key_or_id": "", "reason": "focusing technique, optics value or camera part"}
 {"list": "naer-journalism", "row": "back light", "outcome": "held", "key_or_id": "ek-000856", "reason": ""}
 {"list": "naer-journalism", "row": "back light compensation", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
@@ -345,12 +345,12 @@
 {"list": "naer-journalism", "row": "camera-stylo", "outcome": "left-out", "key_or_id": "", "reason": "camera model or equipment, no distinct look"}
 {"list": "naer-journalism", "row": "camera-to-object distance", "outcome": "left-out", "key_or_id": "", "reason": "subject distance, not a look"}
 {"list": "naer-journalism", "row": "candid camera", "outcome": "held", "key_or_id": "ek-008912", "reason": ""}
-{"list": "naer-journalism", "row": "carbro process", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
+{"list": "naer-journalism", "row": "carbro process", "outcome": "held", "key_or_id": "ek-008914", "reason": ""}
 {"list": "naer-journalism", "row": "CC Filters", "outcome": "left-out", "key_or_id": "", "reason": "filter with no distinct visible result, or signal filter"}
 {"list": "naer-journalism", "row": "CCU {=camera control unit}", "outcome": "left-out", "key_or_id": "", "reason": "camera model or equipment, no distinct look"}
 {"list": "naer-journalism", "row": "chambara film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "chiaroscuro lighting", "outcome": "held", "key_or_id": "ek-006483", "reason": ""}
-{"list": "naer-journalism", "row": "chich mark", "outcome": "held", "key_or_id": "ek-003370", "reason": ""}
+{"list": "naer-journalism", "row": "chich mark", "outcome": "held", "key_or_id": "ek-008759", "reason": ""}
 {"list": "naer-journalism", "row": "chlorhydroquinone", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "chloride emulsion", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
 {"list": "naer-journalism", "row": "chloride paper", "outcome": "left-out", "key_or_id": "", "reason": "paper or plate stock, no look a person asks for by this name"}
@@ -381,7 +381,7 @@
 {"list": "naer-journalism", "row": "collapsible mount type", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
 {"list": "naer-journalism", "row": "collimated light", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "collodion", "outcome": "held", "key_or_id": "ek-009490", "reason": ""}
-{"list": "naer-journalism", "row": "collodion dry plate", "outcome": "held", "key_or_id": "ek-009490", "reason": ""}
+{"list": "naer-journalism", "row": "collodion dry plate", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "naer-journalism", "row": "collodion process", "outcome": "held", "key_or_id": "ek-009490", "reason": ""}
 {"list": "naer-journalism", "row": "colltype process", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "color balancing filter", "outcome": "left-out", "key_or_id": "", "reason": "filter with no distinct visible result, or signal filter"}
@@ -418,7 +418,7 @@
 {"list": "naer-journalism", "row": "combined developing and fixing", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "comet tail", "outcome": "left-out", "key_or_id": "", "reason": "video-tube lag or vague flare sense, rarely asked"}
 {"list": "naer-journalism", "row": "commercial film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
-{"list": "naer-journalism", "row": "commercial photography", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
+{"list": "naer-journalism", "row": "commercial photography", "outcome": "added", "key_or_id": "camera:advertising_photography", "reason": ""}
 {"list": "naer-journalism", "row": "communicative distortion", "outcome": "left-out", "key_or_id": "", "reason": "optics or physics theory, not a look"}
 {"list": "naer-journalism", "row": "compensating developer", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "compilation film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
@@ -606,7 +606,7 @@
 {"list": "naer-journalism", "row": "electronic shutter", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "electrophotographyic paper", "outcome": "left-out", "key_or_id": "", "reason": "paper or plate stock, no look a person asks for by this name"}
 {"list": "naer-journalism", "row": "electrophotographyic photoreceptor", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
-{"list": "naer-journalism", "row": "electrophotograpy", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
+{"list": "naer-journalism", "row": "electrophotograpy", "outcome": "held", "key_or_id": "ek-009509", "reason": ""}
 {"list": "naer-journalism", "row": "electrostatic photography", "outcome": "held", "key_or_id": "ek-009509", "reason": ""}
 {"list": "naer-journalism", "row": "electrothermography", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "emulsion", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
@@ -617,7 +617,7 @@
 {"list": "naer-journalism", "row": "episode film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "equivalent focal length", "outcome": "left-out", "key_or_id": "", "reason": "focusing technique, optics value or camera part"}
 {"list": "naer-journalism", "row": "equivalent neutral printing density {=E.N.P.D.}", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
-{"list": "naer-journalism", "row": "established shot", "outcome": "held", "key_or_id": "ek-001466", "reason": ""}
+{"list": "naer-journalism", "row": "established shot", "outcome": "left-out", "key_or_id": "", "reason": "editing or story role of a shot, not a look in one picture"}
 {"list": "naer-journalism", "row": "ethnographic film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "existing light", "outcome": "added", "key_or_id": "camera:available_light_photography", "reason": ""}
 {"list": "naer-journalism", "row": "experimental film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
@@ -738,7 +738,7 @@
 {"list": "naer-journalism", "row": "flashing", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step without a visible result"}
 {"list": "naer-journalism", "row": "flashmatic", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "flat", "outcome": "left-out", "key_or_id": "", "reason": "not a picture look (trade, theory, media or other sense)"}
-{"list": "naer-journalism", "row": "flat lighting", "outcome": "left-out", "key_or_id": "", "reason": "flat lighting is near-shadowless light; ek-009577 is front lighting, not the same"}
+{"list": "naer-journalism", "row": "flat lighting", "outcome": "added", "key_or_id": "camera:flat_lighting", "reason": ""}
 {"list": "naer-journalism", "row": "flat negative", "outcome": "held", "key_or_id": "ek-006601", "reason": ""}
 {"list": "naer-journalism", "row": "floating system", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
 {"list": "naer-journalism", "row": "flood light", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
@@ -891,7 +891,7 @@
 {"list": "naer-journalism", "row": "interlaced scanning system", "outcome": "left-out", "key_or_id": "", "reason": "video signal method; comb fault shows in motion"}
 {"list": "naer-journalism", "row": "internal focus {=IF}", "outcome": "left-out", "key_or_id": "", "reason": "focusing technique, optics value or camera part"}
 {"list": "naer-journalism", "row": "internal focusing", "outcome": "left-out", "key_or_id": "", "reason": "focusing technique, optics value or camera part"}
-{"list": "naer-journalism", "row": "interval shooting", "outcome": "held", "key_or_id": "ek-008935", "reason": ""}
+{"list": "naer-journalism", "row": "interval shooting", "outcome": "left-out", "key_or_id": "", "reason": "frames taken at set intervals; shows only in a sequence"}
 {"list": "naer-journalism", "row": "iris", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "iris diaphragm", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "isopanchromatic film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
@@ -906,7 +906,7 @@
 {"list": "naer-journalism", "row": "Kinopanorama", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "Kodakchrome", "outcome": "added", "key_or_id": "camera:kodachrome", "reason": ""}
 {"list": "naer-journalism", "row": "laboratory film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
-{"list": "naer-journalism", "row": "lantern slide", "outcome": "left-out", "key_or_id": "", "reason": "old projection format, rarely asked"}
+{"list": "naer-journalism", "row": "lantern slide", "outcome": "held", "key_or_id": "ek-009166", "reason": ""}
 {"list": "naer-journalism", "row": "LD {=lighting director}", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "LED {=light emitting diode}", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "lens", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
@@ -1032,7 +1032,7 @@
 {"list": "naer-journalism", "row": "narrow-gauge film", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
 {"list": "naer-journalism", "row": "narrow-guage film cinematograph", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
 {"list": "naer-journalism", "row": "National Aerial Photography Program", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
-{"list": "naer-journalism", "row": "natural light", "outcome": "added", "key_or_id": "camera:available_light_photography", "reason": ""}
+{"list": "naer-journalism", "row": "natural light", "outcome": "held", "key_or_id": "ek-000439", "reason": ""}
 {"list": "naer-journalism", "row": "nega color film", "outcome": "held", "key_or_id": "ek-009542", "reason": ""}
 {"list": "naer-journalism", "row": "negative", "outcome": "held", "key_or_id": "ek-006495", "reason": ""}
 {"list": "naer-journalism", "row": "negative carrier", "outcome": "left-out", "key_or_id": "", "reason": "not a picture look (trade, theory, media or other sense)"}
@@ -1180,7 +1180,7 @@
 {"list": "naer-journalism", "row": "photolytic silver", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "photomap", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "photomask", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
-{"list": "naer-journalism", "row": "photomechanical process", "outcome": "held", "key_or_id": "ek-009276", "reason": ""}
+{"list": "naer-journalism", "row": "photomechanical process", "outcome": "left-out", "key_or_id": "", "reason": "generic class of printing processes (照相製版)"}
 {"list": "naer-journalism", "row": "photometer", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "photometric equivalent", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "photometry", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
@@ -1210,7 +1210,7 @@
 {"list": "naer-journalism", "row": "pin-hole photography", "outcome": "held", "key_or_id": "ek-009282", "reason": ""}
 {"list": "naer-journalism", "row": "pirated print", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "plain fixing bath", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
-{"list": "naer-journalism", "row": "plain light", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
+{"list": "naer-journalism", "row": "plain light", "outcome": "added", "key_or_id": "camera:flat_lighting", "reason": ""}
 {"list": "naer-journalism", "row": "plain lighting", "outcome": "held", "key_or_id": "ek-009577", "reason": ""}
 {"list": "naer-journalism", "row": "plastic lens", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
 {"list": "naer-journalism", "row": "plateholder", "outcome": "left-out", "key_or_id": "", "reason": "paper or plate stock, no look a person asks for by this name"}
@@ -1325,7 +1325,7 @@
 {"list": "naer-journalism", "row": "reverse-angle shot", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
 {"list": "naer-journalism", "row": "reversing bath", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "rhythmic montage", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
-{"list": "naer-journalism", "row": "ring flash", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
+{"list": "naer-journalism", "row": "ring flash", "outcome": "added", "key_or_id": "camera:ring_flash", "reason": ""}
 {"list": "naer-journalism", "row": "rinsing", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "roll film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "roller blind shutter", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
@@ -1349,8 +1349,8 @@
 {"list": "naer-journalism", "row": "scientific photography", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "scoop light", "outcome": "left-out", "key_or_id": "", "reason": "lighting equipment, crew, measure or a role inside a setup; no look of its own"}
 {"list": "naer-journalism", "row": "scope", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
-{"list": "naer-journalism", "row": "scratch", "outcome": "held", "key_or_id": "ek-003370", "reason": ""}
-{"list": "naer-journalism", "row": "scratch print", "outcome": "held", "key_or_id": "ek-003370", "reason": ""}
+{"list": "naer-journalism", "row": "scratch", "outcome": "held", "key_or_id": "ek-008759", "reason": ""}
+{"list": "naer-journalism", "row": "scratch print", "outcome": "held", "key_or_id": "ek-008759", "reason": ""}
 {"list": "naer-journalism", "row": "scratch-protective backing layer", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
 {"list": "naer-journalism", "row": "Sease III developer", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "second development", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
@@ -1377,7 +1377,7 @@
 {"list": "naer-journalism", "row": "series film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "set-up", "outcome": "left-out", "key_or_id": "", "reason": "not a picture look (trade, theory, media or other sense)"}
 {"list": "naer-journalism", "row": "sexploitation film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
-{"list": "naer-journalism", "row": "shadow", "outcome": "left-out", "key_or_id": "", "reason": "general composition term, no single look"}
+{"list": "naer-journalism", "row": "shadow", "outcome": "held", "key_or_id": "ek-000304", "reason": ""}
 {"list": "naer-journalism", "row": "shadowing fading", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "sharp cut filter", "outcome": "left-out", "key_or_id": "", "reason": "filter with no distinct visible result, or signal filter"}
 {"list": "naer-journalism", "row": "sharp mask", "outcome": "left-out", "key_or_id": "", "reason": "general tonal or quality term; the asked looks have their own entries"}
@@ -1401,7 +1401,7 @@
 {"list": "naer-journalism", "row": "silhouette", "outcome": "held", "key_or_id": "ek-001378", "reason": ""}
 {"list": "naer-journalism", "row": "silhouette animation", "outcome": "held", "key_or_id": "ek-009371", "reason": ""}
 {"list": "naer-journalism", "row": "silver bromide emulsion", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
-{"list": "naer-journalism", "row": "silver dye bleach process", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
+{"list": "naer-journalism", "row": "silver dye bleach process", "outcome": "held", "key_or_id": "ek-008936", "reason": ""}
 {"list": "naer-journalism", "row": "silver fog", "outcome": "added", "key_or_id": "camera:fogged_film", "reason": ""}
 {"list": "naer-journalism", "row": "silver halide emulsion", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
 {"list": "naer-journalism", "row": "silver iodobromide emulsion", "outcome": "left-out", "key_or_id": "", "reason": "film material or structure, not visible"}
@@ -1427,7 +1427,7 @@
 {"list": "naer-journalism", "row": "slow-burning film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "SLR {=single lens reflex}", "outcome": "left-out", "key_or_id": "", "reason": "camera or lens part"}
 {"list": "naer-journalism", "row": "smoke and fog effect", "outcome": "held", "key_or_id": "ek-002804", "reason": ""}
-{"list": "naer-journalism", "row": "snapshot", "outcome": "held", "key_or_id": "ek-008912", "reason": ""}
+{"list": "naer-journalism", "row": "snapshot", "outcome": "added", "key_or_id": "camera:snapshot", "reason": ""}
 {"list": "naer-journalism", "row": "snow cross filter", "outcome": "held", "key_or_id": "ek-003073", "reason": ""}
 {"list": "naer-journalism", "row": "soft focus", "outcome": "held", "key_or_id": "ek-006477", "reason": ""}
 {"list": "naer-journalism", "row": "soft focus lens", "outcome": "held", "key_or_id": "ek-006477", "reason": ""}
@@ -1442,14 +1442,14 @@
 {"list": "naer-journalism", "row": "sound film", "outcome": "left-out", "key_or_id": "", "reason": "film genre, format, trade or moving-image term"}
 {"list": "naer-journalism", "row": "sound perspective", "outcome": "left-out", "key_or_id": "", "reason": "optics or physics theory, not a look"}
 {"list": "naer-journalism", "row": "sound recording film", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
-{"list": "naer-journalism", "row": "space photography", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
+{"list": "naer-journalism", "row": "space photography", "outcome": "added", "key_or_id": "camera:satellite_imagery", "reason": ""}
 {"list": "naer-journalism", "row": "spectral relative sensitivity", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "spectral sensitivity", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
 {"list": "naer-journalism", "row": "spectrogram", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "spectrophotometer", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "spectrosensitometer", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "spherical aberration", "outcome": "added", "key_or_id": "camera:spherical_aberration", "reason": ""}
-{"list": "naer-journalism", "row": "split focus", "outcome": "held", "key_or_id": "ek-000349", "reason": ""}
+{"list": "naer-journalism", "row": "split focus", "outcome": "left-out", "key_or_id": "", "reason": "focus set between two subjects; in a still it shows only as depth of field"}
 {"list": "naer-journalism", "row": "split microprism", "outcome": "left-out", "key_or_id": "", "reason": "camera part or accessory"}
 {"list": "naer-journalism", "row": "spot light", "outcome": "held", "key_or_id": "ek-002791", "reason": ""}
 {"list": "naer-journalism", "row": "spray development", "outcome": "left-out", "key_or_id": "", "reason": "darkroom chemistry, equipment or step without a visible result"}
@@ -1499,7 +1499,7 @@
 {"list": "naer-journalism", "row": "T number", "outcome": "left-out", "key_or_id": "", "reason": "exposure control or measurement, not a look by itself"}
 {"list": "naer-journalism", "row": "tableau", "outcome": "added", "key_or_id": "camera:staged_photography", "reason": ""}
 {"list": "naer-journalism", "row": "take", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
-{"list": "naer-journalism", "row": "Techniscope", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
+{"list": "naer-journalism", "row": "Techniscope", "outcome": "left-out", "key_or_id": "", "reason": "widescreen system shot with ordinary lenses; not told apart in a still"}
 {"list": "naer-journalism", "row": "telegenic", "outcome": "left-out", "key_or_id": "", "reason": "not a picture look (trade, theory, media or other sense)"}
 {"list": "naer-journalism", "row": "telephoto", "outcome": "added", "key_or_id": "camera:telephoto_lens", "reason": ""}
 {"list": "naer-journalism", "row": "telephoto lens", "outcome": "added", "key_or_id": "camera:telephoto_lens", "reason": ""}
@@ -1510,7 +1510,7 @@
 {"list": "naer-journalism", "row": "time-lapse cinematography", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
 {"list": "naer-journalism", "row": "tinted film", "outcome": "held", "key_or_id": "ek-008760", "reason": ""}
 {"list": "naer-journalism", "row": "tinting", "outcome": "held", "key_or_id": "ek-009566", "reason": ""}
-{"list": "naer-journalism", "row": "Todd-Ao", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
+{"list": "naer-journalism", "row": "Todd-Ao", "outcome": "left-out", "key_or_id": "", "reason": "70mm widescreen system without anamorphic squeeze; not told apart in a still"}
 {"list": "naer-journalism", "row": "tone", "outcome": "left-out", "key_or_id": "", "reason": "general tonal or quality term; the asked looks have their own entries"}
 {"list": "naer-journalism", "row": "tracking shot", "outcome": "left-out", "key_or_id": "", "reason": "moving image or editing only"}
 {"list": "naer-journalism", "row": "transparency", "outcome": "held", "key_or_id": "ek-009543", "reason": ""}
@@ -1550,7 +1550,7 @@
 {"list": "naer-journalism", "row": "warm tone paper", "outcome": "left-out", "key_or_id": "", "reason": "paper or plate stock, no look a person asks for by this name"}
 {"list": "naer-journalism", "row": "washing", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step without a visible result"}
 {"list": "naer-journalism", "row": "whip shot", "outcome": "held", "key_or_id": "ek-009491", "reason": ""}
-{"list": "naer-journalism", "row": "wide screen", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
+{"list": "naer-journalism", "row": "wide screen", "outcome": "left-out", "key_or_id": "", "reason": "aspect-ratio format with no look of its own; black bars are ek-000585"}
 {"list": "naer-journalism", "row": "wide-angle lens", "outcome": "added", "key_or_id": "camera:wide_angle_lens", "reason": ""}
 {"list": "naer-journalism", "row": "work print", "outcome": "left-out", "key_or_id": "", "reason": "technical, trade or specialist imaging term; rarely asked or no distinct look"}
 {"list": "naer-journalism", "row": "X-ray examination", "outcome": "held", "key_or_id": "ek-009510", "reason": ""}
@@ -1575,7 +1575,7 @@
 {"list": "naer-visual-arts", "row": "dark room", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step or chemical without a visible result"}
 {"list": "naer-visual-arts", "row": "developer", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step or chemical without a visible result"}
 {"list": "naer-visual-arts", "row": "diffused light", "outcome": "held", "key_or_id": "ek-006631", "reason": ""}
-{"list": "naer-visual-arts", "row": "digital camera", "outcome": "held", "key_or_id": "ek-009512", "reason": ""}
+{"list": "naer-visual-arts", "row": "digital camera", "outcome": "left-out", "key_or_id": "", "reason": "generic capture device; no distinct look"}
 {"list": "naer-visual-arts", "row": "distortion", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
 {"list": "naer-visual-arts", "row": "documentary photography", "outcome": "held", "key_or_id": "ek-008993", "reason": ""}
 {"list": "naer-visual-arts", "row": "double exposure", "outcome": "held", "key_or_id": "ek-006457", "reason": ""}
@@ -1591,9 +1591,9 @@
 {"list": "naer-visual-arts", "row": "photography", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
 {"list": "naer-visual-arts", "row": "pixelation", "outcome": "held", "key_or_id": "ek-005778", "reason": ""}
 {"list": "naer-visual-arts", "row": "silhouette", "outcome": "held", "key_or_id": "ek-001378", "reason": ""}
-{"list": "naer-visual-arts", "row": "snapshot", "outcome": "held", "key_or_id": "ek-008912", "reason": ""}
+{"list": "naer-visual-arts", "row": "snapshot", "outcome": "added", "key_or_id": "camera:snapshot", "reason": ""}
 {"list": "naer-visual-arts", "row": "spatial compression", "outcome": "added", "key_or_id": "camera:compression_distortion", "reason": ""}
-{"list": "naer-visual-arts", "row": "worm's-eye view", "outcome": "held", "key_or_id": "ek-000422", "reason": ""}
+{"list": "naer-visual-arts", "row": "worm's-eye view", "outcome": "added", "key_or_id": "camera:worms_eye_view", "reason": ""}
 {"list": "naer-visual-arts", "row": "architectural lighting", "outcome": "left-out", "key_or_id": "", "reason": "building lighting design, not camera lighting"}
 {"list": "naer-visual-arts", "row": "architectural lighting design", "outcome": "left-out", "key_or_id": "", "reason": "building lighting design, not camera lighting"}
 {"list": "naer-visual-arts", "row": "back light", "outcome": "held", "key_or_id": "ek-000856", "reason": ""}
@@ -1623,7 +1623,7 @@
 {"list": "naer-visual-arts", "row": "solarisation", "outcome": "held", "key_or_id": "ek-006632", "reason": ""}
 {"list": "naer-visual-arts", "row": "tripod", "outcome": "left-out", "key_or_id": "", "reason": "lens or camera part, control or accessory"}
 {"list": "naer-visual-arts", "row": "16mm film", "outcome": "held", "key_or_id": "ek-009530", "reason": ""}
-{"list": "naer-visual-arts", "row": "35mm film", "outcome": "held", "key_or_id": "ek-006572", "reason": ""}
+{"list": "naer-visual-arts", "row": "35mm film", "outcome": "left-out", "key_or_id": "", "reason": "the common film format; no look apart from film photography in general"}
 {"list": "naer-visual-arts", "row": "aberrations of lenses", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
 {"list": "naer-visual-arts", "row": "action photography", "outcome": "held", "key_or_id": "ek-009090", "reason": ""}
 {"list": "naer-visual-arts", "row": "anamorphic lens", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
@@ -1694,7 +1694,7 @@
 {"list": "naer-visual-arts", "row": "copy hologram", "outcome": "left-out", "key_or_id": "", "reason": "holography method or field, not told apart in a still"}
 {"list": "naer-visual-arts", "row": "depth of field; DOF", "outcome": "held", "key_or_id": "ek-000349", "reason": ""}
 {"list": "naer-visual-arts", "row": "electrography", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step or chemical without a visible result"}
-{"list": "naer-visual-arts", "row": "electrophotography", "outcome": "left-out", "key_or_id": "", "reason": "darkroom step or chemical without a visible result"}
+{"list": "naer-visual-arts", "row": "electrophotography", "outcome": "held", "key_or_id": "ek-009509", "reason": ""}
 {"list": "naer-visual-arts", "row": "environmental holography", "outcome": "left-out", "key_or_id": "", "reason": "holography method or field, not told apart in a still"}
 {"list": "naer-visual-arts", "row": "EV compensation", "outcome": "left-out", "key_or_id": "", "reason": "pure optics theory, measure or setting"}
 {"list": "naer-visual-arts", "row": "exposure", "outcome": "left-out", "key_or_id": "", "reason": "pure optics theory, measure or setting"}
@@ -1769,7 +1769,7 @@
 {"list": "naer-visual-arts", "row": "slow motion", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "naer-visual-arts", "row": "somatosensory camera", "outcome": "left-out", "key_or_id": "", "reason": "camera body type or device, its picture not told apart"}
 {"list": "naer-visual-arts", "row": "stereoscope", "outcome": "left-out", "key_or_id": "", "reason": "camera body type or device, its picture not told apart"}
-{"list": "naer-visual-arts", "row": "stereoscopy", "outcome": "left-out", "key_or_id": "", "reason": "perception or display of 3D, not a look in one flat picture"}
+{"list": "naer-visual-arts", "row": "stereoscopy", "outcome": "held", "key_or_id": "ek-009399", "reason": ""}
 {"list": "naer-visual-arts", "row": "stereoscopy feeling", "outcome": "left-out", "key_or_id": "", "reason": "perception or display of 3D, not a look in one flat picture"}
 {"list": "naer-visual-arts", "row": "stock photography", "outcome": "added", "key_or_id": "camera:stock_photo", "reason": ""}
 {"list": "naer-visual-arts", "row": "strobescope", "outcome": "left-out", "key_or_id": "", "reason": "lens or camera part, control or accessory"}
@@ -1800,7 +1800,7 @@
 {"list": "naer-visual-arts", "row": "extreme close up (ECU)", "outcome": "held", "key_or_id": "ek-000675", "reason": ""}
 {"list": "naer-visual-arts", "row": "extreme long shot", "outcome": "held", "key_or_id": "ek-005502", "reason": ""}
 {"list": "naer-visual-arts", "row": "extreme wide shot (EWS)", "outcome": "held", "key_or_id": "ek-005502", "reason": ""}
-{"list": "naer-visual-arts", "row": "eye-level", "outcome": "held", "key_or_id": "ek-000959", "reason": ""}
+{"list": "naer-visual-arts", "row": "eye-level", "outcome": "added", "key_or_id": "camera:eye_level_shot", "reason": ""}
 {"list": "naer-visual-arts", "row": "follow pan", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "naer-visual-arts", "row": "freezes", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "naer-visual-arts", "row": "high angle", "outcome": "held", "key_or_id": "ek-000365", "reason": ""}
@@ -1818,7 +1818,7 @@
 {"list": "naer-visual-arts", "row": "over-the-shoulder shot (OSS)", "outcome": "added", "key_or_id": "camera:over_the_shoulder_shot", "reason": ""}
 {"list": "naer-visual-arts", "row": "pan shot", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "naer-visual-arts", "row": "pan-and-zoom technique", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
-{"list": "naer-visual-arts", "row": "photo comics", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for"}
+{"list": "naer-visual-arts", "row": "photo comics", "outcome": "held", "key_or_id": "ek-009050", "reason": ""}
 {"list": "naer-visual-arts", "row": "photo etching", "outcome": "held", "key_or_id": "ek-009276", "reason": ""}
 {"list": "naer-visual-arts", "row": "photo lithography", "outcome": "held", "key_or_id": "ek-006599", "reason": ""}
 {"list": "naer-visual-arts", "row": "photo silkscreen", "outcome": "held", "key_or_id": "ek-006626", "reason": ""}
@@ -1891,12 +1891,12 @@
 {"list": "naer-visual-arts", "row": "white balance", "outcome": "left-out", "key_or_id": "", "reason": "pure optics theory, measure or setting"}
 {"list": "naer-visual-arts", "row": "zoom lens", "outcome": "left-out", "key_or_id": "", "reason": "lens or camera part, control or accessory"}
 {"list": "naer-design", "row": "angle of framing", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
-{"list": "naer-design", "row": "camera", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
+{"list": "naer-design", "row": "camera", "outcome": "held", "key_or_id": "ek-001186", "reason": ""}
 {"list": "naer-design", "row": "cast shadow", "outcome": "held", "key_or_id": "ek-000304", "reason": ""}
 {"list": "naer-design", "row": "close up", "outcome": "held", "key_or_id": "ek-000675", "reason": ""}
 {"list": "naer-design", "row": "color temperature", "outcome": "left-out", "key_or_id": "", "reason": "pure optics theory, measure or setting"}
 {"list": "naer-design", "row": "depth of field", "outcome": "held", "key_or_id": "ek-000349", "reason": ""}
-{"list": "naer-design", "row": "digital camera", "outcome": "held", "key_or_id": "ek-009512", "reason": ""}
+{"list": "naer-design", "row": "digital camera", "outcome": "left-out", "key_or_id": "", "reason": "generic capture device; no distinct look"}
 {"list": "naer-design", "row": "key light", "outcome": "left-out", "key_or_id": "", "reason": "lighting-setup role or tool; not a look of its own (see report)"}
 {"list": "naer-design", "row": "lens scope", "outcome": "left-out", "key_or_id": "", "reason": "generic word, no one look"}
 {"list": "naer-design", "row": "long shot", "outcome": "held", "key_or_id": "ek-001466", "reason": ""}
@@ -1966,7 +1966,7 @@
 {"list": "movielabs", "row": "Macro Shot", "outcome": "held", "key_or_id": "ek-009164", "reason": ""}
 {"list": "movielabs", "row": "Overhead Shot", "outcome": "held", "key_or_id": "ek-009242", "reason": ""}
 {"list": "movielabs", "row": "High Angle", "outcome": "held", "key_or_id": "ek-000365", "reason": ""}
-{"list": "movielabs", "row": "Eye Level", "outcome": "held", "key_or_id": "ek-000959", "reason": ""}
+{"list": "movielabs", "row": "Eye Level", "outcome": "added", "key_or_id": "camera:eye_level_shot", "reason": ""}
 {"list": "movielabs", "row": "Shoulder Level", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for; hard to tell from eye level in a still"}
 {"list": "movielabs", "row": "Low Angle", "outcome": "held", "key_or_id": "ek-000422", "reason": ""}
 {"list": "movielabs", "row": "Hip Level", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for; near-duplicate of low angle ek-000422"}
@@ -1977,7 +1977,7 @@
 {"list": "movielabs", "row": "Static Shot", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "movielabs", "row": "Static Handheld Shot", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "movielabs", "row": "Pan", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
-{"list": "movielabs", "row": "Whip Pan", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
+{"list": "movielabs", "row": "Whip Pan", "outcome": "held", "key_or_id": "ek-009491", "reason": ""}
 {"list": "movielabs", "row": "Tilt", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "movielabs", "row": "Push In", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "movielabs", "row": "Pull Out", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
@@ -2019,7 +2019,7 @@
 {"list": "movielabs", "row": "Scale Contrast", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for; nearest entry ek-001207 size difference is about characters"}
 {"list": "movielabs", "row": "Single Shot", "outcome": "held", "key_or_id": "ek-000002", "reason": ""}
 {"list": "movielabs", "row": "Two-Shot", "outcome": "added", "key_or_id": "camera:two_shot", "reason": ""}
-{"list": "movielabs", "row": "Three-Shot", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for"}
+{"list": "movielabs", "row": "Three-Shot", "outcome": "held", "key_or_id": "ek-004207", "reason": ""}
 {"list": "movielabs", "row": "Group Shot", "outcome": "held", "key_or_id": "ek-004207", "reason": ""}
 {"list": "movielabs", "row": "Dirty Shot", "outcome": "left-out", "key_or_id": "", "reason": "crew jargon, rarely asked for"}
 {"list": "movielabs", "row": "180-Degree Line", "outcome": "left-out", "key_or_id": "", "reason": "moving image editing rule"}
@@ -2061,7 +2061,7 @@
 {"list": "getty-aat", "row": "300052002 local lighting", "outcome": "left-out", "key_or_id": "", "reason": "generic lighting class, no single look"}
 {"list": "getty-aat", "row": "300052009 supplementary lighting", "outcome": "left-out", "key_or_id": "", "reason": "generic lighting class, no single look"}
 {"list": "getty-aat", "row": "300052064 task lighting", "outcome": "left-out", "key_or_id": "", "reason": "rarely asked for as a look of a picture"}
-{"list": "getty-aat", "row": "300053260 blueprint process", "outcome": "held", "key_or_id": "ek-006488", "reason": ""}
+{"list": "getty-aat", "row": "300053260 blueprint process", "outcome": "held", "key_or_id": "ek-006562", "reason": ""}
 {"list": "getty-aat", "row": "300053333 three-color processes (photography)", "outcome": "left-out", "key_or_id": "", "reason": "generic term for a family of processes, no single look"}
 {"list": "getty-aat", "row": "300053341 holography", "outcome": "held", "key_or_id": "ek-005511", "reason": ""}
 {"list": "getty-aat", "row": "300053423 toning (photography)", "outcome": "added", "key_or_id": "camera:toned_photograph", "reason": ""}
@@ -2095,7 +2095,7 @@
 {"list": "getty-aat", "row": "300053501 gum bichromate process", "outcome": "held", "key_or_id": "ek-009077", "reason": ""}
 {"list": "getty-aat", "row": "300053505 bromoil process", "outcome": "held", "key_or_id": "ek-009231", "reason": ""}
 {"list": "getty-aat", "row": "300053506 carbro process", "outcome": "held", "key_or_id": "ek-008914", "reason": ""}
-{"list": "getty-aat", "row": "300053525 gelatin dry plate process", "outcome": "held", "key_or_id": "ek-009055", "reason": ""}
+{"list": "getty-aat", "row": "300053525 gelatin dry plate process", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "getty-aat", "row": "300053530 daguerreotype (process)", "outcome": "held", "key_or_id": "ek-008969", "reason": ""}
 {"list": "getty-aat", "row": "300053531 tintype (process)", "outcome": "held", "key_or_id": "ek-009443", "reason": ""}
 {"list": "getty-aat", "row": "300053535 chronophotography", "outcome": "held", "key_or_id": "ek-008935", "reason": ""}
@@ -2104,7 +2104,7 @@
 {"list": "getty-aat", "row": "300053542 <photographic processing and presentation techniques>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300053544 developing (photography)", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
 {"list": "getty-aat", "row": "300053545 dodging", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
-{"list": "getty-aat", "row": "300053550 microphotography", "outcome": "held", "key_or_id": "ek-009277", "reason": ""}
+{"list": "getty-aat", "row": "300053550 microphotography", "outcome": "left-out", "key_or_id": "", "reason": "microphotography makes very small pictures read by magnification; not a look in the picture"}
 {"list": "getty-aat", "row": "300053555 ferrotyping (processing)", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
 {"list": "getty-aat", "row": "300053557 intensification", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
 {"list": "getty-aat", "row": "300053564 reduction (photographic process)", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
@@ -2119,7 +2119,7 @@
 {"list": "getty-aat", "row": "300127013 <photographs by form: color>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300127015 <photographs by form: format>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300127104 photographic prints", "outcome": "left-out", "key_or_id": "", "reason": "generic class of photograph, no look of its own"}
-{"list": "getty-aat", "row": "300127115 card photographs (photographs)", "outcome": "held", "key_or_id": "ek-008904", "reason": ""}
+{"list": "getty-aat", "row": "300127115 card photographs (photographs)", "outcome": "left-out", "key_or_id": "", "reason": "generic class of mounted card photograph"}
 {"list": "getty-aat", "row": "300127121 albumen prints", "outcome": "added", "key_or_id": "camera:albumen_print", "reason": ""}
 {"list": "getty-aat", "row": "300127131 cabinet photographs", "outcome": "held", "key_or_id": "ek-008904", "reason": ""}
 {"list": "getty-aat", "row": "300127138 carbon prints", "outcome": "held", "key_or_id": "ek-008914", "reason": ""}
@@ -2150,16 +2150,16 @@
 {"list": "getty-aat", "row": "300128222 aerial photographs", "outcome": "held", "key_or_id": "ek-008836", "reason": ""}
 {"list": "getty-aat", "row": "300128234 pigment prints (analog process)", "outcome": "left-out", "key_or_id": "", "reason": "generic class of photograph, no look of its own"}
 {"list": "getty-aat", "row": "300128343 black-and-white negatives", "outcome": "held", "key_or_id": "ek-006495", "reason": ""}
-{"list": "getty-aat", "row": "300128347 black-and-white photographs", "outcome": "held", "key_or_id": "ek-000082", "reason": ""}
-{"list": "getty-aat", "row": "300128349 black-and-white prints (photographs)", "outcome": "held", "key_or_id": "ek-000082", "reason": ""}
-{"list": "getty-aat", "row": "300128355 black-and-white transparencies", "outcome": "held", "key_or_id": "ek-000082", "reason": ""}
+{"list": "getty-aat", "row": "300128347 black-and-white photographs", "outcome": "added", "key_or_id": "camera:black_and_white_film", "reason": ""}
+{"list": "getty-aat", "row": "300128349 black-and-white prints (photographs)", "outcome": "added", "key_or_id": "camera:black_and_white_film", "reason": ""}
+{"list": "getty-aat", "row": "300128355 black-and-white transparencies", "outcome": "added", "key_or_id": "camera:black_and_white_film", "reason": ""}
 {"list": "getty-aat", "row": "300128357 color negatives", "outcome": "held", "key_or_id": "ek-009542", "reason": ""}
 {"list": "getty-aat", "row": "300128359 color photographs", "outcome": "left-out", "key_or_id": "", "reason": "colour is the default, no distinct look"}
-{"list": "getty-aat", "row": "300128361 color prints (photographs)", "outcome": "left-out", "key_or_id": "", "reason": "colour is the default, no distinct look"}
-{"list": "getty-aat", "row": "300128364 color transparencies", "outcome": "left-out", "key_or_id": "", "reason": "colour is the default, no distinct look"}
-{"list": "getty-aat", "row": "300128366 color slides", "outcome": "left-out", "key_or_id": "", "reason": "colour is the default, no distinct look"}
+{"list": "getty-aat", "row": "300128361 color prints (photographs)", "outcome": "held", "key_or_id": "ek-008903", "reason": ""}
+{"list": "getty-aat", "row": "300128364 color transparencies", "outcome": "held", "key_or_id": "ek-009543", "reason": ""}
+{"list": "getty-aat", "row": "300128366 color slides", "outcome": "held", "key_or_id": "ek-009543", "reason": ""}
 {"list": "getty-aat", "row": "300128371 slides (photographs)", "outcome": "held", "key_or_id": "ek-008828", "reason": ""}
-{"list": "getty-aat", "row": "300128374 black-and-white slides", "outcome": "held", "key_or_id": "ek-000082", "reason": ""}
+{"list": "getty-aat", "row": "300128374 black-and-white slides", "outcome": "added", "key_or_id": "camera:black_and_white_film", "reason": ""}
 {"list": "getty-aat", "row": "300128675 gelatin silver transparencies", "outcome": "held", "key_or_id": "ek-009055", "reason": ""}
 {"list": "getty-aat", "row": "300128688 gelatin silver negatives", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "getty-aat", "row": "300128695 gelatin silver prints", "outcome": "held", "key_or_id": "ek-009055", "reason": ""}
@@ -2169,12 +2169,12 @@
 {"list": "getty-aat", "row": "300133281 Bayard's process", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300133289 waxed-paper process", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300133299 wet collodion process", "outcome": "held", "key_or_id": "ek-009490", "reason": ""}
-{"list": "getty-aat", "row": "300133305 dry collodion process", "outcome": "left-out", "key_or_id": "", "reason": "dry-plate variant, look not distinct from other glass negatives"}
+{"list": "getty-aat", "row": "300133305 dry collodion process", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "getty-aat", "row": "300133309 diffusion transfer process", "outcome": "held", "key_or_id": "ek-006593", "reason": ""}
 {"list": "getty-aat", "row": "300133319 direct positive processes", "outcome": "left-out", "key_or_id": "", "reason": "generic term for a family of processes, no single look"}
 {"list": "getty-aat", "row": "300133322 heliography", "outcome": "added", "key_or_id": "camera:heliography", "reason": ""}
 {"list": "getty-aat", "row": "300133326 Hillotype (process)", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
-{"list": "getty-aat", "row": "300133340 photogenic drawing (process)", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
+{"list": "getty-aat", "row": "300133340 photogenic drawing (process)", "outcome": "held", "key_or_id": "ek-009341", "reason": ""}
 {"list": "getty-aat", "row": "300133364 iron processes", "outcome": "left-out", "key_or_id": "", "reason": "generic term for a family of processes, no single look"}
 {"list": "getty-aat", "row": "300133379 ferrogallic process", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300133401 sepia platinotype", "outcome": "held", "key_or_id": "ek-009287", "reason": ""}
@@ -2183,7 +2183,7 @@
 {"list": "getty-aat", "row": "300133417 chromogenic processes", "outcome": "left-out", "key_or_id": "", "reason": "generic term for a family of processes, no single look"}
 {"list": "getty-aat", "row": "300133430 Kodachrome (TM)", "outcome": "added", "key_or_id": "camera:kodachrome", "reason": ""}
 {"list": "getty-aat", "row": "300133431 Kodacolor (TM)", "outcome": "held", "key_or_id": "ek-009542", "reason": ""}
-{"list": "getty-aat", "row": "300133432 screen processes", "outcome": "held", "key_or_id": "ek-008865", "reason": ""}
+{"list": "getty-aat", "row": "300133432 screen processes", "outcome": "left-out", "key_or_id": "", "reason": "generic class of additive screen processes; no single look"}
 {"list": "getty-aat", "row": "300133445 Dufaycolor", "outcome": "added", "key_or_id": "camera:dufaycolor", "reason": ""}
 {"list": "getty-aat", "row": "300133446 Finlaycolor", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300133448 two-color processes", "outcome": "left-out", "key_or_id": "", "reason": "generic term for a family of processes, no single look"}
@@ -2264,7 +2264,7 @@
 {"list": "getty-aat", "row": "300138212 <photographic prints by color>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300138213 <photographic prints by process>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300138221 <photographs by subject or context>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
-{"list": "getty-aat", "row": "300138239 nature photography", "outcome": "held", "key_or_id": "ek-009493", "reason": ""}
+{"list": "getty-aat", "row": "300138239 nature photography", "outcome": "left-out", "key_or_id": "", "reason": "broad genre by subject; no look of its own"}
 {"list": "getty-aat", "row": "300138292 Autochromes (photographs)", "outcome": "held", "key_or_id": "ek-008865", "reason": ""}
 {"list": "getty-aat", "row": "300138319 oil prints (photographic prints)", "outcome": "held", "key_or_id": "ek-009231", "reason": ""}
 {"list": "getty-aat", "row": "300138324 bromoil prints", "outcome": "held", "key_or_id": "ek-009231", "reason": ""}
@@ -2279,7 +2279,7 @@
 {"list": "getty-aat", "row": "300139114 gelatin silver process", "outcome": "held", "key_or_id": "ek-009055", "reason": ""}
 {"list": "getty-aat", "row": "300139242 combination printing", "outcome": "held", "key_or_id": "ek-006613", "reason": ""}
 {"list": "getty-aat", "row": "300139249 multiple exposure", "outcome": "held", "key_or_id": "ek-006457", "reason": ""}
-{"list": "getty-aat", "row": "300139709 photogenic drawings (photographs)", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
+{"list": "getty-aat", "row": "300139709 photogenic drawings (photographs)", "outcome": "held", "key_or_id": "ek-009341", "reason": ""}
 {"list": "getty-aat", "row": "300139724 psychic photographs", "outcome": "added", "key_or_id": "camera:spirit_photography", "reason": ""}
 {"list": "getty-aat", "row": "300139768 <photographs by picture-taking technique>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300140969 commercial portraiture", "outcome": "left-out", "key_or_id": "", "reason": "trade category, no look of its own"}
@@ -2289,12 +2289,12 @@
 {"list": "getty-aat", "row": "300158008 burnishing (photography)", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
 {"list": "getty-aat", "row": "300161658 <photographic transparencies by color>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
 {"list": "getty-aat", "row": "300161664 <photographic transparencies by process>", "outcome": "left-out", "key_or_id": "", "reason": "grouping heading, not a term for a look"}
-{"list": "getty-aat", "row": "300162056 black-and-white photography", "outcome": "held", "key_or_id": "ek-000082", "reason": ""}
+{"list": "getty-aat", "row": "300162056 black-and-white photography", "outcome": "added", "key_or_id": "camera:black_and_white_film", "reason": ""}
 {"list": "getty-aat", "row": "300162376 collodion processes", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300162872 stereoscopic photographs", "outcome": "held", "key_or_id": "ek-009399", "reason": ""}
 {"list": "getty-aat", "row": "300163100 frame enlargements", "outcome": "added", "key_or_id": "camera:film_still", "reason": ""}
 {"list": "getty-aat", "row": "300163165 internal dye diffusion transfer process", "outcome": "held", "key_or_id": "ek-006593", "reason": ""}
-{"list": "getty-aat", "row": "300166116 clichés-verre (photographic prints)", "outcome": "left-out", "key_or_id": "", "reason": "cliche-verre: rarely asked for"}
+{"list": "getty-aat", "row": "300166116 clichés-verre (photographic prints)", "outcome": "held", "key_or_id": "ek-008943", "reason": ""}
 {"list": "getty-aat", "row": "300184557 staged photographs", "outcome": "added", "key_or_id": "camera:staged_photography", "reason": ""}
 {"list": "getty-aat", "row": "300188795 copy prints", "outcome": "left-out", "key_or_id": "", "reason": "status, age or use of a print, no look in the picture"}
 {"list": "getty-aat", "row": "300188807 half stereographs", "outcome": "held", "key_or_id": "ek-009399", "reason": ""}
@@ -2324,10 +2324,10 @@
 {"list": "getty-aat", "row": "300227501 stabilization prints", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300227509 stabilization process", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300229951 stop-motion photography", "outcome": "held", "key_or_id": "ek-009401", "reason": ""}
-{"list": "getty-aat", "row": "300236285 chromogenic color prints", "outcome": "left-out", "key_or_id": "", "reason": "chromogenic print is the ordinary colour print, no distinct look"}
+{"list": "getty-aat", "row": "300236285 chromogenic color prints", "outcome": "held", "key_or_id": "ek-008903", "reason": ""}
 {"list": "getty-aat", "row": "300240276 photographic printing techniques", "outcome": "left-out", "key_or_id": "", "reason": "generic term for photography as a whole"}
 {"list": "getty-aat", "row": "300240277 autopositive printing", "outcome": "left-out", "key_or_id": "", "reason": "darkroom or processing step without a visible result of its own"}
-{"list": "getty-aat", "row": "300241140 dry collodion negatives", "outcome": "left-out", "key_or_id": "", "reason": "dry-plate variant, look not distinct from other glass negatives"}
+{"list": "getty-aat", "row": "300241140 dry collodion negatives", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "getty-aat", "row": "300244116 photographic transparencies", "outcome": "left-out", "key_or_id": "", "reason": "generic class of photograph, no look of its own"}
 {"list": "getty-aat", "row": "300246214 space photographs", "outcome": "added", "key_or_id": "camera:satellite_imagery", "reason": ""}
 {"list": "getty-aat", "row": "300249941 crystalotypes", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
@@ -2343,8 +2343,8 @@
 {"list": "getty-aat", "row": "300263896 videography", "outcome": "left-out", "key_or_id": "", "reason": "moving image only"}
 {"list": "getty-aat", "row": "300264341 documentary photographs", "outcome": "held", "key_or_id": "ek-008993", "reason": ""}
 {"list": "getty-aat", "row": "300264509 stereoscopic photography", "outcome": "held", "key_or_id": "ek-009399", "reason": ""}
-{"list": "getty-aat", "row": "300265082 cliché-verre (photographic process)", "outcome": "left-out", "key_or_id": "", "reason": "cliche-verre: rarely asked for"}
-{"list": "getty-aat", "row": "300265083 clichés-verre (negatives)", "outcome": "left-out", "key_or_id": "", "reason": "cliche-verre: rarely asked for"}
+{"list": "getty-aat", "row": "300265082 cliché-verre (photographic process)", "outcome": "held", "key_or_id": "ek-008943", "reason": ""}
+{"list": "getty-aat", "row": "300265083 clichés-verre (negatives)", "outcome": "held", "key_or_id": "ek-008943", "reason": ""}
 {"list": "getty-aat", "row": "300265124 pinhole photography", "outcome": "held", "key_or_id": "ek-009282", "reason": ""}
 {"list": "getty-aat", "row": "300265164 boudoir photographs", "outcome": "left-out", "key_or_id": "", "reason": "card mount size variant, rarely asked for"}
 {"list": "getty-aat", "row": "300265165 imperial photographs", "outcome": "left-out", "key_or_id": "", "reason": "card mount size variant, rarely asked for"}
@@ -2362,7 +2362,7 @@
 {"list": "getty-aat", "row": "300266377 crystoleums (photographs)", "outcome": "added", "key_or_id": "camera:crystoleum", "reason": ""}
 {"list": "getty-aat", "row": "300266694 orotones", "outcome": "held", "key_or_id": "ek-009236", "reason": ""}
 {"list": "getty-aat", "row": "300266705 chrysotypes", "outcome": "added", "key_or_id": "camera:chrysotype", "reason": ""}
-{"list": "getty-aat", "row": "300312366 solarized prints", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
+{"list": "getty-aat", "row": "300312366 solarized prints", "outcome": "held", "key_or_id": "ek-006632", "reason": ""}
 {"list": "getty-aat", "row": "300375218 anamorphic lenses", "outcome": "held", "key_or_id": "ek-008848", "reason": ""}
 {"list": "getty-aat", "row": "300375661 image transfers", "outcome": "held", "key_or_id": "ek-009102", "reason": ""}
 {"list": "getty-aat", "row": "300375662 emulsion transfers", "outcome": "held", "key_or_id": "ek-009294", "reason": ""}
@@ -2429,17 +2429,17 @@
 {"list": "getty-aat", "row": "300449193 instant film negatives", "outcome": "held", "key_or_id": "ek-006593", "reason": ""}
 {"list": "getty-aat", "row": "300449197 copy negatives", "outcome": "left-out", "key_or_id": "", "reason": "intermediate for printing, not asked for as a picture"}
 {"list": "getty-aat", "row": "300451346 headshots", "outcome": "added", "key_or_id": "camera:headshot", "reason": ""}
-{"list": "getty-aat", "row": "300451482 albumin negatives", "outcome": "left-out", "key_or_id": "", "reason": "dry-plate variant, look not distinct from other glass negatives"}
+{"list": "getty-aat", "row": "300451482 albumin negatives", "outcome": "added", "key_or_id": "camera:glass_plate_negative", "reason": ""}
 {"list": "getty-aat", "row": "300451604 portrait photography", "outcome": "held", "key_or_id": "ek-009303", "reason": ""}
 {"list": "getty-aat", "row": "300451699 lenticular photographs", "outcome": "held", "key_or_id": "ek-009146", "reason": ""}
 {"list": "getty-aat", "row": "300451724 kromograms", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300456643 digital gelatin silver prints", "outcome": "held", "key_or_id": "ek-009055", "reason": ""}
-{"list": "getty-aat", "row": "300456758 screenshots", "outcome": "held", "key_or_id": "ek-001972", "reason": ""}
+{"list": "getty-aat", "row": "300456758 screenshots", "outcome": "left-out", "key_or_id": "", "reason": "a plain screen capture; no entry holds it"}
 {"list": "getty-aat", "row": "300456759 television photography", "outcome": "left-out", "key_or_id": "", "reason": "television screen capture method, rarely asked for"}
 {"list": "getty-aat", "row": "300456760 television photographs", "outcome": "left-out", "key_or_id": "", "reason": "television screen capture method, rarely asked for"}
 {"list": "getty-aat", "row": "300456820 heliographs (photographs)", "outcome": "added", "key_or_id": "camera:heliography", "reason": ""}
-{"list": "getty-aat", "row": "300456880 additive color screen plates", "outcome": "held", "key_or_id": "ek-008865", "reason": ""}
-{"list": "getty-aat", "row": "300456883 additive color screen films", "outcome": "held", "key_or_id": "ek-008865", "reason": ""}
+{"list": "getty-aat", "row": "300456880 additive color screen plates", "outcome": "left-out", "key_or_id": "", "reason": "generic class of additive screen processes; no single look"}
+{"list": "getty-aat", "row": "300456883 additive color screen films", "outcome": "left-out", "key_or_id": "", "reason": "generic class of additive screen processes; no single look"}
 {"list": "getty-aat", "row": "300456884 Agfacolor plates", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300456885 Agfacolor films", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}
 {"list": "getty-aat", "row": "300456886 Paget plates", "outcome": "left-out", "key_or_id": "", "reason": "rare historical process, rarely asked for"}

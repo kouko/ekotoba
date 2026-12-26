@@ -669,20 +669,20 @@ An id or a key is a proposed match. Before writing, open the entry
 
 ### Common styles
 
-147 styles. A style with several families is listed once, under its first, and counts
+149 styles. A style with several families is listed once, under its first, and counts
 in each:
 
 | Family | Styles | Analogue | Digital | Both | Spares |
 |---|---|---|---|---|---|
-| `photography` | 27 | 16 | 8 | 3 | 3 |
-| `film-tv` | 27 | 18 | 6 | 3 | 3 |
-| `animation` | 27 | 14 | 10 | 3 | 3 |
+| `photography` | 29 | 16 | 8 | 5 | 3 |
+| `film-tv` | 28 | 18 | 6 | 4 | 3 |
+| `animation` | 28 | 14 | 10 | 4 | 3 |
 | `drawing-painting` | 38 | 31 | 7 | 0 | 3 |
 | `print-graphic` | 32 | 25 | 6 | 1 | 1 |
-| `3d-games` | 24 | 0 | 24 | 0 | 3 |
+| `3d-games` | 25 | 0 | 24 | 1 | 3 |
 
 The family `3d-games` has no analogue style, because its pictures are computed. By
-origin language: `en` 57, `ja` 37, `fr` 12, `zh-CN` 12, `de` 11, `ko` 5, `zh-HK` 3, `zh-TW` 3, `it` 2, `ru` 2, `cs` 1, `fa` 1, `nl` 1.
+origin language: `en` 59, `ja` 37, `fr` 12, `zh-CN` 12, `de` 11, `ko` 5, `zh-HK` 3, `zh-TW` 3, `it` 2, `ru` 2, `cs` 1, `fa` 1, `nl` 1.
 
 Seven earlier candidates are no common styles. The sources did not describe the look of
 新彩色攝影, 報導閃光燈, 90 年代日劇, 臺灣偶像劇 and 水墨風 3D 遊戲 well enough; 絹印海報 and
@@ -718,6 +718,8 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 | 大頭貼 | purikura | ek-009558 | - | P | d | ja | K |  |
 | 人生四格 | Korean four-cut photo booth | ek-009549 | - | P | d | ko | K |  |
 | 好萊塢明星肖像 | Hollywood glamour portrait | ek-009093 | `hollywood_glamour_portrait` | P | a | en | K |  |
+| 長時間曝光攝影 | long-exposure photography | ek-006600 | `long_exposure` | P | b | en | K |  |
+| 動態模糊 | motion blur | ek-001079 | - | P F A T | b | en | K |  |
 
 #### film-tv
 
@@ -869,7 +871,7 @@ Seven earlier candidates are no common styles. The sources did not describe the 
 
 A common style that cannot be verified is replaced by a spare of the same family, so
 that the family keeps its number and its eras. 16 spares, three per family but
-one of `print-graphic`; they are not part of the 147.
+one of `print-graphic`; they are not part of the 149.
 
 | zh | en | Entry | Stylebook | Families | Era | Origin | Basis | Watch |
 |---|---|---|---|---|---|---|---|---|

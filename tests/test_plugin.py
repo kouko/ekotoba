@@ -217,7 +217,8 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
 
     assert common == sum(all(
         text and text["verified_by"]
-        for field in ("historical_background", "visual_traits", "conditions") for text in record[field].values()
+        for field in ("historical_background", "visual_traits", "conditions")
+        for text in (record[field] or {"not researched": None}).values()
     ) for record in records["styles"])
     for text in (
         f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",

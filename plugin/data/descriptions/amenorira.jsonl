@@ -289,7 +289,7 @@
 {"id": "ek-000291", "language": "zh", "value": "遮住面部的面具或面罩", "source": "amenorira", "origin": "source", "confirmed_by": null}
 {"id": "ek-000292", "language": "zh", "value": "長在臉上的鬍鬚等毛髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长在脸上的胡须等毛发"}
 {"id": "ek-000293", "language": "zh", "value": "前襟繫扣的正裝襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "前襟系扣的正装衬衫"}
-{"id": "ek-000294", "language": "zh", "value": "觀看者第一人稱視角的構圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "观看者第一人称视角的构图"}
+{"id": "ek-000294", "language": "zh", "value": "觀看者第一人稱視角的構圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "观看者第一人称视角的构图"}
 {"id": "ek-000295", "language": "zh", "value": "短款的黑色褲子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "短款的黑色裤子"}
 {"id": "ek-000296", "language": "zh", "value": "覆蓋全身或大部分身體的緊身連體衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "覆盖全身或大部分身体的紧身连体衣"}
 {"id": "ek-000297", "language": "zh", "value": "以純藍或藍色為主的背景", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以纯蓝或蓝色为主的背景"}
@@ -298,7 +298,7 @@
 {"id": "ek-000300", "language": "zh", "value": "以藍色為主的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以蓝色为主的连衣裙"}
 {"id": "ek-000301", "language": "zh", "value": "鬆散地梳向一側、分界不明顯的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "松散地梳向一侧、分界不明显的刘海"}
 {"id": "ek-000302", "language": "zh", "value": "馬一樣細長的獸耳", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "马一样细长的兽耳"}
-{"id": "ek-000303", "language": "zh", "value": "畫面傾斜取景的荷蘭角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "画面倾斜取景的荷兰角"}
+{"id": "ek-000303", "language": "zh", "value": "畫面傾斜取景的荷蘭角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画面倾斜取景的荷兰角"}
 {"id": "ek-000304", "language": "zh", "value": "物體遮擋光線形成的影子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "物体遮挡光线形成的影子"}
 {"id": "ek-000305", "language": "zh", "value": "臉上毫無情緒波動的樣子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脸上毫无情绪波动的样子"}
 {"id": "ek-000306", "language": "zh", "value": "敲擊後發出金屬聲的空心樂器", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "敲击后发出金属声的空心乐器"}
@@ -358,7 +358,7 @@
 {"id": "ek-000362", "language": "zh", "value": "由四格組成的連續漫畫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由四格组成的连续漫画"}
 {"id": "ek-000363", "language": "zh", "value": "體格粗壯肌肉發達的男性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "体格粗壮肌肉发达的男性角色"}
 {"id": "ek-000364", "language": "zh", "value": "上身穿的藍色襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上身穿的蓝色衬衫"}
-{"id": "ek-000365", "language": "zh", "value": "從上方俯視被攝對象的視角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从上方俯视被摄对象的视角"}
+{"id": "ek-000365", "language": "zh", "value": "從上方俯視被攝對象的視角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从上方俯视被摄对象的视角"}
 {"id": "ek-000366", "language": "zh", "value": "用於遠距離通話的設備，含手機與座機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于远距离通话的设备，含手机与座机"}
 {"id": "ek-000367", "language": "zh", "value": "罩住雙耳的耳罩式耳機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "罩住双耳的耳罩式耳机"}
 {"id": "ek-000368", "language": "zh", "value": "臉上的簡單紋樣或胎記", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脸上的简单纹样或胎记"}
@@ -415,7 +415,7 @@
 {"id": "ek-000419", "language": "zh", "value": "圖中有六位以上女性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "图中有六位以上女性角色"}
 {"id": "ek-000420", "language": "zh", "value": "臀部著地、雙腿向兩側後折的坐姿，又稱W坐", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "臀部着地、双腿向两侧后折的坐姿，又称W坐"}
 {"id": "ek-000421", "language": "zh", "value": "惡魔少女或惡魔少年的角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "恶魔少女或恶魔少年的角"}
-{"id": "ek-000422", "language": "zh", "value": "從下方向上仰視角色的視角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从下方向上仰视角色的视角"}
+{"id": "ek-000422", "language": "zh", "value": "從下方向上仰視角色的視角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从下方向上仰视角色的视角"}
 {"id": "ek-000423", "language": "zh", "value": "和服上繫在腰間的寬幅長腰帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "和服上系在腰间的宽幅长腰带"}
 {"id": "ek-000424", "language": "zh", "value": "整口牙齒都尖利，表現獸性或兇悍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "整口牙齿都尖利，表现兽性或凶悍"}
 {"id": "ek-000425", "language": "zh", "value": "單腿支撐身體平衡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单腿支撑身体平衡"}
@@ -664,7 +664,7 @@
 {"id": "ek-000672", "language": "zh", "value": "穿過並連接衣物的帶孔環形連接件，可為圓形、橢圓形、矩形或心形等", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿过并连接衣物的带孔环形连接件，可为圆形、椭圆形、矩形或心形等"}
 {"id": "ek-000673", "language": "zh", "value": "短髮中帶有至少長至肩部的長髮綹", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "短发中带有至少长至肩部的长发绺"}
 {"id": "ek-000674", "language": "zh", "value": "角色頭或身上長出的第三隻眼", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色头或身上长出的第三只眼"}
-{"id": "ek-000675", "language": "zh", "value": "被攝主體非常靠近鏡頭的特寫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "被摄主体非常靠近镜头的特写"}
+{"id": "ek-000675", "language": "zh", "value": "被攝主體非常靠近鏡頭的特寫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "被摄主体非常靠近镜头的特写"}
 {"id": "ek-000676", "language": "zh", "value": "繫成蝴蝶結形狀的黃色飾結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系成蝴蝶结形状的黄色饰结"}
 {"id": "ek-000677", "language": "zh", "value": "只在鏡片上緣、下緣或側邊有鏡框的眼鏡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只在镜片上缘、下缘或侧边有镜框的眼镜"}
 {"id": "ek-000678", "language": "zh", "value": "裙子與上衣圖案或顏色相配的整套搭配", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "裙子与上衣图案或颜色相配的整套搭配"}
@@ -763,7 +763,7 @@
 {"id": "ek-000771", "language": "zh", "value": "襯衫等衣物上的荷葉邊衣領", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衬衫等衣物上的荷叶边衣领"}
 {"id": "ek-000772", "language": "zh", "value": "胯部明顯寬闊，至少與肩同寬", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "胯部明显宽阔，至少与肩同宽"}
 {"id": "ek-000773", "language": "zh", "value": "用包裝紙和緞帶包好的禮物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用包装纸和缎带包好的礼物"}
-{"id": "ek-000774", "language": "zh", "value": "強光進入鏡頭產生的光斑", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "强光进入镜头产生的光斑"}
+{"id": "ek-000774", "language": "zh", "value": "強光進入鏡頭產生的光斑", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "强光进入镜头产生的光斑"}
 {"id": "ek-000775", "language": "zh", "value": "上半頭髮紮起下半自然披散", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上半头发扎起下半自然披散"}
 {"id": "ek-000777", "language": "zh", "value": "常見於運動套裝的運動夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "常见于运动套装的运动夹克"}
 {"id": "ek-000778", "language": "zh", "value": "貼身直筒、下襬收窄的鉛筆裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "贴身直筒、下摆收窄的铅笔裙"}
@@ -1445,7 +1445,7 @@
 {"id": "ek-001463", "language": "zh", "value": "因滑稽而發出笑聲、表情歡快的狀態", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "因滑稽而发出笑声、表情欢快的状态"}
 {"id": "ek-001464", "language": "zh", "value": "四周帶黑色邊框的圖像", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "四周带黑色边框的图像"}
 {"id": "ek-001465", "language": "zh", "value": "女性辦公室職員，含秘書與文員", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "女性办公室职员，含秘书与文员"}
-{"id": "ek-001466", "language": "zh", "value": "人物全身可見但只佔畫面很小部分的遠景構圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "人物全身可见但只占画面很小部分的远景构图"}
+{"id": "ek-001466", "language": "zh", "value": "人物全身可見但只佔畫面很小部分的遠景構圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "人物全身可见但只占画面很小部分的远景构图"}
 {"id": "ek-001467", "language": "zh", "value": "長柄大刃的農具，常作死神武器", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长柄大刃的农具，常作死神武器"}
 {"id": "ek-001468", "language": "zh", "value": "棕色大衣，穿在最外層的長外套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "棕色大衣，穿在最外层的长外套"}
 {"id": "ek-001469", "language": "zh", "value": "帶提手的圓筒形水桶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带提手的圆筒形水桶"}
@@ -2168,7 +2168,7 @@
 {"id": "ek-002203", "language": "zh", "value": "牛仔戴的寬簷帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "牛仔戴的宽檐帽"}
 {"id": "ek-002204", "language": "zh", "value": "動物面部用於感知的細長硬鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "动物面部用于感知的细长硬须"}
 {"id": "ek-002205", "language": "zh", "value": "裝飾、容納物品或魔法形成的球體，通常如水晶球大小", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "装饰、容纳物品或魔法形成的球体，通常如水晶球大小"}
-{"id": "ek-002206", "language": "zh", "value": "背景中圓形失焦光斑的攝影效果", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "背景中圆形失焦光斑的摄影效果"}
+{"id": "ek-002206", "language": "zh", "value": "背景中圓形失焦光斑的攝影效果", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "背景中圆形失焦光斑的摄影效果"}
 {"id": "ek-002207", "language": "zh", "value": "作為連衣裙設計一部分的蝴蝶結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "作为连衣裙设计一部分的蝴蝶结"}
 {"id": "ek-002208", "language": "zh", "value": "與角色形狀相同、錯位放置的陰影", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "与角色形状相同、错位放置的阴影"}
 {"id": "ek-002209", "language": "zh", "value": "在外衣下穿著緊身衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在外衣下穿着紧身衣"}
@@ -2800,7 +2800,7 @@
 {"id": "ek-002846", "language": "zh", "value": "天空中看似構成圖案的恆星組合", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "天空中看似构成图案的恒星组合"}
 {"id": "ek-002847", "language": "zh", "value": "把雲畫成橫向長橢圓相連的工霞", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把云画成横向长椭圆相连的工霞"}
 {"id": "ek-002848", "language": "zh", "value": "腳趾彼此張開的腳", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脚趾彼此张开的脚"}
-{"id": "ek-002849", "language": "zh", "value": "模擬魚眼鏡頭誇張畸變的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "模拟鱼眼镜头夸张畸变的画面"}
+{"id": "ek-002849", "language": "zh", "value": "模擬魚眼鏡頭誇張畸變的畫面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "模拟鱼眼镜头夸张畸变的画面"}
 {"id": "ek-002850", "language": "zh", "value": "遮住眼周的半臉小面具", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "遮住眼周的半脸小面具"}
 {"id": "ek-002851", "language": "zh", "value": "神道教中摺成鋸齒狀的紙垂", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "神道教中折成锯齿状的纸垂"}
 {"id": "ek-002852", "language": "zh", "value": "鴨科水禽的總稱", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "鸭科水禽的总称"}
@@ -3628,7 +3628,7 @@
 {"id": "ek-003686", "language": "zh", "value": "用手或物件遮住眼睛擋陽光", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用手或物件遮住眼睛挡阳光"}
 {"id": "ek-003687", "language": "zh", "value": "樹木投下的陰影，常帶斑駁光影", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "树木投下的阴影，常带斑驳光影"}
 {"id": "ek-003689", "language": "zh", "value": "十二生肖中的兔年，排在第四位", "source": "amenorira", "origin": "source", "confirmed_by": null}
-{"id": "ek-003690", "language": "zh", "value": "明暗對比強烈的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "明暗对比强烈的画面"}
+{"id": "ek-003690", "language": "zh", "value": "明暗對比強烈的畫面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "明暗对比强烈的画面"}
 {"id": "ek-003691", "language": "zh", "value": "無需人直接駕駛的載具，可在空中、地面、水面或水下運行", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "无需人直接驾驶的载具，可在空中、地面、水面或水下运行"}
 {"id": "ek-003692", "language": "zh", "value": "擦除筆跡的橡皮或塑料塊", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "擦除笔迹的橡皮或塑料块"}
 {"id": "ek-003693", "language": "zh", "value": "保留完整蛋黃的煎蛋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "保留完整蛋黄的煎蛋"}
@@ -5482,7 +5482,7 @@
 {"id": "ek-005594", "language": "zh", "value": "用雙手食指和拇指比出矩形取景框並透過它看", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用双手食指和拇指比出矩形取景框并透过它看"}
 {"id": "ek-005595", "language": "zh", "value": "用食物、拉花等非常規材料或技法製作的實體作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用食物、拉花等非常规材料或技法制作的实体作品"}
 {"id": "ek-005596", "language": "zh", "value": "形狀像獎章、通常作為吊墜佩戴的飾品", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "形状像奖章、通常作为吊坠佩戴的饰品"}
-{"id": "ek-005597", "language": "zh", "value": "圖像邊緣亮度或飽和度相對於中心發生變化的效果，通常表現為暗角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "图像边缘亮度或饱和度相对于中心发生变化的效果，通常表现为暗角"}
+{"id": "ek-005597", "language": "zh", "value": "圖像邊緣亮度或飽和度相對於中心發生變化的效果，通常表現為暗角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "图像边缘亮度或饱和度相对于中心发生变化的效果，通常表现为暗角"}
 {"id": "ek-005598", "language": "zh", "value": "用縫線縫住的嘴，通常呈X形", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用缝线缝住的嘴，通常呈X形"}
 {"id": "ek-005599", "language": "zh", "value": "動物造型的拖鞋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "动物造型的拖鞋"}
 {"id": "ek-005600", "language": "zh", "value": "繪畫用的小號圓頭或平頭畫筆", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "绘画用的小号圆头或平头画笔"}
@@ -5745,7 +5745,7 @@
 {"id": "ek-005864", "language": "zh", "value": "日本旭日旗，包括舊日軍使用的旗幟及現今海上自衛隊艦旗", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本旭日旗，包括旧日军使用的旗帜及现今海上自卫队舰旗"}
 {"id": "ek-005865", "language": "zh", "value": "《少女與戰車》桑德斯大學附屬高中的軍裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《少女与战车》桑德斯大学附属高中的军装"}
 {"id": "ek-005866", "language": "zh", "value": "麻雀科的小型鳥，也泛指外形相似的其他小鳥", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "麻雀科的小型鸟，也泛指外形相似的其他小鸟"}
-{"id": "ek-005867", "language": "zh", "value": "主要使用色輪上相鄰顏色的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "主要使用色轮上相邻颜色的画面"}
+{"id": "ek-005867", "language": "zh", "value": "主要使用色輪上相鄰顏色的畫面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "主要使用色轮上相邻颜色的画面"}
 {"id": "ek-005868", "language": "zh", "value": "頂部帶絨球的毛線帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "顶部带绒球的毛线帽"}
 {"id": "ek-005869", "language": "zh", "value": "手持拖把", "source": "amenorira", "origin": "source", "confirmed_by": null}
 {"id": "ek-005870", "language": "zh", "value": "使用筆尖書寫的筆，包括鋼筆和蘸水筆，區別於羽毛筆", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "使用笔尖书写的笔，包括钢笔和蘸水笔，区别于羽毛笔"}
@@ -6326,7 +6326,7 @@
 {"id": "ek-006462", "language": "zh", "value": "畫面帶有紙張質感", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画面带有纸张质感"}
 {"id": "ek-006463", "language": "zh", "value": "日本江戶時代的木版畫浮世繪風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "日本江户时代的木版画浮世绘风格"}
 {"id": "ek-006464", "language": "zh", "value": "以紙為材料的作品，如紙模、剪紙、摺紙等", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以纸为材料的作品，如纸模、剪纸、折纸等"}
-{"id": "ek-006465", "language": "zh", "value": "明亮部分過亮失去細節、甚至全白的過曝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "明亮部分过亮失去细节、甚至全白的过曝"}
+{"id": "ek-006465", "language": "zh", "value": "明亮部分過亮失去細節、甚至全白的過曝", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "明亮部分过亮失去细节、甚至全白的过曝"}
 {"id": "ek-006466", "language": "zh", "value": "融合自然與科技、帶光澤感的千禧年視覺風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "融合自然与科技、带光泽感的千禧年视觉风格"}
 {"id": "ek-006467", "language": "zh", "value": "模仿傳統水彩效果的數碼繪畫手法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "模仿传统水彩效果的数码绘画手法"}
 {"id": "ek-006468", "language": "zh", "value": "線條本身著色明顯的作品，也包括完整上色作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "线条本身着色明显的作品，也包括完整上色作品"}
@@ -6343,13 +6343,13 @@
 {"id": "ek-006480", "language": "zh", "value": "用不同濃淡的墨繪製的畫作，也包括日本等地的水墨畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用不同浓淡的墨绘制的画作，也包括日本等地的水墨画"}
 {"id": "ek-006481", "language": "zh", "value": "筆觸或調色刀痕跡明顯、顏料厚重的厚塗畫法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "笔触或调色刀痕迹明显、颜料厚重的厚涂画法"}
 {"id": "ek-006482", "language": "zh", "value": "1960年代流行的動畫或漫畫畫風", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "1960年代流行的动画或漫画画风"}
-{"id": "ek-006483", "language": "zh", "value": "以強烈明暗對比塑造體積的畫法", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以强烈明暗对比塑造体积的画法"}
+{"id": "ek-006483", "language": "zh", "value": "以強烈明暗對比塑造體積的畫法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以强烈明暗对比塑造体积的画法"}
 {"id": "ek-006484", "language": "zh", "value": "高分辨率掃描印刷品時出現的網點狀紋理", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "高分辨率扫描印刷品时出现的网点状纹理"}
 {"id": "ek-006485", "language": "zh", "value": "畫在牆壁或天花板等永久表面上的大型繪畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画在墙壁或天花板等永久表面上的大型绘画"}
 {"id": "ek-006486", "language": "zh", "value": "光線穿透半透明物體內部散射的效果", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "光线穿透半透明物体内部散射的效果"}
 {"id": "ek-006487", "language": "zh", "value": "用字符與符號拼成圖像的ASCII藝術", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用字符与符号拼成图像的ASCII艺术"}
 {"id": "ek-006488", "language": "zh", "value": "以藍圖風格繪製的圖像，常見機體或載具的多角度視圖或機械細節", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以蓝图风格绘制的图像，常见机体或载具的多角度视图或机械细节"}
-{"id": "ek-006489", "language": "zh", "value": "日出後或日落前色調偏暖的時段", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日出后或日落前色调偏暖的时段"}
+{"id": "ek-006489", "language": "zh", "value": "日出後或日落前色調偏暖的時段", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "日出后或日落前色调偏暖的时段"}
 {"id": "ek-006490", "language": "zh", "value": "用樂高積木拼出的作品或像素畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用乐高积木拼出的作品或像素画"}
 {"id": "ek-006491", "language": "zh", "value": "用水粉顏料繪製的作品", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用水粉颜料绘制的作品"}
 {"id": "ek-006492", "language": "zh", "value": "拉花、角色便當等真實食物藝術的照片", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "拉花、角色便当等真实食物艺术的照片"}

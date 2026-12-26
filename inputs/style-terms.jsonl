@@ -1431,8 +1431,10 @@
 {"key": "camera:black_and_white_film"}
 {"key": "camera:black_mist_filter"}
 {"key": "camera:body_camera_footage"}
+{"key": "camera:bounce_flash"}
 {"key": "camera:box_camera"}
 {"key": "camera:brenizer_method"}
+{"key": "camera:broad_lighting"}
 {"key": "camera:camcorder_footage"}
 {"key": "camera:camera_shake"}
 {"key": "camera:carte_de_visite"}
@@ -1464,6 +1466,8 @@
 {"key": "camera:field_curvature"}
 {"key": "camera:fill_flash"}
 {"key": "camera:film_still"}
+{"key": "camera:flat_lay"}
+{"key": "camera:flat_lighting"}
 {"key": "camera:flicker_banding"}
 {"key": "camera:focus_stacking"}
 {"key": "camera:fog_filter"}
@@ -1494,6 +1498,7 @@
 {"key": "camera:lensball_photography"}
 {"key": "camera:lippmann_photograph"}
 {"key": "camera:medium_format_camera"}
+{"key": "camera:mirror_selfie"}
 {"key": "camera:mordancage"}
 {"key": "camera:mugshot"}
 {"key": "camera:multiple_image_filter"}
@@ -1526,6 +1531,7 @@
 {"key": "camera:red_eye_effect"}
 {"key": "camera:relief_photograph"}
 {"key": "camera:reticulation"}
+{"key": "camera:ring_flash"}
 {"key": "camera:rolling_shutter_distortion"}
 {"key": "camera:satellite_imagery"}
 {"key": "camera:sensor_dust"}
@@ -1560,6 +1566,7 @@
 {"key": "camera:underexposure"}
 {"key": "camera:veiling_glare"}
 {"key": "camera:video_doorbell"}
+{"key": "camera:vintage_lens"}
 {"key": "camera:water_drop_photography"}
 {"key": "camera:wide_angle_lens"}
 {"key": "camera:wire_photograph"}
@@ -3032,6 +3039,7 @@
 {"key": "scheme:hexadic"}
 {"key": "scheme:hue_contrast"}
 {"key": "scheme:natural_harmony"}
+{"key": "scheme:neutral_colours"}
 {"key": "scheme:pentad"}
 {"key": "scheme:posterization"}
 {"key": "scheme:saturated_colour"}
