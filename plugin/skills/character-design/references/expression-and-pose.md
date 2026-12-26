@@ -48,7 +48,7 @@ The book's basic set is sad, neutral, smile, shy, surprised and angry (双木樹
 - Describe each expression by brows, eyes, pupils and highlights, mouth, and extras such as a blush (双木樹 p.30–31, 132).
 - Read brows, eyes and mouth together; one part alone does not decide the emotion (カリマリカ p.186; 360° p.155).
 - Pupil size, highlights and shapes inside the pupil may change in an expression. Say what changes; the neutral face keeps the usual eyes (双木樹 p.113, 132; カリマリカ p.158).
-- Optional: one signature expression, and one that this character normally never shows, both with visible features. [own suggestion]
+- Optional: one signature expression, with its visible features. [own suggestion]
 
 ## Mixed expressions
 
@@ -65,7 +65,7 @@ Start from one basic expression and replace only one part: brows, eyes or mouth 
 
 Always write which emotions are mixed, which one leads, and which part of the face shows each. Example [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
 
-A mismatch between brows and emotion is an error only when nobody intended it. An intended mix is valid once its emotions are named (カリマリカ p.134, 141; 360° p.154–155). If it is unclear which one it is, ask.
+A mismatch between brows and emotion is an error only when nobody intended it. An intended mix is valid once its emotions are named (カリマリカ p.134, 141; 360° p.154–155). Take what the user asked for as intended, and name the mix in your reply.
 
 ## Questions for the user
 

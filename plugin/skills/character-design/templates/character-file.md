@@ -4,9 +4,10 @@
 For the AI. Remove every comment from the finished file.
 - Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
+- Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a colour or a shape in the outline, stands under that outfit.
 - Write each value as something that can be seen in a picture; basics, such as a name, are plain facts.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
-- The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up.
+- The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up or the row is 還沒決定.
 - Left and right are the character's own, not the viewer's.
 - Leave out the drawing style, and the mood, camera and light of one picture.
 -->
@@ -32,19 +33,20 @@ For the AI. Remove every comment from the finished file.
 
 ## 辨識特徵
 
-<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. -->
+<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
 | 特徵 1 | | 還沒決定 | （未確認） |
 | 特徵 2（可省略） | | 還沒決定 | （未確認） |
+| 圖案主題（可省略） | | 還沒決定 | （未確認） |
 
 ## 身體
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
 | 體型 | | 還沒決定 | （未確認） |
-| 頭身比例 | | 還沒決定 | （未確認） |
+| 頭身比例（可省略） | | 還沒決定 | （未確認） |
 | 剪影 | | 還沒決定 | （未確認） |
 
 ## 臉與頭髮
@@ -79,10 +81,11 @@ For the AI. Remove every comment from the finished file.
 | 視線 | | 還沒決定 | （未確認） |
 | 表情 | | 還沒決定 | （未確認） |
 | 手的習慣動作 | | 還沒決定 | （未確認） |
+| 不適合的姿勢和原因（可省略） | | 還沒決定 | （未確認） |
 
 ## 表情（可省略）
 
-<!-- Expressions typical of the character. In a mixed one, write in each part of the face which emotion it shows, such as 眉尾上揚（生氣）. -->
+<!-- Expressions typical of the character or asked for by the user; the usual one stands under 平常的習慣. 眼睛 also holds pupils, highlights and a blush. In a mixed one, write in each part of the face which emotion it shows, such as 眉尾上揚（生氣）. -->
 
 | 項目 | 情緒 | 眉毛 | 眼睛 | 嘴巴 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|---|---|---|
@@ -90,6 +93,8 @@ For the AI. Remove every comment from the finished file.
 | 混合表情（可省略） | | | | | 還沒決定 | （未確認） |
 
 ## 配色
+
+<!-- The character's usual colours and shares. Name a place such as 頭髮, a fixed accessory or 衣服. The garments that carry a colour, and shares that differ, go under the outfit. -->
 
 | 項目 | 顏色和用在哪裡 | 比例 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|---|
@@ -99,7 +104,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 服裝
 
-<!-- One `###` heading and table per outfit, each with its own name. A one-piece garment replaces the rows 上半身 and 下半身; otherwise delete the row 連身. -->
+<!-- One `###` heading and table per outfit, each with its own name. A one-piece garment replaces the rows 上半身 and 下半身; otherwise, or while the kind is open, delete the row 連身. 這套的配色比例: which garment carries each colour, and its share. 這套的髮型、妝容與固定配件: only what differs from the sections above. -->
 
 ### {這套服裝的名稱}
 
@@ -112,6 +117,8 @@ For the AI. Remove every comment from the finished file.
 | 鞋子 | | | | | | 還沒決定 | （未確認） |
 | 配件（可省略） | | | | | | 還沒決定 | （未確認） |
 | 平常的穿法（可省略） | | — | — | — | — | 還沒決定 | （未確認） |
+| 這套的配色比例（可省略） | | — | — | — | — | 還沒決定 | — |
+| 這套的髮型、妝容與固定配件（可省略） | | — | — | — | — | 還沒決定 | （未確認） |
 
 ## 可以改和不能改的（可省略）
 
@@ -125,3 +132,4 @@ For the AI. Remove every comment from the finished file.
 <!-- Only a picture that the user approved. This file stays the master. -->
 
 - 圖片位置：
+- 圖中的服裝：

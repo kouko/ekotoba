@@ -34,7 +34,7 @@ Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue
 | White | purity, innocence, sacredness, transparency |
 | Black | authority, darkness, coolness, villainy |
 
-In the character file, write the impression together with the colour and where it is seen: "calm: dark, muted blue coat", not only "calm colours". `[own suggestion]`
+In the character file, write the impression together with the colour and where it is seen: "calm: dark, muted blue clothes", not only "calm colours". `[own suggestion]`
 
 ## Shares of the area
 
@@ -49,13 +49,13 @@ Any hue can take any role. The shares are starting points to judge by eye, not v
 
 - Plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
 - Leave an everyday skin colour out of the count, and include an unusual one, such as blue skin. `[own suggestion]`
-- In the file, name the garment or part that carries each role: "main: dark blue, coat and trousers". `[own suggestion]`
+- Name what carries each role. Under 配色 that is something true in every outfit: "main: dark blue, the clothes". The garments and their shares go under the outfit: "dark blue, coat and trousers, about 70%". `[own suggestion]`
 
 ## Place of the accent
 
 Put the accent colour where the eye should go (双木樹 p.86). That can be near the face, but it does not have to be: it can also be on another part or spread over the body (双木樹 p.86, fig. p.36–39).
 
-First decide what people should notice, then write the exact place: "accent: bright yellow, only the lining of the coat and the shoelaces". `[own suggestion]`
+First decide what people should notice, then write the exact place, under the outfit if it is a garment: "accent: bright yellow, only the lining of the coat and the shoelaces". `[own suggestion]`
 
 ## Combinations of hues
 

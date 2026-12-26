@@ -58,5 +58,5 @@ The ratio (頭身) is the total height counted in heads. The whole table is a ro
 | 6.0–7.0 | Teenagers and many adults | Legs about half of the total height |
 | 7.5–9.0 | Tall, heroic or model-like adults | Small head, long legs |
 
-- Record a ratio only when the character is meant to have it in every picture. A miniature version for one picture belongs to that picture.
+- Record a ratio only when the character is meant to have it in every picture; otherwise leave the row out. A miniature version for one picture belongs to that picture.
 - With a beginner, ask for the visible result, such as "large head and short legs, or tall with long legs?", not for a number.

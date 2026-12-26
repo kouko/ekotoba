@@ -95,7 +95,7 @@ Optional. Add it when the character usually wears it, or when the user asks. `[o
 | Blush | Colour, strength, place: cheeks, under the eyes, nose |
 | Lips | Colour, matte or glossy, full or blurred edge |
 
-Write "none" if the bare face matters to the character. Make-up for one event belongs to that outfit or picture.
+Write "none" if the bare face matters to the character. Make-up that goes with one outfit is written under that outfit; make-up for one picture stays out of the file.
 
 ## Glasses, beard, moles, scars and horns
 

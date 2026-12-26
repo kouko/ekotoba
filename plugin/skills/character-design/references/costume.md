@@ -14,7 +14,7 @@ For a minor, choose ordinary clothes that suit the age and never sexualise them.
 
 `[own suggestion]` for this whole section.
 
-- Write the upper and the lower garment as separate items. Write a one-piece garment (dress, jumpsuit, full-length robe) once, as a one-piece, and do not invent a separate lower garment.
+- Write the upper and the lower garment as separate items. Write a one-piece garment (dress, jumpsuit, robe worn alone) once, as a one-piece, and do not invent a separate lower garment. A long garment worn over trousers or a skirt, such as a 長衫, is the upper garment, with its length; the trousers or skirt are the lower one.
 - Write outer layers, footwear and accessories as their own items.
 - Name the kind of garment first, then its visible parts: collar, sleeves, length, fastening.
 
@@ -56,7 +56,7 @@ Footwear, such as boots, heels or loafers, also helps to show era and status (�
 
 ## Motifs in the clothes
 
-When the character has a motif, record which part of the outfit carries it and why (双木樹 p.56–57).
+When the character has a motif, decide which part of the outfit carries it and why (双木樹 p.56–57). The motif goes under 圖案主題; a garment that carries it is described in its own row of the outfit. `[own suggestion]`
 
 | Part of the outfit | What it takes from the motif | Why there |
 |---|---|---|
@@ -97,13 +97,13 @@ The order of work follows 双木樹 p.136–137:
 3. List what the new kind of garment needs in order to be recognised.
 4. Describe the basic outline of the new outfit.
 5. Bring the character's motifs into it.
-6. Adjust the colour shares so that they still suit the character.
+6. Adjust the colour shares so that they still suit the character, and write them under the outfit.
 
 In the character file: `[own suggestion]`
 
 - Give the new outfit its own name and add it beside the earlier outfits. Do not overwrite or edit those.
 - Leave build, face, hair, eye and skin colour, marks of the body and fixed accessories as they are.
-- Before changing the hairstyle or adding or removing a fixed accessory, ask the user whether it may change. Ask only if that is still open.
+- If the outfit needs another hairstyle or a fixed accessory taken off, ask the user first, unless they already said so. Write the difference under this outfit only.
 
 ## Questions for the user
 

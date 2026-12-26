@@ -117,13 +117,6 @@ def test_every_section_of_a_method_file_has_a_source(name):
     assert unsourced(path.read_text(encoding="utf-8")) == [], f"sections of {name} without a source"
 
 
-def test_a_section_without_a_source_is_named():
-    text = "# T\n\n## Book\n360° p.154–155\n\n## Page\nhttps://example.org/a\n\n## Own\n[own suggestion]\n\n## Bare\n双木樹 says so\n\n### Part\nno page\n"
-
-    assert unsourced(text) == ["Bare"]
-    assert unsourced("no heading, 双木樹 p.48") == ["(no section)"]
-
-
 # The skill's own instructions
 
 

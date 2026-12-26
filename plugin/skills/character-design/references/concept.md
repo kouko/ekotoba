@@ -81,7 +81,7 @@ Example for "a cold detective, about 30, modern" `[own suggestion]`:
 | B | Compact and broad, cropped hair, worn short jacket | Blunt and tired |
 | C | Slight, long fringe over one eye, oversized knitwear | Quiet and hard to read |
 
-The user may choose one, mix them, or leave the choice to you.
+The user may choose one, mix them, or leave the choice to you. Settle a mix into one look before you write it down.
 
 ## Is the character distinct?
 

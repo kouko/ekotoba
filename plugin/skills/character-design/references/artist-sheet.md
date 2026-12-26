@@ -6,9 +6,9 @@ Read this file only when the user asks for a design sheet, a three-view (三面�
 
 The steps are an [own suggestion].
 
-1. Take the content from the character file. If there is none yet, use the settings shown in the conversation.
-2. Ask only which kind of sheet is needed, if the request does not say.
-3. Fill in `templates/artist-sheet.md` and delete the parts that do not apply.
+1. Take the content from the character file. If there is none yet, use the settings shown in the conversation and write 尚未存檔 as the path.
+2. If the request does not say which kind of sheet is needed, ask. A three-view specification is a 設定図.
+3. Fill in a copy of `templates/artist-sheet.md` for one outfit and delete the parts that do not apply. Take the colour shares from the outfit if it has its own, otherwise from 配色.
 4. Mark an item that the character file leaves open as 還沒決定. If the user decides it now, change the character file first, then the sheet.
 
 ## Two layouts
