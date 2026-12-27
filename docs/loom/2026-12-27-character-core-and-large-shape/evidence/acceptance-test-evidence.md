@@ -1,6 +1,8 @@
 # Core and large shape in character-design — acceptance test evidence
 
-Tried on 2026-12-27, in a clean copy of the project at 53bf319.
+Tried on 2026-12-27, in a clean copy of the project at f3ce1f6.
+
+The conversations took place at 2259225, 47f9e09 and 53bf319; at f3ce1f6 only the confirmation in the last section was run.
 
 First run at 2259225 by testers A to D: rows 1 to 13 `works`, row 14 `partly` (concept.md:91-99 had no source or mark).
 Fixed in 47f9e09. Testers E and F, who had touched neither the change nor the first run, tried the affected rows again.
@@ -433,3 +435,50 @@ None of severity important.
 - Minor, `plugin/skills/visual-lexicon/data/visual-basics-hair.jsonl` (ek-011188, ek-011479): some new entries have only a Japanese name, so a Chinese character file shows 「Aライン」 or 「ツイストパーマ」. This follows the no-own-translation rule; the content column explains the look.
 - Minor, `plugin/skills/character-design/SKILL.md` ("Look words up", last-column form): it does not say which name to write when an entry has no name in the conversation's language. The stored Japanese name was used.
 - For the orchestrator: the assembled `acceptance-test-report.md` still says "Tried on ... at 47f9e09".
+
+## Tester G, confirmation at f3ce1f6
+
+Tester G, confirmation at f3ce1f6
+
+Tested commit: f3ce1f675893165e06ba05f9b99da21249c81fb4, fresh clean clone in `G2/clone`.
+**No functional difference from 53bf319.** No conversation was played again; the trial at 53bf319 (`../G/evidence.md`) is carried over.
+
+#### 1. Difference 53bf319..f3ce1f6 (one commit)
+
+Three paths, all under `docs/loom/2026-12-27-character-core-and-large-shape/`:
+- `plan.md`: two pin lines (intent @4f72b14, spec @a6d91a1). Both commits exist, and intent and spec at HEAD equal those at the pins.
+- `acceptance-test-report.md`: tested commit, summary paragraph, re-test column, one added minor note.
+- `evidence/acceptance-test-evidence.md`: tester G's results added.
+
+Tree ids equal at both commits:
+
+| Tree | Id |
+|---|---|
+| plugin | f112523ae89fe78de375bef90af3bc8d62d48d55 |
+| tests | e3ead9bd4a8e4b29f14f136d0293f6e4b65e3ae2 |
+| pipeline | 3625852455bc5ab7eed609b75451ded7d83bf658 |
+| inputs | de21884b6c468ec271157959de8587da56530340 |
+| docs/loom/intent | 19c3353f948b12a5dcf87f45fb8efcb63d7420c9 |
+
+#### 2. Run in the clone at f3ce1f6
+
+- Setup: `uv run` built the environment from the clone without error.
+- `uv run pytest tests/test_character_design.py -q`: 29 passed.
+- `ekotoba check` on the 28 distinct tags of `../G/characters/簡禾.md`: 28 確認, exit 0 (`tags.txt`, `check.txt`).
+- `ekotoba find` for the upright tuft, big hair and small dense curls: same entries and order as at 53bf319, among them 沖天辮, `big_hair` and 羊毛卷 (`find.txt`).
+- The package suite was not run here. The orchestrator reports that `package-tests` passed at f3ce1f6.
+
+#### 3. Rows
+
+No row was tried again: none depends on the three changed documents. Everything the user or the AI reads or runs is byte-identical.
+
+| Row | At f3ce1f6 | State | Basis |
+|---|---|---|---|
+| 1, 2, 4, 5, 6, 7, 8, 11, 12, 13 | works | carried over | Tried by tester G at 53bf319; `plugin/` identical |
+| 3 | works | carried over | Tried by B and F on the same character-design text; not tried by G |
+| 9, 10, 14 | works | carried over | Tried by earlier testers, last by E, on the same character-design text; not tried by G |
+
+#### 4. Findings
+
+No new defect. The two minor notes from 53bf319 stand.
+The report's "Tried on" line and the evidence header name 53bf319. That is where the conversations took place; at f3ce1f6 only the checks in section 2 were run.
