@@ -2,7 +2,7 @@
 originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新增的髮型詞彙、說明與書籍來源，目前的文件沒有定義書籍來源怎麼呈現
-status: open
+status: confirmed 2026-12-27
 intent_confirmed_sha: 1ca3d4e7226724553e769db3d44826199e79f936
 publication: automatic — authorized 2026-12-27 by kouko
 
