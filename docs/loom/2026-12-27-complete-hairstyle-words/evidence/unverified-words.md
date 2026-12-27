@@ -1,4 +1,4 @@
-# Hair words without verified appearance text, at 5b697ba0
+# Hair words without verified appearance text, at ff29df9
 
 615 words (common or added): 425 verified, 141 described but unverified, 49 without text.
 Names are Chinese / Japanese / English, as far as the dataset holds them.
