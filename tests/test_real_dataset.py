@@ -402,7 +402,7 @@ def text_hash(text):
 
 
 def recorded_wrong_names():
-    """Return {(normalised key, field, language): hashes of its wrong texts}; the field "names" stands for synonyms too."""
+    """Return {(normalised key, field, language): hashes of its wrong texts}; "names" stands for synonyms and aliases too."""
     wrong = {}
     for row in stored("dropped-claims"):
         field = "names" if row["field"] == "synonyms" else row["field"]
@@ -422,9 +422,10 @@ def wrong_names_held(wrong, dataset):
         entry = dataset.entries.get(ids.get(key))
         if entry is None:
             continue
-        for field in ("names", "synonyms") if group == "names" else (group,):
-            part = {field: {language: entry[field][language]} if language else entry[field]}
-            held |= {(key, field, language, found) for found in map(text_hash, texts(part, field)) if found in hashes}
+        for field in ("names", "synonyms", "tag_aliases") if group == "names" else (group,):
+            for _, spoken, text in placed_texts(entry, field):
+                if spoken in (language, None) and text_hash(text) in hashes:  # an alias has no language
+                    held.add((key, field, spoken, text_hash(text)))
     return held
 
 
@@ -449,6 +450,7 @@ def test_wrong_name_is_named_in_each_place_where_it_can_stand(dataset):
         ("blue hour", "names", "zh", {"value": "planted", "original": "魔幻时刻"}, "魔幻时刻"),
         ("close-up", "synonyms", "zh", {"value": "planted", "original": "大特写"}, "大特写"),
         ("cat boy", "synonyms", "zh", {"value": dropped}, dropped),
+        ("backlighting", "tag_aliases", None, {"value": "轮廓光"}, "轮廓光"),
         ("cat boy", "tag_aliases", None, {"value": "planted alias"}, "planted alias"),
         ("cat boy", "descriptions", "en", {"value": "planted description"}, "planted description"),
     ]
