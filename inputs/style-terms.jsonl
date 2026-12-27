@@ -1611,7 +1611,7 @@
 {"key": "colour_cycling"}
 {"key": "colour_negative_film"}
 {"key": "colour_reversal_slide_film"}
-{"key": "complementary_colors"}
+{"key": "complementary_colors", "anime_tag": "complementary_colors"}
 {"key": "compression_artefacts"}
 {"key": "concept_art", "anime_tag": "concept_art"}
 {"key": "constructivism"}
@@ -3502,7 +3502,7 @@
 {"key": "regional:screen_furniture"}
 {"key": "rembrandt_lighting"}
 {"key": "renaissance_art"}
-{"key": "retrofuturism"}
+{"key": "retrofuturism", "anime_tag": "retrofuturism"}
 {"key": "ribbon_hair", "anime_tag": "ribbon_hair"}
 {"key": "rice_paste_painting"}
 {"key": "rim_lighting"}

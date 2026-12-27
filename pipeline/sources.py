@@ -76,7 +76,8 @@ from pipeline.files import read_rows
 from pipeline.records import STYLEBOOK_SOURCE
 from pipeline.rules import finder, read_rules
 
-COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
+COUNT_SOURCE = "tagcomplete"  # says which tags are meta tags; verdicts need it
+THRESHOLD = 1000  # uses that a general tag needs in one of the lists that count tags
 TAG_LISTS = (COUNT_SOURCE, "tagdb-updater")  # where a mapped tag is looked up, in this order
 WIKI_SOURCE = "danbooru-wiki"
 PAGE_SOURCE = "web-page"  # a page is known by its address, which each of its values carries
@@ -145,6 +146,11 @@ def read_claims(inputs, cache):
     A removed source has none, so nothing that is decided from claims can use it.
     Where a file repeats a key, the first row counts. An alias that is a tag
     itself, or that an earlier row has, is left out.
+
+    A general tag that reaches THRESHOLD in any list that counts tags, but not in
+    COUNT_SOURCE, has its tag and highest count from the list that gives it, the
+    first of equal ones. The others keep their facts: a mapped tag, a meta tag and
+    a term of style-terms.jsonl that COUNT_SOURCE has.
     """
     register = read_register(inputs)
     texts = {
@@ -154,6 +160,7 @@ def read_claims(inputs, cache):
     claims = [claim for source, of_source in texts.items() for claim in _named(source, READERS[source](*of_source))]
     mappings = _read_input(inputs, "mappings.jsonl")
     claims += _mapped_tags(mappings, {source: texts[source] for source in TAG_LISTS if source in texts})
+    claims = _with_highest_counts(claims, texts, mappings, inputs)
     for source, read in EXTRACT_READERS.items():
         if source not in register.get("removed", []):
             claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
@@ -461,6 +468,50 @@ def _mapped_tags(mappings, lists):
             if "anime_tag" in row and normalise(row["anime_tag"]) not in found:
                 raise SourceError(f"{row['key']} is mapped to the anime tag {row['anime_tag']!r}, which is in no tag list")
     return claims
+
+
+def _with_highest_counts(claims, texts, mappings, inputs):
+    """Return the claims with the tag and count of each tag that the highest count admits.
+
+    An alias of a tag that is admitted or keeps its facts stays an alias, and so does one that a correction added.
+    """
+    chosen = {normalise(row["key"]) for row in read_rows(Path(inputs, "style-terms.jsonl"), optional=True)}
+    kept = {normalise(row[name]) for row in mappings if "anime_tag" in row for name in ("key", "anime_tag")}
+    highest = {}
+    for source, tag, category, count in _counted_tags(texts):
+        key, uses = normalise(tag), int(count or 0)
+        if source == COUNT_SOURCE and (key in chosen or category == META or category == GENERAL and uses >= THRESHOLD):
+            kept.add(key)
+        elif category != GENERAL or uses < THRESHOLD or key in kept:
+            continue
+        elif key not in highest or uses > highest[key][0]:
+            highest[key] = uses, tag.replace(" ", "_"), source
+    corrections = read_rows(Path(inputs, "corrections.jsonl"), optional=True)
+    aliases = {normalise(row["add"]) for row in corrections if row["field"] == "tag_aliases" and "add" in row}
+    owners = kept | highest.keys()
+    aliases |= {
+        normalise(claim["value"]) for claim in claims
+        if claim["field"] == "tag_aliases" and normalise(claim["key"]) in owners
+    }
+    admitted = {key: facts for key, facts in highest.items() if key not in aliases}
+    claims = [
+        claim for claim in claims
+        if claim["field"] not in ("anime_tag", "usage_count") or normalise(claim["key"]) not in admitted
+    ]
+    for uses, tag, source in admitted.values():
+        claims += _named(source, [(tag, "anime_tag", None, tag), (tag, "usage_count", None, uses)])
+    return claims
+
+
+def _counted_tags(texts):
+    """Yield (source, tag, category, count) from each list that counts tags; the first list wins a tie."""
+    for source in TAG_LISTS:
+        for tag, category, count, *_ in _rows(*texts.get(source, [])):
+            yield source, tag, category, count
+    for row in _table(*texts.get("amenorira", [])):
+        yield "amenorira", row["tag"], row["category"], row["count"]
+    for row in _table(*texts.get("wangjue520", [])):
+        yield "wangjue520", row["标签"], GENERAL if row["分类"] == "通用" else row["分类"], row["图数"]
 
 
 EXTRACT_READERS = {"wikidata": _read_wikidata, "wikipedia": _read_wikipedia}

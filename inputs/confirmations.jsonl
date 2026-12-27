@@ -7792,6 +7792,8 @@
 {"id": "ek-006557", "field": "synonyms", "language": "ja", "hash": "1d54364883d6f5d95c3a65be0ce15389007d7be2ada2651b81a6c80e8225651a", "confirmed_by": "ai"}
 {"id": "ek-006557", "field": "synonyms", "language": "zh", "hash": "007bcfacf28c683c270dd9b465666058ef57c32cc99b0f393c309e53b8daa0da", "confirmed_by": "ai"}
 {"id": "ek-006557", "field": "synonyms", "language": "zh", "hash": "86f620a297d45a8d55176130bc7da516441891b78c73539b71b9236ef653e6e8", "confirmed_by": "ai"}
+{"id": "ek-006557", "field": "anime_tag", "language": null, "hash": "c9c38434a1b1be7012b5929d12072db4007d2dcc39371f3d5da6fdb8144bf19f", "confirmed_by": "ai"}
+{"id": "ek-006557", "field": "usage_count", "language": null, "hash": "f388a34992ec409630cf56d2c23601bd921619e5f09d96987e89f5c4af83b83d", "confirmed_by": "ai"}
 {"id": "ek-006558", "field": "category", "language": null, "hash": "84f63f0520e90548557d27bd1c7f89f5425f9de1a22f568c88a3abe15dea8c24", "confirmed_by": "ai"}
 {"id": "ek-006558", "field": "descriptions", "language": "en", "hash": "20c22902d325a61efeaa7ddc5bb9ebdaacb682e85c904431499b261cba0a1fb1", "confirmed_by": "ai"}
 {"id": "ek-006558", "field": "descriptions", "language": "ja", "hash": "23a40d483b0ddefd1781c5e9a08da4e811bf59b46ff8ce0d3387cdda2ecf8f80", "confirmed_by": "ai"}
@@ -8430,6 +8432,8 @@
 {"id": "ek-006619", "field": "synonyms", "language": "zh", "hash": "9eebfecacd09d1af70c1c0791388dfd6868c073f0c96f51739fe3e2aa684491e", "confirmed_by": "ai"}
 {"id": "ek-006619", "field": "synonyms", "language": "zh", "hash": "f75a8f6302ad921bf68b23ba90460d6a9f3c730e151e19c0ae5378ee9ea55ebd", "confirmed_by": "ai"}
 {"id": "ek-006619", "field": "synonyms", "language": "zh", "hash": "f7f36850c6560d5e5b15d8503d5dfadc53285123f83a417aa7f22ad8da9fbf79", "confirmed_by": "ai"}
+{"id": "ek-006619", "field": "anime_tag", "language": null, "hash": "a9752b8c48eccd90eaad46e7d6cc887df1275d6d6e0057c94c6a7b0cd2e0ae3f", "confirmed_by": "ai"}
+{"id": "ek-006619", "field": "usage_count", "language": null, "hash": "4d39ca6f71fb9434a4a638dc674d752a77816a9b5349c65d6285aa8222b2a821", "confirmed_by": "ai"}
 {"id": "ek-006620", "field": "category", "language": null, "hash": "b2d7db3817101ecdb301a8ba0a65aa6cd920f42deaba60a95cafe76fbb3e7ede", "confirmed_by": "ai"}
 {"id": "ek-006620", "field": "names", "language": "en", "hash": "962825cdc3ebbb0a283e1617d4cd4f04ded2560a0857ee8855944aeed5b1949a", "confirmed_by": "ai"}
 {"id": "ek-006620", "field": "names", "language": "ja", "hash": "a031fa609ebd9fd6763d763d3e164eef5e71fc40b8d229ec10acc246c65f1114", "confirmed_by": "ai"}

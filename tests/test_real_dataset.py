@@ -372,6 +372,10 @@ def spellings(entry):
     return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "anime_tag")}
 
 
+# These had no tag before the counts of all lists were read, and nothing of them is gone.
+TAG_BY_HIGHEST_COUNT = {"ek-006557": {None}, "ek-006619": {None}}  # complementary_colors, retrofuturism
+
+
 def test_former_entries_keep_id_and_tag(dataset):
     before = json.loads(BEFORE.read_text(encoding="utf-8"))
     tags = {
@@ -379,7 +383,8 @@ def test_former_entries_keep_id_and_tag(dataset):
     }
 
     assert len(before) == 7517 and len(dataset.entries) > len(before)
-    assert [key for key, row in before.items() if tags.get(key, "gone") != row["tag"]] == []
+    changed = {key: {row["tag"]} for key, row in before.items() if tags.get(key, "gone") != row["tag"]}
+    assert changed == TAG_BY_HIGHEST_COUNT
 
 
 def test_former_words_are_found_except_the_refuted_ones(dataset):
@@ -490,7 +495,7 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 
 
 # ganguro had no tag before the hair words; its own tag was added, and nothing of it is gone.
-TAG_GAINED = {"ek-010009": {None}}
+TAG_GAINED = {"ek-010009": {None}} | TAG_BY_HIGHEST_COUNT
 
 
 def lost(before, dataset):
@@ -510,7 +515,7 @@ def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
 
     assert len(before) == 9591
-    assert lost(before, dataset) == corrected_words(*MOVED, "close-up")
+    assert lost(before, dataset) == corrected_words(*MOVED, "close-up") | TAG_BY_HIGHEST_COUNT
 
 
 def corrected_words(*keys):

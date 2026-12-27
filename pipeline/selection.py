@@ -7,9 +7,10 @@ inputs folder and the cache of `pipeline.sources`, and use no network. Keys and
 tags are compared after `normalise`. Both need the count source, so they refuse once
 it was removed.
 
-Candidates are the general tags used at least THRESHOLD times, the medium tags
-of the meta category, and the terms of style-terms.jsonl. The most used comes
-first, terms without a count last, and equal ones are in the order of their keys.
+Candidates are the general tags used at least THRESHOLD times in any list that
+counts tags, as `read_claims` decides, the medium tags of the meta category, and
+the terms of style-terms.jsonl. The most used comes first, terms without a count
+last, and equal ones are in the order of their keys.
 A candidate is a dict of
     key           the anime tag, or the authored key of a term
     tag, count    null for a term without an anime tag
@@ -71,9 +72,8 @@ from pathlib import Path
 from ekotoba.dataset import LANGUAGES, normalise
 from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
-from pipeline.sources import COUNT_SOURCE, META, locked, read_claims, read_register, read_wiki
+from pipeline.sources import COUNT_SOURCE, META, THRESHOLD, locked, read_claims, read_register, read_wiki
 
-THRESHOLD = 1000
 MEDIUM_ENDINGS = ("(medium)", " media")
 CORE_SIZE = 300
 OWN_SOURCE = "ekotoba"
@@ -395,7 +395,7 @@ def _blocked_rows(candidates, outcomes, stored):
     """Return the rows of exclusions.jsonl and held.jsonl.
 
     A stored row that no candidate accounts for stays, such as that of a tag
-    that fell below the threshold.
+    that fell below the threshold in every list.
     """
     excluded, held, renewed = {}, {}, set()
     blocked_before = {normalise(row["tag"]) for row in stored["exclusions"] + stored["held"]}
