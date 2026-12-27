@@ -148,6 +148,18 @@ Used for Japanese names of Western historical fashion words, each with the page 
 The rights in the book stay with its authors and publisher. No passage or picture of it is in this
 plugin or in the Git repository.
 
+## book-uruwashi-no-dress-zukan
+
+- Name: イラストでわかる 麗しのドレス図鑑
+- URL: urn:isbn:9784837309093
+- Version: マール社, 2017-01-20
+- Retrieved: 2026-12-28
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
+
+Used for Japanese names and paraphrased appearance and historical background facts of Western dresses,
+each with the page that prints it. The rights in the book stay with its author and publisher.
+No passage or picture of it is in this plugin or in the Git repository.
+
 ## book-digital-kami
 
 - Name: デジタルツールで描く！ キャラクターを引き立てる髪の描き方

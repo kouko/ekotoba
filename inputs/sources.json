@@ -127,6 +127,14 @@
       "retrieved": "2026-12-28",
       "derived_from": []
     },
+    "book-uruwashi-no-dress-zukan": {
+      "name": "イラストでわかる 麗しのドレス図鑑",
+      "url": "urn:isbn:9784837309093",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "マール社, 2017-01-20",
+      "retrieved": "2026-12-28",
+      "derived_from": []
+    },
     "book-digital-kami": {
       "name": "デジタルツールで描く！ キャラクターを引き立てる髪の描き方",
       "url": "urn:isbn:9784839959654",
@@ -169,12 +177,13 @@
     "9784331520864": "ja",
     "9784815607166": "ja",
     "9784839959654": "ja",
-    "9784798637921": "ja"
+    "9784798637921": "ja",
+    "9784837309093": "ja"
   },
   "priority": {
     "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "web-page",
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "web-page",
       "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [
