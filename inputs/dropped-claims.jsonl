@@ -4260,7 +4260,9 @@
 {"key": "multiple scoops", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5b42d48568307f899541ff319f4f2438952eb8ee239582eb42390d5a2b871f4a", "reason": "wrong"}
 {"key": "multiple traps", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "9755fab06915accebc28c59cf093dd31858247b5addeff488660d268e321c1bf", "reason": "wrong"}
 {"key": "musical note earrings", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "7ad3da8c6f4db9866af4739a6479d952d258bda331da491c182500497bf59781", "reason": "wrong"}
+{"key": "naked shoes", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "f5460f8bdc7210637e27eb66c061ab75b73730e802112baedf99c1a13070a235", "reason": "wrong"}
 {"key": "naked tabard", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "683477b84bee9aa3f7a7ab79db14a3937cbaa109537d62a367c1caa6ed3577b5", "reason": "wrong"}
+{"key": "naked_shoes", "field": "synonyms", "language": "zh", "source": "wangjue520", "hash": "116a606cdf5dcae9719b214c013493f7c54664fd8c453d6f9719902dbb08d401", "reason": "wrong"}
 {"key": "natural wedgie", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "54d9409e20ada0c77d7254cc3693dd5ac6d71725c6ced519915abd30f864eb8b", "reason": "wrong"}
 {"key": "neck warmer", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "0f09fee0205c0a2ef8ffef7951e7577a011567ac239a4eef8fe2b2645c7298ca", "reason": "wrong"}
 {"key": "needle (hollow knight)", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "bceffe736052b9cbe3d6bf020b271c5e0ab171fdf4e61f0e129c229f843ae682", "reason": "wrong"}
