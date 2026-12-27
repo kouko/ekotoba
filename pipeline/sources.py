@@ -14,9 +14,15 @@ folder. All three must exist, and may be empty:
 wikidata.jsonl    {"item", "revision", "names": {language: text},
                   "synonyms": {language: [text]}}
 wikipedia.jsonl   {"language", "title", "article_url", "revision", "text"}
-mappings.jsonl    {"key"} and optionally "wikidata": item and
-                  "wikipedia": {language: title}. Only a mapped row becomes a
-                  claim. "wikidata" is for style, texture and creator terms only
+mappings.jsonl    {"key"} and optionally "wikidata": item,
+                  "wikipedia": {language: title} and "anime_tag": tag. Only a
+                  mapped row becomes a claim. "wikidata" is for style, texture
+                  and creator terms only. "anime_tag" is for a word whose key is
+                  not its tag, such as "hair:mullet": the first of TAG_LISTS that
+                  has the tag gives the tag, its aliases and its count, whatever
+                  the count is, and no name or description of the tag. A tag that
+                  no list has is refused, unless a list was removed. The build
+                  refuses a key without an entry and a tag of two entries
 
 The optional extract stylebook.jsonl, which `pipeline.stylebook` describes, needs
 no mapping: an entry made from one of its rows has the key of that row, which no
@@ -71,6 +77,7 @@ from pipeline.records import STYLEBOOK_SOURCE
 from pipeline.rules import finder, read_rules
 
 COUNT_SOURCE = "tagcomplete"  # says which tags exist and how often each is used
+TAG_LISTS = (COUNT_SOURCE, "tagdb-updater")  # where a mapped tag is looked up, in this order
 WIKI_SOURCE = "danbooru-wiki"
 PAGE_SOURCE = "web-page"  # a page is known by its address, which each of its values carries
 OWN_SOURCE = "ekotoba"
@@ -140,12 +147,13 @@ def read_claims(inputs, cache):
     itself, or that an earlier row has, is left out.
     """
     register = read_register(inputs)
-    claims = []
-    for source, read in READERS.items():
-        if source in register["snapshots"]:
-            texts = [content.decode("utf-8-sig") for content in _verified(register, source, cache)]
-            claims += _named(source, read(*texts))
+    texts = {
+        source: [content.decode("utf-8-sig") for content in _verified(register, source, cache)]
+        for source in READERS if source in register["snapshots"]
+    }
+    claims = [claim for source, of_source in texts.items() for claim in _named(source, READERS[source](*of_source))]
     mappings = _read_input(inputs, "mappings.jsonl")
+    claims += _mapped_tags(mappings, {source: texts[source] for source in TAG_LISTS if source in texts})
     for source, read in EXTRACT_READERS.items():
         if source not in register.get("removed", []):
             claims += _named(source, read(mappings, _read_input(inputs, f"{source}.jsonl")))
@@ -321,14 +329,21 @@ def _table(*texts):
 
 
 def _read_tagcomplete(text):
-    rows = list(_rows(text))
-    taken = {normalise(tag) for tag, *_ in rows}
-    for tag, category, count, aliases in rows:
+    for tag, field, language, value in _tag_facts(_rows(text), set()):
+        yield tag, field, language, value
+        if field == "anime_tag":
+            yield tag, "names", "en", tag
+
+
+def _tag_facts(rows, taken):
+    """Yield the tag, count and aliases of each row of a tag list, and add its tags and aliases to `taken`."""
+    rows = list(rows)
+    taken.update(normalise(tag) for tag, *_ in rows)
+    for tag, category, count, aliases, *_ in rows:
         if category not in (GENERAL, META):
             continue
         yield tag, "anime_tag", None, tag
-        yield tag, "names", "en", tag
-        yield tag, "usage_count", None, int(count)
+        yield tag, "usage_count", None, int(count) if count else None
         for alias in aliases.split(","):
             if normalise(alias) not in taken:
                 taken.add(normalise(alias))
@@ -424,6 +439,28 @@ def _read_design_words(rows):
             if (field, language) == ("descriptions", "zh"):
                 further["traditional"] = True
             yield from _named(source, [(row["key"], field, language, name["value"], further)])
+
+
+def _mapped_tags(mappings, lists):
+    """Return the claims of the mapped tags, each under the key of its word. `lists` are {source: its texts}."""
+    keys = {}
+    for row in mappings:
+        if "anime_tag" in row:
+            keys.setdefault(normalise(row["anime_tag"]), []).append(row["key"])
+    claims, found, taken = [], set(), set()
+    for source, texts in lists.items():
+        facts = [fact for fact in _tag_facts(_rows(*texts), taken) if normalise(fact[0]) in keys.keys() - found]
+        found |= {normalise(tag) for tag, *_ in facts}
+        # A Danbooru tag has no spaces; the second list writes them for its underscores.
+        claims += _named(source, (
+            (key, field, language, value.replace(" ", "_") if isinstance(value, str) else value)
+            for tag, field, language, value in facts for key in keys[normalise(tag)]
+        ))
+    if lists.keys() == set(TAG_LISTS):
+        for row in mappings:
+            if "anime_tag" in row and normalise(row["anime_tag"]) not in found:
+                raise SourceError(f"{row['key']} is mapped to the anime tag {row['anime_tag']!r}, which is in no tag list")
+    return claims
 
 
 EXTRACT_READERS = {"wikidata": _read_wikidata, "wikipedia": _read_wikipedia}

@@ -413,11 +413,13 @@ def test_arrangement_and_work_form_are_apart():
 
 def test_every_published_id_keeps_its_word():
     selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
+    mapped = {normalise(row["key"]): normalise(row["anime_tag"]) for row in stored("mappings") if "anime_tag" in row}
     published = load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
     tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
 
     assert {entry["id"] for entry in published} - selected.keys() == set()
-    assert {entry_id: selected[entry_id] for entry_id in tags} == tags
+    assert {entry_id: mapped.get(selected[entry_id], selected[entry_id]) for entry_id in tags} == tags
+    assert mapped.keys() <= {selected[entry_id] for entry_id in tags}
 
 
 def test_unplaced_tag_goes_to_review():

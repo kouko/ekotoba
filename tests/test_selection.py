@@ -185,6 +185,18 @@ def test_low_count_style_term_selected(root):
     assert ids(root) == {"impasto": ("ek-000001", "selected"), "wet-on-wet": ("ek-000002", "selected")}
 
 
+def test_style_term_with_a_mapped_tag_keeps_its_own_key(root):
+    write_rows(root / "inputs" / "style-terms.jsonl", {"key": "hair:rare", "names": {"en": "rare hair"}})
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "anime_tag": "rare_thing"})
+
+    candidates = listed(root)
+
+    assert sorted(candidates) == sorted([*LISTED, "hair:rare"])
+    assert (candidates["hair:rare"]["tag"], candidates["hair:rare"]["count"]) == ("rare_thing", 999)
+    save(root, select("hair:rare", derived_from=["ekotoba"]), partial=True)
+    assert ids(root) == {"hair:rare": ("ek-000001", "selected")}
+
+
 @pytest.mark.parametrize(
     "term", [{"key": "impasto"}, {"key": "typo", "anime_tag": "typo"}, {"key": "x", "anime_tag": "impasto"}]
 )

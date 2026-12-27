@@ -409,7 +409,8 @@ SOFTWARE.
 - Version: 299155ff8778a4d7ec11c664545997137c824507
 - Licence: MIT
 
-Used for Japanese names and synonyms. It fills gaps from community lists, among
+Used for Japanese names and synonyms, and for the anime tags, usage counts and tag aliases of
+some words whose tag `tagcomplete` lacks. It fills gaps from community lists, among
 them `boorutan`, whose notice is above.
 
 ```text

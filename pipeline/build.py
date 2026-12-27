@@ -61,6 +61,8 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 records/          optional, with stylebook.jsonl: the records of styles, terms and
                   creators. `pipeline.records` describes the files
+mappings.jsonl    optional, as `pipeline.sources` describes it. The key of a row
+                  with "anime_tag" must be selected or retired
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
@@ -240,6 +242,7 @@ def build(inputs, claims, out):
     successors = {row["id"]: row["merged_into"] for row in selection if row.get("merged_into")}
     for key in selected:
         _check(key not in blocked, f"{key!r} is selected, but excluded or held")
+    _check_tag_mappings(inputs / "mappings.jsonl", selection)
     claims_by_key, matched = _group_claims(claims, register, selected, blocked, dropped)
     entries, newly_retired = [], []
     for key, entry_id in sorted(selected.items(), key=lambda item: item[1]):
@@ -361,6 +364,14 @@ def _read_selection(path):
     # A key may return with a new id after its old id was retired.
     _check_unique((normalise(row["key"]) for row in rows if row["status"] != "retired"), "selection key")
     return rows
+
+
+def _check_tag_mappings(path, selection):
+    known = {normalise(row["key"]) for row in selection if row["status"] in ("selected", "retired")}
+    for row in read_rows(path, optional=True):
+        if "anime_tag" in row:
+            what = f"{row['key']} is mapped to the anime tag {row['anime_tag']!r}"
+            _check(normalise(row["key"]) in known, f"{what}, but there is no such word")
 
 
 def _check_successors(successors, existing):

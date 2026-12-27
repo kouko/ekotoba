@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from ekotoba.dataset import load
-from pipeline.build import build
+from pipeline.build import BuildError, build
 from pipeline.sources import SourceError, fetch, fetch_wikidata, fetch_wikipedia, read_claims, write_local_wiki
 
 REGISTER = json.loads((Path(__file__).parents[1] / "inputs" / "sources.json").read_text(encoding="utf-8"))
@@ -168,6 +168,7 @@ READ = {
     "boorutan": [("cat_ears", "names", "ja", "猫耳", {})],
     "tagdb-updater": [
         ("cat ears", "names", "ja", "ネコミミ", {}),
+        ("box braids", "names", "ja", "ボックスブレイズ", {}),
         ("^_^", "names", "ja", "にっこり、笑顔", {}),
         ("watercolor (medium)", "names", "ja", "すいさい", {}),
     ],
@@ -231,6 +232,77 @@ def test_design_word_without_a_source_or_a_reason_is_rejected(row, inputs, cache
 
     with pytest.raises(SourceError, match="design:round_table"):
         read_claims(inputs, cache)
+
+
+def map_tags(inputs, *rows):
+    """Select two words with keys of their own, and map `rows` of key and tag."""
+    for name, further in {
+        "selection": {"status": "selected", "reason": None, "core": False},
+        "decisions": {
+            "domain": "visual-basics", "category": "any", "subcategory": "any/thing", "source": "ekotoba", "origin": "ai",
+        },
+    }.items():
+        path = inputs / f"{name}.jsonl"
+        words = {"ek-000003": "design:round_table", "ek-000004": "style:cat_ears"}
+        new = [{"key": key, **({"id": id} if name == "selection" else {}), **further} for id, key in words.items()]
+        write(path, *rows_in(path), *new)
+    path = inputs / "mappings.jsonl"
+    write(path, *rows_in(path), *({"key": key, "anime_tag": tag} for key, tag in rows))
+
+
+@pytest.mark.parametrize(("tag", "source", "shown", "aliases", "count"), [
+    ("animal ears", "tagcomplete", "animal_ears", ["beast_ears"], 900),  # the second list counts 950
+    # Only in the second list, which writes spaces. Its other aliases belong to a tag of the first list.
+    ("box_braids", "tagdb-updater", "box_braids", ["braided_boxes"], 92),
+    ("bantu_knots", "tagdb-updater", "bantu_knots", [], None),
+])
+def test_word_with_its_own_key_gets_the_mapped_tag_only(tag, source, shown, aliases, count, inputs, cache, tmp_path):
+    map_tags(inputs, ("design:round_table", tag))
+
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    entry = load(tmp_path / "data").entries["ek-000003"]
+    tags = [entry["anime_tag"], *entry["tag_aliases"], *filter(None, [entry["usage_count"]])]
+    assert [value["value"] for value in tags] == [shown, *aliases, *([] if count is None else [count])]
+    assert {(value["source"], value["origin"]) for value in tags} == {(source, "source")}
+    names = {language: value and value["value"] for language, value in entry["names"].items()}
+    assert names == {"zh": "圓桌", "ja": None, "en": "round table"}
+    assert [value["value"] for value in entry["synonyms"]["ja"]] == ["円卓"]
+
+
+@pytest.mark.parametrize(("rows", "message"), [
+    ([("design:round_table", "no_such_tag")], "design:round_table.*'no_such_tag'.*no tag list"),
+    ([("design:round_table", "cat_ears")], "'cat_ears' belongs to both ek-000001 and ek-000003"),
+    ([("design:round_table", "box_braids"), ("style:cat_ears", "box_braids")], "'box_braids' belongs to both"),
+    ([("design:round_table", "box_braids"), ("design:round_table", "animal_ears")], "more than one anime tag"),
+    ([("design:absent", "box_braids")], "design:absent.*'box_braids'.*no such word"),
+])
+def test_mapping_to_an_impossible_tag_is_refused(rows, message, inputs, cache, tmp_path):
+    map_tags(inputs, *rows)
+
+    with pytest.raises((SourceError, BuildError), match=message):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+    assert not (tmp_path / "data").exists()
+
+
+def test_mapped_tag_does_not_stop_the_build_after_a_removal(inputs, cache, tmp_path):
+    """Without a tag list the word has no tag; the mapping of a retired word waits for its return."""
+    map_tags(inputs, ("design:round_table", "animal_ears"), ("style:cat_ears", "box_braids"))
+    edit_rows(inputs / "selection.jsonl", "key", "style:cat_ears", status="retired")
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    gone = {"tagcomplete", "tagdb-updater"}
+    write(inputs / "sources.json", {
+        **register,
+        "sources": {name: facts for name, facts in register["sources"].items() if name not in gone},
+        "priority": {slot: [name for name in of if name not in gone] for slot, of in register["priority"].items()},
+        "removed": sorted(gone),
+    })
+
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    entries = load(tmp_path / "data").entries
+    assert entries.keys() == {"ek-000001", "ek-000002", "ek-000003"}
+    assert entries["ek-000003"]["anime_tag"] is None
 
 
 def test_values_carry_pinned_source(inputs, cache, tmp_path):

@@ -819,6 +819,19 @@ def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
     assert lacking == {(row["id"], row["language"]) for row in rows if row["outcome"] == "empty"}
 
 
+@pytest.mark.parametrize(("key", "tag", "source"), [
+    ("hair:mullet", "mullet", "tagcomplete"),
+    ("hair:widows_peak", "widow's_peak", "tagcomplete"),
+    ("hair:tonsure", "tonsure", "tagdb-updater"),  # the first list lacks it
+])
+def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, source):
+    result = lookup("check", tag)[1]["results"][0]
+
+    assert (result["status"], result["entry_id"]) == ("confirmed", selected_ids()[key])
+    entry = lookup("show", result["entry_id"])[1]["entry"]
+    assert {(value["source"], value["confirmed_by"]) for value in (entry["anime_tag"], entry["usage_count"])} == {(source, "ai")}
+
+
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
     [word, *_] = lookup("search", "taper fade")[1]["results"]
 

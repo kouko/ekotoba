@@ -169,9 +169,9 @@
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia", "getty-aat"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia", "getty-aat"],
-    "anime_tag": ["tagcomplete"],
-    "tag_aliases": ["tagcomplete"],
-    "usage_count": ["tagcomplete"]
+    "anime_tag": ["tagcomplete", "tagdb-updater"],
+    "tag_aliases": ["tagcomplete", "tagdb-updater"],
+    "usage_count": ["tagcomplete", "tagdb-updater"]
   },
   "snapshots": {
     "tagcomplete": [
