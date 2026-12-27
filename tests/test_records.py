@@ -149,8 +149,7 @@ def stored(inputs):  # noqa: F811
     def add_sources(register):
         for name in ("ekotoba-research", "comfyui-stylebook"):
             register["sources"][name] = {**register["sources"]["ekotoba"], "name": name}
-        for isbn in ("9780000000002", "9780000000019"):
-            register["sources"][isbn] = {**register["sources"]["ekotoba"], "url": f"urn:isbn:{isbn}", "language": "ja"}
+        register["books"] = {"9780000000002": "ja", "9780000000019": "ja"}
 
     edit_json(inputs / "categories.json", add_places)
     edit_json(inputs / "sources.json", add_sources)

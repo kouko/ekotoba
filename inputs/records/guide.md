@@ -239,8 +239,8 @@ Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take anot
   `urn:isbn:<ISBN-13>#page=<page>`: the ISBN in digits only, and the page number as
   printed on the page, not that of the scan. `retrieved` is the day you read the page. If a
   book prints no ISBN-13, stop and ask; never invent one.
-- Before you cite a book, register it in `inputs/sources.json` with the url
-  `urn:isbn:<ISBN-13>` and its `language`. The build refuses any other ISBN or language.
+- Before you cite a book, add its ISBN and language to `books` in `inputs/sources.json`. The
+  build refuses any other ISBN or language.
 - All pages of one book are one source.
 - A translated edition is the same source as its original. So a text cites the Japanese
   edition only. The Chinese edition 《这样画发型最好看》 supplies names only.

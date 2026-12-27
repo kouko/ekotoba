@@ -21,11 +21,13 @@ The inputs folder holds these files. Keys and tags are compared after
 `normalise`, so "wet_clothes" and "wet clothes" are the same.
 
 sources.json      {"sources": {source id: source}, "priority": {field: [source id]}}
-                  and optionally "removed": [source id]
+                  and optionally "removed": [source id] and "books": {ISBN-13:
+                  language}, the printed books that a record may cite. Removing
+                  the source of a book takes its names, and leaves it here for
+                  the records that cite it
     source        a source of the output format, and optionally
                   "separate_descriptions": true to keep its descriptions in
-                  descriptions-<source id>.jsonl. A printed book has the url
-                  "urn:isbn:<ISBN-13>" and its "language"
+                  descriptions-<source id>.jsonl
     priority      first source wins; fields are "names.zh", "descriptions.zh",
                   "anime_tag" and so on. "names.*" also ranks synonyms. A claim
                   whose source is not listed for its field fails the build
@@ -280,9 +282,7 @@ def build(inputs, claims, out):
             for entry_id in sorted([row["id"] for row in selection if row["status"] == "retired"] + newly_retired)
         ),
         "sources.json": _document({
-            source_id: {
-                name: value for name, value in source.items() if name not in ("separate_descriptions", "language")
-            }
+            source_id: {name: value for name, value in source.items() if name != "separate_descriptions"}
             for source_id, source in sources.items()
         }),
     }

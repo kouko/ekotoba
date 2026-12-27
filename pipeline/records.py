@@ -20,9 +20,8 @@ research.jsonl    one researched value per row:
                           read; "retrieved" is a date like "2026-12-24". A page of a
                           printed book has the url
                           "urn:isbn:<ISBN-13, digits only>#page=<printed page>" and
-                          the title of the book. sources.json must register the
-                          book with the url "urn:isbn:<ISBN-13>" and its
-                          "language". So may every "url" below
+                          the title of the book. "books" of sources.json must
+                          hold the ISBN and the language. So may every "url" below
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
     "credit_note"         only with the field "created", and optional: a text in Chinese
@@ -198,7 +197,6 @@ from pipeline.files import read_rows
 
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
-BOOK_PREFIX = "urn:isbn:"  # with the ISBN-13, the url of a book in sources.json
 OWN_SOURCE = "ekotoba"
 # The highest id given before the design words. Ids only ever grow and stay with
 # their word, so this tells the words that always get a record.
@@ -621,12 +619,9 @@ class _Files:
         self.entries = {entry["id"]: entry for entry in entries}
         self._groups = _groups(inputs)
         self._removed = removed
-        sources = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"]
-        self._sources = removed.union(sources)
-        self._books = {
-            source["url"].removeprefix(BOOK_PREFIX): source.get("language")
-            for source in sources.values() if (source["url"] or "").startswith(BOOK_PREFIX)
-        }
+        register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+        self._sources = removed.union(register["sources"])
+        self._books = register.get("books", {})
         self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
         self._decided = set()
         self.stylebook = _read(inputs, "stylebook.jsonl", self._stylebook_key)
