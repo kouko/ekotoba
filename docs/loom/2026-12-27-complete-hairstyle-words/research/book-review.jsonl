@@ -32,6 +32,8 @@
 {"list": "9784758012270", "row": "ゴールデンポイント", "page": 14, "outcome": "left-out", "key_or_id": "hair:golden_point", "reason": "head region, used as a guide for where to tie"}
 {"list": "9784758012270", "row": "ハチ", "page": 14, "outcome": "left-out", "key_or_id": "hair:parietal_ridge", "reason": "Head region with no look of its own"}
 {"list": "9784758012270", "row": "ブロッキング", "page": 14, "outcome": "left-out", "key_or_id": "hair:sectioning", "reason": "An action of hair care or cutting, not a look"}
+{"list": "9784758012270", "row": "バング", "page": 14, "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "9784758012270", "row": "ロッド", "page": 14, "outcome": "left-out", "key_or_id": "hair:perm_rod", "reason": "A tool for setting a perm, not a look."}
 {"list": "9784758012270", "row": "ベリーショート", "page": 15, "outcome": "held", "key_or_id": "ek-001223", "reason": ""}
 {"list": "9784758012270", "row": "ショートカット", "page": 15, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784758012270", "row": "ショートボブ", "page": 16, "outcome": "added", "key_or_id": "hair:short_bob", "reason": ""}
@@ -71,6 +73,7 @@
 {"list": "9784758012270", "row": "ツイストパーマ", "page": 31, "outcome": "added", "key_or_id": "hair:twist_perm", "reason": ""}
 {"list": "9784758012270", "row": "ボディパーマ", "page": 32, "outcome": "added", "key_or_id": "hair:body_perm", "reason": ""}
 {"list": "9784758012270", "row": "癖毛", "page": 32, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784758012270", "row": "ニュアンスパーマ", "page": 32, "outcome": "added", "key_or_id": "hair:body_perm", "reason": ""}
 {"list": "9784758012270", "row": "ワッフルパーマ", "page": 33, "outcome": "added", "key_or_id": "hair:waffle_perm", "reason": ""}
 {"list": "9784758012270", "row": "縦ロール", "page": 34, "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
 {"list": "9784758012270", "row": "アフロヘア", "page": 35, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
@@ -85,7 +88,7 @@
 {"list": "9784758012270", "row": "プリン頭", "page": 36, "outcome": "held", "key_or_id": "ek-003793", "reason": ""}
 {"list": "9784758012270", "row": "ツートンカラー", "page": 36, "outcome": "held", "key_or_id": "ek-000166", "reason": ""}
 {"list": "9784758012270", "row": "ヘアカラー", "page": 36, "outcome": "left-out", "key_or_id": "hair:hair_dyeing", "reason": "Generic word for dyeing, with no look of its own."}
-{"list": "9784758012270", "row": "リタッチ", "page": 36, "outcome": "left-out", "key_or_id": "hair:retouch", "reason": "An action: redyeing the grown-out roots (see hair:grown_out_roots)."}
+{"list": "9784758012270", "row": "リタッチ", "page": 36, "outcome": "left-out", "key_or_id": "hair:retouch", "reason": "An action: redyeing the grown-out roots (see ek-003793)."}
 {"list": "9784758012270", "row": "メッシュ", "page": 37, "outcome": "held", "key_or_id": "ek-000156", "reason": ""}
 {"list": "9784758012270", "row": "ハイライト", "page": 37, "outcome": "added", "key_or_id": "hair:highlights", "reason": ""}
 {"list": "9784758012270", "row": "ローライト", "page": 37, "outcome": "added", "key_or_id": "hair:lowlights", "reason": ""}
@@ -104,16 +107,21 @@
 {"list": "9784758012270", "row": "おさげ", "page": 46, "outcome": "held", "key_or_id": "ek-000322", "reason": ""}
 {"list": "9784758012270", "row": "ツインテール", "page": 46, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784758012270", "row": "ツインリング", "page": 46, "outcome": "held", "key_or_id": "ek-000726", "reason": ""}
+{"list": "9784758012270", "row": "ボブ風のツインテール", "page": 46, "outcome": "left-out", "key_or_id": "hair:bob_like_twintails", "reason": "Description of a drawn variant; the book gives it no name."}
+{"list": "9784758012270", "row": "長さの異なる毛束のツインテール", "page": 46, "outcome": "left-out", "key_or_id": "hair:two_length_twintails", "reason": "Description of a drawn variant of twintails (ek-000039); the book gives it no name."}
 {"list": "9784758012270", "row": "三つ編み", "page": 47, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
 {"list": "9784758012270", "row": "編み込み", "page": 49, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
 {"list": "9784758012270", "row": "ハーフアップ", "page": 50, "outcome": "held", "key_or_id": "ek-000775", "reason": ""}
 {"list": "9784758012270", "row": "ツーサイドアップ", "page": 52, "outcome": "held", "key_or_id": "ek-000220", "reason": ""}
 {"list": "9784758012270", "row": "三つ編み", "page": 53, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "9784758012270", "row": "三つ編みのツーサイドアップ", "page": 53, "outcome": "left-out", "key_or_id": "hair:braided_two_side_up", "reason": "Variant described in a tip; braid (ek-000062) and two side up (ek-000220) stand on their own."}
 {"list": "9784758012270", "row": "シニヨン", "page": 54, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784758012270", "row": "シニヨン", "page": 55, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784758012270", "row": "三つ編みシニヨン", "page": 56, "outcome": "held", "key_or_id": "ek-001842", "reason": ""}
 {"list": "9784758012270", "row": "ツインシニヨン", "page": 56, "outcome": "held", "key_or_id": "ek-000288", "reason": ""}
 {"list": "9784758012270", "row": "シニヨン", "page": 56, "outcome": "held", "key_or_id": "ek-000288", "reason": ""}
+{"list": "9784758012270", "row": "ツインシニヨンから髪をたらすアレンジ", "page": 56, "outcome": "left-out", "key_or_id": "hair:double_bun_with_tails", "reason": "Description; double bun (ek-000288) and twintails (ek-000039) stand on their own."}
+{"list": "9784758012270", "row": "サイドのシニヨンから長めの毛束をたらすアレンジ", "page": 56, "outcome": "left-out", "key_or_id": "hair:side_buns_with_long_strands", "reason": "Description of a drawn variant; the book gives it no name."}
 {"list": "9784758012270", "row": "ティアラアレンジ", "page": 57, "outcome": "left-out", "key_or_id": "hair:tiara_arrangement", "reason": "defined by an ornament; the book says it has no fixed form"}
 {"list": "9784758012270", "row": "マリアベール", "page": 57, "outcome": "left-out", "key_or_id": "hair:maria_veil", "reason": "A way of wearing a veil (see bridal veil ek-001506); the book says no fixed hairstyle belongs to it"}
 {"list": "9784758012270", "row": "文金高島田", "page": 58, "outcome": "added", "key_or_id": "hair:bunkin_takashimada", "reason": ""}
@@ -153,9 +161,13 @@
 {"list": "9784758012270", "row": "7:3分け", "page": 75, "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
 {"list": "9784758012270", "row": "シニヨン", "page": 75, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784758012270", "row": "髷", "page": 75, "outcome": "added", "key_or_id": "hair:mage", "reason": ""}
+{"list": "9784758012270", "row": "前髪を中央から分ける", "page": 75, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784758012270", "row": "カツラ", "page": 76, "outcome": "held", "key_or_id": "ek-005138", "reason": ""}
 {"list": "9784758012270", "row": "染髪", "page": 76, "outcome": "left-out", "key_or_id": "hair:hair_dyeing", "reason": "Generic word for dyeing, with no look of its own."}
 {"list": "9784758012270", "row": "髪を剃り", "page": 76, "outcome": "left-out", "key_or_id": "hair:shaving_hair_off", "reason": "An action; its result is the bald or shaved head"}
+{"list": "9784758012270", "row": "こまかくカールした髪をすだれ状に垂らす髪型", "page": 76, "outcome": "left-out", "key_or_id": "hair:egyptian_curtain_hair", "reason": "Description of an ancient Egyptian style; the book gives it no name."}
+{"list": "9784758012270", "row": "後ろでリボンで結ぶスタイル", "page": 76, "outcome": "left-out", "key_or_id": "hair:greek_ribbon_tied_hair", "reason": "Description of an ancient Greek style; the book gives it no name."}
+{"list": "9784758012270", "row": "耳の上で2つにまとめ網で包む髪型", "page": 76, "outcome": "added", "key_or_id": "hair:caul_hair", "reason": ""}
 {"list": "9784758012270", "row": "フォンタンジュ", "page": 77, "outcome": "added", "key_or_id": "hair:fontange", "reason": ""}
 {"list": "9784758012270", "row": "ポンパドールスタイル", "page": 77, "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
 {"list": "9784758012270", "row": "マルセルウェーブ", "page": 77, "outcome": "added", "key_or_id": "hair:marcel_wave", "reason": ""}
@@ -163,6 +175,8 @@
 {"list": "9784758012270", "row": "断髪", "page": 77, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784758012270", "row": "ギャルソンヌスタイル", "page": 77, "outcome": "added", "key_or_id": "hair:garconne", "reason": ""}
 {"list": "9784758012270", "row": "ボーイッシュ", "page": 77, "outcome": "added", "key_or_id": "hair:garconne", "reason": ""}
+{"list": "9784758012270", "row": "モチーフを髪の上にのせたヘアスタイル", "page": 77, "outcome": "left-out", "key_or_id": "hair:rococo_towering_hair", "reason": "Description of 18th-century piled-up court hair; the book gives it no name."}
+{"list": "9784758012270", "row": "つけ髪", "page": 77, "outcome": "held", "key_or_id": "ek-005334", "reason": ""}
 {"list": "9784758012270", "row": "ボディパーマ", "page": 78, "outcome": "added", "key_or_id": "hair:body_perm", "reason": ""}
 {"list": "9784758012270", "row": "ツインテール", "page": 78, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784758012270", "row": "ショートカット", "page": 78, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
@@ -203,6 +217,8 @@
 {"list": "9784331520864", "row": "ストレート", "page": 19, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
 {"list": "9784331520864", "row": "ツンツンヘア", "page": 19, "outcome": "held", "key_or_id": "ek-000489", "reason": ""}
 {"list": "9784331520864", "row": "短髪", "page": 19, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "9784331520864", "row": "ふわっと", "page": 19, "outcome": "left-out", "key_or_id": "hair:volume_at_crown", "reason": "Drawing label for volume at the crown of a perm; no named look."}
+{"list": "9784331520864", "row": "サラサラ", "page": 19, "outcome": "added", "key_or_id": "hair:sarasara", "reason": ""}
 {"list": "9784331520864", "row": "毛先", "page": 20, "outcome": "left-out", "key_or_id": "hair:hair_tips", "reason": "The end region of any hair, without a look of its own."}
 {"list": "9784331520864", "row": "ねじれ", "page": 20, "outcome": "left-out", "key_or_id": "hair:twist_detail", "reason": "Drawing detail where long hair meets the shoulder, no named look."}
 {"list": "9784331520864", "row": "細い毛束", "page": 20, "outcome": "held", "key_or_id": "ek-002799", "reason": ""}
@@ -222,7 +238,8 @@
 {"list": "9784331520864", "row": "ルーズなパーマ", "page": 27, "outcome": "added", "key_or_id": "hair:yurufuwa_loose_wave", "reason": ""}
 {"list": "9784331520864", "row": "無造作ヘア", "page": 27, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784331520864", "row": "前髪を横に流す", "page": 27, "outcome": "held", "key_or_id": "ek-000301", "reason": ""}
-{"list": "9784331520864", "row": "外国人風のパーマ", "page": 27, "outcome": "left-out", "key_or_id": "hair:foreign_style_perm", "reason": "Description of an impression, not a style name; what is seen is hair:wavy_hair on long hair."}
+{"list": "9784331520864", "row": "外国人風のパーマ", "page": 27, "outcome": "left-out", "key_or_id": "hair:foreign_style_perm", "reason": "Description of an impression, not a style name; what is seen is wavy hair (ek-000345) on long hair."}
+{"list": "9784331520864", "row": "風を受ける", "page": 27, "outcome": "held", "key_or_id": "ek-000287", "reason": ""}
 {"list": "9784331520864", "row": "ワンレン", "page": 28, "outcome": "added", "key_or_id": "hair:one_length", "reason": ""}
 {"list": "9784331520864", "row": "ワンレングス", "page": 28, "outcome": "added", "key_or_id": "hair:one_length", "reason": ""}
 {"list": "9784331520864", "row": "黒髪", "page": 28, "outcome": "held", "key_or_id": "ek-000016", "reason": ""}
@@ -234,13 +251,16 @@
 {"list": "9784331520864", "row": "センターパート", "page": 29, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784331520864", "row": "ワンレングス", "page": 29, "outcome": "added", "key_or_id": "hair:one_length", "reason": ""}
 {"list": "9784331520864", "row": "縦ロール", "page": 30, "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 30, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "ワンサイド", "page": 31, "outcome": "added", "key_or_id": "hair:hair_swept_to_one_side", "reason": ""}
 {"list": "9784331520864", "row": "おでこを出す", "page": 31, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
 {"list": "9784331520864", "row": "センターパート", "page": 31, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784331520864", "row": "多重縦ロール", "page": 31, "outcome": "added", "key_or_id": "hair:many_fine_ringlets", "reason": ""}
 {"list": "9784331520864", "row": "縦ロール", "page": 31, "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
+{"list": "9784331520864", "row": "風になびく", "page": 31, "outcome": "held", "key_or_id": "ek-000287", "reason": ""}
 {"list": "9784331520864", "row": "姫カット", "page": 32, "outcome": "held", "key_or_id": "ek-001174", "reason": ""}
 {"list": "9784331520864", "row": "前髪ぱっつん", "page": 32, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 32, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "三つ編み", "page": 33, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
 {"list": "9784331520864", "row": "ふんわりパーマ", "page": 33, "outcome": "added", "key_or_id": "hair:yurufuwa_loose_wave", "reason": ""}
 {"list": "9784331520864", "row": "センター分け", "page": 33, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
@@ -267,6 +287,7 @@
 {"list": "9784331520864", "row": "コテ巻き", "page": 39, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
 {"list": "9784331520864", "row": "カーリー", "page": 40, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
 {"list": "9784331520864", "row": "ランダムなカール", "page": 40, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 40, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "ふんわりカール", "page": 41, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
 {"list": "9784331520864", "row": "アフロ", "page": 41, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
 {"list": "9784331520864", "row": "水にぬれた髪", "page": 41, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
@@ -285,21 +306,25 @@
 {"list": "9784331520864", "row": "ボブ", "page": 46, "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
 {"list": "9784331520864", "row": "シャギー", "page": 46, "outcome": "added", "key_or_id": "hair:shag", "reason": ""}
 {"list": "9784331520864", "row": "レイヤー", "page": 46, "outcome": "added", "key_or_id": "hair:layered_hair", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 46, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "センター分け", "page": 47, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784331520864", "row": "黒髪ストレート", "page": 47, "outcome": "left-out", "key_or_id": "hair:black_plus_straight", "reason": "Plain compound: black hair + straight hair, both stand."}
 {"list": "9784331520864", "row": "前さがり", "page": 47, "outcome": "held", "key_or_id": "ek-002939", "reason": ""}
 {"list": "9784331520864", "row": "前あがり", "page": 47, "outcome": "added", "key_or_id": "hair:maeagari_bob", "reason": ""}
 {"list": "9784331520864", "row": "マッシュボブ", "page": 48, "outcome": "added", "key_or_id": "hair:mash_bob", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 48, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "前髪を切りそろえる", "page": 49, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
 {"list": "9784331520864", "row": "ショートマッシュボブ", "page": 49, "outcome": "left-out", "key_or_id": "hair:short_plus_mash_bob", "reason": "Plain compound: short hair + mash bob, both stand."}
 {"list": "9784331520864", "row": "マッシュライン", "page": 50, "outcome": "left-out", "key_or_id": "hair:mash_line", "reason": "Only the outline of the mash bob, no look of its own."}
 {"list": "9784331520864", "row": "ウルフカット", "page": 50, "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 50, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "ボーイッシュ", "page": 51, "outcome": "left-out", "key_or_id": "hair:boyish", "reason": "Names an impression, not one look: the two examples differ. Made of short hair + layers around the face (+ flipped ends), which all stand."}
 {"list": "9784331520864", "row": "外はね", "page": 51, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
 {"list": "9784331520864", "row": "マッシュ", "page": 51, "outcome": "left-out", "key_or_id": "hair:mash_plus_wolf", "reason": "The book calls it a cross of mushroom cut and wolf cut; both stand and the printed word マッシュ is the name of another concept."}
 {"list": "9784331520864", "row": "マッシュルームカット", "page": 51, "outcome": "added", "key_or_id": "hair:mop_top", "reason": ""}
 {"list": "9784331520864", "row": "ピン留め", "page": 51, "outcome": "held", "key_or_id": "ek-003048", "reason": ""}
 {"list": "9784331520864", "row": "ベリーショート", "page": 52, "outcome": "held", "key_or_id": "ek-001223", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 52, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "ボーイッシュ", "page": 53, "outcome": "left-out", "key_or_id": "hair:boyish", "reason": "Names an impression, not one look: the two examples differ. Made of short hair + layers around the face (+ flipped ends), which all stand."}
 {"list": "9784331520864", "row": "パーマ", "page": 53, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
 {"list": "9784331520864", "row": "耳かけ", "page": 53, "outcome": "held", "key_or_id": "ek-001096", "reason": ""}
@@ -322,87 +347,118 @@
 {"list": "9784331520864", "row": "前髪を編み込み", "page": 62, "outcome": "held", "key_or_id": "ek-001927", "reason": ""}
 {"list": "9784331520864", "row": "横分け", "page": 62, "outcome": "added", "key_or_id": "hair:side_part", "reason": ""}
 {"list": "9784331520864", "row": "シニヨン", "page": 62, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "9784331520864", "row": "シニヨンにヘアアクセサリー", "page": 62, "outcome": "left-out", "key_or_id": "hair:chignon_with_ornament", "reason": "Chignon (ek-000158, already a row) plus an ornament; no name of its own."}
 {"list": "9784331520864", "row": "編み込み", "page": 63, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
 {"list": "9784331520864", "row": "ショート", "page": 66, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "ストレート", "page": 66, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
 {"list": "9784331520864", "row": "前髪センター分け", "page": 67, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784331520864", "row": "前髪を立たせる", "page": 67, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
+{"list": "9784331520864", "row": "強風にあおられる", "page": 67, "outcome": "held", "key_or_id": "ek-000287", "reason": ""}
 {"list": "9784331520864", "row": "パーマ", "page": 68, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 68, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "ゆるめのパーマ", "page": 69, "outcome": "added", "key_or_id": "hair:yurufuwa_loose_wave", "reason": ""}
 {"list": "9784331520864", "row": "ウェーブ", "page": 69, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 69, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
 {"list": "9784331520864", "row": "水にぬれた髪", "page": 69, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
 {"list": "9784331520864", "row": "刈り上げ", "page": 70, "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
 {"list": "9784331520864", "row": "トップ", "page": 70, "outcome": "left-out", "key_or_id": "hair:crown_region", "reason": "Head region with no look of its own"}
+{"list": "9784331520864", "row": "ショート", "page": 70, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "アシメスタイル", "page": 71, "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
 {"list": "9784331520864", "row": "バリアート", "page": 71, "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
 {"list": "9784331520864", "row": "ツーブロック", "page": 72, "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 72, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "アシメスタイル", "page": 73, "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
 {"list": "9784331520864", "row": "トップのボリューム", "page": 73, "outcome": "left-out", "key_or_id": "hair:top_volume", "reason": "A styling caption; the look is the undercut (ek-001447) with messy hair (ek-000546)"}
 {"list": "9784331520864", "row": "ボウズ", "page": 74, "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
 {"list": "9784331520864", "row": "バリカンアート", "page": 74, "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 74, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "バリカンアート その1", "page": 75, "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
 {"list": "9784331520864", "row": "バリカンアート その2", "page": 75, "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
 {"list": "9784331520864", "row": "剃り上げ", "page": 75, "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
 {"list": "9784331520864", "row": "ソフトモヒカン", "page": 76, "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
-{"list": "9784331520864", "row": "外はね", "page": 77, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 76, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "9784331520864", "row": "外はね", "page": 77, "outcome": "held", "key_or_id": "ek-000489", "reason": ""}
+{"list": "9784331520864", "row": "トップのアレンジ", "page": 77, "outcome": "left-out", "key_or_id": "hair:arranged_top_hair", "reason": "Styling caption, no name of a look."}
 {"list": "9784331520864", "row": "パンチパーマ", "page": 78, "outcome": "added", "key_or_id": "hair:punch_perm", "reason": ""}
 {"list": "9784331520864", "row": "カール", "page": 78, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784331520864", "row": "ショート", "page": 78, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784331520864", "row": "刈り上げ", "page": 79, "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
+{"list": "9784331520864", "row": "レングス長め", "page": 79, "outcome": "left-out", "key_or_id": "hair:longer_punch_perm", "reason": "Description: a punch perm (ek-011400) left longer."}
 {"list": "9784331520864", "row": "前髪長めストレート", "page": 80, "outcome": "left-out", "key_or_id": "hair:long_bangs_plus_straight", "reason": "Plain compound: long bangs + straight hair, both stand."}
 {"list": "9784331520864", "row": "ミディアム", "page": 80, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 81, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
 {"list": "9784331520864", "row": "オールバック", "page": 81, "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
 {"list": "9784331520864", "row": "ほつれ髪", "page": 81, "outcome": "held", "key_or_id": "ek-002799", "reason": ""}
 {"list": "9784331520864", "row": "くせっ毛", "page": 82, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 82, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "前髪をまとめる", "page": 83, "outcome": "held", "key_or_id": "ek-003048", "reason": ""}
 {"list": "9784331520864", "row": "片目かくし", "page": 83, "outcome": "held", "key_or_id": "ek-000157", "reason": ""}
 {"list": "9784331520864", "row": "ウェーブ", "page": 83, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "9784331520864", "row": "風になびく", "page": 83, "outcome": "held", "key_or_id": "ek-000287", "reason": ""}
 {"list": "9784331520864", "row": "ウルフ", "page": 84, "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
 {"list": "9784331520864", "row": "くせ毛風", "page": 84, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 84, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "くせっ毛風", "page": 85, "outcome": "left-out", "key_or_id": "hair:wolf_plus_natural_curl", "reason": "Plain variation: wolf cut + naturally curly hair, both stand."}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 85, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
+{"list": "9784331520864", "row": "散髪失敗", "page": 85, "outcome": "left-out", "key_or_id": "hair:failed_haircut", "reason": "A scene of cutting the hair too short, not a hairstyle name."}
 {"list": "9784331520864", "row": "ボブ", "page": 86, "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 86, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 87, "outcome": "added", "key_or_id": "hair:no_bangs", "reason": ""}
 {"list": "9784331520864", "row": "髪を結ぶアレンジ", "page": 87, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "action or generic wording for tied hair, no style of its own"}
+{"list": "9784331520864", "row": "パーマアレンジ", "page": 87, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "9784331520864", "row": "髪をほどく", "page": 87, "outcome": "left-out", "key_or_id": "hair:untying_hair", "reason": "An action, untying the hair; no style name."}
 {"list": "9784331520864", "row": "マッシュ", "page": 88, "outcome": "added", "key_or_id": "hair:mash_bob", "reason": ""}
 {"list": "9784331520864", "row": "内側にカール", "page": 88, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 88, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "前髪にニュアンス付け", "page": 89, "outcome": "left-out", "key_or_id": "hair:bangs_nuance", "reason": "A styling caption, no name of a look"}
+{"list": "9784331520864", "row": "パーマアレンジ", "page": 89, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
 {"list": "9784331520864", "row": "サイドショート", "page": 90, "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 90, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "オールバック", "page": 91, "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
 {"list": "9784331520864", "row": "アシメスタイル", "page": 91, "outcome": "held", "key_or_id": "ek-004686", "reason": ""}
 {"list": "9784331520864", "row": "寝ぐせ", "page": 91, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784331520864", "row": "モヒカン", "page": 92, "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
 {"list": "9784331520864", "row": "逆立て", "page": 92, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
 {"list": "9784331520864", "row": "束感", "page": 92, "outcome": "added", "key_or_id": "hair:tabakan", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 92, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "モヒカン", "page": 93, "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
 {"list": "9784331520864", "row": "アシメスタイル", "page": 93, "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
 {"list": "9784331520864", "row": "水にぬれた髪", "page": 93, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
+{"list": "9784331520864", "row": "別バージョン", "page": 93, "outcome": "left-out", "key_or_id": "hair:even_length_mohawk", "reason": "No name; a mohawk (ek-003280) cut to one even length."}
 {"list": "9784331520864", "row": "リーゼント", "page": 94, "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 94, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "ソフトモヒカン風", "page": 95, "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "9784331520864", "row": "パーマアレンジ", "page": 95, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
 {"list": "9784331520864", "row": "アフロ", "page": 96, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 96, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "ツーブロック", "page": 97, "outcome": "left-out", "key_or_id": "hair:afro_plus_undercut", "reason": "Plain compound: afro + undercut, both stand."}
 {"list": "9784331520864", "row": "ボリューム控えめ", "page": 97, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
 {"list": "9784331520864", "row": "七三分け", "page": 98, "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
+{"list": "9784331520864", "row": "ミディアム", "page": 98, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784331520864", "row": "前髪をななめに流す", "page": 99, "outcome": "held", "key_or_id": "ek-000301", "reason": ""}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 99, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
 {"list": "9784331520864", "row": "水にぬれた髪", "page": 99, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
 {"list": "9784331520864", "row": "ストレート", "page": 100, "outcome": "left-out", "key_or_id": "hair:long_plus_straight", "reason": "Plain compound: long hair or very long hair + straight hair, both stand."}
 {"list": "9784331520864", "row": "ツヤ感", "page": 100, "outcome": "added", "key_or_id": "hair:tsuya", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 100, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "寝ぐせ", "page": 101, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 101, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
+{"list": "9784331520864", "row": "ファンタジー風", "page": 101, "outcome": "left-out", "key_or_id": "hair:fantasy_look", "reason": "Names an impression; the look is hair over one eye (ek-000157)."}
 {"list": "9784331520864", "row": "レイヤー", "page": 102, "outcome": "added", "key_or_id": "hair:layered_hair", "reason": ""}
-{"list": "9784331520864", "row": "くせっ毛風", "page": 102, "outcome": "left-out", "key_or_id": "hair:natural_curl_like", "reason": "Phrase meaning 'like natural curl'; what is seen is hair:curly_hair."}
+{"list": "9784331520864", "row": "くせっ毛風", "page": 102, "outcome": "left-out", "key_or_id": "hair:natural_curl_like", "reason": "Phrase meaning 'like natural curl'; what is seen is curly hair (ek-000851)."}
 {"list": "9784331520864", "row": "パーマ", "page": 102, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 102, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "髪を束ねる", "page": 103, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "action or generic wording for tied hair, no style of its own"}
 {"list": "9784331520864", "row": "おでこを見せる", "page": 103, "outcome": "added", "key_or_id": "hair:exposed_forehead", "reason": ""}
 {"list": "9784331520864", "row": "パーマヘア", "page": 103, "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
 {"list": "9784331520864", "row": "ドレッド", "page": 104, "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 104, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "刈り上げ", "page": 105, "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
 {"list": "9784331520864", "row": "ヘアバンド", "page": 105, "outcome": "left-out", "key_or_id": "hair:headband", "reason": "ornament; held outside hair as hairband"}
 {"list": "9784331520864", "row": "髪を束ねる", "page": 105, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "action or generic wording for tied hair, no style of its own"}
 {"list": "9784331520864", "row": "コーンロウ", "page": 106, "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
 {"list": "9784331520864", "row": "編み込み", "page": 106, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
+{"list": "9784331520864", "row": "ロング", "page": 106, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784331520864", "row": "ハーフコーンロウ", "page": 107, "outcome": "added", "key_or_id": "hair:half_cornrows", "reason": ""}
 {"list": "9784331520864", "row": "ジグザグ編み", "page": 107, "outcome": "added", "key_or_id": "hair:zigzag_cornrows", "reason": ""}
 {"list": "9784331520864", "row": "サイドコーン", "page": 107, "outcome": "added", "key_or_id": "hair:side_cornrows", "reason": ""}
@@ -410,10 +466,11 @@
 {"list": "9784331520864", "row": "あごひげ", "page": 108, "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
 {"list": "9784331520864", "row": "口ひげ", "page": 108, "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
 {"list": "9784331520864", "row": "カイゼルひげ", "page": 108, "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
-{"list": "9784331520864", "row": "口ひげ＋あごひげ", "page": 109, "outcome": "left-out", "key_or_id": "hair:moustache_and_chin_beard", "reason": "Plain compound of hair:moustache and hair:chin_beard."}
+{"list": "9784331520864", "row": "口ひげ＋あごひげ", "page": 109, "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
 {"list": "9784331520864", "row": "フルフェイス", "page": 109, "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
 {"list": "9784331520864", "row": "無精ひげ", "page": 109, "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
 {"list": "9784331520864", "row": "もみあげ", "page": 109, "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "9784331520864", "row": "ひげ剃り", "page": 109, "outcome": "left-out", "key_or_id": "hair:shaving_beard", "reason": "An action, shaving; no beard style."}
 {"list": "9784331520864", "row": "マンバン", "page": 110, "outcome": "added", "key_or_id": "hair:man_bun", "reason": ""}
 {"list": "9784331520864", "row": "お団子ヘア", "page": 110, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784331520864", "row": "ツーブロック＋マンバン", "page": 110, "outcome": "left-out", "key_or_id": "hair:two_block_man_bun", "reason": "plain compound of concepts that both stand: undercut + man bun"}
@@ -425,7 +482,8 @@
 {"list": "9784331520864", "row": "インテーク", "page": 112, "outcome": "held", "key_or_id": "ek-000316", "reason": ""}
 {"list": "9784331520864", "row": "Ｍ字", "page": 112, "outcome": "held", "key_or_id": "ek-000316", "reason": ""}
 {"list": "9784331520864", "row": "インテーク", "page": 113, "outcome": "held", "key_or_id": "ek-000316", "reason": ""}
-{"list": "9784331520864", "row": "編み込み", "page": 113, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
+{"list": "9784331520864", "row": "編み込み", "page": 113, "outcome": "held", "key_or_id": "ek-001166", "reason": ""}
+{"list": "9784331520864", "row": "男性バージョン", "page": 113, "outcome": "left-out", "key_or_id": "hair:male_version", "reason": "No name; hair intakes (ek-000316) worn by a man."}
 {"list": "9784331520864", "row": "ツンツンヘア", "page": 114, "outcome": "held", "key_or_id": "ek-000489", "reason": ""}
 {"list": "9784331520864", "row": "前髪を立てる", "page": 115, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
 {"list": "9784331520864", "row": "束ねる", "page": 115, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "action or generic wording for tied hair, no style of its own"}
@@ -433,6 +491,8 @@
 {"list": "9784331520864", "row": "寝ぐせ", "page": 115, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784331520864", "row": "アホ毛", "page": 116, "outcome": "held", "key_or_id": "ek-000059", "reason": ""}
 {"list": "9784331520864", "row": "アホ毛", "page": 117, "outcome": "held", "key_or_id": "ek-000059", "reason": ""}
+{"list": "9784331520864", "row": "大胆なアホ毛", "page": 117, "outcome": "held", "key_or_id": "ek-001692", "reason": ""}
+{"list": "9784331520864", "row": "本数を増やす", "page": 117, "outcome": "left-out", "key_or_id": "hair:more_ahoge_strands", "reason": "Description; two strands are covered by ahoge (ek-000059)."}
 {"list": "9784331520864", "row": "ちょんまげ", "page": 118, "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
 {"list": "9784331520864", "row": "本多髷", "page": 118, "outcome": "added", "key_or_id": "hair:honda_mage", "reason": ""}
 {"list": "9784331520864", "row": "茶筅髷", "page": 119, "outcome": "added", "key_or_id": "hair:chasen_mage", "reason": ""}
@@ -443,6 +503,7 @@
 {"list": "9784331520864", "row": "下げみずら その１", "page": 121, "outcome": "added", "key_or_id": "hair:sage_mizura", "reason": ""}
 {"list": "9784331520864", "row": "下げみずら その２", "page": 121, "outcome": "added", "key_or_id": "hair:sage_mizura", "reason": ""}
 {"list": "9784331520864", "row": "髷", "page": 121, "outcome": "added", "key_or_id": "hair:mage", "reason": ""}
+{"list": "9784331520864", "row": "当時の女性のスタイル", "page": 121, "outcome": "added", "key_or_id": "hair:kofun_shimada", "reason": ""}
 {"list": "9784331520864", "row": "日本髪", "page": 122, "outcome": "added", "key_or_id": "hair:nihongami", "reason": ""}
 {"list": "9784331520864", "row": "割れしのぶ", "page": 122, "outcome": "added", "key_or_id": "hair:wareshinobu", "reason": ""}
 {"list": "9784331520864", "row": "おふく", "page": 123, "outcome": "added", "key_or_id": "hair:ofuku", "reason": ""}
@@ -450,18 +511,21 @@
 {"list": "9784331520864", "row": "簪", "page": 123, "outcome": "left-out", "key_or_id": "hair:kanzashi", "reason": "An ornament; held as kanzashi (ek-003123)"}
 {"list": "9784331520864", "row": "笄", "page": 123, "outcome": "left-out", "key_or_id": "hair:kogai", "reason": "An ornament, outside hair; the dataset has no entry for it"}
 {"list": "9784331520864", "row": "カツラ", "page": 124, "outcome": "held", "key_or_id": "ek-005138", "reason": ""}
-{"list": "9784331520864", "row": "カツラ その１", "page": 125, "outcome": "left-out", "key_or_id": "hair:ladys_european_wigs", "reason": "Numbered examples without a style name; both are hair:wig."}
-{"list": "9784331520864", "row": "カツラ その２", "page": 125, "outcome": "left-out", "key_or_id": "hair:ladys_european_wigs", "reason": "Numbered examples without a style name; both are hair:wig."}
+{"list": "9784331520864", "row": "中世西洋の女性", "page": 124, "outcome": "left-out", "key_or_id": "hair:medieval_western_woman", "reason": "Names a period and a sex, not a hairstyle."}
+{"list": "9784331520864", "row": "カツラ その１", "page": 125, "outcome": "left-out", "key_or_id": "hair:ladys_european_wigs", "reason": "Numbered examples without a style name; both are wig (ek-005138)."}
+{"list": "9784331520864", "row": "カツラ その２", "page": 125, "outcome": "left-out", "key_or_id": "hair:ladys_european_wigs", "reason": "Numbered examples without a style name; both are wig (ek-005138)."}
 {"list": "9784331520864", "row": "カツラ", "page": 125, "outcome": "held", "key_or_id": "ek-005138", "reason": ""}
 {"list": "9784331520864", "row": "シルバー", "page": 126, "outcome": "held", "key_or_id": "ek-000057", "reason": ""}
-{"list": "9784331520864", "row": "カツラ その１", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are hair:wig."}
-{"list": "9784331520864", "row": "カツラ その２", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are hair:wig."}
-{"list": "9784331520864", "row": "カツラ その３", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are hair:wig."}
+{"list": "9784331520864", "row": "中世西洋の男性", "page": 126, "outcome": "left-out", "key_or_id": "hair:medieval_western_man", "reason": "Names a period and a sex, not a hairstyle."}
+{"list": "9784331520864", "row": "カツラ その１", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are wig (ek-005138)."}
+{"list": "9784331520864", "row": "カツラ その２", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are wig (ek-005138)."}
+{"list": "9784331520864", "row": "カツラ その３", "page": 127, "outcome": "left-out", "key_or_id": "hair:mens_european_wigs", "reason": "Numbered examples without a style name; all are wig (ek-005138)."}
 {"list": "9784815607166", "row": "前髪", "page": 10, "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
 {"list": "9784815607166", "row": "横髪", "page": 10, "outcome": "held", "key_or_id": "ek-000065", "reason": ""}
 {"list": "9784815607166", "row": "もみあげ", "page": 10, "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
 {"list": "9784815607166", "row": "後ろ髪", "page": 10, "outcome": "left-out", "key_or_id": "hair:back_hair", "reason": "Head region with no look of its own"}
 {"list": "9784815607166", "row": "襟足", "page": 10, "outcome": "added", "key_or_id": "hair:nape_hair", "reason": ""}
+{"list": "9784815607166", "row": "頭頂部", "page": 10, "outcome": "left-out", "key_or_id": "hair:crown_of_head", "reason": "Head region with no look of its own"}
 {"list": "9784815607166", "row": "前髪", "page": 12, "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
 {"list": "9784815607166", "row": "真ん中分け", "page": 12, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784815607166", "row": "パッツン", "page": 12, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
@@ -473,12 +537,14 @@
 {"list": "9784815607166", "row": "綺麗なM字分け", "page": 13, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "パッツン＋M字分け", "page": 13, "outcome": "left-out", "key_or_id": "hair:double_parted_blunt_bangs", "reason": "Plain compound of two concepts that both stand: double-parted bangs (ek-001191) + blunt bangs (ek-000133)"}
 {"list": "9784815607166", "row": "パッツンライン", "page": 13, "outcome": "left-out", "key_or_id": "hair:blunt_line", "reason": "A part of blunt bangs (ek-000133), not a look of its own"}
+{"list": "9784815607166", "row": "2:8で分けている", "page": 13, "outcome": "added", "key_or_id": "hair:eight_two_part", "reason": ""}
 {"list": "9784815607166", "row": "前髪垂れ", "page": 14, "outcome": "added", "key_or_id": "hair:hanging_swept_bangs", "reason": ""}
 {"list": "9784815607166", "row": "耳かけ", "page": 14, "outcome": "held", "key_or_id": "ek-001096", "reason": ""}
 {"list": "9784815607166", "row": "ショート", "page": 14, "outcome": "left-out", "key_or_id": "hair:short_side_hair_and_fringe", "reason": "Length settings for the fringe and the side hair of a short style; the only printed word is ショート, no name of their own."}
-{"list": "9784815607166", "row": "前髪あげ（縛り）", "page": 14, "outcome": "left-out", "key_or_id": "hair:fringe_tied_up", "reason": "Phrase, no established name in the sources; exposed forehead (hair:exposed_forehead) and bangs pinned back (ek-003048) cover it."}
+{"list": "9784815607166", "row": "前髪あげ（縛り）", "page": 14, "outcome": "held", "key_or_id": "ek-003048", "reason": ""}
 {"list": "9784815607166", "row": "前髪あげ分け", "page": 14, "outcome": "held", "key_or_id": "ek-002154", "reason": ""}
 {"list": "9784815607166", "row": "ショートヘア", "page": 14, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "9784815607166", "row": "7:3で分けている", "page": 14, "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
 {"list": "9784815607166", "row": "中央が短い前髪", "page": 15, "outcome": "held", "key_or_id": "ek-003571", "reason": ""}
 {"list": "9784815607166", "row": "内巻き", "page": 15, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
 {"list": "9784815607166", "row": "癖っ毛", "page": 15, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
@@ -488,6 +554,7 @@
 {"list": "9784815607166", "row": "ショート", "page": 16, "outcome": "left-out", "key_or_id": "hair:short_side_hair_and_fringe", "reason": "Length settings for the fringe and the side hair of a short style; the only printed word is ショート, no name of their own."}
 {"list": "9784815607166", "row": "片側セミロング", "page": 16, "outcome": "held", "key_or_id": "ek-005347", "reason": ""}
 {"list": "9784815607166", "row": "アシンメトリー", "page": 16, "outcome": "held", "key_or_id": "ek-005347", "reason": ""}
+{"list": "9784815607166", "row": "ショートとセミロングの間", "page": 16, "outcome": "left-out", "key_or_id": "hair:sidelocks_between_lengths", "reason": "Length setting for sidelocks (ek-000065) between two others; no name"}
 {"list": "9784815607166", "row": "細いセミロング", "page": 17, "outcome": "left-out", "key_or_id": "hair:thin_sidelocks", "reason": "Adjective plus sidelocks (ek-000065); no name."}
 {"list": "9784815607166", "row": "後ろ髪とつなげる", "page": 17, "outcome": "held", "key_or_id": "ek-005912", "reason": ""}
 {"list": "9784815607166", "row": "超ロング", "page": 17, "outcome": "held", "key_or_id": "ek-005540", "reason": ""}
@@ -519,8 +586,8 @@
 {"list": "9784815607166", "row": "後ろ髪束ね＋髪留め", "page": 20, "outcome": "left-out", "key_or_id": "hair:gathered_back_with_clip", "reason": "plain compound of concepts that both stand: hair bun + hair clip, an ornament"}
 {"list": "9784815607166", "row": "パッツン＋M字分け（別パターン）", "page": 21, "outcome": "left-out", "key_or_id": "hair:double_parted_blunt_bangs", "reason": "Plain compound of two concepts that both stand: double-parted bangs (ek-001191) + blunt bangs (ek-000133)"}
 {"list": "9784815607166", "row": "細い横髪", "page": 21, "outcome": "left-out", "key_or_id": "hair:thin_sidelocks", "reason": "Adjective plus sidelocks (ek-000065); no name."}
-{"list": "9784815607166", "row": "M字分け＋横髪M字", "page": 21, "outcome": "left-out", "key_or_id": "hair:m_part_fringe_and_sides", "reason": "Compound description: hair:double_parted_bangs with the side hair repeating the M."}
-{"list": "9784815607166", "row": "真ん中分け＋内巻き", "page": 21, "outcome": "left-out", "key_or_id": "hair:centre_part_inward", "reason": "Plain compound of hair:parted_bangs and hair:inward_ends."}
+{"list": "9784815607166", "row": "M字分け＋横髪M字", "page": 21, "outcome": "left-out", "key_or_id": "hair:m_part_fringe_and_sides", "reason": "Compound description: double-parted bangs (ek-001191) with the side hair repeating the M."}
+{"list": "9784815607166", "row": "真ん中分け＋内巻き", "page": 21, "outcome": "left-out", "key_or_id": "hair:centre_part_inward", "reason": "Plain compound of parted bangs (ek-000202) and hair:inward_ends."}
 {"list": "9784815607166", "row": "癖っ気", "page": 21, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
 {"list": "9784815607166", "row": "動物耳髪", "page": 21, "outcome": "held", "key_or_id": "ek-004088", "reason": ""}
 {"list": "9784815607166", "row": "ハーフツインテール風", "page": 21, "outcome": "left-out", "key_or_id": "hair:half_twintails_like", "reason": "no name: \"in the manner of\" two side up"}
@@ -532,13 +599,14 @@
 {"list": "9784815607166", "row": "ショート", "page": 22, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784815607166", "row": "外ハネ", "page": 22, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
 {"list": "9784815607166", "row": "耳にかける", "page": 22, "outcome": "held", "key_or_id": "ek-001096", "reason": ""}
+{"list": "9784815607166", "row": "うなじの生え際", "page": 22, "outcome": "left-out", "key_or_id": "hair:hairline", "reason": "Head region with no look of its own"}
 {"list": "9784815607166", "row": "ショートボブ", "page": 23, "outcome": "added", "key_or_id": "hair:short_bob", "reason": ""}
 {"list": "9784815607166", "row": "ボブカット", "page": 23, "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
 {"list": "9784815607166", "row": "内巻き髪", "page": 23, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
 {"list": "9784815607166", "row": "パッツン", "page": 23, "outcome": "held", "key_or_id": "ek-001179", "reason": ""}
 {"list": "9784815607166", "row": "ボブ", "page": 23, "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
 {"list": "9784815607166", "row": "ロブ", "page": 24, "outcome": "added", "key_or_id": "hair:lob", "reason": ""}
-{"list": "9784815607166", "row": "ウェーブロブ", "page": 24, "outcome": "left-out", "key_or_id": "hair:wavy_lob", "reason": "Plain compound of the lob and hair:wavy_hair."}
+{"list": "9784815607166", "row": "ウェーブロブ", "page": 24, "outcome": "left-out", "key_or_id": "hair:wavy_lob", "reason": "Plain compound of the lob and wavy hair (ek-000345)."}
 {"list": "9784815607166", "row": "ストレートロブ", "page": 24, "outcome": "left-out", "key_or_id": "hair:bob_or_lob_plus_straight", "reason": "Plain compound: lob or bob + straight hair, all stand."}
 {"list": "9784815607166", "row": "ミディアム", "page": 24, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784815607166", "row": "ミディアム（外ハネ）", "page": 24, "outcome": "left-out", "key_or_id": "hair:medium_plus_flipped", "reason": "Plain compound: medium hair + flipped ends, both stand."}
@@ -564,6 +632,9 @@
 {"list": "9784815607166", "row": "ロング（ストレート）", "page": 28, "outcome": "left-out", "key_or_id": "hair:long_plus_straight", "reason": "Plain compound: long hair or very long hair + straight hair, both stand."}
 {"list": "9784815607166", "row": "ストレートヘア", "page": 28, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
 {"list": "9784815607166", "row": "ミディアムヘア", "page": 28, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
+{"list": "9784815607166", "row": "肩に当たる髪の毛", "page": 28, "outcome": "left-out", "key_or_id": "hair:hair_touching_shoulders", "reason": "Phrase for how medium or long hair bends on the shoulder; no name"}
+{"list": "9784815607166", "row": "後ろ髪を前に持ってくるスタイル", "page": 28, "outcome": "held", "key_or_id": "ek-000607", "reason": "Description; back hair brought over the shoulder to the front"}
+{"list": "9784815607166", "row": "後ろ髪を前に持ってこないスタイル", "page": 28, "outcome": "left-out", "key_or_id": "hair:hair_kept_behind_shoulders", "reason": "Phrase for the absence of hair over the shoulder (ek-000607)"}
 {"list": "9784815607166", "row": "ショート", "page": 29, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784815607166", "row": "ロング", "page": 29, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784815607166", "row": "段差分け", "page": 29, "outcome": "left-out", "key_or_id": "hair:step_division", "reason": "Drawing advice on layering the parts, no name of a hairstyle"}
@@ -572,7 +643,9 @@
 {"list": "9784815607166", "row": "つむじ", "page": 31, "outcome": "added", "key_or_id": "hair:hair_whorl", "reason": ""}
 {"list": "9784815607166", "row": "段差", "page": 31, "outcome": "left-out", "key_or_id": "hair:step_division", "reason": "Drawing advice on layering the parts, no name of a hairstyle"}
 {"list": "9784815607166", "row": "パッツン", "page": 31, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
+{"list": "9784815607166", "row": "前髪が横髪よりも上にある表現", "page": 31, "outcome": "left-out", "key_or_id": "hair:fringe_over_side_hair", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "つむじ", "page": 32, "outcome": "added", "key_or_id": "hair:hair_whorl", "reason": ""}
+{"list": "9784815607166", "row": "つむじを描かない表現", "page": 32, "outcome": "left-out", "key_or_id": "hair:whorl_not_drawn", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "つむじ", "page": 33, "outcome": "added", "key_or_id": "hair:hair_whorl", "reason": ""}
 {"list": "9784815607166", "row": "生え際", "page": 33, "outcome": "left-out", "key_or_id": "hair:hairline", "reason": "Head region with no look of its own; its visible forms (receding hairline, shaved corners) are separate concepts"}
 {"list": "9784815607166", "row": "生え際", "page": 34, "outcome": "left-out", "key_or_id": "hair:hairline", "reason": "Head region with no look of its own; its visible forms (receding hairline, shaved corners) are separate concepts"}
@@ -592,6 +665,9 @@
 {"list": "9784815607166", "row": "巻髪", "page": 38, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
 {"list": "9784815607166", "row": "内巻き髪", "page": 39, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
 {"list": "9784815607166", "row": "束感", "page": 39, "outcome": "added", "key_or_id": "hair:tabakan", "reason": ""}
+{"list": "9784815607166", "row": "スタンダードな毛束", "page": 40, "outcome": "left-out", "key_or_id": "hair:hair_lock", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "毛先が太いタイプの毛束", "page": 40, "outcome": "left-out", "key_or_id": "hair:hair_lock", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "根元が太いタイプの毛束", "page": 40, "outcome": "left-out", "key_or_id": "hair:hair_lock", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "前髪", "page": 41, "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
 {"list": "9784815607166", "row": "横髪", "page": 41, "outcome": "held", "key_or_id": "ek-000065", "reason": ""}
 {"list": "9784815607166", "row": "ウェーブ", "page": 41, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
@@ -599,16 +675,19 @@
 {"list": "9784815607166", "row": "分け目", "page": 42, "outcome": "held", "key_or_id": "ek-002980", "reason": ""}
 {"list": "9784815607166", "row": "生え際", "page": 42, "outcome": "left-out", "key_or_id": "hair:hairline", "reason": "Head region with no look of its own; its visible forms (receding hairline, shaved corners) are separate concepts"}
 {"list": "9784815607166", "row": "パッツン", "page": 42, "outcome": "held", "key_or_id": "ek-001179", "reason": ""}
+{"list": "9784815607166", "row": "細い髪の毛が垂れている分け目", "page": 42, "outcome": "left-out", "key_or_id": "hair:thin_hair_over_parting", "reason": "Phrase for a drawing variant of a parting (ek-002980); no name"}
 {"list": "9784815607166", "row": "クロスする髪", "page": 43, "outcome": "left-out", "key_or_id": "hair:crossing_strands", "reason": "Drawing method for overlapping bunches; crossed bangs stand for the fringe."}
 {"list": "9784815607166", "row": "パッツンの前髪", "page": 44, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
 {"list": "9784815607166", "row": "前髪の中央をクロス", "page": 44, "outcome": "held", "key_or_id": "ek-000582", "reason": ""}
 {"list": "9784815607166", "row": "M字", "page": 44, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
+{"list": "9784815607166", "row": "パッツンラインに段差をつける", "page": 44, "outcome": "left-out", "key_or_id": "hair:stepped_blunt_line", "reason": "Phrase for a drawing variant of blunt bangs (ek-000133); no name"}
 {"list": "9784815607166", "row": "M字分けの前髪", "page": 45, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "前髪をクロス", "page": 45, "outcome": "held", "key_or_id": "ek-000582", "reason": ""}
 {"list": "9784815607166", "row": "クロスさせてハネさせる", "page": 45, "outcome": "left-out", "key_or_id": "hair:crossed_flicked_bangs", "reason": "Plain compound of crossed bangs (ek-000582) + flipped ends (ek-001185)"}
 {"list": "9784815607166", "row": "ハネ", "page": 45, "outcome": "added", "key_or_id": "hair:haneke", "reason": ""}
 {"list": "9784815607166", "row": "分け目", "page": 45, "outcome": "held", "key_or_id": "ek-002980", "reason": ""}
 {"list": "9784815607166", "row": "クロスさせて大きくハネさせる", "page": 45, "outcome": "left-out", "key_or_id": "hair:crossed_flicked_bangs", "reason": "Plain compound of crossed bangs (ek-000582) + flipped ends (ek-001185)"}
+{"list": "9784815607166", "row": "髪の毛の厚み", "page": 47, "outcome": "left-out", "key_or_id": "hair:hair_thickness", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "ハネっ毛", "page": 50, "outcome": "added", "key_or_id": "hair:haneke", "reason": ""}
 {"list": "9784815607166", "row": "外ハネ", "page": 50, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
 {"list": "9784815607166", "row": "回り込んでくる髪の毛", "page": 50, "outcome": "left-out", "key_or_id": "hair:hair_curving_round", "reason": "Drawing advice"}
@@ -622,9 +701,10 @@
 {"list": "9784815607166", "row": "癖っ毛", "page": 53, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
 {"list": "9784815607166", "row": "寝起きの髪", "page": 53, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784815607166", "row": "生え際", "page": 53, "outcome": "left-out", "key_or_id": "hair:hairline", "reason": "Head region with no look of its own; its visible forms (receding hairline, shaved corners) are separate concepts"}
+{"list": "9784815607166", "row": "耳や肩に合わせた髪の毛の垂れさせ方", "page": 53, "outcome": "left-out", "key_or_id": "hair:hair_falling_on_ears_shoulders", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "ドリルヘア", "page": 54, "outcome": "held", "key_or_id": "ek-002983", "reason": ""}
-{"list": "9784815607166", "row": "太いドリルヘア", "page": 54, "outcome": "held", "key_or_id": "ek-000399", "reason": ""}
-{"list": "9784815607166", "row": "細いドリルヘア", "page": 54, "outcome": "held", "key_or_id": "ek-000399", "reason": ""}
+{"list": "9784815607166", "row": "太いドリルヘア", "page": 54, "outcome": "held", "key_or_id": "ek-002983", "reason": ""}
+{"list": "9784815607166", "row": "細いドリルヘア", "page": 54, "outcome": "held", "key_or_id": "ek-002983", "reason": ""}
 {"list": "9784815607166", "row": "後ろに向かってハネさせる", "page": 55, "outcome": "held", "key_or_id": "ek-000714", "reason": ""}
 {"list": "9784815607166", "row": "内巻きにする", "page": 55, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
 {"list": "9784815607166", "row": "癖っ毛", "page": 55, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
@@ -633,9 +713,11 @@
 {"list": "9784815607166", "row": "M字", "page": 56, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "ツインテール", "page": 56, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "ポニーテール", "page": 56, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "9784815607166", "row": "直線的な髪", "page": 56, "outcome": "left-out", "key_or_id": "hair:straight_line_hair", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "パッツン＋超ロング＋ストレート", "page": 61, "outcome": "left-out", "key_or_id": "hair:blunt_plus_very_long_plus_straight", "reason": "Plain compound: blunt bangs + very long hair + straight hair, all stand."}
 {"list": "9784815607166", "row": "M字分け＋超ロング＋ツインテール", "page": 61, "outcome": "left-out", "key_or_id": "hair:m_part_extra_long_twintails", "reason": "plain compound of concepts that both stand: M-shaped fringe parting + very long hair + twintails"}
 {"list": "9784815607166", "row": "ウェーブ", "page": 61, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "9784815607166", "row": "内巻き超ロング", "page": 78, "outcome": "left-out", "key_or_id": "hair:very_long_inward_ends", "reason": "Plain compound of very long hair (ek-000036) and inward-curled ends"}
 {"list": "9784815607166", "row": "ツインテール", "page": 79, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "ポニーテール", "page": 79, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784815607166", "row": "獣耳", "page": 79, "outcome": "left-out", "key_or_id": "hair:animal_ears", "reason": "A body feature, not hair; held as animal ears (ek-000027)"}
@@ -658,6 +740,7 @@
 {"list": "9784815607166", "row": "M字分け", "page": 85, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "七三分け", "page": 85, "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
 {"list": "9784815607166", "row": "ツインテール", "page": 86, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784815607166", "row": "結って縛った髪", "page": 86, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "Generic wording for tied hair, no style of its own"}
 {"list": "9784815607166", "row": "束感", "page": 87, "outcome": "added", "key_or_id": "hair:tabakan", "reason": ""}
 {"list": "9784815607166", "row": "編み込み", "page": 88, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
 {"list": "9784815607166", "row": "表三つ編み", "page": 88, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
@@ -670,12 +753,31 @@
 {"list": "9784815607166", "row": "表三つ編み アレンジ", "page": 89, "outcome": "left-out", "key_or_id": "hair:uneven_three_strand_braids", "reason": "drawing variants of the plain and round braid with strands of unequal thickness; labelled only \"arrangement\""}
 {"list": "9784815607166", "row": "三つ編み 丸型 アレンジ", "page": 89, "outcome": "left-out", "key_or_id": "hair:uneven_three_strand_braids", "reason": "drawing variants of the plain and round braid with strands of unequal thickness; labelled only \"arrangement\""}
 {"list": "9784815607166", "row": "表三つ編み くずし", "page": 89, "outcome": "left-out", "key_or_id": "hair:loosened_braid", "reason": "Heading is braid (ek-000062) plus \"loosened\"; no name of its own."}
-{"list": "9784815607166", "row": "編み込み", "page": 89, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
+{"list": "9784815607166", "row": "編み込み", "page": 89, "outcome": "held", "key_or_id": "ek-001166", "reason": ""}
 {"list": "9784815607166", "row": "獣耳ヘア", "page": 89, "outcome": "held", "key_or_id": "ek-004088", "reason": ""}
+{"list": "9784815607166", "row": "三つ編み応用1", "page": 89, "outcome": "left-out", "key_or_id": "hair:applied_braid_one", "reason": "Numbered label, not a name; shows a braid laid over the head like a hairband (see crown braid, ek-001166) with twintails"}
+{"list": "9784815607166", "row": "三つ編み応用2", "page": 89, "outcome": "left-out", "key_or_id": "hair:applied_braid_two", "reason": "Numbered label, not a name; hair ears (ek-004088) with a braid (ek-000062) hanging below"}
+{"list": "9784815607166", "row": "耳を見せる表現", "page": 90, "outcome": "left-out", "key_or_id": "hair:thin_sidelocks", "reason": "Phrase; thin sidelocks (ek-000065) that leave the ears bare, no name"}
 {"list": "9784815607166", "row": "ツインテール", "page": 91, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "耳にかける", "page": 91, "outcome": "held", "key_or_id": "ek-001096", "reason": ""}
 {"list": "9784815607166", "row": "三つ編み", "page": 91, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "9784815607166", "row": "耳が見えていない場合", "page": 91, "outcome": "left-out", "key_or_id": "hair:ears_covered_by_hair", "reason": "Phrase; wide sidelocks (ek-000065) that hide the ear, no name"}
+{"list": "9784815607166", "row": "耳が見えている場合", "page": 91, "outcome": "left-out", "key_or_id": "hair:side_hair_drawn_back", "reason": "Phrase; side hair led back to the tied hair, close to sidelocks tied back (ek-005912)"}
+{"list": "9784815607166", "row": "生え際を少なく見せる場合", "page": 91, "outcome": "left-out", "key_or_id": "hair:side_hair_drawn_back", "reason": "Phrase for a drawing variant; no name"}
+{"list": "9784815607166", "row": "三つ編みで耳を目立たなくする", "page": 91, "outcome": "left-out", "key_or_id": "hair:side_braid_led_back", "reason": "Phrase; a side braid (ek-000621) led back beside the ear, no name"}
 {"list": "9784815607166", "row": "前分け", "page": 92, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
+{"list": "9784815607166", "row": "エルフ耳の髪の毛", "page": 92, "outcome": "left-out", "key_or_id": "hair:hair_with_pointed_ears", "reason": "Drawing advice about a body feature; no hair name"}
+{"list": "9784815607166", "row": "獣耳の髪の毛", "page": 93, "outcome": "left-out", "key_or_id": "hair:hair_with_animal_ears", "reason": "Drawing advice about a body feature, animal ears (ek-000027); no hair name"}
+{"list": "9784815607166", "row": "角と髪の毛", "page": 94, "outcome": "left-out", "key_or_id": "hair:hair_with_horns", "reason": "Heading about where horns stand; no hair name"}
+{"list": "9784815607166", "row": "前髪の中央にある角", "page": 94, "outcome": "left-out", "key_or_id": "hair:hair_with_horns", "reason": "Position of a horn, a body feature; no hair name"}
+{"list": "9784815607166", "row": "前髪の左右にある角", "page": 94, "outcome": "left-out", "key_or_id": "hair:hair_with_horns", "reason": "Position of a horn, a body feature; no hair name"}
+{"list": "9784815607166", "row": "前髪以外にある角", "page": 94, "outcome": "left-out", "key_or_id": "hair:hair_with_horns", "reason": "Position of a horn, a body feature; no hair name"}
+{"list": "9784815607166", "row": "角にかかる髪", "page": 95, "outcome": "held", "key_or_id": "ek-005479", "reason": "Description, not a set name; hair hung over a horn"}
+{"list": "9784815607166", "row": "横髪を角に巻きつける", "page": 95, "outcome": "held", "key_or_id": "ek-005479", "reason": "Description, not a set name; the sidelocks lead over a horn and hang from it"}
+{"list": "9784815607166", "row": "前髪の束を巻き込む", "page": 96, "outcome": "left-out", "key_or_id": "hair:fringe_bundle_in_hairpin", "reason": "Phrase for a way to set a hairpin; the fringe still covers the forehead, so it is not bangs pinned back (ek-003048)"}
+{"list": "9784815607166", "row": "横髪につける", "page": 96, "outcome": "left-out", "key_or_id": "hair:hairpin_on_sidelocks", "reason": "Phrase for where a hairpin, an ornament, sits"}
+{"list": "9784815607166", "row": "前髪と後ろ髪の一部を後ろに持っていく", "page": 96, "outcome": "left-out", "key_or_id": "hair:side_hair_pinned_back", "reason": "Phrase; one side pinned back so that the ear shows, no name; near bangs pinned back (ek-003048)"}
+{"list": "9784815607166", "row": "前髪の一部を後ろ髪に持っていく", "page": 96, "outcome": "left-out", "key_or_id": "hair:side_hair_pinned_back", "reason": "Phrase; part of the fringe pinned to the side, no name; near bangs pinned back (ek-003048)"}
 {"list": "9784815607166", "row": "ツインテール", "page": 97, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "ポニーテール", "page": 97, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784815607166", "row": "M字", "page": 98, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
@@ -687,6 +789,10 @@
 {"list": "9784815607166", "row": "ロングヘア", "page": 99, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784815607166", "row": "ウェーブ", "page": 99, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784815607166", "row": "ウィッグ", "page": 99, "outcome": "held", "key_or_id": "ek-005138", "reason": ""}
+{"list": "9784815607166", "row": "お団子ウィッグ", "page": 99, "outcome": "left-out", "key_or_id": "hair:wig_piece", "reason": "Hairpiece as an object; compound of hair bun (ek-000158) and hair extensions (ek-005334)"}
+{"list": "9784815607166", "row": "ポニーテールウィッグ", "page": 99, "outcome": "left-out", "key_or_id": "hair:wig_piece", "reason": "Hairpiece as an object; compound of ponytail (ek-000067) and hair extensions (ek-005334)"}
+{"list": "9784815607166", "row": "ハーフツインテール用ウィッグ", "page": 99, "outcome": "left-out", "key_or_id": "hair:wig_piece", "reason": "Hairpiece as an object; compound of two side up (ek-000220) and hair extensions (ek-005334)"}
+{"list": "9784815607166", "row": "襟足ウィッグ", "page": 99, "outcome": "left-out", "key_or_id": "hair:wig_piece", "reason": "Hairpiece as an object; hair extensions (ek-005334) set at the nape"}
 {"list": "9784815607166", "row": "しまい髪", "page": 100, "outcome": "held", "key_or_id": "ek-003550", "reason": ""}
 {"list": "9784815607166", "row": "ふっくらさせるしまい髪", "page": 100, "outcome": "held", "key_or_id": "ek-003550", "reason": ""}
 {"list": "9784815607166", "row": "前に持ってくるしまい髪", "page": 100, "outcome": "left-out", "key_or_id": "hair:scarf_hair_brought_forward", "reason": "Phrase for a variant of hair held in a scarf (enpera, ek-003550)."}
@@ -694,26 +800,54 @@
 {"list": "9784815607166", "row": "ウェーブ", "page": 101, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784815607166", "row": "超ロングヘア", "page": 101, "outcome": "held", "key_or_id": "ek-000036", "reason": ""}
 {"list": "9784815607166", "row": "ツインテール", "page": 101, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784815607166", "row": "後ろ髪を前に持ってくる", "page": 101, "outcome": "held", "key_or_id": "ek-000607", "reason": "Description; back hair brought to the front under a hood"}
+{"list": "9784815607166", "row": "猫耳パーカー", "page": 101, "outcome": "left-out", "key_or_id": "hair:hood_with_cat_ears", "reason": "Garment; the twintails drawn through its ears are hair through headwear (ek-004049)"}
+{"list": "9784815607166", "row": "フードが切り開かれている", "page": 101, "outcome": "left-out", "key_or_id": "hair:slit_hood", "reason": "Garment detail, no hair name"}
 {"list": "9784815607166", "row": "アホ毛", "page": 102, "outcome": "held", "key_or_id": "ek-000059", "reason": ""}
 {"list": "9784815607166", "row": "雷みたいな形のアホ毛", "page": 102, "outcome": "left-out", "key_or_id": "hair:lightning_ahoge", "reason": "Phrase for one drawn shape of ahoge (ek-000059); no name."}
 {"list": "9784815607166", "row": "ハート形のアホ毛", "page": 102, "outcome": "held", "key_or_id": "ek-002067", "reason": ""}
 {"list": "9784815607166", "row": "柔らかい髪", "page": 104, "outcome": "added", "key_or_id": "hair:soft_hair", "reason": ""}
 {"list": "9784815607166", "row": "縮れ毛", "page": 104, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784815607166", "row": "落ちている髪の毛", "page": 104, "outcome": "left-out", "key_or_id": "hair:hanging_hair_softness", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "硬い髪", "page": 105, "outcome": "added", "key_or_id": "hair:stiff_hair", "reason": ""}
 {"list": "9784815607166", "row": "ウェーブ", "page": 105, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784815607166", "row": "癖っ毛", "page": 105, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784815607166", "row": "太い毛束", "page": 105, "outcome": "left-out", "key_or_id": "hair:hair_lock", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "細い毛束", "page": 105, "outcome": "left-out", "key_or_id": "hair:hair_lock", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "逆立てる", "page": 107, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
-{"list": "9784815607166", "row": "かきあげる", "page": 108, "outcome": "left-out", "key_or_id": "hair:raking_hair_up", "reason": "A gesture, not a hairstyle; see hair flip (ek-005761)"}
+{"list": "9784815607166", "row": "風になびく髪の毛", "page": 107, "outcome": "held", "key_or_id": "ek-000287", "reason": "Description; hair blown by wind"}
+{"list": "9784815607166", "row": "柔らかな風にあおられたとき", "page": 107, "outcome": "left-out", "key_or_id": "hair:hair_in_soft_wind", "reason": "Phrase for a degree of floating hair (ek-000287)"}
+{"list": "9784815607166", "row": "強い突風にさらされたとき", "page": 107, "outcome": "left-out", "key_or_id": "hair:hair_in_strong_wind", "reason": "Phrase for a degree of floating hair (ek-000287)"}
+{"list": "9784815607166", "row": "かきあげる", "page": 108, "outcome": "held", "key_or_id": "ek-005761", "reason": ""}
+{"list": "9784815607166", "row": "両手でかきあげる", "page": 108, "outcome": "held", "key_or_id": "ek-005761", "reason": "Description; the same gesture with both hands"}
+{"list": "9784815607166", "row": "指に絡む髪の毛", "page": 109, "outcome": "held", "key_or_id": "ek-000854", "reason": "Description; fingers running through the own hair"}
+{"list": "9784815607166", "row": "隠れている髪の毛", "page": 109, "outcome": "left-out", "key_or_id": "hair:hair_hidden_by_hand", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "髪の毛のばらけ方", "page": 109, "outcome": "left-out", "key_or_id": "hair:hair_split_by_fingers", "reason": "Drawing advice, no look with a name of its own"}
 {"list": "9784815607166", "row": "ツインテール", "page": 110, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "ロングヘア", "page": 110, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
+{"list": "9784815607166", "row": "体に垂れる髪の毛", "page": 110, "outcome": "left-out", "key_or_id": "hair:hair_draped_on_body", "reason": "Phrase for hair that follows the body; no name"}
+{"list": "9784815607166", "row": "座った際に体に垂れる髪の毛", "page": 111, "outcome": "left-out", "key_or_id": "hair:hair_draped_on_body", "reason": "Phrase for hair that follows the body; no name"}
 {"list": "9784815607166", "row": "前分け", "page": 112, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784815607166", "row": "M字分け", "page": 112, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "片目隠し", "page": 112, "outcome": "held", "key_or_id": "ek-000157", "reason": ""}
 {"list": "9784815607166", "row": "上半分程隠し", "page": 112, "outcome": "left-out", "key_or_id": "hair:bangs_hiding_upper_eyes", "reason": "Phrase for a drawing device; hair over eyes (ek-001247) and long bangs (ek-000966) cover it."}
 {"list": "9784815607166", "row": "前髪がとても長いパターン", "page": 112, "outcome": "held", "key_or_id": "ek-001247", "reason": ""}
+{"list": "9784815607166", "row": "目にかかる髪の毛", "page": 112, "outcome": "left-out", "key_or_id": "hair:hair_reaching_eyes", "reason": "Section heading over several looks that each have a row: hair over one eye (ek-000157), hair over eyes (ek-001247)"}
 {"list": "9784815607166", "row": "髪を一束だけ目にかける", "page": 113, "outcome": "left-out", "key_or_id": "hair:single_lock_over_eye", "reason": "Phrase, no established name; hair between eyes (ek-000030) and hair over one eye (ek-000157) cover it."}
 {"list": "9784815607166", "row": "M字分け", "page": 113, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784815607166", "row": "長い髪の毛の一束だけをかける", "page": 113, "outcome": "left-out", "key_or_id": "hair:single_lock_over_eye", "reason": "Phrase, no established name; hair between eyes (ek-000030) and hair over one eye (ek-000157) cover it."}
+{"list": "9784815607166", "row": "M字分けの左右の髪を少し分けてかける", "page": 113, "outcome": "left-out", "key_or_id": "hair:m_part_locks_over_eye", "reason": "Phrase for a drawing variant of double-parted bangs (ek-001191)"}
+{"list": "9784815607166", "row": "目にかかる髪の毛を切る", "page": 113, "outcome": "left-out", "key_or_id": "hair:cut_hair_over_eye", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "床に垂れる髪の毛", "page": 114, "outcome": "held", "key_or_id": "ek-001224", "reason": "Description; long hair lying spread on the floor or seat"}
+{"list": "9784815607166", "row": "散る髪の表現", "page": 114, "outcome": "held", "key_or_id": "ek-001224", "reason": "Description; here the ends fan out on the floor, unlike the loose strands of p. 51"}
+{"list": "9784815607166", "row": "水に濡れた髪の毛", "page": 115, "outcome": "held", "key_or_id": "ek-001520", "reason": "Description of wet hair"}
+{"list": "9784815607166", "row": "▽になるパターン", "page": 115, "outcome": "left-out", "key_or_id": "hair:wet_hair_pointed_ends", "reason": "Phrase for a way of drawing wet hair (ek-001520)"}
+{"list": "9784815607166", "row": "特殊なパターン", "page": 115, "outcome": "left-out", "key_or_id": "hair:wet_hair_pointed_ends", "reason": "Phrase for a way of drawing wet hair (ek-001520)"}
+{"list": "9784815607166", "row": "口にくわえた髪の毛", "page": 116, "outcome": "held", "key_or_id": "ek-004529", "reason": "Description; own hair held in the mouth"}
+{"list": "9784815607166", "row": "横髪をくわえる", "page": 116, "outcome": "held", "key_or_id": "ek-004529", "reason": "Description; the lock is a sidelock"}
+{"list": "9784815607166", "row": "後ろ髪をくわえる", "page": 116, "outcome": "held", "key_or_id": "ek-004529", "reason": "Description; the lock comes from the back hair"}
+{"list": "9784815607166", "row": "髪の毛をはらう", "page": 117, "outcome": "held", "key_or_id": "ek-005761", "reason": "Description of the gesture; hair swept aside with a hand"}
+{"list": "9784815607166", "row": "後ろ髪をはらう", "page": 117, "outcome": "held", "key_or_id": "ek-005761", "reason": "Description of the gesture; back hair swept out with both hands"}
 {"list": "9784815607166", "row": "ツインテール", "page": 118, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784815607166", "row": "巻き髪", "page": 119, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
 {"list": "9784815607166", "row": "ロングヘア", "page": 119, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
@@ -728,16 +862,35 @@
 {"list": "9784815607166", "row": "ボサボサ", "page": 120, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784815607166", "row": "ほっぺたにくる髪の毛", "page": 121, "outcome": "left-out", "key_or_id": "hair:cheek_curls", "reason": "Phrase for sidelocks (ek-000065) that curve on to the cheek; no name in a source."}
 {"list": "9784815607166", "row": "ボサボサ", "page": 121, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
+{"list": "9784815607166", "row": "髪の毛を引っかける", "page": 122, "outcome": "left-out", "key_or_id": "hair:hair_hung_on_object", "reason": "Phrase; hair hung over a halo or a wing, no name and no entry; only the horn has one (ek-005479)"}
+{"list": "9784815607166", "row": "天使の輪", "page": 122, "outcome": "left-out", "key_or_id": "hair:hair_hung_on_halo", "reason": "Object, a halo (ek-000146), over which the hair hangs; no hair name"}
+{"list": "9784815607166", "row": "羽", "page": 122, "outcome": "left-out", "key_or_id": "hair:hair_hung_on_wing", "reason": "Body feature, a wing, over which the hair hangs; no hair name"}
+{"list": "9784815607166", "row": "水面に張りつく髪の毛", "page": 123, "outcome": "held", "key_or_id": "ek-000287", "reason": "Description; hair floating in water, spread below the surface"}
+{"list": "9784815607166", "row": "髪の毛に属性を付与する", "page": 124, "outcome": "left-out", "key_or_id": "hair:hair_with_element", "reason": "Section heading for hair turned to fire, water, plants and so on; no single look"}
+{"list": "9784815607166", "row": "髪の毛の先に属性を付与", "page": 124, "outcome": "held", "key_or_id": "ek-003788", "reason": "Description; the look shown is hair with burning ends"}
+{"list": "9784815607166", "row": "髪の毛の大半に属性を付与", "page": 124, "outcome": "held", "key_or_id": "ek-003788", "reason": "Description; the look shown is hair mostly turned to flame"}
 {"list": "9784815607166", "row": "メッシュ", "page": 125, "outcome": "held", "key_or_id": "ek-000156", "reason": ""}
-{"list": "9784815607166", "row": "差し色", "page": 125, "outcome": "left-out", "key_or_id": "hair:accent_colour", "reason": "General colour word, not a hair term; in hair it shows as hair:streaked_hair."}
+{"list": "9784815607166", "row": "差し色", "page": 125, "outcome": "left-out", "key_or_id": "hair:accent_colour", "reason": "General colour word, not a hair term; in hair it shows as streaked hair (ek-000156)."}
 {"list": "9784815607166", "row": "獣耳", "page": 125, "outcome": "held", "key_or_id": "ek-004088", "reason": ""}
 {"list": "9784815607166", "row": "ツインテール", "page": 125, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784815607166", "row": "髪の毛で羽を表現する", "page": 125, "outcome": "left-out", "key_or_id": "hair:hair_as_wings", "reason": "Phrase; hair shaped as wings, no name; feather hair (ek-002958) is plumage in place of hair"}
+{"list": "9784815607166", "row": "髪の毛で獣耳を表現する", "page": 125, "outcome": "held", "key_or_id": "ek-004088", "reason": "Description; hair shaped as animal ears"}
+{"list": "9784815607166", "row": "髪の毛を変形する", "page": 126, "outcome": "held", "key_or_id": "ek-004099", "reason": "Description; living hair, here in the shape of two cobras"}
+{"list": "9784815607166", "row": "髪の毛を装備する", "page": 127, "outcome": "held", "key_or_id": "ek-004099", "reason": "Description; hair under control wound round the legs"}
 {"list": "9784815607166", "row": "ハネ", "page": 128, "outcome": "added", "key_or_id": "hair:haneke", "reason": ""}
 {"list": "9784815607166", "row": "アシンメトリー", "page": 128, "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
+{"list": "9784815607166", "row": "特殊な髪の毛のアレンジ", "page": 128, "outcome": "left-out", "key_or_id": "hair:special_arrangements", "reason": "Heading for unnamed one-off drawings"}
+{"list": "9784815607166", "row": "腰に当たってハネる髪", "page": 134, "outcome": "left-out", "key_or_id": "hair:hair_bent_at_waist", "reason": "Drawing advice, no look with a name of its own"}
+{"list": "9784815607166", "row": "床に広がる髪の毛", "page": 136, "outcome": "held", "key_or_id": "ek-001224", "reason": "Description; hair spread on the floor"}
+{"list": "9784815607166", "row": "散る髪", "page": 143, "outcome": "held", "key_or_id": "ek-002799", "reason": "Same use as on p. 51"}
+{"list": "9784815607166", "row": "目にかかる細い髪", "page": 148, "outcome": "left-out", "key_or_id": "hair:single_lock_over_eye", "reason": "Phrase; hair between eyes (ek-000030) and hair over one eye (ek-000157) cover it"}
+{"list": "9784815607166", "row": "手にかかる髪の毛", "page": 148, "outcome": "left-out", "key_or_id": "hair:hair_over_hand", "reason": "Phrase for one drawing; no name"}
+{"list": "9784815607166", "row": "輪に髪を引っかける", "page": 148, "outcome": "left-out", "key_or_id": "hair:hair_hung_on_halo", "reason": "Phrase; hair hung over a halo, no name and no entry"}
+{"list": "9784815607166", "row": "天使の輪にかかっている髪の毛", "page": 149, "outcome": "left-out", "key_or_id": "hair:hair_hung_on_halo", "reason": "Phrase; hair hung over a halo, no name and no entry"}
 {"list": "9784839959654", "row": "三つ編みハーフアップのロングウェーブヘア", "page": 6, "outcome": "left-out", "key_or_id": "hair:half_up_braid_long_wave", "reason": "plain compound of concepts that both stand: half up braid + long hair + wavy hair"}
 {"list": "9784839959654", "row": "ハーフアップ", "page": 6, "outcome": "held", "key_or_id": "ek-000775", "reason": ""}
 {"list": "9784839959654", "row": "三つ編み", "page": 6, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
-{"list": "9784839959654", "row": "ロングウェーブヘア", "page": 6, "outcome": "left-out", "key_or_id": "hair:long_wavy_hair", "reason": "Plain compound of long hair (ek-000003) and hair:wavy_hair."}
+{"list": "9784839959654", "row": "ロングウェーブヘア", "page": 6, "outcome": "left-out", "key_or_id": "hair:long_wavy_hair", "reason": "Plain compound of long hair (ek-000003) and wavy hair (ek-000345)."}
 {"list": "9784839959654", "row": "ウェーブヘア", "page": 6, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784839959654", "row": "毛先を外に跳ねる", "page": 6, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
 {"list": "9784839959654", "row": "炎のようにゆらめいたツインテール", "page": 6, "outcome": "left-out", "key_or_id": "hair:flame_twintails", "reason": "caption phrase, no name: twintails with flame-like ends"}
@@ -800,11 +953,15 @@
 {"list": "9784839959654", "row": "夜会巻き", "page": 25, "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
 {"list": "9784839959654", "row": "くるりんぱ", "page": 25, "outcome": "added", "key_or_id": "hair:kururinpa", "reason": ""}
 {"list": "9784839959654", "row": "後ろ髪", "page": 25, "outcome": "left-out", "key_or_id": "hair:back_hair", "reason": "Head region with no look of its own"}
+{"list": "9784839959654", "row": "前髪をヘアピンで留める", "page": 25, "outcome": "held", "key_or_id": "ek-003048", "reason": "Heading; the fringe is moved aside and fixed with a pin, as the entry says."}
+{"list": "9784839959654", "row": "ヘアバンドを巻く", "page": 25, "outcome": "left-out", "key_or_id": "hair:wrapped_headband", "reason": "Heading for putting on an ornament, no hairstyle name."}
+{"list": "9784839959654", "row": "ゴムをヘアクリップで隠す", "page": 25, "outcome": "left-out", "key_or_id": "hair:clip_over_hair_tie", "reason": "Heading for an ornament over the tie; the style itself is the kururinpa row of this page."}
 {"list": "9784839959654", "row": "結ぶ", "page": 26, "outcome": "left-out", "key_or_id": "hair:tying_in_general", "reason": "action or generic wording for tied hair, no style of its own"}
 {"list": "9784839959654", "row": "ポニーテール", "page": 26, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784839959654", "row": "ローポニー", "page": 26, "outcome": "held", "key_or_id": "ek-000623", "reason": ""}
 {"list": "9784839959654", "row": "サイド結び", "page": 26, "outcome": "held", "key_or_id": "ek-000215", "reason": ""}
 {"list": "9784839959654", "row": "くるりんぱ", "page": 26, "outcome": "added", "key_or_id": "hair:kururinpa", "reason": ""}
+{"list": "9784839959654", "row": "ゴールデンポイント", "page": 26, "outcome": "left-out", "key_or_id": "hair:golden_point", "reason": "A position on the head for tying, not a look."}
 {"list": "9784839959654", "row": "シュシュを使用したポニーテール", "page": 27, "outcome": "left-out", "key_or_id": "hair:scrunchie_ponytail", "reason": "caption phrase, no name: ponytail + scrunchie, an ornament"}
 {"list": "9784839959654", "row": "後ろ髪をゆるく結んだローポニー", "page": 27, "outcome": "left-out", "key_or_id": "hair:loose_low_ponytail", "reason": "caption phrase, no name: low ponytail tied loosely"}
 {"list": "9784839959654", "row": "ツインテール", "page": 27, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
@@ -841,7 +998,7 @@
 {"list": "9784839959654", "row": "斜めに流した前髪", "page": 32, "outcome": "held", "key_or_id": "ek-000301", "reason": ""}
 {"list": "9784839959654", "row": "短めの髪を下ろした前髪", "page": 32, "outcome": "left-out", "key_or_id": "hair:bangs_down_short_hair", "reason": "Plain compound of concepts that stand alone: bangs (new) + short hair (ek-000008)"}
 {"list": "9784839959654", "row": "前髪アップのショートヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:raised_bangs_short_hair", "reason": "Plain compound of concepts that stand alone: raised bangs (new) + short hair (ek-000008)"}
-{"list": "9784839959654", "row": "センターパートのミディアムヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:centre_part_medium", "reason": "Plain compound of hair:parted_bangs and medium hair (ek-000112)."}
+{"list": "9784839959654", "row": "センターパートのミディアムヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:centre_part_medium", "reason": "Plain compound of parted bangs (ek-000202) and medium hair (ek-000112)."}
 {"list": "9784839959654", "row": "前髪を立ち上げて斜めに流したミディアムヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:raised_swept_bangs_medium_hair", "reason": "Plain compound of concepts that stand alone: raised bangs (new) + swept bangs (ek-000301) + medium hair (ek-000112)"}
 {"list": "9784839959654", "row": "前髪を斜めに流したショートウルフ", "page": 33, "outcome": "left-out", "key_or_id": "hair:short_plus_wolf", "reason": "Plain compound: short hair + wolf cut (once also + swept bangs), all stand."}
 {"list": "9784839959654", "row": "ウルフヘア", "page": 33, "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
@@ -904,14 +1061,14 @@
 {"list": "9784839959654", "row": "女性のロングヘア", "page": 48, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784839959654", "row": "ワンレングス", "page": 48, "outcome": "added", "key_or_id": "hair:one_length", "reason": ""}
 {"list": "9784839959654", "row": "ストレートロングヘア", "page": 48, "outcome": "left-out", "key_or_id": "hair:long_plus_straight", "reason": "Plain compound: long hair or very long hair + straight hair, both stand."}
-{"list": "9784839959654", "row": "黒髪ストレートロング", "page": 48, "outcome": "left-out", "key_or_id": "hair:black_straight_long", "reason": "Plain compound of hair:black_hair, straight hair (ek-000525) and long hair (ek-000003)."}
+{"list": "9784839959654", "row": "黒髪ストレートロング", "page": 48, "outcome": "left-out", "key_or_id": "hair:black_straight_long", "reason": "Plain compound of black hair (ek-000016), straight hair (ek-000525) and long hair (ek-000003)."}
 {"list": "9784839959654", "row": "ぱっつん前髪", "page": 48, "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
 {"list": "9784839959654", "row": "センター分け", "page": 49, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
 {"list": "9784839959654", "row": "ゆるくウェーブした後ろ髪", "page": 49, "outcome": "added", "key_or_id": "hair:yurufuwa_loose_wave", "reason": ""}
 {"list": "9784839959654", "row": "外側に大きく跳ねた髪", "page": 49, "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
 {"list": "9784839959654", "row": "前髪をかき上げたロングヘア", "page": 50, "outcome": "left-out", "key_or_id": "hair:brushed_back_bangs_long_hair", "reason": "Plain compound of concepts that stand alone: brushed-back bangs (new) + long hair (ek-000003)"}
 {"list": "9784839959654", "row": "右側に寄せたロングヘア", "page": 50, "outcome": "left-out", "key_or_id": "hair:long_hair_moved_right", "reason": "Descriptive caption, no name; long hair (ek-000003) brought over one shoulder (ek-000607)."}
-{"list": "9784839959654", "row": "ウェーブロングヘア", "page": 51, "outcome": "left-out", "key_or_id": "hair:long_wavy_hair", "reason": "Plain compound of long hair (ek-000003) and hair:wavy_hair."}
+{"list": "9784839959654", "row": "ウェーブロングヘア", "page": 51, "outcome": "left-out", "key_or_id": "hair:long_wavy_hair", "reason": "Plain compound of long hair (ek-000003) and wavy hair (ek-000345)."}
 {"list": "9784839959654", "row": "内巻き", "page": 51, "outcome": "added", "key_or_id": "hair:forward_curl", "reason": ""}
 {"list": "9784839959654", "row": "外巻き", "page": 51, "outcome": "added", "key_or_id": "hair:reverse_curl", "reason": ""}
 {"list": "9784839959654", "row": "三つ編みおさげ", "page": 51, "outcome": "held", "key_or_id": "ek-000211", "reason": ""}
@@ -921,10 +1078,13 @@
 {"list": "9784839959654", "row": "おくれ毛", "page": 52, "outcome": "held", "key_or_id": "ek-002799", "reason": ""}
 {"list": "9784839959654", "row": "表編み込み", "page": 53, "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
 {"list": "9784839959654", "row": "サイドバング", "page": 53, "outcome": "held", "key_or_id": "ek-000065", "reason": ""}
+{"list": "9784839959654", "row": "両側のサイドバングを表編み込みにした髪型", "page": 53, "outcome": "held", "key_or_id": "ek-005301", "reason": "Phrase; both sidelocks are braided, which the entry braided sidelock means."}
+{"list": "9784839959654", "row": "前髪から編み込んだ髪を後ろでまとめた髪型", "page": 53, "outcome": "left-out", "key_or_id": "hair:braided_bangs_half_up", "reason": "Phrase; combines braided bangs (ek-001927) and half up braid (ek-001965)."}
 {"list": "9784839959654", "row": "女性のアレンジヘア", "page": 54, "outcome": "left-out", "key_or_id": "hair:womens_arranged_hair", "reason": "Generic word covering many hairstyles"}
 {"list": "9784839959654", "row": "ポニーテール", "page": 54, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784839959654", "row": "サイドテール", "page": 55, "outcome": "held", "key_or_id": "ek-000215", "reason": ""}
 {"list": "9784839959654", "row": "サイド結び", "page": 55, "outcome": "held", "key_or_id": "ek-000215", "reason": ""}
+{"list": "9784839959654", "row": "サイドポニー", "page": 55, "outcome": "held", "key_or_id": "ek-000215", "reason": ""}
 {"list": "9784839959654", "row": "アップヘア", "page": 56, "outcome": "held", "key_or_id": "ek-002918", "reason": ""}
 {"list": "9784839959654", "row": "シニヨン", "page": 56, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784839959654", "row": "お団子", "page": 56, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
@@ -954,6 +1114,7 @@
 {"list": "9784839959654", "row": "シニヨン", "page": 66, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784839959654", "row": "お団子", "page": 66, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784839959654", "row": "シニヨンドーナツ", "page": 66, "outcome": "held", "key_or_id": "ek-004347", "reason": ""}
+{"list": "9784839959654", "row": "三つ編みを巻きつけたシニヨン", "page": 66, "outcome": "left-out", "key_or_id": "hair:bun_wrapped_with_braid", "reason": "Phrase; a bun with a braid around it, while braided bun (ek-001842) is a coiled braid."}
 {"list": "9784839959654", "row": "和風ヘア", "page": 67, "outcome": "left-out", "key_or_id": "hair:kimono_hair", "reason": "General label for any updo worn with kimono, not one style; what is seen is an updo (ek-002918)."}
 {"list": "9784839959654", "row": "夜会巻き", "page": 67, "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
 {"list": "9784839959654", "row": "浴衣用のアップヘア", "page": 67, "outcome": "left-out", "key_or_id": "hair:yukata_updo", "reason": "caption phrase, no name: updo named only by the dress it goes with"}
@@ -981,18 +1142,19 @@
 {"list": "9784839959654", "row": "前髪をアップ", "page": 74, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
 {"list": "9784839959654", "row": "坊主", "page": 75, "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
 {"list": "9784839959654", "row": "剃り込み", "page": 75, "outcome": "added", "key_or_id": "hair:shaved_temple_corners", "reason": ""}
+{"list": "9784839959654", "row": "前髪をアップ", "page": 75, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
 {"list": "9784839959654", "row": "男性のミディアムヘア", "page": 76, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784839959654", "row": "ナチュラルなミディアムヘア", "page": 76, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
 {"list": "9784839959654", "row": "持ち上げた前髪", "page": 77, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
 {"list": "9784839959654", "row": "ふわふわしたボリューム感のあるミディアムヘア", "page": 78, "outcome": "left-out", "key_or_id": "hair:medium_fluffy_hair", "reason": "Plain compound of medium hair (ek-000112) and fluffy hair (ek-005980)."}
 {"list": "9784839959654", "row": "つむじ", "page": 78, "outcome": "added", "key_or_id": "hair:hair_whorl", "reason": ""}
 {"list": "9784839959654", "row": "コーンロウ", "page": 79, "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
-{"list": "9784839959654", "row": "ウェーブ感のあるミディアムヘア", "page": 79, "outcome": "left-out", "key_or_id": "hair:medium_wavy_hair", "reason": "Plain compound of medium hair (ek-000112) and hair:wavy_hair."}
+{"list": "9784839959654", "row": "ウェーブ感のあるミディアムヘア", "page": 79, "outcome": "left-out", "key_or_id": "hair:medium_wavy_hair", "reason": "Plain compound of medium hair (ek-000112) and wavy hair (ek-000345)."}
 {"list": "9784839959654", "row": "男性のロングヘア", "page": 80, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
 {"list": "9784839959654", "row": "スーパーロング", "page": 80, "outcome": "held", "key_or_id": "ek-000036", "reason": ""}
 {"list": "9784839959654", "row": "M字の前髪", "page": 80, "outcome": "held", "key_or_id": "ek-001191", "reason": ""}
 {"list": "9784839959654", "row": "くびれ", "page": 80, "outcome": "left-out", "key_or_id": "hair:waist_in_outline", "reason": "Drawing advice on the outline of long hair."}
-{"list": "9784839959654", "row": "無造作に流したロングヘア", "page": 80, "outcome": "left-out", "key_or_id": "hair:careless_swept_long", "reason": "Descriptive caption, no name; joins long hair (ek-000003) and hair:parted_bangs."}
+{"list": "9784839959654", "row": "無造作に流したロングヘア", "page": 80, "outcome": "left-out", "key_or_id": "hair:careless_swept_long", "reason": "Descriptive caption, no name; joins long hair (ek-000003) and parted bangs (ek-000202)."}
 {"list": "9784839959654", "row": "オールバック", "page": 81, "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
 {"list": "9784839959654", "row": "後退した生え際", "page": 81, "outcome": "added", "key_or_id": "hair:receding_hairline", "reason": ""}
 {"list": "9784839959654", "row": "センター分けの前髪", "page": 81, "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
@@ -1009,8 +1171,11 @@
 {"list": "9784839959654", "row": "前下がりボブ", "page": 84, "outcome": "held", "key_or_id": "ek-002939", "reason": ""}
 {"list": "9784839959654", "row": "猫っ毛", "page": 84, "outcome": "added", "key_or_id": "hair:soft_hair", "reason": ""}
 {"list": "9784839959654", "row": "クセっ毛", "page": 84, "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "9784839959654", "row": "獣耳のある髪", "page": 84, "outcome": "left-out", "key_or_id": "hair:hair_with_animal_ears", "reason": "The picture shows real animal ears growing from the head, not ears formed of hair (ek-004088)."}
 {"list": "9784839959654", "row": "水でできている髪", "page": 85, "outcome": "held", "key_or_id": "ek-005103", "reason": ""}
 {"list": "9784839959654", "row": "ウェーブヘア", "page": 85, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "9784839959654", "row": "自然をモチーフにした髪", "page": 85, "outcome": "left-out", "key_or_id": "hair:nature_motif_hair", "reason": "Category heading; its water example has its own row."}
+{"list": "9784839959654", "row": "炎のようなゆらめき", "page": 85, "outcome": "left-out", "key_or_id": "hair:flame_twintails", "reason": "Phrase for flame-like movement of ordinary hair; not hair made of fire (ek-003788)."}
 {"list": "9784839959654", "row": "アップ", "page": 86, "outcome": "held", "key_or_id": "ek-002918", "reason": ""}
 {"list": "9784839959654", "row": "盛り髪", "page": 86, "outcome": "added", "key_or_id": "hair:mori_hair", "reason": ""}
 {"list": "9784839959654", "row": "スジ盛り", "page": 86, "outcome": "added", "key_or_id": "hair:suji_mori", "reason": ""}
@@ -1026,15 +1191,37 @@
 {"list": "9784839959654", "row": "ショートボブ", "page": 97, "outcome": "added", "key_or_id": "hair:short_bob", "reason": ""}
 {"list": "9784839959654", "row": "逆立つ", "page": 98, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
 {"list": "9784839959654", "row": "サラサラ", "page": 105, "outcome": "added", "key_or_id": "hair:sarasara", "reason": ""}
+{"list": "9784839959654", "row": "逆立つ", "page": 107, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
+{"list": "9784839959654", "row": "サラサラ", "page": 108, "outcome": "added", "key_or_id": "hair:sarasara", "reason": ""}
+{"list": "9784839959654", "row": "ツインテール", "page": 108, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784839959654", "row": "ツインテール", "page": 109, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784839959654", "row": "シニヨンスタイル", "page": 113, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "9784839959654", "row": "三つ編み", "page": 113, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "9784839959654", "row": "巻き髪", "page": 114, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
+{"list": "9784839959654", "row": "巻いた前髪", "page": 114, "outcome": "left-out", "key_or_id": "hair:curled_bangs", "reason": "Phrase in a step for a curling iron, no set name."}
 {"list": "9784839959654", "row": "ボサボサ", "page": 118, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
+{"list": "9784839959654", "row": "濡れた髪", "page": 122, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
 {"list": "9784839959654", "row": "濡れ髪", "page": 125, "outcome": "held", "key_or_id": "ek-001520", "reason": ""}
+{"list": "9784839959654", "row": "濡れたセミロングヘア", "page": 125, "outcome": "left-out", "key_or_id": "hair:wet_medium_hair", "reason": "Plain compound of wet hair (ek-001520) and medium hair (ek-000112)."}
 {"list": "9784839959654", "row": "髪をかきあげる", "page": 128, "outcome": "left-out", "key_or_id": "hair:raking_hair_up", "reason": "A gesture, not a hairstyle; see hair flip (ek-005761)"}
 {"list": "9784839959654", "row": "おくれ毛", "page": 128, "outcome": "held", "key_or_id": "ek-002799", "reason": ""}
 {"list": "9784839959654", "row": "髪を耳にかける", "page": 130, "outcome": "left-out", "key_or_id": "hair:tucking_hair_behind_ear", "reason": "A gesture; its result is held as hair behind ear (ek-001096)"}
 {"list": "9784839959654", "row": "髪を払う", "page": 131, "outcome": "left-out", "key_or_id": "hair:flicking_hair", "reason": "A gesture, not a hairstyle; see hair flip (ek-005761)"}
 {"list": "9784839959654", "row": "乱れる", "page": 132, "outcome": "held", "key_or_id": "ek-001224", "reason": ""}
+{"list": "9784839959654", "row": "オールバック風", "page": 134, "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "9784839959654", "row": "お風呂上がりの髪", "page": 135, "outcome": "left-out", "key_or_id": "hair:after_bath_hair", "reason": "Phrase for a scene; wet hair (ek-001520) is the nearest entry."}
 {"list": "9784839959654", "row": "乱れる", "page": 136, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
+{"list": "9784839959654", "row": "逆立て", "page": 146, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
 {"list": "9784839959654", "row": "ツンツン跳ねたショートヘア", "page": 148, "outcome": "left-out", "key_or_id": "hair:short_plus_spiked", "reason": "Caption combining short hair + spiked hair, both stand."}
+{"list": "9784839959654", "row": "ツインテール", "page": 149, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784839959654", "row": "セミロングヘア", "page": 150, "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
+{"list": "9784839959654", "row": "ウェーブヘア", "page": 150, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "9784839959654", "row": "ツインテール", "page": 151, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784839959654", "row": "ポニーテール", "page": 152, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "9784839959654", "row": "三つ編み", "page": 154, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "9784839959654", "row": "ツインテール", "page": 155, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "9784839959654", "row": "スーパーロング", "page": 156, "outcome": "held", "key_or_id": "ek-000036", "reason": ""}
+{"list": "9784839959654", "row": "三つ編み", "page": 157, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
 {"list": "9784839959654", "row": "ほつれた毛", "page": 158, "outcome": "held", "key_or_id": "ek-002799", "reason": ""}
 {"list": "9784839959654", "row": "内跳ね", "page": 158, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
 {"list": "9784839959654", "row": "ツンツン", "page": 158, "outcome": "held", "key_or_id": "ek-000489", "reason": ""}

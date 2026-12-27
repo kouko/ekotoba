@@ -64,7 +64,7 @@ BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
     "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
-    "mens-pages",
+    "mens-pages", "general-pages",
 }
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
@@ -673,6 +673,10 @@ def camera_words(dataset, research=CAMERA_RESEARCH):
     ("ツーブロック", "undercut"),
     ("bai-mage", "hair:kai_mage"),
     ("Baichouchou", "hair:kai_no_ji_chocho"),
+    ("victory rolls", "hair:victory_rolls"),
+    ("chevron mustache", "hair:chevron_moustache"),
+    ("Painter's brush mustache", "hair:painters_brush"),
+    ("ピクシーカット", "hair:pixie_cut"),
 ])
 def test_word_of_the_newer_lists_is_found_by_name(lookup, name, key):
     results = lookup("search", name)[1]["results"]
@@ -726,6 +730,9 @@ def test_every_hair_word_of_the_books_and_lists_has_an_outcome(dataset):
     added = {row["key"] for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if "key" in row}
 
     assert {row["list"] for row in books} == {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}
+    assert {("9784331520864", 109, "口ひげ＋あごひげ", "hair:van_dyke_beard"), ("9784758012270", 14, "バング", "hair:bangs")} <= {
+        (row["list"], row["page"], row["row"], row["key_or_id"]) for row in books
+    }
     assert {row["list"] for row in lists} == HAIR_LISTS
     assert unsettled([*books, *lists], dataset) == []
     assert {row["key_or_id"] for row in [*books, *lists] if row["outcome"] == "added"} == added
@@ -816,6 +823,9 @@ def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
 
     assert [sum(row["language"] == language for row in rows) for language in ("zh", "ja")] == [8, 74]
     assert unexplained_gaps(rows, dataset) == []
+    assert {("ek-004347", "シニヨンドーナツ"), ("ek-000621", "サイド三つ編み")} <= {
+        (row["id"], row["name"]["value"]) for row in rows if row["outcome"] == "filled"
+    }
     assert lacking == {(row["id"], row["language"]) for row in rows if row["outcome"] == "empty"}
 
 
@@ -823,6 +833,7 @@ def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
     ("hair:mullet", "mullet", "tagcomplete"),
     ("hair:widows_peak", "widow's_peak", "tagcomplete"),
     ("hair:tonsure", "tonsure", "tagdb-updater"),  # the first list lacks it
+    ("hair:victory_rolls", "victory_rolls", "tagdb-updater"),
 ])
 def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, source):
     result = lookup("check", tag)[1]["results"][0]

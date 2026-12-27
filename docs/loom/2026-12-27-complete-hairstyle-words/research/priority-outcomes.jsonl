@@ -46,6 +46,7 @@
 {"key": "hair:atsubin", "outcome": "unverified", "reason": "only one page, Japanese Wikipedia, describes the look"}
 {"key": "hair:axtlacuilli", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The same style is also called neaxtlahualli."}
 {"key": "hair:azhi_tou", "outcome": "unverified", "reason": "only Chinese-language pages from Taiwan describe it; no page in a second language could be used"}
+{"key": "hair:balayage", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "Not ek-011293 (挑染): sources contrast the two. Close to ek-000268 gradient hair, which pages also contrast with it."}
 {"key": "hair:balbo_beard", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:bangs", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:bao_ji", "outcome": "unverified", "reason": "only one usable page, the Palace Museum article in Chinese, describes the look; a further search found no page in a second language", "identity_note": "Chinese Wikipedia (髻) says 包髻 is the name of the cloth; the Palace Museum article uses it for the wrapped knot itself."}
@@ -62,6 +63,7 @@
 {"key": "hair:brushed_back_bangs", "outcome": "unverified", "reason": "only Japanese sources describe it; no page or book in a second language was found"}
 {"key": "hair:bunkin_takashimada", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:burst_fade", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
+{"key": "hair:butterfly_cut", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "A form of layered hair (ek-011341); kept separate because sources define its two lengths."}
 {"key": "hair:caesar_cut", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:caul_hair", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The word caul names the net case, not the hair; the French book describes the hair masses over the ears and the nets in separate passages. The Japanese name rests on Japanese Wikipedia, which gives no sources."}
 {"key": "hair:centauri_hairstyle", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The name as a hairstyle rests on Chinese Wikipedia alone; English pages describe the hair without a fixed name."}
@@ -144,12 +146,14 @@
 {"key": "hair:hisashigami", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "Inouye (1910) describes a low pompadour called \"penthouse style\"; that it is hisashigami would be an inference, so the book is not counted or cited here."}
 {"key": "hair:hitotsu_motodori", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The English page describes the look under the plain name motodori, the general word for a tied topknot."}
 {"key": "hair:hollow_ring_updo", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background"}
+{"key": "hair:hollywood_waves", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "Close to ek-011260 (finger waves) and ek-011355 (Marcel wave); this look is long, full and brushed out."}
 {"key": "hair:hollywoodian", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
-{"key": "hair:honda_mage", "outcome": "unverified", "reason": "only Japanese sources describe it, so a second language is missing; searched in Japanese, English and Chinese"}
+{"key": "hair:honda_mage", "outcome": "unverified", "reason": "only one Japanese Wikipedia page and one Japanese book describe it, so a second language is missing; searched in Japanese, English and Chinese, and the only English page describing the look is a translation of the Wikipedia article"}
 {"key": "hair:horseshoe_moustache", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:hosobake_ko_icho", "outcome": "unverified", "reason": "every page found that describes this look is in Japanese; no second language supports it", "identity_note": "A kind of small ginkgo topknot, not a separate family: Wikipedia calls it 細刷毛小銀杏 in full, and another page calls the same constables' look just 小銀杏髷."}
 {"key": "hair:hulihee", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:hungarian_moustache", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
+{"key": "hair:hush_cut", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "Close to ek-011341 (layered hair) and ek-004357 (wolf cut); the Korean page names the differences."}
 {"key": "hair:i_line_silhouette", "outcome": "unverified", "reason": "only Japanese pages describe this outline; no page in a second language was found"}
 {"key": "hair:icho_gaeshi", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "In Kyoto and Osaka the same knot is called chocho (butterfly). The English Ginkgo page keeps a separate two-loop \"icho-mage\" beside the icho-gaeshi."}
 {"key": "hair:icho_mage", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The name also belongs to a different women's and girls' bun (a shimada variant), so the word alone is ambiguous. Sources say the tip is often left unspread, so the ginkgo-leaf tip is typical, not required."}
@@ -205,6 +209,7 @@
 {"key": "hair:marcel_wave", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background"}
 {"key": "hair:marumage", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background", "identity_note": "A Genroku-era knot also written maruwage (丸髷) is thought to be a different one."}
 {"key": "hair:mash_bob", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
+{"key": "hair:messy_bun", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "Narrower than ek-000158 hair bun, which only mentions a loosened variant; ek-000546 messy hair is not a bun."}
 {"key": "hair:mid_fade", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:mimikakushi", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background"}
 {"key": "hair:mitsuwa_mage", "outcome": "unverified", "reason": "only Japanese Wikipedia describes the look; a further search found no independent page in another language", "identity_note": "Hearn (Matsue) reports a \"mitsuwage\" of three loops for unmarried women of 20 to 24; it is not shown to be this knot, so it is not cited."}
@@ -243,6 +248,7 @@
 {"key": "hair:pegasus_mori", "outcome": "unverified", "reason": "only Japanese sources describe it, so a second language is missing; searched in Japanese, English and Chinese"}
 {"key": "hair:pencil_moustache", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:perm", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background"}
+{"key": "hair:pin_curls", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The set rings and the brushed-out result share the name; the text describes both. Not ek-011260 (finger waves)."}
 {"key": "hair:pin_perm", "outcome": "unverified", "reason": "only Japanese pages describe it; no page in a second language could be used"}
 {"key": "hair:pixie_cut", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background"}
 {"key": "hair:pojiao", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
@@ -336,11 +342,13 @@
 {"key": "hair:van_dyke_beard", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:verdi_beard", "outcome": "unverified", "reason": "only English sources describe it, so an independent page in a second language is missing; searched in English, German, French, Italian and Spanish"}
 {"key": "hair:versailles_mori", "outcome": "unverified", "reason": "only Japanese sources describe it, so a second language is missing; searched in Japanese and English"}
+{"key": "hair:victory_rolls", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "No history: the wartime factory explanation was found only in English pages, and Wikipedia calls it one theory."}
 {"key": "hair:waffle_perm", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:wakashu_mage", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:walrus_moustache", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:wareshinobu", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:wari_kanoko", "outcome": "unverified", "reason": "two independent Japanese pages describe the look, but no independent page in another language was found", "identity_note": "Also called wari-karako or obako. Sources give two ways of dressing it: a split marumage, or a two-loop knot from the start."}
+{"key": "hair:waterfall_braid", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:waves_hairstyle", "outcome": "unverified", "reason": "only two editions of Wikipedia describe it, which count as one source; searched in English, French, Portuguese and Japanese"}
 {"key": "hair:widows_peak", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written", "identity_note": "The Japanese dictionary likens 富士額 to the outline of Mount Fuji; one Japanese-English dictionary equates it with widow's peak. One Japanese clinic guide uses 富士額 for an M-shaped hairline instead."}
 {"key": "hair:wings_haircut", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
@@ -357,6 +365,7 @@
 {"key": "hair:zapata_moustache", "outcome": "unverified", "reason": "only English sources describe it, so an independent page in a second language is missing; searched in English, Spanish, French, German and Italian"}
 {"key": "hair:zappa", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair:zigzag_cornrows", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
+{"key": "hair:zongjiao", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages, and so is the background", "identity_note": "Close to ek-000288 (double bun, synonym 雙髻), but it is a historical style of children. Japanese 総角/みずら (ek-011362) is loops beside the ears, another style."}
 {"key": "hair_behind_ear", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair_bun", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}
 {"key": "hair_ears", "outcome": "verified", "reason": "the look is supported by independent sources in two or more languages; no background text was written"}

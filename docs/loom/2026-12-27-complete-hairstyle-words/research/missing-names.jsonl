@@ -2,7 +2,7 @@
 {"id": "ek-000282", "language": "ja", "outcome": "filled", "name": {"value": "ひとつ三つ編み", "source": "web-page", "url": "https://www.biteki.com/132893/"}, "reason": ""}
 {"id": "ek-000301", "language": "ja", "outcome": "filled", "name": {"value": "流し前髪", "source": "web-page", "url": "https://oggi.jp/6078066"}, "reason": ""}
 {"id": "ek-000582", "language": "ja", "outcome": "filled", "name": {"value": "クロスバング", "source": "web-page", "url": "https://lipps-hair.com/column/11426/"}, "reason": ""}
-{"id": "ek-000621", "language": "ja", "outcome": "empty", "name": null, "reason": "The page shows braids on both sides; the name is already on ek-001909."}
+{"id": "ek-000621", "language": "ja", "outcome": "filled", "name": {"value": "サイド三つ編み", "source": "book-digital-kami", "url": "urn:isbn:9784839959654#page=31"}, "reason": ""}
 {"id": "ek-000638", "language": "ja", "outcome": "empty", "name": null, "reason": "ヒゲ 是所有臉部鬍鬚的泛稱（含口髭），比本條廣；書中 あごひげ 只指下巴、フルフェイス 指全臉，均不等同"}
 {"id": "ek-000714", "language": "ja", "outcome": "empty", "name": null, "reason": "搜尋 外ハネ / はね毛 / 横にはねた毛；外ハネ 是髮尾外翹的造型，不是頭側翹起的髮束，沒有可用頁面。"}
 {"id": "ek-000720", "language": "ja", "outcome": "empty", "name": null, "reason": "搜尋 ロー結び / ローポニー / 低め 結び ロング；只找到 ローポニー（低馬尾），範圍較窄。"}
@@ -22,7 +22,7 @@
 {"id": "ek-001713", "language": "ja", "outcome": "empty", "name": null, "reason": "長いもみあげ 是形容詞加名詞的描述語，不是名稱；ロングもみあげ 無可用頁面"}
 {"id": "ek-001842", "language": "ja", "outcome": "filled", "name": {"value": "三つ編みお団子", "source": "web-page", "url": "https://www.biteki.com/931055/"}, "reason": ""}
 {"id": "ek-001927", "language": "ja", "outcome": "filled", "name": {"value": "前髪編み込み", "source": "web-page", "url": "https://beauty.hotpepper.jp/magazine/598555/"}, "reason": ""}
-{"id": "ek-001984", "language": "ja", "outcome": "empty", "name": null, "reason": "Used for unbraided low tails too; no page fixes it to low braids. 搜尋 低めおさげ / 二つ結び三つ編み 低め；おさげ 頁面沒有指定低位的固定名稱。"}
+{"id": "ek-001984", "language": "ja", "outcome": "empty", "name": null, "reason": "おさげ heads low twin braids in ISBN 9784331520864 p. 54, but ISBN 9784758012270 p. 46 uses it for unbraided low tails too; it is a synonym, not a distinct name."}
 {"id": "ek-001993", "language": "zh", "outcome": "filled", "name": {"value": "長辮", "source": "web-page", "url": "https://www.bella.tw/articles/hair/34998"}, "reason": ""}
 {"id": "ek-001993", "language": "ja", "outcome": "empty", "name": null, "reason": "搜尋 ロング三つ編み；開過的頁面沒有以此指一條長辮子（只有「三つ編み＜ロング＞」長度分類）。"}
 {"id": "ek-002103", "language": "ja", "outcome": "filled", "name": {"value": "トップノット", "source": "web-page", "url": "https://maquia.hpplus.jp/hair/news/12454/"}, "reason": ""}
@@ -56,7 +56,7 @@
 {"id": "ek-004307", "language": "ja", "outcome": "filled", "name": {"value": "バングカラー", "source": "web-page", "url": "https://www.biteki.com/1556936/"}, "reason": ""}
 {"id": "ek-004342", "language": "ja", "outcome": "empty", "name": null, "reason": "サイドお団子 只說丸子在側邊，未含「其餘頭髮放下」，比本條廣（且已用於 ek-001104）"}
 {"id": "ek-004347", "language": "zh", "outcome": "empty", "name": null, "reason": "只有個人部落格使用（甜甜圈頭／甜甜圈丸子頭），另查媒體頁未見此詞"}
-{"id": "ek-004347", "language": "ja", "outcome": "empty", "name": null, "reason": "Names the ring-shaped pad, not the look. 「ドーナツお団子」「ドーナツヘア」「ドーナツシニヨン」で検索。道具の商品名か連続リングのアレンジ(beauty.authors.jp)で別物"}
+{"id": "ek-004347", "language": "ja", "outcome": "filled", "name": {"value": "シニヨンドーナツ", "source": "book-digital-kami", "url": "urn:isbn:9784839959654#page=66"}, "reason": ""}
 {"id": "ek-004406", "language": "ja", "outcome": "empty", "name": null, "reason": "「切り揃えた毛束 リボンで結ぶ」で検索。姫カット・ぱっつんのみで別の意味"}
 {"id": "ek-004840", "language": "ja", "outcome": "empty", "name": null, "reason": "「横アホ毛」「サイドアホ毛」で検索。名称なし"}
 {"id": "ek-004900", "language": "ja", "outcome": "empty", "name": null, "reason": "「スプリットポニーテール」「二股ポニーテール」で検索。該当なし"}

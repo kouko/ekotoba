@@ -933,9 +933,10 @@ def test_every_common_or_new_hair_word_is_verified_or_explained(built):
     verified = verified_words(built, words)
     required = {row["id"] for row in stored("records/required")}
 
-    assert len(words) == 422
+    assert len(words) == 431
     assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
     assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
+    assert {"hair:victory_rolls", "hair:messy_bun", "hair:balayage", "hair:zongjiao"} <= verified.keys()
     assert verified.keys() == priority_outcomes("verified", HAIR_RESEARCH)
     # Only a Korean name of hair:drop_cut was found, so it is no word of the dataset.
     assert (words.keys() - verified.keys()) | {"hair:drop_cut"} == (
@@ -949,6 +950,7 @@ def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
     words, unverified = described_hair_words(), priority_outcomes("unverified", HAIR_RESEARCH)
 
     assert {"hair:stick_perm", "hair:conk", "hair:induction_cut", "hair:shikha", "hair:wool_curl"} <= unverified
+    assert {"hair:honda_mage"} <= unverified
     for key in unverified:
         assert main(["show", words[key]], root=built[1]) == 0
         shown = capsys.readouterr().out

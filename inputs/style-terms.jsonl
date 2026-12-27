@@ -2910,6 +2910,7 @@
 {"key": "hair:atsubin"}
 {"key": "hair:axtlacuilli"}
 {"key": "hair:azhi_tou"}
+{"key": "hair:balayage"}
 {"key": "hair:balbo_beard"}
 {"key": "hair:bangs"}
 {"key": "hair:bao_ji"}
@@ -2926,6 +2927,7 @@
 {"key": "hair:brushed_back_bangs"}
 {"key": "hair:bunkin_takashimada"}
 {"key": "hair:burst_fade"}
+{"key": "hair:butterfly_cut"}
 {"key": "hair:caesar_cut"}
 {"key": "hair:caul_hair"}
 {"key": "hair:centauri_hairstyle"}
@@ -3007,12 +3009,14 @@
 {"key": "hair:hisashigami"}
 {"key": "hair:hitotsu_motodori"}
 {"key": "hair:hollow_ring_updo"}
+{"key": "hair:hollywood_waves"}
 {"key": "hair:hollywoodian"}
 {"key": "hair:honda_mage"}
 {"key": "hair:horseshoe_moustache"}
 {"key": "hair:hosobake_ko_icho"}
 {"key": "hair:hulihee"}
 {"key": "hair:hungarian_moustache"}
+{"key": "hair:hush_cut"}
 {"key": "hair:i_line_silhouette"}
 {"key": "hair:icho_gaeshi"}
 {"key": "hair:icho_mage"}
@@ -3068,6 +3072,7 @@
 {"key": "hair:marcel_wave"}
 {"key": "hair:marumage"}
 {"key": "hair:mash_bob"}
+{"key": "hair:messy_bun"}
 {"key": "hair:mid_fade"}
 {"key": "hair:mimikakushi"}
 {"key": "hair:mitsuwa_mage"}
@@ -3106,6 +3111,7 @@
 {"key": "hair:pegasus_mori"}
 {"key": "hair:pencil_moustache"}
 {"key": "hair:perm"}
+{"key": "hair:pin_curls"}
 {"key": "hair:pin_perm"}
 {"key": "hair:pixie_cut"}
 {"key": "hair:pojiao"}
@@ -3199,11 +3205,13 @@
 {"key": "hair:van_dyke_beard"}
 {"key": "hair:verdi_beard"}
 {"key": "hair:versailles_mori"}
+{"key": "hair:victory_rolls"}
 {"key": "hair:waffle_perm"}
 {"key": "hair:wakashu_mage"}
 {"key": "hair:walrus_moustache"}
 {"key": "hair:wareshinobu"}
 {"key": "hair:wari_kanoko"}
+{"key": "hair:waterfall_braid"}
 {"key": "hair:waves_hairstyle"}
 {"key": "hair:widows_peak"}
 {"key": "hair:wings_haircut"}
@@ -3220,6 +3228,7 @@
 {"key": "hair:zapata_moustache"}
 {"key": "hair:zappa"}
 {"key": "hair:zigzag_cornrows"}
+{"key": "hair:zongjiao"}
 {"key": "halation"}
 {"key": "hand-coloured_photograph"}
 {"key": "hand_block_printed_textile"}

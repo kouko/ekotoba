@@ -22,7 +22,8 @@ picture of a book is stored.
   page, with its outcome: added, held, or left out with a reason.
 - `list-review.jsonl`: the same for the hairstyle branch of Getty AAT (`aat`), the hairstyle and
   facial-hair pages of the English, Japanese and Chinese Wikipedia, and pages on men's hairstyles
-  (`mens-pages`).
+  (`mens-pages`). `general-pages` holds the well-known styles that none of these lists or books
+  has; acceptance testing found them missing.
 - `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
   change, each filled or left empty with a reason.
 

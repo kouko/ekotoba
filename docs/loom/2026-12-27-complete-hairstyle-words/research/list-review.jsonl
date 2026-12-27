@@ -643,7 +643,7 @@
 {"list": "mens-pages", "row": "油頭", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
 {"list": "mens-pages", "row": "紋理燙", "outcome": "added", "key_or_id": "hair:texture_perm", "reason": ""}
 {"list": "mens-pages", "row": "総髪", "outcome": "added", "key_or_id": "hair:sohatsu", "reason": ""}
-{"list": "mens-pages", "row": "總角", "outcome": "left-out", "key_or_id": "hair:zongjiao", "reason": "no described look in the list pages"}
+{"list": "mens-pages", "row": "總角", "outcome": "added", "key_or_id": "hair:zongjiao", "reason": ""}
 {"list": "mens-pages", "row": "羊毛卷", "outcome": "added", "key_or_id": "hair:wool_curl", "reason": ""}
 {"list": "mens-pages", "row": "茶筅髷", "outcome": "added", "key_or_id": "hair:chasen_mage", "reason": ""}
 {"list": "mens-pages", "row": "萊斯利卷", "outcome": "added", "key_or_id": "hair:leslie_curl", "reason": ""}
@@ -962,7 +962,7 @@
 {"list": "zhwiki-text", "row": "笄", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
 {"list": "zhwiki-text", "row": "簪", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
 {"list": "zhwiki-text", "row": "索髮", "outcome": "left-out", "key_or_id": "hair:suo_fa", "reason": "no described look in the list pages"}
-{"list": "zhwiki-text", "row": "總角", "outcome": "left-out", "key_or_id": "hair:zongjiao", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "總角", "outcome": "added", "key_or_id": "hair:zongjiao", "reason": ""}
 {"list": "zhwiki-text", "row": "總髻", "outcome": "left-out", "key_or_id": "hair:zong_ji", "reason": "no described look in the list pages"}
 {"list": "zhwiki-text", "row": "螺絲髻", "outcome": "left-out", "key_or_id": "hair:luosi_ji", "reason": "no described look in the list pages"}
 {"list": "zhwiki-text", "row": "螺髻", "outcome": "left-out", "key_or_id": "hair:luo_ji", "reason": "no described look in the list pages"}
@@ -986,3 +986,11 @@
 {"list": "zhwiki-text", "row": "髢", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
 {"list": "zhwiki-text", "row": "髽髻", "outcome": "left-out", "key_or_id": "hair:zhua_ji", "reason": "no described look in the list pages"}
 {"list": "zhwiki-text", "row": "鬟髻", "outcome": "added", "key_or_id": "hair:hollow_ring_updo", "reason": ""}
+{"list": "general-pages", "row": "victory rolls", "outcome": "added", "key_or_id": "hair:victory_rolls", "reason": ""}
+{"list": "general-pages", "row": "waterfall braid", "outcome": "added", "key_or_id": "hair:waterfall_braid", "reason": ""}
+{"list": "general-pages", "row": "messy bun", "outcome": "added", "key_or_id": "hair:messy_bun", "reason": ""}
+{"list": "general-pages", "row": "balayage", "outcome": "added", "key_or_id": "hair:balayage", "reason": ""}
+{"list": "general-pages", "row": "hush cut", "outcome": "added", "key_or_id": "hair:hush_cut", "reason": ""}
+{"list": "general-pages", "row": "butterfly cut", "outcome": "added", "key_or_id": "hair:butterfly_cut", "reason": ""}
+{"list": "general-pages", "row": "pin curls", "outcome": "added", "key_or_id": "hair:pin_curls", "reason": ""}
+{"list": "general-pages", "row": "Hollywood waves", "outcome": "added", "key_or_id": "hair:hollywood_waves", "reason": ""}
