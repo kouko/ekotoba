@@ -8,7 +8,7 @@ The steps are an [own suggestion].
 
 1. Take the content from the character file. If there is none yet, use the settings shown in the conversation and write 尚未存檔 as the path.
 2. If the request does not say which kind of sheet is needed, ask. A three-view specification is a 設定図.
-3. Fill in a copy of `templates/artist-sheet.md` for one outfit and delete the parts that do not apply. Take the colour shares from the outfit if it has its own, otherwise from 配色.
+3. Fill in a copy of `templates/artist-sheet.md` for one outfit and delete the parts that do not apply. Take each feature from the section that holds it in full, never from a short name that points there, and the colour shares from the outfit.
 4. Mark an item that the character file leaves open as 還沒決定. If the user decides it now, change the character file first, then the sheet.
 
 ## Two layouts

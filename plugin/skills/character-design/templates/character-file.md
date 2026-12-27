@@ -6,8 +6,9 @@ For the AI. Remove every comment from the finished file.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
 - Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline, stands under that outfit, also when the user named it. If it is always worn or carried, it is a 固定配件.
 - Write each value as something that can be seen in a picture; basics, such as a name, and 背景 are plain facts.
+- A *pointer* is 「{短名稱}（見「{段落或項目}」）」, as "Written once" in `../SKILL.md` defines it.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
-- The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up or the row is 還沒決定.
+- The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up, or the row only points or is 還沒決定.
 - Keep the two sentences that stand outside the comments, about left and right and about 印象.
 - Leave out the drawing style, and the mood, camera and light of one picture.
 -->
@@ -30,7 +31,7 @@ For the AI. Remove every comment from the finished file.
 <!-- One or two sentences per cell.
 - 現在的生活: home, money, people, small habits, what they care about when buying things. Not the age and job again.
 - 一件往事: one event only, and how the character reacted to it.
-- 在外觀上留下什麼: the visible features that come from these two. Each also stands in its own section, with the same words, mark and notes. -->
+- 在外觀上留下什麼: pointers to the visible features that come from these two. -->
 
 | 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -41,7 +42,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 印象
 
-<!-- One row per impression, such as 冷淡, always with the features that show it. -->
+<!-- One row per impression, such as 冷淡, always with pointers to the features that show it. The last column is for the impression only. -->
 
 這裡的「誰決定的」只指印象本身；每個特徵是誰決定的，看它自己的段落。
 
@@ -51,7 +52,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 辨識特徵
 
-<!-- What separates this character from others of the same kind. At least 1, usually a few, the strongest first. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it in every outfit. -->
+<!-- What separates this character from others of the same kind. At least 1, usually a few, the strongest first, as pointers. They must be seen in every picture. 圖案主題: the theme, in full if it stands nowhere else, and pointers to what carries it in every outfit. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -112,33 +113,47 @@ For the AI. Remove every comment from the finished file.
 
 ## 配色
 
-<!-- The character's usual colours and shares. Name a place such as 頭髮, a fixed accessory or 衣服. The garments that carry a colour, and shares that differ, go under the outfit. -->
+<!-- Only what is true in every outfit; the shares stand under each outfit.
+- 代表色: a pointer to the colour that people remember the character by and where it is. It must be visible in every outfit. If only clothes carry it, point to 常用色.
+- 常用色: the colours usually used in the clothes, each with its hue and how light, dark or muted it is. -->
 
-| 項目 | 顏色和用在哪裡 | 比例 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
-|---|---|---|---|---|
-| 主色 | | | 還沒決定 | — |
-| 副色 | | | 還沒決定 | — |
-| 重點色 | | | 還沒決定 | — |
+| 項目 | 顏色和用在哪裡 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 代表色 | | 還沒決定 | — |
+| 常用色 | | 還沒決定 | — |
 
 ## 服裝
 
-<!-- One `###` heading and table per outfit, each with its own name. A one-piece garment replaces the rows 上半身 and 下半身; otherwise, or while the kind is open, delete the row 連身. 這套的配色比例: which garment carries each colour, and its share. 這套的髮型、妝容與固定配件: only what differs from the sections above. -->
+<!-- For each outfit: one `###` heading with its own name, its table of garments and, directly below, its table of colours.
+- A one-piece garment replaces the rows 上半身 and 下半身; otherwise, or while the kind is open, delete the row 連身.
+- 版型: how close or loose it sits. 材質: all four in one cell, 「{布料}，{厚薄}，{軟硬}，{光澤}」. Write — where a column cannot apply.
+- 這套的髮型、妝容與固定配件: only what differs from the sections above.
+- 配色組合: the pattern and, in a few words, why it fits.
+- 主色, 副色 and 重點色: the colour in short, the garments or hair that carry it, and its share, 「約 {N}%」. Several colours of one role have one row each; near colours that form one group share a row. 誰決定的 is about the role and share. The last column stays —, because the colour is looked up where the garment or hair stands. -->
 
 ### {這套服裝的名稱}
 
-| 項目 | 看得見的特徵 | 軟硬 | 厚薄 | 貼身或寬鬆 | 光澤 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
-|---|---|---|---|---|---|---|---|
-| 上半身 | | | | | | 還沒決定 | — |
-| 下半身 | | | | | | 還沒決定 | — |
-| 連身 | | | | | | 還沒決定 | — |
-| 外套（可省略） | | | | | | 還沒決定 | — |
-| 鞋子 | | | | | | 還沒決定 | — |
-| 配件（可省略） | | | | | | 還沒決定 | — |
-| 平常的穿法（可省略） | | — | — | — | — | 還沒決定 | — |
-| 這套的配色比例（可省略） | | — | — | — | — | 還沒決定 | — |
-| 這套的髮型、妝容與固定配件（可省略） | | — | — | — | — | 還沒決定 | — |
+| 項目 | 看得見的特徵 | 版型 | 材質 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|---|
+| 上半身 | | | | 還沒決定 | — |
+| 下半身 | | | | 還沒決定 | — |
+| 連身 | | | | 還沒決定 | — |
+| 外套（可省略） | | | | 還沒決定 | — |
+| 鞋子 | | | | 還沒決定 | — |
+| 配件（可省略） | | | | 還沒決定 | — |
+| 平常的穿法（可省略） | | — | — | 還沒決定 | — |
+| 這套的髮型、妝容與固定配件（可省略） | | — | — | 還沒決定 | — |
+
+| 項目 | 顏色和用在哪裡 | 比例 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|---|
+| 配色組合 | | — | 還沒決定 | — |
+| 主色（面積最大） | | | 還沒決定 | — |
+| 副色（可省略） | | | 還沒決定 | — |
+| 重點色（可省略） | | | 還沒決定 | — |
 
 ## 可以改和不能改的（可省略）
+
+<!-- Name features with pointers. -->
 
 | 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|

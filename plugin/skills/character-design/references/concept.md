@@ -53,7 +53,7 @@ Then:
 Put every impression into visible terms: 双木樹 p.101. An impression with nothing beside it is unfinished. Derive its features from this person: `[own suggestion]`
 
 1. Ask what in their work, day, past or theme makes them seem so.
-2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace.
+2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace in the section of that part. 印象 only points to it, as "Written once" in `../SKILL.md` says.
 3. If the same features would come to mind for anyone with this impression, go back to 1.
 
 Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
@@ -64,7 +64,7 @@ A short background gives the details of the look a reason. `[own suggestion]` A 
 
 1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Ask how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
 2. **One past event, with the reaction.** The same event leaves different people different, so the reaction says more than the event. `[own suggestion]`
-3. **What these leave on the look.** Take both through the steps of "From impression to visible feature". One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
+3. **What these leave on the look.** Take both through the steps of "From impression to visible feature"; 在外觀上留下什麼 points to the results. One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
 4. **A want or a flaw**, only if it adds something that the rest does not say. `[own suggestion]`
 
 Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer calls this unusual, since the settings normally come first, but says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
@@ -87,7 +87,7 @@ The user may choose one, mix them, or leave the choice to you. Settle a mix into
 
 ## Is the character distinct?
 
-Would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived like the features of an impression. `[own suggestion]`
+Would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived like the features of an impression. Write it in its own section and point to it under 辨識特徵. `[own suggestion]`
 
 As a second test, leave out the clothes. Hair, face, colours and outline should still tell the character apart: 双木樹 p.138.
 

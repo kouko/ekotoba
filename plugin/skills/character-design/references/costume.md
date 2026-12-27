@@ -18,14 +18,12 @@ For a minor, choose ordinary clothes that suit the age and never sexualise them.
 - Write outer layers, footwear and accessories as their own items.
 - Name the kind of garment first, then its visible parts: collar, sleeves, length, fastening.
 
-For each main garment, describe the material in four points:
+For each garment, fill two more columns:
 
-| Point | Choose between | Example |
-|---|---|---|
-| Softness | soft / hard | soft, falls in loose folds |
-| Thickness | thick / thin | thick, with bulky edges |
-| Fit | close-fitting / loose | loose at the waist, sleeves cover the wrists |
-| Shine | matt / shiny | matt, no highlights |
+| Column | What to write |
+|---|---|
+| 版型 (fit) | how close or loose it sits, and where on the body |
+| 材質 (material) | 「{布料}，{厚薄}，{軟硬}，{光澤}」: the cloth, thick or thin, soft or hard, matt or shiny |
 
 ## How the clothes are worn
 
@@ -92,7 +90,7 @@ The order of work follows 双木樹 p.137:
 3. List what the new kind of garment needs in order to be recognised.
 4. Describe the basic outline of the new outfit.
 5. Bring the character's motifs into it.
-6. Adjust the colour shares so that they still suit the character. Write them under the outfit. `[own suggestion]`
+6. Give the outfit its own colour pattern and shares, as "Shares of the area" in `colour.md` says; they may differ from the other outfits. `[own suggestion]`
 
 In the character file: `[own suggestion]`
 

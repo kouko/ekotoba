@@ -4,8 +4,8 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the representative colours early, once motifs and personality are known (双木樹 p.48).
-2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle the shares and the secondary and accent colours then. `[own suggestion]`
+1. Choose the representative colour (代表色) early, once motifs and personality are known (双木樹 p.48).
+2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## Hair, eye and skin colour
 
@@ -28,22 +28,28 @@ Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue
 | White | purity, innocence, sacredness, transparency |
 | Black | authority, darkness, coolness, villainy |
 
-In the character file, write the impression together with the colour and where it is seen, not only "calm colours". What only one outfit shows stands under that outfit. `[own suggestion]`
+In the character file, name the colour that gives an impression, not only "calm colours". What only one outfit shows stands under that outfit. `[own suggestion]`
 
 ## Shares of the area
 
-Any hue can take any role. The shares are starting points to judge by eye, not values to measure. `[own suggestion]`
+Each outfit has its own pattern (配色組合) and shares, in the table below its garments. Choose the pattern by the impression that the outfit should give, vary it between characters, and do not always take three roles. `[own suggestion]`
 
-| Role | Share, 70:25:5 | Share, 60:30:10 |
-|---|---|---|
-| Main | about 70% | about 60% |
-| Secondary | about 25% | about 30% |
-| Accent | about 5% | about 10% |
-| Source | 双木樹 p.48 | common starting point without a reliable source |
+| Pattern | Share | Effect | Evidence |
+|---|---|---|---|
+| Three roles | 70:25:5 or 60:30:10 | clear order, balanced | 双木樹 p.48 (70:25:5); https://coconala.com/blogs/3152014/621716 (both, clothes); https://thevou.com/blog/what-is-the-6-3-1-colour-rule-mens-styling-tips/ (60:30:10, menswear) |
+| One colour with a point | about 90:10 | light and clean when mostly white, sharp when mostly black; the small area keeps it from looking flat | https://oceans.tokyo.jp/article/detail/53113 and https://baila.hpplus.jp/fashion/matome/64218 (black and white outfits only); other colours `[own suggestion]` |
+| Two colours, one leading | about 70:30 or 80:20 | clear contrast that still has a lead | https://baila.hpplus.jp/fashion/matome/64218 (white and black, 7:3); https://insideoutstyleblog.com/?p=43301 (80:20) |
+| Two halves | about 50:50 | clear and crisp, or dull | disputed: https://baila.hpplus.jp/fashion/matome/64218 recommends it for black and white; https://www.businesstoday.com.tw/article/category/80732/post/201402020003/ advises against 1:1 |
+| One colour all over | near 100 | refined, with a quiet presence; depth by lightness and material | https://oceans.tokyo.jp/article/detail/53113 (all black); depth `[own suggestion]` |
 
-- Plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
-- Leave an everyday skin colour out of the count, and include an unusual one, such as blue skin. `[own suggestion]`
-- Name what carries each role. Under 配色 that is something true in every outfit: "{role}: {colour}, the clothes". The garments and their shares go under the outfit: "{colour}, {garments}, {share}". `[own suggestion]`
+The patterns are starting points to judge by eye, never a check that fails. The numbers are a craft rule of thumb: no study or author was found behind them. Strong, saturated colours usually balance better in small areas: Munsell's rule, which several experiments with colour patches support (https://palmerlab.berkeley.edu/Schloss&Palmer.PrefAsym.pdf, p.1063–1064).
+
+- Adjust the shares freely when there is a reason. The user's own shares win, even when no pattern fits. `[own suggestion]`
+- The shares of an outfit add up to about 100. Any hue can take any role; in two halves, both colours are 主色. `[own suggestion]`
+- For three roles, plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
+- Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in 「白色系：{衣物}（約 50%）、{衣物}（約 20%）」 with 約 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
+- Hair counts in the shares. Everyday skin does not; unusual skin, such as blue, does. `[own suggestion]`
+- 代表色 stays visible in every outfit, though its share may differ. If an outfit is meant to hide it, say why. `[own suggestion]`
 
 ## Place of the accent
 

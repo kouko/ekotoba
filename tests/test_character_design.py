@@ -48,7 +48,7 @@ def template():
     return TEMPLATE.read_text(encoding="utf-8")
 
 
-# Acceptance 1, 5, 6, 16, 18, 22
+# Acceptance 1, 5, 6, 16, 18, 22, 23
 
 
 @pytest.mark.parametrize(("section", "fields"), [
@@ -61,7 +61,7 @@ def template():
     ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
     ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
     ("表情", ["混合表情"]),
-    ("配色", ["主色", "副色", "重點色"]),
+    ("配色", ["代表色", "常用色"]),
     ("服裝", ["上半身", "下半身", "連身", "鞋子"]),
     ("可以改和不能改的", ["可以改", "不能改"]),
 ])
@@ -72,14 +72,19 @@ def test_template_has_the_fields(template, section, fields):
     assert [field for field in fields if field not in labels] == []
 
 
-@pytest.mark.parametrize(("section", "columns"), [
-    ("痣、傷疤與固定配件", {"位置", "左右", "數量", "目前狀態"}),
-    ("配色", {"比例"}),
-    ("服裝", {"軟硬", "厚薄", "貼身或寬鬆", "光澤"}),
-])
-def test_template_asks_for_the_details_of_an_item(template, section, columns):
-    for row in tables(sections(template)[section]):
-        assert columns <= row.keys(), row
+def test_template_asks_for_the_details_of_a_mark_or_fixed_accessory(template):
+    for row in tables(sections(template)["痣、傷疤與固定配件"]):
+        assert {"位置", "左右", "數量", "目前狀態"} <= row.keys(), row
+
+
+def test_only_an_outfit_gives_colours_a_share(template):
+    held = sections(template)
+    garments = [row["項目"] for row in tables(held["服裝"]) if {"版型", "材質"} <= row.keys()]
+    colours = [row["項目"].split("（")[0] for row in tables(held["服裝"]) if {"顏色和用在哪裡", "比例"} <= row.keys()]
+
+    assert {"上半身", "下半身", "連身", "鞋子"} <= set(garments)
+    assert colours == ["配色組合", "主色", "副色", "重點色"]
+    assert [row for row in tables(held["配色"]) if "比例" in row] == []
 
 
 # Acceptance 2, 9
