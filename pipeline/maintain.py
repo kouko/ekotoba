@@ -709,7 +709,10 @@ def _remove_source(arguments, places):
         _write_register_without(source, register, stage)
         if source == STYLEBOOK_SOURCE:
             (stage / "stylebook.jsonl").unlink(missing_ok=True)
-        after, dropped_later = _merge(stage, claims)
+        # Another list may now have the highest count of a tag, so the claims are read again. Those of
+        # the removed source only tell which entries it named.
+        remaining_claims = read_claims(stage, places.cache)
+        after, dropped_later = _merge(stage, remaining_claims + [claim for claim in claims if claim["source"] == source])
         dropped += dropped_later
         _retire(stage, set(after.newly_retired), f"no name left after {source} was removed")
 
@@ -746,8 +749,7 @@ def _remove_source(arguments, places):
         if source == STYLEBOOK_SOURCE:
             files[places.inputs / "stylebook.jsonl"] = None
         # The retired ids are stored, so the claims of the removed source are no longer needed.
-        claims = [claim for claim in claims if claim["source"] != source]
-        result = _replace_files(files, then=lambda: build(stage, claims, places.out))
+        result = _replace_files(files, then=lambda: build(stage, remaining_claims, places.out))
     _print_dropped(dropped)
     if _is_incomplete(result):
         print(f"已從輸入資料移除來源，但資料集尚未更新，仍含有 {source} 的內容。完成下列項目後再重建：{COMMAND} rebuild")

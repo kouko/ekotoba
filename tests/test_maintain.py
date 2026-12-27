@@ -476,6 +476,25 @@ def test_applied_removal(run, inputs, cache, out):
     assert run("remove-source", "amenorira")[0] == 1
 
 
+def test_tag_falls_back_to_the_highest_count_that_is_left(run, inputs, cache, out):
+    edit_snapshot(inputs, cache, "amenorira-general.csv", "glassy,0,,", "two_people,0,,,2000,\nglassy,0,,")
+    edit_snapshot(inputs, cache, "tagdb-general-ja.csv", "bantu knots,", "two people,0,1500,,\nbantu knots,")
+    edit_rows(inputs / "selection.jsonl", "key", "glassy", key="two_people")
+    edit_rows(inputs / "decisions.jsonl", "key", "glassy", key="two_people")
+    run("rebuild")
+    before = load(out).entries["ek-000005"]
+
+    assert "消失的詞彙：0 筆" in run("remove-source", "amenorira", "--apply")[1]
+
+    after = load(out).entries["ek-000005"]
+    values = [(entry["names"]["en"], entry["anime_tag"], entry["usage_count"]) for entry in (before, after)]
+    assert [[(value["value"], value["source"]) for value in row] for row in values] == [
+        [("two people", "amenorira"), ("two_people", "amenorira"), (2000, "amenorira")],
+        [("two people", "tagdb-updater"), ("two_people", "tagdb-updater"), (1500, "tagdb-updater")],
+    ]
+    assert "新增 0 筆、變更 0 筆、移除 0 筆" in run("rebuild")[1]
+
+
 def test_applied_removal_waits_for_decisions(run, inputs, out):
     run("rebuild")
     before = contents(out)
