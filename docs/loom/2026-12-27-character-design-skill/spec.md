@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — spec
-intent: 2026-12-27-character-design-skill@b8c3240
-confirmed-behavior: 2026-12-27 @b5f4d71
+intent: 2026-12-27-character-design-skill@b74163d
+confirmed-behavior: 2026-12-27 @ac5ff5c
 pre-build-review: not-required — private repository, one added skill made of instructions and templates, no dataset change and no change to an existing command
 
 ## Requirements
@@ -46,6 +46,8 @@ REQ-20 — A picture on request
   WHEN the user asks to see the character and the platform has an image tool, the skill shall make one front, full-body picture from the character file, with a natural expression and a plain background, and enter it as the reference picture only after the user approves it; without such a request the skill shall make no picture → Acceptance #20
 REQ-21 — No image tool
   IF the user asks to see the character and the platform has no image tool, THEN the skill shall say so and give a description of the character that can be copied to another platform → Acceptance #21
+REQ-22 — Short background
+  The character file shall be able to hold a background of at most four fields, one or two sentences each: present life, one past event with the character's reaction, what these leave on the look, and optionally a want or a flaw; in the quick way the skill shall fill it in and mark it AI 補的, WHEN the user starts from the look the skill shall derive it from the look, WHEN the user does not want one the skill shall leave the whole section out, and the skill shall keep the background story out of every description meant for making a picture → Acceptance #22
 
 ## Design decision
 - One Markdown file per character, `characters/<name>.md` in the folder the user works in, unless the user names another place. It is not saved inside the plugin, because an update replaces that folder (agent-decided).
@@ -61,6 +63,8 @@ REQ-21 — No image tool
 - The text file is the master. After a look at a picture, the file is changed first and the picture is made again from it (user-decided).
 - The skill checks which image tool is present now, names no platform and adds no integration code (user-decided). A style for the picture may be named by the user and applies to that picture only (agent-decided).
 - The image request sends the character's description off the machine. PRINCIPLES pins offline use for lookups only; the user's request to see a picture starts it, and the skill says so before the first one (user-decided).
+- A short background section, all of it optional (user-decided 2026-12-27). Present life means concrete habits, money, home and people, not the job and age again; the past is one event, because no case read gave a designer a full life history except private notes. What it leaves on the look links the story to rows elsewhere in the file. A want or flaw is optional, since no source tied it to clothes. The section stands after 基本資料, and its rows need no lookup (agent-decided). Sources differ on the order, so neither background nor look must come first.
+- Examples in the method files must not be ready answers: trial characters repeated a sample face and a sample scar word for word. Where an example is needed, it shows the form for one clearly odd person (agent-decided).
 - The character is never sexualised if a minor; the skill states this as a rule of its own output.
 - PRINCIPLES non-negotiables 1 and 2 pin REQ-9 and REQ-12.
 
@@ -89,6 +93,9 @@ Everything happens in the conversation. The AI says briefly what it is doing whi
 | Save early | 「先存」 at any time | The file with the open items marked 還沒決定, and its path; the discussion goes on |
 | Does not save | goes on, or ends the conversation | No file is left |
 | Detailed | 「我想慢慢討論」 | One question per message; the user can answer, say 不知道 (several directions), say 你決定 (marked AI 補的) or skip (marked 還沒決定) |
+| Background, quick | gives an idea, says nothing of the past | A short background in the settings, marked AI 補的, that can be changed or removed |
+| Background, look first | describes only the look | A background that explains that look; the look stays as given |
+| No background | 「不要背景」 | The settings without that section |
 | No idea given | asks for a character without any idea | One question about who the character is, with a few directions to choose from |
 | Stop early | 「先這樣」 during the discussion | The settings so far, with the open items marked 還沒決定, and the question whether to save them; from a saved file the user can continue later |
 | Detail made more exact | says only 「長外套」 | The kind of coat that the AI proposes, with its collar, length and buttons marked AI 補的, and its word and tag; 「長外套」 stays 你決定的 |
