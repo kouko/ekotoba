@@ -71,6 +71,9 @@ Neither is an object, such as a cassette box, nor one effect, such as film grain
   dataset holds one, such as crop top.
 - Without a source, leave variants out. Compound names that a list or book uses are leads, no source for "common".
 
+A word that describes garments, such as a length, fit or waistline, is an entry of its own, as sleeve lengths are.
+Its text says where the hem or line falls on the body and names the items it is common for.
+
 ### Necessary conditions
 
 A condition is **necessary** when the look is not recognisable without it.
