@@ -5,12 +5,11 @@ description: Turns an idea for a character into a reusable character file throug
 
 # Character design
 
-The user talks to you as a director talks to a designer: they say who the character is, and you
-turn it into a look, kept in one text file.
+The user is the director, you are the designer: they say who the character is, and you turn it
+into a look, kept in one text file.
 
 Say the Chinese phrases below, and listen for them, in the conversation's language. Paths are
-relative to the folder that holds this file, except `characters/`, which is in the folder the
-user works in.
+relative to this file's folder, except `characters/`, which is in the user's working folder.
 
 ## Which case is it
 
@@ -19,7 +18,7 @@ user works in.
 | Means a character that has a file, by name or by giving the file | "Change a saved character" |
 | Gives an idea | The quick way, unless they ask to go slowly |
 | Says 「我想慢慢討論」 or similar | The detailed way |
-| Wants a character but has no idea yet | Ask one question, who the character is, with a few different directions to choose from; then go on |
+| Wants a character but has no idea yet | Ask one question, who the character is, and offer a few different directions; then go on |
 
 Look in `characters/` when the user names a character. If they ask for a new one whose name has
 a file, or it is unclear which they mean, ask before you design or touch a file: change the
@@ -55,8 +54,8 @@ When every part has been covered, finish with "Make the settings" from step 2.
 ## Make the settings
 
 1. **Decide the look first**, from the user's idea and the methods, in your own words. Do not
-   open the word dataset yet: beginning from its entries narrows the idea. The same holds for the
-   directions that you offer. If the user starts from the look, keep it and derive the 背景 from it.
+   open the word dataset yet, nor for directions you offer: beginning from its entries
+   narrows the idea. If the user starts from the look, keep it and derive the 背景 from it.
    If they want no background, leave that section out and put no past event or life story in
    another one; features may still come from work and daily life.
 2. **Then look up each detail** as in "Look words up", say so briefly, and make the wording exact.
@@ -78,8 +77,8 @@ When every part has been covered, finish with "Make the settings" from step 2.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
-「{短名稱}（見「{段落或項目}」）」, without side, size, state, notes or tag. Only 圖案主題 may also hold
-content that stands nowhere else.
+「{短名稱}（見「{段落或項目}」）」, without side, size, state, notes or tag. For a row named like a
+section, write 見「平常的習慣」的「表情」. Only 圖案主題 may also hold content that stands nowhere else.
 
 **Who decided.** What the user said is 你決定的 and keeps its meaning; what you add or infer is AI 補的.
 
@@ -115,7 +114,7 @@ Read a file when you reach its part; in the quick way, only if you decide that p
 ## Look words up
 
 All lookups go through the `visual-lexicon` skill. Call it by name, or read
-`../visual-lexicon/SKILL.md`, and follow its instructions; never read its data in another way or
+`../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or
 write a tag from memory.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
@@ -144,7 +143,7 @@ tag as `\|`, and tell the user that the stored tag has no backslash.
 Look up every decided row, age, gender and outline included, except 名字, 個性, rows that only
 point, the colour table of an outfit and the rows under 背景 and 可以改和不能改的; these, and a row
 that is 還沒決定, have —. Do not copy the dataset's own marks 已確認 and 未確認 on an entry: they are
-about its sources, not about how well the word fits.
+about its sources, not the word's fit.
 
 If `visual-lexicon` cannot be used, still finish the character, mark every row that would
 have a word 未確認, give no tags, and say why.
@@ -156,10 +155,11 @@ A new character is shown first; nothing is written unless the user agrees.
 1. Show the complete settings in the conversation. Say what was left out and why. Invite
    changes, and ask 「要存成檔案嗎？」 with the path, `characters/<name>.md`. If there is no name yet,
    propose one in the same question.
-2. Save when the user agrees, or at any time when they say 「先存」: then look up nothing more and
-   mark the open items 還沒決定. If the name is missing or taken, ask for it first and write after
+2. Save when the user agrees, or at any time when they say 「先存」: then save before further lookups
+   and mark the open items 還沒決定. If the name is missing or taken, ask for it first and write after
    the answer. Use another place if they name one. Give the path of the saved file. If the
-   discussion goes on, write each later answer to it at once, as in "Change a saved character".
+   discussion goes on, look up and write each later answer at once, as in "Change a saved
+   character"; once every part is covered, look up what is still 未確認.
 
 - Never overwrite a file that is not this character's own, whatever it holds: say that the name
   is taken and ask for another. This holds for sheets and pictures too.
@@ -179,18 +179,19 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   words of a pointer change only if its short name no longer fits. The request also wins over
   不能改: update that row too. All else stays word for word.
 - A changed personality or impression also changes the features that showed the old one, and the
-  pointers to them. A changed 背景 changes the features it explains, and a changed feature changes
-  what 背景 says of it. Keep what else the user decided, and ask about it; 在外觀上留下什麼 no longer
-  lists what the new 背景 does not explain. If the user only removes the 背景, the look stays.
+  pointers to them; 體型 stays, only its pointer goes. A changed 背景 changes the features it explains,
+  and a changed feature changes what 背景 says of it. Keep what else the user decided, and ask about
+  it; 在外觀上留下什麼 no longer lists what the new 背景 does not explain. If the user only
+  removes the 背景, the look stays.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定, and
   ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay.
 - Another outfit is shown first, whole, with its name and both tables. Invite changes and ask whether
-  to add it to the file. Write it only after the user agrees, or at once if they already said to
-  put it straight in the file. The earlier outfits and the character's own settings stay as they are.
-- If a visible feature changes and there is a reference picture or a saved sheet, say that it
+  to add it to the file. Write it only after the user agrees, or at once if they already said
+  to write it directly. The earlier outfits and the character's own settings stay as they are.
+- If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
 
 ## A sheet for an illustrator
@@ -205,8 +206,8 @@ Otherwise ask which.
 
 ## A picture
 
-Only when the user asks to see the character, such as 「畫出來看看」. Never offer the first one. Look
-at the tools you have now for one that makes images.
+Only when the user asks to see the character, such as 「畫出來看看」. Never offer the first one. Check
+your current tools for one that makes images.
 
 **There is one:**
 

@@ -6,7 +6,7 @@ For the AI. Remove every comment from the finished file.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
 - Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline, stands under that outfit, also when the user named it. If it is always worn or carried, it is a 固定配件.
 - Write each value as something that can be seen in a picture; basics, such as a name, and 背景 are plain facts.
-- A *pointer* is 「{短名稱}（見「{段落或項目}」）」, as "Written once" in `../SKILL.md` defines it.
+- "Written once" in `../SKILL.md` defines a *pointer*.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up, or the row only points or is 還沒決定.
 - Keep the two sentences that stand outside the comments, about left and right and about 印象.
@@ -62,6 +62,8 @@ For the AI. Remove every comment from the finished file.
 
 ## 身體
 
+<!-- 剪影: only the overall shape of the outline; parts that shape it, such as hair or stance, as pointers. -->
+
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
 | 體型 | | 還沒決定 | — |
@@ -70,7 +72,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 臉與頭髮
 
-<!-- Brows: only their usual shape; a feeling goes under 表情. Colours: hue plus light, dark or muted. -->
+<!-- Brows: only their usual shape; a feeling goes under 表情. Colours: hue plus light, dark or muted. A beard or lasting wrinkles get a row of their own here, 鬍子 or 皺紋. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -115,7 +117,7 @@ For the AI. Remove every comment from the finished file.
 
 <!-- Only what is true in every outfit; the shares stand under each outfit.
 - 代表色: a pointer to the colour that people remember the character by and where it is. It must be visible in every outfit. If only clothes carry it, point to 常用色.
-- 常用色: the colours usually used in the clothes, each with its hue and how light, dark or muted it is. -->
+- 常用色: the colours usually used in the clothes, each with its hue and how light, dark or muted it is. An outfit may use others too. -->
 
 | 項目 | 顏色和用在哪裡 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -125,7 +127,7 @@ For the AI. Remove every comment from the finished file.
 ## 服裝
 
 <!-- For each outfit: one `###` heading with its own name, its table of garments and, directly below, its table of colours.
-- A one-piece garment replaces the rows 上半身 and 下半身; otherwise, or while the kind is open, delete the row 連身.
+- A one-piece garment replaces the rows 上半身 and 下半身; otherwise, or while the kind is open, delete the row 連身. An apron is a 配件.
 - 版型: how close or loose it sits. 材質: all four in one cell, 「{布料}，{厚薄}，{軟硬}，{光澤}」. Write — where a column cannot apply.
 - 這套的髮型、妝容與固定配件: only what differs from the sections above.
 - 配色組合: the pattern and, in a few words, why it fits.
