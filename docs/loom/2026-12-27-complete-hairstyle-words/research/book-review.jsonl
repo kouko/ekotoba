@@ -77,7 +77,7 @@
 {"list": "9784758012270", "row": "ワッフルパーマ", "page": 33, "outcome": "added", "key_or_id": "hair:waffle_perm", "reason": ""}
 {"list": "9784758012270", "row": "縦ロール", "page": 34, "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
 {"list": "9784758012270", "row": "アフロヘア", "page": 35, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
-{"list": "9784758012270", "row": "ストレートパーマ", "page": 35, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
+{"list": "9784758012270", "row": "ストレートパーマ", "page": 35, "outcome": "left-out", "key_or_id": "ek-000525", "reason": "no look of its own: hotpepper.jp/magazine/425423 and biteki.com/483671 say it makes hair straight just as 縮毛矯正 does and differs in the process (no hot iron). It suits light curl or undoing an earlier perm, and the finish shown is like natural straight hair, held as ek-000525"}
 {"list": "9784758012270", "row": "縮毛矯正", "page": 35, "outcome": "added", "key_or_id": "hair:shukumo_kyosei", "reason": ""}
 {"list": "9784758012270", "row": "スティックパーマ", "page": 35, "outcome": "added", "key_or_id": "hair:stick_perm", "reason": ""}
 {"list": "9784758012270", "row": "巻き髪", "page": 35, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
@@ -191,7 +191,7 @@
 {"list": "9784758012270", "row": "ショート", "page": 92, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784758012270", "row": "ウェーブ", "page": 92, "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
 {"list": "9784758012270", "row": "長髪", "page": 92, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
-{"list": "9784758012270", "row": "ストパ", "page": 92, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
+{"list": "9784758012270", "row": "ストパ", "page": 92, "outcome": "left-out", "key_or_id": "ek-000525", "reason": "short for ストレートパーマ: no look of its own: hotpepper.jp/magazine/425423 and biteki.com/483671 say it makes hair straight just as 縮毛矯正 does and differs in the process (no hot iron). It suits light curl or undoing an earlier perm, and the finish shown is like natural straight hair, held as ek-000525"}
 {"list": "9784758012270", "row": "カラーリング", "page": 92, "outcome": "left-out", "key_or_id": "hair:hair_dyeing", "reason": "Generic word for dyeing, with no look of its own."}
 {"list": "9784758012270", "row": "黒髪ストレート", "page": 93, "outcome": "left-out", "key_or_id": "hair:black_plus_straight", "reason": "Plain compound: black hair + straight hair, both stand."}
 {"list": "9784758012270", "row": "黒髪", "page": 93, "outcome": "held", "key_or_id": "ek-000016", "reason": ""}
