@@ -92,10 +92,10 @@ def test_only_an_outfit_gives_colours_a_share(template):
 
 
 def test_every_field_of_the_template_has_a_complete_definition(template):
-    """A row label, a column or a list item is defined in its own section; a column can also be defined in the first one, for all tables."""
+    """A row label, a column or a list item is defined, purpose included, in its own section; a column can also be defined in the first one, for all tables."""
     held = {heading: tables(body) for heading, body in sections(DEFINITIONS.read_text(encoding="utf-8")).items()}
     shared = next(iter(held))
-    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("項目", "欄") if kind in row and all(row.values())}
+    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("項目", "欄") if kind in row and row.get("What it is for") and all(row.values())}
     undefined = []
     for heading, body in sections(template).items():
         rows = tables(body)
