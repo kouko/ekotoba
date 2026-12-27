@@ -1,6 +1,6 @@
 # Complete hairstyle vocabulary from books and the web — spec
 intent: 2026-12-27-complete-hairstyle-words@c049f80
-confirmed-behavior: 2026-12-27 @e3f64d8
+confirmed-behavior: 2026-12-27 @8ab7748
 pre-build-review: not-required — words are added in existing categories and commands; the one format change, a book as a reference, only adds a case in a private repository
 
 Terms: the **five books** are マンガキャラの髪型資料集, デジタルツールで描く!キャラクターを引き立てる髪の描き方,
@@ -21,7 +21,7 @@ REQ-2 — Common words that the books lack
   WHEN the user searches a common word that only the web sources gave by its recorded Chinese, Japanese or English name, the lookup shall find its entry; French braid, cornrow, pixie cut and mullet shall each find the word they name; a missing name shall be shown as （無資料） and the word shall still be found by its other names → Acceptance #2
 
 REQ-3 — Common words checked on books and web together
-  WHEN the user opens a common word, the lookup shall show its verified visible traits, and its historical background where one is sourced, or mark it 未查證 with the reason listed in the acceptance test report; the traits of a verified common hairstyle shall say in words which elements it consists of → Acceptance #3
+  WHEN the user opens a common word, or any other hair word added by this change, the lookup shall show its verified visible traits, and its historical background where one is sourced, or mark it 未查證 with the reason listed in the acceptance test report; the traits of a verified hairstyle among them shall say in words which elements it consists of → Acceptance #3
 
 REQ-4 — Books as sources
   WHEN the user opens a word whose text rests on a book, the lookup shall show the title and page of the book, also when the text is unverified, and shall show no passage or picture of the book → Acceptance #4

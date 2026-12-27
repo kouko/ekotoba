@@ -31,6 +31,11 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 - Test: A3 positive: every-common-word-verified-or-explained; negative: unsupported-text-stays-unverified; boundary: whole-hairstyle-tells-its-elements. A4 positive: book-based-text-names-its-page; negative: no-book-passage-and-no-chinese-edition-cited.
 - Risk: REQ-3, REQ-4. Researcher and checker are separate agents; the checker reads the page image. A rejected text is rewritten at most twice, then left out, and the word stays unverified with its reason.
 
+**W1-02 Checked texts of the other new words**  after: W1-01  acceptance: 3, 4
+- Files: inputs/, docs/loom/2026-12-27-complete-hairstyle-words/research/, plugin/skills/visual-lexicon/data/, README.md, tests/test_real_dataset.py
+- Test: A3 positive: every-new-word-verified-or-explained; negative: unsupported-text-stays-unverified. A4 positive: book-based-text-names-its-page; negative: no-book-passage-and-no-chinese-edition-cited, both over the new texts.
+- Risk: REQ-3, REQ-4. The user added the 130 new words that are not common (Risk 8). Same research, check and rewrite limits as W1-01; these words are rarer, so more stay unverified. Existing cases preserved, widened to all new words.
+
 ## Simplicity check
 - An unverified text keeps its book references whatever its check says, without a condition — taken
 - No code that joins the two ISBNs of a translation; a guide rule and one data test — taken
@@ -41,6 +46,7 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 ① — what — 只用書，或書＋網路查證並補上常用髮型？
 ① — what — 收齊元素並用文字寫出組成，或另加細分類與連結？
 ① — what — 這個範圍是你要的嗎？
+① — what — 這 130 個只有名稱和分類的新詞，這次先不補，或一起補？
 ② — behaviour — 查詢與來源顯示的結果這樣對嗎？
 
 ## Risks
@@ -51,3 +57,4 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 5. user-decided 2026-12-27: men's hair must not be missed (「男性髮型也不要漏掉歐」). agent-decided: two independent list pages of men's styles also make a word common; W0-02 imports, W1-01 verifies.
 6. agent-decided: each book is registered as its own source in `inputs/sources.json`, so a name taken from it shows the book title without new code.
 7. user-decided 2026-12-27: merge this change through the Loom flow once its checks find no problem (「檢查沒問題就幫我走 loom 流程合併吧」); a failed or unresolved check returns to the user first.
+8. user-decided 2026-12-27: the 130 new words outside the common mark get checked texts in this change too (「這 130 個也一起補完」), known to delay the merge. It widens REQ-3; names, ids and the finished texts of W1-01 stay valid.
