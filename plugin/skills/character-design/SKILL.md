@@ -61,15 +61,17 @@ dataset before step 4, nor for anything you offer: beginning from its entries na
 
 A **plain character** is someone in the background of a picture, 「畫面裡的路人」, or one whom the user
 wants plain, 「要很普通」. Skip steps 1 and 2 and the recognition checks, and add no feature for the sake of
-recognition. Plain clothes or an ordinary life alone do not make a plain character.
+recognition. If 「普通」 describes the person's life, role or clothes, or it is unclear what it describes,
+the character is not plain.
 
 1. **The core first**: what the person wants, insists on and does in a conflict. If the user starts
    from the look, keep it and derive the core and the 背景 from it. If they want no background,
    leave that section out, keep the core, and put no past event or life story in another
    section; features may still come from work and daily life.
 2. **Then the large shape**: the outline that body, hair and clothes make together. If the user has
-   already given all of it, keep it and think of no directions. Otherwise think of three, as in
-   "Three directions by large shape"; if they gave a part, all three keep it.
+   already settled all of it, keep it and think of no directions; the bare name of a garment or
+   hairstyle does not settle its shape. Otherwise think of three, as in "Three directions by large
+   shape"; if they gave a part, all three keep it.
    - The quick way: pick one yourself and go on; the others are shown at the end.
    - The detailed way: tell all three in words, and ask the user to choose, mix them or say 「你決定」.
 3. **Then the details** that are open: face, hair, clothes, objects, colours, habits. The shape
@@ -178,9 +180,11 @@ lookup 未確認, give no tags, and say why.
 ## Show and save
 
 1. Show the complete settings of a new character in the conversation first. Below them, in this order:
-   - If the recognition checks were made, one short line for each: the feature that carries it, or
-     that it is not met, why, and a change you suggest. Say once that you judged this from the
-     text, so it does not promise that a picture will show it.
+   - For a plain character, one short line that says you kept it plain and added nothing for recognition.
+   - If the recognition checks were made, one short line for each: the feature that carries it and how
+     it differs from others of the same kind, or that it is not met, why, and a change you
+     suggest. Say once that you judged this from the text, so it does not promise that a picture
+     will show it.
    - If you picked the direction in the quick way, the two others in one sentence each: the large
      shape and how it feels.
    - What was left out and why.

@@ -85,7 +85,7 @@ Settle the basic shape before the details: 双木樹 p.52. The shape of clothes 
 
 1. Keep the core and all that the user decided the same in all three. Start each direction from a different way in which this person could live out the core.
 2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
-3. Compare every two of the three. They must differ in at least one of these: width, narrowness, mass of the hair, length, slant. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If two would look alike in black, replace one.
+3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
 4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
 
 Say for each direction:
@@ -110,7 +110,7 @@ Compare with several imagined others of the same age, role and world. For each c
 
 For a face, give a form that can be drawn clearly, not "slightly upturned". A manga artist whose story is set in the present tells characters apart by hair, build, fringe and eyes instead of odd outlines, and makes lids and lashes plain in shape: https://rookie.shonenjump.com/info/entry/202310_blog. Brows can be treated in the same way. `[own suggestion]`
 
-To repair a check, first make the form of an existing feature clearer; only then add one, derived like the features of an impression. Write it in its own section and point to it under 辨識特徵. Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
+To repair a check, first make the form of an existing feature clearer; only then add one, derived like the features of an impression. Write it in its own section. Every feature that carries a check, also one that was there before, has a pointer under 辨識特徵. Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
 
 ## Several characters together
 

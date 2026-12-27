@@ -36,7 +36,7 @@ Who the character is, as plain facts.
 
 Who the person is, before any look is decided. It guides stance, expression, way of wearing and carried objects, and never enters the description of a picture. One concrete sentence per row; no lookup.
 
-Leave the section out for a *plain character*: a background character, or one that the user wants plain. Keep it if the user only wants no 背景. If an earlier file has no such section, do not add it unasked.
+Leave the section out for a *plain character*, as `../SKILL.md` defines it. Keep it if the user only wants no 背景. If an earlier file has no such section, do not add it unasked.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
@@ -72,12 +72,12 @@ How the character comes across to someone who only sees them. It may differ from
 
 ## 辨識特徵
 
-What people recognise this character by, among others of the same kind. At least one, usually a few: the row 特徵 1 says which comes first; the others follow, the strongest first. Everything here must be visible in every outfit; an outfit that hides it on purpose says why in its own rows, for a colour under 配色組合.
+What people recognise this character by, among others of the same kind. At least one, usually a few: the row 特徵 1 says which comes first; the others follow, the strongest first. Except for a plain character, every feature that carries a recognition check has a row, also one that was there before the check. Everything here must be visible in every outfit; an outfit that hides it on purpose says why in its own rows, for a colour under 配色組合.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 特徵 1 | What every picture and new outfit must keep in sight, so that the character is not taken for another. If space or detail is short, this stays first | The strongest feature that others of the same kind do not have and that can be seen in a small full-body picture: the outline of the hair, the build, or another large shape or area of colour that lasts. For a plain character, a feature that it already has, however small; add none for the sake of recognition | A small hair clip, a mole, an expression or another small thing → 特徵 2 or later. A feature that only gives an impression → 印象. The feature in full → its own section. A colour for name, interface and goods → 角色標示色 | A pointer; for a colour, see below |
-| 特徵 2（可省略） | Still tells the character apart when the first feature is hidden, such as from behind or in a close view | The next strongest, which may be small: a mark, an accessory, a habit; go on with 特徵 3 if needed | As 特徵 1, but small things may stand here | As 特徵 1. Leave out if one is enough |
+| 特徵 1 | What every picture and new outfit must keep in sight, so that the character is not taken for another. If space or detail is short, this stays first | The strongest feature that others of the same kind do not have and that can be seen in a small full-body picture: the outline of the hair, the build, or another large shape or area of colour that lasts. If the user names another feature as the most important, it stays here; if it is too small to be seen then, the small check is told as not met, with a suggestion. For a plain character, a feature that it already has, however small; add none for the sake of recognition | A small hair clip, a mole, an expression or another small thing that you chose → 特徵 2 or later. A feature that only gives an impression → 印象. The feature in full → its own section. A colour for name, interface and goods → 角色標示色 | A pointer; for a colour, see below |
+| 特徵 2（可省略） | Still tells the character apart when the first feature is hidden, such as from behind or in a close view | The next strongest, which may be small: a mark, an accessory, a habit; go on with 特徵 3 if needed | As 特徵 1, but small things may stand here | As 特徵 1. Leave out if 特徵 1 carries every check, or for a plain character if one is enough |
 | 圖案主題（可省略） | Gives new garments and ornaments a shape to repeat, so that different outfits still belong to one character. A picture shows the shapes, not the name of the theme | The theme whose shapes return on the character, and what carries it in every outfit | What carries it in one outfit → that garment's row | The theme in full if it stands nowhere else, then pointers. Leave out if there is no theme |
 
 **An identifying colour.** If people recognise the character by a colour or a combination of colours, it has a row here, with a pointer to each place: 「{短名稱}（見「髮色」「瞳色」）」. If only clothes carry it, point to 常用色. If hair shape, an accessory or build is what identifies the character, do not add a colour.
