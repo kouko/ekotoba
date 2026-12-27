@@ -40,7 +40,9 @@ def test_marketplace_offers_the_plugin_with_its_skill():
     header = SKILL.read_text(encoding="utf-8").split("---")[1]
 
     assert plugin.resolve() == PLUGIN
-    assert read_json(plugin / ".claude-plugin" / "plugin.json")["name"] == offered["name"] == "ekotoba"
+    manifest = read_json(plugin / ".claude-plugin" / "plugin.json")
+    assert manifest["name"] == offered["name"] == "ekotoba"
+    assert manifest["description"] == offered["description"]
     assert "\nname: visual-lexicon\n" in header and "\ndescription: " in header
     assert [field for field in ("lenses", "photography", "colour schemes") if field not in header] == []
 

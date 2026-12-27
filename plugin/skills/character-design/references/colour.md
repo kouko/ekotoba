@@ -1,0 +1,75 @@
+# Colours
+
+Choose the character's own colours, those that stay the same from picture to picture. The colour of light in a scene belongs to the planning of a single picture.
+
+## When to decide
+
+1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
+2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
+
+## Hair, eye and skin colour
+
+Decide all three. A hue alone, such as "brown", leaves too much open; 臉與頭髮 in `fields.md` gives the form, which garment colours use too. The reason for each colour comes from this person. `[own suggestion]`
+
+## Impressions of hues
+
+Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue can point in opposite directions. The reason comes from the person. `[own suggestion]` This table says nothing about how much area a hue should cover.
+
+| Hue | Tends to suggest |
+|---|---|
+| Red | energy, passion, anger, danger |
+| Yellow | brightness, hope, caution, childlikeness |
+| Green | nature, harmony, calm, growth |
+| Blue | calm, intellect, honesty, sorrow |
+| Purple | mystery, nobility, allure, solitude |
+| Pink | gentleness, cuteness, love |
+| White | purity, innocence, sacredness, transparency |
+| Black | authority, darkness, coolness, villainy |
+
+## Shares of the area
+
+Each outfit has its own pattern (配色組合) and shares, in the table below its garments. Choose the pattern by the impression that the outfit should give, vary it between characters, and do not always take three roles. `[own suggestion]`
+
+| Pattern | Share | Effect | Evidence |
+|---|---|---|---|
+| Three roles | 70:25:5 or 60:30:10 | clear order, balanced | 双木樹 p.48 (70:25:5); https://coconala.com/blogs/3152014/621716 (both, clothes); https://thevou.com/blog/what-is-the-6-3-1-colour-rule-mens-styling-tips/ (60:30:10, menswear) |
+| One colour with a point | about 90:10 | light and clean when mostly white, sharp when mostly black; the small area keeps it from looking flat | https://oceans.tokyo.jp/article/detail/53113 and https://baila.hpplus.jp/fashion/matome/64218 (black and white outfits only); other colours `[own suggestion]` |
+| Two colours, one leading | about 70:30 or 80:20 | clear contrast that still has a lead `[own suggestion]` | https://baila.hpplus.jp/fashion/matome/64218 (white and black, 7:3); https://insideoutstyleblog.com/?p=43301 (80:20) |
+| Two halves | about 50:50 | clear and crisp, or dull | disputed: https://baila.hpplus.jp/fashion/matome/64218 recommends it for black and white; https://www.businesstoday.com.tw/article/category/80732/post/201402020003/ advises against 1:1 |
+| One colour all over | near 100 | refined, with a quiet presence; depth by lightness and material | https://oceans.tokyo.jp/article/detail/53113 (all black); depth `[own suggestion]` |
+
+The patterns are starting points to judge by eye, never a check that fails. `[own suggestion]` The numbers are a craft rule of thumb: no study or author was found behind them. Strong, saturated colours usually balance better in small areas (https://palmerlab.berkeley.edu/Schloss&Palmer.PrefAsym.pdf, p.1063–1064).
+
+- Adjust the shares freely when there is a reason. The user's own shares win, even when no pattern fits. `[own suggestion]`
+- The shares of an outfit add up to about 100. Any hue can take any role; in two halves, both colours are 主色. `[own suggestion]`
+- For three roles, plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
+- Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in 「白色系：{衣物}（約 50%）、{衣物}（約 20%）」 with 約 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
+- Garments, hair and visible accessories count in the shares, 固定配件 included. Everyday skin does not; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair or an accessory, keep them and add 「{頭髮或配件}不計入」 under 配色組合. `[own suggestion]`
+- An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, 配色組合 says why. `[own suggestion]`
+
+## Place of the accent
+
+Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations). Use the accent colour for this. `[own suggestion]` It can be near the face, but it does not have to be: it can also be on another part or spread over the body (seen in the drawings, 双木樹 p.36–39).
+
+First decide what people should notice, then write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
+
+## Combinations of hues
+
+Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
+
+| Combination | Hues | Tends to look |
+|---|---|---|
+| アナログ (analogous) | neighbours on the colour wheel, or one step apart | unified, calm; useful for a team |
+| ダイアード (complementary) | two opposite hues | strong contrast; useful for a single lead |
+| Triad | three hues evenly spaced | rich and balanced |
+| Soft triad | three hues, not evenly spaced | vintage or earthy |
+| Neutral with accents | black, white or grey with one or two hues | focused, sleek; chic or pop (双木樹 p.50) |
+
+## Questions for the user
+
+Ask one at a time, only for what is still open. `[own suggestion]`
+
+- Should people recognise this character by a colour, or by something else, such as hair shape, an accessory or build?
+- Should the colours feel close and calm, or in strong contrast?
+- What should the eye go to first: the face, a garment or an object the character always carries?
+- Are there colours this character would never wear?
