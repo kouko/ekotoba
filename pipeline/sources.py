@@ -23,6 +23,9 @@ mappings.jsonl    {"key"} and optionally "wikidata": item,
                   the count is, and no name or description of the tag. A tag that
                   no list has is refused, unless a list was removed. The build
                   refuses a key without an entry and a tag of two entries.
+                  If the tag is also in "same_tags" of the row, its names and
+                  descriptions join as below, and the tag and its count come from
+                  the list with the highest count
                   "same_tags" are other tags for what the entry shows, such as
                   its new name in a newer list. They are no candidates. Each
                   becomes a tag alias of the entry. Its names, synonyms, aliases
@@ -348,13 +351,13 @@ def _table(*texts):
 
 
 def _read_tagcomplete(text):
-    for tag, field, language, value in _tag_facts(_rows(text), set()):
+    for tag, field, language, value in _tag_facts(COUNT_SOURCE, _rows(text), set()):
         yield tag, field, language, value
         if field == "anime_tag":
             yield tag, "names", "en", tag
 
 
-def _tag_facts(rows, taken):
+def _tag_facts(source, rows, taken):
     """Yield the tag, count and aliases of each row of a tag list, and add its tags and aliases to `taken`."""
     rows = list(rows)
     taken.update(normalise(tag) for tag, *_ in rows)
@@ -362,11 +365,18 @@ def _tag_facts(rows, taken):
         if category not in (GENERAL, META):
             continue
         yield tag, "anime_tag", None, tag
-        yield tag, "usage_count", None, int(count) if count else None
+        yield tag, "usage_count", None, _uses(source, tag, count) if count else None
         for alias in aliases.split(","):
             if normalise(alias) not in taken:
                 taken.add(normalise(alias))
                 yield tag, "tag_aliases", None, alias
+
+
+def _uses(source, tag, count):
+    try:
+        return int(count or 0)
+    except ValueError:
+        raise SourceError(f"{source} counts {tag!r} as {count!r}, which is no number") from None
 
 
 def _read_wangjue520(text):
@@ -468,7 +478,7 @@ def _mapped_tags(mappings, lists):
             keys.setdefault(normalise(row["anime_tag"]), []).append(row["key"])
     claims, found, taken = [], set(), set()
     for source, texts in lists.items():
-        facts = [fact for fact in _tag_facts(_rows(*texts), taken) if normalise(fact[0]) in keys.keys() - found]
+        facts = [fact for fact in _tag_facts(source, _rows(*texts), taken) if normalise(fact[0]) in keys.keys() - found]
         found |= {normalise(tag) for tag, *_ in facts}
         # A Danbooru tag has no spaces; the second list writes them for its underscores.
         claims += _named(source, (
@@ -489,9 +499,15 @@ def _with_highest_counts(claims, texts, mappings, inputs):
     """
     chosen = {normalise(row["key"]) for row in read_rows(Path(inputs, "style-terms.jsonl"), optional=True)}
     kept = {normalise(row[name]) for row in mappings if "anime_tag" in row for name in ("key", "anime_tag")}
-    highest = {}
+    gained = {
+        normalise(row["anime_tag"]): row["key"] for row in mappings
+        if "anime_tag" in row and normalise(row["anime_tag"]) in map(normalise, row.get("same_tags", []))
+    }
+    highest, best = {}, {}
     for source, tag, category, count in _counted_tags(texts):
-        key, uses = normalise(tag), int(count or 0)
+        key, uses = normalise(tag), _uses(source, tag, count)
+        if key in gained and category == GENERAL and (key not in best or uses > best[key][0]):
+            best[key] = uses, tag.replace(" ", "_"), source
         if source == COUNT_SOURCE and (key in chosen or category == META or category == GENERAL and uses >= THRESHOLD):
             kept.add(key)
         elif category != GENERAL or uses < THRESHOLD or key in kept:
@@ -508,8 +524,11 @@ def _with_highest_counts(claims, texts, mappings, inputs):
     admitted = {key: facts for key, facts in highest.items() if key not in aliases}
     claims = [
         claim for claim in claims
-        if claim["field"] not in ("anime_tag", "usage_count") or normalise(claim["key"]) not in admitted
+        if claim["field"] not in ("anime_tag", "usage_count")
+        or normalise(claim["key"]) not in admitted.keys() | {normalise(gained[tag]) for tag in best}
     ]
+    for of, (uses, tag, source) in best.items():
+        claims += _named(source, [(gained[of], "anime_tag", None, tag), (gained[of], "usage_count", None, uses)])
     for uses, tag, source in admitted.values():
         facts = [("anime_tag", None, tag), ("usage_count", None, uses), ("names", "en", tag)]
         claims += _named(source, [(tag, *fact) for fact in facts])

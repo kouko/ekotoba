@@ -360,6 +360,41 @@ def test_renamed_tag_fills_only_an_empty_language(key, names, synonyms, descript
     assert (entry["anime_tag"], entry["usage_count"]) == (None, None)
 
 
+def test_tag_added_to_a_word_without_one_brings_its_names_and_highest_count(inputs, cache, tmp_path):
+    map_tags(inputs)
+    write(inputs / "mappings.jsonl", {
+        "key": "design:round_table", "anime_tag": "animal_ears", "same_tags": ["animal_ears", "box_braids"],
+    })
+
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    entry = load(tmp_path / "data").entries["ek-000003"]
+    assert (shown(entry["anime_tag"]), shown(entry["usage_count"])) == (
+        ("animal_ears", "tagdb-updater"), (950, "tagdb-updater"),  # the first list counts 900
+    )
+    assert [value["value"] for value in entry["tag_aliases"]] == ["beast_ears", "box_braids"]
+    assert {language: shown(value) for language, value in entry["names"].items()} == {
+        "zh": ("圓桌", "getty-aat"), "ja": ("ボックスブレイズ", "tagdb-updater"), "en": ("round table", "ekotoba"),
+    }
+    assert [value["value"] for value in entry["synonyms"]["en"]] == ["animal ears", "box braids"]
+
+
+@pytest.mark.parametrize(("source", "file", "row"), [
+    ("tagcomplete", "tagcomplete.csv", "odd_tag,0,many,"),
+    ("amenorira", "amenorira-general.csv", "odd_tag,0,,名,1.5k,"),
+])
+def test_count_that_is_no_number_is_refused(source, file, row, inputs, cache):
+    content = f"{(cache / file).read_text(encoding='utf-8')}{row}\n"
+    (cache / file).write_text(content, encoding="utf-8")
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    [snapshot] = [snapshot for snapshot in register["snapshots"][source] if snapshot["path"] == file]
+    snapshot["sha256"] = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    write(inputs / "sources.json", register)
+
+    with pytest.raises(SourceError, match=f"{source}.*'odd_tag'"):
+        read_claims(inputs, cache)
+
+
 @pytest.mark.parametrize(("key", "tags", "message"), [
     ("cat_ears", ["no_such_tag"], "cat_ears.*'no_such_tag'.*no tag list"),
     ("design:absent", ["box_braids"], "design:absent.*'box_braids'.*no such word"),

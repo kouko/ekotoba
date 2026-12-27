@@ -92,7 +92,7 @@ MOVED = {  # key of the entry that a name left -> the name, its Simplified form,
 DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
     "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
-    "ショタ", "幼女", "[蘿萝]莉(?!塔)", "正太",
+    "ショタ", "幼女", "[蘿萝]莉(?!塔)", "[蘿萝洛][莉麗丽]塔(?:情[結结]|控)", "正太",
 )
 FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
     "bitch_brat", "child_on_child", "kodomo_doushi", "kono_lolicon_domome", "loli", "lolicon", "mesugaki",
@@ -201,6 +201,7 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     refused = (
         "蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス",
         "姫ロリコン", "面白ロリ", "白ロリ少女", "甜蘿莉控", "古典萝莉控", "黒ロリとロリ",
+        "蘿莉塔情結", "萝莉塔情结", "萝莉塔控", "蘿莉塔控", "洛麗塔情結",
     )
     dress = (
         "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
