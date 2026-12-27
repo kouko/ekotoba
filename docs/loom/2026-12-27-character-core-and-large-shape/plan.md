@@ -1,6 +1,6 @@
 # Person and large shape before details — plan
-intent: 2026-12-27-character-core-and-large-shape@5054029
-spec: docs/loom/2026-12-27-character-core-and-large-shape/spec.md@0555123
+intent: 2026-12-27-character-core-and-large-shape@4f72b14
+spec: docs/loom/2026-12-27-character-core-and-large-shape/spec.md@a6d91a1
 charter: 1.1
 
 ## Task DAG

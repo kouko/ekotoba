@@ -1,35 +1,37 @@
 # Core and large shape in character-design — acceptance test evidence
 
-Tried on 2026-12-27, in a clean copy of the project at 47f9e09.
+Tried on 2026-12-27, in a clean copy of the project at 53bf319.
 
 First run at 2259225 by testers A to D: rows 1 to 13 `works`, row 14 `partly` (concept.md:91-99 had no source or mark).
 Fixed in 47f9e09. Testers E and F, who had touched neither the change nor the first run, tried the affected rows again.
-The complete package suite passed at both commits (`uv run pytest`, through `package-tests`). Paths under
+The branch was then rebased onto e58c3be (#9, hairstyle words): 47f9e09 became 4051bf3 and 2259225 became 8bbc4dd, with
+character-design byte-identical. Tester G tried a complete character at 53bf319 and judged for every row whether #9 could change it.
+The complete package suite passed at all three commits (`uv run pytest`, through `package-tests`). Paths under
 `/private/tmp/` in the reports below point to temporary files that are not kept.
 
 ## 1. 只給一句角色想法時，角色設定會寫出人物核心：想要什麼、堅持什麼、遇到衝突怎麼做。
-- Evidence: the row's entry in the reports below, tester A, B; again E.
+- Evidence: the row's entry in the reports below, tester A, B; again E, G.
 
 ## 2. 快速做法會顯示一個完整的角色，並各用一句話列出另外兩個大形狀明顯不同的方向；使用者可以改選。
-- Evidence: the row's entry in the reports below, tester A, C; again F.
+- Evidence: the row's entry in the reports below, tester A, C; again F, G.
 
 ## 3. 詳細做法會讓使用者從三個大形狀明顯不同的方向中選擇、混合，或請 AI 決定。
 - Evidence: the row's entry in the reports below, tester B; again F.
 
 ## 4. 三個方向的差別包含身體、頭髮或衣服的整體形狀，不是只換顏色、小配件或表情。
-- Evidence: the row's entry in the reports below, tester A, B.
+- Evidence: the row's entry in the reports below, tester A, B; again G.
 
 ## 5. 角色設定的「剪影」寫出哪裡寬、哪裡窄和頭髮的形狀；每套服裝另外寫出「整套輪廓」。
-- Evidence: the row's entry in the reports below, tester A, C.
+- Evidence: the row's entry in the reports below, tester A, C; again G.
 
 ## 6. 第一個辨識特徵在縮小的全身圖裡也看得出來，不是只有小髮夾這類細節。
-- Evidence: the row's entry in the reports below, tester A.
+- Evidence: the row's entry in the reports below, tester A; again G.
 
 ## 7. 換上和別人相同的白襯衫後，角色設定裡仍有髮型和長相的特徵可以認出角色。
-- Evidence: the row's entry in the reports below, tester A; again E.
+- Evidence: the row's entry in the reports below, tester A; again E, G.
 
 ## 8. 只看臉時，角色設定裡至少有一個臉部特徵可以認出角色，而且不是只靠表情。
-- Evidence: the row's entry in the reports below, tester A.
+- Evidence: the row's entry in the reports below, tester A; again G.
 
 ## 9. 使用者已經決定的外觀不會因為比較方向或辨識檢查而改變；無法通過時，會說明原因並提出建議。
 - Evidence: the row's entry in the reports below, tester B; again E.
@@ -38,13 +40,13 @@ The complete package suite passed at both commits (`uv run pytest`, through `pac
 - Evidence: the row's entry in the reports below, tester B; again E.
 
 ## 11. 存好的檔案只有選定的方向，沒有其他方向的內容。
-- Evidence: the row's entry in the reports below, tester C; again F.
+- Evidence: the row's entry in the reports below, tester C; again F, G.
 
 ## 12. 給產圖用的描述先寫整體形狀再寫細節，而且沒有人物核心的內容。
-- Evidence: the row's entry in the reports below, tester C; again F.
+- Evidence: the row's entry in the reports below, tester C; again F, G.
 
 ## 13. 沒有人物核心和整套輪廓的舊角色設定檔仍可讀取和修改，沒有要求的部分不變。
-- Evidence: the row's entry in the reports below, tester C; again F.
+- Evidence: the row's entry in the reports below, tester C; again F, G.
 
 ## 14. 新增的做法都附有書名和頁碼或網址；沒有來源的標明是自訂的建議。
 - Evidence: the row's entry in the reports below, tester D; again E.
@@ -52,20 +54,20 @@ The complete package suite passed at both commits (`uv run pytest`, through `pac
 ## UI flows
 - 1, 2: A, F. 3: B, F. 4, 5: A, only as far as the directions. 6, 7: B, E. 8, 9: C, F. 10: C, F. 11: C. 12: C, F, text only.
 
-## Re-run on 2026-12-27, at 47f9e09
-- 1: re-tested — see tester E
-- 2: re-tested — see tester F
+## Re-run on 2026-12-27, at 47f9e09 and 53bf319
+- 1: re-tested — see tester E, G
+- 2: re-tested — see tester F, G
 - 3: re-tested — see tester F
-- 4: carried over — 2259225..47f9e09 changes no rule that this row was judged by
-- 5: carried over — 2259225..47f9e09 changes no rule that this row was judged by
-- 6: carried over — 2259225..47f9e09 changes no rule that this row was judged by
-- 7: re-tested — see tester E
-- 8: carried over — 2259225..47f9e09 changes no rule that this row was judged by
+- 4: re-tested — see tester G
+- 5: re-tested — see tester G
+- 6: re-tested — see tester G
+- 7: re-tested — see tester E, G
+- 8: re-tested — see tester G
 - 9: re-tested — see tester E
 - 10: re-tested — see tester E
-- 11: re-tested — see tester F
-- 12: re-tested — see tester F
-- 13: re-tested — see tester F
+- 11: re-tested — see tester F, G
+- 12: re-tested — see tester F, G
+- 13: re-tested — see tester F, G
 - 14: re-tested — see tester E
 
 ## Tester A, at 2259225
@@ -359,3 +361,75 @@ Which outfit in a new conversation; other outfits checked for 整套輪廓 and �
 1. minor, SKILL.md:50. When the question already came with three directions, the first 「不知道」 asks for "several clearly different answers": three new directions, or the same three put more simply? I did the second. Close it with half a sentence.
 2. minor, SKILL.md:230 and 238. For a file without a core, only the row 想要的東西或缺點 is named. That objects and habits which showed the old want change too follows only from "a changed 背景 changes the features it explains". I applied that; naming it would be safer.
 3. minor, SKILL.md:209-213. The user's orange was a note in the row of a coat that the new shape removed. It survived because 常用色 holds it too. A colour or detail decided only for a removed garment has no stated place to go. I also had to reword 「外衣」 to 「外衣或圍裙」 in a 你決定的 row.
+
+## Tester G, at 53bf319
+
+### Tester G: re-test after the trunk sync
+
+Tested commit: 53bf319, clean clone in `G/clone`. The trial used only the clone's skill files and its `ekotoba` command.
+The package suite was not run (the orchestrator runs it). No image was generated: recognition is judged from text.
+
+Limits of this run:
+- One tester played both user and AI, so it shows that the text leads to the result, not that every AI will follow it.
+- The earlier briefs (`packet.md`, `retest.md`) were read before the trial. They name some row topics. The 14 Acceptance lines were read only after the character was saved.
+- In the second reply of `conversation.md` the full settings are not repeated: they are those of the saved file.
+- One combined shell command was refused once by a guard (heredoc plus an expanded command). It was not retried; files were then written with the edit tool.
+
+#### 1. What changed
+
+- `plugin/skills/character-design`: tree `ea2495f69a51341ab4b21f3f82202e1c8de3a563` at both 47f9e09 and 53bf319; `git diff --quiet` is clean. Byte-identical.
+- #9 (5ef0a74..e58c3be), visual-lexicon `SKILL.md`: one line. A source that is a book is cited by title and page instead of URL and access date.
+- Command output: `show` prints a book as page and ISBN, and says 「不收錄書籍原文」 where a book has no quote. `find`, `check`, `search` and `design` have no code change.
+- Data (`G/hair_check.py`): 9812 -> 10328 entries, all 516 added ones in the hair file; no id lost; 7413 -> 7555 tags, none lost. So no tag in an older character file became invalid.
+
+#### 2. Trial (`G/conversation.md`, `G/characters/簡禾.md`)
+
+User: 「一個在夜市擺攤的年輕女生，其他你決定」 -> 「我改要第一個，頭髮很大的那個」 -> 「好，存吧」.
+- First character: hair tied upright on the crown, triangle of very wide trousers. Two other directions: hair wider than the shoulders over a narrow column; a slanting figure with one long side braid.
+- Switch before saving: name, core, background, face, brows, scar, gaze, expression and hand habit stayed. Hair, 剪影, 整套輪廓, clothes, shares, stance width and the place of the red cord changed, because the new shape contradicted them.
+
+Hair lookups, new or newly described entries used:
+
+| Detail | Entry | Result |
+|---|---|---|
+| Upright fountain-like tuft | 沖天辮 ek-011448 (new, no tag) | Exact fit. `topknot` is a wound bun and `high_ponytail` sits further back; both descriptions made that clear |
+| No fringe | 無瀏海 ek-011378 (new, no tag) | Fits |
+| Tuft too short for the tie | `loose_hair_strand` | Fits; its new description names hair too short to reach the tie |
+| Hair widening downwards | Aライン ek-011188 `triangle-shaped_hair` (new) | Fits; no Chinese name |
+| Small dense curls | 羊毛卷 ek-011497 (new, no tag) | Fits |
+| Very large hair | `big_hair` | Fits |
+
+#### 3. Tags and answers
+
+- All 34 tags of the conversation and the file: `check` gives 確認 for each, exit 0.
+- `show` on all 516 added entries: exit 0, no error output. `check` on the 141 added tags: exit 0.
+- Ten further hair ideas (frizzy, buzz cut, half updo, streaks, bob, wolf cut, see-through fringe, low bun, claw clip, wet hair): a fitting entry was among the five shown each time. Unrelated hits such as `bubble_tea` for `bob` are the in-word matching that `SKILL.md` warns about.
+
+#### 4. Rows
+
+| Row | State | Verdict | Evidence or reason |
+|---|---|---|---|
+| 1 | re-tested | works | 人物核心 holds all three rows, one concrete sentence each, from a one-sentence idea |
+| 2 | re-tested | works | Complete character, two others in one sentence each, switch done before saving |
+| 3 | carried over | - | Directions are made and chosen before any lookup (steps 1-2), and the skill text is identical |
+| 4 | re-tested | works | Pairwise: low triangle / wide hair over a column / slant. Width, hair mass and slant differ |
+| 5 | re-tested | works | 剪影 and 整套輪廓 state wide, narrow, hair shape and length, before and after the switch |
+| 6 | re-tested | works | 特徵 1 is the upright tuft, then the hair wider than the shoulders |
+| 7 | re-tested | works | Hair, plus short thick brows cut off square |
+| 8 | re-tested | works | The square-cut brows are a form of the face at rest, not an expression |
+| 9 | carried over | - | Protected by rules of character-design ("a word never replaces what the user decided"), identical; #9 changes no such rule |
+| 10 | carried over | - | A plain character skips directions and checks by rule before lookup; more hair words add no feature |
+| 11 | re-tested | works | `grep` for the other directions, check lines, template comments and 還沒決定 in the saved file finds nothing |
+| 12 | re-tested | works | `G/picture-description.md`: view, overall shape, details; no core or background. New hair words could enter it, so it was tried |
+| 13 | re-tested | works | `G/old/`: file from the 5ef0a74 template, hair changed to ツイストパーマ (new entry). `diff` shows two rows, 髮型 and 剪影 (which said the hair lies flat); nothing added |
+| 14 | carried over | - | Method files and citations are byte-identical; #9 does not touch them |
+
+Row 13 used the unedited earlier file of tester F (`F/b/0-earlier.md`) as its start.
+
+#### 5. Defects
+
+None of severity important.
+
+- Minor, `plugin/skills/visual-lexicon/data/visual-basics-hair.jsonl` (ek-011188, ek-011479): some new entries have only a Japanese name, so a Chinese character file shows 「Aライン」 or 「ツイストパーマ」. This follows the no-own-translation rule; the content column explains the look.
+- Minor, `plugin/skills/character-design/SKILL.md` ("Look words up", last-column form): it does not say which name to write when an entry has no name in the conversation's language. The stored Japanese name was used.
+- For the orchestrator: the assembled `acceptance-test-report.md` still says "Tried on ... at 47f9e09".
