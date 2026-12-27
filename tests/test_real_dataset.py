@@ -64,9 +64,8 @@ BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
 BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 BEFORE_COUNTS = BEFORE.with_name("before-counts.json")
-COUNTED = {  # source -> the columns of a tag, its category, its count and its aliases, and what parts the aliases
-    "tagcomplete": (0, 1, 2, 3, ","), "tagdb-updater": (0, 1, 2, 3, ","),
-    "amenorira": (0, 1, 4, 2, "|"), "wangjue520": (0, 2, 3, 6, "|"),
+COUNTED = {  # source -> the columns of a tag, its category and its count
+    "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
@@ -852,28 +851,25 @@ def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
 
 
 def common_tags(cache):
-    """Return {general tag that a list counts 1,000 times or more: the tags that a list gives it as an alias}."""
-    common, owners = {}, {}
+    """Return the general tags that a list counts 1,000 times or more."""
+    common = set()
     register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
-    for source, (tag, category, count, aliases, mark) in COUNTED.items():
+    for source, (tag, category, count) in COUNTED.items():
         for file in register["snapshots"][source]:
             with (cache / file["path"]).open(encoding="utf-8-sig", newline="") as stream:
                 for row in csv.reader(stream):
-                    if row[category] in ("0", "通用"):
-                        for alias in filter(None, row[aliases].split(mark)):
-                            owners.setdefault(normalise(alias), set()).add(normalise(row[tag]))
-                        if int(row[count] or 0) >= 1000:
-                            common[normalise(row[tag])] = set()
-    return {tag: owners.get(tag, set()) for tag in common}
+                    if row[category] in ("0", "通用") and int(row[count] or 0) >= 1000:
+                        common.add(normalise(row[tag]))
+    return common
 
 
 def without_an_outcome(common, dataset):
-    """Return the tags of `common` in no entry, for which neither they nor a tag they are an alias of has a reason."""
+    """Return the tags of `common` that no entry holds and that have no reason of their own."""
     held = {normalise(text) for entry in dataset.entries.values() for text in texts(entry, "anime_tag", "tag_aliases")}
     explained = {
         normalise(row["key"]) for row in stored("selection") if row["status"] in ("rejected", "review") and row["reason"].strip()
     }
-    return sorted(tag for tag, owners in common.items() if tag not in held and not explained & {tag, *owners})
+    return sorted(common - held - explained)
 
 
 def test_every_common_tag_has_an_outcome(dataset, cache):  # noqa: F811

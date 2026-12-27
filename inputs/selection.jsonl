@@ -3652,6 +3652,7 @@
 {"id": "ek-001606", "key": "colored_tips", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002831", "key": "colored_tongue", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002679", "key": "colorful", "status": "selected", "reason": null, "core": false}
+{"id": "ek-013990", "key": "colorful_background", "status": "selected", "reason": null, "core": false}
 {"id": "ek-012080", "key": "colorful_clouds", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008749", "key": "colour_cycling", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009542", "key": "colour_negative_film", "status": "selected", "reason": null, "core": false}
@@ -5875,6 +5876,7 @@
 {"id": "ek-005335", "key": "family_crest", "status": "selected", "reason": null, "core": false}
 {"id": "ek-012492", "key": "fan_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "fanbox_username", "status": "rejected", "reason": "網站或檔案附帶的資訊，不是畫面內容", "core": false, "origin": "rule"}
+{"id": null, "key": "fanchild", "status": "rejected", "reason": "假想角色子女的設定，沒有固定的可見形式", "core": false, "origin": "ai"}
 {"id": "ek-000123", "key": "fang", "status": "selected", "reason": null, "core": true}
 {"id": "ek-001670", "key": "fang_out", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011526", "key": "fanged_bangs", "status": "selected", "reason": null, "core": false}

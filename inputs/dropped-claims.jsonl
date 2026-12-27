@@ -362,6 +362,7 @@
 {"key": "color_grading", "field": "names", "language": "zh", "source": "wikidata", "hash": "5ef672a06cc191a7d478cac9a9cff2a57bdad270ba3327cffeebe0ef41a0686a", "reason": "wrong"}
 {"key": "color_grading", "field": "synonyms", "language": "ja", "source": "wikidata", "hash": "327ac169c875056a95ab962ed3c750a106e9de9064b11c6ef166dc6c1f06fd3b", "reason": "wrong"}
 {"key": "colored tips", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "decc420cf60a56b5f4f6f0f72d093f956d4c948c0cff7d9c3a05122f8c4f387a", "reason": "wrong"}
+{"key": "colorful_background", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "40dd969bf330a1cf7d12ef1d608082a98694680389a47612059ca88a22e5d886", "reason": "wrong"}
 {"key": "column lineup", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "5ca0423bc490ae8c443ce2885e65a5b63f0057d3dc00094aa86961757297c51e", "reason": "wrong"}
 {"key": "come hither", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "7ddc7697343aa09024d242618210d06d31cb9ceb436bb8045dd19b9bcf3fe863", "reason": "wrong"}
 {"key": "comparison", "field": "names", "language": "ja", "source": "tagdb-updater", "hash": "fb8791a7645ec8e37e1ef43ed43fc6f9aa596a1ee5aefe4e085f3799c054e6cd", "reason": "wrong"}

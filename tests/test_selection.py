@@ -184,6 +184,22 @@ def test_alias_of_a_tag_that_is_no_candidate_is_one(root):
     assert counts(root)["thick_paint"] == 5000
 
 
+def test_alias_of_a_tag_without_an_entry_is_a_candidate(root):
+    write_sources(root, TAGS, ELSEWHERE)
+    before = counts(root)
+    without = [{"key": "jitome", "verdict": "review"}, {"key": "impasto", "verdict": "reject"}]
+
+    save(root, select("grape"), *({**row, "reason": "unclear"} for row in without), partial=True)
+
+    freed = before | {"scornful_eyes": 5000, "thick_paint": 5000}
+    assert counts(root) == freed
+    freed_verdicts = [{**without[1], "key": key, "reason": "unclear"} for key in ("scornful_eyes", "thick_paint")]
+    save(root, *freed_verdicts, partial=True)
+    assert counts(root) == freed
+    save(root, select("impasto"), partial=True)  # it can hold its alias again
+    assert counts(root) == {key: count for key, count in freed.items() if key != "thick_paint"}
+
+
 def test_entry_shows_the_highest_count_and_its_list(root):
     write_sources(root, TAGS, ELSEWHERE)
     chosen = ["grape", "two_people", "rare_thing"]

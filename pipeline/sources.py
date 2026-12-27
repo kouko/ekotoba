@@ -164,7 +164,8 @@ def read_claims(inputs, cache):
     COUNT_SOURCE, has its tag and highest count from the list that gives it, the
     first of equal ones, which also names it in English. The others keep their
     facts: a mapped tag, a meta tag and a term of style-terms.jsonl that
-    COUNT_SOURCE has.
+    COUNT_SOURCE has. An alias of such a tag is no tag of its own, unless
+    selection.jsonl rejects its owner or holds it for review.
     """
     register = read_register(inputs)
     texts = {
@@ -496,6 +497,7 @@ def _with_highest_counts(claims, texts, mappings, inputs):
     """Return the claims with the tag, count and English name of each tag that the highest count admits.
 
     An alias of a tag that is admitted or keeps its facts stays an alias, and so does one that a correction added.
+    A tag that selection.jsonl rejects or holds for review has no entry to keep an alias, so it hides none.
     """
     chosen = {normalise(row["key"]) for row in read_rows(Path(inputs, "style-terms.jsonl"), optional=True)}
     kept = {normalise(row[name]) for row in mappings if "anime_tag" in row for name in ("key", "anime_tag")}
@@ -516,7 +518,10 @@ def _with_highest_counts(claims, texts, mappings, inputs):
             highest[key] = uses, tag.replace(" ", "_"), source
     corrections = read_rows(Path(inputs, "corrections.jsonl"), optional=True)
     aliases = {normalise(row["add"]) for row in corrections if row["field"] == "tag_aliases" and "add" in row}
-    owners = kept | highest.keys()
+    selection = read_rows(Path(inputs, "selection.jsonl"), optional=True)
+    owners = (kept | highest.keys()) - {
+        normalise(row["key"]) for row in selection if row["status"] in ("rejected", "review")
+    }
     aliases |= {
         normalise(claim["value"]) for claim in claims
         if claim["field"] == "tag_aliases" and normalise(claim["key"]) in owners
