@@ -39,9 +39,9 @@ Dark takes less important parts back (gurney p.68). It can also hide something, 
 
 ## One exception to real light
 
-Light is possible by default. If it hides what the story needs, first move the lamp, the person or the viewer. Only if this fails, or if the unreal light is itself the point, make an exception. Known examples: a table and children kept brighter than the lamp would allow, so that the food looks good (https://ddnavi.com/article/d1051618/a/), and a shadow with nothing to cast it, to lead the eye (hikari p.158).
+Light is possible by default. If it hides what the story needs, first move the lamp, the person or the viewer. Only if this fails, or if the unreal light is itself the point, think of an exception. Known examples: a table and children kept brighter than the lamp would allow, so that the food looks good (https://ddnavi.com/article/d1051618/a/), and a shadow with nothing to cast it, to lead the eye (hikari p.158).
 
-- The AI adds at most one unreal light to a picture, and none if the user asked for realism. Such a light only helps to show the scene; it is no event in it. Those that the user wants all stay. `[own suggestion]`
+- For an everyday idea, add none yourself; suggest it to the user in one line. In a picture whose world already differs from reality, add at most one. Those that the user wants all stay. `[own suggestion]`
 - Each goes under 刻意不合理的地方, with what it does for the story. "Looks better" is no purpose. Without a purpose, it is a mistake: repair it. `[own suggestion]`
 
 ## Colour, after composition and light

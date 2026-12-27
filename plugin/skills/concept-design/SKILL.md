@@ -51,6 +51,7 @@ pictures.
    - If there is a story: what belongs only to it, and why.
    - What the user needs to know, one line each, only if it applies: a check that is not met, two
      of their points that contradict each other, no file for a named character, something left out,
+     an unreal light that you suggest,
      why lookups failed. Say once in the conversation that you judged the setting as text and have
      seen no picture of it.
    - If the user gave no story and did not decline one: the four other stories, numbered 2 to 5,

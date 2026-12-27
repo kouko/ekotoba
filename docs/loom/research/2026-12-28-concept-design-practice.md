@@ -187,7 +187,7 @@ only on request.
 ### Distance from reality
 
 Source: RIKUNO (上村雅春), 《日本动漫绘画中的人物设计 2》, 电子工业出版社, 2018, the Chinese edition of a
-Film Art book of 2016; printed pages 68–71, read as page images on 2026-12-27.
+Film Art book of 2016; printed pages 68–71, read as page images on 2026-12-28.
 
 - The author gives works an "F value": how far their world is from reality, and how much of that
   their viewers accept. It is meant to fit a character's look to the world and the audience.
