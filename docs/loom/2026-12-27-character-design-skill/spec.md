@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — spec
-intent: 2026-12-27-character-design-skill@b74163d
-confirmed-behavior: 2026-12-27 @ac5ff5c
+intent: 2026-12-27-character-design-skill@b508995
+confirmed-behavior: 2026-12-27 @e429098
 pre-build-review: not-required — private repository, one added skill made of instructions and templates, no dataset change and no change to an existing command
 
 ## Requirements
@@ -43,11 +43,15 @@ REQ-18 — Upper and lower clothes apart
 REQ-19 — No drawing style
   WHEN the user mentions a drawing style, the skill shall leave it out of the character file and tell the user that it is chosen when the prompt is written → Acceptance #19
 REQ-20 — A picture on request
-  WHEN the user asks to see the character and the platform has an image tool, the skill shall make one front, full-body picture from the character file, with a natural expression and a plain background, and enter it as the reference picture only after the user approves it; without such a request the skill shall make no picture → Acceptance #20
+  WHEN the user asks to see the character and the platform has an image tool, the skill shall make one front, full-body picture from the character file, with the character's usual expression and a plain background, and enter it as the reference picture only after the user approves it; without such a request the skill shall make no picture → Acceptance #20
 REQ-21 — No image tool
   IF the user asks to see the character and the platform has no image tool, THEN the skill shall say so and give a description of the character that can be copied to another platform → Acceptance #21
 REQ-22 — Short background
   The character file shall be able to hold a background of at most four fields, one or two sentences each: present life, one past event with the character's reaction, what these leave on the look, and optionally a want or a flaw; in the quick way the skill shall fill it in and mark it AI 補的, WHEN the user starts from the look the skill shall derive it from the look, WHEN the user does not want one the skill shall leave the whole section out, and the skill shall keep the background story out of every description meant for making a picture → Acceptance #22
+REQ-23 — Colours of each outfit
+  The character file shall hold, for each outfit, a colour pattern and the approximate share of each colour with the garments that carry it, counting near colours as one group; the skill shall let the user's own shares win, and shall keep the character's representative colour visible in every outfit → Acceptance #23
+REQ-24 — A feature is written in full once
+  The character file shall hold the full content of a feature in one section only, and wherever else the feature is named, the skill shall write a short name that is clear by itself and the section to look in → Acceptance #24
 
 ## Design decision
 - One Markdown file per character, `characters/<name>.md` in the folder the user works in, unless the user names another place. It is not saved inside the plugin, because an update replaces that folder (agent-decided).
@@ -64,6 +68,13 @@ REQ-22 — Short background
 - The skill checks which image tool is present now, names no platform and adds no integration code (user-decided). A style for the picture may be named by the user and applies to that picture only (agent-decided).
 - The image request sends the character's description off the machine. PRINCIPLES pins offline use for lookups only; the user's request to see a picture starts it, and the skill says so before the first one (user-decided).
 - A short background section, all of it optional (user-decided 2026-12-27). Present life means concrete habits, money, home and people, not the job and age again; the past is one event, because no case read gave a designer a full life history except private notes. What it leaves on the look links the story to rows elsewhere in the file. A want or flaw is optional, since no source tied it to clothes. The section stands after 基本資料, and its rows need no lookup (agent-decided). Sources differ on the order, so neither background nor look must come first.
+- Material of a garment is one column, 材質, which names the cloth, its thickness, softness and sheen; fit is its own column, 版型. Four narrow columns were mostly empty or repeated (user-decided 2026-12-27).
+- The word and tag stay in the row of the description; a separate tag table was rejected, since it splits what belongs together (user-decided 2026-12-27).
+- 配色 holds the colours that stay in every outfit, 代表色 and 常用色, without shares. "Main colour" means the largest area in some sources and the most typical colour in others, so the two are separate fields. Each outfit has its own small colour table with pattern and shares (user-decided 2026-12-27). Its rows only repeat colours of garments and hair, so they have no lookup (agent-decided).
+- Five colour patterns are in the colour method as starting points, each with its evidence; the AI picks one by the impression and gives the reason, and may adjust it (user-decided 2026-12-27). Shares are a craft rule of thumb: neither 70:25:5 nor 60:30:10 could be traced to a study or an author.
+- Near colours that read as one when the figure is small are one group with one share, and may be divided inside it. No source for this was found, so it is marked as own suggestion (user-decided 2026-12-27).
+- A short name in a second place carries no tag; the tag stands where the content is. A description for a picture is written from the full sections (user-decided 2026-12-27).
+- The description of a picture names each garment with its colour and does not rely on percentages, because tests of image models show weak control of numbers and colours; area shares themselves were not tested there (agent-decided).
 - Examples in the method files must not be ready answers: trial characters repeated a sample face and a sample scar word for word. Where an example is needed, it shows the form for one clearly odd person (agent-decided).
 - The character is never sexualised if a minor; the skill states this as a rule of its own output.
 - PRINCIPLES non-negotiables 1 and 2 pin REQ-9 and REQ-12.
@@ -102,6 +113,7 @@ Everything happens in the conversation. The AI says briefly what it is doing whi
 | Existing file | names a character that has a file, or gives the file | The AI reads it and asks only what to change; the change is saved at once, and each changed item is shown with old and new value |
 | Only trying a change | 「試試看紅頭髮，先不要改檔案」 | The changed settings in the conversation; the file stays as it was until the user agrees |
 | Same name, other character | a new character whose file name is taken | The AI says so and asks whether to change the existing one or use another name; the existing file is not overwritten |
+| Own colour shares | 「黑色七成，紅色三成」 | The outfit with exactly these shares, marked 你決定的, also where no pattern fits |
 | New outfit | 「幫她加一套冬天的衣服」 | The new outfit in the conversation, with an invitation to change it and the question whether to add it to the file; nothing is written yet. After 「好」, it stands in the file under its own name; the earlier outfits stay |
 | One-picture content or style | 「她站在雨中，水彩風」 | The AI says that the rain is for planning that picture and the style for writing the prompt, and that neither is in the file |
 | Lookup not available | any | The character is finished; all tags are marked 未確認 and the AI says why |
