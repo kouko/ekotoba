@@ -4,14 +4,14 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour, but not if the character hides it. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
+1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
 2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## A special colour
 
 A *special colour* means something to this character for a concrete reason: something in their work, daily life, past, theme or core ties them to this colour and not to another. All of this section is `[own suggestion]`.
 
-- Look for the reason in what is already settled. If there is none, there is no special colour: leave 顏色的由來 out, and choose colours from personality and theme. That a colour suits the personality is not a reason. Never make up a liking, or an event to explain a colour.
+- Look for the reason in what is already settled. If there is none, there is no special colour: leave 顏色的由來 out, and choose colours from personality and theme. That a colour suits the personality or comes with the job is not a reason; what this person did or lived through with it is. Never make up a liking, or an event to explain a colour.
 - What the user says that a colour means to the character is a reason, a stated liking too; write it as they said it and add no cause. If they only give a garment a colour, use it there and leave 顏色的由來 out.
 - Settle whether the character wants the colour to be seen, hides it or does not care. If the user has not said, derive it from the core.
 - A plain character has a special colour only if the user gave both the colour and its reason.
@@ -58,7 +58,7 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 
 ## Place of the colours
 
-Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
+Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. `[own suggestion]` The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
 
 | The character | Place | Role in this outfit |
 |---|---|---|
@@ -68,15 +68,15 @@ Decide this for each outfit, once its garments and the carried objects are settl
 
 Write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
 
-- A special colour of the hair, eyes or skin stays in its own row under 臉與頭髮. Shown: it needs no second place on the clothes; hair or unusual skin has the role of its area, eyes have none. Hidden: the row of the garment or accessory that covers it says so, and only the part still visible counts in the shares, never as 重點色.
+- A special colour of the hair, eyes or skin stays in its own row under 臉與頭髮. Shown: it needs no second place on the clothes; hair is 重點色 whatever its area, unusual skin has the role of its area, eyes have none. Hidden: the row of the garment or accessory that covers it says so, and only the part still visible counts in the shares, never as 重點色.
 - A small area on a conspicuous part, such as hat, shoes, bag, accessory or weapon, tightens the whole (松岡 p.52). Ribbons are small but easily noticed (配色アイデア帳 p.57). An accent can also be spread over the body (seen in the drawings, 双木樹 p.36–39).
 - One place or a few is a choice. A scattered accent makes the figure look unfocused, and grouping it works well (松岡 p.52); an accent in one place only can leave the other areas empty, and can be spread without much more area (めめんち p.47). Take one place for a single clear point, a few to tie the figure together. `[own suggestion]`
 - Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations).
 
-**The accent check**, for an outfit with 重點色. Imagine the whole figure from the front, small, in the usual stance. The check is met if both are true: `[own suggestion]`
+**The accent check**, for an outfit with 重點色. Imagine the whole figure from the front, small, in the usual stance. The check is met only if the rows show both; if you are in doubt, it is not met, so revise. `[own suggestion]`
 
-- the accent can still be seen where the settings put it: it is not covered by hair, an arm, a garment or an object, and is not only on something too small to show;
-- it does not draw the eye more than the face, by its area, its vividness or its nearness to the face.
+- **It is seen.** The row of what carries it gives its width and length against a part of the body, and at that size it still shows from the front, not covered by hair, an arm, a garment or an object. For hair, 髮型 gives the size.
+- **The face leads.** If the accent is the most vivid colour or lies next to the face, name what still makes the face lead: stronger contrast at the face, or an accent that is farther away, smaller or duller. If you can name nothing, the check is not met. Hair in the accent colour frames the face and passes, unless it covers the face or a garment beside it is equally vivid.
 
 A special colour that the character hides is not an unmet check. `[own suggestion]`
 

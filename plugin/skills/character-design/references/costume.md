@@ -10,11 +10,11 @@ Take the job, era, place and habits already known, and give each important one a
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
 
-A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section, unless the user asks for richer clothes. `[own suggestion]`
+A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section. If the user asks for richer clothes, that outfit is designed like any other. `[own suggestion]`
 
 ## From base garment to design
 
-Work through the stages in order, for a first outfit, for any other and for a redesign, for which "Change a saved character" in `../SKILL.md` says what to keep and write. What the user decided about a garment stays; develop only what they left open. The outfit stays inside the large shape already decided: a layer, a cut or an ornament may sharpen that outline, not replace it. Books describe similar stages (双木樹 p.52–56; めめんち p.32–34); this exact order is `[own suggestion]`.
+Work through the stages in order, for a first outfit, for any other and for a redesign, for which "Change a saved character" in `../SKILL.md` says what to keep and write. What the user decided about a garment stays; develop only what they left open. The outfit stays inside the large shape already decided: a layer, a cut or an ornament may sharpen that outline, not replace it. `[own suggestion]` Books describe similar stages (双木樹 p.52–56; めめんち p.32–34); this exact order is `[own suggestion]`.
 
 **A reason for each.** Every special cut and every detail that you add comes from something already in the settings: the work, a habit, the personality or the theme. If you find no reason there, leave it out; do not add a fact to the settings to excuse it. `[own suggestion]` Accessories and details can reflect role, personality and hobbies, and clothes can match the personality or contrast with it on purpose (鷹氏シミ p.27).
 
@@ -27,10 +27,10 @@ Work through the stages in order, for a first outfit, for any other and for a re
    | 繁複 | Several rich parts, one of which leads, and some quiet areas. Repeated or aligned elements hold it together; many kinds without order look messy (めめんち p.27) |
 
 2. **Standout part**: decide which part should stand out, and put something characteristic above the chest too, since characters are often drawn as busts (めめんち p.33). That can be small. The standout part needs a form of its own: if its row would fit any ordinary garment of that name, it does not stand out yet. `[own suggestion]` In a new outfit, write density and part under 設計重點.
-3. **Base garment, then a layer or large item**: begin with a simple outfit that fits world and concept (双木樹 p.52), the large garment before the inner one (めめんち p.33). It is easy to read but tends to look common (双木樹 p.55). Large items can change the outline (双木樹 p.54), so add only those that fit the decided shape.
-4. **Cut or structure**: change how a garment is built, such as its collar, sleeves, hem, closing or the way its parts join. The shape of sleeves and hem can come from the motif, without breaking the outline (双木樹 p.56). One changed detail shifts the impression of a plain garment (双木樹 p.145, 149, 159): a round collar tends to look cute, a sharp one cool (双木樹 p.138).
+3. **Base garment, then a layer or large item**: begin with a simple outfit that fits world and concept (双木樹 p.52). It is easy to read but tends to look common (双木樹 p.55). A rough design takes the large garment first, then the inner one (めめんち p.33); do so within the base, and add a further layer or item after it. `[own suggestion]` Large items can change the outline (双木樹 p.54), so add only those that fit the decided shape. `[own suggestion]`
+4. **Cut or structure**: change how a garment is built, such as its collar, sleeves, hem, closing or the way its parts join. `[own suggestion]` The shape of sleeves and hem can come from the motif, without breaking the outline (双木樹 p.56). One changed detail shifts the impression of a plain garment (双木樹 p.145, 149, 159): a round collar tends to look cute, a sharp one cool (双木樹 p.138).
 5. **Details, and other parts left blank**: add details while watching the blank space (めめんち p.34). Simple parts make a complex one stand out (めめんち p.27), so keep the other parts simpler than the standout part. Much blank space looks refined, but can look lacking (めめんち p.31). If the upper body becomes dense, plain shoes look out of balance (めめんち p.34). Where to look; any place may stay empty (双木樹 p.140–141): head, eyes, face, ears, neck; upper garment, back, wrists, hands; waist, hips; lower garment, thighs, calves and socks, feet and shoes.
-6. **Way of wearing and wear marks**: the same suit shows another attitude when it is worn neatly, carelessly or over the shoulders (鷹氏シミ p.26). Decide what is closed, open or rolled up, and what is new, faded, patched or worn down, and where. Footwear also helps to show use and personality (双木樹 p.158–159).
+6. **Way of wearing and wear marks**: the same suit shows another attitude when it is worn neatly, carelessly or over the shoulders (鷹氏シミ p.26). Decide what is closed, open or rolled up, and what is new, faded, patched or worn down, and where. `[own suggestion]` Footwear also helps to show use and personality (双木樹 p.158–159).
 
 **The outfit check.** It is met if all of this is true from the text alone: `[own suggestion]`
 
@@ -60,14 +60,14 @@ If an accessory competes with the face for attention, simplify it (双木樹 p.5
 
 ## Add another outfit
 
-The order of work follows 双木樹 p.137; the stages in 5 and the colour place in 6 are `[own suggestion]`:
+The order of work follows 双木樹 p.137; the stages in 5 are `[own suggestion]`:
 
 1. Choose the kind of outfit, such as Japanese or Western style.
 2. List what must stay from the character.
 3. List what the new kind of garment needs in order to be recognised.
 4. Describe the basic outline of the new outfit, under 整套輪廓. This is the large shape that it keeps.
 5. Develop it as in "From base garment to design", with a density and standout part of its own, and bring the character's motifs into it.
-6. Give the outfit its own colour pattern and shares, as "Shares of the area" in `colour.md` says, and decide its colour places anew, as "Place of the colours" says. They may differ from the other outfits.
+6. Settle its colours. The page advises a colour balance close to the original outfit. Its own pattern and shares, as "Shares of the area" in `colour.md` says, may differ on purpose, and its colour places are decided anew, as "Place of the colours" says; both are `[own suggestion]`.
 
 In the character file: `[own suggestion]`
 

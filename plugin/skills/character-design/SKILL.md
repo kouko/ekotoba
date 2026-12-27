@@ -66,7 +66,8 @@ another section; features may still come from work and daily life.
 
 A **plain character** is someone in the background of a picture, 「畫面裡的路人」, or one whom the user
 wants plain, 「要很普通」. It has no core and simple clothes without 設計重點: skip steps 1 and 2
-and all five checks of step 10, and add no feature for the sake of recognition. If 「普通」 describes the
+and all five checks of step 10, and add no feature for the sake of recognition. If the user asks
+for richer clothes, design and check that outfit like any other. If 「普通」 describes the
 person's life, role or clothes, or it is unclear what it describes, the character is not plain.
 
 1. **The core first**: what the person wants, insists on and does in a conflict.
@@ -75,11 +76,12 @@ person's life, role or clothes, or it is unclear what it describes, the characte
    hairstyle does not settle its shape. Otherwise think of three, as in "Three directions by large
    shape"; if they gave a part, all three keep it.
    - The quick way: pick one yourself and go on; the others are shown at the end.
-   - The detailed way: tell all three in words, and ask the user to choose, mix them or say 「你決定」.
+   - The detailed way: tell all three in words, numbered, and ask the user to choose, mix them or say
+     「你決定」.
 
    From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
-3. **A special colour**, once 背景 is settled, if something in this person gives a concrete reason for
-   it; otherwise none, and no invented liking. See "A special colour".
+3. **A special colour**, once 背景 is settled, as in "A special colour", for a plain character too: only
+   with a concrete reason in this person, never an invented liking.
 4. **Body, face and hair.**
 5. **Clothes**, stage by stage, as in "From base garment to design".
 6. **Carried objects, then the place of the colours**, as in "Place of the colours".
@@ -198,8 +200,9 @@ lookup 未確認, give no tags, and say why.
      character it comes from. The accent check: where the accent is seen and why the face still leads.
      For one that is not met: that it is not, why, and a change you suggest. Say once that you judged
      this from the text, so it does not promise that a picture will show it.
+   - Where a hidden special colour is, in one line.
    - If you picked the direction in the quick way, the two others in one sentence each: the large
-     shape and how it feels.
+     shape and how it feels. Number them 2 and 3; the shown one is 1.
    - What was left out and why.
    - An invitation to change it and the question 「要存成檔案嗎？」, or 「要改選、修改，還是存成檔案？」 if
      other directions are listed, with the path, `characters/<name>.md`. If the name is open,
@@ -222,8 +225,8 @@ lookup 未確認, give no tags, and say why.
   that they decided except a direction they now give up, the special colour with its reason, and what
   you added that the new shape does not contradict, such as name, 背景 and face. If it is unclear
   whether a decided shape came from that direction, as in a saved file, keep it or ask; never drop it
-  silently. Do "Make the settings" again from step 4, decide the place of the colours anew on the new
-  outfit, except a place that the user decided, and show the character as in 1, with the directions
+  silently. Do "Make the settings" again from step 4, decide the colour places anew, except
+  those that the user decided, and show the character as in 1, with the directions
   not used now. If the others are no longer in the conversation, offer new ones as in step 2 of "Make the settings", which
   differ from the present shape too, and let the user choose.
 - While the character is not saved, make changes in the conversation, by the rules below, and
@@ -232,8 +235,8 @@ lookup 未確認, give no tags, and say why.
 ## Change a saved character
 
 Read the file. If the user has not said what to change, ask only that. Write the change to the
-file at once, unless it is another outfit or another direction, and show each changed item with
-its old and new value.
+file at once, unless it is another outfit, a redesign or another direction, and show each changed
+item with its old and new value.
 For 「試試看」 or 「先不要改檔案」 show only the changed rows, and leave the file until the user agrees.
 
 - Change what was asked and what it directly contradicts, such as the colour table of an outfit. The
@@ -247,7 +250,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
 - A file may have no 人物核心, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
-  unasked; only an outfit made now has 整套輪廓 and, unless the character is plain, 設計重點. If there is
+  unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. If there is
   no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
   辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
   outfit. Directions for a file without a core start from 個性 and 背景.
@@ -262,17 +265,19 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   unless the user asks; if the change itself breaks one, say so.
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
   of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
-  Keep what the user decided and the large shape: 整套輪廓 or, without that row, the outline that the
-  present garments make. If the user names no density, keep the one in 設計重點, or take 適中 if there
-  is none. Make the outfit and accent checks and show their lines. Update 整套輪廓 and 設計重點 where
-  they exist; where 設計重點 is missing, name density and standout part only in the reply.
+  Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
+  garments. If the user names no density, keep that of 設計重點, but at least 適中 if there is none or
+  they find the outfit too plain. Make the outfit and accent checks. Update 整套輪廓 and 設計重點 if they
+  exist; if 設計重點 is missing, name density and standout part only in the reply. For a plain character
+  skip density and checks, unless the user asks for richer clothes. Show and write it like another
+  outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
   整套輪廓 and 版型.
 - Another outfit is shown first, whole, with its name, both tables and the lines of its checks.
-  Invite changes and ask whether to add it to the file. Write it only after the user agrees, or at
-  once if they already asked for that.
+  Invite changes and ask whether to write it to the file. Write it only after the user agrees, or at
+  once if they already asked to add a new one.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
 
