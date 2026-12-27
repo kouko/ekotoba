@@ -1,5 +1,10 @@
 """The committed dataset in plugin/skills/visual-lexicon/data, as it ships.
 
+Entries are added without tests for single words: the general checks here guard
+every entry, an added one as soon as it is in the snapshot. Add a general check,
+over all entries, only for a new kind of error. The tests of single words that
+are left say in a comment why no general check catches their error.
+
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message. The exception: a test that checks what
 the rebuild did with a dropped text names that text, to assert its presence or
@@ -25,6 +30,7 @@ from pathlib import Path
 import pytest
 
 import ekotoba.dataset
+from ekotoba import cli
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
 from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
@@ -34,6 +40,7 @@ from test_inputs import (  # noqa: F401 (cache is a fixture)
     CAMERA_RESEARCH,
     ERAS,
     HAIR_RESEARCH,
+    NAMES_OF_ANOTHER_THING,
     REFUTED,
     SEXUALISES_MINORS,
     cache,
@@ -41,23 +48,46 @@ from test_inputs import (  # noqa: F401 (cache is a fixture)
 )
 from test_selection import INPUTS, read_rows, write_rows
 
-from pipeline.build import dropped_id
-
 CACHE = INPUTS.parent / ".cache"
 ZH_DICT_SHA256 = "4e7b29976cb6c9b1831411c35a4cff7fd419f644fc3796f7a29384922b90f2e9"
 KEY, MINOR_TEXT = "cat_boy", "猫耳正太"
 MINOR_HASH = "0aa0ddc1bc0d6faefc283ad236dcfe7c9a71b7ed7e95480617778d6e6bf4419d"  # 猫耳正太
-WRONG_HASH = "563a54ab01e0dfc85577176fc1191c21d20d407ff4651b996ce7e10d2133eb57"  # 猫系男子, wrong by another reading
-WRONG_TEXT = "猫系男子"
-
-KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrongly calls it
-    ("cowboy_shot", "中景鏡頭"),
-    ("cowboy_shot", "上半身"),
-    ("light_particles", "チンダル現象"),
-    ("half-closed_eyes", "はんめ"),
-    ("backlighting", "リムライティング"),
-    ("jitome", "三白眼"),
-]
+WRONG_NAMES = {  # key -> language -> names of something else that a source gave it, with their Simplified forms
+    "cowboy_shot": {"zh": {"中景鏡頭", "上半身"}, "ja": {"上半身"}},
+    "light_particles": {"ja": {"チンダル現象"}},
+    "half-closed_eyes": {"ja": {"はんめ"}},
+    "jitome": {"zh": {"三白眼"}, "ja": {"三白眼"}},
+    "backlighting": {"zh": {"轮廓光"}, "ja": {"リムライティング"}},
+    "blue_hour": {"zh": {"魔幻时刻"}},
+    "close-up": {"zh": {"大特写"}},
+    # These names moved to an entry of their own.
+    "chest_of_drawers": {"zh": {"衣櫃", "衣柜"}},
+    "couch": {"zh": {"沙發床", "沙发床"}},
+    "wide_shot": {"zh": {"大遠景", "大远景"}},
+    "hair_rings": {"ja": {"変則ツインテール"}},
+    # Labels of a tag list that name another look.
+    "forked_hair": {"zh": {"頭髮分叉"}},
+    "ribbon_hair": {"zh": {"髮帶頭髮"}},
+    "slime_hair": {"zh": {"粘液髮"}},
+}
+# Texts dropped as wrong for one field and source that their entry still holds from another field or source, such as a
+# dropped synonym that is the main name: (key, field where it stands, language, text). Nobody judged them here.
+STILL_HELD = {
+    ("author:dali", "synonyms", "zh", "達利"),
+    ("author:eero saarinen", "names", "zh", "埃羅·薩里寧"),
+    ("author:eero saarinen", "synonyms", "zh", "埃羅·沙里寧"),
+    ("author:john alton", "names", "zh", "約翰·奧爾頓"),
+    ("author:karel zeman", "names", "zh", "卡爾·齊曼"),
+    ("author:le corbusier", "synonyms", "zh", "柯比意"),
+    ("author:le corbusier", "synonyms", "zh", "勒．柯比意"),
+    ("author:rodin", "synonyms", "zh", "羅丹"),
+    ("author:weegee", "names", "en", "Weegee (Arthur Fellig)"),
+    ("author:yoshiyuki sadamoto", "names", "zh", "貞本義行"),
+    ("author:zhang xiaogang", "names", "zh", "張曉剛"),
+    ("style:crewelwork", "synonyms", "zh", "亂針繡"),
+    ("soft focus", "descriptions", "zh", "模拟镜头柔焦、主体清晰而边缘模糊的手法"),
+    ("design:fusuma", "names", "zh", "襖"),
+}
 SNAPSHOT = Path(__file__).parent / "fixtures" / "snapshot.json"
 # The highest id before each of these word lists was added; ids are given in order.
 LAST_BEFORE_DESIGN, LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-009593", "ek-010997", "ek-011187"
@@ -76,11 +106,6 @@ NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older w
 HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word outside hair that means something else
     "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
-}
-MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
-    "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
-    "couch": ("沙發床", "沙发床", "design:sofa_bed"),
-    "wide_shot": ("大遠景", "大远景", "very_wide_shot"),
 }
 # Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25). The names in
 # DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
@@ -159,30 +184,7 @@ def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
 # Acceptance 8 of the first dataset
 
 
-@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
-def test_formerly_excluded_tag_is_a_full_entry(lookup, tag):
-    """The 17 tags the dataset excluded until 2026-12-25 are entries now, so check shows one, not 「已排除」."""
-    shown = lookup("show", tag)
-    [checked] = lookup("check", tag)[1]["results"]
-
-    assert [shown[1]["status"], checked["status"]] == ["found", "confirmed"], tag
-    entry = shown[1]["entry"]
-    assert all(entry["names"][language]["source"] for language in LANGUAGES), tag
-    assert entry["category"]["name"] and entry["subcategory"]["name"], tag
-    assert entry["id"] == checked["entry_id"], tag
-
-
-@pytest.mark.parametrize("tag", FORMERLY_EXCLUDED)
-def test_formerly_excluded_tag_is_found_by_search(lookup, tag):
-    """A search by the tag, by an alias of it or by any of its names lists its entry."""
-    entry_id = lookup("check", tag)[1]["results"][0]["entry_id"]
-    names = lookup("show", tag)[1]["entry"]["names"]
-
-    for query in sorted({tag, *(name["value"] for name in names.values() if name)}):
-        found = [result["id"] for result in lookup("search", query, "--all")[1]["results"]]
-        assert entry_id in found, query
-
-
+# Stays: the snapshot is made again whenever words are added, so one that should have waited passes with the others.
 @pytest.mark.parametrize("tag", ["igote", "lolidom"])
 def test_a_rare_or_undecided_tag_is_not_collected(lookup, tag):
     """The 17 came back; a tag that every list counts below the threshold, or that waits for a decision, is still missing."""
@@ -191,6 +193,7 @@ def test_a_rare_or_undecided_tag_is_not_collected(lookup, tag):
     assert (code, report["results"][0]["status"]) == (1, "not_found")
 
 
+# Stays: the limit of similarity was set by real words, which the made-up dataset of the other tests lacks.
 def test_check_offers_near_spellings_but_no_unrelated_word(lookup):
     code, report = lookup("check", "dappled_sunlight", "neon_light", "looking_at_the_viewer", "masterpiece", "xqzzy")
 
@@ -303,17 +306,6 @@ def test_hair_texts_describe_nobody_as_an_object_of_desire(dataset):
     assert [entry_id for entry_id, text in hair.items() if wording.search(text)] == []
 
 
-# Acceptance 1 of the first dataset
-
-
-@pytest.mark.parametrize("query", ["ジト目", "輕蔑眼神", "轻蔑眼神", "jitome"])
-def test_jitome_by_name(lookup, query):
-    code, report = lookup("search", query)
-
-    assert code == 0
-    assert "jitome" in [result["anime_tag"] for result in report["results"]]
-
-
 @pytest.mark.parametrize("language", LANGUAGES)
 @pytest.mark.parametrize("field", ["names", "synonyms"])
 def test_entry_is_found_by_its_names(dataset, lookup, field, language):
@@ -329,6 +321,7 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
             assert entry["id"] in [result["id"] for result in report["results"]], query
 
 
+# Stays: nothing else compares the mark of a name; the snapshot holds the name only.
 @pytest.mark.parametrize(("name", "key", "confirmed_by"), [
     ("艾爾吉", "author:herge", None),
     ("喬治・赫瑞爾", "author:george_hurrell", None),
@@ -346,26 +339,11 @@ def test_entry_is_found_by_its_names(dataset, lookup, field, language):
     ("アップル", "author:apple", None),
     ("柯比意", "author:le_corbusier", None),
 ])
-def test_creator_is_found_by_the_name_in_the_style_texts(dataset, lookup, name, key, confirmed_by):
-    [creator] = [row["id"] for row in stored("selection") if row["key"] == key]
-    [found] = lookup("search", name, "--domain", CREATOR_DOMAIN, "--all")[1]["results"]
-    entry = dataset.entries[creator]
+def test_name_of_a_creator_keeps_its_mark(dataset, name, key, confirmed_by):
+    entry = dataset.entries[selected_ids()[key]]
     values = [*filter(None, entry["names"].values()), *sum(entry["synonyms"].values(), [])]
 
-    assert found["id"] == creator
     assert [value["confirmed_by"] for value in values if value["value"] == name] == [confirmed_by]
-
-
-def test_creator_without_a_sourced_chinese_name_has_none(dataset):
-    [creator] = [row["id"] for row in stored("selection") if row["key"] == "author:caroline_leaf"]
-
-    assert dataset.entries[creator]["names"]["zh"] is None
-
-
-@pytest.mark.parametrize("tag, name", KNOWN_BAD_NAMES)
-def test_known_bad_names_absent(lookup, tag, name):
-    assert lookup("check", tag)[1]["results"][0]["status"] == "confirmed"
-    assert tag not in [result["anime_tag"] for result in lookup("search", name, "--all")[1]["results"]]
 
 
 # Acceptance 1 of the expansion
@@ -385,6 +363,94 @@ def test_style_of_several_families_is_listed_in_each(lookup):
     assert shared
     for family, styles in listed.items():
         assert {key for key, families in shared.items() if family in families} <= {style["id"] for style in styles}
+
+
+def not_matched_exactly(dataset):
+    """Return [(id, spelling)] of the spellings that a search does not match with their entry as a whole name or synonym.
+
+    It asks the functions behind the search about one entry at a time: with 167,000 spellings, a command for each is too slow.
+    """
+    missed = []
+    for entry_id, entry in dataset.entries.items():
+        searched = cli._searched_texts(entry, dataset.records.get(entry_id))
+        for text in spellings(entry):
+            match = cli._match(searched, cli._search_form(text).split())
+            if match is None or match[0] > cli.EXACT_SYNONYM:
+                missed.append((entry_id, text))
+    return missed
+
+
+def test_every_name_synonym_tag_and_alias_is_what_the_search_compares(dataset):
+    assert not_matched_exactly(dataset) == []
+
+
+# The names that a source gave an entry wrongly
+
+
+def text_hash(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def recorded_wrong_names():
+    """Return {(normalised key, field, language): hashes of its wrong texts}; the field "names" stands for synonyms too."""
+    wrong = {}
+    for row in stored("dropped-claims"):
+        field = "names" if row["field"] == "synonyms" else row["field"]
+        wrong.setdefault((normalise(row["key"]), field, row.get("language")), set()).add(row["hash"])
+    for table in (REFUTED, NAMES_OF_ANOTHER_THING, WRONG_NAMES):
+        for key, languages in table.items():
+            for language, names in languages.items():
+                wrong.setdefault((normalise(key), "names", language), set()).update(map(text_hash, names))
+    return wrong
+
+
+def wrong_names_held(wrong, dataset):
+    """Return {(key, field, language, hash of the text)} of the texts of `wrong` that stand in the entry they are wrong for."""
+    ids = {normalise(key): entry_id for key, entry_id in selected_ids().items()}
+    held = set()
+    for (key, group, language), hashes in wrong.items():
+        entry = dataset.entries.get(ids.get(key))
+        if entry is None:
+            continue
+        for field in ("names", "synonyms") if group == "names" else (group,):
+            part = {field: {language: entry[field][language]} if language else entry[field]}
+            held |= {(key, field, language, found) for found in map(text_hash, texts(part, field)) if found in hashes}
+    return held
+
+
+def test_no_recorded_wrong_name_stands_in_its_entry(dataset):
+    # The keys of the dropped claims need no check: the build reports a dropped claim that fits no source text.
+    assert {*REFUTED, *NAMES_OF_ANOTHER_THING, *WRONG_NAMES} <= selected_ids().keys()
+    assert len(stored("dropped-claims")) > 4000
+
+    # A text that is no longer held must leave STILL_HELD. Only hashes are shown, because a dropped text may be unfit.
+    excepted = {(*place, text_hash(text)) for *place, text in STILL_HELD}
+    assert wrong_names_held(recorded_wrong_names(), dataset) == excepted
+
+
+def test_wrong_name_is_named_in_each_place_where_it_can_stand(dataset):
+    wrong = recorded_wrong_names()
+    wrong["cat boy", "tag_aliases", None] = {text_hash("planted alias")}
+    wrong["cat boy", "descriptions", "en"] = {text_hash("planted description")}
+    dropped = "猫系男子"  # its hash is in dropped-claims.jsonl
+    plants = [  # key, field, language, the value, and which of its texts is wrong
+        ("backlighting", "names", "zh", {"value": "輪廓光"}, "輪廓光"),
+        ("backlighting", "synonyms", "zh", {"value": "轮廓光"}, "轮廓光"),
+        ("blue hour", "names", "zh", {"value": "planted", "original": "魔幻时刻"}, "魔幻时刻"),
+        ("close-up", "synonyms", "zh", {"value": "planted", "original": "大特写"}, "大特写"),
+        ("cat boy", "synonyms", "zh", {"value": dropped}, dropped),
+        ("cat boy", "tag_aliases", None, {"value": "planted alias"}, "planted alias"),
+        ("cat boy", "descriptions", "en", {"value": "planted description"}, "planted description"),
+    ]
+    ids = {normalise(key): entry_id for key, entry_id in selected_ids().items()}
+    before = wrong_names_held(wrong, dataset)
+
+    for key, field, language, value, text in plants:
+        entry = dataset.entries[ids[key]]
+        content = [value] if field in ("synonyms", "tag_aliases") else value
+        planted = {**entry, field: {**entry[field], language: content} if language else content}
+        found = wrong_names_held(wrong, replace(dataset, entries={**dataset.entries, ids[key]: planted}))
+        assert found - before == {(key, field, language, text_hash(text))}, field
 
 
 # The snapshot of every entry
@@ -419,42 +485,33 @@ def snapshot_rows(dataset):
     }
 
 
-def lost(before, dataset):
-    """Return {id: hashes of its tag, spellings and `facts` that are gone} of each entry of `before` that lost any.
-
-    A tag gained counts as a change: the hash given is then None, for the entry that had no tag.
-    """
-    gone = {}
-    for key, row in before.items():
-        entry = dataset.entries.get(key)
-        kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
-        tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
-        words = set(row["words"]) - kept | set(row["facts"]) - (facts(entry) if entry else set())
-        if entry is None or words or tag != row["tag"]:
-            gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
-    return gone
+def changed(before, dataset):
+    """Return the ids of the entries that differ from `before`, the rows of a snapshot; a lost or an added one differs."""
+    now = snapshot_rows(dataset)
+    return sorted(key for key in before.keys() | now.keys() if before.get(key) != now.get(key))
 
 
 def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
-    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-
-    assert lost(snapshot, dataset) == {}
-    assert sorted(dataset.entries.keys() - snapshot.keys()) == []  # an entry added since is not guarded yet
+    assert changed(json.loads(SNAPSHOT.read_text(encoding="utf-8")), dataset) == []
 
 
 def test_each_kind_of_loss_or_change_is_named(dataset):
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     whole = "ek-000161"  # has a tag, a count, and a name and a description in each language
     untagged = next(key for key, entry in dataset.entries.items() if not entry["anime_tag"])
-    entry = dataset.entries[whole]
+    two = {key: dataset.entries[key] for key in (whole, untagged)}  # hashing all entries for each defect is slow
+    before = {key: snapshot[key] for key in two}
+    entry = two[whole]
     other = {"value": "planted"}
     synonyms = entry["synonyms"]
     defects = {
         "tag changed": (whole, {"anime_tag": other}),
         "tag removed": (whole, {"anime_tag": None}),
         "tag gained": (untagged, {"anime_tag": other}),
+        "alias gained": (untagged, {"tag_aliases": [other]}),
         # The Chinese synonyms hold the same spelling, so only the language tells that it is gone.
         "synonym lost": (whole, {"synonyms": {**synonyms, "en": synonyms["en"][1:]}}),
+        "synonym gained": (whole, {"synonyms": {**synonyms, "en": [*synonyms["en"], other]}}),
         "case of a name changed": (whole, {"names": {**entry["names"], "en": {"value": "Chibi"}}}),
         "count changed": (whole, {"usage_count": {"value": entry["usage_count"]["value"] + 1}}),
     }
@@ -466,46 +523,14 @@ def test_each_kind_of_loss_or_change_is_named(dataset):
         }
 
     named = {
-        kind: list(lost(snapshot, replace(dataset, entries={**dataset.entries, key: {**dataset.entries[key], **change}})))
+        kind: changed(before, replace(dataset, entries={**two, key: {**two[key], **change}}))
         for kind, (key, change) in defects.items()
     }
-    without = {key: entry for key, entry in dataset.entries.items() if key != whole}
 
+    assert changed(before, replace(dataset, entries=two)) == []
     assert named == {kind: [key] for kind, (key, _) in defects.items()}
-    assert list(lost(snapshot, replace(dataset, entries=without))) == [whole]
-
-
-# Acceptance 8
-
-
-def test_unverified_style_without_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
-    _, report = lookup("search", "scratchboard", "--all")
-    [style] = [result for result in report["results"] if result["matched_text"] == "scratchboard"]
-
-    assert (style["names"]["zh"], style["verified_by"], style["has_record"]) == (None, None, True)
-    main(["show", style["id"]], local_wiki=tmp_path / "absent.jsonl")
-    shown = capsys.readouterr().out
-    assert "（無資料）" in shown and "未查證" in shown
-
-
-# Acceptance 10
-
-
-def test_supported_synonym_finds_blue_hour(lookup):
-    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == "blue_hour"]
-
-    assert [result["id"] for result in lookup("search", "藍調時刻")[1]["results"]] == [entry_id]
-
-
-@pytest.mark.parametrize(
-    ("key", "name"), [(key, name) for key, names in REFUTED.items() for name in sorted(set().union(*names.values()))]
-)
-def test_refuted_synonym_no_longer_finds_its_entry(lookup, key, name):
-    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
-    matched = {result["id"]: result["matched_field"] for result in lookup("search", name, "--all")[1]["results"]}
-
-    # A text that describes the entry may still mention the word.
-    assert matched.get(entry_id, "").split(".")[0] in ("", "descriptions", "visual_traits", "historical_background")
+    assert changed(before, replace(dataset, entries={untagged: two[untagged]})) == [whole]
+    assert changed({untagged: before[untagged]}, replace(dataset, entries=two)) == [whole]
 
 
 # Acceptance 11
@@ -565,15 +590,6 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 # Acceptance 6 and 10 of the design change
 
 
-@pytest.mark.parametrize(("name", "key"), [(name, key) for *names, key in MOVED.values() for name in names])
-def test_moved_name_finds_its_new_word(lookup, name, key):
-    [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
-    results = lookup("search", name, "--all")[1]["results"]
-
-    exact = {result["id"] for result in results if result["matched_text"] in (name, "衣櫃", "沙發床", "大遠景")}
-    assert results[0]["id"] == entry_id and exact == {entry_id}
-
-
 def test_every_old_author_is_found_as_a_creator(dataset, lookup):
     authors = {row["id"] for row in stored("selection") if row["key"].startswith("author:")}
     ids = sorted(key for key in authors & dataset.entries.keys() if key <= LAST_BEFORE_DESIGN)
@@ -597,6 +613,7 @@ def test_all_four_design_fields_hold_verified_styles(lookup):
     assert [field for field, total in fields.items() if not total] == []
 
 
+# Stays, like the next one: no general check holds which places a word has, so a place lost or gained shows only here.
 def test_art_deco_is_one_word_in_both_lists(lookup):
     listed = [lookup("design", "architecture-style"), lookup("styles", "print-graphic")]
 
@@ -614,20 +631,6 @@ def test_picture_only_style_is_in_no_design_list(lookup):
         assert impressionism not in [row["id"] for row in lookup("design", place, "--all")[1]["results"]], place
 
 
-@pytest.mark.parametrize(("name", "key", "missing"), [
-    ("Atomic Age design", "design:atomic_age_design", "zh"),
-    ("freelensing", "camera:freelensing", "zh"),
-    ("Pentadic", "scheme:pentad", "zh"),
-])
-def test_unverified_word_without_a_name_is_found_by_another(lookup, capsys, tmp_path, name, key, missing):
-    [word] = [row for row in lookup("search", name, "--all")[1]["results"] if row["id"] == selected_ids().get(key)]
-
-    assert (word["names"][missing], word["has_record"], word["verified_by"]) == (None, True, None)
-    assert main(["show", word["id"]], local_wiki=tmp_path / "absent.jsonl") == 0
-    shown = capsys.readouterr().out
-    assert "（無資料）" in shown and "未查證" in shown
-
-
 # Acceptance 11 of the design change
 
 
@@ -637,6 +640,7 @@ def test_id_never_given_names_no_successor(lookup):
     assert (code, report["status"], report["merged_into"]) == (1, "not_found", None)
 
 
+# Stays: no general check holds which entry replaced a retired one.
 @pytest.mark.parametrize(
     ("merged", "successor", "name"), [("ek-008921", "ek-006552", "卡通渲染"), ("ek-009011", "ek-006569", "蝕刻版畫")]
 )
@@ -671,16 +675,6 @@ def test_a_dropped_minor_text_is_present_in_its_entry(lookup):
     assert MINOR_HASH in given and MINOR_TEXT in shown
 
 
-def test_a_dropped_wrong_text_stays_out_of_its_entry(lookup):
-    """The reason "wrong" stays with the minor drop retired, so its texts stay dropped."""
-    wrong = [row for row in stored("dropped-claims") if row["reason"] == "wrong"]
-    [row] = [row for row in wrong if row["key"] == KEY]
-    shown = set(texts(lookup("show", KEY)[1]["entry"], "synonyms", "names"))
-
-    assert len(wrong) > 1000 and WRONG_TEXT not in shown
-    assert dropped_id(row) == (normalise(KEY), "synonyms", "zh", "wangjue520", WRONG_HASH)
-
-
 # Acceptance 1, 2, 3 and 5 of the camera change
 
 
@@ -693,43 +687,6 @@ def camera_words(dataset, research=CAMERA_RESEARCH):
     ids = selected_ids()
     rows = read_rows(research / "word-list.jsonl")
     return [(row, dataset.entries.get(row.get("id") or ids.get(row["key"]))) for row in rows]
-
-
-@pytest.mark.parametrize(("name", "key"), [
-    ("長焦", "camera:telephoto_lens"),
-    ("望遠レンズ", "camera:telephoto_lens"),
-    ("telephoto lens", "camera:telephoto_lens"),
-    ("長曝光", "long_exposure"),
-    ("分裂補色", "scheme:split_complementary"),
-    ("スプリット・コンプリメンタリー配色", "scheme:split_complementary"),
-    ("split-complementary", "scheme:split_complementary"),
-    ("三角配色", "scheme:triadic"),
-    ("青橙色調", "scheme:teal_and_orange"),
-    # Usual searches found missing later.
-    ("point-of-view shot", "pov"),
-    ("bird's-eye view", "from_above"),
-    ("drone shot", "style:aerial"),
-    ("extreme long shot", "very_wide_shot"),
-    ("人像攝影", "style:portrait"),
-    ("French braid", "hair:french_braid"),
-    ("編み込み", "hair:french_braid"),
-    ("cornrow", "hair:cornrows"),
-    ("pixie cut", "hair:pixie_cut"),
-    ("mullet", "hair:mullet"),
-    ("taper fade", "hair:taper_fade"),
-    ("quiff", "hair:quiff"),
-    ("ツーブロック", "undercut"),
-    ("bai-mage", "hair:kai_mage"),
-    ("Baichouchou", "hair:kai_no_ji_chocho"),
-    ("victory rolls", "hair:victory_rolls"),
-    ("chevron mustache", "hair:chevron_moustache"),
-    ("Painter's brush mustache", "hair:painters_brush"),
-    ("ピクシーカット", "hair:pixie_cut"),
-])
-def test_word_of_the_newer_lists_is_found_by_name(lookup, name, key):
-    results = lookup("search", name)[1]["results"]
-
-    assert [result["id"] for result in results[:1]] == [selected_ids().get(key)]
 
 
 def test_each_camera_group_holds_words(dataset):
@@ -748,6 +705,7 @@ def test_the_angle_family_uses_one_group_label(dataset):
     assert {row["group"] for row in rows if row["group"] not in CAMERA_GROUPS} == {"angles"}
 
 
+# Stays: the snapshot is made again whenever words are added, so a colour name among them would pass.
 @pytest.mark.parametrize("name", ["胭脂色", "鴇色", "襲の色目", "vermilion"])
 def test_colour_names_wait_for_their_own_change(lookup, name):
     results = lookup("search", name, "--all")[1]["results"]
@@ -827,20 +785,7 @@ def test_name_that_a_page_uses_is_the_main_name_of_a_new_hair_word(dataset):
     assert listed == {}
 
 
-def test_label_of_a_tag_list_that_names_another_look_is_not_shown(dataset):
-    ids = selected_ids()
-    keys = ("forked_hair", "high-ended_braid", "ribbon_hair", "slime_hair", "danyaji", "balding")
-    entries = {key: dataset.entries[ids[key]] for key in keys}
-    zh = {
-        key: [name["value"] for name in filter(None, [entry["names"]["zh"], *entry["synonyms"]["zh"]])]
-        for key, entry in entries.items()
-    }
-
-    assert (zh["forked_hair"][0], zh["high-ended_braid"], zh["danyaji"]) == ("分叉髮型", [], ["單丫髻"])
-    assert not {"頭髮分叉", "髮帶頭髮", "粘液髮"} & {name for names in zh.values() for name in names}
-    assert {"黏液髮", "禿頭"} <= {*zh["slime_hair"], *zh["balding"]}
-
-
+# Stays: no general check holds the place of a word; the loader only knows which places exist.
 @pytest.mark.parametrize(("key", "subcategory"), [
     ("v-bangs", "hair/bangs"), ("braided_beard", "hair/facial-hair"), ("patterned_hair", "hair/colour"), ("hair_knot", "hair/hairstyle"),
 ])
@@ -883,20 +828,7 @@ def test_every_common_tag_has_an_outcome(dataset, cache):  # noqa: F811
     assert without_an_outcome(common, replace(dataset, entries=without_duo)) == ["duo"]
 
 
-@pytest.mark.parametrize(("query", "key", "count"), [
-    ("duo", "duo", 1375818),
-    ("white streaks", "white_streaks", 35582),
-    ("newsboy cap", "cabbie_hat", 19856),  # joined to an older entry, which keeps its count
-    ("living room", "living_room", 1427),  # joined to an older entry that had no tag
-])
-def test_common_tag_that_the_oldest_list_lacks_is_found(lookup, query, key, count):
-    [checked] = lookup("check", query)[1]["results"]
-    entry = lookup("show", key)[1]["entry"]
-
-    assert entry["id"] in [row["id"] for row in lookup("search", query)[1]["results"]]
-    assert (checked["status"], checked["entry_id"], entry["usage_count"]["value"]) == ("confirmed", entry["id"], count)
-
-
+# Stays: the snapshot is made again whenever words are added, so a tag that is no vocabulary would pass with them.
 def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
     tags = ("masterpiece", "bluesky_username", "hatsune_miku", "touhou")
     rejected = {row["key"] for row in stored("selection") if row["status"] == "rejected" and row["origin"] == "rule"}
@@ -951,6 +883,7 @@ def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
     assert lacking == {(row["id"], row["language"]) for row in rows if row["outcome"] == "empty"}
 
 
+# Stays: the snapshot holds the tag and its count, but not the list that they come from.
 @pytest.mark.parametrize(("key", "tag", "source"), [
     ("hair:mullet", "mullet", "tagcomplete"),
     ("hair:widows_peak", "widow's_peak", "tagcomplete"),
@@ -965,97 +898,16 @@ def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, sour
     assert {(value["source"], value["confirmed_by"]) for value in (entry["anime_tag"], entry["usage_count"])} == {(source, "ai")}
 
 
-@pytest.mark.parametrize(("key", "tag", "name"), [  # one word of each group of rarer tags, then tags that join a word
-    ("folded_twintails", "folded_twintails", "ツインリング"),
-    ("shuangyaji", "shuangyaji", "雙丫髻"),
-    ("flipped_bangs", "flipped_bangs", "外ハネ前髪"),
-    ("heart-shaped_hair", "heart-shaped_hair", "心形頭髮"),
-    ("plant_hair", "plant_hair", "植物頭髮"),
-    ("striped_hair", "striped_hair", "條紋髮"),
-    ("raccoon_tails_(hairstyle)", "raccoon_tails_(hairstyle)", "浣熊條紋"),
-    ("jellyfish_cut", "jellyfish_cut", "クラゲヘア"),
-    ("hair_over_face", "hair_over_face", "頭髮遮臉"),
-    ("braided_base", "bun_with_braided_base", "辮子纏繞髮根"),
-    ("braid", "plait", "三つ編み"),
-    ("hair:feathered_hair", "feathered_hair", "Feathered hair"),
-    ("twin_braids", "twin_braids", "三つ編みツインテール"),
-])
-def test_word_of_a_rarer_tag_is_found_by_tag_and_by_name(lookup, key, tag, name):
-    entry_id = selected_ids().get(key)
+# Stays: a record may cite any page, so only this tells that the two looks do not share theirs.
+def test_open_hair_rings_and_folded_twintails_rest_on_different_pages(dataset):
+    rings, folded = (dataset.records[selected_ids()[key]]["visual_traits"]["en"] for key in ("hair_rings", "folded_twintails"))
+    urls = [{page["url"] for page in text["references"]} for text in (rings, folded)]
 
-    assert [row["entry_id"] for row in lookup("check", tag)[1]["results"]] == [entry_id]
-    assert [row["id"] for row in lookup("search", name)[1]["results"][:1]] == [entry_id]
-
-
-@pytest.mark.parametrize(("key", "names"), [  # one word of each group that the web pages name, then the three repaired ones
-    ("hair:knotless_braids", ["knotless braids"]),
-    ("hair:goddess_locs", ["goddess locs"]),
-    ("hair:low_bun", ["low bun", "低丸子頭", "低めお団子"]),
-    ("hair:french_bangs", ["French bangs", "法式瀏海"]),
-    ("hair:money_piece", ["money piece", "フェイスフレーミングカラー"]),
-    ("hair:box_braids", ["box braids", "分格褶辮"]),
-    ("hair:bantu_knots", ["Bantu knots", "班圖結"]),
-    ("hair:feitian_ji", ["飛天髻"]),
-    ("hair:short_bob", ["ミニボブ"]),
-    ("hair:yurufuwa_loose_wave", ["法式捲", "雲朵燙"]),
-    ("hair:beach_waves", ["beach waves", "ビーチウェーブ"]),
-    ("hair:collarbone_cut", ["鎖骨髮", "collarbone cut", "鎖骨レングスミディ"]),
-    ("hair:half_up_space_buns", ["half-up space buns", "ひつじヘア"]),
-    ("hair:danjuan_tou", ["蛋捲頭"]),
-    ("hair:high_layers", ["高層次剪", "ハイレイヤー"]),
-    ("hair:muma_juan", ["木馬捲"]),
-    ("hair:jelly_perm", ["果凍燙", "Jelly Perm"]),
-    ("hair:short_wolf", ["狼尾短髮", "ショートウルフ", "short wolf cut"]),
-    ("hair:yeosin_meori", ["ヨシンモリ"]),
-    ("hair:drop_fade", ["drop fade"]),
-    ("hair:birkin_bangs", ["Birkin bangs"]),
-    ("hair:bardot_bangs", ["Bardot bangs"]),
-    ("hair:italian_bob", ["Italian bob"]),
-    ("hair:microlocs", ["microlocs", "sisterlocks"]),
-    ("hair:freeform_locs", ["freeform locs"]),
-    ("hair:butterfly_locs", ["butterfly locs"]),
-    ("hair:micro_braids", ["micro braids"]),
-    ("hair:feathered_hair", ["羽毛剪", "feather cut"]),
-    ("hair:eight_two_part", ["大旁分", "deep side part"]),
-    ("hair:shukumo_kyosei", ["離子燙", "縮毛矯正", "Japanese straightening", "rebonding"]),
-    ("hair:digital_perm", ["デジタルパーマ", "digital perm"]),
-    ("hair:xizhi_tang", ["錫紙燙"]),
-    ("hair:cs_wave_perm", ["韓系波浪燙", "CS型彎"]),
-    ("hair:claw_clip_updo", ["鯊魚夾盤髮", "バンスクリップまとめヘア", "claw clip updo"]),
-    ("hair:v_cut", ["V-cut", "V-shape haircut", "V-shaped cut"]),
-    ("hair:u_cut", ["U字カット", "U-shaped cut", "U-cut", "U-shape haircut"]),
-    ("hair:four_strand_braid", ["四股辮", "四つ編み", "four-strand braid", "4 strand braid"]),
-    ("hair:ballerina_bun", ["バレエのシニヨン", "ballerina bun", "ballet bun"]),
-    ("hair:clean_shaven", ["clean-shaven", "smooth-shaven"]),
-    ("wavy_hair", ["S型捲"]),
-    ("hair:makigami_set_curls", ["韓系大波浪"]),
-])
-def test_common_style_of_the_web_pages_is_found_by_each_name(lookup, key, names):
-    entry_id = selected_ids().get(key)
-
-    assert {name: [row["id"] for row in lookup("search", name)[1]["results"][:1]] for name in names} == {
-        name: [entry_id] for name in names
-    }
-
-
-def test_open_hair_rings_and_folded_twintails_are_two_looks(lookup):
-    rings, folded = (lookup("show", selected_ids()[key])[1] for key in ("hair_rings", "folded_twintails"))
-
-    assert [row["id"] for row in lookup("search", "変則ツインテール")[1]["results"]] == [folded["entry"]["id"]]
-    assert "変則ツインテール" not in {name["value"] for name in rings["entry"]["synonyms"]["ja"]}
-    assert rings["record"]["visual_traits"]["en"]["verified_by"]
-    # The pages of the book on folded twintails no longer stand behind the open rings.
-    urls = [{page["url"] for page in shown["record"]["visual_traits"]["en"]["references"]} for shown in (rings, folded)]
+    assert rings["verified_by"]
     assert urls[0] and urls[1] and not urls[0] & urls[1]
 
 
-@pytest.mark.parametrize(("name", "keys"), [
-    ("四股辮", ["hair:four_strand_braid", "quad_tails"]), ("飛仙髻", ["hair_rings", "hair:hollow_ring_updo"]),
-])
-def test_name_of_two_looks_shows_both(lookup, name, keys):
-    assert [row["id"] for row in lookup("search", name)[1]["results"]] == [selected_ids().get(key) for key in keys]
-
-
+# Stays: nothing else compares the mark of a tag.
 @pytest.mark.parametrize(("key", "tag"), [
     ("hair:french_braid", "french_braided_ponytail"), ("hair:dutch_braid", "dutch_braided_ponytail"),
 ])
@@ -1063,11 +915,3 @@ def test_tag_narrower_than_its_word_is_unconfirmed(lookup, key, tag):
     entry = lookup("show", selected_ids()[key])[1]["entry"]
 
     assert (entry["anime_tag"]["value"], entry["anime_tag"]["confirmed_by"]) == (tag, None)
-
-
-def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
-    [word, *_] = lookup("search", "taper fade")[1]["results"]
-
-    assert (word["id"], word["names"]["zh"]) == (selected_ids().get("hair:taper_fade"), None)
-    assert main(["show", word["id"]], local_wiki=tmp_path / "absent.jsonl") == 0
-    assert "（無資料）" in capsys.readouterr().out
