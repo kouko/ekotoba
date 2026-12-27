@@ -54,7 +54,8 @@ def template():
 
 @pytest.mark.parametrize(("section", "fields"), [
     ("基本資料", ["名字", "年齡", "性別", "年代與世界", "身分", "個性"]),
-    ("背景", ["現在的生活", "一件往事", "在外觀上留下什麼", "想要的東西或缺點"]),
+    ("人物核心", ["想要什麼", "堅持什麼", "遇到衝突怎麼做"]),
+    ("背景", ["現在的生活", "一件往事", "在外觀上留下什麼", "缺點"]),
     ("印象", ["印象"]),
     ("辨識特徵", ["特徵 1"]),
     ("身體", ["體型", "頭身比例", "剪影"]),
@@ -63,7 +64,7 @@ def template():
     ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
     ("表情", ["混合表情"]),
     ("配色", ["常用色", "角色標示色"]),
-    ("服裝", ["上半身", "下半身", "連身", "鞋子"]),
+    ("服裝", ["整套輪廓", "上半身", "下半身", "連身", "鞋子"]),
     ("可以改和不能改的", ["可以改", "不能改"]),
 ])
 def test_template_has_the_fields(template, section, fields):
@@ -71,6 +72,12 @@ def test_template_has_the_fields(template, section, fields):
     labels = [row["項目"].removesuffix("（可省略）") for row in tables(body)]
 
     assert [field for field in fields if field not in labels] == []
+
+
+def test_what_the_character_wants_stands_only_in_the_core(template):
+    labels = [row["項目"] for text in (template, DEFINITIONS.read_text(encoding="utf-8")) for row in tables(text) if "項目" in row]
+
+    assert [label for label in labels if "想要" in label] == ["想要什麼", "想要什麼"]
 
 
 def test_template_asks_for_the_details_of_a_mark_or_fixed_accessory(template):

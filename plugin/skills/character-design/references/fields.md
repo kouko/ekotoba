@@ -30,7 +30,19 @@ Who the character is, as plain facts.
 | 性別 | Settles it for picture and text, so that it is not guessed from hair or clothes | The character's gender | Build → 體型. Clothes → 服裝 | One word or a short phrase, as the user puts it. `1girl` and `1boy` count people, so they are 只是相近 unless the lookup shows that they mean exactly this gender |
 | 年代與世界 | Limits which garments, materials, hairstyles and objects can exist, in later outfits too | The era, the place or culture, and the level of technology or magic | The place of one picture, or a drawing style → stays out | One line |
 | 身分 | Gives a reason for clothes, tools and signs of work; a later outfit can start from it. A picture shows those, not the title | The work, social position or role that others know the character by | How they live with it → 現在的生活. Its clothes and tools → 服裝, or 固定配件 | A short phrase |
-| 個性 | The reason behind the choice of face, hair and habits, and a guide to how the character would act in a new situation. Guides only | What the character is like inside: lasting traits, such as speaking little, and every word that the user calls 個性 | How they come across to a viewer, such as 冷淡 or 文靜, if the user did not place the word → 印象. What shows a trait → the section of that part. A mood of one picture → stays out | A few short traits; two may contradict each other |
+| 個性 | The reason behind the choice of face, hair and habits, and a guide to how the character would act in a new situation. Guides only | What the character is like inside: lasting traits, such as speaking little, and every word that the user calls 個性 | What they want, insist on or do in a conflict → 人物核心. How they come across to a viewer, such as 冷淡 or 文靜, if the user did not place the word → 印象. What shows a trait → the section of that part. A mood of one picture → stays out | A few short traits; two may contradict each other |
+
+## 人物核心（可省略）
+
+Who the person is, before any look is decided. It guides stance, expression, way of wearing and carried objects, and never enters the description of a picture. One concrete sentence per row; no lookup.
+
+Leave the section out for a *plain character*: a background character, or one that the user wants plain. Keep it if the user only wants no 背景. If an earlier file has no such section, do not add it unasked.
+
+| 項目 | What it is for | Holds | Does not hold | How to write |
+|---|---|---|---|---|
+| 想要什麼 | Gives stance, gaze and carried objects a direction, so that they belong to one person. Guides only | What the character wants in their life, now or in the long run | A trait word → 個性. A past event that caused it → 一件往事. A wish of one picture → stays out | One sentence that names the thing or state they want |
+| 堅持什麼 | Decides what the character keeps in order, wears or carries even when it is inconvenient. Guides only | What the character will not give up or do otherwise | A trait word → 個性. A habit without a principle behind it → 現在的生活, 平常的習慣. Its cause in the past → 一件往事 | One sentence that says what they always or never do |
+| 遇到衝突怎麼做 | Guides the usual stance and expression, and how the character reacts in a later scene. Guides only | What the character does when someone or something stands against them | A trait word → 個性. A feeling that nobody could see. A conflict that has happened → 一件往事. The face in an emotion → 表情 | One sentence with an action, as someone who watches would see it |
 
 ## 背景（可省略）
 
@@ -41,7 +53,7 @@ Where the look comes from. One or two sentences per cell, as plain facts. Leave 
 | 現在的生活 | A source of small details, such as wear on clothes, that others with the same job would not have. Guides only | How the character lives now: home, money, people, small habits, what they care about when buying things | The age and job again → 年齡, 身分. A gesture or a way of standing → 平常的習慣 | Concrete habits and circumstances, not a summary |
 | 一件往事 | Gives one unusual feature a cause, so that it is not decoration and later changes respect it. Guides only | One past event only, and how the character reacted to it | A life story. The mark it left → 在外觀上留下什麼 | The event, then the reaction |
 | 在外觀上留下什麼 | Links story and look: when one changes, it shows what to change in the other. Guides only; a picture takes the features from their own sections | Which visible features come from the two rows above | A feature in full → its own section. Features that these two rows do not explain | Pointers |
-| 想要的東西或缺點（可省略） | Gives a reason for a posture or for something always carried that the rest does not explain. Guides only | One thing the character wants, or one flaw | A trait that 個性 already names | Leave out if it adds nothing to the rest |
+| 缺點（可省略） | Gives a reason for a posture or for something always carried that the rest does not explain. Guides only | One flaw | A trait that 個性 already names. What the character wants → 想要什麼 | Leave out if it adds nothing to the rest |
 
 ## 印象
 
@@ -60,12 +72,12 @@ How the character comes across to someone who only sees them. It may differ from
 
 ## 辨識特徵
 
-What people recognise this character by, among others of the same kind. At least one, usually a few, the strongest first. Everything here must be visible in every outfit; an outfit that hides it on purpose says why in its own rows, for a colour under 配色組合.
+What people recognise this character by, among others of the same kind. At least one, usually a few: the row 特徵 1 says which comes first; the others follow, the strongest first. Everything here must be visible in every outfit; an outfit that hides it on purpose says why in its own rows, for a colour under 配色組合.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 特徵 1 | What every picture and new outfit must keep in sight, so that the character is not taken for another. If space or detail is short, this stays first | The strongest feature that others of the same kind do not have: a shape, a mark, an accessory, a build, a habit or a colour | A feature that only gives an impression → 印象. The feature in full → its own section. A colour for name, interface and goods → 角色標示色 | A pointer; for a colour, see below |
-| 特徵 2（可省略） | Still tells the character apart when the first feature is hidden, such as from behind or in a close view | The next strongest; go on with 特徵 3 if needed | As 特徵 1 | As 特徵 1. Leave out if one is enough |
+| 特徵 1 | What every picture and new outfit must keep in sight, so that the character is not taken for another. If space or detail is short, this stays first | The strongest feature that others of the same kind do not have and that can be seen in a small full-body picture: the outline of the hair, the build, or another large shape or area of colour that lasts. For a plain character, a feature that it already has, however small; add none for the sake of recognition | A small hair clip, a mole, an expression or another small thing → 特徵 2 or later. A feature that only gives an impression → 印象. The feature in full → its own section. A colour for name, interface and goods → 角色標示色 | A pointer; for a colour, see below |
+| 特徵 2（可省略） | Still tells the character apart when the first feature is hidden, such as from behind or in a close view | The next strongest, which may be small: a mark, an accessory, a habit; go on with 特徵 3 if needed | As 特徵 1, but small things may stand here | As 特徵 1. Leave out if one is enough |
 | 圖案主題（可省略） | Gives new garments and ornaments a shape to repeat, so that different outfits still belong to one character. A picture shows the shapes, not the name of the theme | The theme whose shapes return on the character, and what carries it in every outfit | What carries it in one outfit → that garment's row | The theme in full if it stands nowhere else, then pointers. Leave out if there is no theme |
 
 **An identifying colour.** If people recognise the character by a colour or a combination of colours, it has a row here, with a pointer to each place: 「{短名稱}（見「髮色」「瞳色」）」. If only clothes carry it, point to 常用色. If hair shape, an accessory or build is what identifies the character, do not add a colour.
@@ -76,7 +88,7 @@ What people recognise this character by, among others of the same kind. At least
 |---|---|---|---|---|
 | 體型 | Keeps height and mass the same from picture to picture, and decides how clothes hang and how tall the character stands beside others | Height, frame, mass, limbs, and how work or habit has shaped them | The overall outline → 剪影. Head size against height → 頭身比例. The face → 臉型. How the body is held → 站姿. A scar → 痣、傷疤與固定配件 | Only the points that matter for this character; without a number, compare the height with people or things. For a minor only height, shoulders and limbs, in neutral words |
 | 頭身比例（可省略） | Keeps a child-like or a long figure from drifting to ordinary proportions when the drawing style changes. For a picture, write what it looks like, not only the number | The total height counted in heads | A miniature version for one picture → stays out | 「約 {N} 頭身」 and what that looks like. Leave out unless the character is meant to have it in every picture |
-| 剪影 | Tells the figure apart when it is small, dark or seen from behind, where face and colours are lost; also a check that a new outfit does not hide that shape | Only the overall shape of the figure when it is filled in black | Single measures of the body → 體型. A shape that a garment makes → that outfit | The shape in a short phrase; the parts that make it, such as hair or stance, as pointers |
+| 剪影 | Tells the figure apart when it is small, dark or seen from behind, where face and colours are lost; also a check that a new outfit does not hide that shape | Only the outline of body and hair, as if filled in black | Single measures of the body → 體型. The shape that clothes make → 整套輪廓. How the body is held → 站姿. A fixed accessory → 固定配件 | Say where it is wide, where it is narrow, and what shape the hair makes; vague words alone do not do. Details of build and hair as pointers. For a minor, as in 體型 |
 
 ## 臉與頭髮
 
@@ -163,10 +175,11 @@ For each outfit: one `###` heading, its table of garments and, directly below, i
 
 The heading holds the outfit's own name, short and used only once, such as its use or season; while the clothes are open, its occasion or 平常服裝. A description of the clothes does not belong there but in the rows.
 
-The table of garments. Name the kind of garment first, then its visible parts:
+The table of garments. After 整套輪廓, name the kind of garment first in each row, then its visible parts:
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
+| 整套輪廓 | Tells this outfit apart when the figure is small, and gives a picture description its large shape before the details | The shape that the clothes of this outfit make together over the body | The outline of body and hair → 剪影. A single garment → its row | Say where it is wide, where it is narrow, how long it is and where it slants; vague words alone do not do. Every outfit made or added now has this row. An older outfit without it stays so unless the user asks |
 | 上半身 | Decides neckline and sleeves, the part of the outfit that is still seen in a half-length picture | The garment of the upper body; also a long one worn over trousers or a skirt, such as a 長衫, and in a row of its own a waistcoat, cardigan or other layer that stays on as part of the top | A layer that comes off as outerwear → 外套. The trousers or skirt → 下半身 | Kind, then collar, sleeves, length, fastening and colour |
 | 下半身 | Decides the line of the legs and how freely the character can move, sit or stride | The trousers or skirt | A one-piece garment → 連身 | Kind, then length, cut, fastening and colour |
 | 連身 | Keeps it from being drawn as a separate top and skirt | A one-piece garment: a dress, a jumpsuit, a robe worn alone. It replaces 上半身 and 下半身; do not invent a separate lower garment | An apron → 配件 | As the two rows above. If there is none, or while the kind is open, delete this row and keep those two |
@@ -178,7 +191,7 @@ The table of garments. Name the kind of garment first, then its visible parts:
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 版型 | Decides how far the clothes hide or follow the build, and so the outline of the dressed figure | How close or loose the garment sits, and where on the body | The kind of garment → 看得見的特徵. How stiff the cloth is → 材質 | A few words; — where it cannot apply |
+| 版型 | Decides how far the clothes hide or follow the build, and so the outline of the dressed figure | How close or loose the garment sits, and where on the body | The kind of garment → 看得見的特徵. The shape of the whole outfit → 整套輪廓. How stiff the cloth is → 材質 | A few words; — where it cannot apply |
 | 材質 | Decides how folds fall and light reflects, so that wool is not drawn like satin; also which season the outfit suits | The cloth or other material, its thickness, softness and sheen | Colour and pattern → 看得見的特徵. Wear → 平常的穿法 | All four in one cell, 「{布料}，{厚薄}，{軟硬}，{光澤}」; — where it cannot apply |
 
 The table of colours. "Shares of the area" in `colour.md` says how to choose them and what counts:
