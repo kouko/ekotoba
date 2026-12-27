@@ -22,7 +22,7 @@ Exception: a state from the second row goes in the character file when the chara
 | 站姿 (stance) | How have work, day or body taught them to stand while they wait? |
 | 視線 (gaze) | What have they learned to watch, or to avoid, when someone talks to them? |
 | 表情 (expression) | What have their days or past left on the face when nothing happens? |
-| 手的習慣動作 (hand habit) | What do the hands still do, or miss, when idle or nervous? |
+| 手的習慣動作 (hand habit) | What do the hands still do, or miss, when idle or nervous? Which action do they repeat every day? |
 
 Example of the form, for one person only: a bell ringer who has lost most of her hearing turns her left ear to the speaker, chin down, and watches the mouth. [own suggestion]
 
@@ -88,4 +88,4 @@ The questions about a blank face, a mix, strength, and face against pose belong 
 
 Optional: name a pose that would break the character, as 不適合的姿勢和原因 in `fields.md` says. For example, a floating angel does not stand with both feet flat and firm on the ground (双木樹 p.66). Naming a replacement is an [own suggestion].
 
-For a character who streams, everyday actions such as waving or holding a microphone or a game controller can be noted; choose them by what the character really does (双木樹 p.111).
+For a character who streams, everyday actions such as waving or holding a microphone or a game controller can be noted; choose them by what the character really does (双木樹 p.111). One that the character repeats is a row under 手的習慣動作; one for a single picture stays out. [own suggestion]

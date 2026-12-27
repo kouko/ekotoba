@@ -30,7 +30,7 @@ Who the character is, as plain facts.
 | 性別 | Settles it for picture and text, so that it is not guessed from hair or clothes | The character's gender | Build → 體型. Clothes → 服裝 | One word or a short phrase, as the user puts it. `1girl` and `1boy` count people, so they are 只是相近 unless the lookup shows that they mean exactly this gender |
 | 年代與世界 | Limits which garments, materials, hairstyles and objects can exist, in later outfits too | The era, the place or culture, and the level of technology or magic | The place of one picture, or a drawing style → stays out | One line |
 | 身分 | Gives a reason for clothes, tools and signs of work; a later outfit can start from it. A picture shows those, not the title | The work, social position or role that others know the character by | How they live with it → 現在的生活. Its clothes and tools → 服裝, or 固定配件 | A short phrase |
-| 個性 | The reason behind the choice of face, hair and habits, and a guide to how the character would act in a new situation. Guides only | What the character is like inside: lasting traits, such as speaking little | How they come across to a viewer, such as 冷淡 or 文靜 → 印象. What shows a trait → the section of that part. A mood of one picture → stays out | A few short traits; two may contradict each other |
+| 個性 | The reason behind the choice of face, hair and habits, and a guide to how the character would act in a new situation. Guides only | What the character is like inside: lasting traits, such as speaking little, and every word that the user calls 個性 | How they come across to a viewer, such as 冷淡 or 文靜, if the user did not place the word → 印象. What shows a trait → the section of that part. A mood of one picture → stays out | A few short traits; two may contradict each other |
 
 ## 背景（可省略）
 
@@ -45,7 +45,7 @@ Where the look comes from. One or two sentences per cell, as plain facts. Leave 
 
 ## 印象
 
-How the character comes across to someone who only sees them. It may differ from 個性: a kind person can look cold.
+How the character comes across to someone who only sees them. It may differ from 個性: a kind person can look cold. A word that the user calls 個性, as in 「個性很冷淡」, stays there with the user's mark; if it also shows, it stands here too, with its visible features.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ What the character does when nothing special happens, each as something that can
 | 站姿 | Gives a full-body picture this person's stance, and other poses a base | How the body is held while standing: weight, back, shoulders, feet, arms at rest | What the hands do → 手的習慣動作. The build → 體型. A pose of one picture → stays out | Body parts and where they are, in plain words |
 | 視線 | Decides where head and eyes turn when a picture says nothing about it, and how the character meets other people | Where the character usually looks when someone is there, and the angle of the head | The shape of the eyes → 眼型. The feeling in the face → 表情 below | Direction, then head. How far the lids are open stands here or in 表情, not in both |
 | 表情 | The face to use when a picture names no emotion; without it a default smile may appear | The usual face, when nothing happens | The shape of the brows → 平常的眉型. Any other expression → the section 表情 | What brows, lids and mouth do, not only the name of a feeling. If it is a mix, also the emotions, which one leads and which part shows each, in the forms of 混合表情 and 情緒 |
-| 手的習慣動作 | Gives idle hands something of this person's to do, and shows which hand must be free | What the hands do again and again when idle or nervous | How the arms rest → 站姿. The object they touch, in full → its own row | Which hand, what it touches and how; also when, if it is not always |
+| 手的習慣動作 | Gives idle hands something of this person's to do, and shows which hand must be free | What the hands do again and again when idle or nervous, or as a usual action, such as a streamer's wave | How the arms rest → 站姿. An action of one picture → stays out. The object they touch, in full → its own row | Which hand, what it touches and how; also when, if it is not always. One row per action |
 | 不適合的姿勢和原因（可省略） | Stops a later picture from choosing a pose that contradicts the character, and offers another. Guides only | A pose that would break the character | A pose unwanted in one picture only → stays out | The pose, the reason, and what the character does instead, all visible. No lookup, so that no later skill uses a tag of it. Leave out if there is none |
 
 ## 表情（可省略）

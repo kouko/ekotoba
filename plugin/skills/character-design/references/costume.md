@@ -81,7 +81,7 @@ In the character file: `[own suggestion]`
 
 - Show the new outfit first; "Change a saved character" in `../SKILL.md` says how and when to write it.
 - Leave build, face, hair, eye and skin colour, marks of the body and fixed accessories as they are.
-- If the outfit needs another hairstyle or a fixed accessory taken off, ask the user first, unless they already said so. Write the difference under this outfit only.
+- If the outfit needs another hairstyle or a fixed accessory taken off, ask the user first, unless they already said so. Write the difference, also a fixed accessory that a garment hides, under this outfit only.
 
 ## Questions for the user
 
