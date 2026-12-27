@@ -1,5 +1,5 @@
 # Admit general tags by their highest count across the tag lists — plan
-intent: 2026-12-27-count-tags-across-lists@5402e52
+intent: 2026-12-27-count-tags-across-lists@9e68f42
 spec: docs/loom/2026-12-27-count-tags-across-lists/spec.md@a3aa945
 charter: 1.1
 

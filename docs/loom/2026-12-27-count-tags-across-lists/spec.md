@@ -1,5 +1,5 @@
 # Admit general tags by their highest count across the tag lists — spec
-intent: 2026-12-27-count-tags-across-lists@5402e52
+intent: 2026-12-27-count-tags-across-lists@9e68f42
 confirmed-behavior: 2026-12-27 @d1f9ad7
 pre-build-review: not-required — additive, reversible dataset content and one selection rule; no privacy, public contract or irreversible data
 
