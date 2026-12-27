@@ -140,9 +140,10 @@ tag as `\|`, and tell the user that the stored tag has no backslash.
 | 找不到 | You looked it up, and no word fits after a second try with other phrasings. The detail stays in words, without a tag |
 | 未確認 | It could not be looked up, or the user stopped or saved before it was |
 
-Look up every row whose last column is not —, age, gender and outline included; a row that is
-還沒決定 has —. The results say how well a word fits your detail. The dataset's own marks 已確認 and
-未確認 on an entry are about its sources; do not copy them here.
+Look up every decided row, age, gender and outline included, except 名字, 個性, 這套的配色比例 and
+the rows under 背景 and 可以改和不能改的; these, and a row that is 還沒決定, have —. The
+results say how well a word fits your detail. The dataset's own marks 已確認 and 未確認 on an entry
+are about its sources; do not copy them here.
 
 If `visual-lexicon` cannot be used, finish the character all the same, mark every row that would
 have a word 未確認, give no tags, and say why.
@@ -210,24 +211,28 @@ at the tools you have now for one that makes images.
 
 1. Before the first picture, say that the character's description goes to the platform's image
    service and may use its quota. Their request is the permission; do not wait.
-2. Make one picture from the settings: front view, full body, natural expression, plain
-   background. Describe only what can be seen, never the story under 背景. Leave out what is
-   還沒決定, and say so. A style that the user names is for this picture only.
-3. Look at the picture and say what differs from the settings. If you cannot see it, say so and
-   ask the user to compare; never describe a picture you did not see.
+2. Make one picture from the settings: front view, full body, the usual expression, plain
+   background. This view wins over a setting that does not fit it. State one stance, the body
+   facing the viewer; keep from the usual habits only what fits, such as how the weight and the
+   hands rest, and write a repeated habit as one still moment. Leave out the rest, such as a
+   turned body, and tell the user what in one short sentence; the settings stay as they are.
+   Describe only what can be seen, never the story under 背景. Leave out what is 還沒決定, and say
+   so. A style that the user names is for this picture only.
+3. Look at the picture and say what differs from the settings, apart from what step 2 left out. If
+   you cannot see it, say so and ask the user to compare; never describe a picture you did not see.
 4. Ask whether it is right. Before approval, enter nothing.
    - 「可以，就用這張」: write its place and outfit under 參考圖 in the character's file, instead of an
      earlier one. If the character is not saved yet, ask to save it first. Copy a picture from a
-     temporary place beside the file; if you cannot, say that the link may stop working. If it
-     differs from the settings, say how, and change them only if the user wants that.
+     temporary place beside the file; if you cannot, say that the link may stop working. If
+     step 3 found differences, change the settings only if the user wants that.
    - The settings should change: change them first, and the file if there is one, then make one
      new picture from them.
    - Only the picture is wrong: keep the settings, and make one new picture if they want it.
 
 **There is none**, or the tool fails: say so plainly, 「這裡沒有產圖工具」 or the reason it gave. Then
 give a description to copy to another platform: one paragraph in plain words with the whole
-look, and view, expression and backdrop as above. Leave out the story under 背景; leave out what is
-還沒決定 too, and say so. No model's commands, no quality words.
+look, by every rule of step 2, also on what to leave out and to say. No model's commands, no
+quality words.
 
 ## Sources of the methods
 

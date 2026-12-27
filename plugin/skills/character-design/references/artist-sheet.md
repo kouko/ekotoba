@@ -25,7 +25,7 @@ They are different documents; do not mix their layouts.
 
 ## Three-view (三面図)
 
-- Show front, side and back in flat colour (単色平塗). 双木樹 gives two views as the minimum for commercial work; this is that author's statement, not an industry standard (双木樹 p.70–71, 74).
+- Show front, side and back in flat colour (単色平塗). 双木樹 gives two views as the minimum for commercial work; this is that author's statement, not an industry standard (双木樹 p.70–71, 74). Draw all three in one stance with the body straight, not turned; the usual stance goes in the key visual. [own suggestion]
 - The outline of the back view can be drafted by flipping the front outline (双木樹 p.73). Then check every one-sided item: a mole, a scar, a parting or an accessory must stay on the character's own side. [own suggestion]
 - Left and right are the character's own. In the front view the character's left is on the right of the picture, in the back view on the left (https://litmemo.com/ja/blog/manga-character-sheet).
 - Add detail drawings of complex ornaments, and a separate note for clothing that hair or ornaments hide (双木樹 p.73–74). Do the same for anything that a coat or an arm hides in all views. [own suggestion]

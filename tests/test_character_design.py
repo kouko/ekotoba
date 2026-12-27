@@ -91,7 +91,8 @@ def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
     assert rows
     for row in rows:
         assert row["誰決定的"] in MARKS, row
-        assert row["詞彙庫的詞：標籤（結果）"] == "—" or "未確認" in row["詞彙庫的詞：標籤（結果）"], row
+        result = row["詞彙庫的詞：標籤（結果）"]
+        assert result == "—" or (row["誰決定的"] != "還沒決定" and "未確認" in result), row
     assert [word for word in MARKS | RESULTS if word not in template] == []
 
 
