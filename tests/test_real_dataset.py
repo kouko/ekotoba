@@ -27,10 +27,12 @@ from pathlib import Path
 
 import pytest
 
+import ekotoba.dataset
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
 from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
 from test_build import contents
+from test_dataset import FIXTURE
 from test_inputs import (  # noqa: F401 (cache is a fixture)
     CAMERA_RESEARCH,
     ERAS,
@@ -114,6 +116,28 @@ def lookup(capsys, tmp_path):
         return code, json.loads(capsys.readouterr().out)
 
     return lookup
+
+
+# Loading in the tests themselves (the fixture in conftest.py)
+
+
+def test_shipped_folder_is_loaded_once_over_two_commands(lookup, monkeypatch):
+    first = lookup("show", "jitome")
+    monkeypatch.setattr(ekotoba.dataset, "_read_verified", lambda root: pytest.fail(f"{root} was read again"))
+
+    assert first[0] == 0 and lookup("show", "jitome") == first
+
+
+def test_changed_folder_that_no_fixture_registered_is_loaded_again(tmp_path):
+    folder = shutil.copytree(FIXTURE, tmp_path / "data")
+    catalogue = folder / "catalogue.json"
+    whole = catalogue.read_bytes()
+
+    assert main(["sources"], root=folder) == 0
+    catalogue.write_bytes(b"damaged")
+    assert main(["sources"], root=folder) == 2
+    catalogue.write_bytes(whole)
+    assert main(["sources"], root=folder) == 0  # the error was not kept either
 
 
 def texts(entry, *fields):
@@ -874,7 +898,8 @@ def without_an_outcome(common, dataset):
 
 def test_every_common_tag_has_an_outcome(dataset, cache):  # noqa: F811
     common = common_tags(cache)
-    without_duo = {key: entry for key, entry in dataset.entries.items() if key != selected_ids()["duo"]}
+    duo = selected_ids()["duo"]
+    without_duo = {key: entry for key, entry in dataset.entries.items() if key != duo}
 
     assert len(common) > 10000
     assert without_an_outcome(common, dataset) == []

@@ -12,8 +12,9 @@ from urllib.parse import urlsplit
 
 import pytest
 
+from ekotoba import cli
 from ekotoba.cli import DESIGN_PLACES, main
-from ekotoba.dataset import CREATOR_DOMAIN, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.records import LAST_ID_BEFORE_DESIGN
@@ -452,7 +453,7 @@ def test_arrangement_and_work_form_are_apart():
 def test_every_published_id_keeps_its_word():
     selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
     mapped = {normalise(row["key"]): normalise(row["anime_tag"]) for row in stored("mappings") if "anime_tag" in row}
-    published = load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
+    published = cli.load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
     tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
 
     assert {entry["id"] for entry in published} - selected.keys() == set()
@@ -529,7 +530,7 @@ def test_style_terms_below_the_threshold_are_kept():
 def test_at_least_1150_design_words_have_a_name_with_its_source(built):
     keys = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
     words = {row["key"] for row in stored("design-words") if "left_out" not in row and row["key"].startswith("design:")}
-    dataset = load(built[1])
+    dataset = cli.load(built[1])
     entries = [dataset.entries[keys[key]] for key in sorted(words)]
     names = [name for entry in entries for name in entry["names"].values() if name]
 
@@ -541,7 +542,7 @@ def test_at_least_1150_design_words_have_a_name_with_its_source(built):
 
 def test_only_new_words_that_match_an_aat_record_show_its_scope_note(built):
     ids = {row["key"]: row["id"] for row in stored("selection")}
-    entries = load(built[1]).entries
+    entries = cli.load(built[1]).entries
     noted = {
         entry_id for entry_id, entry in entries.items()
         if any(text and text["source"] == "getty-aat" for text in entry["descriptions"].values())
@@ -567,9 +568,10 @@ def copied_inputs(folder):
 
 
 @pytest.fixture(scope="module")
-def built(cache, tmp_path_factory):
+def built(cache, tmp_path_factory, unchanging):
     """The Build of the committed inputs and the folder that it wrote."""
     folder = tmp_path_factory.mktemp("built")
+    unchanging.add(folder / "data")
     return build(copied_inputs(folder), read_claims(INPUTS, cache), folder / "data"), folder / "data"
 
 
@@ -590,7 +592,7 @@ def trial_ids():
 
 def test_trial_records_build_verified(built):
     result, data = built
-    ids, dataset = trial_ids(), load(data)
+    ids, dataset = trial_ids(), cli.load(data)
     kinds = {row["id"]: row["kind"] for row in stored("records/required")}
 
     assert result.unverified_required == []
@@ -611,7 +613,7 @@ def test_disposable_camera_needs_frontal_flash(built, capsys):
 
 
 def test_style_without_conditions_has_an_empty_checked_list(built):
-    conditions = load(built[1]).records[trial_ids()["style:technicolor"]]["conditions"]
+    conditions = cli.load(built[1]).records[trial_ids()["style:technicolor"]]["conditions"]
 
     assert {language: (texts["value"], texts["verified_by"]) for language, texts in conditions.items()} == {
         "zh": ([], "ai"), "ja": ([], "ai"), "en": ([], "ai"),
@@ -622,7 +624,7 @@ def test_style_without_conditions_has_an_empty_checked_list(built):
 def common_styles(built):
     """The records of the common styles by the key of their entry."""
     keys = {row["id"]: row["key"] for row in stored("selection")}
-    return {keys[record["id"]]: record for record in load(built[1]).records.values() if record.get("common")}
+    return {keys[record["id"]]: record for record in cli.load(built[1]).records.values() if record.get("common")}
 
 
 def test_every_family_has_common_styles_of_both_eras(common_styles):
@@ -652,7 +654,7 @@ def test_techniques_of_common_styles_are_verified(common_styles):
 
 
 def test_named_creators_are_linked_and_verified(built, common_styles):
-    keys, records = {row["id"]: row["key"] for row in stored("selection")}, load(built[1]).records
+    keys, records = {row["id"]: row["key"] for row in stored("selection")}, cli.load(built[1]).records
     links = {key: record["creators"] for key, record in common_styles.items() if record["creators"]}
 
     assert {key: sorted(keys[link["value"]] for link in of_style) for key, of_style in links.items()} == NAMED_CREATORS
@@ -770,7 +772,7 @@ def terms_without_a_name(result):
 def test_checked_terms_have_three_names_and_verified_traits(built):
     result, data = built
     ids = {row["key"]: row["id"] for row in stored("selection")}
-    terms, records = {row["id"] for row in stored("records/required") if row["kind"] == "term"}, load(data).records
+    terms, records = {row["id"] for row in stored("records/required") if row["kind"] == "term"}, cli.load(data).records
 
     assert [key for key in CHECKED_TERMS if ids.get(key) not in terms] == []
     assert terms_without_a_name(result) == []
@@ -857,7 +859,7 @@ def priority_words(file):
 
 def verified_words(built, keys):
     """Return {key: its record} of the words whose traits, and background if any, are all verified."""
-    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, cli.load(built[1]).records
     held = {key: records[ids[key]] for key in keys if ids.get(key) in records}
     return {
         key: record for key, record in held.items()
@@ -884,7 +886,7 @@ def priority_outcomes(outcome, folder=DESIGN_RESEARCH):
 def test_priority_word_with_unsupported_text_stays_unverified(built, capsys):
     priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
     unverified, left_out = priority_outcomes("unverified"), priority_outcomes("left out")
-    ids, records = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).records
+    ids, records = {row["key"]: row["id"] for row in stored("selection")}, cli.load(built[1]).records
 
     assert {"design:khmer_architecture", "design:o_line"} <= unverified
     assert priority - verified_words(built, priority).keys() == unverified | left_out
@@ -945,7 +947,7 @@ def test_verified_camera_word_without_background_is_listed(built):
 
 
 def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(built):
-    entries = load(built[1]).entries
+    entries = cli.load(built[1]).entries
     explained = {row["key"] for row in read_rows(CAMERA_RESEARCH / "priority-outcomes.jsonl") if "main name" in row["reason"]}
     lacking = {
         key
@@ -1093,7 +1095,7 @@ LOLITA_NAMED = {f"design:{name}_lolita" for name in ("sailor", "country", "guro"
 
 
 def test_variants_of_the_lolita_style_are_held_as_far_as_checked(built):
-    ids, dataset = {row["key"]: row["id"] for row in stored("selection")}, load(built[1])
+    ids, dataset = {row["key"]: row["id"] for row in stored("selection")}, cli.load(built[1])
 
     assert verified_words(built, LOLITA_CHECKED | LOLITA_NAMED).keys() == LOLITA_CHECKED
     for key in LOLITA_NAMED:
@@ -1105,7 +1107,7 @@ def test_variants_of_the_lolita_style_are_held_as_far_as_checked(built):
 
 
 def test_older_lolita_words_have_their_checked_names(built):
-    ids, entries = {row["key"]: row["id"] for row in stored("selection")}, load(built[1]).entries
+    ids, entries = {row["key"]: row["id"] for row in stored("selection")}, cli.load(built[1]).entries
     expected = {
         "sweet_lolita": {"甘ロリ", "アマーロリ", "甜美蘿莉塔", "甜蘿莉"}, "wa_lolita": {"和風蘿莉"},
         "design:classic_lolita": {"古典蘿莉"}, "gothic_lolita": {"ゴスロリ", "歌德蘿莉塔", "哥德蘿莉塔"},
@@ -1139,7 +1141,7 @@ def stylebook_decisions(kind):
 
 
 def test_kept_styles_have_families(built):
-    dataset = load(built[1])
+    dataset = cli.load(built[1])
     ids = {row["id"] for row in stylebook_decisions("style").values() if "id" in row}
     styles = {entry_id for entry_id in ids if dataset.entries[entry_id]["category"]["value"] == "style"}
 
@@ -1164,7 +1166,7 @@ def test_every_stylebook_style_is_decided(built):
     ids = [row["id"] for row in rows if "id" in row]
 
     assert len(ids) == len(set(ids)) == 809
-    assert set(ids) <= load(built[1]).entries.keys()
+    assert set(ids) <= cli.load(built[1]).entries.keys()
 
 
 def test_one_meaning_is_one_style_entry(built):
@@ -1191,7 +1193,7 @@ def test_omitted_style_has_a_reason():
 
 
 def test_every_creator_has_a_field(built):
-    dataset, creators = load(built[1]), stylebook_decisions("author")
+    dataset, creators = cli.load(built[1]), stylebook_decisions("author")
     fields = {row["id"] for category in categories() if category["id"] == "creator" for row in category["subcategories"]}
     entries = [dataset.entries[row["id"]] for row in creators.values() if "id" in row]
 
@@ -1243,14 +1245,14 @@ def without_a_role(dataset):
 
 
 def test_every_creator_has_a_role(built):
-    dataset = load(built[1])
+    dataset = cli.load(built[1])
 
     assert len(creators_of(dataset)) > 1217 + 150
     assert without_a_role(dataset) == set()
 
 
 def creator_words(built):
-    dataset = load(built[1])
+    dataset = cli.load(built[1])
     entries = [dataset.entries[entry_id] for entry_id in creators_of(dataset)]
     return {normalise(word) for entry in entries for language in ("zh", "ja", "en") for word in words(entry, language)}
 
@@ -1273,7 +1275,7 @@ def test_people_mentioned_in_passing_are_no_creators(built):
 
 
 def test_every_invention_has_a_visible_effect(built, capsys):
-    dataset = load(built[1])
+    dataset = cli.load(built[1])
     inventors = {
         entry_id: record for entry_id, record in creators_of(dataset).items()
         if "inventor" in [role["value"] for role in record["role"]]
@@ -1397,7 +1399,7 @@ def test_every_checked_link_joins_a_form_to_its_generic_word(built):
     keys = {row["id"]: row["key"] for row in stored("selection")}
     links = [
         (keys[record["id"]], keys[link["value"]], link["verified_by"])
-        for record in load(built[1]).records.values() for link in record.get("regional_form_of", [])
+        for record in cli.load(built[1]).records.values() for link in record.get("regional_form_of", [])
     ]
 
     assert len(links) == 19
