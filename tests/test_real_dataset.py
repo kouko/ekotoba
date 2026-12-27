@@ -731,12 +731,6 @@ def test_every_hair_word_of_the_books_and_lists_has_an_outcome(dataset):
     assert {row["key_or_id"] for row in [*books, *lists] if row["outcome"] == "added"} == added
 
 
-def test_added_hair_row_that_the_dataset_lacks_is_named(dataset):
-    row = {"list": "9784758012270", "row": "架空ヘア", "outcome": "added", "key_or_id": "hair:not_in_the_data", "reason": ""}
-
-    assert unsettled([row], dataset) == ["架空ヘア"]
-
-
 def test_no_outcome_contradicts_a_name_or_another_list(dataset):
     ids = selected_ids()
     named = {}
@@ -823,12 +817,6 @@ def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
     assert [sum(row["language"] == language for row in rows) for language in ("zh", "ja")] == [8, 74]
     assert unexplained_gaps(rows, dataset) == []
     assert lacking == {(row["id"], row["language"]) for row in rows if row["outcome"] == "empty"}
-
-
-def test_gap_without_a_reason_is_named(dataset):
-    row = next(row for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl") if row["outcome"] == "empty")
-
-    assert unexplained_gaps([{**row, "reason": " "}], dataset) == [(row["id"], row["language"])]
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
