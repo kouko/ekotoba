@@ -36,6 +36,18 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 - Test: A3 positive: every-new-word-verified-or-explained; negative: unsupported-text-stays-unverified. A4 positive: book-based-text-names-its-page; negative: no-book-passage-and-no-chinese-edition-cited, both over the new texts.
 - Risk: REQ-3, REQ-4. The user added the 130 new words that are not common (Risk 8). Same research, check and rewrite limits as W1-01; these words are rarer, so more stay unverified. Existing cases preserved, widened to all new words.
 
+### Wave 2 — common words still missing, and anime tags
+
+**W2-01 Anime tags of words with their own key**  after: W1-02  acceptance: 2, 6
+- Files: pipeline/, inputs/, plugin/skills/visual-lexicon/data/, plugin/skills/visual-lexicon/NOTICES.md, README.md, tests/
+- Test: A2 positive: hair-word-shows-its-tag-and-source; boundary: tag-missing-from-the-count-source-comes-from-the-second-list; negative: tag-of-another-entry-is-refused. A6 positive: other-entries-stay-unchanged; negative: changed-id-is-named.
+- Risk: Risk 9. Entry: `maintain rebuild`. agent-decided: a stored key-to-tag field, not corrections, so `show` names the true source. `test_every_published_id_keeps_its_word` is narrowed to that field; other cases preserved.
+
+**W2-02 Missing common styles, tag words and corrections**  after: W2-01  acceptance: 1, 2, 3, 4, 5, 6
+- Files: inputs/, docs/loom/2026-12-27-complete-hairstyle-words/research/, plugin/skills/visual-lexicon/data/, README.md, tests/
+- Test: A1 positive: book-headings-have-rows; negative: missing-key-named. A2 positive: box-braids-found; boundary: mustache-spelling. A3 positive: new-words-explained; negative: unsupported-stays-unverified. A4 positive: book-page-named; negative: no-passage. A5 positive: gaps-explained; negative: false-reason-named. A6 positive: ids-kept; negative: no-duplicates.
+- Risk: REQ-1 to REQ-6, Risks 9 and 10. Same research, check and rewrite limits as W1-01. Existing cases preserved, widened.
+
 ## Simplicity check
 - An unverified text keeps its book references whatever its check says, without a condition — taken
 - No code that joins the two ISBNs of a translation; a guide rule and one data test — taken
@@ -47,6 +59,7 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 ① — what — 收齊元素並用文字寫出組成，或另加細分類與連結？
 ① — what — 這個範圍是你要的嗎？
 ① — what — 這 130 個只有名稱和分類的新詞，這次先不補，或一起補？
+① — what — 1,000 次以下的髮型標籤與新詞的標籤，這次一起補，或之後再補？
 ② — behaviour — 查詢與來源顯示的結果這樣對嗎？
 
 ## Risks
@@ -58,3 +71,5 @@ implementer writes `inputs/`. Page images stay in the session's scratch folder.
 6. agent-decided: each book is registered as its own source in `inputs/sources.json`, so a name taken from it shows the book title without new code.
 7. user-decided 2026-12-27: merge this change through the Loom flow once its checks find no problem (「檢查沒問題就幫我走 loom 流程合併吧」); a failed or unresolved check returns to the user first.
 8. user-decided 2026-12-27: the 130 new words outside the common mark get checked texts in this change too (「這 130 個也一起補完」), known to delay the merge. It widens REQ-3; names, ids and the finished texts of W1-01 stay valid.
+9. user-decided 2026-12-27: review the hair tags used fewer than 1,000 times, add missing looks and attach tags to new words in this change (「一起補吧」). Widens REQ-2 and REQ-3; finished words stay valid. General limit unchanged.
+10. agent-decided: acceptance testing at 8fe501e found book headings without a row and common styles missing. The books are read again completely, and general style lists are swept, instead of narrowing what "common" means.
