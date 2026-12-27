@@ -1,8 +1,8 @@
 # Admit general tags by their highest count across the tag lists — acceptance test evidence
 
-Tried on 2026-12-27, in a clean copy of the project at 68826a8.
+Tried on 2026-12-28, in a clean copy of the project at 78d68bb.
 
-Sections 1 to 8 hold the first run, at c9724aa. The section "Re-run" at the end holds the current results.
+Sections 1 to 8 hold the first run, at c9724aa. The last "Re-run" section, at 78d68bb, holds the current results. Ids of new entries moved between the runs, because the branch is unpublished.
 
 Setup: a fresh clone at the full commit c9724aacc5aa8e6964953be2001553972bfce305, next to an
 export of the base c03e15b. The pinned lists were copied in; the SHA-256 of all six files of the
@@ -122,3 +122,35 @@ The fix c9724aa..68826a8 changes how aliases are read, so every line was tried a
 - UI flows: re-tested — same output as in the first run; `show long_hair` is still byte for byte that of the base.
 - Tests: selection tests, source tests and the probe, 84 passed. The nine slow real-data tests were not run again; the recount above covers what the fix changed in them.
 - Other numbers: 835 new entries without a Japanese name, 3 without a Chinese name. For `colorful_background` the list's Japanese name was dropped as wrong: the text in that column, 多彩背景, is Chinese.
+
+## Re-run on 2026-12-28, at 80ed014
+The fix aa1f747..80ed014 changes 12 verdicts, a few names and the code that reads the counts, so every line was tried again with the same scripts and commands, in the same clone moved to 80ed014c52f5aa1bce28887ba1931daf62d84b33.
+
+- 1: re-tested — all 10,393 tags at 1,000 or more: 9,660 anime tags of entries, 140 tag aliases, 356 rejected, 237 undecided, 0 without an outcome, 0 without a reason. New in this change: 2,275 selected, 138 rejected, 88 undecided. Against 68826a8 exactly 12 verdicts changed, all from selected to undecided: `looking_away`, `holding_person`, `oni_horns`, `martial_arts`, `pouty_lips`, `untied`, `watching`, `wood`, `luminosite_eternelle`, `pokemon_focus`, `shiny_and_normal`, `regional_and_normal`. No other reason changed. 95 tags joined 94 entries.
+- 2: re-tested — the three searches list duo (ek-011704), white_streaks (ek-011712) and cabbie_hat (ek-001275) first.
+- 3: re-tested — 2,275 new entries, 0 differences. Sources: tagdb-updater 2,257, wangjue520 10, amenorira 8.
+- 4: re-tested — 11,701 older entries, 0 lost, 0 violations, no id moved, 93 with gains: 91 with a joined tag, and ek-006557 and ek-006619. The other 3 of the 94 entries are new: ek-011857, ek-012866, ek-013276.
+- 5: re-tested — lowest new entry `bell_sleeves`, 1,000.
+- 6: re-tested — 4,353 chosen terms, none lost; 230 entries below 1,000, 135 of them hair words, as before.
+- 7: re-tested — no new tag meets a rule or has another category in a list; `check masterpiece twitter_username` prints 找不到 for both.
+- 8: re-tested — the sentence on the highest count is unchanged; the README now says 12,603 and 1,373, together 13,976.
+- UI flows: re-tested — same output as before for duo, newsboy cap, white streaks, masterpiece and areolae; `show long_hair` is still byte for byte that of the base.
+- Tests: selection tests, source tests and the probe, 84 passed. The slow real-data tests were not run again.
+- Other numbers: 832 new entries without a Japanese name, 3 without a Chinese name.
+- `check` finds `hakurei_shrine` and `voile`, but not `scarlet_devil_mansion`, which was undecided in the base.
+- Not tried here: the blind second judging of 160 tags. Its numbers in the report come from the implementing side.
+
+## Re-run on 2026-12-28, at 78d68bb
+The fix 80ed014..78d68bb changes data only. Every line was tried again with the same scripts and commands, in the same clone moved to 78d68bb31aed1950761f4469a45875f11f7fb1b5.
+
+- 1: re-tested — all 10,393 tags at 1,000 or more: 9,671 anime tags of entries, 140 tag aliases, 356 rejected, 226 undecided, 0 without an outcome, 0 without a reason. New in this change: 2,286 selected, 138 rejected, 77 undecided. Against 80ed014 exactly 11 verdicts changed, all from undecided to selected: `looking_away`, `watching`, `holding_person`, `oni_horns`, `martial_arts`, `pouty_lips`, `untied`, `wood`, `pot`, `shirt_under_dress`, `naked_shoes`. Exactly 7 reasons changed, to no single fitting category: `pose`, `hair_strand`, `hidden_eyes`, `framed`, `lights`, `visor`, `brush`. Stored reasons of the 77: no longer used 6, one work only 28, meaning unclear 2, category unclear 41. 95 tags joined 94 entries.
+- 2: re-tested — the three searches list duo (ek-011704), white_streaks (ek-011712) and cabbie_hat (ek-001275) first.
+- 3: re-tested — 2,286 new entries, 0 differences. Sources: tagdb-updater 2,260, amenorira 16, wangjue520 10.
+- 4: re-tested — 11,701 older entries, 0 lost, 0 violations, no id moved, 93 with gains: 91 with a joined tag, and ek-006557 and ek-006619. The other 3 of the 94 entries are new: ek-011860, ek-012873, ek-013284.
+- 5: re-tested — lowest new entry `bell_sleeves`, 1,000.
+- 6: re-tested — 4,353 chosen terms, none lost; 230 entries below 1,000, 135 of them hair words, as before.
+- 7: re-tested — no new tag meets a rule or has another category in a list; `check masterpiece twitter_username` prints 找不到 for both.
+- 8: re-tested — the sentence on the highest count is unchanged; the README now says 12,614 and 1,373, together 13,987.
+- UI flows: re-tested — same output as before for duo, newsboy cap, white streaks, masterpiece and areolae; `show long_hair` is still byte for byte that of the base.
+- Tests: selection tests, source tests and the probe, 84 passed. The slow real-data tests were not run again.
+- Other numbers: 836 new entries without a Japanese name, 3 without a Chinese name.
