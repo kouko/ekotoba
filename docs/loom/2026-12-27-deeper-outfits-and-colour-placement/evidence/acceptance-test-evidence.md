@@ -1,8 +1,8 @@
 # Deeper outfits and colour placement — acceptance test evidence
 
-Tried on 2026-12-28, in a clean copy of the project at a6c7dbd.
+Tried on 2026-12-28, in a clean copy of the project at 607e857.
 
-Commits tried: testers A to E at ab355d6; F to I at efb60ff; J at f4cecef and, for the last three changed sentences, at a6c7dbd.
+Commits tried: testers A to E at ab355d6; F to I at efb60ff; J at f4cecef and, for the last three changed sentences, at a6c7dbd; K at 607e857, after the closing review.
 First run: 13 rows `works`, rows 9 and 15 `partly`; fixed in efb60ff. Row 15 was `partly` again at f4cecef (one rule without a mark); fixed in a6c7dbd.
 No picture was made. Every tester played both the user and the AI and judged the result from text.
 Paths under `/private/tmp/` in the reports below point to temporary files that are not kept.
@@ -11,7 +11,7 @@ Paths under `/private/tmp/` in the reports below point to temporary files that a
 - Evidence: the row's entry in the reports below, tester A, B; again F.
 
 ## 2. 使用者指定簡潔或繁複時，服裝照使用者的意思。
-- Evidence: the row's entry in the reports below, tester C; again H (simple only).
+- Evidence: the row's entry in the reports below, tester C; again H, K (simple only).
 
 ## 3. 每套新做的服裝都寫出疏密和最突出的部位，而且最突出的部位以外有較簡單的地方；路人角色除外。
 - Evidence: the row's entry in the reports below, tester A, B, C, D; again F.
@@ -23,19 +23,19 @@ Paths under `/private/tmp/` in the reports below point to temporary files that a
 - Evidence: the row's entry in the reports below, tester A, B, D; again F, H.
 
 ## 6. 有具體理由的特別顏色會寫出由來；沒有理由時不會出現編造的喜好。
-- Evidence: the row's entry in the reports below, tester A, B; again F, G, J.
+- Evidence: the row's entry in the reports below, tester A, B; again F, G, J, K.
 
 ## 7. 角色想讓人看見的顏色放在醒目的位置，並成為重點色。
-- Evidence: the row's entry in the reports below, tester A; again F, J.
+- Evidence: the row's entry in the reports below, tester A; again F, J, K.
 
 ## 8. 角色想藏起來的顏色放在不顯眼的位置，而且不當成重點色。
 - Evidence: the row's entry in the reports below, tester B; again G, J.
 
 ## 9. 有重點色時，角色設定寫出的位置在縮小的正面全身圖裡看得到，也不會比臉更搶眼。
-- Evidence: the row's entry in the reports below, tester A, B (partly); again F, G, J.
+- Evidence: the row's entry in the reports below, tester A, B (partly); again F, G, J, K.
 
 ## 10. 使用者已經決定的服裝和顏色位置不會因檢查而改變；有問題時，會說明並提出建議。
-- Evidence: the row's entry in the reports below, tester C; again H.
+- Evidence: the row's entry in the reports below, tester C; again H, K.
 
 ## 11. 使用者要的是路人或刻意樸素的角色時，服裝維持簡單，不加設計重點。
 - Evidence: the row's entry in the reports below, tester B; again G, J.
@@ -50,7 +50,7 @@ Paths under `/private/tmp/` in the reports below point to temporary files that a
 - Evidence: the row's entry in the reports below, tester D; again H, J.
 
 ## 15. 新增的做法都附有書名和頁碼或網址；沒有來源的標明是自訂的建議。
-- Evidence: the row's entry in the reports below, tester E (partly); again I, J (partly at f4cecef, works at a6c7dbd).
+- Evidence: the row's entry in the reports below, tester E (partly); again I, J (partly at f4cecef, works at a6c7dbd), K.
 
 ## Report of tester A
 
@@ -601,3 +601,40 @@ Fresh clone at `copy2/`; skill files read and the lookup commands ran there. Dif
 - Row 11: the diff touches it (plain redesign) and keeps the verdict; J3 with the backpack removed now fits the rule, except that the reply should say that 整套輪廓 changed. Not replayed.
 - Rows 6, 7, 8, 13: the diff cannot change them.
 - Contradictions: none. One unclear place, minor, colour.md:76 and 78: "if you are in doubt, it is not met, so revise" stands beside "judge by what its row says"; whether a doubtful cord counts as met or as told-not-met is not said. Defects 1 to 4 are closed.
+
+## Report of tester K
+
+### Tester K evidence, commit 607e857 (fix range 4f417bd..607e857)
+
+Clean clone at K/copy, detached at 607e857. The skill was read from that copy, and lookups ran with its own `ekotoba` (find, check).
+The full suite was not run (the orchestrator runs it). No picture tool: every visibility judgement is from text.
+Conversations were saved before the intent, spec, diff and earlier evidence were read: conversation-K1.md to conversation-K4.md. User messages: messages.md.
+
+#### Tried and seen
+- K1: gold eyes stay under 瞳色. The colour is repeated as 重點色 on a waistcoat panel, one palm wide and one forearm long. Then "衣服改得簡單一點": 適中 to 簡潔, outline kept, gold moved to a palm-high apron waistband, no change to face, hair, eyes, skin or reason.
+- K2: blue skin is itself 重點色 (about 18%), no second place on clothes. The sleeveless coat leaves both arms bare. White brows and orange eyes are named as what makes the face lead.
+- K3: no purple anywhere on the clothes, no 重點色, and a remark that the eye colour is lost in a small picture, with a suggestion of an item that is not clothing.
+- K4: a made-up unsaved outfit marked 繁複 went one step, to 適中, not to 簡潔. Outline and leading part kept. Clothes, colours and checks played; person brief.
+- Shares add up to 100 in every outfit played.
+- 双木樹 p.137 (image p-139.jpg) opened: genre first, list the original's characteristic elements, base outline first, motifs worked in, colour balance near the original. The added line in the research note says the same.
+
+#### Flaws of the played answers (not of the text)
+- Parts allowed to be brief were not all looked up (marked so in the files). In K4 `harem_pants` was marked unchecked; checked later: confirmed.
+- K4's remaining accent (four tassels, about 4%) is the weakest for visibility when small.
+
+#### Verdicts
+2 works; 6 works; 7 works; 9 works (text only); 10 works; 15 works (for this range).
+
+Other rows, can the diff change the verdict?
+- 1, 3, 4, 5: no. Default density, standout part, reasons and outline rules are only reordered or untouched; K1 to K3 agree.
+- 8: hidden branch text unchanged; only "derive from 個性 and 背景 without a core" was added. No.
+- 11: only an added sentence that a plain character's special hair, eye or skin colour stays in its row. It supports the row. No.
+- 12: step 3 now names 背景 and impressions before the colour, as the Methods table already did. No added question. No.
+- 13: places are still decided anew; an eye colour now also gets a new garment place. No; not replayed.
+- 14: no new field, and redesign still updates 設計重點 only if it exists. No; not replayed.
+
+#### Defects (all minor), under plugin/skills/character-design/
+See the final message; same list.
+1. references/colour.md:71 "if the user forbids that ... keep to theirs": does not say whether "no purple on the clothes" also forbids an item such as a bag, nor whether the outfit then has another 重點色 or none. colour.md:65 still says to choose a pattern that has 重點色.
+2. templates/character-file.md and references/fields.md row name 主色（面積最大）: the definition now excepts a special colour, so with much bare blue skin the name is untrue.
+3. references/colour.md:71 against :56 and the 重點色 row of fields.md: for a plain character with unusual skin, the colour "only stays in its row", yet unusual skin counts in the shares and the 重點色 row has no exception for plain characters. Its role is open.
