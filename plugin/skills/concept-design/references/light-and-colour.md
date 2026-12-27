@@ -64,7 +64,9 @@ Go through these after light and colour, and again after every change of place, 
 | Hour and sky | The outside light fits hour, season and weather. Under a closed rain cloud there is no sunbeam and no hard shadow; the light is weak and does not reach far, and colours are pale (hikari p.147) |
 | Shadows | They fall away from the source. Two separate sources can give two shadows (gurney p.50) |
 | Colour of the shadows | It comes from what else shines or reflects into them: the sky by day, another lamp or a wall indoors (gurney p.50) |
-| Wet things | Cloth that takes up water is darker and heavier; what sheds water shines (hikari p.148) |
+| Moment and states | What is full, eaten, laid out or switched off could have become so by this second, after what has just happened. Cloth, hair and hanging things move only if something moves them `[own suggestion]` |
+| One thing in two rows | Its position, state and size are the same in both, and there is room for it `[own suggestion]` |
+| Wet things | Cloth that takes up water is darker and heavier; what sheds water shines (hikari p.148). How wet each thing is fits where the water falls `[own suggestion]` |
 | Reflections | A wet floor or street reflects most when seen at a low angle, little from steeply above (gurney p.200). They show only what is there, in its colour `[own suggestion]` |
 | Window glass | At night, one sees from the dark street into the lit room. From inside a bright room, the glass mostly mirrors the room; outside, only bright things show, unless the light near the glass is off `[own suggestion]` |
 | Rain | At night it is seen where light catches it, near a lamp or a bright window, and by its traces elsewhere `[own suggestion]` |

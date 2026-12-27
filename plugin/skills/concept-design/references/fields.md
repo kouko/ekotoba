@@ -56,7 +56,7 @@ The rules of this picture's world, where they are not those of reality. All late
 
 ## 人物（可省略）
 
-For each person who matters: one `###` heading with a name or a short role, used only once, and its table. People who are only part of the place stand under 其他物件. Leave the section out if nobody matters in the picture.
+For each person who matters: one `###` heading with a name or a short role, used only once, and its table. What the user said of who or how many they are is noted （你決定的） in 外觀. People who are only part of the place stand under 其他物件. Leave the section out if nobody matters in the picture.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|

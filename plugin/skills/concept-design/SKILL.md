@@ -51,9 +51,8 @@ pictures.
    - If there is a story: what belongs only to it, and why.
    - What the user needs to know, one line each, only if it applies: a check that is not met, two
      of their points that contradict each other, no file for a named character, something left out,
-     an unreal light that you suggest,
-     why lookups failed. Say once in the conversation that you judged the setting as text and have
-     seen no picture of it.
+     an unreal light that you suggest, why lookups failed. Say once in the conversation that you
+     judged the setting as text and have seen no picture of it.
    - If the user gave no story and did not decline one: the four other stories, numbered 2 to 5,
      one sentence each, marked 常見 or 少見. The one shown is number 1.
    - A short question: change something, take another story (if any are listed), or save it?
@@ -68,7 +67,7 @@ what is known. Look nothing up until the end.
 |---|---|
 | With a decision, or by choosing or mixing what you offered | Take it, and ask the next question |
 | 「不知道」 | Offer a few clearly different answers to this question, marked 常見 or 少見. For the story, offer all five, numbered 1 to 5. After a second 「不知道」, say that you decide it, and do so |
-| 「你決定」 | Decide it. If they mean all the rest, go on as in the quick way |
+| 「你決定」 | Decide it, say in one sentence what you decided, and ask the next question. If they mean all the rest, go on as in the quick way |
 | 「先這樣」 | Stop asking. Show what there is, the rest 還沒決定, and ask whether to save it |
 
 When every part is covered, do what remains of "Make the setting", and show it as in the quick
@@ -92,8 +91,8 @@ whatever its step.
    entries narrows the idea.
 8. **Fill in** a copy of the template, following its note. Never edit the template itself.
 9. **Check** before you show it:
-   - All that the user said is there with its meaning, and every row has its mark and, if it needs
-     a lookup, its result; that includes every row under 其他物件.
+   - All that the user said is there with its meaning, and every row has its mark and notes and, if
+     it needs a lookup, its result; that includes every row under 其他物件.
    - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
    - The picture keeps to "Distance from reality".
    - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
@@ -109,7 +108,8 @@ picture's world: reality, changed by what stands under 和現實不同的地方.
 **Who decided.** What the user said or chose is 你決定的 and keeps its meaning. What you add or infer
 is AI 補的, also after 「你決定」 or 「再特別一點」. A yes to the whole setting changes no mark. Of an
 option or story that they chose, what you had stated is 你決定的; all you add to it is AI 補的. A row
-has the mark of its main content, and a note marks each point that the other side decided:
+has the mark of its main content, and a note marks each point that the other side decided, small
+details too:
 「長外套，深藍色（AI 補的）」 in the user's row.
 
 **Limits.** Set none on theme, intensity or number of people. Never sexualise a minor.
@@ -125,7 +125,8 @@ they give.
 
 - **There is a file.** Read it and never change it. You keep looks, personality and fixed features as
   they are there. Another outfit, hair or colour that the user states for this picture wins, for this
-  picture only; a lasting change is work for the `character-design` skill. `references/fields.md`
+  picture only; if it hides or changes a feature by which the character is recognised, say so in one
+  line. A lasting change is work for the `character-design` skill. `references/fields.md`
   says how to write both. If the file holds several outfits and the user named none, choose the one
   that suits place and weather, and say so. Expression and action are made for this moment and fit
   the personality.
@@ -186,14 +187,16 @@ Change nothing until the user chooses; after 「你決定」, choose yourself. T
 direct change.
 
 **More or less real**, 「再奇幻一點」, 「寫實一點」. Offer options as for one part, each saying what would
-differ from reality. The choice is a direct change, also of 和現實不同的地方 and of all that follows
-from it. If nothing exaggerated or impossible is left, that section goes.
+differ from reality. An option may drop something unreal that the user brought in only if it says
+so. The choice is a direct change, also of 和現實不同的地方 and of all that follows from it. If nothing
+exaggerated or impossible is left, that section goes.
 
 **The whole is still too ordinary**, 「還是太平淡了」. Do not ask first. Say in one line what makes it
 ordinary, then change the part that matters most of what you added: how the story is told, such as its
-moment or the thing that belongs only to it, the visible feeling, or how it is seen. If there are
-numbered stories, say in one line that they can still be chosen, without listing them. Show the result
-as a direct change.
+moment or the thing that belongs only to it, the visible feeling, or how it is seen. All that the user
+said must still happen, and "Distance from reality" still holds. If there are numbered stories, say in
+one line that they can still be chosen, without listing them. Show the result as a direct change, but
+the complete setting if the moment changed.
 
 **A direct change**, 「改成從店裡往外看」. Change what was asked and what it directly affects, such as
 the light and what can be seen after a new view. All other rows stay word for word. If the change
