@@ -1,0 +1,120 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-28-lean-and-fast-tests",
+  "content_digest": "2b835c9dd7e78408a9c81af802ee53fcf34c8bfb",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "348638ea225fbd6c6bd0e4d65643910884e74602",
+        "ran_at": "2026-12-27T18:49:05.869956+00:00",
+        "content_digest": "2b835c9dd7e78408a9c81af802ee53fcf34c8bfb"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-28-lean-and-fast-tests/evidence/probes/test_lost_alias.py",
+      "artifact": "docs/loom/2026-12-28-lean-and-fast-tests/evidence/probes/test_lost_alias.py",
+      "result": "pass",
+      "command_digest": "4c28783213874f2e1a85086e23d56e2bb5fbba54165c1f28069d1b136f49ccf2"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "lens": "code",
+      "verdict": "PASS",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "reviewed_sha": "658b8c0689560fee8e598421e6ad5473a5ced701",
+      "review_target_sha": "348638ea225fbd6c6bd0e4d65643910884e74602",
+      "dimension_scores": {
+        "security": "PASS — only test code, test data and records change; unfit texts are still reported by hash only",
+        "architecture": "PASS — one session fixture owns the load cache; plugin/, pipeline/ and inputs/ have an empty diff against the base",
+        "correctness": "PASS — at the new HEAD the snapshot function still gives the committed file byte for byte (13,987 entries), and all 105 in-memory replants of a tabled wrong name were detected",
+        "naming": "PASS — short_hash now says what the function returns",
+        "tests": "PASS — tests/test_real_dataset.py ran at the new HEAD: 82 passed, none skipped; tests/test_inputs.py passed in round 1 and has not changed since",
+        "refactoring": "PASS — the repeated hash expression and the repeated constant are gone",
+        "cross-task-coherence": "PASS — both former uses of LAST_BEFORE_DESIGN now use LAST_ID_BEFORE_DESIGN, which has the same value, and no old name is left",
+        "external-surface-grounding": "N/A — the change adds no call into a surface that the author does not own beyond ordinary pytest fixtures",
+        "principles-conformance": "PASS — the shipped data and its sources are unchanged, and the checks for correct names cover every entry",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS — the snapshot baseline, the 14 exceptions, the limits of the wrong-name check and the use of internal search functions are stated",
+        "deletion-first": "PASS — five snapshots and their exception tables became one snapshot and one comparison; the fix adds no new mechanism"
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-docs",
+      "lens": "docs",
+      "verdict": "PASS",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "reviewed_sha": "658b8c0689560fee8e598421e6ad5473a5ced701",
+      "review_target_sha": "348638ea225fbd6c6bd0e4d65643910884e74602",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS — one nit left, with its text ready",
+        "incorrect-fact": "PASS — one nit left, with its text ready; the planted trials, the 136 compared queries and the timings were read in the committed evidence, not repeated",
+        "missing-population": "PASS",
+        "deletion-first": "PASS — the fix also removes a repeated constant and a repeated hash; no simpler shape found for the text"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "docs/loom/2026-12-28-lean-and-fast-tests/evidence/acceptance-test-evidence.md:199-208",
+          "text": "nitpick (non-blocking): At this commit, this part of the evidence and the sentence column of the table above it are still the tester's own text in Chinese, although the file is an internal artifact.",
+          "fix": "Commit the prepared /private/tmp/claude-501/s/716787569993/scratchpad/lean-report/acceptance-test-evidence.md; its English text closes this."
+        },
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-28-lean-and-fast-tests/acceptance-test-report.md:41",
+          "text": "suggestion (non-blocking): At this commit, the line still suggests that the diff of the comparison file reveals a wrong name. That file holds only hashes, so the text shows only in the diff of the dataset.",
+          "fix": "Commit the prepared /private/tmp/claude-501/s/716787569993/scratchpad/lean-report/acceptance-test-report.md; its line 41 says this correctly."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "7ee5f93763ee346d0ceffa1bb8f8f3c1647d7860",
+  "tested_commit": "348638e",
+  "reviewed_commit": "e727e7ccf386c602f2ebc7f454fa8c70959cab69",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    }
+  ]
+}
