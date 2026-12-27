@@ -19,8 +19,8 @@ relative to this file's folder, except `scenes/` and `characters/`, in the user'
 | Gives an idea, even one sentence | The quick way, unless they ask to go slowly |
 | Wants a picture but gives nothing to start from, 「幫我想一張圖」 | Ask one question, what the picture is for or how it should feel, and offer a few quite different directions; then the quick way |
 | Says 「我想慢慢討論」 or similar | The slow way |
-| Answers a setting that was shown | "After the setting is shown" |
-| Means a saved picture, by title or file | "Change a saved picture" |
+| Answers a setting that was shown and is not saved | "After the setting is shown" |
+| Means a saved picture, by title or file, or the one just saved in this conversation | "Change a saved picture" |
 
 To say who is where, or what someone ordinarily does there, is an idea and not yet a story:
 「一個人在咖啡店看窗外」. A story says what happens or has happened: 「她把鑰匙還給前房東」. `[own suggestion]`
@@ -117,11 +117,12 @@ several styles and models. Go on with the content.
 When the user names a character or gives a character file, look in `characters/` or at the place
 they give.
 
-- **There is a file.** Read it and never change it. Looks, personality and fixed features stay as
-  they are there; `references/fields.md` says how to point to the file. If it holds several outfits
-  and the user named none, choose the one that suits place and weather, and say so. Expression and
-  action are made for this moment and fit the personality. A lasting change of the character is
-  work for the `character-design` skill.
+- **There is a file.** Read it and never change it. You keep looks, personality and fixed features as
+  they are there. Another outfit, hair or colour that the user states for this picture wins, for this
+  picture only; a lasting change is work for the `character-design` skill. `references/fields.md`
+  says how to write both. If the file holds several outfits and the user named none, choose the one
+  that suits place and weather, and say so. Expression and action are made for this moment and fit
+  the personality.
 - **There is none.** Say so. Give a look for this picture only, and say that `character-design` can
   make a character for reuse.
 
@@ -161,9 +162,10 @@ lookup 未確認, give no tags, and say why.
 ## After the setting is shown
 
 **Another story**, 「用第 3 個」. Make a complete setting anew for that story, from step 2 of "Make
-the setting". Keep all that the user said, also in later messages; what you added for the old story
-goes, unless it is needed here too. If something they chose does not fit the new story, keep it and
-say so. Show it as in the quick way, but list the four stories not used now, the last one among them.
+the setting". Keep all that the user said, also in later messages. The old story goes, even
+if they had chosen it from your list, and so does what you added for it, unless it is needed here
+too. If something else they chose does not fit the new story, keep it and say so. Show it as in the
+quick way, but list the four stories not used now, the last one among them.
 A story keeps its number for the whole conversation: after a switch from 1 to 3, the list is 1, 2,
 4, 5. If the user wants stories other than these, number the new ones on from 6. If no others are
 in the conversation, as with a saved picture, offer four, numbered 2 to 5, and let the user choose.
@@ -173,6 +175,11 @@ in the conversation, as with a saved picture, offer four, numbered 2 to 5, and l
 them A, B, C, so that they are not taken for stories; mark each 常見 or 少見, and say what it changes.
 Change nothing until the user chooses; after 「你決定」, choose yourself. Then treat the choice as a
 direct change.
+
+**The whole is still too ordinary**, 「還是太平淡了」. Do not ask first. Say in one line what makes it
+ordinary, then change the part that matters most of what you added: how the story is told, such as its
+moment or the thing that belongs only to it, the visible feeling, or how it is seen. Offer another story
+only in the list. Show the result as a direct change.
 
 **A direct change**, 「改成從店裡往外看」. Change what was asked and what it directly affects, such as
 the light and what can be seen after a new view. All other rows stay word for word. If the change
@@ -198,8 +205,8 @@ setting is shown" hold, and:
 
 - One part or a direct change: write it to the file at once, as soon as it is settled. For 「試試看」 or
   「先不要改檔案」, show it and wait until the user agrees.
-- Another story: show the whole setting first. Write it to the same file only after the user agrees;
-  if they want to keep both, save it as a new picture.
+- Another story, or a whole that is too ordinary: show the new version first, and write it to the same
+  file only after the user agrees; if they want to keep both, save it as a new picture.
 - A new title does not rename the file; say so.
 
 ## Sources of the methods

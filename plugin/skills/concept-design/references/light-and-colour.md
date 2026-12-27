@@ -53,7 +53,7 @@ Colour comes last because the light changes it: decide the colour of the light a
 3. **An exception colour, if needed.** A small area that clearly differs from the rest draws the eye (gurney p.118). Put it on 先看到什麼 or 再看到什麼, or on the thing that belongs only to this story. Do not use it if light or size already leads there, nor on something that merely happens to be colourful. `[own suggestion]`
 4. **With or against the feeling.** Both are possible; calm, light colours can stand around a heavy moment. Say which it is and what the viewer gets from it. `[own suggestion]`
 
-**A saved character's own colours stay.** Hair, eyes, skin and clothes keep the colours in the character's file, and the light only makes them warmer, cooler, lighter or darker. Fit the surroundings to them: change the wall, the lamp or the other objects. If the character's strongest colour draws the eye to the wrong place, use less light there, or make that colour the exception colour. `[own suggestion]`
+**A saved character's own colours stay.** Hair, eyes, skin and clothes keep the colours in the character's file, or those that the user stated for this picture, and the light only makes them warmer, cooler, lighter or darker. Fit the surroundings to them: change the wall, the lamp or the other objects. If the character's strongest colour draws the eye to the wrong place, use less light there, or make that colour the exception colour. `[own suggestion]`
 
 ## Do the parts agree?
 
