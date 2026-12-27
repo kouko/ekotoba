@@ -4,8 +4,17 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
+1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour, but not if the character hides it. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
 2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
+
+## A special colour
+
+A *special colour* means something to this character for a concrete reason: something in their work, daily life, past, theme or core ties them to this colour and not to another. All of this section is `[own suggestion]`.
+
+- Look for the reason in what is already settled. If there is none, there is no special colour: leave 顏色的由來 out, and choose colours from personality and theme. That a colour suits the personality is not a reason. Never make up a liking, or an event to explain a colour.
+- What the user says that a colour means to the character is a reason, a stated liking too; write it as they said it and add no cause. If they only give a garment a colour, use it there and leave 顏色的由來 out.
+- Settle whether the character wants the colour to be seen, hides it or does not care. If the user has not said, derive it from the core.
+- A plain character has a special colour only if the user gave both the colour and its reason.
 
 ## Hair, eye and skin colour
 
@@ -47,11 +56,28 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 - Garments, hair and visible accessories count in the shares, 固定配件 included. Everyday skin does not; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair or an accessory, keep them and add 「{頭髮或配件}不計入」 under 配色組合. `[own suggestion]`
 - An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, 配色組合 says why. `[own suggestion]`
 
-## Place of the accent
+## Place of the colours
 
-Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations). Use the accent colour for this. `[own suggestion]` It can be near the face, but it does not have to be: it can also be on another part or spread over the body (seen in the drawings, 双木樹 p.36–39).
+Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. The table is `[own suggestion]`.
 
-First decide what people should notice, then write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
+| The character | Place | Role in this outfit |
+|---|---|---|
+| Wants the special colour to be seen | A conspicuous part | 重點色, so choose a pattern that has this role; if the user gave the colour a large area, the role of that area |
+| Hides the special colour | An inconspicuous part: inside or under something, or small and turned away | None, and no share. It stands only in the row of its garment or accessory; 重點色 is another colour or absent |
+| Does not care, or has no special colour | First decide what should be noticed, usually the standout part of the outfit. Put an accent there only if it needs one | 重點色 if there is an accent |
+
+Write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
+
+- A small area on a conspicuous part, such as hat, shoes, bag, accessory or weapon, tightens the whole (松岡 p.52). Ribbons are small but easily noticed (配色アイデア帳 p.57). An accent can also be spread over the body (seen in the drawings, 双木樹 p.36–39).
+- One place or a few is a choice. A scattered accent makes the figure look unfocused, and grouping it works well (松岡 p.52); an accent in one place only can leave the other areas empty, and can be spread without much more area (めめんち p.47). Take one place for a single clear point, a few to tie the figure together. `[own suggestion]`
+- Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations).
+
+**The accent check**, for an outfit with 重點色. Imagine the whole figure from the front, small, in the usual stance. The check is met if both are true: `[own suggestion]`
+
+- the accent can still be seen where the settings put it: it is not covered by hair, an arm, a garment or an object, and is not only on something too small to show;
+- it does not draw the eye more than the face, by its area, its vividness or its nearness to the face.
+
+A special colour that the character hides is not an unmet check. `[own suggestion]`
 
 ## Combinations of hues
 
@@ -69,7 +95,8 @@ Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
 
 Ask one at a time, only for what is still open. `[own suggestion]`
 
+- Not for a plain character: is there a colour that means something special to this character, and why? For 「你決定」, look for one as "A special colour" says; there may be none.
 - Should people recognise this character by a colour, or by something else, such as hair shape, an accessory or build?
 - Should the colours feel close and calm, or in strong contrast?
-- What should the eye go to first: the face, a garment or an object the character always carries?
+- After the face, what should the eye go to: a garment, or an object the character always carries?
 - Are there colours this character would never wear?

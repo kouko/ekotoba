@@ -52,21 +52,22 @@ say that 「其他都你決定」 settles them. "Questions for the user" in the 
 | Skips it | Mark it 還沒決定 |
 | 「先這樣」 | Stop asking and look up nothing more. Show the settings so far, the rest 還沒決定. If any is unsaved, ask whether to save it |
 
-When every part has been covered, finish with "Make the settings" from step 4.
+When every part has been covered, finish with "Make the settings" from step 8.
 
 ## Make the settings
 
-Do steps 1 to 3 in your own words, from the user's idea and the methods. Do not open the word
-dataset before step 4, nor for anything you offer: beginning from its entries narrows the idea.
+Do steps 1 to 7 in your own words, from the user's idea and the methods. Their order is a default
+`[own suggestion]`: a part that is already decided stays, whatever its step. Do not open the word
+dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea.
 
 If the user starts from the look, keep it and derive the core and the 背景 from it. If they want no
 background, leave that section out, but not the core, and put no past event or life story in
 another section; features may still come from work and daily life.
 
 A **plain character** is someone in the background of a picture, 「畫面裡的路人」, or one whom the user
-wants plain, 「要很普通」. It has no core: skip steps 1 and 2 and the recognition checks, and add no
-feature for the sake of recognition. If 「普通」 describes the person's life, role or clothes, or it is unclear what it describes,
-the character is not plain.
+wants plain, 「要很普通」. It has no core and simple clothes without 設計重點: skip steps 1 and 2
+and all five checks of step 10, and add no feature for the sake of recognition. If 「普通」 describes the
+person's life, role or clothes, or it is unclear what it describes, the character is not plain.
 
 1. **The core first**: what the person wants, insists on and does in a conflict.
 2. **Then the large shape**: the outline that body, hair and clothes make together. If the user has
@@ -75,26 +76,34 @@ the character is not plain.
    shape"; if they gave a part, all three keep it.
    - The quick way: pick one yourself and go on; the others are shown at the end.
    - The detailed way: tell all three in words, and ask the user to choose, mix them or say 「你決定」.
-3. **Then the details** that are open: face, hair, clothes, objects, colours, habits. The shape
-   stays; the core guides stance, expression, way of wearing and objects.
-4. **Look up each detail** as in "Look words up", and say so briefly.
-5. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
+
+   From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
+3. **A special colour**, once 背景 is settled, if something in this person gives a concrete reason for
+   it; otherwise none, and no invented liking. See "A special colour".
+4. **Body, face and hair.**
+5. **Clothes**, stage by stage, as in "From base garment to design".
+6. **Carried objects, then the place of the colours**, as in "Place of the colours".
+7. **Stance and habits**, last, so that they fit the clothes and objects.
+8. **Look up each detail** as in "Look words up", and say so briefly.
+9. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
    the files in `templates/`.
-6. **Check** before you show it:
-   - Every row fits its definition, 背景 has one or two sentences per cell, and every pointer leads
-     to a row that holds the feature in full.
-   - No value is an open choice, "A or B", every row that needs a lookup has a result, and
-     every 找不到 had its second search.
-   - Nothing contradicts anything else. Imagine the four usual habits all at once, in each
-     outfit with what is carried. Each hand does one thing at a time, or the row says when. No
-     garment hides what must be seen, such as an identifying colour, or its row says which is on
-     top, or the outfit says why it is hidden.
-   - The three **recognition checks** of "Is the character recognised?" are met: small, same white
-     shirt, face alone. If one is not, revise only what you added, look up what changed, and check
-     all of step 6 again, at most two rounds. If it still fails, or only a change to something the
-     user decided could meet it, change nothing more; "Show and save" says what to tell. If you change
-     the large shape, the other directions must still differ from it. Leave out a check while the
-     rows that would carry it are 還沒決定, and all three after 「先這樣」.
+10. **Check** before you show it:
+    - Every row fits its definition, 背景 has one or two sentences per cell, and every pointer leads
+      to a row that holds the feature in full.
+    - No value is an open choice, "A or B", every row that needs a lookup has a result, and
+      every 找不到 had its second search.
+    - Nothing contradicts anything else. Imagine the four usual habits all at once, in each
+      outfit with what is carried. Each hand does one thing at a time, or the row says when. No
+      garment hides what must be seen, such as an identifying colour, or its row says which is on
+      top, or the outfit says why it is hidden.
+    - The five checks are met: the three **recognition checks** of "Is the character recognised?",
+      small, same white shirt and face alone; and for each outfit made now **the outfit check** in
+      `references/costume.md` and, if it has 重點色, **the accent check** in `references/colour.md`.
+      If one is not, revise only what you added, look up what changed, and check
+      all of step 10 again, at most two rounds. If it still fails, or only a change to something the
+      user decided could meet it, change nothing more; "Show and save" says what to tell. If you change
+      the large shape, the other directions must still differ from it. Leave out a check while the
+      rows that would carry it are 還沒決定, and all five after 「先這樣」.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
@@ -133,12 +142,14 @@ Read each at its part; in the quick way, only if you decide that part yourself.
 |---|---|
 | Who the character is; unless plain, the core (one field per question), then the three directions | `references/concept.md` |
 | Background (one field per question), impressions | `references/concept.md` |
-| Leading colour, then hair, eye and skin colour; after the clothes, 常用色 and the colours of each outfit | `references/colour.md` |
+| A special colour, then the leading colour | `references/colour.md` |
 | Build, proportions, outline | `references/body.md` |
 | Face, eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
+| Hair, eye and skin colour | `references/colour.md` |
+| Clothes, density first; carried objects; another outfit | `references/costume.md` |
+| 常用色, the colours of each outfit and their places | `references/colour.md` |
 | Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
-| Clothes, how they are worn, another outfit | `references/costume.md` |
-| The recognition checks, in step 6 and not as a question | `references/concept.md` |
+| The recognition checks, in step 10 and not as a question | `references/concept.md` |
 | A sheet for an illustrator, only when asked | `references/artist-sheet.md` |
 
 ## Look words up
@@ -182,10 +193,11 @@ lookup 未確認, give no tags, and say why.
 
 1. Show the complete settings of a new character in the conversation first. Below them, in this order:
    - For a plain character, one short line that says you kept it plain and added nothing for recognition.
-   - If the recognition checks were made, one short line for each: the feature that carries it and how
-     it differs from others of the same kind, or that it is not met, why, and a change you
-     suggest. Say once that you judged this from the text, so it does not promise that a picture
-     will show it.
+   - One short line for each check that was made. A recognition check: the feature that carries it and
+     how it differs from others of the same kind. The outfit check: the standout part and what in the
+     character it comes from. The accent check: where the accent is seen and why the face still leads.
+     For one that is not met: that it is not, why, and a change you suggest. Say once that you judged
+     this from the text, so it does not promise that a picture will show it.
    - If you picked the direction in the quick way, the two others in one sentence each: the large
      shape and how it feels.
    - What was left out and why.
@@ -196,8 +208,8 @@ lookup 未確認, give no tags, and say why.
    lookups and mark the open items 還沒決定. If the name is missing, ask for it first. Use another
    place if they name one. Give the path of the saved file. If the discussion goes on, look up
    and write each later answer at once, as in "Change a saved character"; once every part is
-   covered, look up what is still 未確認, do step 6 of "Make the settings", and show the lines of the
-   recognition checks.
+   covered, look up what is still 未確認, do step 10 of "Make the settings", and show the lines of
+   the checks.
 3. The file holds only the chosen direction. The other directions and the lines of the checks stay in
    the conversation.
 
@@ -207,11 +219,12 @@ lookup 未確認, give no tags, and say why.
 - Never save inside this plugin's folder: an update replaces it.
 - If the file cannot be written, give its whole text to copy, and the reason.
 - **Another direction.** When the user switches or mixes, the same person returns. Keep the core, all
-  that they decided except a direction they now give up, and what you added that the new shape does
-  not contradict, such as name, 背景 and face. If it is unclear whether a decided shape came from
-  that direction, as in a saved file, keep it or ask; never drop it silently. Do "Make the settings"
-  again from step 3 and show the character as in 1, with the directions not used now. If the others
-  are no longer in the conversation, offer new ones as in step 2 of "Make the settings", which
+  that they decided except a direction they now give up, the special colour with its reason, and what
+  you added that the new shape does not contradict, such as name, 背景 and face. If it is unclear
+  whether a decided shape came from that direction, as in a saved file, keep it or ask; never drop it
+  silently. Do "Make the settings" again from step 4, decide the place of the colours anew on the new
+  outfit, except a place that the user decided, and show the character as in 1, with the directions
+  not used now. If the others are no longer in the conversation, offer new ones as in step 2 of "Make the settings", which
   differ from the present shape too, and let the user choose.
 - While the character is not saved, make changes in the conversation, by the rules below, and
   show the complete settings again when the user asks or saves.
@@ -233,22 +246,25 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   the 背景, the look stays.
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
-- A file may have no 人物核心 or 整套輪廓, such as an earlier one. Do not add them unasked; only an
-  outfit made now has 整套輪廓. Directions for a file without a core start from 個性 and 背景.
+- A file may have no 人物核心, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
+  unasked; only an outfit made now has 整套輪廓 and, unless the character is plain, 設計重點. Take the
+  character as plain if the user says so, or if the file has no 人物核心 and each outfit has 整套輪廓
+  but no 設計重點. Directions for a file without a core start from 個性 and 背景.
   An earlier row 想要的東西或缺點 stays under 背景; if the user changes what the character wants, change
   that row.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定, and
   ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
-  checks above together with the rows that stay. The recognition checks change nothing here unless
+  checks above together with the rows that stay. The outfit and accent checks may revise only an
+  outfit made now, before it is shown. Otherwise the five checks change nothing here unless
   the user asks; if the change itself breaks one, say so.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
-  one, otherwise ask which. That outfit gets 整套輪廓. Show it whole, and write it only after the user
+  one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
   整套輪廓 and 版型.
-- Another outfit is shown first, whole, with its name and both tables. Invite changes and ask whether
-  to add it to the file. Write it only after the user agrees, or at once if they already asked
+- Another outfit is shown first, whole, with its name, both tables and the lines of its checks.
+  Invite changes and ask whether to add it to the file. Write it only after the user agrees, or at once if they already asked
   for that.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
@@ -313,3 +329,7 @@ The method files give each method's page or URL and mark the plugin's own advice
 | カリマリカ | カリマリカ『キャラクターイラストの引き出しを増やす ポーズと表情の演出テクニック』, 翔泳社, 2022, ISBN 978-4-7981-7329-0 |
 | 360° | 中村仁聡 監修『360°どんな角度もカンペキマスター！ マンガキャラ顔・髪型・表情入門』, 西東社, ISBN 978-4-7916-2850-6 |
 | ポーズの定理 | 篠房六郎『ポーズの定理』, 2021 (the imprint names no publisher or ISBN) |
+| めめんち | めめんち『考えて上手くなる キャラクターの作り方と描き方』, 秀和システム, 2025, ISBN 978-4-7980-7140-4 |
+| 松岡 | 松岡伸治『イラスト、漫画のための配色教室』, エムディエヌコーポレーション, 2018, ISBN 978-4-8443-6826-7 |
+| 配色アイデア帳 | 都外川八恵 監修『マンガキャラ＆世界観が引き立つ！配色アイデア帳』, 西東社, 2020, ISBN 978-4-7916-2851-3 |
+| 鷹氏シミ | 鷹氏シミ『［イラストレーションの授業］強いキャラクターデザイン』, ビー・エヌ・エヌ, 2024, ISBN 978-4-8025-1273-2 |
