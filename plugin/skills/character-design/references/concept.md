@@ -17,7 +17,7 @@ The six elements: 双木樹 p.15, 44. The two right-hand columns are `[own sugge
 
 Age, gender and era must be known before the file is written. Ask only for those that cannot be inferred. `[own suggestion]`
 
-An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html), is only one possible starting point. Give it a personal trait and visible features of its own. `[own suggestion]`
+An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html), is only one possible starting point. Unless the character is plain, give it a personal trait and visible features of its own. `[own suggestion]`
 
 ## The core: the person before the look
 
@@ -64,7 +64,7 @@ Put every impression into visible terms: 双木樹 p.101. An impression with not
 
 1. Ask what in their work, day, past or theme makes them seem so.
 2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace in the section of that part. 印象 only points to it, as "Written once" in `../SKILL.md` says.
-3. If the same features would come to mind for anyone with this impression, go back to 1.
+3. If the same features would come to mind for anyone with this impression, go back to 1, unless the character is plain.
 
 Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
 
@@ -88,7 +88,7 @@ Settle the basic shape before the details: 双木樹 p.52. The shape of clothes 
 3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
 4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
 
-Say for each direction:
+Say for each direction: `[own suggestion]`
 
 | Part | Content |
 |---|---|
@@ -96,16 +96,16 @@ Say for each direction:
 | Large shape | Where it is wide and where narrow, the shape and mass of the hair, the shape that the clothes make. For a minor, the body only as 剪影 in `fields.md` allows |
 | How it feels | One short phrase, tied to that shape |
 
-If the choice is yours, take the one that shows the core most clearly. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down.
+If the choice is yours, take the one from whose outline alone a viewer could guess most of the core. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down. `[own suggestion]`
 
 ## Is the character recognised?
 
-Compare with several imagined others of the same age, role and world. For each check, name the feature that sets this character apart. If you can name none, or it would fit most of the others too, the check is not met. The comparison, and judging it from text, are `[own suggestion]`.
+Compare with several imagined others of the same age, role and world. For each check, name the feature that sets this character apart. If you can name none, or it would fit most of the others too, the check is not met. The comparison, the column "What must carry it" and judging from text are `[own suggestion]`.
 
 | Check | Imagine | What must carry it | Source |
 |---|---|---|---|
 | Small | The full body so small that face and small things are lost | 特徵 1: the outline, or another large shape or area of colour that lasts | Looking at the silhouette while designing: 双木樹 p.55. Still knowing who it is when redrawn three heads tall: https://youngjump.jp/comic_award/interview/2025/07/ |
-| Same white shirt | Everyone in the same white shirt | Hair and features of the face, not clothes | The author compared their own characters in this way, found some hard to tell apart, and has since valued hair and face that do not depend on clothes: 双木樹 p.138 |
+| Same white shirt | Everyone in the same white shirt | Hair and features of the face, not clothes. If the user decided an ordinary face, hair alone can carry it, and the face check is told as not met | The author compared their own characters in this way, found some hard to tell apart, and has since valued hair and face that do not depend on clothes: 双木樹 p.138 |
 | Face alone | Only the face, at rest | At least one feature of the face itself, not an expression | `[own suggestion]` |
 
 For a face, give a form that can be drawn clearly, not "slightly upturned". A manga artist whose story is set in the present tells characters apart by hair, build, fringe and eyes instead of odd outlines, and makes lids and lashes plain in shape: https://rookie.shonenjump.com/info/entry/202310_blog. Brows can be treated in the same way. `[own suggestion]`
