@@ -1,6 +1,6 @@
 # Concept design of one picture — spec
 intent: 2026-12-28-concept-design-skill@312b495
-confirmed-behavior: 2026-12-28 @0594146
+confirmed-behavior: 2026-12-28 @0333a4e
 pre-build-review: not-required — private repository; one new skill of instructions, references and a template; no dataset, command or existing file format changes
 
 ## Requirements
@@ -25,7 +25,7 @@ REQ-8 — Common choices of the user stay
 REQ-9 — Given or unwanted story
   WHEN the user gives the story, the skill shall write that story and add no other stories, and WHEN the user wants no story, the skill shall add none and still complete feeling, composition, light, colour and details → Acceptance #9
 REQ-10 — Saved characters
-  WHEN the picture shows a saved character, the skill shall read that file, keep looks, personality and fixed features as they are there, point to the file, and leave the file unchanged → Acceptance #10
+  WHEN the picture shows a saved character, the skill shall read that file, keep looks, personality and fixed features as they are there except where the user states another look for this picture, point to the file, and leave the file unchanged → Acceptance #10
 REQ-11 — Composition and light
   The setting shall say what is seen first, what is seen next, from where the viewer looks, where the light comes from, what it lights and what stays dark, each with a reason → Acceptance #11
 REQ-12 — Physical agreement
@@ -42,9 +42,15 @@ REQ-17 — Sources and definitions
   Every method shall carry a book page or URL or be marked as the skill's own suggestion, and every field shall have a definition and a purpose → Acceptance #17
 REQ-18 — Other skills
   The existing lookup and character functions shall work as before → Acceptance #18
+REQ-19 — One step away from the ordinary
+  WHEN the user's idea is of the everyday world, the skill shall add at least one unusual or exaggerated thing that serves the story or the feeling, keep impossible things out of the shown setting, and let at least one of the four other stories hold something impossible, and WHEN the user asks for realism, it shall add neither exaggeration nor anything impossible, also in the other stories → Acceptance #19
+REQ-20 — A world with other rules
+  WHEN the user's idea goes beyond reality, the skill shall take it literally, write what differs from reality and what follows from it in a section of its own, let its additions follow from that and judge contradictions by it, list as unreasonable on purpose only what breaks that world's own rules, and offer options WHEN the user asks for more or less unreal → Acceptance #20
 
 ## Design decision
 - Purpose: avoid bland pictures (user-decided). It binds only what the AI adds; the user's own common choices stay.
+- Distance from reality has three steps: 罕見但可能, 誇張, 現實中不可能. The idea comes from the F value of a character design book; its numbers mix fantasy, romance and size of audience and rest on the author's judgement, so they are not used (user-decided on 2026-12-28). The user wants the idea in both skills; that everyday ideas get only the first two steps by default, and the third stays in another story, was proposed by the assistant and confirmed by the user the same day. The same three steps are meant for `character-design` in the next change.
+- The section 和現實不同的地方 appears only when something is exaggerated or impossible, so ordinary settings get no empty section and later changes keep the rules of the world.
 - The association module serves story, feeling and details; other parts only on request (user-decided). It is one reference file that names no field of the picture and needs no other file of this skill, so it can become a skill of its own later (possible future use raised by the user on 2026-12-28).
 - One map can serve feeling and details together; story has its own. Two maps in the default way keep the wait short (agent-decided).
 - The full design uses the story that is most concrete and fits the feeling, whether common or rare. Rarity alone is no reason (user-confirmed at ①).
@@ -110,6 +116,8 @@ flowchart TD
 | Another story | says 「用第 3 個」 | a complete setting for that story; the story just used is listed among the others; numbers do not change |
 | One part | says 「光線再特別一點」 | a few options for the light only, marked 常見 or 少見; after the choice the changed rows |
 | Direct change | says 「改成從店裡往外看」 | the changed rows with old and new, and what else had to change |
+| More or less unreal | says 「再奇幻一點」 or 「寫實一點」 | a few options that say what would differ from reality; after the choice the changed rows |
+| Unreal idea | says 「房間裡下著往上的雨」 | that rain taken literally, what follows from it in 和現實不同的地方, and additions that fit this world |
 | Own common idea | wants someone looking out of the window | that idea kept, developed with details |
 | Slow | says 「我想慢慢討論」 | one question per message; 「不知道」 brings directions, 「你決定」 settles it |
 | Style or prompt | says 「要水彩風」 or 「給我提示詞」 | a note that this is decided when the prompt is written; the setting has no style |

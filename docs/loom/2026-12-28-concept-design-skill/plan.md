@@ -31,6 +31,13 @@ Method files rest on `docs/loom/research/2026-12-28-concept-design-practice.md` 
 - Test: A1 positive:one-sentence; negative:no-idea. A6 positive:switched; negative:lost-words. A7 positive:options; negative:whole-redo. A9 positive:given; negative:unwanted. A10 positive:pointed; negative:changed-file. A13 positive:one-question; negative:unknown. A14 positive:looked-up; negative:unavailable. A15 positive:told; negative:written. A16 positive:asked; negative:unasked. A18 positive:existing-tests; negative:changed-skill.
 - Risk: REQ-1, REQ-6, REQ-7, REQ-9, REQ-10, REQ-13 to REQ-16, REQ-18. One writer keeps one voice. Existing tests stay unchanged and prove the other skills.
 
+### Wave 2 — distance from reality, added on 2026-12-28
+
+**W2-01 Unusual, exaggerated or impossible, and worlds with other rules**  after: W1-01  acceptance: 19, 20
+- Files: plugin/skills/concept-design/SKILL.md, plugin/skills/concept-design/references/story-and-feeling.md, plugin/skills/concept-design/references/fields.md, plugin/skills/concept-design/references/light-and-colour.md, plugin/skills/concept-design/templates/picture-setting.md, tests/test_concept_design.py, docs/loom/research/2026-12-28-concept-design-practice.md
+- Test: A19 positive: unusual-thing; negative: realism-asked. A20 positive: differs-field-defined; negative: premise-as-exception.
+- Risk: REQ-19, REQ-20. New obligation from the user after trial 5, which showed the user's own premise listed as unreasonable. Earlier trial results stay valid only for lines whose rules do not change.
+
 ## Simplicity check
 - the new test imports the table, section and path helpers of `tests/test_character_design.py` instead of copying them — taken
 
@@ -41,6 +48,8 @@ Method files rest on `docs/loom/research/2026-12-28-concept-design-practice.md` 
 ① — what — 這個分工符合你的想法嗎？
 ① — what — 這樣分工可以嗎？
 ② — behaviour — 這些行為對嗎？
+② — behaviour — `concept-design` 照這 5 點修改，可以嗎？
+② — behaviour — 這些行為可以嗎？（F 值的五項行為）
 ② — behaviour — 你同意用這個寫法更新規格，先完成 `concept-design`，下一輪再補生活用品詞彙嗎？
 
 ## Risks
