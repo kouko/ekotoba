@@ -52,3 +52,4 @@ rebuilds the plugin data and corrects the counts in README.md.
 5. user-decided 2026-12-28: Google's AI Mode is used through a browser. agent-decided: it only leads to pages; names and statements come from opened pages, since the guide bars AI-generated text as a source.
 6. The branches `test/2026-12-28-lean-and-fast-tests` and `feat/2026-12-26-expand-colour-culture` edit some same files; whichever merges later resolves them and rebuilds the data.
 7. agent-decided: a source that blocks programs or asks for a human check is left; it is not worked around.
+8. user-decided 2026-12-28: an item's text leaves colour out unless it identifies the item; a customary colour is worded as common, not required; styles always name colours. `inputs/records/guide.md` holds the rule.

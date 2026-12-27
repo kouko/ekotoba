@@ -53,6 +53,16 @@ or a yellowed print, is overall tone and belongs to the style.
 A subject or a genre alone, such as street photography or portrait, is no style.
 Neither is an object, such as a cassette box, nor one effect, such as film grain.
 
+### Colour of clothing
+
+- An item's text leaves colour out by default: describe cut, collar, pockets, length and material.
+- Name a colour when it is part of what identifies the item, such as the indigo of denim or the two tones of a
+  varsity jacket.
+- When an item has a customary colour but others count too, such as a khaki trench coat, write one sourced phrase
+  that says "commonly" (常見為…, …が定番), never as a requirement.
+- A way of dressing (`design/fashion-style`) always names its usual colours.
+- The colour that one drawing or photograph happens to show is no colour of the item.
+
 ### Necessary conditions
 
 A condition is **necessary** when the look is not recognisable without it.
