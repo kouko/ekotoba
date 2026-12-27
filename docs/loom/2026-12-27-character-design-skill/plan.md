@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — plan
-intent: 2026-12-27-character-design-skill@b8c3240
-spec: docs/loom/2026-12-27-character-design-skill/spec.md@569f3cf
+intent: 2026-12-27-character-design-skill@b74163d
+spec: docs/loom/2026-12-27-character-design-skill/spec.md@bf47ac6
 charter: 1.1
 
 ## Task DAG
@@ -49,6 +49,16 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 - Test: A4 positive: derived-features; negative: example-copied. A11 positive: agreed-then-written; negative: written-unasked. A16 positive: kept-in-every-outfit; negative: outfit-only-feature.
 - Risk: REQ-4, REQ-11, REQ-16. Wording only, so fresh agents try it; no permanent test, since a word check would tie to phrasing (agent-decided).
 
+**W2-02 Short background**  after: W2-01  acceptance: 1, 22
+- Files: plugin/skills/character-design/SKILL.md, plugin/skills/character-design/templates/character-file.md, plugin/skills/character-design/references/concept.md, tests/test_character_design.py
+- Test: A1 positive: quick-complete; boundary: look-first. A22 positive: background-fields; negative: story-in-picture-text.
+- Risk: REQ-1, REQ-22. The existing field test gains one row, which fails first; what is written there is tried by fresh agents (agent-decided).
+
+**W2-03 Method examples that cannot be copied as answers**  after: W2-01  acceptance: 4, 17
+- Files: plugin/skills/character-design/references/expression-and-pose.md, plugin/skills/character-design/references/face-and-hair.md, plugin/skills/character-design/references/body.md, plugin/skills/character-design/references/colour.md
+- Test: A4 positive: derived-face; negative: sample-face-copied. A17 positive: own-state; negative: sample-scar-copied.
+- Risk: REQ-4, REQ-17. Second fix of the W2-01 cause, which missed these files; stays at wording level because the cause is the sample text itself. No permanent test (agent-decided).
+
 ## Simplicity check
 - One task for all method files — declined: three writers in parallel are faster, and the shared test and packet keep the marks alike
 - One task for SKILL.md and the description — declined: its Test line would pass the word limit
@@ -62,6 +72,7 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 ② — behaviour — 要把「先想，再用詞彙庫補強」加進規格，其他照上一則的內容開始製作嗎？
 ② — behaviour — 存檔要改成 B 嗎？
 ② — behaviour — 要先修這 3 項再合併嗎？如果要，新增服裝也請選一種（A 先給你看，你同意才寫入；B 維持直接寫入）
+② — behaviour — 要照這個版本加進 PR #8 嗎？
 
 ## Risks
 1. Conversations depend on the AI model, so answers differ between runs; the trials check the obligations, not fixed wording.
