@@ -1,0 +1,109 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-complete-hairstyle-words",
+  "content_digest": "8dfeaac78db58f3e3a104b4b525aac82706b2c02",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "ff29df9325424e1964be35537be3d464da1608e1",
+        "ran_at": "2026-12-27T11:05:00.770002+00:00",
+        "content_digest": "8dfeaac78db58f3e3a104b4b525aac82706b2c02"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-27-complete-hairstyle-words/evidence/probes/test_barred_hair_pages.py",
+      "artifact": "docs/loom/2026-12-27-complete-hairstyle-words/evidence/probes/test_barred_hair_pages.py",
+      "result": "pass",
+      "command_digest": "d271beb23eb1d4fa28dcce4fb3a42802d570e510d4c49e49e1e55fee20783478"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "r-code",
+      "lens": "code",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "5ef0a7463de9ea77137c83dc8a2791fe70ad5868",
+      "review_target_sha": "93d1a81051c0dfb574c8296d74a53fdb8d1e4666",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS_WITH_NOTES — the reworded texts were compared with their old versions, their stored checks and, for ek-011398, the stored quotes; I did not re-open the cited pages",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "r-docs",
+      "lens": "docs",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "5ef0a7463de9ea77137c83dc8a2791fe70ad5868",
+      "review_target_sha": "93d1a81051c0dfb574c8296d74a53fdb8d1e4666",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS_WITH_NOTES — one nit on a count is open; I did not open the cited web pages or the book page images, so agreement of the texts with them is not independently checked",
+        "missing-population": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "docs/loom/2026-12-27-complete-hairstyle-words/research/books-and-lists.md:34-35",
+          "text": "issue (non-blocking): The file says `near-tags` holds 'the 123 anime tags'. The 123 rows are pairs of a word and a tag, covering 123 different words but only 57 different tags. The acceptance report now states this correctly, so the two documents differ.",
+          "fix": "Write '123 pairs of an added word and a near or same-named anime tag (57 different tags) that was not attached to it'."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "1ca3d4e7226724553e769db3d44826199e79f936",
+  "tested_commit": "ff29df9",
+  "reviewed_commit": "ca3fa01581b35e3b88e5fa75e87f56e1b02a17f0",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    }
+  ]
+}
