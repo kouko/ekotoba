@@ -17,13 +17,15 @@ picture of a book is stored.
 ## Files
 
 - `word-list.jsonl`: every word added or already held, with its names and their addresses. `empty`
-  gives the reason for each name that an added word lacks.
+  gives the reason for each name that an added word lacks. For a word of the `anime-tags` list it
+  says why no page or book gave the name; the entry may still show the unconfirmed name of a tag list.
 - `book-review.jsonl`: every named hairstyle and element of the four Japanese books, by ISBN and
   page, with its outcome: added, held, or left out with a reason.
 - `list-review.jsonl`: the same for the hairstyle branch of Getty AAT (`aat`), the hairstyle and
   facial-hair pages of the English, Japanese and Chinese Wikipedia, and pages on men's hairstyles
   (`mens-pages`). `general-pages` holds the well-known styles that none of these lists or books
-  has; acceptance testing found them missing.
+  has; acceptance testing found them missing. `anime-tags` holds the looks that only the rarer
+  Danbooru hair tags name, each under its tag.
 - `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
   change, each filled or left empty with a reason.
 

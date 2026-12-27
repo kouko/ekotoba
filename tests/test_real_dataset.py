@@ -64,7 +64,7 @@ BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
     "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
-    "mens-pages", "general-pages",
+    "mens-pages", "general-pages", "anime-tags",
 }
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
@@ -489,6 +489,10 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 # Acceptance 6 and 10 of the design change
 
 
+# ganguro had no tag before the hair words; its own tag was added, and nothing of it is gone.
+TAG_GAINED = {"ek-010009": {None}}
+
+
 def lost(before, dataset):
     """Return {id: hashes of its tag and spellings that are gone} of each entry of `before` that lost any."""
     gone = {}
@@ -772,14 +776,14 @@ def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
 
     assert len(before) == 10995 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == corrected_words("close-up", "wide_shot")
+    assert lost(before, dataset) == corrected_words("close-up", "wide_shot") | TAG_GAINED
 
 
 def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
 
     assert len(before) == 11185 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == {}
+    assert lost(before, dataset) == TAG_GAINED
 
 
 @pytest.mark.parametrize(("fixture", "research", "two_senses"), [
@@ -841,6 +845,28 @@ def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, sour
     assert (result["status"], result["entry_id"]) == ("confirmed", selected_ids()[key])
     entry = lookup("show", result["entry_id"])[1]["entry"]
     assert {(value["source"], value["confirmed_by"]) for value in (entry["anime_tag"], entry["usage_count"])} == {(source, "ai")}
+
+
+@pytest.mark.parametrize(("key", "tag", "name"), [  # one word of each group of rarer tags, then tags that join a word
+    ("folded_twintails", "folded_twintails", "ツインリング"),
+    ("shuangyaji", "shuangyaji", "雙丫髻"),
+    ("flipped_bangs", "flipped_bangs", "外ハネ前髪"),
+    ("heart-shaped_hair", "heart-shaped_hair", "心形頭髮"),
+    ("plant_hair", "plant_hair", "植物頭髮"),
+    ("striped_hair", "striped_hair", "條紋髮"),
+    ("raccoon_tails_(hairstyle)", "raccoon_tails_(hairstyle)", "浣熊條紋"),
+    ("jellyfish_cut", "jellyfish_cut", "クラゲヘア"),
+    ("hair_over_face", "hair_over_face", "頭髮遮臉"),
+    ("braided_base", "bun_with_braided_base", "編髮髮根"),
+    ("braid", "plait", "三つ編み"),
+    ("hair:feathered_hair", "feathered_hair", "Feathered hair"),
+    ("twin_braids", "twin_braids", "三つ編みツインテール"),
+])
+def test_word_of_a_rarer_tag_is_found_by_tag_and_by_name(lookup, key, tag, name):
+    entry_id = selected_ids().get(key)
+
+    assert [row["entry_id"] for row in lookup("check", tag)[1]["results"]] == [entry_id]
+    assert [row["id"] for row in lookup("search", name)[1]["results"][:1]] == [entry_id]
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):

@@ -139,6 +139,7 @@
 {"id": "ek-005406", "key": "affectionate", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002979", "key": "afloat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003717", "key": "afro", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011541", "key": "afro_puffs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007022", "key": "after_anal", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "after_bathing", "status": "review", "reason": "分類不明：洗澡後的狀態，沒有明確對應的子分類", "core": false, "origin": "ai"}
 {"id": "ek-007139", "key": "after_ejaculation", "status": "selected", "reason": null, "core": false}
@@ -1881,6 +1882,7 @@
 {"id": "ek-005015", "key": "balancing", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003673", "key": "balcony", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001484", "key": "bald", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011533", "key": "balding", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000757", "key": "ball", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007501", "key": "ball_and_chain_restraint", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006929", "key": "ball_gag", "status": "selected", "reason": null, "core": false}
@@ -1925,6 +1927,7 @@
 {"id": "ek-005280", "key": "bandolier", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "bangboo_(zenless_zone_zero)", "status": "review", "reason": "作品專有：單一遊戲中的機器人角色", "core": false, "origin": "ai"}
 {"id": "ek-001403", "key": "bangle", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011599", "key": "bangs_blown_up", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003048", "key": "bangs_pinned_back", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004123", "key": "banknote", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003020", "key": "banner", "status": "selected", "reason": null, "core": false}
@@ -2004,6 +2007,7 @@
 {"id": "ek-004733", "key": "bear_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005930", "key": "bear_tail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000638", "key": "beard", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011566", "key": "beard_over_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002495", "key": "beard_stubble", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003957", "key": "beckoning", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000336", "key": "bed", "status": "selected", "reason": null, "core": false}
@@ -2344,6 +2348,7 @@
 {"id": "ek-006488", "key": "blueprint_(medium)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000133", "key": "blunt_bangs", "status": "selected", "reason": null, "core": true}
 {"id": "ek-001179", "key": "blunt_ends", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011535", "key": "blunt_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004406", "key": "blunt_tresses", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007128", "key": "blur_censor", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000179", "key": "blurry", "status": "selected", "reason": null, "core": true}
@@ -2445,8 +2450,11 @@
 {"id": "ek-001564", "key": "bracer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000062", "key": "braid", "status": "selected", "reason": null, "core": true}
 {"id": "ek-001927", "key": "braided_bangs", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011519", "key": "braided_base", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011552", "key": "braided_beard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001842", "key": "braided_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002522", "key": "braided_hair_rings", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011597", "key": "braided_mustache", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000921", "key": "braided_ponytail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005301", "key": "braided_sidelock", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006290", "key": "braiding_hair", "status": "selected", "reason": null, "core": false}
@@ -2598,12 +2606,14 @@
 {"id": "ek-003285", "key": "bullpup", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006312", "key": "bullying", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001327", "key": "bun_cover", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011531", "key": "bun_with_untied_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005977", "key": "bunching_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005167", "key": "bunny_day", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001919", "key": "burger", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002981", "key": "burn_scar", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003604", "key": "burning", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005061", "key": "burnt_clothes", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011603", "key": "burnt_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006974", "key": "bursting_breasts", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000933", "key": "buruma", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007503", "key": "buruma_aside", "status": "selected", "reason": null, "core": false}
@@ -2640,6 +2650,7 @@
 {"id": "ek-001275", "key": "cabbie_hat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003924", "key": "cabinet", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001311", "key": "cable", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011570", "key": "cable_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002511", "key": "cable_knit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005733", "key": "cable_tail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004706", "key": "cactus", "status": "selected", "reason": null, "core": false}
@@ -3116,6 +3127,7 @@
 {"id": "ek-006745", "key": "clothing_aside", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000231", "key": "clothing_cutout", "status": "selected", "reason": null, "core": true}
 {"id": "ek-000132", "key": "cloud", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011564", "key": "cloud_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003878", "key": "cloud_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000461", "key": "cloudy_sky", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002697", "key": "clover", "status": "selected", "reason": null, "core": false}
@@ -3171,6 +3183,7 @@
 {"id": "ek-000688", "key": "colored_sclera", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004720", "key": "colored_shadow", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004368", "key": "colored_shoe_soles", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011590", "key": "colored_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000279", "key": "colored_skin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001606", "key": "colored_tips", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002831", "key": "colored_tongue", "status": "selected", "reason": null, "core": false}
@@ -3333,6 +3346,7 @@
 {"id": "ek-002821", "key": "crescent_pin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004387", "key": "crescent_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004241", "key": "crest", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011613", "key": "crested_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004825", "key": "crime_prevention_buzzer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001128", "key": "criss-cross_halter", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005907", "key": "crocodilian", "status": "selected", "reason": null, "core": false}
@@ -3448,8 +3462,10 @@
 {"id": "ek-004181", "key": "curled_fingers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001497", "key": "curled_horns", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006374", "key": "curled_up", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011604", "key": "curly_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003932", "key": "curly_eyebrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000851", "key": "curly_hair", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011557", "key": "curly_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003756", "key": "curry", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005043", "key": "curry_rice", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005327", "key": "cursive", "status": "selected", "reason": null, "core": false}
@@ -3485,6 +3501,7 @@
 {"id": "ek-005229", "key": "dandelion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002276", "key": "dango", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002639", "key": "danmaku", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011602", "key": "danyaji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001882", "key": "dappled_sunlight", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001530", "key": "dark", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007326", "key": "dark_anus", "status": "selected", "reason": null, "core": false}
@@ -4866,6 +4883,7 @@
 {"id": "ek-004801", "key": "double_fox_shadow_puppet", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006986", "key": "double_handjob", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006141", "key": "double_horizontal_stripe", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011593", "key": "double_luo_ji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008755", "key": "double_outline", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006905", "key": "double_penetration", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001002", "key": "double_v", "status": "selected", "reason": null, "core": false}
@@ -4962,6 +4980,7 @@
 {"id": "ek-000303", "key": "dutch_angle", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006074", "key": "dvd_cover", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004130", "key": "dwarf", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011545", "key": "dyed_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004307", "key": "dyed_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003981", "key": "dynamax_band", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "e.g.o_(project_moon)", "status": "review", "reason": "分類不明：單一系列作品的裝備，可為武器、服裝或物品，無單一子分類", "core": false, "origin": "ai"}
@@ -5041,6 +5060,7 @@
 {"id": "ek-005947", "key": "energy_cannon", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005305", "key": "energy_drink", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002961", "key": "energy_gun", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011609", "key": "energy_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002609", "key": "energy_sword", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003217", "key": "energy_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000167", "key": "english_text", "status": "selected", "reason": null, "core": true}
@@ -5156,6 +5176,7 @@
 {"id": null, "key": "fanbox_username", "status": "rejected", "reason": "網站或檔案附帶的資訊，不是畫面內容", "core": false, "origin": "rule"}
 {"id": "ek-000123", "key": "fang", "status": "selected", "reason": null, "core": true}
 {"id": "ek-001670", "key": "fang_out", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011526", "key": "fanged_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000344", "key": "fangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004094", "key": "fangs_out", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005568", "key": "fanning_self", "status": "selected", "reason": null, "core": false}
@@ -5292,7 +5313,9 @@
 {"id": "ek-002652", "key": "flip-flops", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "flipaclip_(medium)", "status": "review", "reason": "意思不明：沒有說明", "core": false, "origin": "ai"}
 {"id": null, "key": "flipnote_studio_(medium)", "status": "rejected", "reason": "繪圖程式名稱，文字未說明畫面外觀，僅指其動畫作品", "core": false, "origin": "ai"}
+{"id": "ek-011542", "key": "flipped_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001185", "key": "flipped_hair", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011534", "key": "flipped_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000731", "key": "floating", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006169", "key": "floating_book", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004548", "key": "floating_cape", "status": "selected", "reason": null, "core": false}
@@ -5318,6 +5341,7 @@
 {"id": "ek-005474", "key": "flower_choker", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002888", "key": "flower_earrings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002109", "key": "flower_field", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011543", "key": "flower_in_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005441", "key": "flower_in_eye", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006226", "key": "flower_in_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002191", "key": "flower_knot", "status": "selected", "reason": null, "core": false}
@@ -5328,6 +5352,7 @@
 {"id": "ek-003093", "key": "flower_pot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004064", "key": "flower_tattoo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002810", "key": "flower_wreath", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011571", "key": "flower-shaped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002285", "key": "flower-shaped_pupils", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "fluffy", "status": "review", "reason": "分類不明：蓬鬆柔軟的質感，可用於毛髮、動物或衣物，沒有合適的子分類", "core": false, "origin": "ai"}
 {"id": "ek-005980", "key": "fluffy_hair", "status": "selected", "reason": null, "core": false}
@@ -5347,6 +5372,7 @@
 {"id": "ek-002885", "key": "folded_fan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006422", "key": "folded_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001190", "key": "folded_ponytail", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011544", "key": "folded_twintails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006436", "key": "folder", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005144", "key": "folding_chair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001265", "key": "folding_fan", "status": "selected", "reason": null, "core": false}
@@ -5365,6 +5391,7 @@
 {"id": "ek-005134", "key": "food_stand", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004991", "key": "food-themed_clothes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004802", "key": "food-themed_earrings", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011576", "key": "food-themed_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001278", "key": "food-themed_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001107", "key": "foot_focus", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001072", "key": "foot_out_of_frame", "status": "selected", "reason": null, "core": false}
@@ -5386,6 +5413,7 @@
 {"id": "ek-000825", "key": "forest", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001116", "key": "fork", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002533", "key": "forked_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011585", "key": "forked_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006418", "key": "forked_tail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004328", "key": "forked_tongue", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000495", "key": "formal_clothes", "status": "selected", "reason": null, "core": false}
@@ -5458,6 +5486,7 @@
 {"id": "ek-000422", "key": "from_below", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005397", "key": "from_outside", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000183", "key": "from_side", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011574", "key": "front_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-009577", "key": "front_lighting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002253", "key": "front_ponytail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005276", "key": "front_slit", "status": "selected", "reason": null, "core": false}
@@ -5877,46 +5906,60 @@
 {"id": "ek-007144", "key": "hadanugi_dousa", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004647", "key": "hagoita", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003087", "key": "hagoromo", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011540", "key": "hair_around_ear", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011575", "key": "hair_around_horn", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002708", "key": "hair_beads", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001096", "key": "hair_behind_ear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001178", "key": "hair_bell", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000030", "key": "hair_between_eyes", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011554", "key": "hair_between_horns", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000592", "key": "hair_bobbles", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000077", "key": "hair_bow", "status": "selected", "reason": null, "core": true}
 {"id": "ek-004174", "key": "hair_brush", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000158", "key": "hair_bun", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011565", "key": "hair_cape", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006906", "key": "hair_censor", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "hair_color_connection", "status": "rejected", "reason": "依角色關聯的梗，無固定可見樣式", "core": false, "origin": "ai"}
 {"id": "ek-000963", "key": "hair_down", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005686", "key": "hair_dryer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004088", "key": "hair_ears", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011594", "key": "hair_edges", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005334", "key": "hair_extensions", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000714", "key": "hair_flaps", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005761", "key": "hair_flip", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011547", "key": "hair_floating_upwards", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000138", "key": "hair_flower", "status": "selected", "reason": null, "core": true}
 {"id": "ek-003307", "key": "hair_flowing_over", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011555", "key": "hair_half_undone", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003108", "key": "hair_horns", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004529", "key": "hair_in_own_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000316", "key": "hair_intakes", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011598", "key": "hair_knot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004620", "key": "hair_lift", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005479", "key": "hair_on_horn", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000019", "key": "hair_ornament", "status": "selected", "reason": null, "core": true}
 {"id": "ek-006915", "key": "hair_over_breasts", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001247", "key": "hair_over_eyes", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011527", "key": "hair_over_face", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011548", "key": "hair_over_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000157", "key": "hair_over_one_eye", "status": "selected", "reason": null, "core": true}
 {"id": "ek-000607", "key": "hair_over_shoulder", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002108", "key": "hair_pulled_back", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000066", "key": "hair_ribbon", "status": "selected", "reason": null, "core": true}
 {"id": "ek-000726", "key": "hair_rings", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011558", "key": "hair_scarf", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000765", "key": "hair_scrunchie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001656", "key": "hair_slicked_back", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001224", "key": "hair_spread_out", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001358", "key": "hair_stick", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011550", "key": "hair_tattoo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004049", "key": "hair_through_headwear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001177", "key": "hair_tie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003030", "key": "hair_tie_in_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000451", "key": "hair_tubes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001690", "key": "hair_up", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011577", "key": "hair_weapon", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011553", "key": "hair_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011188", "key": "hair:a_line_silhouette", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011189", "key": "hair:age_mizura", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011190", "key": "hair:aipa", "status": "selected", "reason": null, "core": false}
@@ -6252,6 +6295,7 @@
 {"id": "ek-000122", "key": "hairclip", "status": "selected", "reason": null, "core": true}
 {"id": "ek-004171", "key": "hairdressing", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007412", "key": "hairjob", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011580", "key": "hairline", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000946", "key": "hairpin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002598", "key": "hairpods", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002463", "key": "hairy", "status": "selected", "reason": null, "core": false}
@@ -6266,6 +6310,7 @@
 {"id": "ek-001336", "key": "half_gloves", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005289", "key": "half_mask", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001965", "key": "half_up_braid", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011524", "key": "half_up_folded_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000775", "key": "half_updo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002398", "key": "half-closed_eye", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000379", "key": "half-closed_eyes", "status": "selected", "reason": null, "core": false}
@@ -6278,6 +6323,7 @@
 {"id": "ek-001335", "key": "halloween_costume", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003137", "key": "hallway", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000146", "key": "halo", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011600", "key": "halo_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005584", "key": "halo_behind_head", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002126", "key": "halter_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005179", "key": "halter_shirt", "status": "selected", "reason": null, "core": false}
@@ -6496,6 +6542,7 @@
 {"id": "ek-002019", "key": "heart_cutout", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001763", "key": "heart_earrings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004477", "key": "heart_facial_mark", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011551", "key": "heart_hair_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001055", "key": "heart_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001200", "key": "heart_hands", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003572", "key": "heart_hands_duo", "status": "selected", "reason": null, "core": false}
@@ -6517,6 +6564,7 @@
 {"id": "ek-006228", "key": "heart-shaped_eyes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002582", "key": "heart-shaped_eyewear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002363", "key": "heart-shaped_food", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011610", "key": "heart-shaped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005257", "key": "heart-shaped_lock", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003375", "key": "heart-shaped_pillow", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000407", "key": "heart-shaped_pupils", "status": "selected", "reason": null, "core": false}
@@ -6547,6 +6595,7 @@
 {"id": "ek-000444", "key": "high_ponytail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003265", "key": "high_side_ponytail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005738", "key": "high_tops", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011578", "key": "high-ended_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006588", "key": "high-key_lighting", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005471", "key": "high-low_skirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002971", "key": "high-waist_pants", "status": "selected", "reason": null, "core": false}
@@ -6843,6 +6892,7 @@
 {"id": "ek-002302", "key": "ice_cream_cone", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005813", "key": "ice_cream_float", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003309", "key": "ice_cube", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011605", "key": "ice_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005417", "key": "ice_skates", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001619", "key": "ice_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005052", "key": "icho_private_high_school_uniform", "status": "selected", "reason": null, "core": false}
@@ -6937,6 +6987,7 @@
 {"id": "ek-006945", "key": "internal_cumshot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001155", "key": "interracial", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001597", "key": "interspecies", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011606", "key": "intestine_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006094", "key": "intestines", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004384", "key": "intravenous_drip", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002939", "key": "inverted_bob", "status": "selected", "reason": null, "core": false}
@@ -6949,6 +7000,7 @@
 {"id": "ek-004869", "key": "iphone", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005887", "key": "ipod", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006454", "key": "iridescent", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011549", "key": "iridescent_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002037", "key": "iron_cross", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007048", "key": "irrumatio", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005110", "key": "island", "status": "selected", "reason": null, "core": false}
@@ -6979,6 +7031,7 @@
 {"id": "ek-003373", "key": "jealous", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000939", "key": "jeans", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003394", "key": "jellyfish", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011520", "key": "jellyfish_cut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003948", "key": "jersey", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005767", "key": "jersey_maid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005771", "key": "jester", "status": "selected", "reason": null, "core": false}
@@ -7276,9 +7329,11 @@
 {"id": "ek-004702", "key": "lighter", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005743", "key": "lighthouse", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002426", "key": "lightning", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011559", "key": "lightning_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006379", "key": "lightning_bolt_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006245", "key": "lightning_bolt_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002441", "key": "lightning_bolt_symbol", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011611", "key": "lightning_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005647", "key": "lightsaber", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006451", "key": "ligne_claire", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006163", "key": "like_and_retweet", "status": "selected", "reason": null, "core": false}
@@ -7381,6 +7436,7 @@
 {"id": "ek-002520", "key": "loose_necktie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005343", "key": "loose_shirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001734", "key": "loose_socks", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011601", "key": "loosely_tucked_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006016", "key": "lop_rabbit_ears", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005228", "key": "lord_camelot_(fate)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003321", "key": "lotion", "status": "selected", "reason": null, "core": false}
@@ -7390,14 +7446,17 @@
 {"id": "ek-004768", "key": "loungewear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004460", "key": "love_letter", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006601", "key": "low_contrast", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011567", "key": "low_drills", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007243", "key": "low_neckline", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006460", "key": "low_poly", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000623", "key": "low_ponytail", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011539", "key": "low_side_ponytail", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001984", "key": "low_twin_braids", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000322", "key": "low_twintails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001090", "key": "low_wings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002336", "key": "low-braided_long_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006602", "key": "low-key_lighting", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011560", "key": "low-tied_hair_rings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000720", "key": "low-tied_long_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004074", "key": "low-tied_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002716", "key": "lower_body", "status": "selected", "reason": null, "core": false}
@@ -7508,6 +7567,7 @@
 {"id": "ek-001475", "key": "mechanical_arms", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004557", "key": "mechanical_ears", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005034", "key": "mechanical_eye", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011573", "key": "mechanical_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001496", "key": "mechanical_halo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004063", "key": "mechanical_hands", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003568", "key": "mechanical_horns", "status": "selected", "reason": null, "core": false}
@@ -7600,6 +7660,7 @@
 {"id": "ek-003431", "key": "mismatched_bikini", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006410", "key": "mismatched_earrings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005382", "key": "mismatched_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011581", "key": "mismatched_facial_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003248", "key": "mismatched_footwear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002214", "key": "mismatched_gloves", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001535", "key": "mismatched_legwear", "status": "selected", "reason": null, "core": false}
@@ -7797,6 +7858,7 @@
 {"id": "ek-006606", "key": "nanga", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003672", "key": "naoetsu_high_school_uniform", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003626", "key": "nape", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011591", "key": "nape_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005140", "key": "napkin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004831", "key": "naranja_academy_school_uniform", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005708", "key": "narration", "status": "selected", "reason": null, "core": false}
@@ -7805,6 +7867,7 @@
 {"id": "ek-005816", "key": "nata_(tool)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005320", "key": "native_american", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008795", "key": "natural_dyeing", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011521", "key": "naturally_detached_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000649", "key": "nature", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006783", "key": "naughty_face", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001650", "key": "naval_uniform", "status": "selected", "reason": null, "core": false}
@@ -8288,6 +8351,7 @@
 {"id": "ek-006308", "key": "patterned", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003405", "key": "patterned_background", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003380", "key": "patterned_clothing", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011530", "key": "patterned_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000880", "key": "pauldrons", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004382", "key": "pavement", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001471", "key": "paw_gloves", "status": "selected", "reason": null, "core": false}
@@ -8298,6 +8362,7 @@
 {"id": "ek-002903", "key": "pawpads", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006002", "key": "peace_symbol", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001768", "key": "peach", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011588", "key": "peacock_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000683", "key": "peaked_cap", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003859", "key": "pearl_(gemstone)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004572", "key": "pearl_bracelet", "status": "selected", "reason": null, "core": false}
@@ -8517,6 +8582,7 @@
 {"id": "ek-006316", "key": "planet_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000475", "key": "plant", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004303", "key": "plant_girl", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011529", "key": "plant_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006004", "key": "plant_roots", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003428", "key": "plantar_flexion", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "planted", "status": "review", "reason": "分類不明：物體插立於地面的狀態，無對應子類別", "core": false, "origin": "ai"}
@@ -8555,6 +8621,7 @@
 {"id": "ek-003927", "key": "pocky_day", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005157", "key": "pocky_in_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004410", "key": "pocky_kiss", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011612", "key": "pointed_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005554", "key": "pointed_crown", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004330", "key": "pointer", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006516", "key": "pointillism", "status": "selected", "reason": null, "core": false}
@@ -8839,6 +8906,7 @@
 {"id": "ek-002784", "key": "quad_tails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003655", "key": "quarter_note", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005768", "key": "queen_(chess)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011607", "key": "question_mark_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003483", "key": "quill", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002556", "key": "quiver", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000982", "key": "rabbit", "status": "selected", "reason": null, "core": false}
@@ -8859,6 +8927,7 @@
 {"id": "ek-001610", "key": "raccoon_ears", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002675", "key": "raccoon_girl", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001898", "key": "raccoon_tail", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011608", "key": "raccoon_tails_(hairstyle)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002061", "key": "race_queen", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004990", "key": "race_vehicle", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005388", "key": "racecar", "status": "selected", "reason": null, "core": false}
@@ -9055,6 +9124,7 @@
 {"id": "ek-007261", "key": "ribbon_bondage", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005557", "key": "ribbon_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001695", "key": "ribbon_choker", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011584", "key": "ribbon_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004695", "key": "ribbon_in_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000605", "key": "ribbon_trim", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004536", "key": "ribbon-trimmed_clothes", "status": "selected", "reason": null, "core": false}
@@ -9231,6 +9301,7 @@
 {"id": "ek-000190", "key": "scarf", "status": "selected", "reason": null, "core": true}
 {"id": "ek-005107", "key": "scarf_over_mouth", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "scarlet_devil_mansion", "status": "review", "reason": "作品專有：單一作品中的洋館", "core": false, "origin": "ai"}
+{"id": "ek-011563", "key": "scene_cut", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "scene_reference", "status": "rejected", "reason": "與原作的比較或致敬", "core": false, "origin": "ai"}
 {"id": "ek-000618", "key": "scenery", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004061", "key": "scepter", "status": "selected", "reason": null, "core": false}
@@ -9308,6 +9379,7 @@
 {"id": "ek-006957", "key": "see-through_cleavage", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006681", "key": "see-through_clothes", "status": "selected", "reason": null, "core": true}
 {"id": "ek-007046", "key": "see-through_dress", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011525", "key": "see-through_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007322", "key": "see-through_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007161", "key": "see-through_legwear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007158", "key": "see-through_leotard", "status": "selected", "reason": null, "core": false}
@@ -9475,6 +9547,7 @@
 {"id": "ek-005563", "key": "shrimp_tempura", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002927", "key": "shrine", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001118", "key": "shrug_(clothing)", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011528", "key": "shuangyaji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004939", "key": "shuka_high_school_uniform", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003858", "key": "shuriken", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002310", "key": "shushing", "status": "selected", "reason": null, "core": false}
@@ -9494,6 +9567,7 @@
 {"id": "ek-000725", "key": "side_slit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005433", "key": "side_slit_shorts", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004342", "key": "side_up_bun", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011522", "key": "side_up_ring", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001907", "key": "side-by-side", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000372", "key": "side-tie_bikini_bottom", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004067", "key": "side-tie_leotard", "status": "selected", "reason": null, "core": false}
@@ -9503,6 +9577,7 @@
 {"id": "ek-000926", "key": "sideburns", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003556", "key": "sideburns_stubble", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004686", "key": "sidecut", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011583", "key": "sideless_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007442", "key": "sideless_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007240", "key": "sideless_kimono", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007040", "key": "sideless_outfit", "status": "selected", "reason": null, "core": false}
@@ -9532,6 +9607,7 @@
 {"id": "ek-007459", "key": "simulated_fellatio", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001760", "key": "singing", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005883", "key": "single_arm_warmer", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011538", "key": "single_bang", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006340", "key": "single_bare_leg", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001315", "key": "single_bare_shoulder", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005618", "key": "single_boot", "status": "selected", "reason": null, "core": false}
@@ -9549,6 +9625,7 @@
 {"id": "ek-000492", "key": "single_hair_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002770", "key": "single_hair_intake", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "single_hair_ring", "status": "review", "reason": "意思不明：兩則說明分指髮飾與髮型，互相矛盾", "core": false, "origin": "ai"}
+{"id": "ek-011561", "key": "single_hair_streak", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005394", "key": "single_hair_tube", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004988", "key": "single_horizontal_stripe", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000797", "key": "single_horn", "status": "selected", "reason": null, "core": false}
@@ -9660,6 +9737,7 @@
 {"id": "ek-003547", "key": "slime_(creature)", "status": "selected", "reason": null, "core": false}
 {"id": null, "key": "slime_(substance)", "status": "review", "reason": "分類不明：非人體分泌的黏稠流體，沒有合適的子分類", "core": false, "origin": "ai"}
 {"id": "ek-003195", "key": "slime_girl", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011537", "key": "slime_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007488", "key": "sling_bikini_top", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006902", "key": "slingshot_swimsuit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-008818", "key": "slip_painting", "status": "selected", "reason": null, "core": false}
@@ -9841,6 +9919,7 @@
 {"id": "ek-008823", "key": "spot_blacks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000759", "key": "spot_color", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002791", "key": "spotlight", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011562", "key": "spotted_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005239", "key": "spray_can", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006994", "key": "spread_anus", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001245", "key": "spread_arms", "status": "selected", "reason": null, "core": false}
@@ -9895,10 +9974,12 @@
 {"id": "ek-002065", "key": "standing_split", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000575", "key": "star_(sky)", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000169", "key": "star_(symbol)", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011586", "key": "star_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004747", "key": "star_brooch", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003665", "key": "star_choker", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001631", "key": "star_earrings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004102", "key": "star_facial_mark", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011596", "key": "star_hair_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000874", "key": "star_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003439", "key": "star_halo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001981", "key": "star_hat_ornament", "status": "selected", "reason": null, "core": false}
@@ -9912,6 +9993,7 @@
 {"id": "ek-002589", "key": "star_symbol_background", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005031", "key": "star_tattoo", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006083", "key": "star-shaped_eyewear", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011582", "key": "star-shaped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001249", "key": "star-shaped_pupils", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002489", "key": "starfish", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002956", "key": "staring", "status": "selected", "reason": null, "core": false}
@@ -10009,6 +10091,7 @@
 {"id": "ek-000170", "key": "striped_clothes", "status": "selected", "reason": null, "core": true}
 {"id": "ek-001745", "key": "striped_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004471", "key": "striped_gloves", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011523", "key": "striped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005643", "key": "striped_hairband", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004290", "key": "striped_headwear", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005769", "key": "striped_hoodie", "status": "selected", "reason": null, "core": false}
@@ -10872,6 +10955,7 @@
 {"id": "ek-002798", "key": "tail_through_clothes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002022", "key": "tail_wagging", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004140", "key": "tail_wrap", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011595", "key": "tail-shaped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003521", "key": "tailcoat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007423", "key": "taimanin_suit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006639", "key": "taisho_roman", "status": "selected", "reason": null, "core": false}
@@ -10887,6 +10971,7 @@
 {"id": "ek-004378", "key": "talking_on_phone", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005102", "key": "tall", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003531", "key": "tall_female", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011532", "key": "tall_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003305", "key": "tally", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002929", "key": "talons", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003884", "key": "tam_o'_shanter", "status": "selected", "reason": null, "core": false}
@@ -10945,6 +11030,7 @@
 {"id": "ek-005259", "key": "telescope", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001819", "key": "television", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006641", "key": "tempera", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011536", "key": "temporal_hairline", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004603", "key": "tempura", "status": "selected", "reason": null, "core": false}
 {"id": "ek-006536", "key": "tenebrism", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005368", "key": "tengu", "status": "selected", "reason": null, "core": false}
@@ -11032,6 +11118,7 @@
 {"id": "ek-006238", "key": "ticket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004013", "key": "tickling", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002768", "key": "tie_clip", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011568", "key": "tied_beard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005165", "key": "tied_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001574", "key": "tied_shirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003790", "key": "tied_up_(nonsexual)", "status": "selected", "reason": null, "core": false}
@@ -11184,6 +11271,7 @@
 {"id": "ek-004133", "key": "tri_tails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002907", "key": "triangle", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004009", "key": "triangle_earrings", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011556", "key": "triangle_hair_bun_with_corners_toward_head", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004137", "key": "triangle_hair_ornament", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001440", "key": "triangle_mouth", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004792", "key": "triangle_print", "status": "selected", "reason": null, "core": false}
@@ -11240,6 +11328,7 @@
 {"id": "ek-007231", "key": "twincest", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000913", "key": "twins", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000039", "key": "twintails", "status": "selected", "reason": null, "core": true}
+{"id": "ek-011587", "key": "twintails_with_hair_base", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003170", "key": "twirling_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002259", "key": "twisted_torso", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003256", "key": "twitching", "status": "selected", "reason": null, "core": false}
@@ -11405,6 +11494,7 @@
 {"id": "ek-001025", "key": "v_arms", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002519", "key": "v_over_eye", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005369", "key": "v_over_mouth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011546", "key": "v-bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002645", "key": "v-fin", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001929", "key": "v-neck", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000218", "key": "v-shaped_eyebrows", "status": "selected", "reason": null, "core": true}
@@ -11451,6 +11541,7 @@
 {"id": "ek-004302", "key": "very_long_fingernails", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000036", "key": "very_long_hair", "status": "selected", "reason": null, "core": true}
 {"id": "ek-003401", "key": "very_long_sleeves", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011592", "key": "very_low_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001223", "key": "very_short_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002876", "key": "very_sweaty", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005502", "key": "very_wide_shot", "status": "selected", "reason": null, "core": false}
@@ -11547,6 +11638,7 @@
 {"id": "ek-005727", "key": "wavy_eyes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000345", "key": "wavy_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000436", "key": "wavy_mouth", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011579", "key": "wavy_sidelocks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000068", "key": "weapon", "status": "selected", "reason": null, "core": true}
 {"id": null, "key": "weapon_behind_back", "status": "review", "reason": "意思不明：沒有說明，看不出武器是背著還是用手藏在身後", "core": false, "origin": "ai"}
 {"id": "ek-001928", "key": "weapon_on_back", "status": "selected", "reason": null, "core": false}
@@ -11703,6 +11795,7 @@
 {"id": "ek-003441", "key": "wife_and_wife", "status": "selected", "reason": null, "core": false}
 {"id": "ek-007074", "key": "wiffle_gag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005138", "key": "wig", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011569", "key": "wilted_ahoge", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001515", "key": "wince", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000608", "key": "wind", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003995", "key": "wind_chime", "status": "selected", "reason": null, "core": false}
@@ -11762,6 +11855,7 @@
 {"id": "ek-003592", "key": "world_war_ii", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003497", "key": "worried", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005954", "key": "wrapped_candy", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011589", "key": "wrapped_hair", "status": "selected", "reason": null, "core": false}
 {"id": "ek-003765", "key": "wreath", "status": "selected", "reason": null, "core": false}
 {"id": "ek-002944", "key": "wrench", "status": "selected", "reason": null, "core": false}
 {"id": "ek-004118", "key": "wrestling", "status": "selected", "reason": null, "core": false}
@@ -11894,6 +11988,7 @@
 {"id": null, "key": "zeon", "status": "rejected", "reason": "作品中的勢力名稱", "core": false, "origin": "ai"}
 {"id": "ek-003656", "key": "zero_suit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000274", "key": "zettai_ryouiki", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011572", "key": "zig-zag_part", "status": "selected", "reason": null, "core": false}
 {"id": "ek-000751", "key": "zipper", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001279", "key": "zipper_pull_tab", "status": "selected", "reason": null, "core": false}
 {"id": "ek-005928", "key": "zodiac", "status": "selected", "reason": null, "core": false}

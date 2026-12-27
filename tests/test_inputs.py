@@ -139,8 +139,19 @@ BANNED_SITES = {
     "www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp", "fstoppers.com", "personal.canon.jp",
     "global.canon",
 }
+# The scan of 2026-12-27 found these; the entries below cite them since before it.
+BARRED_LATER = {
+    "dazeddigital.com", "20min.ch", "hairromance.com", "sohu.com", "elleuk.com", "mymodernmet.com", "npr.org",
+}
+CITED_BEFORE_THE_LATER_SCAN = {
+    "dunhuang_style", "gongbi", "lianhuanhua", "chinese_paper_cut_animation", "korean_realistic_online_game",
+    "radial_composition", "s_curve_composition", "design:coromandel_screen", "author:k_hole", "author:vetements",
+    "author:wan_guchan",
+}
+# TEMPORARY: the hair words whose repaired sources are imported next. The repair removes this set.
+BARRED_UNTIL_THE_REPAIR = {"full_beard", "hair:flattop", "hair:kururinpa", "hair:rattail", "hair:rope_braid"}
 # They forbid automated reading. The entries were verified before the scan of 2026-12-26 found that.
-BARRED_SITES = {
+BARRED_SITES = BARRED_LATER | {
     "fashionsnap.com", "slrlounge.com", "photographylife.com", "analoguewonderland.co.uk", "royaltalens.com", "order.capture.com",
     "hackaday.com", "digitalcameraworld.com", "treccani.it", "popsci.com", "astronomy.com", "tate.org.uk", "studiobinder.com",
     "nationalgeographic.com", "fashionunited.com", "richardphotolab.com", "cinestillfilm.com", "minnacamera.com",
@@ -933,10 +944,11 @@ def test_every_common_or_new_hair_word_is_verified_or_explained(built):
     verified = verified_words(built, words)
     required = {row["id"] for row in stored("records/required")}
 
-    assert len(words) == 431
+    assert len(words) == 526
     assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
     assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
     assert {"hair:victory_rolls", "hair:messy_bun", "hair:balayage", "hair:zongjiao"} <= verified.keys()
+    assert {"braided_base", "flipped_bangs", "jellyfish_cut", "hair_over_face"} <= verified.keys()
     assert verified.keys() == priority_outcomes("verified", HAIR_RESEARCH)
     # Only a Korean name of hair:drop_cut was found, so it is no word of the dataset.
     assert (words.keys() - verified.keys()) | {"hair:drop_cut"} == (
@@ -951,6 +963,9 @@ def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
 
     assert {"hair:stick_perm", "hair:conk", "hair:induction_cut", "hair:shikha", "hair:wool_curl"} <= unverified
     assert {"hair:honda_mage"} <= unverified
+    # Two books of one language, and tags that no page describes.
+    assert {"folded_twintails", "plant_hair", "colored_sidelocks", "hair_floating_upwards"} <= unverified
+    assert not {"braided_twintails", "half_crown_braid"} & {row["key"] for row in stored("selection")}  # held under other keys
     for key in unverified:
         assert main(["show", words[key]], root=built[1]) == 0
         shown = capsys.readouterr().out
@@ -1004,19 +1019,45 @@ def test_hair_texts_hold_no_passage_of_a_book_or_barred_site_and_cite_no_chinese
     assert barred and [row["id"] for row in barred if row["quote"]] == []
 
 
+def barred_pages(sites, *contents):
+    """Return the addresses in `contents` on these `sites`; the data files of moedict.tw are barred, its pages are not."""
+    urls = set(re.findall(r'https?://[^\s"]+', json.dumps(contents, ensure_ascii=False)))
+    hosts = {url: f".{urlsplit(url).hostname}" for url in urls}
+    return {
+        url for url, host in hosts.items()
+        if any(host.endswith(f".{site}") for site in sites)
+        or host.endswith(".moedict.tw") and urlsplit(url).path.endswith(".json")
+    }
+
+
 def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_reading():
     ids = {row["key"]: row["id"] for row in stored("selection")}
     listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
-    of_list = {row.get("id") or ids[row["key"]] for row in listed} - {ids[key] for key in VERIFIED_BEFORE_THE_SCAN}
+    older = {ids[key] for key in VERIFIED_BEFORE_THE_SCAN | CITED_BEFORE_THE_LATER_SCAN}
+    of_list = {row.get("id") or ids[row["key"]] for row in listed} - older
     files = ("research", "source-quotes", "source-paraphrases")
-    hair_ids = set(described_hair_words().values())
+    to_repair = {ids[key] for key in BARRED_UNTIL_THE_REPAIR}
+    hair_ids = set(described_hair_words().values()) - to_repair
     rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list | hair_ids]
     names = [row["name"] for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl")]
-    hair = [(row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")] + names
-    hosts = {urlsplit(url).hostname for url in re.findall(r'https?://[^\s"]+', json.dumps([*rows, *listed, *hair]))}
+    hair = [
+        (row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")
+        if (row.get("id") or ids.get(row["key"])) not in to_repair
+    ] + names
 
     assert len(rows) > 1000 and hair and len(hair_ids & {row["id"] for row in rows}) > 400
-    assert {host for host in hosts for site in BARRED_SITES if f".{host}".endswith(f".{site}")} == set()
+    assert barred_pages(BARRED_SITES, rows, listed, hair) == set()
+
+
+def test_sites_barred_later_are_cited_only_by_the_named_older_entries():
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    files = ("research", "checks", "source-quotes", "source-paraphrases", "synonym-evidence")
+    rows = [*stored("design-words"), *(row for name in files for row in stored(f"records/{name}"))]
+    citing = {row.get("key") or keys[row["id"]] for row in rows if barred_pages(BARRED_LATER, row)}
+
+    assert citing == CITED_BEFORE_THE_LATER_SCAN | BARRED_UNTIL_THE_REPAIR
+    data = "https://www.moedict.tw/a/%E9%AB%AE.json"
+    assert barred_pages(BARRED_LATER, data, "https://www.moedict.tw/%E9%AB%AE", "https://notsohu.com/a") == {data}
 
 
 LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}

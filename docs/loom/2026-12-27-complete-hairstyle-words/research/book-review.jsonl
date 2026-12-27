@@ -106,7 +106,7 @@
 {"list": "9784758012270", "row": "分け目", "page": 44, "outcome": "held", "key_or_id": "ek-002980", "reason": ""}
 {"list": "9784758012270", "row": "おさげ", "page": 46, "outcome": "held", "key_or_id": "ek-000322", "reason": ""}
 {"list": "9784758012270", "row": "ツインテール", "page": 46, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
-{"list": "9784758012270", "row": "ツインリング", "page": 46, "outcome": "held", "key_or_id": "ek-000726", "reason": ""}
+{"list": "9784758012270", "row": "ツインリング", "page": 46, "outcome": "added", "key_or_id": "folded_twintails", "reason": ""}
 {"list": "9784758012270", "row": "ボブ風のツインテール", "page": 46, "outcome": "left-out", "key_or_id": "hair:bob_like_twintails", "reason": "Description of a drawn variant; the book gives it no name."}
 {"list": "9784758012270", "row": "長さの異なる毛束のツインテール", "page": 46, "outcome": "left-out", "key_or_id": "hair:two_length_twintails", "reason": "Description of a drawn variant of twintails (ek-000039); the book gives it no name."}
 {"list": "9784758012270", "row": "三つ編み", "page": 47, "outcome": "held", "key_or_id": "ek-000062", "reason": ""}

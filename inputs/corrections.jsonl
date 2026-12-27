@@ -1,4 +1,5 @@
 {"id": "ek-000061", "field": "names", "language": "zh", "by": "ai", "value": "單色"}
+{"id": "ek-000062", "field": "tag_aliases", "language": null, "by": "ai", "add": "plait"}
 {"id": "ek-000076", "field": "secondary_categories", "language": null, "by": "ai", "remove": "scene/city"}
 {"id": "ek-000100", "field": "names", "language": "zh", "by": "ai", "value": "單眼閉合"}
 {"id": "ek-000106", "field": "names", "language": "zh", "by": "ai", "value": "頸圈"}
@@ -7,6 +8,7 @@
 {"id": "ek-000128", "field": "names", "language": "zh", "by": "ai", "value": "露腰"}
 {"id": "ek-000143", "field": "names", "language": "ja", "by": "ai", "value": "お腹"}
 {"id": "ek-000178", "field": "names", "language": "ja", "by": "ai", "value": "汗マーク"}
+{"id": "ek-000202", "field": "tag_aliases", "language": null, "by": "ai", "add": "middle_part"}
 {"id": "ek-000206", "field": "names", "language": "ja", "by": "ai", "value": "Oの字口"}
 {"id": "ek-000216", "field": "names", "language": "ja", "by": "ai", "value": "水色瞳"}
 {"id": "ek-000228", "field": "names", "language": "zh", "by": "ai", "value": "毛皮鑲邊"}
@@ -18,26 +20,42 @@
 {"id": "ek-000262", "field": "names", "language": "ja", "by": "ai", "value": "サッシュ"}
 {"id": "ek-000262", "field": "synonyms", "language": "ja", "by": "ai", "add": "帯"}
 {"id": "ek-000270", "field": "names", "language": "ja", "by": "ai", "value": "ワンピース水着"}
+{"id": "ek-000546", "field": "tag_aliases", "language": null, "by": "ai", "add": "unkempt"}
+{"id": "ek-000607", "field": "tag_aliases", "language": null, "by": "ai", "add": "shoulder_hair"}
 {"id": "ek-000615", "field": "synonyms", "language": "zh", "by": "user", "remove": "沙發床"}
+{"id": "ek-000697", "field": "tag_aliases", "language": null, "by": "ai", "add": "large_forehead"}
 {"id": "ek-000774", "field": "synonyms", "language": "zh", "by": "ai", "remove": "漏光"}
+{"id": "ek-000775", "field": "tag_aliases", "language": null, "by": "ai", "add": "half_up_bun"}
 {"id": "ek-000856", "field": "synonyms", "language": "en", "by": "ai", "add": "contre-jour"}
 {"id": "ek-000856", "field": "synonyms", "language": "zh", "by": "ai", "remove": "輪廓光"}
 {"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータファッション"}
 {"id": "ek-000927", "field": "synonyms", "language": "ja", "by": "ai", "add": "ロリータ・ファッション"}
+{"id": "ek-001177", "field": "tag_aliases", "language": null, "by": "ai", "add": "ponytail_holder"}
+{"id": "ek-001177", "field": "tag_aliases", "language": null, "by": "ai", "add": "hair_elastic"}
+{"id": "ek-001191", "field": "tag_aliases", "language": null, "by": "ai", "add": "double-parted_hair"}
+{"id": "ek-001247", "field": "tag_aliases", "language": null, "by": "ai", "add": "hair_in_eyes"}
 {"id": "ek-001367", "field": "synonyms", "language": "ja", "by": "ai", "add": "ゴスロリ"}
 {"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "歌德蘿莉塔"}
 {"id": "ek-001367", "field": "synonyms", "language": "zh", "by": "ai", "add": "哥德蘿莉塔"}
+{"id": "ek-001484", "field": "tag_aliases", "language": null, "by": "ai", "add": "shaved_head"}
 {"id": "ek-001533", "field": "names", "language": "en", "by": "ai", "value": "watercolour"}
 {"id": "ek-001533", "field": "synonyms", "language": "en", "by": "ai", "add": "watercolor"}
 {"id": "ek-001559", "field": "names", "language": "zh", "by": "ai", "value": "底片顆粒"}
 {"id": "ek-001876", "field": "names", "language": "ja", "by": "ai", "value": "鉛筆デッサン"}
 {"id": "ek-001876", "field": "names", "language": "en", "by": "ai", "value": "graphite drawing"}
 {"id": "ek-001876", "field": "synonyms", "language": "en", "by": "ai", "add": "graphite"}
+{"id": "ek-001965", "field": "tag_aliases", "language": null, "by": "ai", "add": "half_up_half_down_braid"}
+{"id": "ek-001993", "field": "tag_aliases", "language": null, "by": "ai", "add": "very_long_braid"}
+{"id": "ek-002067", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_antenna_hair"}
+{"id": "ek-002067", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_hair_strand"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
 {"id": "ek-002435", "field": "names", "language": "zh", "by": "ai", "value": "2000 年代日本數位上色動畫"}
 {"id": "ek-002435", "field": "synonyms", "language": "zh", "by": "ai", "add": "2000年代風格"}
 {"id": "ek-002435", "field": "names", "language": "ja", "by": "ai", "value": "2000年代の日本のデジタル彩色アニメ"}
+{"id": "ek-002522", "field": "tag_aliases", "language": null, "by": "ai", "add": "folded_braid"}
+{"id": "ek-002537", "field": "tag_aliases", "language": null, "by": "ai", "add": "hair_tuft"}
+{"id": "ek-002607", "field": "tag_aliases", "language": null, "by": "ai", "add": "hands_in_own_hair"}
 {"id": "ek-002650", "field": "names", "language": "ja", "by": "ai", "value": "サイド光"}
 {"id": "ek-002650", "field": "synonyms", "language": "ja", "by": "ai", "add": "サイドライト"}
 {"id": "ek-002650", "field": "synonyms", "language": "en", "by": "ai", "add": "side lighting"}
@@ -45,17 +63,26 @@
 {"id": "ek-002709", "field": "synonyms", "language": "zh", "by": "ai", "add": "80年代畫風"}
 {"id": "ek-002709", "field": "names", "language": "ja", "by": "ai", "value": "1980年代の日本のセルアニメ"}
 {"id": "ek-002709", "field": "synonyms", "language": "ja", "by": "ai", "add": "1980年代"}
+{"id": "ek-002799", "field": "tag_aliases", "language": null, "by": "ai", "add": "stray_hair"}
 {"id": "ek-002864", "field": "names", "language": "zh", "by": "ai", "value": "鋼筆畫"}
 {"id": "ek-002864", "field": "synonyms", "language": "zh", "by": "ai", "add": "鋼筆繪製"}
+{"id": "ek-002918", "field": "tag_aliases", "language": null, "by": "ai", "add": "upswept_hair"}
 {"id": "ek-003118", "field": "synonyms", "language": "en", "by": "ai", "add": "anime-style coloring"}
 {"id": "ek-003610", "field": "names", "language": "zh", "by": "ai", "value": "賽博龐克"}
 {"id": "ek-003610", "field": "synonyms", "language": "zh", "by": "ai", "add": "賽博朋克"}
+{"id": "ek-003788", "field": "tag_aliases", "language": null, "by": "ai", "add": "burning_hair"}
 {"id": "ek-003894", "field": "synonyms", "language": "ja", "by": "ai", "add": "王子ロリ"}
 {"id": "ek-003894", "field": "synonyms", "language": "zh", "by": "ai", "add": "王子蘿莉塔"}
 {"id": "ek-004024", "field": "synonyms", "language": "en", "by": "ai", "add": "thick painting"}
+{"id": "ek-004049", "field": "tag_aliases", "language": null, "by": "ai", "add": "hair_through_hood"}
+{"id": "ek-004088", "field": "tag_aliases", "language": null, "by": "ai", "add": "cat_ear-shaped_hair"}
+{"id": "ek-004099", "field": "tag_aliases", "language": null, "by": "ai", "add": "living_hair"}
 {"id": "ek-004129", "field": "names", "language": "zh", "by": "ai", "value": "Blender"}
 {"id": "ek-004152", "field": "synonyms", "language": "ja", "by": "ai", "add": "シンメトリー構図"}
+{"id": "ek-004307", "field": "tag_aliases", "language": null, "by": "ai", "add": "colored_bangs"}
 {"id": "ek-004503", "field": "names", "language": "zh", "by": "ai", "value": "西部風格"}
+{"id": "ek-004686", "field": "tag_aliases", "language": null, "by": "ai", "add": "side_cut"}
+{"id": "ek-004803", "field": "tag_aliases", "language": null, "by": "ai", "add": "grabbing_another's_tail"}
 {"id": "ek-004851", "field": "synonyms", "language": "zh", "by": "user", "remove": "衣櫃"}
 {"id": "ek-004917", "field": "names", "language": "zh", "by": "ai", "value": "融入背景"}
 {"id": "ek-004992", "field": "synonyms", "language": "ja", "by": "ai", "add": "麻の葉文様"}
@@ -69,7 +96,19 @@
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "add": "スティームパンク"}
 {"id": "ek-005147", "field": "synonyms", "language": "ja", "by": "ai", "remove": "ス テ ィ ー ム パ ン ク"}
 {"id": "ek-005147", "field": "synonyms", "language": "zh", "by": "ai", "add": "蒸汽朋克"}
+{"id": "ek-005246", "field": "tag_aliases", "language": null, "by": "ai", "add": "short_side_ponytail"}
+{"id": "ek-005249", "field": "tag_aliases", "language": null, "by": "ai", "add": "drying_own_hair"}
+{"id": "ek-005250", "field": "tag_aliases", "language": null, "by": "ai", "add": "multiple_hairclips"}
+{"id": "ek-005301", "field": "tag_aliases", "language": null, "by": "ai", "add": "braided_sidelocks"}
+{"id": "ek-005301", "field": "tag_aliases", "language": null, "by": "ai", "add": "single_braided_sidelock"}
+{"id": "ek-005328", "field": "tag_aliases", "language": null, "by": "ai", "add": "single_drill"}
+{"id": "ek-005557", "field": "tag_aliases", "language": null, "by": "ai", "add": "ribbon_in_braid"}
+{"id": "ek-005572", "field": "tag_aliases", "language": null, "by": "ai", "add": "cutting_own_hair"}
+{"id": "ek-005944", "field": "tag_aliases", "language": null, "by": "ai", "add": "ahoge_removed"}
+{"id": "ek-005977", "field": "tag_aliases", "language": null, "by": "ai", "add": "bunching_own_hair"}
+{"id": "ek-006110", "field": "tag_aliases", "language": null, "by": "ai", "add": "uneven_bangs"}
 {"id": "ek-006117", "field": "synonyms", "language": "ja", "by": "ai", "add": "ネガティブスペース"}
+{"id": "ek-006290", "field": "tag_aliases", "language": null, "by": "ai", "add": "braiding_own_hair"}
 {"id": "ek-006411", "field": "names", "language": "zh", "by": "ai", "value": "日本畫"}
 {"id": "ek-006411", "field": "names", "language": "en", "by": "ai", "value": "nihonga"}
 {"id": "ek-006448", "field": "names", "language": "ja", "by": "ai", "value": "書道"}
@@ -206,6 +245,7 @@
 {"id": "ek-006667", "field": "names", "language": "ja", "by": "ai", "value": "ペニス"}
 {"id": "ek-006682", "field": "names", "language": "ja", "by": "ai", "value": "海苔修正"}
 {"id": "ek-006892", "field": "names", "language": "zh", "by": "ai", "value": "X光透視"}
+{"id": "ek-006906", "field": "tag_aliases", "language": null, "by": "ai", "add": "convenient_hair"}
 {"id": "ek-007518", "field": "names", "language": "en", "by": "ai", "value": "Makoto Shinkai"}
 {"id": "ek-007518", "field": "names", "language": "ja", "by": "ai", "value": "新海誠"}
 {"id": "ek-007518", "field": "names", "language": "zh", "by": "ai", "value": "新海誠"}
@@ -847,3 +887,26 @@
 {"id": "ek-009593", "field": "names", "language": "zh", "by": "ai", "value": "鄭曼陀"}
 {"id": "ek-009593", "field": "names", "language": "ja", "by": "ai", "value": "鄭曼陀"}
 {"id": "ek-009593", "field": "names", "language": "en", "by": "ai", "value": "Zheng Mantuo"}
+{"id": "ek-011237", "field": "tag_aliases", "language": null, "by": "ai", "add": "wavy_ends"}
+{"id": "ek-011237", "field": "tag_aliases", "language": null, "by": "ai", "add": "curly_ends"}
+{"id": "ek-011329", "field": "tag_aliases", "language": null, "by": "ai", "add": "very_curly_hair"}
+{"id": "ek-011354", "field": "tag_aliases", "language": null, "by": "ai", "add": "too_many_drills"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "bun_with_braided_base"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "ponytail_with_braided_base"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "side_ponytail_with_braided_base"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "two_side_up_with_braided_base"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "twintails_with_braided_base"}
+{"id": "ek-011519", "field": "tag_aliases", "language": null, "by": "ai", "add": "horn_with_braided_base"}
+{"id": "ek-011521", "field": "tag_aliases", "language": null, "by": "ai", "add": "detached_antenna_hair"}
+{"id": "ek-011521", "field": "tag_aliases", "language": null, "by": "ai", "add": "detached_hair_bun"}
+{"id": "ek-011525", "field": "tag_aliases", "language": null, "by": "ai", "add": "translucent_hair"}
+{"id": "ek-011533", "field": "tag_aliases", "language": null, "by": "ai", "add": "bald_spot"}
+{"id": "ek-011543", "field": "tag_aliases", "language": null, "by": "ai", "add": "flower_braid"}
+{"id": "ek-011558", "field": "tag_aliases", "language": null, "by": "ai", "add": "hair_around_neck"}
+{"id": "ek-011562", "field": "tag_aliases", "language": null, "by": "ai", "add": "polka_dot_hair"}
+{"id": "ek-011573", "field": "tag_aliases", "language": null, "by": "ai", "add": "metal_hair"}
+{"id": "ek-011587", "field": "tag_aliases", "language": null, "by": "ai", "add": "ponytail_with_hair_base"}
+{"id": "ek-011587", "field": "tag_aliases", "language": null, "by": "ai", "add": "side_ponytail_with_hair_base"}
+{"id": "ek-011587", "field": "tag_aliases", "language": null, "by": "ai", "add": "two_side_up_with_hair_base"}
+{"id": "ek-011587", "field": "tag_aliases", "language": null, "by": "ai", "add": "bun_with_hair_base"}
+{"id": "ek-011610", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_hair"}
