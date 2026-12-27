@@ -1,0 +1,162 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-character-core-and-large-shape",
+  "content_digest": "48d06a0003a91ec3ffa4a7800c719b566a094d83",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "f3ce1f675893165e06ba05f9b99da21249c81fb4",
+        "ran_at": "2026-12-27T13:21:25.327294+00:00",
+        "content_digest": "48d06a0003a91ec3ffa4a7800c719b566a094d83"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Six prose defects in the skill text and no code defect. Prose defects are reported, not tested, so no case was kept."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "core-shape-skill",
+      "vendor": "anthropic",
+      "lens": "skill",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "e58c3bea99481c4d2f684e6b73d607cb721a3d44",
+      "review_target_sha": "f3ce1f675893165e06ba05f9b99da21249c81fb4",
+      "dimension_scores": {
+        "omission": "PASS — core, directions, details, checks, saving, switching and earlier files each have an executable step; one nit on saved plain characters",
+        "ambiguity": "PASS — 'plain', 'large shape', the three checks and the two-round limit each have one workable reading, and unclear 「普通」 has a stated default",
+        "inconsistency": "PASS — SKILL.md, concept.md, fields.md, costume.md and the template agree; changed polarity sentences were compared with the base and no obligation was reversed or lost without a replacement",
+        "incorrect-fact": "PASS_WITH_NOTES — the two added web citations were opened and support their claims; the added book pages (p.42, 52, 54-55, 106, 138) were checked only against the committed source-check note, not the book",
+        "missing-population": "PASS — the added text states no measured figure; the count of three directions and the check steps are marked as own suggestions",
+        "user-judgment-leak": "PASS — users are asked only who the character is, which direction they want, and whether to change or save",
+        "deletion-first": "PASS — the new steps replace the old look-first step and distinctness test and answer the observed bland-character trial; one nit on repeated rules"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/character-design/SKILL.md:243-245",
+          "text": "suggestion (non-blocking): A saved plain character and an earlier file both simply lack 人物核心, so a later session cannot tell them apart. It may then warn that a change breaks a recognition check that a plain character never had.",
+          "fix": "After 'if the change itself breaks one, say so', add: 'For a file without 人物核心, say this only if the user asks about recognition.'"
+        },
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "plugin/skills/character-design/references/fields.md:39",
+          "text": "suggestion (non-blocking): The rule about not adding the new parts to an earlier file unasked stands in SKILL.md lines 236-237, and again in the 人物核心 introduction and the 整套輪廓 row of fields.md. Three copies can drift apart.",
+          "fix": "Delete 'If an earlier file has no such section, do not add it unasked.' from the 人物核心 introduction and 'An older outfit without it stays so unless the user asks' from the 整套輪廓 row; keep the rule in SKILL.md."
+        }
+      ]
+    },
+    {
+      "reviewer": "core-shape-code",
+      "vendor": "anthropic",
+      "lens": "code",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS",
+      "reviewed_sha": "e58c3bea99481c4d2f684e6b73d607cb721a3d44",
+      "review_target_sha": "f3ce1f675893165e06ba05f9b99da21249c81fb4",
+      "dimension_scores": {
+        "security": "PASS — only Markdown and file-reading tests change; no new input, secret or command surface",
+        "architecture": "PASS — SKILL.md holds the flow, concept.md the methods, fields.md the definitions and the template the form; the direction of reference is unchanged",
+        "correctness": "PASS — REQ-1 to REQ-14 each have an instruction in the skill, and template, definitions and flow agree on 人物核心, 缺點, 剪影, 整套輪廓 and 特徵 1; a small feature that the user puts first may stand as 特徵 1, which follows REQ-9 and is told to the user",
+        "naming": "PASS",
+        "tests": "PASS — I ran the two focused files at the target: 55 passed, none skipped; with the base skill files restored, exactly the four new or widened cases fail (人物核心, 背景, 服裝, and the want standing only in the core)",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS — both waves use the same names; every REQ is covered by a plan task; the old row 想要的東西或缺點 is handled for earlier files",
+        "external-surface-grounding": "N/A — no new call to an external API, package, tool or flag; lookups still go through visual-lexicon, whose find, show and check commands exist as the skill describes them",
+        "principles-conformance": "PASS — added methods carry a page, a URL or [own suggestion], and the skill says that its checks judge text and promise nothing about a picture; I compared the citations with the committed research notes and tester D's quotations, not with the book or the live pages",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS — known limits are disclosed in the acceptance report, including the artist's sheet without 整套輪廓",
+        "deletion-first": "PASS — the three checks replace the single distinctness check, the want moves instead of being duplicated, and no code, flag or helper is added; no behaviour outside the intent was found"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "docs/loom/2026-12-27-character-core-and-large-shape/acceptance-test-report.md:21-22",
+          "text": "nitpick (non-blocking): Rows 9 and 10 are marked re-tested as a whole and describe the small mole and the 「要很普通」 character as results, but tester E states that neither case was tried again; both rest on tester B's first run at 2259225. The verdict `works` is still supported, only the scope of the re-test is overstated.",
+          "fix": "In the 重測 cell of row 9 write that only the fixed ordinary face was re-tested and the mole is carried over from the first run; in row 10 write that only the passer-by was re-tested and 「要很普通」 is carried over."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "nit",
+      "dimension": "omission",
+      "anchor": "plugin/skills/character-design/templates/artist-sheet.md:1",
+      "text": "The artist's sheet template has no row for the outfit's overall outline (整套輪廓), so that part of the character file is not carried into the sheet. The sheet is outside the confirmed scope of this change.",
+      "fix": "Add a 整套輪廓 row for each outfit in a later change."
+    }
+  ],
+  "selection": null,
+  "intent_confirmed_sha": "eef3897460e516d00d1350b96f2b32494bd7882e",
+  "tested_commit": "f3ce1f6",
+  "reviewed_commit": "26480b50d951bff327016f9590e65e8f90e57784",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "works"
+    },
+    {
+      "acceptance": 13,
+      "status": "works"
+    },
+    {
+      "acceptance": 14,
+      "status": "works"
+    }
+  ]
+}
