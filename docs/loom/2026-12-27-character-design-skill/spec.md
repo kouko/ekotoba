@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — spec
-intent: 2026-12-27-character-design-skill@b508995
-confirmed-behavior: 2026-12-27 @e429098
+intent: 2026-12-27-character-design-skill@d03928d
+confirmed-behavior: 2026-12-27 @ad3e982
 pre-build-review: not-required — private repository, one added skill made of instructions and templates, no dataset change and no change to an existing command
 
 ## Requirements
@@ -49,9 +49,13 @@ REQ-21 — No image tool
 REQ-22 — Short background
   The character file shall be able to hold a background of at most four fields, one or two sentences each: present life, one past event with the character's reaction, what these leave on the look, and optionally a want or a flaw; in the quick way the skill shall fill it in and mark it AI 補的, WHEN the user starts from the look the skill shall derive it from the look, WHEN the user does not want one the skill shall leave the whole section out, and the skill shall keep the background story out of every description meant for making a picture → Acceptance #22
 REQ-23 — Colours of each outfit
-  The character file shall hold, for each outfit, a colour pattern and the approximate share of each colour with the garments that carry it, counting near colours as one group; the skill shall let the user's own shares win, and shall keep the character's representative colour visible in every outfit → Acceptance #23
+  The character file shall hold, for each outfit, a colour pattern and the approximate share of each colour with the garments that carry it, counting near colours as one group; the skill shall let the user's own shares win, and, WHERE a colour or a combination of colours is an identifying feature of the character, shall keep it visible in every outfit → Acceptance #23
 REQ-24 — A feature is written in full once
   The character file shall hold the full content of a feature in one section only, and wherever else the feature is named, the skill shall write a short name that is clear by itself and the section to look in → Acceptance #24
+REQ-25 — Colour for name, interface and goods
+  WHEN the user mentions a game, a group or goods, or asks for it, the skill shall discuss an optional character colour (角色標示色, キャラクターカラー) of one colour or a combination; the skill shall never fill it in without the user's agreement, shall keep it out of every description meant for making a picture, and shall not treat a difference from the colours on the body as a contradiction → Acceptance #25
+REQ-26 — Every field is defined
+  The skill shall hold, for every field of the character file, a definition of what it holds, what does not belong in it and how it is written, and shall have the AI read the definitions before it fills in the file → Acceptance #26
 
 ## Design decision
 - One Markdown file per character, `characters/<name>.md` in the folder the user works in, unless the user names another place. It is not saved inside the plugin, because an update replaces that folder (agent-decided).
@@ -70,7 +74,11 @@ REQ-24 — A feature is written in full once
 - A short background section, all of it optional (user-decided 2026-12-27). Present life means concrete habits, money, home and people, not the job and age again; the past is one event, because no case read gave a designer a full life history except private notes. What it leaves on the look links the story to rows elsewhere in the file. A want or flaw is optional, since no source tied it to clothes. The section stands after 基本資料, and its rows need no lookup (agent-decided). Sources differ on the order, so neither background nor look must come first.
 - Material of a garment is one column, 材質, which names the cloth, its thickness, softness and sheen; fit is its own column, 版型. Four narrow columns were mostly empty or repeated (user-decided 2026-12-27).
 - The word and tag stay in the row of the description; a separate tag table was rejected, since it splits what belongs together (user-decided 2026-12-27).
-- 配色 holds the colours that stay in every outfit, 代表色 and 常用色, without shares. "Main colour" means the largest area in some sources and the most typical colour in others, so the two are separate fields. Each outfit has its own small colour table with pattern and shares (user-decided 2026-12-27). Its rows only repeat colours of garments and hair, so they have no lookup (agent-decided).
+- There is no field 代表色. The full colours already stand under hair, eyes and clothes, so that field held only one decision, which colour must survive a change of clothes, and 辨識特徵 already carries that rule. The one source found for a signature colour treats it as part of the palette. A character known by hair shape, an accessory or build needs no such colour (user-decided 2026-12-27).
+- 角色標示色 is a separate, optional row under 配色, named character color and キャラクターカラー. "Assigned color" was dropped because no use of it was found, "image color" because it means both kinds of colour and can be read as the colour of a picture. The row says that it is for name, interface and goods and need not be on the body. 成員色, 應援色 and メンバーカラー mean this row; for 代表色, 形象色 or イメージカラー with no clear meaning the skill asks (user-decided 2026-12-27).
+- An identifying colour that an outfit hides on purpose is named there with the reason (user-decided 2026-12-27).
+- The definitions of the fields stand in one file of their own, `references/fields.md`, and the template keeps only the form; a definition in two places would drift apart (user-decided that definitions exist, agent-decided where). They define the format, so they need no outside source; methods and their sources stay in the seven method files.
+- 配色 holds 常用色, the colours usually worn, without shares. Each outfit has its own small colour table with pattern and shares (user-decided 2026-12-27). Its rows only repeat colours of garments and hair, so they have no lookup (agent-decided).
 - Five colour patterns are in the colour method as starting points, each with its evidence; the AI picks one by the impression and gives the reason, and may adjust it (user-decided 2026-12-27). Shares are a craft rule of thumb: neither 70:25:5 nor 60:30:10 could be traced to a study or an author.
 - Near colours that read as one when the figure is small are one group with one share, and may be divided inside it. No source for this was found, so it is marked as own suggestion (user-decided 2026-12-27).
 - A short name in a second place carries no tag; the tag stands where the content is. A description for a picture is written from the full sections (user-decided 2026-12-27).
@@ -114,6 +122,8 @@ Everything happens in the conversation. The AI says briefly what it is doing whi
 | Only trying a change | 「試試看紅頭髮，先不要改檔案」 | The changed settings in the conversation; the file stays as it was until the user agrees |
 | Same name, other character | a new character whose file name is taken | The AI says so and asks whether to change the existing one or use another name; the existing file is not overwritten |
 | Own colour shares | 「黑色七成，紅色三成」 | The outfit with exactly these shares, marked 你決定的, also where no pattern fits |
+| Character colour | 「她是遊戲角色，對話框要用什麼顏色？」, or 「成員色」 | One or a few proposals with the reason; the chosen one stands under 配色 as 角色標示色, marked by who decided it. Without such a request the row does not appear |
+| Unclear colour word | 「代表色用藍色」 | One question: a colour on the character's body, or one for name, interface and goods |
 | New outfit | 「幫她加一套冬天的衣服」 | The new outfit in the conversation, with an invitation to change it and the question whether to add it to the file; nothing is written yet. After 「好」, it stands in the file under its own name; the earlier outfits stay |
 | One-picture content or style | 「她站在雨中，水彩風」 | The AI says that the rain is for planning that picture and the style for writing the prompt, and that neither is in the file |
 | Lookup not available | any | The character is finished; all tags are marked 未確認 and the AI says why |
