@@ -1,5 +1,6 @@
 # Admit general tags by their highest count across the tag lists — spec
-intent: 2026-12-27-count-tags-across-lists@c85339f
+intent: 2026-12-27-count-tags-across-lists@5402e52
+confirmed-behavior: 2026-12-27 @d1f9ad7
 pre-build-review: not-required — additive, reversible dataset content and one selection rule; no privacy, public contract or irreversible data
 
 "The four lists" are the pinned tag lists that hold counts: a1111-sd-webui-tagcomplete,
@@ -28,7 +29,8 @@ REQ-8 — The README states the rule
 - Existing entries keep the count they show. Only tags that this change admits, or adds to an entry that had no anime tag, take the highest count. agent-decided: the confirmed Acceptance #4 requires it.
 - An existing entry that already has an anime tag takes a same-meaning tag as a tag alias. agent-decided: an entry holds one anime tag; most such cases are renamed tags, whose old name the entry has.
 - Equal highest counts take the first list in the order named above. agent-decided: gives a stable result.
-- Meaning, category and duplicates are judged one tag at a time under `inputs/judging-guide.md`. agent-decided: counts and names cannot tell vocabulary from the rest.
+- No rule for keeping tags in or out is added: `inputs/judging-guide.md` step 2 to 4 and `inputs/exclusion-rules.json` apply unchanged. user-decided: 「這次只改出現次數的計算方式 不要額外追加其他的過濾邏輯」.
+- A tag joins an existing entry only when a list itself names the two tags as the same one, through its alias column. Tags that merely look alike get their own entries, as today. agent-decided: judging likeness would be a new rule.
 - Names, synonyms and descriptions come from the pinned lists; an empty name stays empty. No page is fetched. Pinned by the intent's Constraints.
 - When a list was removed from the register, the highest count is that of the lists that are left. agent-decided: follows how removed sources work today.
 
