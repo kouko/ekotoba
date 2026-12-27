@@ -75,7 +75,7 @@ Write the exact part of the body or garment, a garment under its outfit. `[own s
 
 **The accent check**, for an outfit with 重點色. Imagine the whole figure from the front, small, in the usual stance. The check is met only if the rows show both; if you are in doubt, it is not met, so revise. `[own suggestion]`
 
-- **It is seen.** The row of what carries it gives its width and length against a part of the body, and at that size it still shows from the front, not covered by hair, an arm, a garment or an object. For hair, 髮型 gives the size.
+- **It is seen.** The row of what carries it gives its width and length against a part of the body, and at that size it still shows from the front, not covered by hair, an arm, a garment or an object. For hair, 髮型 gives the size. If a fixed accessory in an earlier file has no size, judge by what its row says and remark on it in the reply; add no other accent for the sake of the check. `[own suggestion]`
 - **The face leads.** If the accent is the most vivid colour or lies next to the face, name what still makes the face lead: stronger contrast at the face, or an accent that is farther away, smaller or duller. If you can name nothing, the check is not met. Hair in the accent colour frames the face and passes, unless it covers the face or a garment beside it is equally vivid; if it is both large and vivid, also name what keeps the face leading.
 
 A special colour that the character hides is not an unmet check. `[own suggestion]`

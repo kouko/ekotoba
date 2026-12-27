@@ -268,8 +268,9 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
   Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
   garments. If the user names no density, keep the present one, or go one step up if they find the outfit
-  too plain, one down if too ornate; without 設計重點, judge it from the garments. Make both outfit
-  checks. Update 整套輪廓 and 設計重點 only if they exist; without 設計重點, name density and standout
+  too plain, one down if too ornate; without 設計重點, judge it from the garments. At the last step it
+  stays: make the standout part clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
+  outfit checks. Update 整套輪廓 and 設計重點 only if they exist; without 設計重點, name density and standout
   part in the reply. For a plain character follow "Start from identity" in `references/costume.md`
   instead. Show and write a redesign like another outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only

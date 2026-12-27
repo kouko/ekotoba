@@ -10,7 +10,7 @@ Take the job, era, place and habits already known, and give each important one a
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
 
-A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section; a redesign takes away pattern or items and keeps the outline. If the user asks for richer clothes, that outfit is designed like any other. `[own suggestion]`
+A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section; a redesign takes away pattern or items and keeps the outline of body and garments. An item carried or worn over them may go; if that changes 整套輪廓, say so in the reply. If the user asks for richer clothes, that outfit is designed like any other. `[own suggestion]`
 
 ## From base garment to design
 
