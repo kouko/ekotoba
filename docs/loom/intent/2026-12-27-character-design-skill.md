@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 使用者會跟新的 skill 對話並取得角色設定檔，其他 skill 也會讀這個檔案，目前的文件沒有定義對話和檔案內容
 evidence: [/Users/kouko/Downloads/skills 3/character-design, /Users/kouko/Downloads/character-design-v8-修改清單.md]
 status: confirmed 2026-12-27
-intent_confirmed_sha: 57671e51753af41bd1872ddec6483fc28904818f
+intent_confirmed_sha: b3ef46d5c90d1fd4d2c16da00fc3a28605e4ebbe
 publication: automatic — authorized 2026-12-27 by kouko
 
 ## Problem
@@ -100,7 +100,7 @@ flowchart TD
 23. 每套服裝都記錄配色組合和各顏色的大約比例，相近色算同一組；使用者指定的比例優先，用來辨識角色的顏色在每套服裝都看得到。
 24. 同一個特徵的完整內容只寫在一個地方，其他地方只寫看得懂的短名稱和位置，內容不互相矛盾。
 25. 可以記錄角色標示色，它不會寫進給產圖用的描述，AI 也不會自己補上。
-26. 角色設定檔的每個欄位在 skill 裡都有詳細定義，寫明這一欄放什麼、不放什麼和怎麼寫。
+26. 角色設定檔的每個欄位在 skill 裡都有詳細定義，寫明這一欄的用途、放什麼、不放什麼和怎麼寫。
 
 ## Constraints
 - user-decided — `character-design` 加入 plugin，並且先做。
@@ -111,7 +111,7 @@ flowchart TD
 - user-decided — 服裝的軟硬、厚薄和光澤合併成一欄「材質」，寬鬆程度獨立成「版型」；詞彙庫的標籤留在描述的同一列（2026-12-27）。
 - user-decided — 五種配色組合寫進 skill 當作起點，不是規定；相近色算同一組，這是自訂的規則（2026-12-27）。
 - user-decided — 不另設「代表色」欄位，辨識用的顏色寫在辨識特徵；另設選填的角色標示色，英文 character color，日文 キャラクターカラー（2026-12-27）。
-- user-decided — 所有欄位都先在 skill 內寫好詳細定義（2026-12-27）。
+- user-decided — 所有欄位都先在 skill 內寫好詳細定義，包含這項資訊的用途（2026-12-27）。
 - 單張圖的故事、氣氛、構圖和打光由 `concept-design` 負責；提示詞由 `image-prompt` 負責。
 - 書籍只用自己的話整理方法，不收錄原文和圖片。
 - 不把未成年角色性化。
