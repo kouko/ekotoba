@@ -13,7 +13,7 @@ REQ-2 — The missing common words are found
 REQ-3 — The highest count and its list are shown
   WHEN the user shows an entry that got its anime tag from this change, the lookup shall show the highest count of the four lists and the name of the list it comes from → Acceptance #3
 REQ-4 — Existing entries stay as they are
-  The dataset shall keep every existing entry with the same id, names, descriptions and usage count, and an existing entry that takes in a tag shall gain only the facts of that tag → Acceptance #4
+  The dataset shall keep every existing entry with the same id, names, descriptions and usage count, and an existing entry that takes in a tag shall gain only the facts of that tag: its names join as synonyms, or fill a language that had no name → Acceptance #4
 REQ-5 — Rare general tags stay out
   IF all four lists count a general tag below 1,000 THEN this change shall not add it → Acceptance #5
 REQ-6 — Chosen topics and medium tags ignore counts
@@ -52,7 +52,7 @@ The command answers at once, so there is no progress output.
 |---|---|---|
 | new word, by tag or name | `ekotoba search duo` | the entry is listed with its Chinese and Japanese names, tag and usage count; exit 0 |
 | new word in full | `ekotoba show duo` | the usual fields; the usage count is 1375818 with the list it comes from; values are marked 未確認, like other general tags outside the most used; exit 0 |
-| new tag with the meaning of an existing entry | `ekotoba search "newsboy cap"` | the existing entry; `show` lists the new tag under 標籤別名 and the entry's count stays as it was; exit 0 |
+| new tag with the meaning of an existing entry | `ekotoba search "newsboy cap"` | the existing entry; `show` lists the new tag under 標籤別名, its Chinese name fills the empty 中文名稱, and the entry's count stays 19856; exit 0 |
 | a language without a name in the lists | `ekotoba show <tag>` | （無資料） for that name; exit 0 |
 | existing word | `ekotoba show long_hair` | the same as before; exit 0 |
 | rejected, undecided or rare tag | `ekotoba show masterpiece` | 「找不到這筆詞彙」; exit 1; `ekotoba search` with another word or a description is the way on |
