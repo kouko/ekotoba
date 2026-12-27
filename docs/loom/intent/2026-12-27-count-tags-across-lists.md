@@ -2,8 +2,8 @@
 originator: kouko
 kind: product
 needs-design: yes — 查詢結果會多出新的詞條，新詞條的使用次數可能來自不同清單；repo 沒有 DESIGN.md 或 ui-flows 文件定義這部分
-status: open
-intent_confirmed_sha: 7ae3cdc159877259cc97c1b6b9eb7a22e38d5c7e
+status: confirmed 2026-12-27
+intent_confirmed_sha: cc349ec51cadebd2eea5bd5abfdc4ce91043f789
 publication: automatic — authorized 2026-12-27 by kouko
 
 ## Problem
