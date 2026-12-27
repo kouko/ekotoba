@@ -1,6 +1,6 @@
 # Lean and fast tests on the shipped dataset — acceptance test evidence
 
-Tried on 2026-12-28, in clean copies of the project at 86734c5; line 5 again at a421d2d, lines 1 to 3 again at a0b6f29.
+Tried on 2026-12-28, in clean copies of the project at 86734c5; line 5 again at a421d2d, lines 1 to 3 again at a0b6f29, lines 2, 3, 5 and 6 again at 348638e.
 Two independent testers: one for lines 1, 4, 5, 6 and 7, one for lines 2 and 3.
 
 ## 1. 完整測試在這台電腦上兩分鐘內跑完，而且全部通過。
@@ -186,28 +186,17 @@ Findings: none.
 
 Tried on: a0b6f29 (full: a0b6f298811a07d7f0876168b3458cf564bb5dcc), clone `acc-lean-b`, clean, fetched from the worktree. The verdicts, sentences and open questions here replace the earlier ones.
 
-| Line | Verdict | Re-run | Sentence for the user, or reason |
+| Line | Verdict | Re-run | What came back, or reason |
 |---|---|---|---|
-| 1 | works | re-tested | 完整測試在這台電腦上花了 73 秒，863 項全部通過。 |
-| 2 | works | re-tested, small sample | 這次抽樣重試約 5,400 次遺失、改動與新增，測試每次都指出是哪一筆；資料沒有變動時則通過。 |
-| 3 | works | re-tested in full | 4,532 個已記錄的錯誤名稱與文字逐一放回原本的詞條，測試全部抓到（最多 7 個原本就在詞條裡，已列為例外）；現在錯誤名稱改以標籤別名出現時也抓得到。 |
+| 1 | works | re-tested | The full suite took 73 seconds on this computer; all 863 tests passed. |
+| 2 | works | re-tested, small sample | About 5,400 sampled losses, changes and additions were each named; the unchanged data passed. |
+| 3 | works | re-tested in full | All 4,532 recorded wrong names and texts were caught when put back (at most 7 already stood there as listed exceptions), now also as tag aliases. |
 | 4 | works | carried over from part A | The fix touches no fixture; `tests/fixtures/snapshot.json` is still the only old-data file (listed again). |
 | 5 | works | carried over from part A's re-run at a421d2d | No test was removed or added, still 82 cases in the file. The table of removed tests is unchanged. The one changed row, on the wrong-name check, was tried and is true (below). |
 | 6 | works | carried over from part A | The docstring at the head of the test file and the comments on kept tests are not in the fix diff. |
 | 7 | works | carried over from part A | `git diff 658b8c0 a0b6f29 -- plugin inputs pipeline` is empty. |
 
-**待你決定的問題**
-
-- 沒有。
-
-**你應該知道的限制（不需要決定）**
-
-- **另一種語言或搜尋用字：** 錯誤名稱若在這兩處出現，專門檢查錯誤名稱的測試刻意不判定，因為有 674 個記錄為日文錯誤的名稱，目前就是同一詞條的中文名稱。比對舊資料的測試仍會失敗，但刻意更新舊資料時，要靠人看差異才會發現。
-- **寫法稍有不同或成為標籤本身：** 錯誤名稱多了一個空格，或直接成為動漫標籤時，也只有比對舊資料的測試會失敗。紀錄沒有寫到這一點。
-- **同義詞的順序：** 只換順序、內容不變時，測試不會失敗；驗收條件沒有要求順序。
-- **錯誤訊息的顯示方式：** 很多筆同時出錯時，預設只顯示筆數和開頭幾筆，要開啟詳細輸出才會列出全部；錯誤名稱只顯示成代碼，這是為了不顯示不適當的文字。
-
-**Evidence (English)**
+Open questions: none. The known limits are in the acceptance test report (translated and moved there when the two results were put together).
 
 **Line 1.** `uv run --offline pytest`, once, with `.cache` in the clone, no other pytest running: `863 passed in 73.07s`, 1:13.42 wall time, no skips. Load average (1 min) 13.3 before, 23.5 after, so the computer was not idle.
 
@@ -239,3 +228,29 @@ Tried on: a0b6f29 (full: a0b6f298811a07d7f0876168b3458cf564bb5dcc), clone `acc-l
 
 - The command guard blocked one redirect to a path held in a shell variable. It was not retried; the script was written with the file tool instead.
 - The first run of `re3.py` was stopped because it re-read the selection file on each call. The figures come from the second run, which kept that lookup in memory.
+
+## Re-run on 2026-12-28, at 348638e
+
+Tried on: 348638e (full: 348638ea225fbd6c6bd0e4d65643910884e74602), clone `acc-lean-b`, clean, fetched from the worktree.
+
+| Line | Verdict | Re-run | Reason |
+|---|---|---|---|
+| 1 | works | carried over from a0b6f29 | The code diff holds only text, a renamed helper that gives the same hash, and an imported constant, so no added work. The full suite was not run here; it passed at this commit in the recorded package run, which was not timed. |
+| 2 | works | re-tested, small sample | 2,090 field trials, 1,999 entries lost, 1,272 ids changed, 2 ids swapped, 2 entries added: all named, none wrongly. Unchanged dataset: `[]`. |
+| 3 | works | re-tested in full | Each of the 4,492 names planted singly as main name, synonym and tag alias, and 40 descriptions and aliases in their own field: 0 missed (at most 7 already listed exceptions). The test itself failed for 12 of 12 single alias plants. |
+| 4 | works | carried over from part A | No fixture is in the diff; making the snapshot again left it unchanged. |
+| 5 | works | changed rows re-tested, rest carried over | The three changed places in the record are true, see below. No test was removed or added; the table of removed tests is unchanged. |
+| 6 | works | re-tested by reading | The docstring still says "Entries are added without tests for single words", and now also where to record a wrong name found later. The two safety tests now have a "Stays:" comment. |
+| 7 | works | carried over from part A | `git diff 658b8c0 348638e -- plugin inputs pipeline` is empty. |
+
+**The docstring's command**, copied as written, with `PYTHONDONTWRITEBYTECODE` unset: exit 0, `git status` empty (snapshot unchanged), no `__pycache__` under `plugin`. Then `uv run pytest tests/test_plugin.py tests/test_real_dataset.py -n 8`: `108 passed in 16.43s`, again no `__pycache__`.
+
+**Docstring on the diff of the snapshot.** One entry added in memory changed two lines: the new one and the former last one, as it says.
+
+**Changed places in `removed-tests.md`.**
+- Wrong names, limits: 和室 planted in ek-010143 as the anime tag, a search form, an English synonym, or a zh synonym with an extra space is not named by the wrong-name check, and the snapshot names ek-010143 each time. The count of 674 was reproduced.
+- Safety tests, the first: in the copy `acc-lean-b-case-Q` the text was removed from its entry (it is not printed here). The snapshot comparison named the entry. After the snapshot was made again, the snapshot, wrong-name, search and other safety tests passed and only `test_a_dropped_minor_text_is_present_in_its_entry` failed. The rebuild test was not in that selection.
+- Safety tests, the second: `test_records_and_creators_hold_nothing_that_sexualises_minors` passes on the shipped data, so it finds nothing there; that only the kept test shows it would find such wording is by reading.
+- "All 460 cases" became "all cases": only a number was dropped; that earlier run was not repeated.
+
+Findings: none. The nit of the previous re-run is closed.
