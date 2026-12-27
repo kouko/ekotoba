@@ -48,3 +48,4 @@ Method files rest on `docs/loom/research/2026-12-28-concept-design-practice.md` 
 2. Blandness is judged from text. No picture is made in this change, and the reply to the user says so.
 3. Method text comes from books that forbid copying; reviewers check that it is in own words.
 4. Ordinary objects often have no entry yet; such rows are 找不到 and described in words until the later vocabulary round.
+5. REQ-10 meets REQ-2 when the user states another outfit, hair or colour for one picture: the user's words win there, the character file stays unchanged (agent-decided, adversary finding).
