@@ -9,19 +9,13 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## Hair, eye and skin colour
 
-Write all three. Give each a hue and how light, dark or muted it is, because a hue alone leaves too much open. `[own suggestion]`
-
-| Item | Too open | Clear enough |
-|---|---|---|
-| Hair | brown | light brown, muted towards grey |
-| Eyes | green | dark green, slightly muted |
-| Skin | tanned | medium brown, warm, not muted |
+Write all three. Give each a hue and how light, dark or muted it is, because a hue alone, such as "brown", leaves too much open. The reason for it comes from this person. `[own suggestion]`
 
 If one item has two colours, such as hair with lighter ends, write both and where each one is. Use the same form for garment colours. `[own suggestion]`
 
 ## Impressions of hues
 
-Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue can point in opposite directions. This table says nothing about how much area a hue should cover.
+Common impressions (双木樹 p.48). They are tendencies, not rules; the reason comes from the person. One hue can point in opposite directions. This table says nothing about how much area a hue should cover.
 
 | Hue | Tends to suggest |
 |---|---|
@@ -34,7 +28,7 @@ Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue
 | White | purity, innocence, sacredness, transparency |
 | Black | authority, darkness, coolness, villainy |
 
-In the character file, write the impression together with the colour and where it is seen: "calm: dark, muted blue clothes", not only "calm colours". `[own suggestion]`
+In the character file, write the impression together with the colour and where it is seen, not only "calm colours". What only one outfit shows stands under that outfit. `[own suggestion]`
 
 ## Shares of the area
 
@@ -49,13 +43,13 @@ Any hue can take any role. The shares are starting points to judge by eye, not v
 
 - Plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
 - Leave an everyday skin colour out of the count, and include an unusual one, such as blue skin. `[own suggestion]`
-- Name what carries each role. Under 配色 that is something true in every outfit: "main: dark blue, the clothes". The garments and their shares go under the outfit: "dark blue, coat and trousers, about 70%". `[own suggestion]`
+- Name what carries each role. Under 配色 that is something true in every outfit: "{role}: {colour}, the clothes". The garments and their shares go under the outfit: "{colour}, {garments}, {share}". `[own suggestion]`
 
 ## Place of the accent
 
 Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations). Use the accent colour for this. `[own suggestion]` It can be near the face, but it does not have to be: it can also be on another part or spread over the body (seen in the drawings, 双木樹 p.36–39).
 
-First decide what people should notice, then write the exact place, under the outfit if it is a garment: "accent: bright yellow, only the lining of the coat and the shoelaces". `[own suggestion]`
+First decide what people should notice, then write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
 
 ## Combinations of hues
 

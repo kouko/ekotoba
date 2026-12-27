@@ -1,6 +1,6 @@
 # Expression and pose
 
-How to turn a character's manner into a visible stance, gaze, expression and hand habit. The results fill the sections 平常的習慣 and 表情 of the character file. Every link between a pose or face and a trait is a tendency, not a rule.
+How to turn a character's manner into a visible stance, gaze, expression and hand habit. The results fill the sections 平常的習慣 and 表情 of the character file. Every link between a pose or face and a trait is a tendency, not a rule; the reason comes from the person.
 
 ## Lasting trait or one picture's state
 
@@ -15,16 +15,18 @@ Exception: a state from the second row goes in the character file when the chara
 
 ## Four usual habits
 
-Fill all four, each as something a viewer can see. The way of finding and wording them is an [own suggestion].
+Fill all four, each as something a viewer can see. Derive them from this person, as `concept.md` does for an impression: a trait alone gives everyone who has it the same habits. [own suggestion]
 
-| Field | How to find it | Too vague | Visible |
-|---|---|---|---|
-| 站姿 (stance) | How does the character stand while waiting with nothing to do? Note weight, back, shoulders, feet. | confident | weight on one leg, the hip on that side higher, back straight |
-| 視線 (gaze) | Where do the eyes go when someone talks to them? Note direction, eyelids, head angle. | shy | head slightly lowered, looks up briefly, then to the side |
-| 表情 (expression) | What does the face do when nothing happens? Note brows, eyelids, mouth. | cold | level brows, half-lowered eyelids, closed straight mouth |
-| 手的習慣動作 (hand habit) | What do the hands do when idle or nervous? Name the hand, what it touches and how. | nervous | right hand turns the ring on the left index finger |
+| Field | Ask about this person | Note |
+|---|---|---|
+| 站姿 (stance) | How have work, day or body taught them to stand while they wait? | weight, back, shoulders, feet |
+| 視線 (gaze) | What have they learned to watch, or to avoid, when someone talks to them? | direction, eyelids, head angle |
+| 表情 (expression) | What have their days or past left on the face when nothing happens? | brows, eyelids, mouth |
+| 手的習慣動作 (hand habit) | What do the hands still do, or miss, when idle or nervous? | which hand, what it touches, how |
 
-- Choose habits that fit the character's work, clothes and fixed accessories, so that they belong to this character. [own suggestion]
+Example of the form, for one person only: a bell ringer who has lost most of her hearing turns her left ear to the speaker, chin down, and watches the mouth. [own suggestion]
+
+- Choose habits that also fit the character's clothes and fixed accessories. [own suggestion]
 - Left and right are the character's own.
 - Write the pose in plain visible words. Do not use the letter codes A, B, C, D and N for poses: they sort movement for drawing, and their author says that only he uses them (ポーズの定理 p.9–10, 29).
 

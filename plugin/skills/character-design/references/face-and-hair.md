@@ -1,6 +1,6 @@
 # Face and hair
 
-Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule. The usual expression is in `expression-and-pose.md`.
+Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. The usual expression is in `expression-and-pose.md`.
 
 ## From personality to face and hair
 
@@ -81,7 +81,7 @@ Source: 双木樹 p.24–27. The book groups them by gender; any character can w
 | Female, short | Natural bob: pure, cute. Layered: light, energetic. Wolf bob: cool, androgynous. Bob longer at the front: sharp, stylish. Curly: warm, soft. Ends flipped out: natural, breezy |
 | Female, long | Straight: calm, mature. Loose waves: bright, romantic. Twin tails: youthful; their height changes the mood. Half-up: neat, dressy. Braided: warm, classic. 姫カット: distinctive, mysterious |
 
-Describe hair by length, texture, fringe, parting, how it is tied and one irregular detail, such as a strand that never stays in place. Colours are in `colour.md`. `[own suggestion]`
+Describe hair by length, texture, fringe, parting, how it is tied and one irregular detail that comes from this person's day or habits. Colours are in `colour.md`. `[own suggestion]`
 
 ## Make-up
 
@@ -107,4 +107,4 @@ Write "none" if the bare face matters to the character. Make-up that goes with o
 | Scar | Shape and length; hints at a past event | `[own suggestion]` |
 | Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species | 双木樹 p.33 |
 
-For each one, write the place, side and count, with left and right from the character's own view. For moles, scars and similar features, also write the present state, such as "old scar, healed for years, slightly paler than the skin". `[own suggestion]`
+For each one, write the place, side and count, with left and right from the character's own view. For moles, scars and similar features, also write the present state of this one: how old it is, its colour, edge and surface against the skin around it, and whether it moves with the skin or pulls. `[own suggestion]`

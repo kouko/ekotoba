@@ -8,13 +8,13 @@ Circles, squares and triangles tend to give the impressions below: https://www.2
 
 | Shape | Tends to feel | Features that carry it |
 |---|---|---|
-| Circle, curve | Friendly, soft, safe | Round cheeks, sloping shoulders, full sleeves, curled hair |
-| Square, box | Stable, sturdy, reliable | Broad straight shoulders, square jaw, boxy jacket, thick soles |
-| Triangle, point | Quick, sharp, dangerous | Pointed chin, narrow waist under wide shoulders, sharp collar, spiky hair ends |
+| Circle, curve | Friendly, soft, safe | Round cheeks, sloping shoulders, curled hair |
+| Square, box | Stable, sturdy, reliable | Broad straight shoulders, square jaw |
+| Triangle, point | Quick, sharp, dangerous | Pointed chin, narrow waist under wide shoulders, spiky hair ends |
 
 - Let one shape lead and use at most one other as an accent, for example a square frame with round glasses. `[own suggestion]`
 - A shape does not fix the role. A villain can be round and a healer angular; the contrast can make the character more interesting. `[own suggestion]`
-- Write the feature, not the shape alone: "square jaw and level shoulders", not "square design". `[own suggestion]`
+- Write the feature, not the shape alone: name the part and its form, not "square design". A garment that repeats the shape stands under its outfit. `[own suggestion]`
 
 ## Build by age
 
@@ -35,16 +35,16 @@ For a child or teenager, describe only height, shoulders, face and limbs, in neu
 
 Choose what matters for this character and leave the rest out. `[own suggestion]`
 
-| Item | Examples of visible wording |
+| Item | Visible wording |
 |---|---|
 | Height | A head taller than most adults; reaches others' shoulders |
 | Frame | Broad or narrow shoulders, thick or thin wrists |
 | Mass | Lean, soft around the middle, heavy, muscular |
 | Limbs | Long legs, short forearms, large hands |
-| Signs of life or work | Rough hands, one shoulder lower from carrying a bag |
+| Signs of life or work | The part that this person's work or habit has changed, and how |
 
 - Compare with other people or objects when the user has no number.
-- An impression needs its feature: "strong" becomes "thick forearms and a wide neck".
+- An impression needs its feature: name the part that shows it, and why this person has it.
 - If the user does not know, offer builds that differ in height, width and mass, not three versions of the same slim figure.
 
 ## Head-to-body ratio
