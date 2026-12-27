@@ -4,7 +4,7 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
+1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
 2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## Hair, eye and skin colour
@@ -44,7 +44,7 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 - The shares of an outfit add up to about 100. Any hue can take any role; in two halves, both colours are 主色. `[own suggestion]`
 - For three roles, plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
 - Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in 「白色系：{衣物}（約 50%）、{衣物}（約 20%）」 with 約 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
-- Hair counts in the shares. Everyday skin does not; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair, keep them and add 「頭髮不計入」 under 配色組合. `[own suggestion]`
+- Garments, hair and visible accessories count in the shares, 固定配件 included. Everyday skin does not; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair or an accessory, keep them and add 「{頭髮或配件}不計入」 under 配色組合. `[own suggestion]`
 - An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, 配色組合 says why. `[own suggestion]`
 
 ## Place of the accent

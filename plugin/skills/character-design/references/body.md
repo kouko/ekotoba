@@ -14,7 +14,7 @@ Circles, squares and triangles tend to give the impressions below: https://www.2
 
 - Let one shape lead and use at most one other as an accent, for example a square frame with round glasses. `[own suggestion]`
 - A shape does not fix the role. A villain can be round and a healer angular; the contrast can make the character more interesting. `[own suggestion]`
-- Write the feature, not the shape alone: name the part and its form, not "square design". A garment that repeats the shape stands under its outfit. `[own suggestion]`
+- Write the feature, not the shape alone: name the part and its form, not "square design", in the row of that part: cheeks, jaw and chin under 臉型, hair under 髮型. A garment that repeats the shape stands under its outfit. `[own suggestion]`
 
 ## Build by age
 
@@ -29,7 +29,7 @@ Examples from 双木樹 p.18–23, shortened. They show possible builds, not a s
 
 The late-20s row shows two body types, muscular and full-figured: 双木樹 p.19, 21. It does not mean that people of that age look so. `[own suggestion]`
 
-For a child or teenager, describe only height, shoulders, face and limbs, in neutral words. Never sexualise a minor. `[own suggestion]`
+For a child or teenager, describe only height, shoulders, face and limbs, in neutral words; the face stands under 臉型. Never sexualise a minor. `[own suggestion]`
 
 ## Words for a build
 

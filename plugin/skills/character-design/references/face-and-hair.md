@@ -14,6 +14,10 @@ Source: 双木樹 p.16.
 
 Changing one column on purpose gives a contrast, such as a cheerful person with narrow eyes. Say which feature carries which side. `[own suggestion]`
 
+## Shape of the face
+
+Settle the outline of face and jaw under 臉型; "Shape language" in `body.md` gives shapes to start from. Add 耳朵 or 鼻子 only if this person's are distinctive. `[own suggestion]`
+
 ## Eye shapes
 
 Source: 双木樹 p.28.

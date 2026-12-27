@@ -64,7 +64,7 @@ Start from one basic expression and replace only one part: brows, eyes or mouth 
 | 静かな怒り | happy | brows, now angry | eyes and mouth smile, outer brows raised |
 | 感動 | happy | eyes, now crying | a smile with flowing tears |
 
-Settle which emotions are mixed, which one leads, and which part of the face shows each; 表情 in `fields.md` gives the form. Example of the content [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
+Settle which emotions are mixed, which one leads, and which part of the face shows each; 混合表情 in `fields.md` gives the form, also for a usual expression that is a mix. Example of the content [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
 
 Opposite parts can be combined on purpose to show a mixed emotion (カリマリカ p.134, 139–140; 360° p.154–155). Treat a mismatch as an error only when nobody intended it, and name the emotions of an intended mix. Take what the user asked for as intended, and name the mix in your reply. [own suggestion]
 
