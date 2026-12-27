@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — plan
-intent: 2026-12-27-character-design-skill@b74163d
-spec: docs/loom/2026-12-27-character-design-skill/spec.md@bf47ac6
+intent: 2026-12-27-character-design-skill@b508995
+spec: docs/loom/2026-12-27-character-design-skill/spec.md@eb2ac6d
 charter: 1.1
 
 ## Task DAG
@@ -59,6 +59,16 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 - Test: A4 positive: derived-face; negative: sample-face-copied. A17 positive: own-state; negative: sample-scar-copied.
 - Risk: REQ-4, REQ-17. Second fix of the W2-01 cause, which missed these files; stays at wording level because the cause is the sample text itself. No permanent test (agent-decided).
 
+**W2-04 One picture view that wins over the pose**  after: W2-03  acceptance: 20, 21
+- Files: plugin/skills/character-design/SKILL.md, plugin/skills/character-design/references/artist-sheet.md, plugin/skills/character-design/templates/artist-sheet.md, plugin/skills/character-design/templates/character-file.md, plugin/skills/character-design/references/concept.md, .claude-plugin/marketplace.json, tests/test_character_design.py, tests/test_plugin.py
+- Test: A20 positive: front-view; negative: turned-body. A21 positive: description; negative: turned-body.
+- Risk: REQ-20, REQ-21. Done in c05fe90; found when the user asked for a full example.
+
+**W2-05 Format of the character file**  after: W2-04  acceptance: 12, 23, 24
+- Files: plugin/skills/character-design/SKILL.md, plugin/skills/character-design/templates/character-file.md, plugin/skills/character-design/references/*.md, tests/test_character_design.py
+- Test: A12 positive: patterns-sourced; negative: own-rule-unmarked. A23 positive: outfit-shares; boundary: near-colours. A24 positive: short-name; negative: content-twice.
+- Risk: REQ-12, REQ-23, REQ-24. Existing column and field tests change first and keep what they cover: materials stay demanded, now in one column. No test for prose (agent-decided).
+
 ## Simplicity check
 - One task for all method files — declined: three writers in parallel are faster, and the shared test and packet keep the marks alike
 - One task for SKILL.md and the description — declined: its Test line would pass the word limit
@@ -73,8 +83,10 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 ② — behaviour — 存檔要改成 B 嗎？
 ② — behaviour — 要先修這 3 項再合併嗎？如果要，新增服裝也請選一種（A 先給你看，你同意才寫入；B 維持直接寫入）
 ② — behaviour — 要照這個版本加進 PR #8 嗎？
+② — behaviour — 第 4 項加上這兩點後，可以定案嗎？
 
 ## Risks
 1. Conversations depend on the AI model, so answers differ between runs; the trials check the obligations, not fixed wording.
 2. A platform with an image tool may be missing during the trials; the acceptance report then says which part was not tried with a real tool.
 3. Method text comes from books that forbid copying; reviewers check that it is in own words.
+4. New requirements REQ-23 and REQ-24 (2026-12-27) change the file format, so a new review episode starts. Earlier results still hold for the lookup skill (14); every row about the file, the conversation or the picture is tried again.
