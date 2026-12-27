@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-27-character-design-skill",
-  "content_digest": "ad897ed959753207e7b2e173e0c06629a1e2c495",
+  "content_digest": "d0a4013b3a87f8f940d402f3907ee736ba1787ad",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
       "reused_run": {
-        "head_sha": "474b3266d1ff0e0449cc3fa46d4049b689d02cbf",
-        "ran_at": "2026-12-27T03:48:57.453702+00:00",
-        "content_digest": "ad897ed959753207e7b2e173e0c06629a1e2c495"
+        "head_sha": "9acd3497a65210a6c6ac1837f95b72e1c0ec466f",
+        "ran_at": "2026-12-27T05:48:11.875941+00:00",
+        "content_digest": "d0a4013b3a87f8f940d402f3907ee736ba1787ad"
       }
     },
     {
@@ -22,84 +22,105 @@
   ],
   "verdicts": [
     {
-      "reviewer": "skill-reviewer-background",
+      "reviewer": "reviewer-skill",
       "vendor": "anthropic",
-      "model": "claude-opus-5-6",
       "lens": "skill",
+      "model": "claude-opus-5-6",
       "verdict": "PASS_WITH_NOTES",
       "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
-      "review_target_sha": "9865076bf7070b2586e77fb1c0075034e7bed20d",
+      "review_target_sha": "0b4e01bbef283e43135883cad2d7d10dd18287eb",
       "dimension_scores": {
-        "omission": "PASS — every Acceptance line has an instruction or a template field; the only gap is a listing text no agent executes",
-        "ambiguity": "PASS — I agree the five wording gaps already reported to the user are no worse than stated; none makes an executor lose data or write without consent",
-        "inconsistency": "PASS — one nit, where the template's default cells differ from the stated rule for open rows",
-        "incorrect-fact": "PASS_WITH_NOTES — 10 cited web pages were opened and support their claims, with one nit; the book page citations and the Adobe archetypes page (HTTP 403) were not independently checked",
-        "missing-population": "PASS — colour shares, head ratios and the three-second figure state their scope, and those without a reliable source say so",
-        "user-judgment-leak": "PASS — questions to the user concern the character, consent to save, or a taken name; the image-service notice states where the data goes and that quota may be used",
-        "deletion-first": "PASS — the background section is an explicit user request (REQ-22), and the example rewrite answers the copied-example failure recorded in the spec"
+        "omission": "PASS — all 26 Acceptance lines have an instruction, a template field or a definition, and every template row and column is defined with its purpose; one nit",
+        "ambiguity": "PASS — two nits, on rows with mixed marks and on one purpose worded as certain; the boundary questions in the acceptance report are no worse than stated, and none leads to lost data or an unapproved save",
+        "inconsistency": "PASS — fields.md, SKILL.md, both templates and the method files agree on pointers, marks, identifying colours, character colour and lookups; one nit",
+        "incorrect-fact": "PASS_WITH_NOTES — I opened 10 cited web pages and all support their claims; the book pages and the other cited URLs were not independently checked",
+        "missing-population": "PASS — colour shares, head ratios and the three-second figure state their scope or say that no reliable source exists",
+        "user-judgment-leak": "PASS — questions concern the character, consent to save, a taken name or the meaning of a colour word; the image-service notice states where the description goes and that quota may be used",
+        "deletion-first": "PASS — the definitions and purposes are an explicit user request (Acceptance 26); one nit on how much is read for a small edit"
       },
       "findings": [
         {
           "severity": "nit",
-          "dimension": "inconsistency",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/templates/character-file.md:22",
-          "text": "nitpick (non-blocking): Rows start as 還沒決定 with （未確認） in the last column, here and in most later tables. Line 10 of the same file and the lookup rules in SKILL.md say a 還沒決定 row holds —. An agent that leaves an open row untouched on an early save would record a lookup result for an empty item.",
-          "fix": "Set the last column of every row that starts as 還沒決定 to —, and change test_every_item_shows_who_decided_it_and_its_lookup_result only if it stops passing. It already accepts —, and 未確認 still appears in the template comment."
+          "dimension": "deletion-first",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/SKILL.md:26-27",
+          "text": "suggestion (non-blocking): The whole of fields.md (5,952 words) must be read before any field is changed, so a request such as 「把她的頭髮改短」 loads definitions for sections it never touches. The full read is justified for a new character, not for a one-row edit.",
+          "fix": "Keep the full read for a new character. For a change or another outfit, require only the opening rules, 'Columns of all tables', and the sections of the rows that change or point to them."
         },
         {
           "severity": "nit",
-          "dimension": "incorrect-fact",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/concept.md:70",
-          "text": "nitpick (non-blocking): The realsound interview is cited for drawing first and for order not mattering, and both are in it. The designer also calls his case unusual (珍しい体験) and says the orthodox way starts from the settings (オーソドックスなやり方だと、はじめに設定があり). The retelling omits this, so his case reads as more typical than the source says.",
-          "fix": "Add one clause after 'the story followed': 'he calls this unusual; normally the settings come first'."
+          "dimension": "inconsistency",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:37",
+          "text": "nitpick (non-blocking): 'One or two sentences per cell' covers all of 背景, and SKILL.md:67 checks for it, but line 43 says that 在外觀上留下什麼 holds only pointers. Both cannot be met literally; the specific row makes the intent clear.",
+          "fix": "Write 'One or two sentences per cell, except 在外觀上留下什麼, which holds pointers' here, and add the same exception to the check in SKILL.md:67."
+        },
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/SKILL.md:87-91",
+          "text": "issue (non-blocking, if-minor): Two mark cases stay open. A 個性 row with one trait from the user and others from the AI could be one row with a note or two rows. The 印象 row that repeats a word the user called 個性 has no stated mark. Testers chose differently on the first case (one row versus two).",
+          "fix": "Add: 'Traits under 個性 with different marks get a row each. A user's 個性 word repeated under 印象 is 你決定的 there too.'"
         },
         {
           "severity": "nit",
           "dimension": "omission",
-          "anchor": "/Users/kouko/GitHub/ekotoba/.claude-plugin/marketplace.json:11",
-          "text": "suggestion (non-blocking): plugin.json and README.md now mention character design, but the marketplace entry for the same plugin still carries the old description. Someone browsing the marketplace listing would not learn that the skill exists.",
-          "fix": "Append the sentence added to plugin.json, 'Also turns an idea for a character into a reusable character file through conversation.', to the plugin description on this line."
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:177",
+          "text": "suggestion (non-blocking): SKILL.md:71-72 requires the four habits to be possible in every outfit, but no outfit row may hold a habit that the outfit prevents. The tester had to stretch this row to record a substitute gesture.",
+          "fix": "Add to 'Holds': 'and a usual habit that this outfit makes impossible, with what the character does instead'. Leave 手的習慣動作 itself unchanged."
+        },
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:189",
+          "text": "nitpick (non-blocking): 'if a picture shrinks its area, it looks like another outfit' states an effect on the viewer as certain and has no source. Most other purposes are worded as intent or with 'may' or 'can'. No executor would act wrongly on it.",
+          "fix": "Change it to 'if a picture shrinks its area, it can look like another outfit'."
         }
       ]
     },
     {
-      "reviewer": "code-reviewer-background",
+      "reviewer": "reviewer-code",
       "vendor": "anthropic",
-      "model": "claude-opus-5-6",
       "lens": "code",
-      "verdict": "PASS",
+      "model": "claude-opus-5-6",
+      "verdict": "PASS_WITH_NOTES",
       "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
-      "review_target_sha": "9865076bf7070b2586e77fb1c0075034e7bed20d",
+      "review_target_sha": "0b4e01bbef283e43135883cad2d7d10dd18287eb",
       "dimension_scores": {
-        "security": "PASS — only Markdown, two manifest fields and a read-only test are added; tag quoting for the shell stays with visual-lexicon, and sending a description to an image service needs the user's request plus a notice",
-        "architecture": "PASS — character-design reaches the vocabulary only through the visual-lexicon skill, and plugin/skills/visual-lexicon has no diff",
-        "correctness": "PASS — named paths exist; find, show and check behave as SKILL.md describes; low_ponytail, 1920s_(style) and child all return 確認",
+        "security": "PASS — no executable product code or secrets. The skill says that a picture request sends the description to the platform's image service, refuses to overwrite another character's file and replaces unsafe signs in file names.",
+        "architecture": "PASS — the form stands in the template, the definitions in fields.md, the methods in seven files and the flow in SKILL.md. The new skill calls visual-lexicon by name and does not copy its data.",
+        "correctness": "PASS — both changed test files pass in a fresh clone (53 passed, none skipped). Every path that SKILL.md names exists, and the tags it uses as examples are 確認 in the dataset.",
         "naming": "PASS",
-        "tests": "PASS — tests/test_character_design.py 27 passed, none skipped; tests/test_plugin.py 26 passed; five mutations and the pre-background template each turned the matching test red",
+        "tests": "PASS — one nit. The definition test fails for 71 of the 80 definition rows when a row is deleted or its purpose or 'Holds' cell is emptied. It also fails for a new undefined template row and for a renamed purpose column.",
         "refactoring": "PASS",
-        "cross-task-coherence": "PASS — template fields, SKILL.md section names and method files agree; REQ-1 to REQ-22 are each covered by a plan task",
-        "external-surface-grounding": "PASS — the only surface called is the sibling visual-lexicon skill, which SKILL.md names by path and whose commands I ran; no platform image API is assumed",
-        "principles-conformance": "PASS — tags must come from a lookup and carry a result, methods carry a source or an own-suggestion mark, and lookups stay offline",
+        "cross-task-coherence": "PASS — each of REQ-1 to REQ-26 is named by at least one plan task. The section order of fields.md equals that of the template, and the artist's sheet uses the same field names.",
+        "external-surface-grounding": "PASS — the only surface called is the sibling skill visual-lexicon. find, show and check are documented in its SKILL.md; I ran find and check, and both behave as described.",
+        "principles-conformance": "PASS_WITH_NOTES — tags must be looked up and marked, and every method section carries a page, a URL or an own-suggestion mark. I did not check that the cited pages support the claims.",
         "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
-        "deliberate-simplification": "PASS — no code shortcut was taken; leaving out a file validator is recorded in the spec with its reason",
-        "deletion-first": "PASS — no unrequested behaviour, flag or forwarding module found; the constraint-sheet template was merged away"
+        "deliberate-simplification": "PASS — limits of the text-only approach are stated in the spec and the acceptance report; no open-ended 'later' notes were found.",
+        "deletion-first": "PASS — v7's separate constraint sheet was merged away and no program or option was added. No delivered behaviour falls outside the intent."
       },
       "findings": [
         {
           "severity": "nit",
-          "dimension": "cross-task-coherence",
-          "anchor": ".claude-plugin/marketplace.json:11",
-          "text": "suggestion (non-blocking): The marketplace entry's description was identical to plugin.json's at the diff base. Only plugin.json gained the character sentence, so someone browsing the marketplace does not learn that the plugin designs characters. Installation and skill triggering are unaffected.",
-          "fix": "Append the sentence from plugin/.claude-plugin/plugin.json, 'Also turns an idea for a character into a reusable character file through conversation.', to the description on this line."
+          "dimension": "tests",
+          "anchor": "tests/test_character_design.py:105",
+          "text": "suggestion (non-blocking): nine definition rows can be deleted, or lose their purpose, while the test stays green. Five redefine a shared column, so the general definition satisfies the check (fields.md 57-59 under 印象, 197-198 under the outfit colour table). Four are fields absent from the template: 耳朵, 鼻子, 鬍子 and 皺紋 (fields.md 97-100).",
+          "fix": "Extend this test with a literal set of (section, kind, name) for these cases, such as (印象, 欄, 看得見的特徵), (服裝, 欄, 誰決定的) and (臉與頭髮, 項目, 耳朵), and assert that it is a subset of `defined`."
+        },
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "plugin/skills/character-design/SKILL.md:67",
+          "text": "issue (non-blocking): the check asks for one or two sentences in every 背景 cell, but fields.md:43 says that 在外觀上留下什麼 is written as pointers. Tester D also reported this. Testers still filled the row correctly.",
+          "fix": "Write '背景 has one or two sentences per cell, or pointers under 在外觀上留下什麼', and make the same exception in the 背景 introduction of references/fields.md:37."
         }
       ]
     }
   ],
   "findings": [],
   "selection": null,
-  "intent_confirmed_sha": "b4c51dd19d3a3d5d86afcce685f848936d29ac13",
-  "tested_commit": "474b326",
-  "reviewed_commit": "9865076bf7070b2586e77fb1c0075034e7bed20d",
+  "intent_confirmed_sha": "b3ef46d5c90d1fd4d2c16da00fc3a28605e4ebbe",
+  "tested_commit": "9acd349",
+  "reviewed_commit": "0b4e01bbef283e43135883cad2d7d10dd18287eb",
   "acceptance_status": [
     {
       "acceptance": 1,
@@ -187,6 +208,22 @@
     },
     {
       "acceptance": 22,
+      "status": "works"
+    },
+    {
+      "acceptance": 23,
+      "status": "works"
+    },
+    {
+      "acceptance": 24,
+      "status": "works"
+    },
+    {
+      "acceptance": 25,
+      "status": "works"
+    },
+    {
+      "acceptance": 26,
       "status": "works"
     }
   ]
