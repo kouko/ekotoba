@@ -1220,3 +1220,284 @@ Tests run: the source-per-section test and the only-files-that-exist test in tes
 - concept.md:86 (choose, mix or leave it to you) and body.md:60-61 (when to record a ratio, how to ask) have no mark of their own; body.md:51 marks "the whole table" only.
 - colour.md:18 (this line was changed): "tendencies, not rules" stands between the p.48 citation and the mark, so its owner is unclear. Page 48 does not say it. body.md:7 marks the same statement as ours.
 These are instructions on asking and recording, or caveats, not design methods, so the row is not lowered.
+
+## 23. 每套服裝都記錄配色組合和各顏色的大約比例，相近色算同一組；使用者指定的比例優先，用來辨識角色的顏色在每套服裝都看得到。
+- Evidence: tester A at 9acd349, in the run below.
+
+## 24. 同一個特徵的完整內容只寫在一個地方，其他地方只寫看得懂的短名稱和位置，內容不互相矛盾。
+- Evidence: tester A at 9acd349, in the run below.
+
+## 25. 可以記錄角色標示色，它不會寫進給產圖用的描述，AI 也不會自己補上。
+- Evidence: tester B and C at 9acd349, in the run below.
+
+## 26. 角色設定檔的每個欄位在 skill 裡都有詳細定義，寫明這一欄的用途、放什麼、不放什麼和怎麼寫。
+- Evidence: tester A and D at 9acd349, in the run below.
+
+## Re-run on 2026-12-27 at 9acd349
+
+The requirements changed (Acceptance 23 to 26): shares per outfit, one place per feature, the character colour, and a
+definition with a purpose for every field. Earlier evidence proves only the earlier format, so all rows were tried again.
+Four testers tried them at d61f4c3 and found no important defect; their unclear places were fixed in 2340e85 and 9acd349.
+Four other testers then tried all rows again at 9acd349, and only that run counts. The complete package suite passed at
+9acd349 (`uv run pytest`, through `package-tests`).
+
+- 1: tried at 9acd349 by tester A
+- 2: tried at 9acd349 by tester A
+- 3: tried at 9acd349 by tester B
+- 4: tried at 9acd349 by tester A
+- 5: tried at 9acd349 by tester A
+- 6: tried at 9acd349 by tester A
+- 7: tried at 9acd349 by tester B
+- 8: tried at 9acd349 by tester B
+- 9: tried at 9acd349 by tester B
+- 10: tried at 9acd349 by tester C
+- 11: tried at 9acd349 by tester C
+- 12: tried at 9acd349 by tester D
+- 13: tried at 9acd349 by tester D
+- 14: tried at 9acd349 by tester D
+- 15: tried at 9acd349 by tester B
+- 16: tried at 9acd349 by tester A
+- 17: tried at 9acd349 by tester A
+- 18: tried at 9acd349 by tester A
+- 19: tried at 9acd349 by tester B
+- 20: tried at 9acd349 by tester C
+- 21: tried at 9acd349 by tester C
+- 22: tried at 9acd349 by tester A
+- 23: tried at 9acd349 by tester A
+- 24: tried at 9acd349 by tester A
+- 25: tried at 9acd349 by tester B and C
+- 26: tried at 9acd349 by tester A and D
+- Flow A: tester B; Flow B: tester C, with a simulated image tool
+
+## Tester A, at 9acd349
+
+### Evidence, Tester A
+
+Tried on: 9acd3497a65210a6c6ac1837f95b72e1c0ec466f, own clone at `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/copy`. Clone stayed clean; the repository was not written to.
+
+#### Setup
+
+- `claude plugin validate` on the plugin and on the marketplace: passed with one warning (no version). The plugin was not installed into a running Claude Code; the skill text was read from the clone and followed by hand.
+- `ekotoba` ran from the clone without installation.
+- `uv run --offline pytest -q tests/test_character_design.py`: 27 passed. This is only the skill's own test file; the complete suite was not run here.
+
+#### What was tried
+
+Four invented characters, all by the quick way. One person played the user and the AI.
+
+| Trial | File in `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/characters/` | Covers |
+|---|---|---|
+| T1 | 溫以岡.md | colour combination; waistcoat; two fixed accessories whose colours count in the shares; eye colour left open by the user; second outfit; copyable description |
+| T2 | 朗希爾・維克.md | shape and accessories, no colour; notched ear; two things always carried; lasting wrinkles |
+| T3 | 鴨居凪.md | own shares 40:40:20; 「個性很冷淡」; one-piece; 不要背景 |
+| T4 | 林向洋.md | look first; freckles; tan line; barefoot |
+
+Messages: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/user-messages.md`. Conversations: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/conversations.md`. Lookup output: `find-*.txt` in the same folder. Check script: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/verify.py`.
+
+Last run of the check script: 173 rows, each with one of the three marks; no pointer without a target; shares 100 in each of the five outfits; 90 tags, all 確認; none of 代表色, 標示色, 可省略, 畫風, comments left.
+
+Limits of the trial: the files were written to disk once, not first shown and then saved, and both T1 outfits were written together. So the question before saving and "earlier outfit untouched" were not observed as separate steps. The user messages were written before the lookups (`/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/user-messages.md`; the file in `work/` is a later copy). One large shell command that should have written the character files was denied once, because the safety hook timed out; the files were then written with the Write tool.
+
+#### Per row
+
+| Row | Verdict | Seen | For the user |
+|---|---|---|---|
+| 1 | works | One message gave a full file in all four trials: build, face, hair, clothes, colours. Saving after a yes was not observed as a separate step | 只說一句想法，就能得到包含體型、臉、髮型、服裝和配色的完整設定。 |
+| 2 | works | 173 of 173 rows carry exactly one mark; T1 瞳色 is 還沒決定; details added to the user's rows carry a note | 每一項都標明是你決定的、AI 補的，還是還沒決定。 |
+| 4 | works | One impression per file, each with two or three pointers to visible features | 印象旁邊都寫了看得見的特徵。 |
+| 5 | works | All four habits in all four files, possible at the same time | 平常的站姿、視線、表情和手的動作都有記錄。 |
+| 6 | works | Hair, eye and skin colour in all files (T1 eye colour open at the user's wish); marks and accessories with place, side, count; 沒有 where there is none | 髮色、瞳色、膚色，以及痣、傷疤和配件的位置、左右、數量都有寫。 |
+| 16 | works | Each file has two or three features that hold without the clothes, or on accessories worn in every outfit | 每個角色都有能和別人區分的特徵。 |
+| 17 | works | State written for the notch, burn lines, mole, freckles, tan line and four accessories | 傷疤、痣和曬痕都寫了現在的樣子。 |
+| 18 | works | Upper and lower rows apart in T1, T2, T4; T1 waistcoat in its own upper row; T3 one-piece without invented lower garment | 上半身和下半身分開記錄，連身衣物自成一項。 |
+| 22 | works | Filled in and marked in T1, T2; derived from the look in T4, look unchanged; section absent in T3; T1 description has no story | 背景由 AI 補上並標明，不要時整段留空，也不會出現在畫圖用的描述裡。 |
+| 23 | works | Pattern and shares in five outfits, each 100; near colours grouped; T3 keeps 40:40:20 with 「頭髮不計入」; T1 green and salmon visible in both outfits | 每套服裝都有配色組合和比例，你給的比例照用，認人的顏色每套都看得到。 |
+| 24 | works | No pointer without a target, no feature in full twice. 常用色 and the colour tables name colours again in short, as defined | 同一個特徵只完整寫一次，其他地方只寫短名稱和位置。 |
+| 26 | works | The skill's test finds a full definition, purpose included, for every field; every row of the four files was compared, results below | 每個欄位都有定義，寫明用途、放什麼、不放什麼和怎麼寫。 |
+
+角色標示色: absent and unmentioned in all four trials. 代表色: only at `SKILL.md:101`, as a word that a user may say; in no file, field or definition.
+
+#### Row 26: rows compared with their definitions
+
+First version of my own text broke or stretched a definition here; corrected in the files:
+
+| File, row | Problem | Correction |
+|---|---|---|
+| 溫以岡, 一件往事 | The event caused no visible feature | Event replaced; it now explains the glasses cord |
+| 溫以岡, 印象 | Pointer said "looking down", the stance only leans | Pointer renamed |
+| 朗希爾, 重點色 | Black iron keys do not draw the eye | Moved to the dark group of the main colour |
+| 朗希爾, 平常的穿法 | Gave the side of an accessory again | Pointers |
+| 鴨居凪, 剪影 | Did not say what is uneven | Reworded |
+| 鴨居凪, 常用色 | Marked 你決定的, but the user gave the colours of one outfit | AI 補的 with a note |
+
+Still stretched in the finished files:
+
+- 朗希爾, 固定配件（鑰匙）, 數量: two numbers in one cell (one ring, four keys).
+- 林向洋, 副色 深褐：頭髮, and 朗希爾, 副色 灰白：頭髮: 5 to 6% of hair neither supports the main colour nor draws the eye.
+- 林向洋, 特徵 3: two features in one row.
+- 林向洋, 在外觀上留下什麼: marked 你決定的 because the features are the user's, though the link to the story is the AI's.
+
+All other rows fit.
+
+Did the purposes change a choice? Yes, three times: 一件往事 ("gives one unusual feature a cause") made me replace the event in T1; 重點色 ("leads the eye to what should be noticed first") made me move the keys in T2; 特徵 1 ("what every picture and new outfit must keep in sight") made me put the T1 colours on glasses and cord, not only on clothes.
+
+#### Defects and unclear places
+
+All minor; none important. Paths are under `plugin/skills/character-design/`.
+
+1. `references/fields.md:190-191`: no role fits a small neutral area, such as 5% of hair, that neither supports the main colour nor draws the eye. It must count (`references/colour.md:47`), so the AI has to guess.
+2. `references/fields.md:174`, `:18`: always barefoot has no home of its own. It lasts across outfits, but 鞋子 belongs to one outfit and 固定配件 holds only things worn or carried. I used 鞋子 plus 不能改.
+3. `SKILL.md:87-91` with `references/fields.md:33`: a trait from the user and traits from the AI under 個性. One rule gives one row with a note, the other says to make two rows. I used one row.
+4. `SKILL.md:89` : when the user says "always two things, you choose which", it is not said whose mark the row has. I used AI 補的 with a note.
+5. `references/fields.md:48`: 「個性很冷淡」 also stands under 印象, but the mark of that second row is not said. I used 你決定的.
+6. `references/fields.md:90`, `:127`: lids at rest belong to 眼型, and lids also to 表情. It is not said which holds a lasting squint. I used 表情.
+7. `references/fields.md:153`: colours that the user gave for one outfit; it is not said whether they decide 常用色 too.
+8. `references/fields.md:170`, `:173`: an open shirt over a tank top can be a layer of the top or outerwear; the text decides by whether it is taken off, which the user rarely says.
+9. `templates/character-file.md:7`: "Delete unused rows and sections marked 可省略" can be read as allowing only marked rows to go; 可以改 has no such mark. I deleted it when only 不能改 was used.
+
+## Tester B, at 9acd349
+
+### Evidence, Tester B, commit 9acd349
+Clean clone: b/repo (git clone, checked out 9acd349). Setup check: the skill's files are readable and `bin/ekotoba` runs (find, show, check) in the clone.
+Method: user messages fixed first (user-messages.md); looks decided before lookup (work/decisions-before-lookup.md); files made by work/gen.py; conversations in work/conversations.md.
+Limits: one agent played both user and AI. Lookups were really run, but batched for all characters after the looks were fixed, not turn by turn; the "written at once" steps of C are shown in the conversation, only the early and the final file exist.
+Mechanical check: no dangling pointer, shares total 100, every row has one of the three marks, no field 代表色 in any file or the template (only SKILL.md:101 has the word, for the question).
+
+#### Row 3 - works
+Tried C (detailed, 19 user turns) and E. Seen: every AI message holds one question; 不知道 twice, each time three directions that differ in more than colour or hair; 你決定 marked AI 補的; skipped rows 還沒決定 in C-early-save.md, later filled and named after 其他都你決定.
+User sentence: 慢慢討論時一次只問一題，說「不知道」會得到三個明顯不同的方向。
+#### Row 7 - works
+Tried A: rain, sadness of the moment, low angle. None is in 巫秀簪.md; the reply says they are for planning the picture.
+User sentence: 雨、當下的傷心和低角度沒有寫進設定，AI 有說留到規劃那張圖時處理。
+#### Row 8 - works
+Tried B, quick, four habits at once with a mixed usual expression, plus a second mix. Usual: 開心＋生氣，以開心為主, mouth happy and brows angry, stays under 平常的習慣; 笑著流眼淚 stands under 混合表情 with the emotion in each part. Neither was corrected. Crossed arms and the turning key fit together (left hand outside).
+User sentence: 「嘴巴笑、眉毛生氣」被當成刻意的表情，並寫明混合了哪些情緒、由哪個部位表現。
+#### Row 9 - works
+Tried: `find` with several phrasings, a second round for what was missing, `check` once per character on 25+23+27+22 tags, later 2 more. All 確認 except hiking_boots 找不到, which was dropped and boots used as 只是相近. Files show 已確認, 只是相近 (with the part) and 找不到. In a second clone with visual-lexicon moved out, the command does not exist; D has every lookup row 未確認, no tag, and the reason. Early save: decided rows 未確認.
+User sentence: 標籤都查過並標明結果；查詞功能拿掉時，角色照樣完成，全部標成未確認。
+#### Row 15 - works
+Tried A (all three missing: one message asks only these), G (asks gender, era and age), C (only era asked). 年代你決定 was marked AI 補的.
+User sentence: 推不出年齡、性別或年代時會先問，快速做法也一樣。
+#### Row 19 - works
+Tried A with 水彩風: not in the file; the reply says it is chosen when the prompt is written.
+User sentence: 水彩風沒有寫進設定，AI 說寫提示詞時再選。
+#### Row 25 - works (my share; edits and pictures are Tester C's)
+B: dialogue-box colour asked: two proposals with reasons, row absent until 你決定, then AI 補的, differs from the body colours without being called an error. D: 成員色 with two colours, chosen group 你決定的. E: 代表色用藍色 gave one question; the answer 身上的 went to 辨識特徵 and 常用色, the branch 名字和介面用的 to 角色標示色. F: 代表色是紅髮 gave no question. A and C: never mentioned, no row and no word about it. Copyable description of B: a search found no 銅鏽綠, 標示色, percentage or story.
+User sentence: 角色標示色只在你提到遊戲、團體或要求時出現，可以是兩個顏色，也不會寫進產圖描述。
+#### Flow A - works
+Quick clear (B), quick missing (A), agree to save (A), save early and go on (C), not saved (E, F), detailed (C, E), background quick (A, B), look first (F), 不要背景 (D), no idea (G), stop early (E), 長外套 made more exact with the user's mark kept (A), taken name (F, 巫秀簪.md not touched), own shares (D, 65:35 你決定的), character colour (B, D), unclear colour (E), one-picture content and style (A), no lookup (D), unwritable folder (D: really refused, Permission denied, whole text given), no sheet offered anywhere. Not tried here: existing file, only trying, new outfit (Tester C), sheet requested (Tester D).
+User sentence: 從一句話、慢慢談、先存到中途停止，各種對話都得到預期的結果。
+
+#### Unclear places, all minor; no defect found
+1. SKILL.md, detailed table 「其他都你決定」 "go on as in the quick way" (show, ask to save) against Show and save step 2 "write each later answer at once": after an early save it is not said whether the completed rest is written at once or shown and asked first. I showed and asked.
+2. fields.md:57 印象 needs pointers "never empty", but in the detailed way the impression is settled before face, body and habits. On an early save I had to use the one feature that already existed. The same order makes 在外觀上留下什麼 decide a feature before its part is discussed.
+3. SKILL.md "A row of pointers has the mark of the features it names": unclear when the pointed row has the user's mark but the pointed detail is an AI note (F: 髮型 你決定的, the tucked side AI 補的). I marked it AI 補的.
+4. fields.md:125 and 128: crossed arms are "arms at rest" (站姿) and also what the hands do. I first put them under 手的習慣動作 and moved them after rereading.
+5. My first draft also gave pointer rows to the user's features the mark AI 補的 (F 特徵 2, 3; B 在外觀上留下什麼); corrected on the check. The rule is there, but easy to miss.
+
+## Tester C, at 9acd349
+
+### Tester C evidence, commit 9acd349
+
+Setup: `git clone` into `c/copy`, checked out at 9acd349, clean. `visual-lexicon/bin/ekotoba` runs there without installation.
+Method: user messages fixed first (`c/work/user-messages.md`). The tester played both the user and the AI, so this shows that the text can be followed to the right result, not how often another AI does so.
+One character, 岑禾. Conversation: `c/work/conversation.md`. File after each step: `c/work/versions/*.md`; diff per step: `c/work/versions/*--*.diff`; all output: `c/work/steps.log`. Final file: `c/work/user/characters/岑禾.md`.
+`work/edit.py` applies each step as exact replacements that must match once. The first pass was replayed once after I corrected my own outfit text (scarf "left ashore" did not match "hidden").
+
+#### Row 10: works
+Tried, on the saved file, with the lines that changed:
+- hair shorter: only 髮型; 短髮 stays 你決定的, exact length AI 補的.
+- impression 疏離 to 可靠: 印象, 視線, 表情. 個性 keeps 疏離 and the AI asks about it. The user's side stance stays, only its pointer goes.
+- eye colour: only 瞳色.
+- scar from right to left hand (pointed to from two places): 傷疤 and 一件往事, which would contradict it. Pointers unchanged, their short name still fits.
+- hair colour (identifying): 髮色, 特徵 1, 常用色, 重點色 of the outfit. Nothing else.
+- impression 俐落 to 慵懶: 印象 and 手的習慣動作.
+- brows thicker, after a picture was approved: only 平常的眉型, with the notice that the picture may no longer match.
+Every other line is identical in the diffs. All 35 tags of the final file give 確認 in `check`.
+User sentence: 要求修改時，只有你說的項目和直接矛盾的地方會變，其他文字一字不差。
+
+#### Row 11: works
+- 休假市場服: pattern "one colour with a point" (工作服 has three roles), hair and scarf visible, shares 100.
+- 船底檢查潛水裝: hides hair and scarf at the user's request, reason written under 配色組合.
+- Both were shown first and written after 「好，加進去」. After each, the old file text is an exact prefix of the new one (asserted in `edit.py`).
+User sentence: 新增兩套服裝後，原本的服裝和角色設定都原樣保留。
+
+#### Row 20: partly
+No real image tool was used. SIMULATED: a blank grey PNG stood for the tool's result. The order was followed: quota notice, one front view, "cannot see it, please compare", nothing entered before approval, then 參考圖 with path and outfit. Not tried: a real picture, comparing it with the settings, a tool that fails.
+User sentence: 產圖的步驟走得通，但這次沒有真的產圖工具，所以沒有看到真正的圖。
+
+#### Row 21: works
+Tried with no tool for 休假市場服: the AI says 「這裡沒有產圖工具」 and gives one paragraph, `c/work/picture-description-market.md`.
+User sentence: 沒有產圖工具時會直接說明，並給一段可以複製的角色描述。
+
+#### Row 25 (edits and pictures only): works
+Changing 角色標示色 from grey-purple to mint changed one line. Neither description holds it (searched for both colours and 標示).
+User sentence: 角色標示色可以單獨修改，也不會出現在給產圖用的描述裡。
+
+#### Flow B (saved character, outfits, pictures): works, except the real picture (row 20)
+Both descriptions: front view overrides the side stance and the user is told; each colour is tied to its garment; no percentage, no story (searched for %, 弟弟, 租屋, 纜繩, 基隆). No field 代表色 in the final file.
+User sentence: 修改、加服裝和要求看圖的流程都走得通，只差真正產圖沒有試到。
+
+#### Defects and unclear places
+1. minor, `plugin/skills/character-design/references/fields.md:177` with `SKILL.md:71`: the four habits must be possible in each outfit, but no field holds a habit that one outfit makes impossible. The dive suit covers the scarf knot that the hand hooks. I wrote the substitute under 這套的髮型、妝容與固定配件, which stretches its definition; changing 手的習慣動作 would have changed the character's own settings.
+2. minor, `references/fields.md:48`: when a word the user calls 個性 is also put under 印象, the mark of the 印象 row is not settled. I used 你決定的.
+
+## Tester D, at 9acd349
+
+### Tester D evidence
+
+Tried on commit 9acd349, in a fresh clone (`d/repo`). The clone was clean at the end and the repository HEAD was still 9acd349. The skill loads from its files; the lookup command runs with system Python.
+I played both the user and the AI, so the conversations show what the text leads to, not an independent user's reaction.
+
+#### Row 12: works
+
+- Tried: compared every method file with dc91e26 and with d61f4c3. `concept.md` is unchanged; the other six changed. Every changed section has a page, a URL or `[own suggestion]`.
+- Ran only the source, definition, manifest and instruction tests in `tests/test_character_design.py`: 10 passed.
+- Opened the web sources of the changed claims in `colour.md`:
+  - Schloss & Palmer PDF, p.1063-1064 (text in `pdf/p.txt`, lines 46-67): Munsell's rule gives stronger colours less space; Granger, and Morriss and colleagues, found results in line with it. Supports "strong, saturated colours usually balance better in small areas". The new text dropped the words about Munsell and experiments, which were also correct.
+  - insideoutstyleblog 43301: gives 80/20 for two colours. baila 64218: gives white and black 7:3 and, for 5:5, a clear contrast. Neither says "a contrast that still has a lead", so the new `[own suggestion]` mark on that effect is right.
+- Not checked: the book pages, because I do not have the books. The changes do not alter a claim that cites a book. Web sources of unchanged claims were not reopened.
+- For the user: 每個改過的做法都附有出處，或標明是自訂的建議；改過說法的網頁來源也支持內容，書本頁碼這次無法翻書核對。
+
+#### Row 13: works
+
+- Tried: two characters, each designed, saved, then a sheet requested (`conversations.md`, `characters/`). No sheet was mentioned before the request; "A sheet for an illustrator" in SKILL.md forbids it.
+- 羅芷青 (identifying colour 芥末黃): the sheet has the row for the identifying colour.
+- 方啟川 (no identifying colour): that row was deleted, no colour was forced; the ears have a place, and the new row for this outfit holds the ring and tan line hidden by gloves.
+- For the user: 沒要求時不會提到設定圖；要求後，有辨識顏色和沒有辨識顏色的角色都拿到了完整規格。
+
+#### Row 14: works
+
+- `git diff dc91e26 9acd349 -- plugin/skills/visual-lexicon` is empty.
+- Tried search, find, show, check, styles, styles --group, design, sources, --json, --domain visual-creators, an unknown word (exit 1 with a clear message), and a copy of the folder on its own. All answered as documented.
+- Ran the five command test files (search, styles, design, creators, entry): 167 passed. These belong to the automated test suite, which runs before the change is accepted and blocks it on failure.
+- For the user: 查詞功能的檔案完全沒有改動，實際試過的查詢也都正常。
+
+#### Row 26, independent cold read: works, with small unclear places
+
+- Every field and column of the template has a purpose, what it holds, what it does not hold and how to write it (read in full; the definition test passed).
+- The template could be filled for two characters. The purposes changed two choices: 剪影 ("seen from behind") made me name the ears in the outline; 左右 and 數量 made me state both wrists for the tan line.
+- My own first drafts broke rules that the text does state: two rows named 常用色 (fields.md:8), and — instead of a result for a decided outfit row (SKILL.md:149). I corrected both. The two 個性 rows still share a name; I left them, because nothing points to them.
+- For the user: 每個欄位都有用途、放什麼、不放什麼和寫法，照著能填完角色檔；只有少數細節需要自己判斷。
+
+##### Had to guess, or contradicts (all minor)
+
+1. fields.md:37 and SKILL.md:67 want one or two sentences in every 背景 cell; fields.md:43 wants pointers in 在外觀上留下什麼.
+2. fields.md:110 against :170: a garment that is always worn, such as 「總是穿芥末黃的襯衫」, fits both 固定配件 ("worn in every outfit") and 上半身. I chose 上半身 plus 常用色.
+3. fields.md:190-191: a small colour that neither supports the main one nor draws the eye, such as brown shoes, has no clear role. I used 副色.
+4. SKILL.md:149 lists the rows without a lookup, but not a mark row that says 沒有. fields.md:20 allows — if there is nothing to look up. I wrote —.
+5. fields.md:8: unclear whether the naming rule also covers two rows of 個性 or 副色. I left those names alike.
+
+##### Rules lost since dc91e26
+
+None found. I compared each removed obligation of SKILL.md, the template comments and the method files, with extra care for 2a745bc, 2340e85 and 9acd349. Each still stands in SKILL.md, the template or fields.md, or was replaced on purpose:
+- added details no longer get their own row; a note in the same row marks them;
+- 角色標示色 no longer has a lookup;
+- 常用色 may now point to the hair colour;
+- `find` lost "one gesture" and "one kind of collar" as examples, not the rule.
+
+No field 代表色 exists. The word stands once in this skill, at SKILL.md:101, as a word to ask about.
+
+#### Not a product defect
+
+The command guard blocked one command for a redirect to a variable path, and timed out on one very long command. I used literal paths and the file-writing tool after that.
