@@ -10,7 +10,7 @@ Take the job, era, place and habits already known, and give each important one a
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
 
-A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section. If the user asks for richer clothes, that outfit is designed like any other. `[own suggestion]`
+A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and no more than the wear of its daily life. It has no density, no standout part and no outfit check, so skip the next section; a redesign takes away pattern or items and keeps the outline. If the user asks for richer clothes, that outfit is designed like any other. `[own suggestion]`
 
 ## From base garment to design
 
@@ -18,7 +18,7 @@ Work through the stages in order, for a first outfit, for any other and for a re
 
 **A reason for each.** Every special cut and every detail that you add comes from something already in the settings: the work, a habit, the personality or the theme. If you find no reason there, leave it out; do not add a fact to the settings to excuse it. `[own suggestion]` Accessories and details can reflect role, personality and hobbies, and clothes can match the personality or contrast with it on purpose (鷹氏シミ p.27).
 
-1. **Density**, how much decoration the outfit has, is noted before designing (めめんち p.32). Follow what the user said about this outfit or about all the character's clothes: 「簡單一點」 or 「普通的衣服」 is 簡潔, 「華麗一點」 is 繁複. If they said nothing, take 適中 for a new outfit. The three densities and the default are `[own suggestion]`; none asks for a number of garments or details.
+1. **Density**, how much decoration the outfit has, is noted before designing (めめんち p.32). Follow what the user said about this outfit or about all the character's clothes: 「簡單一點」 or 「普通的衣服」 is 簡潔, 「華麗一點」 is 繁複. If they said nothing, take 適中 for a new outfit; for a redesign, `../SKILL.md` says which. The three densities and the default are `[own suggestion]`; none asks for a number of garments or details.
 
    | Density | What the outfit has |
    |---|---|
