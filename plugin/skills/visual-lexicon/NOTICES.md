@@ -141,10 +141,11 @@ is furnished to do so, subject to the following conditions:
 - URL: urn:isbn:9784839959654
 - Version: マイナビ出版, 2016-08
 - Retrieved: 2026-12-27
-- Licence: no reuse licence; all rights reserved; only names and page numbers used
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
 
-Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
-in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+Used for Japanese names and synonyms of hair words, and as a source of facts for their descriptions,
+which are in our own words, each with the page that prints it. The rights in the book stay with
+its authors and publisher. No passage or picture of it is in this plugin or in
 the Git repository. The book prints no ISBN; it is the one on the publisher's page,
 https://book.mynavi.jp/ec/products/detail/id=55931.
 
@@ -154,10 +155,11 @@ https://book.mynavi.jp/ec/products/detail/id=55931.
 - URL: urn:isbn:9784331520864
 - Version: 廣済堂出版, 2017-03-20
 - Retrieved: 2026-12-27
-- Licence: no reuse licence; all rights reserved; only names and page numbers used
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
 
-Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
-in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+Used for Japanese names and synonyms of hair words, and as a source of facts for their descriptions,
+which are in our own words, each with the page that prints it. The rights in the book stay with
+its authors and publisher. No passage or picture of it is in this plugin or in
 the Git repository.
 
 ## book-onnanoko-no-kamigata
@@ -166,10 +168,11 @@ the Git repository.
 - URL: urn:isbn:9784758012270
 - Version: 一迅社, 2011-08-05
 - Retrieved: 2026-12-27
-- Licence: no reuse licence; all rights reserved; only names and page numbers used
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
 
-Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
-in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+Used for Japanese names and synonyms of hair words, and as a source of facts for their descriptions,
+which are in our own words, each with the page that prints it. The rights in the book stay with
+its authors and publisher. No passage or picture of it is in this plugin or in
 the Git repository.
 
 ## book-paryi-kami
@@ -178,10 +181,11 @@ the Git repository.
 - URL: urn:isbn:9784815607166
 - Version: SBクリエイティブ, 2021-07-21
 - Retrieved: 2026-12-27
-- Licence: no reuse licence; all rights reserved; only names and page numbers used
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
 
-Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
-in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+Used for Japanese names and synonyms of hair words, and as a source of facts for their descriptions,
+which are in our own words, each with the page that prints it. The rights in the book stay with
+its authors and publisher. No passage or picture of it is in this plugin or in
 the Git repository.
 
 ## boorutan

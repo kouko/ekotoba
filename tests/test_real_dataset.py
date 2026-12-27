@@ -247,10 +247,11 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     assert ids_with_wording_that_sexualises_minors(dataset) == ([], [])
 
 
-def test_wording_that_sexualises_minors_is_caught_in_a_camera_word(dataset):
+@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut"])
+def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(dataset, key):
     # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
     forbidden = "ショタ"
-    word = selected_ids()["camera:telephoto_lens"]
+    word = selected_ids()[key]
     entry, record = dataset.entries[word], dataset.records[word]
     traits = record["visual_traits"]
     bad_record = {**record, "visual_traits": {**traits, "en": {**traits["en"], "value": f"{traits['en']['value']} {forbidden}"}}}
@@ -261,6 +262,19 @@ def test_wording_that_sexualises_minors_is_caught_in_a_camera_word(dataset):
     )
 
     assert ids_with_wording_that_sexualises_minors(planted) == ([word], [word])
+
+
+def test_hair_texts_describe_nobody_as_an_object_of_desire(dataset):
+    wording = re.compile("性感|色氣|撩人|挑逗|誘惑|セクシ|色気|色っぽ|妖艶|sexy|sexual|seduct|erotic|sensual|allur", re.IGNORECASE)
+    hair = {
+        entry_id: " ".join(
+            text["value"] for field in ("visual_traits", "historical_background") for text in record[field].values() if text
+        )
+        for entry_id, record in dataset.records.items() if dataset.entries[entry_id]["category"]["value"] == "hair"
+    }
+
+    assert sum(map(bool, hair.values())) > 240
+    assert [entry_id for entry_id, text in hair.items() if wording.search(text)] == []
 
 
 # Acceptance 1 of the first dataset
