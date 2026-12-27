@@ -119,6 +119,14 @@
       "retrieved": "2026-12-27",
       "derived_from": []
     },
+    "book-seiyou-fashion-nenpyo": {
+      "name": "イラストでたどる 西洋ファッション年表 ビザンツ帝国時代から20世紀初頭のモダンファッションまで",
+      "url": "urn:isbn:9784798637921",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "ホビージャパン, 2025-03-21",
+      "retrieved": "2026-12-28",
+      "derived_from": []
+    },
     "book-digital-kami": {
       "name": "デジタルツールで描く！ キャラクターを引き立てる髪の描き方",
       "url": "urn:isbn:9784839959654",
@@ -165,7 +173,7 @@
   "priority": {
     "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "web-page",
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "web-page",
       "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [
