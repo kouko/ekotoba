@@ -5977,6 +5977,7 @@
 {"id": "ek-011618", "key": "hair:babylights", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011511", "key": "hair:balayage", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011200", "key": "hair:balbo_beard", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011694", "key": "hair:ballerina_bun", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011201", "key": "hair:bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011615", "key": "hair:bantu_knots", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011202", "key": "hair:bao_ji", "status": "selected", "reason": null, "core": false}
@@ -6020,6 +6021,8 @@
 {"id": "ek-011227", "key": "hair:chonmage_style", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011228", "key": "hair:chui_ji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011229", "key": "hair:circle_beard", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011695", "key": "hair:claw_clip_updo", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011696", "key": "hair:clean_shaven", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011681", "key": "hair:collarbone_cut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011230", "key": "hair:comb_over", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011231", "key": "hair:comma_hair", "status": "selected", "reason": null, "core": false}
@@ -6029,6 +6032,7 @@
 {"id": "ek-011234", "key": "hair:crew_cut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011627", "key": "hair:crochet_braids", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011235", "key": "hair:croydon_facelift", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011697", "key": "hair:cs_wave_perm", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011236", "key": "hair:cuachichictli", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011237", "key": "hair:curled_ends", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011628", "key": "hair:curly_ponytail", "status": "selected", "reason": null, "core": false}
@@ -6038,6 +6042,7 @@
 {"id": "ek-011682", "key": "hair:danjuan_tou", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011241", "key": "hair:devilock", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011242", "key": "hair:dido_flip", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011698", "key": "hair:digital_perm", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011243", "key": "hair:dojo_hige", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011244", "key": "hair:down_perm", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011683", "key": "hair:drop_fade", "status": "selected", "reason": null, "core": false}
@@ -6072,6 +6077,7 @@
 {"id": "ek-011264", "key": "hair:fontange", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011265", "key": "hair:forkbeard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011266", "key": "hair:forward_curl", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011699", "key": "hair:four_strand_braid", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011684", "key": "hair:freeform_locs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011638", "key": "hair:french_bangs", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011639", "key": "hair:french_bob", "status": "selected", "reason": null, "core": false}
@@ -6278,6 +6284,7 @@
 {"id": "ek-011662", "key": "hair:short_boxed_beard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011692", "key": "hair:short_wolf", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011663", "key": "hair:shuibowen_juan", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011700", "key": "hair:shukumo_kyosei", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011434", "key": "hair:shuyin_ji", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011435", "key": "hair:side_cornrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011436", "key": "hair:side_part", "status": "selected", "reason": null, "core": false}
@@ -6337,8 +6344,10 @@
 {"id": "ek-011482", "key": "hair:two_loop_topknots", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011672", "key": "hair:two-strand_twists", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011483", "key": "hair:tzotzocolli", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011701", "key": "hair:u_cut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011484", "key": "hair:undone_topknot", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011485", "key": "hair:ura_mitsuami", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011702", "key": "hair:v_cut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011486", "key": "hair:van_dyke_beard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011487", "key": "hair:verdi_beard", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011488", "key": "hair:versailles_mori", "status": "selected", "reason": null, "core": false}
@@ -6356,6 +6365,7 @@
 {"id": "ek-011495", "key": "hair:widows_peak", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011496", "key": "hair:wings_haircut", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011497", "key": "hair:wool_curl", "status": "selected", "reason": null, "core": false}
+{"id": "ek-011703", "key": "hair:xizhi_tang", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011498", "key": "hair:yakaimaki", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011499", "key": "hair:yakko_mage", "status": "selected", "reason": null, "core": false}
 {"id": "ek-011500", "key": "hair:yamamoto_cut", "status": "selected", "reason": null, "core": false}

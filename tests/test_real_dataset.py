@@ -931,6 +931,18 @@ def test_word_of_a_rarer_tag_is_found_by_tag_and_by_name(lookup, key, tag, name)
     ("hair:micro_braids", ["micro braids"]),
     ("hair:feathered_hair", ["羽毛剪", "feather cut"]),
     ("hair:eight_two_part", ["大旁分", "deep side part"]),
+    ("hair:shukumo_kyosei", ["離子燙", "縮毛矯正", "Japanese straightening", "rebonding"]),
+    ("hair:digital_perm", ["デジタルパーマ", "digital perm"]),
+    ("hair:xizhi_tang", ["錫紙燙"]),
+    ("hair:cs_wave_perm", ["韓系波浪燙", "CS型彎"]),
+    ("hair:claw_clip_updo", ["鯊魚夾盤髮", "バンスクリップまとめヘア", "claw clip updo"]),
+    ("hair:v_cut", ["V-cut", "V-shape haircut", "V-shaped cut"]),
+    ("hair:u_cut", ["U字カット", "U-shaped cut", "U-cut", "U-shape haircut"]),
+    ("hair:four_strand_braid", ["四股辮", "四つ編み", "four-strand braid", "4 strand braid"]),
+    ("hair:ballerina_bun", ["バレエのシニヨン", "ballerina bun", "ballet bun"]),
+    ("hair:clean_shaven", ["clean-shaven", "smooth-shaven"]),
+    ("wavy_hair", ["S型捲"]),
+    ("hair:makigami_set_curls", ["韓系大波浪"]),
 ])
 def test_common_style_of_the_web_pages_is_found_by_each_name(lookup, key, names):
     entry_id = selected_ids().get(key)
@@ -949,6 +961,12 @@ def test_open_hair_rings_and_folded_twintails_are_two_looks(lookup):
     # The pages of the book on folded twintails no longer stand behind the open rings.
     urls = [{page["url"] for page in shown["record"]["visual_traits"]["en"]["references"]} for shown in (rings, folded)]
     assert urls[0] and urls[1] and not urls[0] & urls[1]
+
+
+def test_name_of_a_braid_and_of_four_tails_shows_both(lookup):
+    assert [row["id"] for row in lookup("search", "四股辮")[1]["results"]] == [
+        selected_ids().get(key) for key in ("hair:four_strand_braid", "quad_tails")
+    ]
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):

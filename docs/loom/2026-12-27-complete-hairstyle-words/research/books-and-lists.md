@@ -27,10 +27,11 @@ picture of a book is stored.
   has; acceptance testing found them missing. `anime-tags` holds the looks that only the rarer
   Danbooru hair tags name, each under its tag. `web-sweep` holds the common styles that web pages
   on hairstyles name and that none of the above had. A style was taken when at least three sites
-  name it, or when acceptance testing found it missing. 90 names are left out: 37 because only two
-  sites name them, 47 because only one does, 2 because they are only a size of a style that is in,
-  3 because the pages agree on no single look, and 1 because it is only the bob version of a style
-  that is in.
+  name it, or when acceptance testing found it missing. 105 names are left out: 36 because only
+  two sites name them, 46 because only one does, 8 because they only combine looks that are in,
+  2 because they are only a size of a style that is in, 5 because the pages agree on no single look,
+  3 because they are a process without one look, 3 because they are a form of a held look and have
+  none of their own, and 2 because no page that could be opened uses the name.
 - `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
   change, each filled or left empty with a reason.
 
@@ -41,9 +42,9 @@ stands in at least two of the chosen lists (`lists`), or when at least two indep
 men's hairstyles list it (`mens-lists`). `common_because` names the first of these that holds. The
 mark was set before the research of the texts started.
 
-The styles of `web-sweep` are not common by this definition, but for one: none of the others has a
-heading in a book, stands in two of the chosen lists or on two of the men's pages. The exception is
-`hair:short_wolf`, which a book shows as a named example.
+The styles of `web-sweep` are not common by this definition, but for three: none of the others has
+a heading in a book, stands in two of the chosen lists or on two of the men's pages. The exceptions
+are `hair:short_wolf`, `hair:shukumo_kyosei` and `hair:digital_perm`, which a book names.
 
 `ek-000726` (hair rings) lost the mark. The book example that gave it, 変則ツインテール, shows tails
 folded back into hanging loops, which is the look of `folded_twintails`; that word has the mark now.
@@ -53,8 +54,8 @@ name, and an entry needs a Chinese, Japanese or English one.
 
 ## Totals of the change
 
-The change adds 506 entries. The look of 326 of them is verified, that of 132 is described but
+The change adds 516 entries. The look of 334 of them is verified, that of 134 is described but
 unverified, and 48 have no text yet. 141 of them carry an anime tag, and 74 tags became
 aliases of an entry. Of the entries from before the change, 163 differ: 99 have another text or
 other sources, 21 only list their synonyms in another order, because a name from a page or a book
-now goes before the label of a tag list. The dataset now holds 703 hair entries, 418 of them verified.
+now goes before the label of a tag list. The dataset now holds 713 hair entries, 426 of them verified.

@@ -1164,7 +1164,7 @@
 {"list": "web-sweep", "row": "pineapple", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "編みおろし", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "wedge haircut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "U cut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "U cut", "outcome": "added", "key_or_id": "hair:u_cut", "reason": ""}
 {"list": "web-sweep", "row": "羽毛剪", "outcome": "held", "key_or_id": "ek-011259", "reason": ""}
 {"list": "web-sweep", "row": "ソバージュ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "貝貝頭", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
@@ -1260,7 +1260,7 @@
 {"list": "web-sweep", "row": "scissor fade", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
 {"list": "web-sweep", "row": "burr cut", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
 {"list": "web-sweep", "row": "distressed locs", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
-{"list": "web-sweep", "row": "four-strand braid", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "four-strand braid", "outcome": "added", "key_or_id": "hair:four_strand_braid", "reason": ""}
 {"list": "web-sweep", "row": "comb coils", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
 {"list": "web-sweep", "row": "pineapple updo", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
 {"list": "web-sweep", "row": "Bandholz", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
@@ -1268,3 +1268,30 @@
 {"list": "web-sweep", "row": "collarbone cut", "outcome": "added", "key_or_id": "hair:collarbone_cut", "reason": ""}
 {"list": "web-sweep", "row": "half-up space bun", "outcome": "added", "key_or_id": "hair:half_up_space_buns", "reason": ""}
 {"list": "web-sweep", "row": "蛋捲頭", "outcome": "added", "key_or_id": "hair:danjuan_tou", "reason": ""}
+{"list": "web-sweep", "row": "Japanese straightening", "outcome": "added", "key_or_id": "hair:shukumo_kyosei", "reason": ""}
+{"list": "web-sweep", "row": "digital perm", "outcome": "added", "key_or_id": "hair:digital_perm", "reason": ""}
+{"list": "web-sweep", "row": "錫紙燙", "outcome": "added", "key_or_id": "hair:xizhi_tang", "reason": ""}
+{"list": "web-sweep", "row": "韓系波浪燙", "outcome": "added", "key_or_id": "hair:cs_wave_perm", "reason": ""}
+{"list": "web-sweep", "row": "claw clip updo", "outcome": "added", "key_or_id": "hair:claw_clip_updo", "reason": ""}
+{"list": "web-sweep", "row": "ストレートパーマ", "outcome": "left-out", "key_or_id": "", "reason": "no look of its own: hotpepper.jp/magazine/425423 and biteki.com/483671 say it makes hair straight just as 縮毛矯正 does and differs in the process (no hot iron). It suits light curl or undoing an earlier perm, and the finish shown is like natural straight hair, held as ek-000525"}
+{"list": "web-sweep", "row": "溫塑燙", "outcome": "left-out", "key_or_id": "", "reason": "the pages disagree on what it is: hk01.com/article/240701 (Hong Kong) equates it with 數碼曲髮, while bella.tw/articles/hair/52737 (Taiwan) lists 溫塑燙 and 數位燙 as separate techniques. So it is not a synonym of hair:digital_perm"}
+{"list": "web-sweep", "row": "S型捲", "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "web-sweep", "row": "韓系大波浪", "outcome": "held", "key_or_id": "ek-011352", "reason": ""}
+{"list": "web-sweep", "row": "漂髮", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "ブリーチ", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "bleached hair", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "黑長直", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-000016 (black hair), ek-000003 (long hair) and ek-000525 (straight hair). beauty321.com/post/42994 defines it as black, long hair without curl"}
+{"list": "web-sweep", "row": "黒髪ロング", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-000016 (black hair), ek-000003 (long hair) and ek-000525 (straight hair). beauty321.com/post/42994 defines it as black, long hair without curl"}
+{"list": "web-sweep", "row": "油頭推剪", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-001656 (hair slicked back) on top and ek-011256 (fade) at the sides. therighthairstyles.com/slick-back-fade-hairstyles-for-men pairs one with low, skin and taper fades"}
+{"list": "web-sweep", "row": "slick back fade", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-001656 (hair slicked back) on top and ek-011256 (fade) at the sides. therighthairstyles.com/slick-back-fade-hairstyles-for-men pairs one with low, skin and taper fades"}
+{"list": "web-sweep", "row": "髮簪盤髮", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: an updo, ek-002918, held with ek-001358 (hair stick) or ek-003123 (kanzashi). The shape is not fixed: biteki.com/1697886 shows a twisted bun (ek-000158), allabout.co.jp/gm/gc/475805 a 夜会巻き (ek-011498)"}
+{"list": "web-sweep", "row": "かんざしまとめ髪", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: an updo, ek-002918, held with ek-001358 (hair stick) or ek-003123 (kanzashi). The shape is not fixed: biteki.com/1697886 shows a twisted bun (ek-000158), allabout.co.jp/gm/gc/475805 a 夜会巻き (ek-011498)"}
+{"list": "web-sweep", "row": "V cut", "outcome": "added", "key_or_id": "hair:v_cut", "reason": ""}
+{"list": "web-sweep", "row": "ballerina bun", "outcome": "added", "key_or_id": "hair:ballerina_bun", "reason": ""}
+{"list": "web-sweep", "row": "clean-shaven", "outcome": "added", "key_or_id": "hair:clean_shaven", "reason": ""}
+{"list": "web-sweep", "row": "cornrow ponytail", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-011233 (cornrows) gathered into ek-000067 (ponytail)"}
+{"list": "web-sweep", "row": "afro fade", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-011256 (fade) at the sides and, for the top only, ek-003717 (afro), whose own look also has volume at the sides"}
+{"list": "web-sweep", "row": "ネオウルフ", "outcome": "left-out", "key_or_id": "", "reason": "the pages give the name no common look, and all of them treat it as a softer kind of ek-004357 (wolf cut)"}
+{"list": "web-sweep", "row": "五分刈り", "outcome": "left-out", "key_or_id": "", "reason": "one length step (about 9 mm) of ek-003564 (buzz cut, 丸刈り), with no look of its own beyond that length"}
+{"list": "web-sweep", "row": "哪吒頭", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 哪吒頭 for the double buns of ek-000288"}
+{"list": "web-sweep", "row": "海灘波浪", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 海灘波浪 for the beach waves of ek-011678"}

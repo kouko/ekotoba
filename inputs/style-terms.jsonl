@@ -2944,6 +2944,7 @@
 {"key": "hair:babylights"}
 {"key": "hair:balayage"}
 {"key": "hair:balbo_beard"}
+{"key": "hair:ballerina_bun"}
 {"key": "hair:bangs"}
 {"key": "hair:bantu_knots"}
 {"key": "hair:bao_ji"}
@@ -2987,6 +2988,8 @@
 {"key": "hair:chonmage_style"}
 {"key": "hair:chui_ji"}
 {"key": "hair:circle_beard"}
+{"key": "hair:claw_clip_updo"}
+{"key": "hair:clean_shaven"}
 {"key": "hair:collarbone_cut"}
 {"key": "hair:comb_over"}
 {"key": "hair:comma_hair"}
@@ -2996,6 +2999,7 @@
 {"key": "hair:crew_cut"}
 {"key": "hair:crochet_braids"}
 {"key": "hair:croydon_facelift"}
+{"key": "hair:cs_wave_perm"}
 {"key": "hair:cuachichictli"}
 {"key": "hair:curled_ends"}
 {"key": "hair:curly_ponytail"}
@@ -3005,6 +3009,7 @@
 {"key": "hair:danjuan_tou"}
 {"key": "hair:devilock"}
 {"key": "hair:dido_flip"}
+{"key": "hair:digital_perm"}
 {"key": "hair:dojo_hige"}
 {"key": "hair:down_perm"}
 {"key": "hair:drop_fade"}
@@ -3039,6 +3044,7 @@
 {"key": "hair:fontange"}
 {"key": "hair:forkbeard"}
 {"key": "hair:forward_curl"}
+{"key": "hair:four_strand_braid"}
 {"key": "hair:freeform_locs"}
 {"key": "hair:french_bangs"}
 {"key": "hair:french_bob"}
@@ -3245,6 +3251,7 @@
 {"key": "hair:short_boxed_beard"}
 {"key": "hair:short_wolf"}
 {"key": "hair:shuibowen_juan"}
+{"key": "hair:shukumo_kyosei"}
 {"key": "hair:shuyin_ji"}
 {"key": "hair:side_cornrows"}
 {"key": "hair:side_part"}
@@ -3304,8 +3311,10 @@
 {"key": "hair:two-strand_twists"}
 {"key": "hair:two_loop_topknots"}
 {"key": "hair:tzotzocolli"}
+{"key": "hair:u_cut"}
 {"key": "hair:undone_topknot"}
 {"key": "hair:ura_mitsuami"}
+{"key": "hair:v_cut"}
 {"key": "hair:van_dyke_beard"}
 {"key": "hair:verdi_beard"}
 {"key": "hair:versailles_mori"}
@@ -3323,6 +3332,7 @@
 {"key": "hair:widows_peak"}
 {"key": "hair:wings_haircut"}
 {"key": "hair:wool_curl"}
+{"key": "hair:xizhi_tang"}
 {"key": "hair:yakaimaki"}
 {"key": "hair:yakko_mage"}
 {"key": "hair:yamamoto_cut"}

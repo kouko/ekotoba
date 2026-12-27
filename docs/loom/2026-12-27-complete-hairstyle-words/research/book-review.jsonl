@@ -78,7 +78,7 @@
 {"list": "9784758012270", "row": "縦ロール", "page": 34, "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
 {"list": "9784758012270", "row": "アフロヘア", "page": 35, "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
 {"list": "9784758012270", "row": "ストレートパーマ", "page": 35, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
-{"list": "9784758012270", "row": "縮毛矯正", "page": 35, "outcome": "held", "key_or_id": "ek-000525", "reason": ""}
+{"list": "9784758012270", "row": "縮毛矯正", "page": 35, "outcome": "added", "key_or_id": "hair:shukumo_kyosei", "reason": ""}
 {"list": "9784758012270", "row": "スティックパーマ", "page": 35, "outcome": "added", "key_or_id": "hair:stick_perm", "reason": ""}
 {"list": "9784758012270", "row": "巻き髪", "page": 35, "outcome": "added", "key_or_id": "hair:makigami_set_curls", "reason": ""}
 {"list": "9784758012270", "row": "内巻き", "page": 35, "outcome": "added", "key_or_id": "hair:inward_ends", "reason": ""}
@@ -199,7 +199,7 @@
 {"list": "9784758012270", "row": "ツインテール", "page": 93, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784758012270", "row": "お団子", "page": 93, "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
 {"list": "9784758012270", "row": "ツイスト", "page": 93, "outcome": "added", "key_or_id": "hair:twist_perm", "reason": ""}
-{"list": "9784758012270", "row": "デジタルパーマ", "page": 93, "outcome": "left-out", "key_or_id": "hair:digital_perm", "reason": "A perming technique; the source gives no look of its own."}
+{"list": "9784758012270", "row": "デジタルパーマ", "page": 93, "outcome": "added", "key_or_id": "hair:digital_perm", "reason": ""}
 {"list": "9784758012270", "row": "ボサボサ", "page": 93, "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
 {"list": "9784758012270", "row": "ポニテ", "page": 93, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784758012270", "row": "ツインテール", "page": 95, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
