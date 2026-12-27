@@ -53,4 +53,5 @@ rebuilds the plugin data and corrects the counts in README.md.
 6. The branches `test/2026-12-28-lean-and-fast-tests` and `feat/2026-12-26-expand-colour-culture` edit some same files; whichever merges later resolves them and rebuilds the data.
 7. agent-decided: a source that blocks programs or asks for a human check is left; it is not worked around.
 8. user-decided 2026-12-28: an item's text leaves colour out unless it identifies the item; a customary colour is worded as common, not required; styles always name colours. `inputs/records/guide.md` holds the rule.
-9. user-decided 2026-12-28: an item's text tells its common variants, such as lengths, where sourced. agent-decided after the user's question on the same day: garment lengths are describing words like the held sleeve lengths, so they are entries (cropped, short, long, mini, knee, midi, ankle, maxi), each text naming the items it is common for; no link field. `inputs/records/guide.md` holds the rule.
+9. user-decided 2026-12-28: an item's text tells its common variants, such as lengths, where sourced; no link field.
+10. agent-decided 2026-12-28, after the user's question: garment lengths are describing words like the held sleeve lengths, so they are entries whose texts name the items they are common for.
