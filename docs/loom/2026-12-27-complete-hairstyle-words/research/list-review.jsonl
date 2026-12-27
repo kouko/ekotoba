@@ -1295,3 +1295,126 @@
 {"list": "web-sweep", "row": "五分刈り", "outcome": "left-out", "key_or_id": "", "reason": "one length step (about 9 mm) of ek-003564 (buzz cut, 丸刈り), with no look of its own beyond that length"}
 {"list": "web-sweep", "row": "哪吒頭", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 哪吒頭 for the double buns of ek-000288"}
 {"list": "web-sweep", "row": "海灘波浪", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 海灘波浪 for the beach waves of ek-011678"}
+{"list": "near-tags", "row": "mizura", "outcome": "left-out", "key_or_id": "hair:age_mizura", "reason": "Broader: all mizura. The tag is on ek-011362."}
+{"list": "near-tags", "row": "anchor", "outcome": "left-out", "key_or_id": "hair:anchor_beard", "reason": "Namesake: ship's anchor. The tag is on ek-001607."}
+{"list": "near-tags", "row": "big_hair", "outcome": "left-out", "key_or_id": "hair:bouffant", "reason": "Broader: any big hair. The tag is on ek-001932."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:box_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "broccoli", "outcome": "left-out", "key_or_id": "hair:broccoli_haircut", "reason": "Namesake: vegetable. The tag is on ek-006394."}
+{"list": "near-tags", "row": "crew_cut", "outcome": "left-out", "key_or_id": "hair:brush_cut", "reason": "Sibling: crew cut is shorter at the sides and not bristling. The tag is on ek-011234."}
+{"list": "near-tags", "row": "hair_slicked_back", "outcome": "left-out", "key_or_id": "hair:brushed_back_bangs", "reason": "Broader: all hair is combed back. The tag is on ek-001656."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:bunkin_takashimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:burst_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "chevron_(symbol)", "outcome": "left-out", "key_or_id": "hair:chevron_moustache", "reason": "Namesake: V mark. No entry has the tag."}
+{"list": "near-tags", "row": "feixianji_(hairstyle)", "outcome": "left-out", "key_or_id": "hair:chigo_mage", "reason": "Sibling: the alias chigomage leads to this tag, which is the Chinese two-ring style; one tag fits only one entry. The tag is on ek-011296."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:chonmage_style", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "duck_tail", "outcome": "left-out", "key_or_id": "hair:ducktail", "reason": "Namesake: tail of a duck. No entry has the tag."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:eight_two_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "forehead", "outcome": "left-out", "key_or_id": "hair:exposed_forehead", "reason": "Broader: the forehead itself. The tag is on ek-000697."}
+{"list": "near-tags", "row": "mohawk", "outcome": "left-out", "key_or_id": "hair:fauxhawk", "reason": "Sibling: sides are shaved. The tag is on ek-003280."}
+{"list": "near-tags", "row": "french_braided_twintails", "outcome": "left-out", "key_or_id": "hair:french_braid", "reason": "Narrower: in two tails. No entry has the tag."}
+{"list": "near-tags", "row": "mutton_chops", "outcome": "left-out", "key_or_id": "hair:friendly_mutton_chops", "reason": "Broader: not joined by a moustache. The tag is on ek-011369."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:fukiwa", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:fukuro_tsuki", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:gakuya_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:genroku_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "flattop", "outcome": "left-out", "key_or_id": "hair:guile_cut", "reason": "Broader. The tag is on ek-011263."}
+{"list": "near-tags", "row": "hair_over_shoulder", "outcome": "left-out", "key_or_id": "hair:hair_swept_to_one_side", "reason": "Sibling: hair lies over one shoulder, whatever the parting. The tag is on ek-000607."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:half_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "flipped_hair", "outcome": "left-out", "key_or_id": "hair:haneke", "reason": "Broader. The tag is on ek-001185."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:hard_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "blunt_bangs", "outcome": "left-out", "key_or_id": "hair:heavy_bangs", "reason": "Sibling: cut straight, not thick. The tag is on ek-000133."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:hi_top_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "crew_cut", "outcome": "left-out", "key_or_id": "hair:high_and_tight", "reason": "Broader. The tag is on ek-011234."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:high_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "pompadour", "outcome": "left-out", "key_or_id": "hair:hisashigami", "reason": "Broader: also the men's style. The tag is on ek-003036."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:honda_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "horseshoe", "outcome": "left-out", "key_or_id": "hair:horseshoe_moustache", "reason": "Namesake: iron of a horse. The tag is on ek-006339."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:hosobake_ko_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:icho_gaeshi", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:icho_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "buzz_cut", "outcome": "left-out", "key_or_id": "hair:induction_cut", "reason": "Broader: any even clipper cut. The tag is on ek-003564."}
+{"list": "near-tags", "row": "connected_beard", "outcome": "left-out", "key_or_id": "hair:joined_sideburn_beard", "reason": "The notes disagree: moustache joined to the chin beard, or beard joined to the sideburns. No entry has the tag."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kamuro_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "undercut", "outcome": "left-out", "key_or_id": "hair:kariage", "reason": "Sibling: its wiki has the name 刈り上げ, but the long top falls over the clipped part. The tag is on ek-001447."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:katahazushi", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "kirigami", "outcome": "left-out", "key_or_id": "hair:kirikami", "reason": "Near spelling only: cut paper. No entry has the tag."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:ko_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:kobusho_fu", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kofun_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kogai_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kyofu_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "lampshade", "outcome": "left-out", "key_or_id": "hair:lampshade_moustache", "reason": "Namesake: lamp part. No entry has the tag."}
+{"list": "near-tags", "row": "mohawk", "outcome": "left-out", "key_or_id": "hair:liberty_spikes", "reason": "Sibling: sides are shaved. The tag is on ek-003280."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:lob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:low_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:maeagari_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:makigami_set_curls", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "single_hair_bun", "outcome": "left-out", "key_or_id": "hair:man_bun", "reason": "Broader: one bun on anybody. The tag is on ek-000492."}
+{"list": "near-tags", "row": "ringlets", "outcome": "left-out", "key_or_id": "hair:many_fine_ringlets", "reason": "Broader: any ringlets. The tag is on ek-002568."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:mash_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:mid_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:mitsuwa_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "half_up_bun", "outcome": "left-out", "key_or_id": "hair:modern_samurai_hair", "reason": "Broader: on anybody, sides not shaved. The tag is on ek-000775."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:momoware", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "monkey_tail", "outcome": "left-out", "key_or_id": "hair:monkey_tail", "reason": "Namesake: tail of a monkey. The tag is on ek-003251."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:mop_top", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:nage_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "lone_nape_hair", "outcome": "left-out", "key_or_id": "hair:nape_hair", "reason": "Narrower: a single lock. The tag is on ek-005803."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:nine_one_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:ofuku", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:oicho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:one_length", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:osafune", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:oshidori", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:otabako_bon", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:perm", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "queue", "outcome": "left-out", "key_or_id": "hair:queue", "reason": "Namesake: people in line. No entry has the tag."}
+{"list": "near-tags", "row": "flipped_bangs", "outcome": "left-out", "key_or_id": "hair:raised_bangs", "reason": "Related: fringe flipped, not lifted off the forehead. The tag is on ek-011542."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:ryowa", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "mizura", "outcome": "left-out", "key_or_id": "hair:sage_mizura", "reason": "Broader: all mizura. The tag is on ek-011362."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:sakayaki", "reason": "Related: the shaved crown is one part of it. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:sakko", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "high_ponytail", "outcome": "left-out", "key_or_id": "hair:samurai_hair", "reason": "Broader. The tag is on ek-000444."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:seven_three_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:shimada_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:shingle_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:short_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:side_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "long_sideburns", "outcome": "left-out", "key_or_id": "hair:sidewhiskers", "reason": "Sibling. The tag is on ek-001713."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:six_four_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:skin_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "updo", "outcome": "left-out", "key_or_id": "hair:sokuhatsu", "reason": "Broader: any updo. The tag is on ek-002918."}
+{"list": "near-tags", "row": "spiked_hair", "outcome": "left-out", "key_or_id": "hair:spiky_front", "reason": "Broader: spikes anywhere. The tag is on ek-000489."}
+{"list": "near-tags", "row": "sprout", "outcome": "left-out", "key_or_id": "hair:sprout", "reason": "Namesake: plant. No entry has the tag."}
+{"list": "near-tags", "row": "hair_down", "outcome": "left-out", "key_or_id": "hair:suihatsu", "reason": "Broader: any untied hair. The tag is on ek-000963."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:suisha_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:sumi_maegami", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:taper_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "datehyogo", "outcome": "left-out", "key_or_id": "hair:tate_hyogo", "reason": "Sibling: one tall loop, not two fans; the label 立兵庫 is machine-made. No entry has the tag."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:temple_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:tojin_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:tsubushi_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "rainbow_hair_shine", "outcome": "left-out", "key_or_id": "hair:tsuya", "reason": "Narrower: gloss in rainbow colours. No entry has the tag."}
+{"list": "near-tags", "row": "shuangyaji", "outcome": "left-out", "key_or_id": "hair:two_loop_topknots", "reason": "Broader: two buns or loops. The tag is on ek-011528."}
+{"list": "near-tags", "row": "waffle", "outcome": "left-out", "key_or_id": "hair:waffle_perm", "reason": "Namesake: food. No entry has the tag."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:wakashu_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "thick_mustache", "outcome": "left-out", "key_or_id": "hair:walrus_moustache", "reason": "Broader: any thick moustache. The tag is on ek-004078."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:wareshinobu", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:wari_kanoko", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "waves", "outcome": "left-out", "key_or_id": "hair:waves_hairstyle", "reason": "Namesake: water. The tag is on ek-002340."}
+{"list": "near-tags", "row": "wings", "outcome": "left-out", "key_or_id": "hair:wings_haircut", "reason": "Namesake: wings. The tag is on ek-000097."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:wool_curl", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:yakko_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "split-color_hair", "outcome": "left-out", "key_or_id": "hair:yinyang_tou", "reason": "Related: two colours, not half shaved. The tag is on ek-001576."}
+{"list": "near-tags", "row": "datehyogo", "outcome": "left-out", "key_or_id": "hair:yoko_hyogo", "reason": "Unclear: the label is 伊達兵庫, by some sources another name of 横兵庫; the tag's note says only a rounder kind of hyogo knot. No entry has the tag."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:yuiwata", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:zaimokuya_fu", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:zigzag_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "hair_bun", "outcome": "left-out", "key_or_id": "hair:messy_bun", "reason": "Broader: any bun. The tag is on ek-000158."}
+{"list": "near-tags", "row": "gradient_hair", "outcome": "left-out", "key_or_id": "hair:balayage", "reason": "Broader: any gradual change of colour. The tag is on ek-000268."}
+{"list": "near-tags", "row": "wolf_cut", "outcome": "left-out", "key_or_id": "hair:hush_cut", "reason": "Sibling: also a layered cut with thin ends. The tag is on ek-004357."}
+{"list": "near-tags", "row": "layered_hair", "outcome": "left-out", "key_or_id": "hair:butterfly_cut", "reason": "Broader: any layers. The tag is on ek-011341."}
+{"list": "near-tags", "row": "wavy_hair", "outcome": "left-out", "key_or_id": "hair:hollywood_waves", "reason": "Broader: any waves. The tag is on ek-000345."}
+{"list": "near-tags", "row": "feixianji_(hairstyle)", "outcome": "left-out", "key_or_id": "hair:feitian_ji", "reason": "Sibling: 飛仙髻 with two rings, whereas 飛天髻 has several; the label 飞天髻 is machine-made. The tag is on ek-011296."}
+{"list": "near-tags", "row": "shuangyaji", "outcome": "left-out", "key_or_id": "hair:zongjiao", "reason": "Sibling: girls' two buns or loops, not the children's two horns; the label 总角 stands on mizura, a Japanese men's style. The tag is on ek-011528."}

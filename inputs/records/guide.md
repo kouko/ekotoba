@@ -239,6 +239,8 @@ Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take anot
   `urn:isbn:<ISBN-13>#page=<page>`: the ISBN in digits only, and the page number as
   printed on the page, not that of the scan. `retrieved` is the day you read the page. If a
   book prints no ISBN-13, stop and ask; never invent one.
+- Before you cite a book, register it in `inputs/sources.json` with the url
+  `urn:isbn:<ISBN-13>` and its `language`. The build refuses any other ISBN or language.
 - All pages of one book are one source.
 - A translated edition is the same source as its original. So a text cites the Japanese
   edition only. The Chinese edition 《这样画发型最好看》 supplies names only.
@@ -605,7 +607,8 @@ author `families` and `conditions` are `null`.
 
 Whether a word names the entry. `supported` and `refuted` need references under the
 rule in part 3; `unsettled` may have none. The build shows a `supported` word as confirmed by
-the AI and an `unsettled` one as unconfirmed.
+the AI and an `unsettled` one as unconfirmed. An `unsettled` row with `language` null holds the
+anime tag of the entry instead, when the tag names only a part of what the word names.
 
 ```jsonl
 {"id": "ek-999001", "language": "zh", "value": "範例底片", "verdict": "supported", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}]}

@@ -20,7 +20,9 @@ research.jsonl    one researched value per row:
                           read; "retrieved" is a date like "2026-12-24". A page of a
                           printed book has the url
                           "urn:isbn:<ISBN-13, digits only>#page=<printed page>" and
-                          the title of the book. So may every "url" below
+                          the title of the book. sources.json must register the
+                          book with the url "urn:isbn:<ISBN-13>" and its
+                          "language". So may every "url" below
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
     "credit_note"         only with the field "created", and optional: a text in Chinese
@@ -95,7 +97,8 @@ synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: 
                   "verdict" is "supported" or "refuted", which need references, or
                   "unsettled". A supported one counts as confirmed by the AI, in
                   any entry. An unsettled one is kept, the AI cannot confirm it,
-                  and it does not block the build
+                  and it does not block the build. With "language" null the value is
+                  the anime tag of the entry, whose verdict can only be "unsettled"
 
 source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "id"
@@ -106,7 +109,8 @@ source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "quote"               the passage word for word, at most QUOTE_LIMIT characters,
                           or null when it cannot be read or reused
     "reason"              why there is no quote, else null. A page with the reason
-                          REUSE_BANNED in one row is quoted in none
+                          REUSE_BANNED in one row is quoted in none. A page of a
+                          book always has it
 
 source-paraphrases.jsonl   what a page that forbids quoting or reprinting says, reworded:
     "id", "field", "url", "language"   as in the row of source-quotes.jsonl for that
@@ -194,6 +198,7 @@ from pipeline.files import read_rows
 
 RESEARCH_SOURCE = "ekotoba-research"
 STYLEBOOK_SOURCE = "comfyui-stylebook"
+BOOK_PREFIX = "urn:isbn:"  # with the ISBN-13, the url of a book in sources.json
 OWN_SOURCE = "ekotoba"
 # The highest id given before the design words. Ids only ever grow and stay with
 # their word, so this tells the words that always get a record.
@@ -237,7 +242,7 @@ class Records:
     required: set  # ids of the entries whose values must be verified, the named creators included
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
-    verdicts: dict  # (entry id, language, normalised text) of a name or synonym -> its verdict
+    verdicts: dict  # (entry id, language or None, normalised text) of a name, synonym or tag -> its verdict
     left_off_quotes: list  # rows of source-quotes.jsonl whose page no published value of the field cites
     left_off_paraphrases: list  # {"paraphrase": row of source-paraphrases.jsonl, "reason": "uncited", "unchecked",
     #                              "changed" since its check, or "unsupported"}
@@ -616,7 +621,12 @@ class _Files:
         self.entries = {entry["id"]: entry for entry in entries}
         self._groups = _groups(inputs)
         self._removed = removed
-        self._sources = removed.union(json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"])
+        sources = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"]
+        self._sources = removed.union(sources)
+        self._books = {
+            source["url"].removeprefix(BOOK_PREFIX): source.get("language")
+            for source in sources.values() if (source["url"] or "").startswith(BOOK_PREFIX)
+        }
         self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
         self._decided = set()
         self.stylebook = _read(inputs, "stylebook.jsonl", self._stylebook_key)
@@ -695,7 +705,7 @@ class _Files:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
         _check_language(row["origin_language"])
-        _check_references(row["references"])
+        self._check_references(row["references"])
         if row["origin_language_note"] is not None:
             _check_text(row["origin_language_note"])
             languages = {_main_language(reference["language"]) for reference in row["references"]}
@@ -733,10 +743,12 @@ class _Files:
     def _evidence_key(self, row):
         _check_fields(row, "id", "language", "value", "verdict", "references")
         self._check_entry(row["id"])
-        _check(row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
+        is_tag = row["language"] is None
+        _check(is_tag or row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
         _check_text(row["value"])
         _check(row["verdict"] in ("supported", "refuted", "unsettled"), f"unknown verdict {row['verdict']!r}")
-        _check_references(row["references"])
+        _check(not is_tag or row["verdict"] == "unsettled", "the verdict on an anime tag can only be unsettled")
+        self._check_references(row["references"])
         _check(row["references"] or row["verdict"] == "unsettled", f"{row['verdict']} without references")
         return row["id"], row["language"], normalise(row["value"])
 
@@ -749,6 +761,7 @@ class _Files:
             _check_text(reason)
         else:
             _check_passage(quote, "quote")
+        _check(not _is_book(row["url"]) or reason == REUSE_BANNED, f"a book page needs the reason {REUSE_BANNED!r}")
         return row["id"], row["field"], row["url"]
 
     def _paraphrase_key(self, row):
@@ -771,8 +784,27 @@ class _Files:
         field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
         self._check_entry(row["id"], is_creator=False if field == "conditions" else None)
-        _check_address(row["url"])
-        _check_language(row["language"])
+        self._check_page(row)
+
+    def _check_page(self, page):
+        """Check the address and language of a page; those of a book must be registered in sources.json."""
+        _check_address(page["url"])
+        _check_language(page["language"])
+        if _is_book(page["url"]):
+            isbn = _page(page["url"])[0]
+            _check(isbn in self._books, f"sources.json has no book with the ISBN {isbn}")
+            language = self._books[isbn]
+            _check(page["language"] == language, f"the book {isbn} is in {language!r}, not {page['language']!r}")
+
+    def _check_references(self, references):
+        _check(type(references) is list, "references is no list")
+        for reference in references:
+            _check_fields(reference, "title", "url", "language", "retrieved")
+            _check_text(reference["title"])
+            self._check_page(reference)
+            _check_date(reference["retrieved"])
+        urls = [reference["url"] for reference in references]
+        _check(len(set(urls)) == len(urls), "a page occurs twice in references")
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
@@ -920,15 +952,3 @@ def _check_outcome(check):
 def _check_date(content):
     _check(re.fullmatch(r"\d{4}-\d\d-\d\d", content), f"{content!r} is no date")
     date.fromisoformat(content)
-
-
-def _check_references(references):
-    _check(type(references) is list, "references is no list")
-    for reference in references:
-        _check_fields(reference, "title", "url", "language", "retrieved")
-        _check_text(reference["title"])
-        _check_address(reference["url"])
-        _check_language(reference["language"])
-        _check_date(reference["retrieved"])
-    urls = [reference["url"] for reference in references]
-    _check(len(set(urls)) == len(urls), "a page occurs twice in references")

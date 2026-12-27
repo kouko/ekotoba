@@ -64,7 +64,7 @@ BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
     "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
-    "mens-pages", "general-pages", "anime-tags", "web-sweep",
+    "mens-pages", "general-pages", "anime-tags", "near-tags", "web-sweep",
 }
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
@@ -963,10 +963,20 @@ def test_open_hair_rings_and_folded_twintails_are_two_looks(lookup):
     assert urls[0] and urls[1] and not urls[0] & urls[1]
 
 
-def test_name_of_a_braid_and_of_four_tails_shows_both(lookup):
-    assert [row["id"] for row in lookup("search", "四股辮")[1]["results"]] == [
-        selected_ids().get(key) for key in ("hair:four_strand_braid", "quad_tails")
-    ]
+@pytest.mark.parametrize(("name", "keys"), [
+    ("四股辮", ["hair:four_strand_braid", "quad_tails"]), ("飛仙髻", ["hair_rings", "hair:hollow_ring_updo"]),
+])
+def test_name_of_two_looks_shows_both(lookup, name, keys):
+    assert [row["id"] for row in lookup("search", name)[1]["results"]] == [selected_ids().get(key) for key in keys]
+
+
+@pytest.mark.parametrize(("key", "tag"), [
+    ("hair:french_braid", "french_braided_ponytail"), ("hair:dutch_braid", "dutch_braided_ponytail"),
+])
+def test_tag_narrower_than_its_word_is_unconfirmed(lookup, key, tag):
+    entry = lookup("show", selected_ids()[key])[1]["entry"]
+
+    assert (entry["anime_tag"]["value"], entry["anime_tag"]["confirmed_by"]) == (tag, None)
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):

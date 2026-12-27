@@ -149,6 +149,8 @@ def stored(inputs):  # noqa: F811
     def add_sources(register):
         for name in ("ekotoba-research", "comfyui-stylebook"):
             register["sources"][name] = {**register["sources"]["ekotoba"], "name": name}
+        for isbn in ("9780000000002", "9780000000019"):
+            register["sources"][isbn] = {**register["sources"]["ekotoba"], "url": f"urn:isbn:{isbn}", "language": "ja"}
 
     edit_json(inputs / "categories.json", add_places)
     edit_json(inputs / "sources.json", add_sources)
@@ -332,7 +334,6 @@ def test_unverified_text_keeps_its_book(stored, out):  # noqa: F811
         ({"references": [page("ja"), {**page("en", "ja"), "url": "https://ja.example.org/en"}]}, {}, None),
         ({"references": [wikipedia("ja"), wikipedia("en")]}, {}, None),
         ({"references": [book(), book(isbn="9780000000019")]}, {}, None),
-        ({"references": [book(), book(13, language="en")]}, {}, None),
         ({"references": [book(), page("en")]}, {}, "ai"),
         ({"references": [wikipedia("ja"), page("en")]}, {}, "ai"),
         ({"references": [page("zh"), page("en")]}, {}, None),
@@ -341,7 +342,7 @@ def test_unverified_text_keeps_its_book(stored, out):  # noqa: F811
         ({}, {"result": "unsupported", "reason": "No page mentions hair."}, None),
         ({}, {}, "ai"),
     ],
-    ids=["one-language", "one-host", "two-wikipedias", "books-of-one-language", "pages-of-one-book",
+    ids=["one-language", "one-host", "two-wikipedias", "books-of-one-language",
          "book-and-web-page", "wikipedia-and-another", "no-origin-language", "origin-language-explained", "copied-page", "unsupported",
          "two-sources"],
 )
@@ -764,6 +765,15 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
         pytest.param("research", {**TRAIT, "references": [book(isbn="9780000000003")]}, "check digit", id="isbn-check-digit"),
         pytest.param("research", {**TRAIT, "references": [book("")]}, "printed page", id="book-page-malformed"),
         pytest.param("source-quotes", source_quote(url="urn:isbn:9780000000002"), "printed page", id="book-page-missing"),
+        pytest.param("research", {**TRAIT, "references": [book(), book(isbn="9780000000026", language="zh")]},
+                     "no book .*9780000000026", id="unregistered-edition"),
+        pytest.param("research", {**TRAIT, "references": [book(), book(13, language="en")]}, "is in 'ja', not 'en'",
+                     id="book-in-another-language"),
+        pytest.param("source-paraphrases", source_paraphrase(url=book(isbn="9780000000026")["url"]),
+                     "no book .*9780000000026", id="paraphrase-of-an-unregistered-book"),
+        pytest.param("source-quotes", source_quote(url=book()["url"]), "reuse not allowed", id="quoted-book"),
+        pytest.param("source-quotes", banned_page(url=book()["url"], reason="The book is lost."), "reuse not allowed",
+                     id="book-with-another-reason"),
         ("research", {**TRAIT, "references": [{**page("ja"), "retrieved": "yesterday"}]}, "yesterday"),
         ("research", {**TRAIT, "origin_language_note": "No page."}, "origin_language_note"),
         ("research", original_name(language="ja"), "'ja'"),
@@ -802,6 +812,8 @@ TRAIT = research(TERM, "visual_traits", "en", "Bright hair.")
          "references"),
         ("synonym-evidence", {"id": TERM, "language": "en", "value": "glow", "verdict": "refuted",
                               "references": [{**page("ja"), "url": "https://dic.pixiv.net./a/x"}]}, "dic.pixiv.net"),
+        pytest.param("synonym-evidence", {"id": TERM, "language": None, "value": "glow", "verdict": "supported",
+                                          "references": [page("ja")]}, "unsettled", id="supported-tag"),
         pytest.param("source-quotes", source_quote(quote="光" * 301), "300", id="quote-over-300-characters-rejected"),
         ("source-quotes", source_quote(quote="髪が明るく\n光る。"), "line break"),
         ("source-quotes", source_quote(reason="The site forbids reuse."), "either a quote or a reason"),

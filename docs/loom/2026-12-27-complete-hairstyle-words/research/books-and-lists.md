@@ -31,9 +31,15 @@ picture of a book is stored.
   two sites name them, 46 because only one does, 8 because they only combine looks that are in,
   2 because they are only a size of a style that is in, 5 because the pages agree on no single look,
   3 because they are a process without one look, 3 because they are a form of a held look and have
-  none of their own, and 2 because no page that could be opened uses the name.
+  none of their own, and 2 because no page that could be opened uses the name. `near-tags` holds
+  the 123 anime tags that came close to an added word but were not attached to it: `row` is the tag,
+  `key_or_id` the word, and `reason` says how the two differ and which entry has the tag. The first
+  tag review found 119 near tags. Three of them were attached later, and seven came with later words.
 - `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
   change, each filled or left empty with a reason.
+- `priority-outcomes.jsonl`: the result of the text research, one row for each of 633 words: 426
+  verified, 189 unverified, 14 held by another entry and 4 left out, each with a reason.
+  `identity_note` tells some words from their neighbours.
 
 ## The common mark
 
@@ -56,6 +62,7 @@ name, and an entry needs a Chinese, Japanese or English one.
 
 The change adds 516 entries. The look of 334 of them is verified, that of 134 is described but
 unverified, and 48 have no text yet. 141 of them carry an anime tag, and 74 tags became
-aliases of an entry. Of the entries from before the change, 163 differ: 99 have another text or
-other sources, 21 only list their synonyms in another order, because a name from a page or a book
-now goes before the label of a tag list. The dataset now holds 713 hair entries, 426 of them verified.
+aliases of an entry. Of the entries from before the change, 163 differ: 99 gained a
+research record, which none of them had before, and 21 only list their synonyms in another order,
+because a name from a page or a book now goes before the label of a tag list. The dataset now holds
+713 hair entries, 426 of them verified.

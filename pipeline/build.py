@@ -24,7 +24,8 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
                   and optionally "removed": [source id]
     source        a source of the output format, and optionally
                   "separate_descriptions": true to keep its descriptions in
-                  descriptions-<source id>.jsonl
+                  descriptions-<source id>.jsonl. A printed book has the url
+                  "urn:isbn:<ISBN-13>" and its "language"
     priority      first source wins; fields are "names.zh", "descriptions.zh",
                   "anime_tag" and so on. "names.*" also ranks synonyms. A claim
                   whose source is not listed for its field fails the build
@@ -112,9 +113,9 @@ styles, the checked terms and the creators that common styles name. An entry of
 that main category whose id is above LAST_ID_BEFORE_RECORDS, and so came with the
 style records, is core only as a common style or as a technique that one names,
 whatever its core flag. Every link of a common style must be verified, so in a
-published dataset each such technique is a verified one. A name or synonym that
-the same file calls unsettled stays unconfirmed, whatever the AI confirmed, and
-does not hold back the dataset.
+published dataset each such technique is a verified one. A name, synonym or anime
+tag that the same file calls unsettled stays unconfirmed, whatever the AI
+confirmed, and does not hold back the dataset.
 
 To remove a source, move its id from "sources" and "priority" to "removed" and
 pass the claims of every source, those of the removed one included. Its claims
@@ -279,7 +280,9 @@ def build(inputs, claims, out):
             for entry_id in sorted([row["id"] for row in selection if row["status"] == "retired"] + newly_retired)
         ),
         "sources.json": _document({
-            source_id: {name: value for name, value in source.items() if name != "separate_descriptions"}
+            source_id: {
+                name: value for name, value in source.items() if name not in ("separate_descriptions", "language")
+            }
             for source_id, source in sources.items()
         }),
     }
@@ -692,15 +695,16 @@ def _values(entry):
 
 
 def _verdict(entry, field, language, value, verdicts):
-    """Return the verdict on a name or synonym, or None if there is none."""
-    return verdicts.get((entry["id"], language, normalise(value["value"]))) if field in ("names", "synonyms") else None
+    """Return the verdict on a name, synonym or anime tag, or None if there is none."""
+    has_verdict = field in ("names", "synonyms", "anime_tag")
+    return verdicts.get((entry["id"], language, normalise(value["value"]))) if has_verdict else None
 
 
 def _confirm(entries, confirmations, core, verdicts):
     """Set "confirmed_by" where a confirmation holds the hash of the present value.
 
-    For a name or synonym with a verdict, "supported" confirms it in the name of
-    the AI, and "unsettled" leaves it to the user.
+    For a name, synonym or anime tag with a verdict, "supported" confirms it in
+    the name of the AI, and "unsettled" leaves it to the user.
     """
     outside_core = {entry["id"] for entry in entries} - core
     confirmed_by = {}
