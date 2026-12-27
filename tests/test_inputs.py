@@ -916,20 +916,24 @@ def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(buil
     assert lacking <= explained
 
 
-def common_hair_words():
-    """Return {key: its id} of the hair words whose texts were checked: the common ones, men's words included."""
+def described_hair_words():
+    """Return {key: its id} of the hair words whose texts were checked: the common ones, and all that this change added."""
     ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
-    listed = {row.get("id") or ids[row["key"]] for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if row["common"]}
+    listed = {
+        row.get("id") or ids[row["key"]]
+        for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if row["common"] or row["outcome"] == "added"
+    }
     return {key: entry_id for key, entry_id in ids.items() if entry_id in listed}
 
 
-def test_every_common_hair_word_is_verified_or_explained(built):
-    words = common_hair_words()
+def test_every_common_or_new_hair_word_is_verified_or_explained(built):
+    words = described_hair_words()
     verified = verified_words(built, words)
     required = {row["id"] for row in stored("records/required")}
 
-    assert len(words) == 291
+    assert len(words) == 422
     assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
+    assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
     assert verified.keys() == priority_outcomes("verified", HAIR_RESEARCH)
     # Only a Korean name of hair:drop_cut was found, so it is no word of the dataset.
     assert (words.keys() - verified.keys()) | {"hair:drop_cut"} == (
@@ -939,10 +943,10 @@ def test_every_common_hair_word_is_verified_or_explained(built):
     assert {key for key in verified if words[key] not in required} == set()
 
 
-def test_common_hair_word_with_unsupported_text_stays_unverified(built, capsys):
-    words, unverified = common_hair_words(), priority_outcomes("unverified", HAIR_RESEARCH)
+def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
+    words, unverified = described_hair_words(), priority_outcomes("unverified", HAIR_RESEARCH)
 
-    assert {"hair:stick_perm", "hair:conk", "hair:induction_cut"} <= unverified
+    assert {"hair:stick_perm", "hair:conk", "hair:induction_cut", "hair:shikha", "hair:wool_curl"} <= unverified
     for key in unverified:
         assert main(["show", words[key]], root=built[1]) == 0
         shown = capsys.readouterr().out
@@ -951,7 +955,7 @@ def test_common_hair_word_with_unsupported_text_stays_unverified(built, capsys):
 
 
 def test_whole_hairstyle_tells_its_elements(built):
-    records = verified_words(built, common_hair_words())
+    records = verified_words(built, described_hair_words())
     elements = {  # hairstyle -> what a reader needs in order to draw it: the fringe, the sides, the length, the parting
         "hime_cut": ("fringe|bangs", "side locks", "long"),
         "hair:mullet": ("top", "sides", "nape", "long"),
@@ -967,20 +971,22 @@ def test_whole_hairstyle_tells_its_elements(built):
 
 
 def test_hair_text_that_rests_on_a_book_names_the_book_and_its_page(built, capsys):
-    words = common_hair_words()
+    words = described_hair_words()
 
-    # One verified and one unverified word. The titles and pages are those of the printed books.
+    # A verified and an unverified word, common and not. The titles and pages are those of the printed books.
     for key, title, page, isbn in (
         ("hair:short_bob", "おんなのこの髪型カタログ", "16", "9784758012270"),
         ("hair:stick_perm", "おんなのこの髪型カタログ", "35", "9784758012270"),
+        ("hair:stiff_hair", "Paryiが全力で教える「髪」の描き方 ヘアスタイルにこだわる作画流儀", "105", "9784815607166"),
+        ("hair:osaetabo", "おんなのこの髪型カタログ", "75", "9784758012270"),
     ):
         assert main(["show", words[key]], root=built[1]) == 0
         lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("依據")]
         assert [line for line in lines if f"{title}\t第 {page} 頁\tISBN {isbn}\t日文" in line], key
 
 
-def test_hair_texts_hold_no_passage_of_a_book_and_cite_no_chinese_edition():
-    hair = set(common_hair_words().values())
+def test_hair_texts_hold_no_passage_of_a_book_or_barred_site_and_cite_no_chinese_edition():
+    hair = set(described_hair_words().values())
     pages = [page["url"] for row in stored("records/research") if row["id"] in hair for page in row["references"]]
     quotes = [row for row in stored("records/source-quotes") if row["url"].startswith("urn:isbn:")]
     books = {url.split("#")[0].removeprefix("urn:isbn:") for url in pages if url.startswith("urn:isbn:")}
@@ -988,6 +994,10 @@ def test_hair_texts_hold_no_passage_of_a_book_and_cite_no_chinese_edition():
     # The four Japanese books; a Chinese edition has a number that starts with 978957, 978986, 978626 or 9787.
     assert books == {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}
     assert quotes and {(row["quote"], row["reason"]) for row in quotes} == {(None, "reuse not allowed")}
+    # The terms of these two sites forbid reprinting.
+    sites = {"www.cnrtl.fr", "www.jef.or.jp"}
+    barred = [row for row in stored("records/source-quotes") if row["id"] in hair and urlsplit(row["url"]).hostname in sites]
+    assert barred and [row["id"] for row in barred if row["quote"]] == []
 
 
 def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_reading():

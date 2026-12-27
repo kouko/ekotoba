@@ -247,7 +247,7 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     assert ids_with_wording_that_sexualises_minors(dataset) == ([], [])
 
 
-@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut"])
+@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako"])
 def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(dataset, key):
     # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
     forbidden = "ショタ"
@@ -273,7 +273,7 @@ def test_hair_texts_describe_nobody_as_an_object_of_desire(dataset):
         for entry_id, record in dataset.records.items() if dataset.entries[entry_id]["category"]["value"] == "hair"
     }
 
-    assert sum(map(bool, hair.values())) > 240
+    assert sum(map(bool, hair.values())) > 415
     assert [entry_id for entry_id, text in hair.items() if wording.search(text)] == []
 
 
