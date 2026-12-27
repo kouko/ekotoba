@@ -305,6 +305,74 @@ def test_mapped_tag_does_not_stop_the_build_after_a_removal(inputs, cache, tmp_p
     assert entries["ek-000003"]["anime_tag"] is None
 
 
+def join_tags(inputs, key, *tags):
+    """Select the words of `map_tags`, retire watercolor_(medium), and join `tags` to `key`."""
+    map_tags(inputs)
+    edit_rows(inputs / "selection.jsonl", "id", "ek-000002", status="retired")
+    write(inputs / "mappings.jsonl", {"key": key, "same_tags": list(tags)})
+
+
+def shown(value):
+    return value and (value["value"], value["source"])
+
+
+def test_renamed_tag_becomes_an_alias_and_its_names_synonyms(inputs, cache, tmp_path):
+    join_tags(inputs, "cat_ears")
+    build(inputs, read_claims(inputs, cache), tmp_path / "before")
+    write(inputs / "mappings.jsonl", {"key": "cat_ears", "same_tags": ["box_braids"]})
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    before, after = (load(tmp_path / name).entries["ek-000001"] for name in ("before", "data"))
+    *aliases, added = after.pop("tag_aliases")
+    assert (aliases, shown(added)) == (before.pop("tag_aliases"), ("box_braids", "tagdb-updater"))
+    synonyms = before.pop("synonyms"), after.pop("synonyms")
+    new = {language: [shown(value) for value in synonyms[1][language] if value not in synonyms[0][language]]
+           for language in synonyms[1]}
+    assert new == {
+        "zh": [], "ja": [("ボックスブレイズ", "tagdb-updater")], "en": [("box braids", "tagdb-updater")],
+    }
+    assert after == before  # names, descriptions, anime tag and count
+
+
+@pytest.mark.parametrize(("key", "names", "synonyms", "description"), [
+    (
+        "design:round_table",  # its Chinese comes from a source that ranks after those of the tag
+        {"zh": ("圓桌", "getty-aat"), "ja": ("すいさい", "tagdb-updater"), "en": ("round table", "ekotoba")},
+        {"zh": ["水彩", "水彩畫"], "ja": ["円卓"], "en": ["watercolor"]},
+        ("圓形的家具。", "getty-aat"),
+    ),
+    (
+        "style:cat_ears",
+        {"zh": ("水彩", "wangjue520"), "ja": ("すいさい", "tagdb-updater"), "en": ("Cat Ears", "comfyui-stylebook")},
+        {"zh": ["水彩畫"], "ja": [], "en": ["watercolor"]},
+        ("用水彩顏料畫的作品", "amenorira"),
+    ),
+])
+def test_renamed_tag_fills_only_an_empty_language(key, names, synonyms, description, inputs, cache, tmp_path):
+    join_tags(inputs, key, "watercolor (medium)")
+
+    build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+    entry = load(tmp_path / "data").entries["ek-000003" if key == "design:round_table" else "ek-000004"]
+    assert {language: shown(value) for language, value in entry["names"].items()} == names
+    assert {language: [value["value"] for value in of] for language, of in entry["synonyms"].items()} == synonyms
+    assert shown(entry["descriptions"]["zh"]) == description
+    assert (entry["anime_tag"], entry["usage_count"]) == (None, None)
+
+
+@pytest.mark.parametrize(("key", "tags", "message"), [
+    ("cat_ears", ["no_such_tag"], "cat_ears.*'no_such_tag'.*no tag list"),
+    ("design:absent", ["box_braids"], "design:absent.*'box_braids'.*no such word"),
+    ("design:round_table", ["cat_ears"], "design:round_table.*'cat_ears'.*entry of its own"),
+    ("cat_ears", ["box_braids", "box braids"], "'box braids' is given twice"),
+])
+def test_impossible_same_tag_is_refused(key, tags, message, inputs, cache, tmp_path):
+    join_tags(inputs, key, *tags)
+
+    with pytest.raises((SourceError, BuildError), match=message):
+        build(inputs, read_claims(inputs, cache), tmp_path / "data")
+
+
 def test_values_carry_pinned_source(inputs, cache, tmp_path):
     build(inputs, read_claims(inputs, cache), tmp_path / "data")
 

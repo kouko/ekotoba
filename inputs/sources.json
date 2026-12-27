@@ -170,13 +170,13 @@
     ],
     "names.en": [
       "comfyui-stylebook", "wikidata", "tagcomplete", "tagdb-updater", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
-      "wangjue520", "movielabs", "web-page", "ekotoba"
+      "amenorira", "wangjue520", "movielabs", "web-page", "ekotoba"
     ],
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia", "getty-aat"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia", "getty-aat"],
     "anime_tag": ["tagcomplete", "tagdb-updater", "amenorira", "wangjue520"],
-    "tag_aliases": ["tagcomplete", "tagdb-updater"],
+    "tag_aliases": ["tagcomplete", "tagdb-updater", "amenorira", "wangjue520"],
     "usage_count": ["tagcomplete", "tagdb-updater", "amenorira", "wangjue520"]
   },
   "snapshots": {

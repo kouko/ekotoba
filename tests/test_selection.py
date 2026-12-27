@@ -193,14 +193,18 @@ def test_entry_shows_the_highest_count_and_its_list(root):
 
     shown = {
         entry["anime_tag"]["value"]: [
-            (entry[name]["value"], entry[name]["source"]) for name in ("anime_tag", "usage_count")
+            (value["value"], value["source"])
+            for value in (entry["anime_tag"], entry["usage_count"], entry["names"]["en"])
         ]
         for entry in load(root / "data").entries.values()
     }
     assert shown == {
-        "grape": [("grape", "tagcomplete"), (5000, "tagcomplete")],
-        "two_people": [("two_people", "amenorira"), (4000, "amenorira")],
-        "rare_thing": [("rare_thing", "tagdb-updater"), (1000, "tagdb-updater")],  # the first of equal lists
+        "grape": [("grape", "tagcomplete"), (5000, "tagcomplete"), ("grape", "tagcomplete")],
+        "two_people": [("two_people", "amenorira"), (4000, "amenorira"), ("two people", "amenorira")],
+        # The first of equal lists gives tag and count. The English name is that of the first list with the tag.
+        "rare_thing": [
+            ("rare_thing", "tagdb-updater"), (1000, "tagdb-updater"), ("rare thing", "tagcomplete"),
+        ],
     }
 
 
