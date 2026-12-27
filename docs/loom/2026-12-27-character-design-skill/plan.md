@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — plan
-intent: 2026-12-27-character-design-skill@d03928d
-spec: docs/loom/2026-12-27-character-design-skill/spec.md@f79ecb3
+intent: 2026-12-27-character-design-skill@4a07a73
+spec: docs/loom/2026-12-27-character-design-skill/spec.md@88e9f34
 charter: 1.1
 
 ## Task DAG
@@ -73,6 +73,11 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 - Files: plugin/skills/character-design/references/fields.md, plugin/skills/character-design/SKILL.md, plugin/skills/character-design/templates/*.md, plugin/skills/character-design/references/*.md, tests/test_character_design.py
 - Test: A16 positive: identifying-colour; negative: colour-forced. A23 positive: visible-in-outfit; boundary: hidden-with-reason. A25 positive: asked-colour; negative: unasked-colour. A26 positive: every-field-defined; negative: undefined-field.
 - Risk: REQ-16, REQ-23, REQ-25, REQ-26. Definitions move out of template comments into one file, so none stands twice. The field test drops 代表色, which the user removed, and keeps every other case.
+
+**W2-07 What each field is for**  after: W2-06  acceptance: 26
+- Files: plugin/skills/character-design/references/fields.md, tests/test_character_design.py
+- Test: A26 positive: purpose-given; negative: purpose-missing.
+- Risk: REQ-26. The definition test gains the purpose and keeps every other check. Purposes that claim an effect on a viewer without a source are worded as intent, not as proven fact (agent-decided).
 
 ## Simplicity check
 - One task for all method files — declined: three writers in parallel are faster, and the shared test and packet keep the marks alike
