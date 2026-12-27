@@ -197,6 +197,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
+HAIR_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-27-complete-hairstyle-words" / "research"
 
 
 def categories():
@@ -912,15 +913,17 @@ def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(buil
     assert lacking <= explained
 
 
-def test_no_word_of_the_camera_list_rests_on_a_site_that_forbids_automated_reading():
+def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_reading():
     ids = {row["key"]: row["id"] for row in stored("selection")}
     listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
     of_list = {row.get("id") or ids[row["key"]] for row in listed} - {ids[key] for key in VERIFIED_BEFORE_THE_SCAN}
     files = ("research", "source-quotes", "source-paraphrases")
     rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list]
-    hosts = {urlsplit(url).hostname for url in re.findall(r'https?://[^\s"]+', json.dumps([*rows, *listed]))}
+    names = [row["name"] for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl")]
+    hair = [(row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")] + names
+    hosts = {urlsplit(url).hostname for url in re.findall(r'https?://[^\s"]+', json.dumps([*rows, *listed, *hair]))}
 
-    assert len(rows) > 1000
+    assert len(rows) > 1000 and hair
     assert {host for host in hosts for site in BARRED_SITES if f".{host}".endswith(f".{site}")} == set()
 
 

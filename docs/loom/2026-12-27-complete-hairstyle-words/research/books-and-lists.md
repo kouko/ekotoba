@@ -1,0 +1,37 @@
+# Books and lists behind the hair words
+
+Only titles, page numbers and the names of hairstyles and elements are kept here. No passage or
+picture of a book is stored.
+
+## Books
+
+| Book | ISBN | Use |
+|---|---|---|
+| おんなのこの髪型カタログ (一迅社, 2011-08-05) | 9784758012270 | every named hairstyle and element reviewed; Japanese names taken |
+| マンガキャラの髪型資料集 (廣済堂出版, 2017-03-20) | 9784331520864 | the same |
+| Paryiが全力で教える「髪」の描き方 ヘアスタイルにこだわる作画流儀 (SBクリエイティブ, 2021-07-21) | 9784815607166 | the same |
+| デジタルツールで描く！ キャラクターを引き立てる髪の描き方 (マイナビ出版, 2016-08) | 9784839959654, from the [publisher's page](https://book.mynavi.jp/ec/products/detail/id=55931); the book prints none | the same |
+| 这样画发型最好看！ (中国青年出版社, 2018-06), the Chinese edition of the book above | 9787515350455 | read for Chinese names; none is cited from it, so it is no source of the dataset |
+| Chinese edition of the Paryi book | none | left out: an unofficial machine translation, so none of its names is used and it is not cited |
+
+## Files
+
+- `word-list.jsonl`: every word added or already held, with its names and their addresses. `empty`
+  gives the reason for each name that an added word lacks.
+- `book-review.jsonl`: every named hairstyle and element of the four Japanese books, by ISBN and
+  page, with its outcome: added, held, or left out with a reason.
+- `list-review.jsonl`: the same for the hairstyle branch of Getty AAT (`aat`), the hairstyle and
+  facial-hair pages of the English, Japanese and Chinese Wikipedia, and pages on men's hairstyles
+  (`mens-pages`).
+- `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
+  change, each filled or left empty with a reason.
+
+## The common mark
+
+A word is `common` when a book gives it a heading or a named example of its own (`book`), when it
+stands in at least two of the chosen lists (`lists`), or when at least two independent pages on
+men's hairstyles list it (`mens-lists`). `common_because` names the first of these that holds. The
+mark was set before the research of the texts started.
+
+One word that two men's pages list is left out of the dataset: `hair:drop_cut` has only a Korean
+name, and an entry needs a Chinese, Japanese or English one.

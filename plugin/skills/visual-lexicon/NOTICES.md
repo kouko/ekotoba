@@ -135,6 +135,55 @@ is furnished to do so, subject to the following conditions:
    OR THE USE OR OTHER DEALINGS IN THE WORK.
 ```
 
+## book-digital-kami
+
+- Name: デジタルツールで描く！ キャラクターを引き立てる髪の描き方
+- URL: urn:isbn:9784839959654
+- Version: マイナビ出版, 2016-08
+- Retrieved: 2026-12-27
+- Licence: no reuse licence; all rights reserved; only names and page numbers used
+
+Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
+in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+the Git repository. The book prints no ISBN; it is the one on the publisher's page,
+https://book.mynavi.jp/ec/products/detail/id=55931.
+
+## book-mangachara-no-kamigata
+
+- Name: マンガキャラの髪型資料集
+- URL: urn:isbn:9784331520864
+- Version: 廣済堂出版, 2017-03-20
+- Retrieved: 2026-12-27
+- Licence: no reuse licence; all rights reserved; only names and page numbers used
+
+Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
+in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+the Git repository.
+
+## book-onnanoko-no-kamigata
+
+- Name: おんなのこの髪型カタログ
+- URL: urn:isbn:9784758012270
+- Version: 一迅社, 2011-08-05
+- Retrieved: 2026-12-27
+- Licence: no reuse licence; all rights reserved; only names and page numbers used
+
+Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
+in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+the Git repository.
+
+## book-paryi-kami
+
+- Name: Paryiが全力で教える「髪」の描き方 ヘアスタイルにこだわる作画流儀
+- URL: urn:isbn:9784815607166
+- Version: SBクリエイティブ, 2021-07-21
+- Retrieved: 2026-12-27
+- Licence: no reuse licence; all rights reserved; only names and page numbers used
+
+Used for Japanese names and synonyms of hair words, each with the page that prints it. The rights
+in the book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+the Git repository.
+
 ## boorutan
 
 - Name: booru-japanese-tag
@@ -261,7 +310,7 @@ Changed: a few names were selected and reworded. Its images and annotations are 
 - Retrieved: 2026-12-25
 - Licence: CC0-1.0
 
-Used for names of design, camera and colour-scheme words, and for descriptions of design words in
+Used for names of design, camera, colour-scheme and hair words, and for descriptions of design words in
 `data/descriptions-getty-aat.jsonl`, which are the English and Chinese scope notes of the
 AAT. Each has the address of its AAT record. This dataset uses
 data of the J. Paul Getty Trust, which makes the Getty vocabularies available under CC0 1.0
@@ -458,7 +507,7 @@ NSFW-API Danbooru wiki dump.
 - Name: 網頁
 - Version: address of the page, shown with each value
 
-Used for names of design words that a page without a section of its own here uses, such as that
+Used for names of design, camera, colour-scheme and hair words that a page without a section of its own here uses, such as that
 of a museum, a maker or an encyclopedia. Only the name and the address of the page are
 stored, never its text. No licence is claimed for these pages; the rights in them stay with
 their owners.
@@ -471,7 +520,7 @@ their owners.
 - Licence: CC0-1.0
 
 Used for names and synonyms of authors, of style and texture terms and of some other
-words, and of design words, which have the address of the item instead of a revision.
+words, and of design and hair words, which have the address of the item instead of a revision.
 The structured data of Wikidata is dedicated to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 

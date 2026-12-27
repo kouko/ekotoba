@@ -10,8 +10,9 @@ lighting were added (commit c122cdf): for each id the hash of its tag and of
 every spelling that found it. fixtures/before-design.json holds the same for the
 dataset before design words were added and authors became creators (commit
 b40ad18), and fixtures/before-camera.json before camera, photography and
-colour-scheme words were added (commit 6c00289). Never make any of them again
-from a later dataset.
+colour-scheme words were added (commit 6c00289), and fixtures/before-hair.json
+before the hair words of books and web lists were added (commit 374a665). Never
+make any of them again from a later dataset.
 """
 
 import csv
@@ -31,6 +32,7 @@ from test_build import contents
 from test_inputs import (  # noqa: F401 (cache is a fixture)
     CAMERA_RESEARCH,
     ERAS,
+    HAIR_RESEARCH,
     REFUTED,
     SEXUALISES_MINORS,
     cache,
@@ -58,10 +60,19 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
 BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
 BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
+BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
+HAIR_LISTS = {
+    "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
+    "mens-pages",
+}
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
     "camcorder": "ek-005078", "square": "ek-005240", "ガラス越し": "ek-002509", "鋸齒狀": "ek-010527",
+}
+HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word outside hair that means something else
+    "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
+    "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
 }
 SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}, "close-up": {"大特写"}}  # search forms of REFUTED names
 MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
@@ -615,10 +626,10 @@ def selected_ids():
     return {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
 
 
-def camera_words(dataset):
+def camera_words(dataset, research=CAMERA_RESEARCH):
     """Return [(row of the word list, its entry or None)]."""
     ids = selected_ids()
-    rows = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
+    rows = read_rows(research / "word-list.jsonl")
     return [(row, dataset.entries.get(row.get("id") or ids.get(row["key"]))) for row in rows]
 
 
@@ -638,8 +649,16 @@ def camera_words(dataset):
     ("drone shot", "style:aerial"),
     ("extreme long shot", "very_wide_shot"),
     ("人像攝影", "style:portrait"),
+    ("French braid", "hair:french_braid"),
+    ("編み込み", "hair:french_braid"),
+    ("cornrow", "hair:cornrows"),
+    ("pixie cut", "hair:pixie_cut"),
+    ("mullet", "hair:mullet"),
+    ("taper fade", "hair:taper_fade"),
+    ("quiff", "hair:quiff"),
+    ("ツーブロック", "undercut"),
 ])
-def test_camera_or_scheme_word_is_found_by_name(lookup, name, key):
+def test_word_of_the_newer_lists_is_found_by_name(lookup, name, key):
     results = lookup("search", name)[1]["results"]
 
     assert [result["id"] for result in results[:1]] == [selected_ids().get(key)]
@@ -668,21 +687,38 @@ def test_colour_names_wait_for_their_own_change(lookup, name):
     assert [row["id"] for row in results if row["matched_field"].split(".")[0] in ("names", "synonyms")] == []
 
 
-def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
+def unsettled(rows, dataset):
+    """Return the rows that are neither in the dataset as they say nor left out with a reason."""
     ids = selected_ids()
+    return [
+        row["row"] for row in rows
+        if not (row["outcome"] == "added" and ids.get(row["key_or_id"]) in dataset.entries)
+        and not (row["outcome"] == "held" and row["key_or_id"] in dataset.entries)
+        and not (row["outcome"] == "left-out" and row["reason"].strip())
+    ]
 
-    def unsettled(rows):
-        return [
-            row["row"] for row in rows
-            if not (row["outcome"] == "added" and ids.get(row["key_or_id"]) in dataset.entries)
-            and not (row["outcome"] == "held" and row["key_or_id"] in dataset.entries)
-            and not (row["outcome"] == "left-out" and row["reason"].strip())
-        ]
 
+def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
     rows = read_rows(CAMERA_RESEARCH / "list-review.jsonl")
     assert {row["list"] for row in rows} == CHOSEN_LISTS
-    assert unsettled(rows) == []
-    assert unsettled([*rows, {**rows[0], "row": "no outcome", "outcome": ""}]) == ["no outcome"]
+    assert unsettled(rows, dataset) == []
+    assert unsettled([*rows, {**rows[0], "row": "no outcome", "outcome": ""}], dataset) == ["no outcome"]
+
+
+def test_every_hair_word_of_the_books_and_lists_has_an_outcome(dataset):
+    books, lists = read_rows(HAIR_RESEARCH / "book-review.jsonl"), read_rows(HAIR_RESEARCH / "list-review.jsonl")
+    added = {row["key"] for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if "key" in row}
+
+    assert {row["list"] for row in books} == {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}
+    assert {row["list"] for row in lists} == HAIR_LISTS
+    assert unsettled([*books, *lists], dataset) == []
+    assert {row["key_or_id"] for row in [*books, *lists] if row["outcome"] == "added"} == added
+
+
+def test_added_hair_row_that_the_dataset_lacks_is_named(dataset):
+    row = {"list": "9784758012270", "row": "架空ヘア", "outcome": "added", "key_or_id": "hair:not_in_the_data", "reason": ""}
+
+    assert unsettled([row], dataset) == ["架空ヘア"]
 
 
 def test_no_outcome_contradicts_a_name_or_another_list(dataset):
@@ -703,9 +739,10 @@ def test_no_outcome_contradicts_a_name_or_another_list(dataset):
     assert contradicting([*rows, {**rows[0], "row": "telephoto lens"}]) == {"color print film", "telephoto lens"}
 
 
-def test_every_name_of_the_word_list_is_held(dataset):
+@pytest.mark.parametrize("research", [CAMERA_RESEARCH, HAIR_RESEARCH], ids=["camera", "hair"])
+def test_every_name_of_the_word_list_is_held(dataset, research):
     missing = {}
-    for row, entry in camera_words(dataset):
+    for row, entry in camera_words(dataset, research):
         names = [*row["names"].values(), *sum(row["synonyms"].values(), [])]
         held = {normalise(text) for text in texts(entry, "names", "synonyms")} if entry else set()
         if entry is None or {normalise(name["value"]) for name in names} - held:
@@ -721,17 +758,66 @@ def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
     assert lost(before, dataset) == corrected_words("close-up", "wide_shot")
 
 
-def test_held_word_is_not_added_twice(dataset):
-    before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8")).keys()
+def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
+    before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
+
+    assert len(before) == 11185 and len(dataset.entries) > len(before)
+    assert lost(before, dataset) == {}
+
+
+@pytest.mark.parametrize(("fixture", "research", "two_senses"), [
+    (BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
+    (BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
+], ids=["camera", "hair"])
+def test_held_word_is_not_added_twice(dataset, fixture, research, two_senses):
+    before = json.loads(fixture.read_text(encoding="utf-8")).keys()
     owners = {}
     for entry_id in sorted(before & dataset.domain_entries["visual-basics"]):
         for name in filter(None, dataset.entries[entry_id]["names"].values()):
             owners.setdefault(normalise(name["value"]), entry_id)
-    added = [entry for row, entry in camera_words(dataset) if "key" in row and entry]
+    added = [entry for row, entry in camera_words(dataset, research) if "key" in row and entry]
     shared = {
         normalise(name["value"]): owners[normalise(name["value"])]
         for entry in added for name in filter(None, entry["names"].values()) if normalise(name["value"]) in owners
     }
 
     assert added and not {entry["id"] for entry in added} & before
-    assert shared == NAMES_WITH_TWO_SENSES
+    assert shared == two_senses
+
+
+def unexplained_gaps(rows, dataset):
+    """Return the (id, language) of `rows` whose name is neither held as they say nor missing for a reason."""
+    names = {(row["id"], row["language"]): dataset.entries[row["id"]]["names"][row["language"]] for row in rows}
+    return [
+        place for row in rows if (place := (row["id"], row["language"]))
+        and not (row["outcome"] == "filled" and names[place] and names[place]["value"] == row["name"]["value"])
+        and not (row["outcome"] == "empty" and names[place] is None and row["reason"].strip())
+    ]
+
+
+def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
+    rows = read_rows(HAIR_RESEARCH / "missing-names.jsonl")
+    before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
+    lacking = {
+        (key, language)
+        for key in before if dataset.entries[key]["category"]["value"] == "hair"
+        for language in ("zh", "ja") if not dataset.entries[key]["names"][language]
+    }
+
+    assert [sum(row["language"] == language for row in rows) for language in ("zh", "ja")] == [8, 74]
+    assert unexplained_gaps(rows, dataset) == []
+    assert lacking == {(row["id"], row["language"]) for row in rows if row["outcome"] == "empty"}
+
+
+def test_gap_without_a_reason_is_named(dataset):
+    row = next(row for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl") if row["outcome"] == "empty")
+
+    assert unexplained_gaps([{**row, "reason": " "}], dataset) == [(row["id"], row["language"])]
+
+
+def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
+    [word, *_] = lookup("search", "taper fade")[1]["results"]
+
+    assert (word["id"], word["names"]["zh"]) == (selected_ids().get("hair:taper_fade"), None)
+    assert main(["show", word["id"]], local_wiki=tmp_path / "absent.jsonl") == 0
+    assert "（無資料）" in capsys.readouterr().out
