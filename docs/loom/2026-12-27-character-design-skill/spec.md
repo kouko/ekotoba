@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — spec
-intent: 2026-12-27-character-design-skill@d03928d
-confirmed-behavior: 2026-12-27 @ad3e982
+intent: 2026-12-27-character-design-skill@4a07a73
+confirmed-behavior: 2026-12-27 @5789b49
 pre-build-review: not-required — private repository, one added skill made of instructions and templates, no dataset change and no change to an existing command
 
 ## Requirements
@@ -55,7 +55,7 @@ REQ-24 — A feature is written in full once
 REQ-25 — Colour for name, interface and goods
   WHEN the user mentions a game, a group or goods, or asks for it, the skill shall discuss an optional character colour (角色標示色, キャラクターカラー) of one colour or a combination; the skill shall never fill it in without the user's agreement, shall keep it out of every description meant for making a picture, and shall not treat a difference from the colours on the body as a contradiction → Acceptance #25
 REQ-26 — Every field is defined
-  The skill shall hold, for every field of the character file, a definition of what it holds, what does not belong in it and how it is written, and shall have the AI read the definitions before it fills in the file → Acceptance #26
+  The skill shall hold, for every field of the character file, a definition of what the information is for, what it holds, what does not belong in it and how it is written, and shall have the AI read the definitions before it fills in the file → Acceptance #26
 
 ## Design decision
 - One Markdown file per character, `characters/<name>.md` in the folder the user works in, unless the user names another place. It is not saved inside the plugin, because an update replaces that folder (agent-decided).
@@ -77,7 +77,7 @@ REQ-26 — Every field is defined
 - There is no field 代表色. The full colours already stand under hair, eyes and clothes, so that field held only one decision, which colour must survive a change of clothes, and 辨識特徵 already carries that rule. The one source found for a signature colour treats it as part of the palette. A character known by hair shape, an accessory or build needs no such colour (user-decided 2026-12-27).
 - 角色標示色 is a separate, optional row under 配色, named character color and キャラクターカラー. "Assigned color" was dropped because no use of it was found, "image color" because it means both kinds of colour and can be read as the colour of a picture. The row says that it is for name, interface and goods and need not be on the body. 成員色, 應援色 and メンバーカラー mean this row; for 代表色, 形象色 or イメージカラー with no clear meaning the skill asks (user-decided 2026-12-27).
 - An identifying colour that an outfit hides on purpose is named there with the reason (user-decided 2026-12-27).
-- The definitions of the fields stand in one file of their own, `references/fields.md`, and the template keeps only the form; a definition in two places would drift apart (user-decided that definitions exist, agent-decided where). They define the format, so they need no outside source; methods and their sources stay in the seven method files.
+- The definitions of the fields stand in one file of their own, `references/fields.md`, and the template keeps only the form; a definition in two places would drift apart (user-decided that definitions exist, agent-decided where). Each also says what the field is for: what it changes in a picture or in later work, and what goes wrong without it, so that the AI can judge what is worth writing (user-decided 2026-12-27). They define the format, so they need no outside source; methods and their sources stay in the seven method files.
 - 配色 holds 常用色, the colours usually worn, without shares. Each outfit has its own small colour table with pattern and shares (user-decided 2026-12-27). Its rows only repeat colours of garments and hair, so they have no lookup (agent-decided).
 - Five colour patterns are in the colour method as starting points, each with its evidence; the AI picks one by the impression and gives the reason, and may adjust it (user-decided 2026-12-27). Shares are a craft rule of thumb: neither 70:25:5 nor 60:30:10 could be traced to a study or an author.
 - Near colours that read as one when the figure is small are one group with one share, and may be divided inside it. No source for this was found, so it is marked as own suggestion (user-decided 2026-12-27).
