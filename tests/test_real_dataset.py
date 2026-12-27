@@ -671,6 +671,8 @@ def camera_words(dataset, research=CAMERA_RESEARCH):
     ("taper fade", "hair:taper_fade"),
     ("quiff", "hair:quiff"),
     ("ツーブロック", "undercut"),
+    ("bai-mage", "hair:kai_mage"),
+    ("Baichouchou", "hair:kai_no_ji_chocho"),
 ])
 def test_word_of_the_newer_lists_is_found_by_name(lookup, name, key):
     results = lookup("search", name)[1]["results"]
