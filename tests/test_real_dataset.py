@@ -5,16 +5,13 @@ in this file or in a failure message. The exception: a test that checks what
 the rebuild did with a dropped text names that text, to assert its presence or
 its absence in its entry.
 
-fixtures/before-expansion.json holds the dataset before styles, composition and
-lighting were added (commit c122cdf): for each id the hash of its tag and of
-every spelling that found it. fixtures/before-design.json holds the same for the
-dataset before design words were added and authors became creators (commit
-b40ad18), and fixtures/before-camera.json before camera, photography and
-colour-scheme words were added (commit 6c00289), and fixtures/before-hair.json
-before the hair words of books and web lists were added (commit 374a665).
-fixtures/before-counts.json holds it for the dataset before the counts of all
-lists were read (commit 8dd429a), with the hashes of `facts` too. Never make any
-of them again from a later dataset.
+fixtures/snapshot.json holds every entry of the dataset as `snapshot_rows` gives
+it: for each id the hash of its tag, of every spelling that finds it, and of its
+`facts`. Make it again only after a deliberate change of an entry, or when
+entries were added, and read its diff: each changed line is an entry that
+changed. The command, from the root of the repository:
+
+PYTHONPATH=.:tests:plugin/skills/visual-lexicon uv run python -c 'import json, test_real_dataset as t; t.SNAPSHOT.write_text(json.dumps(t.snapshot_rows(t.load(t.DATA)), separators=(",", ":")).replace("},", "},\n") + "\n")'
 """
 
 import csv
@@ -61,11 +58,9 @@ KNOWN_BAD_NAMES = [  # from source-research.md: the tag, and what a source wrong
     ("backlighting", "リムライティング"),
     ("jitome", "三白眼"),
 ]
-BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
-BEFORE_DESIGN = BEFORE.with_name("before-design.json")
-BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
-BEFORE_HAIR = BEFORE.with_name("before-hair.json")
-BEFORE_COUNTS = BEFORE.with_name("before-counts.json")
+SNAPSHOT = Path(__file__).parent / "fixtures" / "snapshot.json"
+# The highest id before each of these word lists was added; ids are given in order.
+LAST_BEFORE_DESIGN, LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-009593", "ek-010997", "ek-011187"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -82,7 +77,6 @@ HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word out
     "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
 }
-SIMPLIFIED_REFUTED = {"blue_hour": {"魔幻时刻"}, "backlighting": {"轮廓光"}, "close-up": {"大特写"}}  # search forms of REFUTED names
 MOVED = {  # key of the entry that a name left -> the name, its Simplified form, and the key of its new entry
     "chest_of_drawers": ("衣櫃", "衣柜", "design:wardrobe"),
     "couch": ("沙發床", "沙发床", "design:sofa_bed"),
@@ -250,7 +244,7 @@ def re_included_entries(dataset):
 def ids_with_wording_that_sexualises_minors(dataset):
     """Return the ids of such records, and of such entries among those added since before the design words."""
     is_forbidden = finder_of_wording_that_sexualises_minors()
-    added = dataset.entries.keys() - json.loads(BEFORE_DESIGN.read_text(encoding="utf-8")).keys()
+    added = {entry_id for entry_id in dataset.entries if entry_id > LAST_BEFORE_DESIGN}
     assert dataset.records and len(added) > 1150
     records = [
         entry_id
@@ -393,57 +387,92 @@ def test_style_of_several_families_is_listed_in_each(lookup):
         assert {key for key, families in shared.items() if family in families} <= {style["id"] for style in styles}
 
 
-# Acceptance 7
+# The snapshot of every entry
 
 
 def spelling_hash(text):
-    return hashlib.sha256(normalise(text).encode("utf-8")).hexdigest()[:8]
+    """Return a short hash of the exact text, so that a change of case or of an underscore shows too."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
 
 
 def spellings(entry):
     return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "anime_tag")}
 
 
-# These had no tag before the counts of all lists were read, and nothing of them is gone.
-TAG_BY_HIGHEST_COUNT = {"ek-006557", "ek-006619"}  # complementary_colors, retrofuturism
-JOINED_A_TAG = {  # entries without a tag that a common tag of the same name and meaning joined
-    "ek-009381", "ek-009657", "ek-009753", "ek-009812", "ek-009819", "ek-009882", "ek-009932", "ek-009952", "ek-009977",
-    "ek-010001", "ek-010213", "ek-010238", "ek-010327", "ek-010436", "ek-010490", "ek-010578", "ek-010741", "ek-010789",
-    "ek-010798", "ek-011077", "ek-011184",
-}
+def facts(entry):
+    """Return the hash of each main name, synonym and description with its language, and of the usage count."""
+    shown = [(field, language, entry[field][language]) for field in ("names", "descriptions") for language in LANGUAGES]
+    shown += [("synonyms", language, value) for language in LANGUAGES for value in entry["synonyms"][language]]
+    shown.append(("usage_count", None, entry["usage_count"]))
+    return {spelling_hash(f"{field} {language} {value['value']}") for field, language, value in shown if value}
 
 
-def tag_gained(before, *further):
-    """Return what `lost` gives for the entries of `before` that had no tag and have one now."""
-    return {key: {None} for key in before.keys() & (TAG_BY_HIGHEST_COUNT | JOINED_A_TAG | {*further})}
-
-
-def test_former_entries_keep_id_and_tag(dataset):
-    before = json.loads(BEFORE.read_text(encoding="utf-8"))
-    tags = {
-        key: entry["anime_tag"] and spelling_hash(entry["anime_tag"]["value"]) for key, entry in dataset.entries.items()
+def snapshot_rows(dataset):
+    """Return {id: the hashes of its tag, spellings and `facts`} of every entry, as fixtures/snapshot.json holds them."""
+    return {
+        key: {
+            "tag": spelling_hash(entry["anime_tag"]["value"]) if entry["anime_tag"] else None,
+            "words": sorted(map(spelling_hash, spellings(entry))),
+            "facts": sorted(facts(entry)),
+        }
+        for key, entry in sorted(dataset.entries.items())
     }
 
-    assert len(before) == 7517 and len(dataset.entries) > len(before)
-    changed = {key: {row["tag"]} for key, row in before.items() if tags.get(key, "gone") != row["tag"]}
-    assert changed == tag_gained(before)
+
+def lost(before, dataset):
+    """Return {id: hashes of its tag, spellings and `facts` that are gone} of each entry of `before` that lost any.
+
+    A tag gained counts as a change: the hash given is then None, for the entry that had no tag.
+    """
+    gone = {}
+    for key, row in before.items():
+        entry = dataset.entries.get(key)
+        kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
+        tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
+        words = set(row["words"]) - kept | set(row["facts"]) - (facts(entry) if entry else set())
+        if entry is None or words or tag != row["tag"]:
+            gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
+    return gone
 
 
-def test_former_words_are_found_except_the_refuted_ones(dataset):
-    before = json.loads(BEFORE.read_text(encoding="utf-8"))
-    ids = {row["key"]: row["id"] for row in stored("selection")}
-    corrected = {ids[key]: set().union(*names.values()) for key, names in REFUTED.items()}
-    for key, names in SIMPLIFIED_REFUTED.items():
-        corrected[ids[key]] |= names
-    corrected |= {ids[key]: set(names) for key, (*names, _) in MOVED.items()}
+def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
 
-    lost = {
-        key: words
-        for key, row in before.items()
-        if (words := set(row["words"]) - {spelling_hash(text) for text in spellings(dataset.entries[key])})
+    assert lost(snapshot, dataset) == {}
+    assert sorted(dataset.entries.keys() - snapshot.keys()) == []  # an entry added since is not guarded yet
+
+
+def test_each_kind_of_loss_or_change_is_named(dataset):
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    whole = "ek-000161"  # has a tag, a count, and a name and a description in each language
+    untagged = next(key for key, entry in dataset.entries.items() if not entry["anime_tag"])
+    entry = dataset.entries[whole]
+    other = {"value": "planted"}
+    synonyms = entry["synonyms"]
+    defects = {
+        "tag changed": (whole, {"anime_tag": other}),
+        "tag removed": (whole, {"anime_tag": None}),
+        "tag gained": (untagged, {"anime_tag": other}),
+        # The Chinese synonyms hold the same spelling, so only the language tells that it is gone.
+        "synonym lost": (whole, {"synonyms": {**synonyms, "en": synonyms["en"][1:]}}),
+        "case of a name changed": (whole, {"names": {**entry["names"], "en": {"value": "Chibi"}}}),
+        "count changed": (whole, {"usage_count": {"value": entry["usage_count"]["value"] + 1}}),
     }
+    for language in LANGUAGES:
+        defects |= {
+            f"{language} name lost": (whole, {"names": {**entry["names"], language: None}}),
+            f"{language} name changed": (whole, {"names": {**entry["names"], language: other}}),
+            f"{language} description changed": (whole, {"descriptions": {**entry["descriptions"], language: other}}),
+        }
 
-    assert lost == {key: {spelling_hash(name) for name in names} for key, names in corrected.items()}
+    named = {
+        kind: list(lost(snapshot, replace(dataset, entries={**dataset.entries, key: {**dataset.entries[key], **change}})))
+        for kind, (key, change) in defects.items()
+    }
+    without = {key: entry for key, entry in dataset.entries.items() if key != whole}
+
+    assert named == {kind: [key] for kind, (key, _) in defects.items()}
+    assert list(lost(snapshot, replace(dataset, entries=without))) == [whole]
 
 
 # Acceptance 8
@@ -536,44 +565,6 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 # Acceptance 6 and 10 of the design change
 
 
-GANGURO = "ek-010009"  # had no tag before the hair words; its own tag was added, and nothing of it is gone
-
-
-def facts(entry):
-    """Return the hash of each main name and description with its language, and of the usage count."""
-    shown = {(field, language): entry[field][language] for field in ("names", "descriptions") for language in LANGUAGES}
-    shown["usage_count", None] = entry["usage_count"]
-    return {spelling_hash(f"{field} {language} {value['value']}") for (field, language), value in shown.items() if value}
-
-
-def lost(before, dataset):
-    """Return {id: hashes of its tag, spellings and `facts` that are gone} of each entry of `before` that lost any."""
-    gone = {}
-    for key, row in before.items():
-        entry = dataset.entries.get(key)
-        kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
-        tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
-        words = set(row["words"]) - kept | set(row.get("facts", ())) - (facts(entry) if entry else set())
-        if entry is None or words or tag != row["tag"]:
-            gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
-    return gone
-
-
-def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
-    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
-
-    assert len(before) == 9591
-    assert lost(before, dataset) == corrected_words(*MOVED, "close-up") | tag_gained(before)
-
-
-def corrected_words(*keys):
-    """Return what `lost` gives when only the names in MOVED and REFUTED left the entries of these keys."""
-    ids = {row["key"]: row["id"] for row in stored("selection")}
-    names = {key: names for key, (*names, _) in MOVED.items()}
-    names |= {key: set().union(*of_key.values(), SIMPLIFIED_REFUTED.get(key, ())) for key, of_key in REFUTED.items()}
-    return {ids[key]: {spelling_hash(name) for name in names[key]} for key in keys}
-
-
 @pytest.mark.parametrize(("name", "key"), [(name, key) for *names, key in MOVED.values() for name in names])
 def test_moved_name_finds_its_new_word(lookup, name, key):
     [entry_id] = [row["id"] for row in stored("selection") if row["key"] == key]
@@ -584,8 +575,8 @@ def test_moved_name_finds_its_new_word(lookup, name, key):
 
 
 def test_every_old_author_is_found_as_a_creator(dataset, lookup):
-    before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
-    ids = sorted(row["id"] for row in stored("selection") if row["key"].startswith("author:") and row["id"] in before)
+    authors = {row["id"] for row in stored("selection") if row["key"].startswith("author:")}
+    ids = sorted(key for key in authors & dataset.entries.keys() if key <= LAST_BEFORE_DESIGN)
 
     assert len(ids) == 1217 and set(ids) <= dataset.domain_entries["visual-creators"]
     # A few spread over all of them, because each search reads the whole dataset.
@@ -857,20 +848,6 @@ def test_word_of_a_rarer_tag_stands_in_its_own_group(dataset, key, subcategory):
     assert dataset.entries[selected_ids()[key]]["subcategory"]["value"] == subcategory
 
 
-def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
-    before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
-
-    assert len(before) == 10995 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == corrected_words("close-up", "wide_shot") | tag_gained(before, GANGURO)
-
-
-def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
-    before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
-
-    assert len(before) == 11185 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == tag_gained(before, GANGURO)
-
-
 # Acceptance 1, 2, 4 and 7 of the highest counts
 
 
@@ -920,17 +897,6 @@ def test_common_tag_that_the_oldest_list_lacks_is_found(lookup, query, key, coun
     assert (checked["status"], checked["entry_id"], entry["usage_count"]["value"]) == ("confirmed", entry["id"], count)
 
 
-def test_entries_from_before_the_highest_counts_keep_names_descriptions_and_count(dataset):
-    before = json.loads(BEFORE_COUNTS.read_text(encoding="utf-8"))
-    jitome = dataset.entries[selected_ids()["jitome"]]
-    changed = {**jitome, "usage_count": {**jitome["usage_count"], "value": 1}}
-    planted = replace(dataset, entries={**dataset.entries, jitome["id"]: changed})
-
-    assert len(before) == 11701 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == tag_gained(before)
-    assert lost(before, planted).keys() - tag_gained(before).keys() == {jitome["id"]}
-
-
 def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
     tags = ("masterpiece", "bluesky_username", "hatsune_miku", "touhou")
     rejected = {row["key"] for row in stored("selection") if row["status"] == "rejected" and row["origin"] == "rule"}
@@ -939,12 +905,12 @@ def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
     assert [tag for tag in tags if lookup("check", tag)[1]["results"][0]["status"] == "confirmed"] == []
 
 
-@pytest.mark.parametrize(("fixture", "research", "two_senses"), [
-    (BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
-    (BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
+@pytest.mark.parametrize(("last_before", "research", "two_senses"), [
+    (LAST_BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
+    (LAST_BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
 ], ids=["camera", "hair"])
-def test_held_word_is_not_added_twice(dataset, fixture, research, two_senses):
-    before = json.loads(fixture.read_text(encoding="utf-8")).keys()
+def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses):
+    before = {key for key in dataset.entries if key <= last_before}
     owners = {}
     for entry_id in sorted(before & dataset.domain_entries["visual-basics"]):
         for name in filter(None, dataset.entries[entry_id]["names"].values()):
@@ -971,11 +937,10 @@ def unexplained_gaps(rows, dataset):
 
 def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):
     rows = read_rows(HAIR_RESEARCH / "missing-names.jsonl")
-    before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
     lacking = {
         (key, language)
-        for key in before if dataset.entries[key]["category"]["value"] == "hair"
-        for language in ("zh", "ja") if not dataset.entries[key]["names"][language]
+        for key, entry in dataset.entries.items() if key <= LAST_BEFORE_HAIR and entry["category"]["value"] == "hair"
+        for language in ("zh", "ja") if not entry["names"][language]
     }
 
     assert [sum(row["language"] == language for row in rows) for language in ("zh", "ja")] == [8, 74]
