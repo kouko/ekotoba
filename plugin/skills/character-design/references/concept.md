@@ -1,6 +1,6 @@
 # Concept: who the character is
 
-Use this file to turn a first idea into a clear character, to offer directions, and to check that the character is distinct. Everything here must end as a visible feature or as a short fact about the person. The story, mood, camera and light of one picture belong to the planning of that picture.
+Use this file to turn a first idea into a clear character, to compare three large shapes, and to check that people can recognise the character. `../SKILL.md` says when each part is used. Everything here must end as a visible feature or as a short fact about the person. The story, mood, camera and light of one picture belong to the planning of that picture.
 
 ## Core elements
 
@@ -10,14 +10,24 @@ The six elements: 双木樹 p.15, 44. The two right-hand columns are `[own sugge
 |---|---|---|
 | World (世界観) | Era, culture, level of technology or magic, in one line | Cut and material of clothes, possible hairstyles and accessories |
 | Role (職業・役割) | Work or social position | Clothes, tools carried, signs of work on the body |
-| Goal (目的) | What the character wants in the long run | Usual posture, what they always carry |
+| Goal (目的) | What the character wants: 想要什麼 of the core, see below | Usual posture, what they always carry |
 | Theme (モチーフ) | A few themes, see below | Repeated shapes, colours, ornaments |
 | Personality (性格) | A few short traits; one contradiction can help | Face, hair, habits |
 | Gender and build (性別・体格) | Gender, age band, frame | Body, see `body.md` |
 
 Age, gender and era must be known before the file is written. Ask only for those that cannot be inferred. `[own suggestion]`
 
-An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html), is only one possible starting point. Give it a personal trait and visible features of its own. `[own suggestion]`
+An archetype, such as mentor or outlaw (lists: https://www.adobe.com/uk/products/firefly/discover/character-archetypes.html), is only one possible starting point. Unless the character is plain, give it a personal trait and visible features of its own. `[own suggestion]`
+
+## The core: the person before the look
+
+The manga artist 田中一行 imagines a look only once he knows the character's personality and what they insist on. He treats clothes and hair as things that the character chose. He says that this does not suit everyone, but helps to avoid a character who is unusual only on the outside: https://youngjump.jp/comic_award/interview/2025/07/. The three questions and the steps are `[own suggestion]`.
+
+1. **想要什麼**: what would this person go out of their way to get, keep or become?
+2. **堅持什麼**: what do they still do, or refuse, when it costs them something?
+3. **遇到衝突怎麼做**: when someone stands between them and the first, or asks them to give up the second, what do they do that a bystander would see?
+4. Read the three together. They must belong to one person. If they would fit most people of the same age and role, make them more specific.
+5. Then ask of the look: what would this person choose, how would they wear it, what would they keep at hand, and how would they stand? Clothes, expression, movement, scars and objects can show a character's story: 双木樹 p.42.
 
 ## Ways to start an idea
 
@@ -54,7 +64,7 @@ Put every impression into visible terms: 双木樹 p.101. An impression with not
 
 1. Ask what in their work, day, past or theme makes them seem so.
 2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace in the section of that part. 印象 only points to it, as "Written once" in `../SKILL.md` says.
-3. If the same features would come to mind for anyone with this impression, go back to 1.
+3. If the same features would come to mind for anyone with this impression, go back to 1, unless the character is plain.
 
 Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
 
@@ -65,33 +75,42 @@ A short background gives the details of the look a reason. `[own suggestion]` A 
 1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Ask how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
 2. **One past event, with the reaction.** The same event leaves different people different, so the reaction says more than the event. `[own suggestion]`
 3. **What these leave on the look.** Take both through the steps of "From impression to visible feature"; 在外觀上留下什麼 points to the results. One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
-4. **A want or a flaw**, only if it adds something that the rest does not say. `[own suggestion]`
+4. **A flaw**, only if it adds something that the rest does not say. What the character wants stands in the core. `[own suggestion]`
 
 Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer calls this unusual, since the settings normally come first, but says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
 
-## When the user does not know
+## Three directions by large shape
 
-Offer several directions, usually three `[own suggestion]`. For each one, say (双木樹 p.106):
+Settle the basic shape before the details: 双木樹 p.52. The shape of clothes and large ornaments can make the outline stronger, and the outline is looked at again while the design goes on: 双木樹 p.54–55. An alternative must give a different overall impression and still meet the request; a change of colour or hairstyle alone is not one: 双木樹 p.106. The number three and the steps are `[own suggestion]`.
+
+1. Keep the core and all that the user decided the same in all three. Start each direction from a different way in which this person could live out the core.
+2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
+3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
+4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
+
+Say for each direction: `[own suggestion]`
 
 | Part | Content |
 |---|---|
 | What stays | The points that the user has already decided |
-| What changes | Visible features, such as build, hair, outline of the clothes |
-| How the impression differs | One short phrase, tied to the changed features |
+| Large shape | Where it is wide and where narrow, the shape and mass of the hair, the shape that the clothes make. For a minor, the body only as 剪影 in `fields.md` allows |
+| How it feels | One short phrase, tied to that shape |
 
-A change of colour or hairstyle alone is not another direction: 双木樹 p.106.
+If the choice is yours, take the one from whose outline alone a viewer could guess most of the core. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down. `[own suggestion]`
 
-Start each direction from a different reason why this person is as the user says, and let the changed features follow from that reason. `[own suggestion]`
+## Is the character recognised?
 
-The user may choose one, mix them, or leave the choice to you. Settle a mix into one look before you write it down.
+Compare with several imagined others of the same age, role and world. For each check, name the feature that sets this character apart. If you can name none, or it would fit most of the others too, the check is not met. The comparison, the column "What must carry it" and judging from text are `[own suggestion]`.
 
-## Is the character distinct?
+| Check | Imagine | What must carry it | Source |
+|---|---|---|---|
+| Small | The full body so small that face and small things are lost | 特徵 1: the outline, or another large shape or area of colour that lasts | Looking at the silhouette while designing: 双木樹 p.55. Still knowing who it is when redrawn three heads tall: https://youngjump.jp/comic_award/interview/2025/07/ |
+| Same white shirt | Everyone in the same white shirt | Hair and features of the face, not clothes. If the user decided an ordinary face, hair alone can carry it, and the face check is told as not met | The author compared their own characters in this way, found some hard to tell apart, and has since valued hair and face that do not depend on clothes: 双木樹 p.138 |
+| Face alone | Only the face, at rest | At least one feature of the face itself, not an expression | `[own suggestion]` |
 
-Would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived like the features of an impression. Write it in its own section and point to it under 辨識特徵. `[own suggestion]`
+For a face, give a form that can be drawn clearly, not "slightly upturned". A manga artist whose story is set in the present tells characters apart by hair, build, fringe and eyes instead of odd outlines, and makes lids and lashes plain in shape: https://rookie.shonenjump.com/info/entry/202310_blog. Brows can be treated in the same way. `[own suggestion]`
 
-As a second test, leave out the clothes. Hair, face, colours and outline should still tell the character apart: 双木樹 p.138.
-
-Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
+To repair a check, first make the form of an existing feature clearer; only then add one, derived like the features of an impression. Write it in its own section. Every feature that carries a check, also one that was there before, has a pointer under 辨識特徵. Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
 
 ## Several characters together
 

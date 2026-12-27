@@ -73,7 +73,7 @@ The order of work follows 双木樹 p.137:
 1. Choose the kind of outfit, such as Japanese or Western style.
 2. List what must stay from the character.
 3. List what the new kind of garment needs in order to be recognised.
-4. Describe the basic outline of the new outfit.
+4. Describe the basic outline of the new outfit, under 整套輪廓.
 5. Bring the character's motifs into it.
 6. Give the outfit its own colour pattern and shares, as "Shares of the area" in `colour.md` says; they may differ from the other outfits. `[own suggestion]`
 
