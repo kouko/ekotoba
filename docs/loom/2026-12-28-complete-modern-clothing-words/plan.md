@@ -53,3 +53,4 @@ rebuilds the plugin data and corrects the counts in README.md.
 6. The branches `test/2026-12-28-lean-and-fast-tests` and `feat/2026-12-26-expand-colour-culture` edit some same files; whichever merges later resolves them and rebuilds the data.
 7. agent-decided: a source that blocks programs or asks for a human check is left; it is not worked around.
 8. user-decided 2026-12-28: an item's text leaves colour out unless it identifies the item; a customary colour is worded as common, not required; styles always name colours. `inputs/records/guide.md` holds the rule.
+9. user-decided 2026-12-28: bare size words such as long or short length are no entries; an item's text tells its common variants instead, where sourced. `inputs/records/guide.md` holds the rule.

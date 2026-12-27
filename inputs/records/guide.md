@@ -63,6 +63,14 @@ Neither is an object, such as a cassette box, nor one effect, such as film grain
 - A way of dressing (`design/fashion-style`) always names its usual colours.
 - The colour that one drawing or photograph happens to show is no colour of the item.
 
+### Variants of clothing
+
+- After the features that every such item has, an item's text names its common variants in one sentence where a
+  source gives them: length, width, heel height, collar or material that visibly change it.
+- Word a variant as a variant, never as a feature that the item must have. Name the variant's own word when the
+  dataset holds one, such as crop top.
+- Without a source, leave variants out. Compound names that a list or book uses are leads, no source for "common".
+
 ### Necessary conditions
 
 A condition is **necessary** when the look is not recognisable without it.
