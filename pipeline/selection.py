@@ -11,7 +11,7 @@ Candidates are the general tags used at least THRESHOLD times, the medium tags
 of the meta category, and the terms of style-terms.jsonl. The most used comes
 first, terms without a count last, and equal ones are in the order of their keys.
 A candidate is a dict of
-    key           the anime tag, or the authored key of a term without one
+    key           the anime tag, or the authored key of a term
     tag, count    null for a term without an anime tag
     aliases       [tag alias]
     names, synonyms, descriptions   {"zh", "ja", "en"}: [{"value", "source"}]
@@ -43,7 +43,8 @@ exclusion-rules.json  {"rules": [rule], "harmless": [term], "reviewed": [review]
     review        {"key", "reason"}: this tag was looked at, so an "exclude"
                   rule does not settle it and the judge decides
 style-terms.jsonl     optional: {"key"} and, if the term has an anime tag,
-                  "anime_tag", the same as the key; optionally "names":
+                  "anime_tag", the same as the key (another tag belongs in
+                  mappings.jsonl); optionally "names":
                   {language: text}, shown to the judge only. The build takes its
                   names from claims and corrections
 
@@ -105,7 +106,7 @@ def list_candidates(inputs, cache):
     meta = _meta_tags(snapshots, cache)
     chosen = set(terms)
     for key, candidate in facts.items():
-        if candidate["tag"] is None:
+        if candidate["tag"] is None or normalise(candidate["tag"]) != key:  # a mapped tag makes no candidate
             continue
         if key.endswith(MEDIUM_ENDINGS) if key in meta else candidate["count"] >= THRESHOLD:
             chosen.add(key)
@@ -203,7 +204,7 @@ def _facts(claims):
         candidate = facts.setdefault(normalise(claim["key"]), _candidate(claim["key"]))
         field, content = claim["field"], claim["value"]
         if field == "anime_tag":
-            candidate["key"] = candidate["tag"] = content
+            candidate["key"], candidate["tag"] = claim["key"], content
         elif field == "usage_count":
             candidate["count"] = content
         elif field == "tag_aliases":
@@ -219,9 +220,9 @@ def _read_style_terms(inputs, facts):
     for row in read_rows(inputs / "style-terms.jsonl", optional=True):
         key, tag = normalise(row["key"]), row.get("anime_tag")
         _check(key not in terms, f"style term {row['key']} occurs twice")
-        # The build joins claims by key, so a term cannot use a tag under another key.
+        # The build joins claims by key; mappings.jsonl holds a tag under another key.
         _check(tag is None or normalise(tag) == key, f"style term {row['key']} must have its anime tag {tag} as key")
-        is_tag = key in facts and facts[key]["tag"] is not None
+        is_tag = key in facts and normalise(facts[key]["tag"] or "") == key
         _check(tag is None or is_tag, f"style term {row['key']}: the count source has no such tag")
         _check(tag is not None or not is_tag, f"style term {row['key']} is an anime tag; say so, or use another key")
         terms[key] = row

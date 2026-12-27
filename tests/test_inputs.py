@@ -139,8 +139,17 @@ BANNED_SITES = {
     "www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp", "fstoppers.com", "personal.canon.jp",
     "global.canon",
 }
+# The scan of 2026-12-27 found these; the entries below cite them since before it.
+BARRED_LATER = {
+    "dazeddigital.com", "20min.ch", "hairromance.com", "sohu.com", "elleuk.com", "mymodernmet.com", "npr.org",
+}
+CITED_BEFORE_THE_LATER_SCAN = {
+    "dunhuang_style", "gongbi", "lianhuanhua", "chinese_paper_cut_animation", "korean_realistic_online_game",
+    "radial_composition", "s_curve_composition", "design:coromandel_screen", "author:k_hole", "author:vetements",
+    "author:wan_guchan",
+}
 # They forbid automated reading. The entries were verified before the scan of 2026-12-26 found that.
-BARRED_SITES = {
+BARRED_SITES = BARRED_LATER | {
     "fashionsnap.com", "slrlounge.com", "photographylife.com", "analoguewonderland.co.uk", "royaltalens.com", "order.capture.com",
     "hackaday.com", "digitalcameraworld.com", "treccani.it", "popsci.com", "astronomy.com", "tate.org.uk", "studiobinder.com",
     "nationalgeographic.com", "fashionunited.com", "richardphotolab.com", "cinestillfilm.com", "minnacamera.com",
@@ -197,6 +206,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
 }
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
+HAIR_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-27-complete-hairstyle-words" / "research"
 
 
 def categories():
@@ -412,11 +422,13 @@ def test_arrangement_and_work_form_are_apart():
 
 def test_every_published_id_keeps_its_word():
     selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
+    mapped = {normalise(row["key"]): normalise(row["anime_tag"]) for row in stored("mappings") if "anime_tag" in row}
     published = load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
     tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
 
     assert {entry["id"] for entry in published} - selected.keys() == set()
-    assert {entry_id: selected[entry_id] for entry_id in tags} == tags
+    assert {entry_id: mapped.get(selected[entry_id], selected[entry_id]) for entry_id in tags} == tags
+    assert mapped.keys() <= {selected[entry_id] for entry_id in tags}
 
 
 def test_unplaced_tag_goes_to_review():
@@ -720,7 +732,10 @@ def terms_without_a_name(result):
     # The words of 2026-12-25-expand-design-fields may lack a Chinese or Japanese name (its REQ-5).
     terms = [row["id"] for row in stored("records/required")
              if row["kind"] == "term" and row["id"] <= LAST_ID_BEFORE_DESIGN]
-    return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items() if not name]
+    # A name that no page or book gives a hair word stays empty, with the reason in this list.
+    explained = {(row["id"], row["language"]) for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl") if row["reason"]}
+    return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items()
+            if not name and (term, language) not in explained]
 
 
 def test_checked_terms_have_three_names_and_verified_traits(built):
@@ -912,16 +927,134 @@ def test_every_priority_word_without_a_chinese_or_japanese_name_records_why(buil
     assert lacking <= explained
 
 
-def test_no_word_of_the_camera_list_rests_on_a_site_that_forbids_automated_reading():
+def described_hair_words():
+    """Return {key: its id} of the hair words whose texts were checked: the common ones, and all that this change added."""
+    ids = {row["key"]: row["id"] for row in stored("selection") if row["status"] == "selected"}
+    listed = {
+        row.get("id") or ids[row["key"]]
+        for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if row["common"] or row["outcome"] == "added"
+    }
+    return {key: entry_id for key, entry_id in ids.items() if entry_id in listed}
+
+
+def test_every_common_or_new_hair_word_is_verified_or_explained(built):
+    words = described_hair_words()
+    verified = verified_words(built, words)
+    required = {row["id"] for row in stored("records/required")}
+
+    assert len(words) == 615
+    assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
+    assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
+    assert {"hair:victory_rolls", "hair:messy_bun", "hair:balayage", "hair:zongjiao"} <= verified.keys()
+    assert {"braided_base", "flipped_bangs", "jellyfish_cut", "hair_over_face"} <= verified.keys()
+    assert {"hair:box_braids", "hair:goddess_locs", "hair:low_bun", "hair:kennipumori", "hair:money_piece"} <= verified.keys()
+    assert {"hair:beach_waves", "hair:collarbone_cut", "hair:short_wolf", "hair:digital_perm"} <= verified.keys()
+    # The open hair rings are neither common nor new, but got another text here.
+    assert verified.keys() | {"hair_rings"} == priority_outcomes("verified", HAIR_RESEARCH)
+    # These are no words of the dataset: only a Korean name was found, or the pages agree on no single look.
+    assert (words.keys() - verified.keys()) | {"hair:drop_cut", "hair:knot_bun", "hair:scruffy_beard"} == (
+        priority_outcomes("unverified", HAIR_RESEARCH) | priority_outcomes("left out", HAIR_RESEARCH)
+    )
+    # The build stops when a required word loses its check.
+    assert {key for key in verified if words[key] not in required} == set()
+
+
+def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
+    words, unverified = described_hair_words(), priority_outcomes("unverified", HAIR_RESEARCH)
+
+    assert {"hair:stick_perm", "hair:conk", "hair:induction_cut", "hair:shikha", "hair:wool_curl"} <= unverified
+    assert {"hair:honda_mage", "hair:danjuan_tou", "hair:muma_juan", "hair:microlocs", "hair:xizhi_tang"} <= unverified
+    # Two books of one language, and tags that no page describes.
+    assert {"folded_twintails", "plant_hair", "colored_sidelocks", "hair_floating_upwards"} <= unverified
+    assert not {"braided_twintails", "half_crown_braid"} & {row["key"] for row in stored("selection")}  # held under other keys
+    for key in unverified:
+        assert main(["show", words[key]], root=built[1]) == 0
+        shown = capsys.readouterr().out
+        assert "未查證" in shown, key
+        assert [line for line in shown.splitlines() if "視覺特徵：" in line and "已查證" in line] == [], key
+
+
+def test_whole_hairstyle_tells_its_elements(built):
+    records = verified_words(built, described_hair_words())
+    elements = {  # hairstyle -> what a reader needs in order to draw it: the fringe, the sides, the length, the parting
+        "hime_cut": ("fringe|bangs", "side locks", "long"),
+        "hair:mullet": ("top", "sides", "nape", "long"),
+        "undercut": ("top", "sides", "long", "short"),
+        "hair:seven_three_part": ("front", "parting"),
+    }
+
+    lacking = [
+        (key, part) for key, parts in elements.items() for part in parts
+        if not re.search(part, records[key]["visual_traits"]["en"]["value"])
+    ]
+    assert lacking == []
+
+
+def test_hair_text_that_rests_on_a_book_names_the_book_and_its_page(built, capsys):
+    words = described_hair_words()
+
+    # A verified and an unverified word, common and not. The titles and pages are those of the printed books.
+    for key, title, page, isbn in (
+        ("hair:short_bob", "おんなのこの髪型カタログ", "16", "9784758012270"),
+        ("hair:stick_perm", "おんなのこの髪型カタログ", "35", "9784758012270"),
+        ("hair:stiff_hair", "Paryiが全力で教える「髪」の描き方 ヘアスタイルにこだわる作画流儀", "105", "9784815607166"),
+        ("hair:osaetabo", "おんなのこの髪型カタログ", "75", "9784758012270"),
+    ):
+        assert main(["show", words[key]], root=built[1]) == 0
+        lines = [line for line in capsys.readouterr().out.splitlines() if line.startswith("依據")]
+        assert [line for line in lines if f"{title}\t第 {page} 頁\tISBN {isbn}\t日文" in line], key
+
+
+def test_hair_texts_hold_no_passage_of_a_book_or_barred_site_and_cite_no_chinese_edition():
+    hair = set(described_hair_words().values())
+    pages = [page["url"] for row in stored("records/research") if row["id"] in hair for page in row["references"]]
+    quotes = [row for row in stored("records/source-quotes") if row["url"].startswith("urn:isbn:")]
+    books = {url.split("#")[0].removeprefix("urn:isbn:") for url in pages if url.startswith("urn:isbn:")}
+
+    # The four Japanese books; a Chinese edition has a number that starts with 978957, 978986, 978626 or 9787.
+    assert books == {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}
+    assert quotes and {(row["quote"], row["reason"]) for row in quotes} == {(None, "reuse not allowed")}
+    # The terms of these two sites forbid reprinting.
+    sites = {"www.cnrtl.fr", "www.jef.or.jp"}
+    barred = [row for row in stored("records/source-quotes") if row["id"] in hair and urlsplit(row["url"]).hostname in sites]
+    assert barred and [row["id"] for row in barred if row["quote"]] == []
+
+
+def barred_pages(sites, *contents):
+    """Return the addresses in `contents` on these `sites`; the data files of moedict.tw are barred, its pages are not."""
+    urls = set(re.findall(r'https?://[^\s"]+', json.dumps(contents, ensure_ascii=False)))
+    hosts = {url: f".{urlsplit(url).hostname}" for url in urls}
+    return {
+        url for url, host in hosts.items()
+        if any(host.endswith(f".{site}") for site in sites)
+        or host.endswith(".moedict.tw") and urlsplit(url).path.endswith(".json")
+    }
+
+
+def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_reading():
     ids = {row["key"]: row["id"] for row in stored("selection")}
     listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
-    of_list = {row.get("id") or ids[row["key"]] for row in listed} - {ids[key] for key in VERIFIED_BEFORE_THE_SCAN}
+    older = {ids[key] for key in VERIFIED_BEFORE_THE_SCAN | CITED_BEFORE_THE_LATER_SCAN}
+    of_list = {row.get("id") or ids[row["key"]] for row in listed} - older
     files = ("research", "source-quotes", "source-paraphrases")
-    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list]
-    hosts = {urlsplit(url).hostname for url in re.findall(r'https?://[^\s"]+', json.dumps([*rows, *listed]))}
+    hair_ids = set(described_hair_words().values())
+    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list | hair_ids]
+    names = [row["name"] for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl")]
+    hair = [(row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")] + names
 
-    assert len(rows) > 1000
-    assert {host for host in hosts for site in BARRED_SITES if f".{host}".endswith(f".{site}")} == set()
+    assert len(rows) > 1000 and hair and len(hair_ids & {row["id"] for row in rows}) > 400
+    assert barred_pages(BARRED_SITES, rows, listed, hair) == set()
+
+
+def test_sites_barred_later_are_cited_only_by_the_named_older_entries():
+    keys = {row["id"]: row["key"] for row in stored("selection")}
+    files = ("research", "checks", "source-quotes", "source-paraphrases", "synonym-evidence")
+    rows = [*stored("design-words"), *(row for name in files for row in stored(f"records/{name}"))]
+    citing = {row.get("key") or keys[row["id"]] for row in rows if barred_pages(BARRED_LATER, row)}
+
+    assert citing == CITED_BEFORE_THE_LATER_SCAN
+    data = "https://www.moedict.tw/a/%E9%AB%AE.json"
+    assert barred_pages(BARRED_LATER, data, "https://www.moedict.tw/%E9%AB%AE", "https://notsohu.com/a") == {data}
 
 
 LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}

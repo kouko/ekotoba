@@ -123,6 +123,27 @@ def test_revision_shown(run):
     ) in run("show", "watercolor_(medium)")[1]
 
 
+def test_book_shown_with_title_and_page(run, dataset):
+    book = {"title": "架空の髪型図鑑", "url": "urn:isbn:9780000000002#page=12", "language": "ja", "retrieved": "2026-12-27"}
+    trait = {
+        "value": "頭髮明亮。", "source": "ekotoba-research", "origin": "ai", "verified_by": None, "references": [book],
+        "origin_language_note": None,
+    }
+    edit_entry(dataset, "records-terms.jsonl", "ek-000104", visual_traits={"zh": trait, "ja": None, "en": None}, source_quotes=[
+        {"field": "visual_traits", "url": book["url"], "language": "ja", "quote": None, "reason": "reuse not allowed"}])
+    names = {"zh": None, "ja": value("明るい髪", "ekotoba", article_url=book["url"]), "en": None}
+    edit_entry(dataset, "visual-basics-light-colour.jsonl", "ek-000104", names=names)
+
+    output = run("show", "ek-000104", root=dataset)[1]
+
+    assert "日文名稱：明るい髪［來源：ekotoba；未確認；書籍：第 12 頁，ISBN 9780000000002］\n" in output
+    assert "中文視覺特徵：頭髮明亮。［來源：ekotoba-research；AI 產生；未查證；依據 3］\n" in output
+    assert (
+        "依據 3：架空の髪型図鑑\t第 12 頁\tISBN 9780000000002\t日文\t取得日期 2026-12-27\n（無原句：不收錄書籍原文）\n"
+    ) in output
+    assert "urn:isbn" not in output
+
+
 def test_local_wiki_text_shown_as_unconfirmed_and_local(run, tmp_path):
     wiki = tmp_path / "wiki.jsonl"
     row = {"tag": "jitome", **value("Invented text.", "danbooru-wiki", confirmed_by="ai")}

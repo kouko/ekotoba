@@ -189,6 +189,19 @@ def test_unsettled_synonym_is_kept_unconfirmed(inputs, out):
     assert [item["confirmed_by"] for item in synonyms["zh"]] == ["ai", None]
 
 
+def test_unsettled_tag_is_kept_unconfirmed(inputs, out):
+    make_jitome_core(inputs)
+    confirm_jitome(inputs)
+    (inputs / "records").mkdir()
+    row = {"id": "ek-000001", "language": None, "value": "Jitome", "verdict": "unsettled", "references": []}
+    add_rows(inputs, "records/synonym-evidence.jsonl", row)
+
+    assert build(inputs, CLAIMS, out).unconfirmed_core == []
+    entry = load(out).entries["ek-000001"]
+    assert (entry["anime_tag"]["value"], entry["anime_tag"]["confirmed_by"]) == ("jitome", None)
+    assert entry["usage_count"]["confirmed_by"] == "ai"
+
+
 def test_supported_verdict_confirms_that_name_outside_the_core(inputs, out):
     (inputs / "records").mkdir()
     page = {"title": "Invented page", "url": "https://example.org/a", "language": "zh", "retrieved": "2026-12-24"}

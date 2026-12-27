@@ -1,0 +1,1420 @@
+{"list": "aat", "row": "axtlacuilli (women's hairstyle)", "outcome": "added", "key_or_id": "hair:axtlacuilli", "reason": ""}
+{"list": "aat", "row": "beards", "outcome": "held", "key_or_id": "ek-000638", "reason": ""}
+{"list": "aat", "row": "braids (hairstyle)", "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "aat", "row": "chignons (hairstyles)", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "aat", "row": "cuachic (warrior)", "outcome": "left-out", "key_or_id": "hair:cuachic", "reason": "The gloss says only that the name means \"scraped\" and who wore it; no look is described."}
+{"list": "aat", "row": "cuachichictli (shaved hairstyle)", "outcome": "added", "key_or_id": "hair:cuachichictli", "reason": ""}
+{"list": "aat", "row": "dreadlocks", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "aat", "row": "dundrearies", "outcome": "added", "key_or_id": "hair:sidewhiskers", "reason": ""}
+{"list": "aat", "row": "facial hairstyles", "outcome": "held", "key_or_id": "ek-000292", "reason": ""}
+{"list": "aat", "row": "five-o’clock shadows", "outcome": "added", "key_or_id": "hair:five_o_clock_shadow", "reason": ""}
+{"list": "aat", "row": "goatees", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "aat", "row": "handlebar moustaches", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "aat", "row": "imperials (beards)", "outcome": "added", "key_or_id": "hair:imperial_beard", "reason": ""}
+{"list": "aat", "row": "moustaches", "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
+{"list": "aat", "row": "mustachios", "outcome": "left-out", "key_or_id": "hair:mustachios", "reason": "The gloss says only \"large groomed moustaches\": a general word for big moustaches with no shape of its own; the thick mustache entry (ek-004078) is nearest."}
+{"list": "aat", "row": "muttonchops", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "aat", "row": "ponytails", "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "aat", "row": "sideburns (side-whiskers)", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "aat", "row": "stubble", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "aat", "row": "temillotl", "outcome": "added", "key_or_id": "hair:temillotl", "reason": ""}
+{"list": "aat", "row": "topknots (hairstyles)", "outcome": "held", "key_or_id": "ek-002103", "reason": ""}
+{"list": "aat", "row": "tzotzocolli (hairstyle)", "outcome": "added", "key_or_id": "hair:tzotzocolli", "reason": ""}
+{"list": "aat", "row": "vandykes (beards)", "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
+{"list": "aat", "row": "walrus moustaches", "outcome": "added", "key_or_id": "hair:walrus_moustache", "reason": ""}
+{"list": "aat", "row": "whiskers (facial hairstyle)", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "enwiki", "row": "\"Natural\" (African)", "outcome": "added", "key_or_id": "hair:kinky_hair", "reason": ""}
+{"list": "enwiki", "row": "Afro", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "enwiki", "row": "Asymmetric cut", "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
+{"list": "enwiki", "row": "Bangs", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "enwiki", "row": "Beehive", "outcome": "added", "key_or_id": "hair:beehive", "reason": ""}
+{"list": "enwiki", "row": "Big hair", "outcome": "held", "key_or_id": "ek-001932", "reason": ""}
+{"list": "enwiki", "row": "Blowout", "outcome": "added", "key_or_id": "hair:blowout", "reason": ""}
+{"list": "enwiki", "row": "Bob cut", "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "enwiki", "row": "Bouffant", "outcome": "added", "key_or_id": "hair:bouffant", "reason": ""}
+{"list": "enwiki", "row": "Bowl cut", "outcome": "held", "key_or_id": "ek-003886", "reason": ""}
+{"list": "enwiki", "row": "Braid or Plait", "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "enwiki", "row": "Broccoli haircut", "outcome": "added", "key_or_id": "hair:broccoli_haircut", "reason": ""}
+{"list": "enwiki", "row": "Brush cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "enwiki", "row": "Bun", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "enwiki", "row": "Bunches", "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "enwiki", "row": "Butch cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "enwiki", "row": "Buzz cut", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "enwiki", "row": "Caesar cut", "outcome": "added", "key_or_id": "hair:caesar_cut", "reason": ""}
+{"list": "enwiki", "row": "Chignon", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "enwiki", "row": "Chonmage", "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
+{"list": "enwiki", "row": "Comb over", "outcome": "added", "key_or_id": "hair:comb_over", "reason": ""}
+{"list": "enwiki", "row": "Conk", "outcome": "added", "key_or_id": "hair:conk", "reason": ""}
+{"list": "enwiki", "row": "Cornrows", "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
+{"list": "enwiki", "row": "Crew cut", "outcome": "added", "key_or_id": "hair:crew_cut", "reason": ""}
+{"list": "enwiki", "row": "Crown braid", "outcome": "held", "key_or_id": "ek-001166", "reason": ""}
+{"list": "enwiki", "row": "Croydon facelift", "outcome": "added", "key_or_id": "hair:croydon_facelift", "reason": ""}
+{"list": "enwiki", "row": "Curtained hair", "outcome": "held", "key_or_id": "ek-002154", "reason": ""}
+{"list": "enwiki", "row": "Devilock", "outcome": "added", "key_or_id": "hair:devilock", "reason": ""}
+{"list": "enwiki", "row": "Dido flip", "outcome": "added", "key_or_id": "hair:dido_flip", "reason": ""}
+{"list": "enwiki", "row": "Double buns", "outcome": "held", "key_or_id": "ek-000288", "reason": ""}
+{"list": "enwiki", "row": "Dreadlocks", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "enwiki", "row": "Ducktail", "outcome": "added", "key_or_id": "hair:ducktail", "reason": ""}
+{"list": "enwiki", "row": "Edgar cut", "outcome": "added", "key_or_id": "hair:edgar_cut", "reason": ""}
+{"list": "enwiki", "row": "El Siete, or, El 7 Colombiano (The Seven)", "outcome": "added", "key_or_id": "hair:el_siete", "reason": ""}
+{"list": "enwiki", "row": "Eton crop", "outcome": "added", "key_or_id": "hair:eton_crop", "reason": ""}
+{"list": "enwiki", "row": "Extensions", "outcome": "left-out", "key_or_id": "", "reason": "product or add-on"}
+{"list": "enwiki", "row": "Fallera hairdo", "outcome": "added", "key_or_id": "hair:fallera_hairdo", "reason": ""}
+{"list": "enwiki", "row": "Fauxhawk", "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "enwiki", "row": "Feathered hair", "outcome": "added", "key_or_id": "hair:feathered_hair", "reason": ""}
+{"list": "enwiki", "row": "Finger waves", "outcome": "added", "key_or_id": "hair:finger_wave", "reason": ""}
+{"list": "enwiki", "row": "Fishtail hair", "outcome": "added", "key_or_id": "hair:fishtail_braid", "reason": ""}
+{"list": "enwiki", "row": "Flattop", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "enwiki", "row": "Flipped-up ends", "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
+{"list": "enwiki", "row": "Fontange", "outcome": "added", "key_or_id": "hair:fontange", "reason": ""}
+{"list": "enwiki", "row": "French braid", "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
+{"list": "enwiki", "row": "French crop", "outcome": "added", "key_or_id": "hair:french_crop", "reason": ""}
+{"list": "enwiki", "row": "French twist", "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
+{"list": "enwiki", "row": "Fringe (bangs)", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "enwiki", "row": "Frosted tips", "outcome": "added", "key_or_id": "hair:frosted_tips", "reason": ""}
+{"list": "enwiki", "row": "Half crown", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "enwiki", "row": "Half updo", "outcome": "held", "key_or_id": "ek-000775", "reason": ""}
+{"list": "enwiki", "row": "Hi-top fade", "outcome": "added", "key_or_id": "hair:hi_top_fade", "reason": ""}
+{"list": "enwiki", "row": "High and tight", "outcome": "added", "key_or_id": "hair:high_and_tight", "reason": ""}
+{"list": "enwiki", "row": "Highlights", "outcome": "added", "key_or_id": "hair:highlights", "reason": ""}
+{"list": "enwiki", "row": "Hime cut", "outcome": "held", "key_or_id": "ek-001174", "reason": ""}
+{"list": "enwiki", "row": "Induction cut", "outcome": "added", "key_or_id": "hair:induction_cut", "reason": ""}
+{"list": "enwiki", "row": "Ivy League", "outcome": "added", "key_or_id": "hair:ivy_league", "reason": ""}
+{"list": "enwiki", "row": "Jewfro", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "enwiki", "row": "Jheri curl", "outcome": "added", "key_or_id": "hair:jheri_curl", "reason": ""}
+{"list": "enwiki", "row": "Layered hair", "outcome": "added", "key_or_id": "hair:layered_hair", "reason": ""}
+{"list": "enwiki", "row": "Liberty spikes", "outcome": "added", "key_or_id": "hair:liberty_spikes", "reason": ""}
+{"list": "enwiki", "row": "Lob", "outcome": "added", "key_or_id": "hair:lob", "reason": ""}
+{"list": "enwiki", "row": "Marcel waves", "outcome": "added", "key_or_id": "hair:marcel_wave", "reason": ""}
+{"list": "enwiki", "row": "Mohawk", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "enwiki", "row": "Mop-Top", "outcome": "added", "key_or_id": "hair:mop_top", "reason": ""}
+{"list": "enwiki", "row": "Mullet", "outcome": "added", "key_or_id": "hair:mullet", "reason": ""}
+{"list": "enwiki", "row": "Odango", "outcome": "held", "key_or_id": "ek-000288", "reason": ""}
+{"list": "enwiki", "row": "Oseledets", "outcome": "added", "key_or_id": "hair:oseledets", "reason": ""}
+{"list": "enwiki", "row": "Pageboy", "outcome": "added", "key_or_id": "hair:pageboy", "reason": ""}
+{"list": "enwiki", "row": "Payot", "outcome": "added", "key_or_id": "hair:payot", "reason": ""}
+{"list": "enwiki", "row": "Perm", "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "enwiki", "row": "Pigtails", "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "enwiki", "row": "Pixie cut", "outcome": "added", "key_or_id": "hair:pixie_cut", "reason": ""}
+{"list": "enwiki", "row": "Pompadour", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "enwiki", "row": "Ponyhawk", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "enwiki", "row": "Ponytail", "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "enwiki", "row": "Psychobilly wedge", "outcome": "added", "key_or_id": "hair:psychobilly_wedge", "reason": ""}
+{"list": "enwiki", "row": "Queue", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "enwiki", "row": "Quiff", "outcome": "added", "key_or_id": "hair:quiff", "reason": ""}
+{"list": "enwiki", "row": "Rattail", "outcome": "added", "key_or_id": "hair:rattail", "reason": ""}
+{"list": "enwiki", "row": "Razor cut", "outcome": "added", "key_or_id": "hair:razor_cut", "reason": ""}
+{"list": "enwiki", "row": "Ringlets", "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
+{"list": "enwiki", "row": "Shag cut", "outcome": "added", "key_or_id": "hair:shag", "reason": ""}
+{"list": "enwiki", "row": "Shape-up", "outcome": "added", "key_or_id": "hair:shape_up", "reason": ""}
+{"list": "enwiki", "row": "Shaved head", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "enwiki", "row": "Shingle bob", "outcome": "added", "key_or_id": "hair:shingle_bob", "reason": ""}
+{"list": "enwiki", "row": "Skin fade", "outcome": "added", "key_or_id": "hair:skin_fade", "reason": ""}
+{"list": "enwiki", "row": "Slicked-back", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "enwiki", "row": "Step cut", "outcome": "added", "key_or_id": "hair:step_cut", "reason": ""}
+{"list": "enwiki", "row": "Surfer hair", "outcome": "added", "key_or_id": "hair:surfer_hair", "reason": ""}
+{"list": "enwiki", "row": "Tail on back", "outcome": "added", "key_or_id": "hair:rattail", "reason": ""}
+{"list": "enwiki", "row": "The Rachel", "outcome": "added", "key_or_id": "hair:the_rachel", "reason": ""}
+{"list": "enwiki", "row": "Titus cut", "outcome": "added", "key_or_id": "hair:titus_cut", "reason": ""}
+{"list": "enwiki", "row": "Tonsure", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "enwiki", "row": "Two block", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "enwiki", "row": "Undercut", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "enwiki", "row": "Updo", "outcome": "held", "key_or_id": "ek-002918", "reason": ""}
+{"list": "enwiki", "row": "Waves", "outcome": "added", "key_or_id": "hair:waves_hairstyle", "reason": ""}
+{"list": "enwiki", "row": "Weave", "outcome": "left-out", "key_or_id": "", "reason": "product or add-on"}
+{"list": "enwiki", "row": "Wings", "outcome": "added", "key_or_id": "hair:wings_haircut", "reason": ""}
+{"list": "enwiki-facial", "row": "Anchor beard", "outcome": "added", "key_or_id": "hair:anchor_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Balbo", "outcome": "added", "key_or_id": "hair:balbo_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Chevron moustache", "outcome": "added", "key_or_id": "hair:chevron_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Chin curtain", "outcome": "added", "key_or_id": "hair:chin_curtain", "reason": ""}
+{"list": "enwiki-facial", "row": "Chinstrap beard", "outcome": "added", "key_or_id": "hair:chinstrap_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Circle beard", "outcome": "added", "key_or_id": "hair:circle_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Dalí moustache", "outcome": "added", "key_or_id": "hair:dali_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Designer stubble", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "enwiki-facial", "row": "Ducktail", "outcome": "added", "key_or_id": "hair:ducktail_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Dwarven beard", "outcome": "added", "key_or_id": "hair:dwarven_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "English moustache", "outcome": "added", "key_or_id": "hair:english_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Forkbeard", "outcome": "added", "key_or_id": "hair:forkbeard", "reason": ""}
+{"list": "enwiki-facial", "row": "Friendly Mutton Chops", "outcome": "added", "key_or_id": "hair:friendly_mutton_chops", "reason": ""}
+{"list": "enwiki-facial", "row": "Fu Manchu moustache", "outcome": "added", "key_or_id": "hair:fu_manchu_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Garibaldi beard", "outcome": "added", "key_or_id": "hair:garibaldi_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Goat patch", "outcome": "added", "key_or_id": "hair:goat_patch", "reason": ""}
+{"list": "enwiki-facial", "row": "Goatee", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "enwiki-facial", "row": "Handlebar moustache", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Hollywoodian", "outcome": "added", "key_or_id": "hair:hollywoodian", "reason": ""}
+{"list": "enwiki-facial", "row": "Horseshoe moustache", "outcome": "added", "key_or_id": "hair:horseshoe_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Hulihee", "outcome": "added", "key_or_id": "hair:hulihee", "reason": ""}
+{"list": "enwiki-facial", "row": "Hungarian moustache", "outcome": "added", "key_or_id": "hair:hungarian_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Imperial moustache", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Lampshade moustache", "outcome": "added", "key_or_id": "hair:lampshade_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Monkey Tail", "outcome": "added", "key_or_id": "hair:monkey_tail", "reason": ""}
+{"list": "enwiki-facial", "row": "Mutton chops", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "enwiki-facial", "row": "Neckbeard", "outcome": "added", "key_or_id": "hair:neckbeard", "reason": ""}
+{"list": "enwiki-facial", "row": "Ned Kelly beard", "outcome": "added", "key_or_id": "hair:ned_kelly_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Painter's brush", "outcome": "added", "key_or_id": "hair:painters_brush", "reason": ""}
+{"list": "enwiki-facial", "row": "Panini", "outcome": "added", "key_or_id": "hair:panini_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Pencil moustache", "outcome": "added", "key_or_id": "hair:pencil_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Pornstache", "outcome": "left-out", "key_or_id": "hair:pornstache", "reason": "The name refers to pornography; what it shows, a thick heavy moustache, is held as thick mustache (ek-004078)."}
+{"list": "enwiki-facial", "row": "Pyramid moustache", "outcome": "added", "key_or_id": "hair:pyramid_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Shenandoah", "outcome": "added", "key_or_id": "hair:shenandoah", "reason": ""}
+{"list": "enwiki-facial", "row": "Sideburns", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "enwiki-facial", "row": "Sidewhiskers", "outcome": "added", "key_or_id": "hair:sidewhiskers", "reason": ""}
+{"list": "enwiki-facial", "row": "Soul patch", "outcome": "added", "key_or_id": "hair:soul_patch", "reason": ""}
+{"list": "enwiki-facial", "row": "The Zappa", "outcome": "added", "key_or_id": "hair:zappa", "reason": ""}
+{"list": "enwiki-facial", "row": "Three pronged beard", "outcome": "added", "key_or_id": "hair:three_pronged_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Toothbrush moustache", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Van Dyke beard", "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Verdi beard", "outcome": "added", "key_or_id": "hair:verdi_beard", "reason": ""}
+{"list": "enwiki-facial", "row": "Walrus moustache", "outcome": "added", "key_or_id": "hair:walrus_moustache", "reason": ""}
+{"list": "enwiki-facial", "row": "Zapata moustache", "outcome": "added", "key_or_id": "hair:zapata_moustache", "reason": ""}
+{"list": "jawiki", "row": "Category:日本髪", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "jawiki", "row": "Category:江戸時代の髪型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "jawiki", "row": "おかっぱ", "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "jawiki", "row": "おしどり", "outcome": "added", "key_or_id": "hair:oshidori", "reason": ""}
+{"list": "jawiki", "row": "おすべらかし", "outcome": "added", "key_or_id": "hair:osuberakashi", "reason": ""}
+{"list": "jawiki", "row": "おたばこぼん", "outcome": "added", "key_or_id": "hair:otabako_bon", "reason": ""}
+{"list": "jawiki", "row": "おふく", "outcome": "added", "key_or_id": "hair:ofuku", "reason": ""}
+{"list": "jawiki", "row": "お団子", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "jawiki", "row": "かりあげ", "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
+{"list": "jawiki", "row": "くるわつぶし", "outcome": "added", "key_or_id": "hair:kuruwa_tsubushi", "reason": ""}
+{"list": "jawiki", "row": "さかやき", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "jawiki", "row": "じれった結び", "outcome": "left-out", "key_or_id": "hair:jirettamusubi", "reason": "no described look in the list pages: only hair loosely gathered after a bath"}
+{"list": "jawiki", "row": "つぶいち", "outcome": "added", "key_or_id": "hair:tsubuichi", "reason": ""}
+{"list": "jawiki", "row": "つぶし島田", "outcome": "added", "key_or_id": "hair:tsubushi_shimada", "reason": ""}
+{"list": "jawiki", "row": "ぱっつん", "outcome": "held", "key_or_id": "ek-000133", "reason": ""}
+{"list": "jawiki", "row": "ひっつめ頭", "outcome": "left-out", "key_or_id": "hair:hittsume", "reason": "The name only redirects to the general hairstyle article, which does not describe it."}
+{"list": "jawiki", "row": "もみあげ", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "jawiki", "row": "わらわ", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "jawiki", "row": "アップスタイル", "outcome": "held", "key_or_id": "ek-002918", "reason": ""}
+{"list": "jawiki", "row": "アフロヘアー", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "jawiki", "row": "アマスンズ", "outcome": "added", "key_or_id": "hair:amasunzu", "reason": ""}
+{"list": "jawiki", "row": "ウルフカット", "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
+{"list": "jawiki", "row": "オセレーデツィ", "outcome": "added", "key_or_id": "hair:oseledets", "reason": ""}
+{"list": "jawiki", "row": "オールバック", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "jawiki", "row": "クイッフ", "outcome": "added", "key_or_id": "hair:quiff", "reason": ""}
+{"list": "jawiki", "row": "クルーカット", "outcome": "added", "key_or_id": "hair:crew_cut", "reason": ""}
+{"list": "jawiki", "row": "クレイジー・ヘア・デー", "outcome": "left-out", "key_or_id": "", "reason": "law, event or campaign"}
+{"list": "jawiki", "row": "コワフュール・ア・ラ・フォンタンジュ", "outcome": "added", "key_or_id": "hair:fontange", "reason": ""}
+{"list": "jawiki", "row": "コール", "outcome": "added", "key_or_id": "hair:caul_hair", "reason": ""}
+{"list": "jawiki", "row": "コーンロウ", "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
+{"list": "jawiki", "row": "サイドテール", "outcome": "held", "key_or_id": "ek-000215", "reason": ""}
+{"list": "jawiki", "row": "シニヨン", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "jawiki", "row": "シャギー", "outcome": "added", "key_or_id": "hair:shag", "reason": ""}
+{"list": "jawiki", "row": "ショートヘア", "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "jawiki", "row": "シーン アンド トール", "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "jawiki", "row": "スキンヘッド", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "jawiki", "row": "ステップボーンカット", "outcome": "left-out", "key_or_id": "hair:step_bone_cut", "reason": "A patented cutting technique used for many lengths and shapes; no single look."}
+{"list": "jawiki", "row": "スパイクヘア", "outcome": "added", "key_or_id": "hair:liberty_spikes", "reason": ""}
+{"list": "jawiki", "row": "スポーツ刈り", "outcome": "added", "key_or_id": "hair:crew_cut", "reason": ""}
+{"list": "jawiki", "row": "セミショート", "outcome": "added", "key_or_id": "hair:semi_short", "reason": ""}
+{"list": "jawiki", "row": "セミロング", "outcome": "held", "key_or_id": "ek-000112", "reason": ""}
+{"list": "jawiki", "row": "ソフトモヒカン", "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "jawiki", "row": "ダウンスタイル", "outcome": "left-out", "key_or_id": "hair:down_style", "reason": "The name only redirects to the general hairstyle article, which does not describe it."}
+{"list": "jawiki", "row": "ダウンパーマ", "outcome": "added", "key_or_id": "hair:down_perm", "reason": ""}
+{"list": "jawiki", "row": "ダックテイル", "outcome": "added", "key_or_id": "hair:ducktail", "reason": ""}
+{"list": "jawiki", "row": "ツインテール", "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "jawiki", "row": "ツーテール", "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "jawiki", "row": "ツーブロック", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "jawiki", "row": "テクノカット", "outcome": "added", "key_or_id": "hair:techno_cut", "reason": ""}
+{"list": "jawiki", "row": "トンスラ", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "jawiki", "row": "ドレッドロックス", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "jawiki", "row": "バリアート", "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
+{"list": "jawiki", "row": "パンチパーマ", "outcome": "added", "key_or_id": "hair:punch_perm", "reason": ""}
+{"list": "jawiki", "row": "パーマネントウエーブ", "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "jawiki", "row": "ピクシー・カット", "outcome": "added", "key_or_id": "hair:pixie_cut", "reason": ""}
+{"list": "jawiki", "row": "フェードカット", "outcome": "added", "key_or_id": "hair:fade", "reason": ""}
+{"list": "jawiki", "row": "フリンジ", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "jawiki", "row": "ヘアスタイル", "outcome": "left-out", "key_or_id": "", "reason": "general topic article"}
+{"list": "jawiki", "row": "ベリーショート", "outcome": "held", "key_or_id": "ek-001223", "reason": ""}
+{"list": "jawiki", "row": "ベリーロング", "outcome": "held", "key_or_id": "ek-000036", "reason": ""}
+{"list": "jawiki", "row": "ホホール人", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "jawiki", "row": "ボブカット", "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "jawiki", "row": "ボブスタイル", "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "jawiki", "row": "ポニーテール", "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "jawiki", "row": "ポンパドゥール", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "jawiki", "row": "マッシュルームカット", "outcome": "held", "key_or_id": "ek-003886", "reason": ""}
+{"list": "jawiki", "row": "マルチセクション", "outcome": "left-out", "key_or_id": "", "reason": "cutting technique or styling operation"}
+{"list": "jawiki", "row": "マレット", "outcome": "added", "key_or_id": "hair:mullet", "reason": ""}
+{"list": "jawiki", "row": "モヒカン刈り", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "jawiki", "row": "リーゼント", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "jawiki", "row": "ロングヘア", "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
+{"list": "jawiki", "row": "ワンブロック", "outcome": "left-out", "key_or_id": "hair:one_block", "reason": "The name only redirects to the general hairstyle article, which does not describe it."}
+{"list": "jawiki", "row": "ワンレングス", "outcome": "added", "key_or_id": "hair:one_length", "reason": ""}
+{"list": "jawiki", "row": "一髻", "outcome": "added", "key_or_id": "hair:hitotsu_motodori", "reason": ""}
+{"list": "jawiki", "row": "丁髷", "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
+{"list": "jawiki", "row": "丁髷塚", "outcome": "left-out", "key_or_id": "", "reason": "monument"}
+{"list": "jawiki", "row": "七三分け", "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
+{"list": "jawiki", "row": "三つ編み", "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "jawiki", "row": "三輪髷", "outcome": "added", "key_or_id": "hair:mitsuwa_mage", "reason": ""}
+{"list": "jawiki", "row": "下げ下", "outcome": "left-out", "key_or_id": "hair:sage_shita", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "下げ髪", "outcome": "left-out", "key_or_id": "hair:sagegami", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "両把頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "jawiki", "row": "両輪", "outcome": "added", "key_or_id": "hair:ryowa", "reason": ""}
+{"list": "jawiki", "row": "中島田", "outcome": "left-out", "key_or_id": "hair:chu_shimada", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "中高島田", "outcome": "left-out", "key_or_id": "hair:chu_takashimada", "reason": "only a slightly lower high shimada; not told apart in one picture"}
+{"list": "jawiki", "row": "丸刈り", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "jawiki", "row": "丸髷", "outcome": "added", "key_or_id": "hair:marumage", "reason": ""}
+{"list": "jawiki", "row": "京風島田", "outcome": "added", "key_or_id": "hair:kyofu_shimada", "reason": ""}
+{"list": "jawiki", "row": "伊達兵庫", "outcome": "left-out", "key_or_id": "hair:date_hyogo", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "元禄島田", "outcome": "added", "key_or_id": "hair:genroku_shimada", "reason": ""}
+{"list": "jawiki", "row": "先笄", "outcome": "added", "key_or_id": "hair:sakko", "reason": ""}
+{"list": "jawiki", "row": "冠下の髻", "outcome": "added", "key_or_id": "hair:hitotsu_motodori", "reason": ""}
+{"list": "jawiki", "row": "切り髪", "outcome": "added", "key_or_id": "hair:kirikami", "reason": ""}
+{"list": "jawiki", "row": "刷毛先", "outcome": "added", "key_or_id": "hair:tekomai_hakesaki", "reason": ""}
+{"list": "jawiki", "row": "割り鹿の子", "outcome": "added", "key_or_id": "hair:wari_kanoko", "reason": ""}
+{"list": "jawiki", "row": "割れしのぶ", "outcome": "added", "key_or_id": "hair:wareshinobu", "reason": ""}
+{"list": "jawiki", "row": "勝山髷", "outcome": "added", "key_or_id": "hair:katsuyama_mage", "reason": ""}
+{"list": "jawiki", "row": "千日鬘", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "双髻", "outcome": "added", "key_or_id": "hair:two_loop_topknots", "reason": ""}
+{"list": "jawiki", "row": "古墳島田", "outcome": "added", "key_or_id": "hair:kofun_shimada", "reason": ""}
+{"list": "jawiki", "row": "吹輪", "outcome": "added", "key_or_id": "hair:fukiwa", "reason": ""}
+{"list": "jawiki", "row": "唐人髷", "outcome": "added", "key_or_id": "hair:tojin_mage", "reason": ""}
+{"list": "jawiki", "row": "唐子", "outcome": "added", "key_or_id": "hair:karako", "reason": ""}
+{"list": "jawiki", "row": "唐輪", "outcome": "added", "key_or_id": "hair:kara_wa", "reason": ""}
+{"list": "jawiki", "row": "坊ちゃん刈り", "outcome": "added", "key_or_id": "hair:bocchan_gari", "reason": ""}
+{"list": "jawiki", "row": "垂髪", "outcome": "added", "key_or_id": "hair:suihatsu", "reason": ""}
+{"list": "jawiki", "row": "夜会巻き", "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
+{"list": "jawiki", "row": "大垂髪", "outcome": "added", "key_or_id": "hair:osuberakashi", "reason": ""}
+{"list": "jawiki", "row": "大銀杏", "outcome": "added", "key_or_id": "hair:oicho", "reason": ""}
+{"list": "jawiki", "row": "奴島田", "outcome": "added", "key_or_id": "hair:bunkin_takashimada", "reason": ""}
+{"list": "jawiki", "row": "奴髷", "outcome": "added", "key_or_id": "hair:yakko_mage", "reason": ""}
+{"list": "jawiki", "row": "姫カット", "outcome": "held", "key_or_id": "ek-001174", "reason": ""}
+{"list": "jawiki", "row": "寝癖", "outcome": "left-out", "key_or_id": "", "reason": "condition, not a style"}
+{"list": "jawiki", "row": "小銀杏", "outcome": "added", "key_or_id": "hair:ko_icho", "reason": ""}
+{"list": "jawiki", "row": "尼削ぎ", "outcome": "added", "key_or_id": "hair:amasogi", "reason": ""}
+{"list": "jawiki", "row": "島田崩し", "outcome": "left-out", "key_or_id": "hair:shimada_kuzushi", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "島田髷", "outcome": "added", "key_or_id": "hair:shimada_mage", "reason": ""}
+{"list": "jawiki", "row": "床山", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "jawiki", "row": "慎太郎刈り", "outcome": "added", "key_or_id": "hair:shintaro_gari", "reason": ""}
+{"list": "jawiki", "row": "手絡", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "散髪脱刀令", "outcome": "left-out", "key_or_id": "", "reason": "law, event or campaign"}
+{"list": "jawiki", "row": "断髪令", "outcome": "left-out", "key_or_id": "", "reason": "law, event or campaign"}
+{"list": "jawiki", "row": "日本髪", "outcome": "added", "key_or_id": "hair:nihongami", "reason": ""}
+{"list": "jawiki", "row": "春信風島田", "outcome": "added", "key_or_id": "hair:genroku_shimada", "reason": ""}
+{"list": "jawiki", "row": "本多髷", "outcome": "added", "key_or_id": "hair:honda_mage", "reason": ""}
+{"list": "jawiki", "row": "材木屋風", "outcome": "added", "key_or_id": "hair:zaimokuya_fu", "reason": ""}
+{"list": "jawiki", "row": "束髪", "outcome": "added", "key_or_id": "hair:sokuhatsu", "reason": ""}
+{"list": "jawiki", "row": "根掛", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "桃割れ", "outcome": "added", "key_or_id": "hair:momoware", "reason": ""}
+{"list": "jawiki", "row": "楽屋銀杏", "outcome": "added", "key_or_id": "hair:gakuya_icho", "reason": ""}
+{"list": "jawiki", "row": "横兵庫", "outcome": "added", "key_or_id": "hair:yoko_hyogo", "reason": ""}
+{"list": "jawiki", "row": "櫛巻き", "outcome": "added", "key_or_id": "hair:kushimaki", "reason": ""}
+{"list": "jawiki", "row": "欹髻", "outcome": "added", "key_or_id": "hair:katakashira", "reason": ""}
+{"list": "jawiki", "row": "水車髷", "outcome": "added", "key_or_id": "hair:suisha_mage", "reason": ""}
+{"list": "jawiki", "row": "灯籠鬢", "outcome": "added", "key_or_id": "hair:toro_bin", "reason": ""}
+{"list": "jawiki", "row": "灯籠鬢勝山髷", "outcome": "left-out", "key_or_id": "hair:toro_bin_katsuyama", "reason": "plain compound of standing concepts: hair:toro_bin + hair:katsuyama_mage"}
+{"list": "jawiki", "row": "灯籠鬢島田髷", "outcome": "left-out", "key_or_id": "hair:toro_bin_shimada", "reason": "plain compound of standing concepts: hair:toro_bin + hair:shimada_mage"}
+{"list": "jawiki", "row": "灯籠鬢横兵庫", "outcome": "left-out", "key_or_id": "hair:toro_bin_yokohyogo", "reason": "plain compound of standing concepts: hair:toro_bin + hair:yoko_hyogo"}
+{"list": "jawiki", "row": "灯籠鬢笄髷", "outcome": "left-out", "key_or_id": "hair:toro_bin_kogai", "reason": "plain compound of standing concepts: hair:toro_bin + hair:kogai_mage"}
+{"list": "jawiki", "row": "灯籠鬢貝髷", "outcome": "left-out", "key_or_id": "hair:toro_bin_kai", "reason": "plain compound of standing concepts: hair:toro_bin + hair:kai_mage"}
+{"list": "jawiki", "row": "片外し", "outcome": "added", "key_or_id": "hair:katahazushi", "reason": ""}
+{"list": "jawiki", "row": "玉結び", "outcome": "added", "key_or_id": "hair:tama_musubi", "reason": ""}
+{"list": "jawiki", "row": "盛り髪", "outcome": "added", "key_or_id": "hair:mori_hair", "reason": ""}
+{"list": "jawiki", "row": "社会主義的生活様式にふさわしい髪型にしよう", "outcome": "left-out", "key_or_id": "", "reason": "law, event or campaign"}
+{"list": "jawiki", "row": "禿", "outcome": "added", "key_or_id": "hair:amasogi", "reason": ""}
+{"list": "jawiki", "row": "禿島田", "outcome": "added", "key_or_id": "hair:kamuro_shimada", "reason": ""}
+{"list": "jawiki", "row": "禿頭", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "jawiki", "row": "稚児髷", "outcome": "added", "key_or_id": "hair:chigo_mage", "reason": ""}
+{"list": "jawiki", "row": "突込頭", "outcome": "added", "key_or_id": "hair:zaimokuya_fu", "reason": ""}
+{"list": "jawiki", "row": "立兵庫", "outcome": "added", "key_or_id": "hair:tate_hyogo", "reason": ""}
+{"list": "jawiki", "row": "笄", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "笄髷", "outcome": "added", "key_or_id": "hair:kogai_mage", "reason": ""}
+{"list": "jawiki", "row": "粋書", "outcome": "added", "key_or_id": "hair:suisho", "reason": ""}
+{"list": "jawiki", "row": "細刷毛", "outcome": "added", "key_or_id": "hair:hosobake_ko_icho", "reason": ""}
+{"list": "jawiki", "row": "結綿", "outcome": "added", "key_or_id": "hair:yuiwata", "reason": ""}
+{"list": "jawiki", "row": "綿帽子", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "総髪", "outcome": "added", "key_or_id": "hair:sohatsu", "reason": ""}
+{"list": "jawiki", "row": "縦ロール", "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
+{"list": "jawiki", "row": "耳隠し", "outcome": "added", "key_or_id": "hair:mimikakushi", "reason": ""}
+{"list": "jawiki", "row": "聖子ちゃんカット", "outcome": "added", "key_or_id": "hair:seiko_chan_cut", "reason": ""}
+{"list": "jawiki", "row": "芥子坊主", "outcome": "added", "key_or_id": "hair:keshi_bozu", "reason": ""}
+{"list": "jawiki", "row": "芸者島田", "outcome": "left-out", "key_or_id": "hair:geisha_shimada", "reason": "the flattened shimada with few ornaments; the hair itself does not differ"}
+{"list": "jawiki", "row": "若衆髷", "outcome": "added", "key_or_id": "hair:wakashu_mage", "reason": ""}
+{"list": "jawiki", "row": "茶筅髷", "outcome": "added", "key_or_id": "hair:chasen_mage", "reason": ""}
+{"list": "jawiki", "row": "襟足", "outcome": "left-out", "key_or_id": "", "reason": "body part or part of a coiffure, not a style"}
+{"list": "jawiki", "row": "覇気ヘア", "outcome": "added", "key_or_id": "hair:haki_hair", "reason": ""}
+{"list": "jawiki", "row": "角刈り", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "jawiki", "row": "角前髪", "outcome": "added", "key_or_id": "hair:sumi_maegami", "reason": ""}
+{"list": "jawiki", "row": "角隠し", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "角髪", "outcome": "added", "key_or_id": "hair:mizura", "reason": ""}
+{"list": "jawiki", "row": "貝蝶々", "outcome": "added", "key_or_id": "hair:kai_no_ji_chocho", "reason": ""}
+{"list": "jawiki", "row": "貝髷", "outcome": "added", "key_or_id": "hair:kai_mage", "reason": ""}
+{"list": "jawiki", "row": "貧乏パーマ", "outcome": "left-out", "key_or_id": "hair:poor_mans_perm", "reason": "A home method (sleeping in braids); the result is wavy hair, which is held."}
+{"list": "jawiki", "row": "辮髪", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "jawiki", "row": "逆モヒカン", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "jawiki", "row": "銀杏崩し", "outcome": "left-out", "key_or_id": "hair:icho_kuzushi", "reason": "no described look in the list pages"}
+{"list": "jawiki", "row": "銀杏返し", "outcome": "added", "key_or_id": "hair:icho_gaeshi", "reason": ""}
+{"list": "jawiki", "row": "銀杏髷", "outcome": "added", "key_or_id": "hair:icho_mage", "reason": ""}
+{"list": "jawiki", "row": "長船", "outcome": "added", "key_or_id": "hair:osafune", "reason": ""}
+{"list": "jawiki", "row": "非対称刈り", "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
+{"list": "jawiki", "row": "高島田", "outcome": "added", "key_or_id": "hair:bunkin_takashimada", "reason": ""}
+{"list": "jawiki", "row": "高髻", "outcome": "added", "key_or_id": "hair:kokei", "reason": ""}
+{"list": "jawiki", "row": "髢", "outcome": "left-out", "key_or_id": "", "reason": "tool, ornament, headwear or hairpiece (product)"}
+{"list": "jawiki", "row": "髪結い", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "jawiki", "row": "髱", "outcome": "left-out", "key_or_id": "", "reason": "body part or part of a coiffure, not a style"}
+{"list": "jawiki", "row": "髷", "outcome": "added", "key_or_id": "hair:mage", "reason": ""}
+{"list": "jawiki", "row": "髷替え", "outcome": "left-out", "key_or_id": "", "reason": "cutting technique or styling operation"}
+{"list": "jawiki", "row": "鬢", "outcome": "left-out", "key_or_id": "", "reason": "body part or part of a coiffure, not a style"}
+{"list": "jawiki-facial", "row": "Friendly Muttonchops", "outcome": "added", "key_or_id": "hair:friendly_mutton_chops", "reason": ""}
+{"list": "jawiki-facial", "row": "Full beard", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "jawiki-facial", "row": "Goatee", "outcome": "left-out", "key_or_id": "", "reason": "picture caption duplicating a row named in Japanese"}
+{"list": "jawiki-facial", "row": "Moustache", "outcome": "left-out", "key_or_id": "", "reason": "picture caption duplicating a row named in Japanese"}
+{"list": "jawiki-facial", "row": "Mutton-chops", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "jawiki-facial", "row": "Spanish beard", "outcome": "left-out", "key_or_id": "hair:spanish_beard", "reason": "A picture caption without a description."}
+{"list": "jawiki-facial", "row": "Stubble", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "jawiki-facial", "row": "Van Dyke", "outcome": "left-out", "key_or_id": "", "reason": "picture caption duplicating a row named in Japanese"}
+{"list": "jawiki-facial", "row": "あごひげ", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "jawiki-facial", "row": "ちょびひげ", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "どじょう髭", "outcome": "added", "key_or_id": "hair:dojo_hige", "reason": ""}
+{"list": "jawiki-facial", "row": "ほおひげ", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "jawiki-facial", "row": "もみあげ", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "jawiki-facial", "row": "やぎ髭", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "jawiki-facial", "row": "カイゼル髭", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "カストロひげ", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "jawiki-facial", "row": "ゴーティー", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "jawiki-facial", "row": "サイドバーン", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "jawiki-facial", "row": "セイウチ髭", "outcome": "added", "key_or_id": "hair:walrus_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "チャップリン髭", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "フジ", "outcome": "left-out", "key_or_id": "hair:fuji_beard", "reason": "A bare heading without a description."}
+{"list": "jawiki-facial", "row": "フルフェイス", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "jawiki-facial", "row": "フー・マンチュー髭", "outcome": "added", "key_or_id": "hair:fu_manchu_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "ペンシル髭", "outcome": "added", "key_or_id": "hair:pencil_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "ホースシュー髭", "outcome": "added", "key_or_id": "hair:horseshoe_moustache", "reason": ""}
+{"list": "jawiki-facial", "row": "マトンチョップス", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "jawiki-facial", "row": "ムスタッシュカップ", "outcome": "left-out", "key_or_id": "", "reason": "tool"}
+{"list": "jawiki-facial", "row": "ラウンド髭", "outcome": "added", "key_or_id": "hair:circle_beard", "reason": ""}
+{"list": "jawiki-facial", "row": "ヴァン・ダイク", "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
+{"list": "jawiki-facial", "row": "八字髭", "outcome": "added", "key_or_id": "hair:dojo_hige", "reason": ""}
+{"list": "jawiki-facial", "row": "口髭", "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
+{"list": "jawiki-facial", "row": "無精ひげ", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "jawiki-text", "row": "S巻き", "outcome": "left-out", "key_or_id": "hair:s_maki", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "おしどり", "outcome": "added", "key_or_id": "hair:oshidori", "reason": ""}
+{"list": "jawiki-text", "row": "おたばこぼん", "outcome": "added", "key_or_id": "hair:otabako_bon", "reason": ""}
+{"list": "jawiki-text", "row": "おふく", "outcome": "added", "key_or_id": "hair:ofuku", "reason": ""}
+{"list": "jawiki-text", "row": "お煙草盆", "outcome": "added", "key_or_id": "hair:otabako_bon", "reason": ""}
+{"list": "jawiki-text", "row": "ざんぎり頭", "outcome": "left-out", "key_or_id": "hair:zangiri", "reason": "generic word for hair cropped without a topknot; no described look beyond short hair"}
+{"list": "jawiki-text", "row": "つぶいち", "outcome": "added", "key_or_id": "hair:tsubuichi", "reason": ""}
+{"list": "jawiki-text", "row": "はわせ", "outcome": "added", "key_or_id": "hair:gakuya_icho", "reason": ""}
+{"list": "jawiki-text", "row": "ア・ラ・ポンパドゥール", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "jawiki-text", "row": "イギリス巻き", "outcome": "left-out", "key_or_id": "hair:igirisu_maki", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "イタリア結び", "outcome": "left-out", "key_or_id": "hair:italia_musubi", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "コンサントゥ", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "jawiki-text", "row": "トンゴッ", "outcome": "left-out", "key_or_id": "", "reason": "tool or ornament"}
+{"list": "jawiki-text", "row": "パーマネント", "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "jawiki-text", "row": "マーガレット", "outcome": "left-out", "key_or_id": "hair:margaret", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "ラヂオ巻き", "outcome": "left-out", "key_or_id": "hair:radio_maki", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "一髻", "outcome": "added", "key_or_id": "hair:hitotsu_motodori", "reason": ""}
+{"list": "jawiki-text", "row": "丁髷", "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
+{"list": "jawiki-text", "row": "三輪髷", "outcome": "added", "key_or_id": "hair:mitsuwa_mage", "reason": ""}
+{"list": "jawiki-text", "row": "両輪", "outcome": "added", "key_or_id": "hair:ryowa", "reason": ""}
+{"list": "jawiki-text", "row": "中剃り", "outcome": "added", "key_or_id": "hair:nakazori", "reason": ""}
+{"list": "jawiki-text", "row": "丸髷", "outcome": "added", "key_or_id": "hair:marumage", "reason": ""}
+{"list": "jawiki-text", "row": "二百三高地", "outcome": "added", "key_or_id": "hair:nihyakusan_kochi", "reason": ""}
+{"list": "jawiki-text", "row": "二百三高地髷", "outcome": "added", "key_or_id": "hair:nihyakusan_kochi", "reason": ""}
+{"list": "jawiki-text", "row": "京風島田", "outcome": "added", "key_or_id": "hair:kyofu_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "元禄勝山", "outcome": "added", "key_or_id": "hair:katsuyama_mage", "reason": ""}
+{"list": "jawiki-text", "row": "元結", "outcome": "left-out", "key_or_id": "", "reason": "tool: hair tie"}
+{"list": "jawiki-text", "row": "先笄", "outcome": "added", "key_or_id": "hair:sakko", "reason": ""}
+{"list": "jawiki-text", "row": "兵庫髷", "outcome": "added", "key_or_id": "hair:tate_hyogo", "reason": ""}
+{"list": "jawiki-text", "row": "切り髪", "outcome": "added", "key_or_id": "hair:kirikami", "reason": ""}
+{"list": "jawiki-text", "row": "前割れ", "outcome": "added", "key_or_id": "hair:gakuya_icho", "reason": ""}
+{"list": "jawiki-text", "row": "割り鹿の子", "outcome": "added", "key_or_id": "hair:wari_kanoko", "reason": ""}
+{"list": "jawiki-text", "row": "割れしのぶ", "outcome": "added", "key_or_id": "hair:wareshinobu", "reason": ""}
+{"list": "jawiki-text", "row": "勝山髷", "outcome": "added", "key_or_id": "hair:katsuyama_mage", "reason": ""}
+{"list": "jawiki-text", "row": "千日鬘", "outcome": "left-out", "key_or_id": "", "reason": "stage wig, not a real hairstyle"}
+{"list": "jawiki-text", "row": "半髪頭", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "jawiki-text", "row": "厚鬢", "outcome": "added", "key_or_id": "hair:atsubin", "reason": ""}
+{"list": "jawiki-text", "row": "古墳島田", "outcome": "added", "key_or_id": "hair:kofun_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "吹輪", "outcome": "added", "key_or_id": "hair:fukiwa", "reason": ""}
+{"list": "jawiki-text", "row": "吹髷", "outcome": "added", "key_or_id": "hair:ofuku", "reason": ""}
+{"list": "jawiki-text", "row": "唐人髷", "outcome": "added", "key_or_id": "hair:tojin_mage", "reason": ""}
+{"list": "jawiki-text", "row": "唐犬額", "outcome": "added", "key_or_id": "hair:token_bitai", "reason": ""}
+{"list": "jawiki-text", "row": "唐輪", "outcome": "added", "key_or_id": "hair:kara_wa", "reason": ""}
+{"list": "jawiki-text", "row": "夜会巻き", "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
+{"list": "jawiki-text", "row": "大垂髪", "outcome": "added", "key_or_id": "hair:osuberakashi", "reason": ""}
+{"list": "jawiki-text", "row": "大島田", "outcome": "left-out", "key_or_id": "hair:oshimada", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "大童", "outcome": "added", "key_or_id": "hair:undone_topknot", "reason": ""}
+{"list": "jawiki-text", "row": "大銀杏", "outcome": "added", "key_or_id": "hair:oicho", "reason": ""}
+{"list": "jawiki-text", "row": "天神髷", "outcome": "added", "key_or_id": "hair:kai_no_ji_chocho", "reason": ""}
+{"list": "jawiki-text", "row": "女優髷", "outcome": "left-out", "key_or_id": "hair:joyu_mage", "reason": "no described look in the list pages: only that no padding or oil is used"}
+{"list": "jawiki-text", "row": "奴島田", "outcome": "added", "key_or_id": "hair:bunkin_takashimada", "reason": ""}
+{"list": "jawiki-text", "row": "奴髷", "outcome": "added", "key_or_id": "hair:yakko_mage", "reason": ""}
+{"list": "jawiki-text", "row": "娘島田", "outcome": "left-out", "key_or_id": "hair:musume_shimada", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "尼削ぎ", "outcome": "added", "key_or_id": "hair:amasogi", "reason": ""}
+{"list": "jawiki-text", "row": "島田髷", "outcome": "added", "key_or_id": "hair:shimada_mage", "reason": ""}
+{"list": "jawiki-text", "row": "庇髪", "outcome": "added", "key_or_id": "hair:hisashigami", "reason": ""}
+{"list": "jawiki-text", "row": "弁髪", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "jawiki-text", "row": "投げ島田", "outcome": "added", "key_or_id": "hair:nage_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "新日本髪", "outcome": "left-out", "key_or_id": "hair:shin_nihongami", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "春信風島田", "outcome": "added", "key_or_id": "hair:genroku_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "月代", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "jawiki-text", "row": "本多髷", "outcome": "added", "key_or_id": "hair:honda_mage", "reason": ""}
+{"list": "jawiki-text", "row": "束髪パン", "outcome": "left-out", "key_or_id": "", "reason": "product (bread)"}
+{"list": "jawiki-text", "row": "桃割れ", "outcome": "added", "key_or_id": "hair:momoware", "reason": ""}
+{"list": "jawiki-text", "row": "椎茸髱", "outcome": "added", "key_or_id": "hair:shiitake_tabo", "reason": ""}
+{"list": "jawiki-text", "row": "楽屋銀杏", "outcome": "added", "key_or_id": "hair:gakuya_icho", "reason": ""}
+{"list": "jawiki-text", "row": "横兵庫", "outcome": "added", "key_or_id": "hair:yoko_hyogo", "reason": ""}
+{"list": "jawiki-text", "row": "櫛巻き", "outcome": "added", "key_or_id": "hair:kushimaki", "reason": ""}
+{"list": "jawiki-text", "row": "水車髷", "outcome": "added", "key_or_id": "hair:suisha_mage", "reason": ""}
+{"list": "jawiki-text", "row": "洋髪", "outcome": "left-out", "key_or_id": "hair:yohatsu", "reason": "generic word for Western hair"}
+{"list": "jawiki-text", "row": "潰し島田", "outcome": "added", "key_or_id": "hair:tsubushi_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "灯籠鬢", "outcome": "added", "key_or_id": "hair:toro_bin", "reason": ""}
+{"list": "jawiki-text", "row": "片外し", "outcome": "added", "key_or_id": "hair:katahazushi", "reason": ""}
+{"list": "jawiki-text", "row": "禿", "outcome": "added", "key_or_id": "hair:amasogi", "reason": ""}
+{"list": "jawiki-text", "row": "禿島田", "outcome": "added", "key_or_id": "hair:kamuro_shimada", "reason": ""}
+{"list": "jawiki-text", "row": "稚児髷", "outcome": "added", "key_or_id": "hair:chigo_mage", "reason": ""}
+{"list": "jawiki-text", "row": "立兵庫", "outcome": "added", "key_or_id": "hair:tate_hyogo", "reason": ""}
+{"list": "jawiki-text", "row": "童髪", "outcome": "added", "key_or_id": "hair:undone_topknot", "reason": ""}
+{"list": "jawiki-text", "row": "結綿", "outcome": "added", "key_or_id": "hair:yuiwata", "reason": ""}
+{"list": "jawiki-text", "row": "網巾", "outcome": "left-out", "key_or_id": "", "reason": "tool or ornament"}
+{"list": "jawiki-text", "row": "総角", "outcome": "held", "key_or_id": "ek-000282", "reason": ""}
+{"list": "jawiki-text", "row": "総髪", "outcome": "added", "key_or_id": "hair:sohatsu", "reason": ""}
+{"list": "jawiki-text", "row": "耳隠し", "outcome": "added", "key_or_id": "hair:mimikakushi", "reason": ""}
+{"list": "jawiki-text", "row": "花月巻き", "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
+{"list": "jawiki-text", "row": "芸者島田", "outcome": "left-out", "key_or_id": "hair:geisha_shimada", "reason": "the flattened shimada with few ornaments; the hair itself does not differ"}
+{"list": "jawiki-text", "row": "若衆髷", "outcome": "added", "key_or_id": "hair:wakashu_mage", "reason": ""}
+{"list": "jawiki-text", "row": "茶筅髷", "outcome": "added", "key_or_id": "hair:chasen_mage", "reason": ""}
+{"list": "jawiki-text", "row": "行方不明", "outcome": "left-out", "key_or_id": "hair:yukue_fumei", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "行方不明髷", "outcome": "left-out", "key_or_id": "hair:yukue_fumei", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "袋付", "outcome": "added", "key_or_id": "hair:fukuro_tsuki", "reason": ""}
+{"list": "jawiki-text", "row": "西洋上げ巻", "outcome": "left-out", "key_or_id": "hair:seiyo_agemaki", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "西洋下げ巻", "outcome": "left-out", "key_or_id": "hair:seiyo_sagemaki", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "角前髪", "outcome": "added", "key_or_id": "hair:sumi_maegami", "reason": ""}
+{"list": "jawiki-text", "row": "角髪", "outcome": "added", "key_or_id": "hair:mizura", "reason": ""}
+{"list": "jawiki-text", "row": "講武所風", "outcome": "added", "key_or_id": "hair:kobusho_fu", "reason": ""}
+{"list": "jawiki-text", "row": "貝髷", "outcome": "added", "key_or_id": "hair:kai_mage", "reason": ""}
+{"list": "jawiki-text", "row": "野郎頭", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "jawiki-text", "row": "銀杏崩し", "outcome": "left-out", "key_or_id": "hair:icho_kuzushi", "reason": "no described look in the list pages"}
+{"list": "jawiki-text", "row": "銀杏返し", "outcome": "added", "key_or_id": "hair:icho_gaeshi", "reason": ""}
+{"list": "jawiki-text", "row": "銀杏髷", "outcome": "added", "key_or_id": "hair:icho_mage", "reason": ""}
+{"list": "jawiki-text", "row": "長船", "outcome": "added", "key_or_id": "hair:osafune", "reason": ""}
+{"list": "jawiki-text", "row": "高島田", "outcome": "added", "key_or_id": "hair:bunkin_takashimada", "reason": ""}
+{"list": "jawiki-text", "row": "高髻", "outcome": "added", "key_or_id": "hair:kokei", "reason": ""}
+{"list": "jawiki-text", "row": "髱", "outcome": "left-out", "key_or_id": "", "reason": "part of a hairstyle, not a style"}
+{"list": "jawiki-text", "row": "鴎髱", "outcome": "added", "key_or_id": "hair:kamome_tabo", "reason": ""}
+{"list": "jawiki-text", "row": "鶺鴒髱", "outcome": "added", "key_or_id": "hair:sekirei_tabo", "reason": ""}
+{"list": "mens-pages", "row": "Balbo", "outcome": "added", "key_or_id": "hair:balbo_beard", "reason": ""}
+{"list": "mens-pages", "row": "Caesar cut", "outcome": "added", "key_or_id": "hair:caesar_cut", "reason": ""}
+{"list": "mens-pages", "row": "Edgar cut", "outcome": "added", "key_or_id": "hair:edgar_cut", "reason": ""}
+{"list": "mens-pages", "row": "French crop", "outcome": "added", "key_or_id": "hair:french_crop", "reason": ""}
+{"list": "mens-pages", "row": "Fu Manchu", "outcome": "added", "key_or_id": "hair:fu_manchu_moustache", "reason": ""}
+{"list": "mens-pages", "row": "Garibaldi", "outcome": "added", "key_or_id": "hair:garibaldi_beard", "reason": ""}
+{"list": "mens-pages", "row": "Hollywoodian", "outcome": "added", "key_or_id": "hair:hollywoodian", "reason": ""}
+{"list": "mens-pages", "row": "Hondamage", "outcome": "added", "key_or_id": "hair:honda_mage", "reason": ""}
+{"list": "mens-pages", "row": "Ivy League", "outcome": "added", "key_or_id": "hair:ivy_league", "reason": ""}
+{"list": "mens-pages", "row": "Jheri curl", "outcome": "added", "key_or_id": "hair:jheri_curl", "reason": ""}
+{"list": "mens-pages", "row": "Titus cut", "outcome": "added", "key_or_id": "hair:titus_cut", "reason": ""}
+{"list": "mens-pages", "row": "Toothbrush", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "mens-pages", "row": "Van Dyke", "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
+{"list": "mens-pages", "row": "Verdi", "outcome": "added", "key_or_id": "hair:verdi_beard", "reason": ""}
+{"list": "mens-pages", "row": "Wolfcut", "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
+{"list": "mens-pages", "row": "afro", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "mens-pages", "row": "anchor", "outcome": "added", "key_or_id": "hair:anchor_beard", "reason": ""}
+{"list": "mens-pages", "row": "as-perm", "outcome": "added", "key_or_id": "hair:as_perm", "reason": ""}
+{"list": "mens-pages", "row": "beard", "outcome": "held", "key_or_id": "ek-000638", "reason": ""}
+{"list": "mens-pages", "row": "bowl cut", "outcome": "held", "key_or_id": "ek-003886", "reason": ""}
+{"list": "mens-pages", "row": "broccoli", "outcome": "added", "key_or_id": "hair:broccoli_haircut", "reason": ""}
+{"list": "mens-pages", "row": "brush cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "mens-pages", "row": "burst fade", "outcome": "added", "key_or_id": "hair:burst_fade", "reason": ""}
+{"list": "mens-pages", "row": "butch cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "mens-pages", "row": "buzz cut", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "mens-pages", "row": "chevron", "outcome": "added", "key_or_id": "hair:chevron_moustache", "reason": ""}
+{"list": "mens-pages", "row": "chin curtain", "outcome": "added", "key_or_id": "hair:chin_curtain", "reason": ""}
+{"list": "mens-pages", "row": "chinstrap", "outcome": "added", "key_or_id": "hair:chinstrap_beard", "reason": ""}
+{"list": "mens-pages", "row": "chonmage", "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
+{"list": "mens-pages", "row": "circle beard", "outcome": "added", "key_or_id": "hair:circle_beard", "reason": ""}
+{"list": "mens-pages", "row": "comb over", "outcome": "added", "key_or_id": "hair:comb_over", "reason": ""}
+{"list": "mens-pages", "row": "conk", "outcome": "added", "key_or_id": "hair:conk", "reason": ""}
+{"list": "mens-pages", "row": "cornrows", "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
+{"list": "mens-pages", "row": "crew cut", "outcome": "added", "key_or_id": "hair:crew_cut", "reason": ""}
+{"list": "mens-pages", "row": "curtains", "outcome": "held", "key_or_id": "ek-002154", "reason": ""}
+{"list": "mens-pages", "row": "czupryna", "outcome": "added", "key_or_id": "hair:czupryna", "reason": ""}
+{"list": "mens-pages", "row": "dandy-cut", "outcome": "added", "key_or_id": "hair:dandy_cut", "reason": ""}
+{"list": "mens-pages", "row": "disconnected undercut", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "mens-pages", "row": "dreadlocks", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "mens-pages", "row": "drop-cut", "outcome": "left-out", "key_or_id": "hair:drop_cut", "reason": "only a Korean name was found, and an entry needs a Chinese, Japanese or English one"}
+{"list": "mens-pages", "row": "ducktail", "outcome": "added", "key_or_id": "hair:ducktail_beard", "reason": ""}
+{"list": "mens-pages", "row": "ducktail", "outcome": "added", "key_or_id": "hair:ducktail", "reason": ""}
+{"list": "mens-pages", "row": "fade", "outcome": "added", "key_or_id": "hair:fade", "reason": ""}
+{"list": "mens-pages", "row": "fauxhawk", "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "mens-pages", "row": "flat top", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "mens-pages", "row": "full beard", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "mens-pages", "row": "gail-cut", "outcome": "added", "key_or_id": "hair:guile_cut", "reason": ""}
+{"list": "mens-pages", "row": "goatee", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "mens-pages", "row": "handlebar", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "mens-pages", "row": "hard part", "outcome": "added", "key_or_id": "hair:hard_part", "reason": ""}
+{"list": "mens-pages", "row": "head shaving", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "mens-pages", "row": "hi-top fade", "outcome": "added", "key_or_id": "hair:hi_top_fade", "reason": ""}
+{"list": "mens-pages", "row": "high and tight", "outcome": "added", "key_or_id": "hair:high_and_tight", "reason": ""}
+{"list": "mens-pages", "row": "high fade", "outcome": "added", "key_or_id": "hair:high_fade", "reason": ""}
+{"list": "mens-pages", "row": "horseshoe", "outcome": "added", "key_or_id": "hair:horseshoe_moustache", "reason": ""}
+{"list": "mens-pages", "row": "induction cut", "outcome": "added", "key_or_id": "hair:induction_cut", "reason": ""}
+{"list": "mens-pages", "row": "leaf-cut", "outcome": "held", "key_or_id": "ek-002154", "reason": ""}
+{"list": "mens-pages", "row": "liberty spikes", "outcome": "added", "key_or_id": "hair:liberty_spikes", "reason": ""}
+{"list": "mens-pages", "row": "line-up", "outcome": "added", "key_or_id": "hair:shape_up", "reason": ""}
+{"list": "mens-pages", "row": "low fade", "outcome": "added", "key_or_id": "hair:low_fade", "reason": ""}
+{"list": "mens-pages", "row": "man bun", "outcome": "added", "key_or_id": "hair:man_bun", "reason": ""}
+{"list": "mens-pages", "row": "mid fade", "outcome": "added", "key_or_id": "hair:mid_fade", "reason": ""}
+{"list": "mens-pages", "row": "middle part", "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
+{"list": "mens-pages", "row": "mohawk", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "mens-pages", "row": "moustache", "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
+{"list": "mens-pages", "row": "mullet", "outcome": "added", "key_or_id": "hair:mullet", "reason": ""}
+{"list": "mens-pages", "row": "mutton chops", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "mens-pages", "row": "nape", "outcome": "added", "key_or_id": "hair:nape_hair", "reason": ""}
+{"list": "mens-pages", "row": "neckbeard", "outcome": "added", "key_or_id": "hair:neckbeard", "reason": ""}
+{"list": "mens-pages", "row": "neckline", "outcome": "left-out", "key_or_id": "hair:neckline", "reason": "The lower hair edge as a place, with no fixed look; the Japanese name means any clipped nape, which kariage (hair:kariage) covers."}
+{"list": "mens-pages", "row": "oseledets", "outcome": "added", "key_or_id": "hair:oseledets", "reason": ""}
+{"list": "mens-pages", "row": "part-perm-ko", "outcome": "added", "key_or_id": "hair:part_perm", "reason": ""}
+{"list": "mens-pages", "row": "payot", "outcome": "added", "key_or_id": "hair:payot", "reason": ""}
+{"list": "mens-pages", "row": "pencil", "outcome": "added", "key_or_id": "hair:pencil_moustache", "reason": ""}
+{"list": "mens-pages", "row": "perm", "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "mens-pages", "row": "pompadour", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "mens-pages", "row": "punch perm", "outcome": "added", "key_or_id": "hair:punch_perm", "reason": ""}
+{"list": "mens-pages", "row": "queue", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "mens-pages", "row": "quiff", "outcome": "added", "key_or_id": "hair:quiff", "reason": ""}
+{"list": "mens-pages", "row": "rattail", "outcome": "added", "key_or_id": "hair:rattail", "reason": ""}
+{"list": "mens-pages", "row": "regular haircut", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "mens-pages", "row": "sangtu", "outcome": "added", "key_or_id": "hair:sangtu", "reason": ""}
+{"list": "mens-pages", "row": "shag", "outcome": "added", "key_or_id": "hair:shag", "reason": ""}
+{"list": "mens-pages", "row": "shikha", "outcome": "added", "key_or_id": "hair:shikha", "reason": ""}
+{"list": "mens-pages", "row": "short back and sides", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "mens-pages", "row": "side part", "outcome": "added", "key_or_id": "hair:side_part", "reason": ""}
+{"list": "mens-pages", "row": "sideburns", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "mens-pages", "row": "sidelock of youth", "outcome": "added", "key_or_id": "hair:sidelock_of_youth", "reason": ""}
+{"list": "mens-pages", "row": "skin fade", "outcome": "added", "key_or_id": "hair:skin_fade", "reason": ""}
+{"list": "mens-pages", "row": "slick back", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "mens-pages", "row": "soul patch", "outcome": "added", "key_or_id": "hair:soul_patch", "reason": ""}
+{"list": "mens-pages", "row": "stubble", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "mens-pages", "row": "surfer hair", "outcome": "added", "key_or_id": "hair:surfer_hair", "reason": ""}
+{"list": "mens-pages", "row": "taper fade", "outcome": "added", "key_or_id": "hair:taper_fade", "reason": ""}
+{"list": "mens-pages", "row": "temple", "outcome": "left-out", "key_or_id": "hair:temple", "reason": "Head region without a look of its own."}
+{"list": "mens-pages", "row": "temple fade", "outcome": "added", "key_or_id": "hair:temple_fade", "reason": ""}
+{"list": "mens-pages", "row": "textured crop", "outcome": "added", "key_or_id": "hair:textured_crop", "reason": ""}
+{"list": "mens-pages", "row": "tonsure", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "mens-pages", "row": "top knot", "outcome": "held", "key_or_id": "ek-002103", "reason": ""}
+{"list": "mens-pages", "row": "two-block", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "mens-pages", "row": "undercut", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "mens-pages", "row": "undercut fade", "outcome": "left-out", "key_or_id": "hair:undercut_fade", "reason": "Plain compound of undercut (ek-001447) and fade (hair:fade)."}
+{"list": "mens-pages", "row": "volume-perm", "outcome": "left-out", "key_or_id": "hair:volume_perm", "reason": "A treatment that lifts the roots; no look beyond perm (hair:perm), and no Japanese, English or Chinese name in the source."}
+{"list": "mens-pages", "row": "walrus", "outcome": "added", "key_or_id": "hair:walrus_moustache", "reason": ""}
+{"list": "mens-pages", "row": "waves", "outcome": "added", "key_or_id": "hair:waves_hairstyle", "reason": ""}
+{"list": "mens-pages", "row": "widow's peak", "outcome": "added", "key_or_id": "hair:widows_peak", "reason": ""}
+{"list": "mens-pages", "row": "どじょう髭", "outcome": "added", "key_or_id": "hair:dojo_hige", "reason": ""}
+{"list": "mens-pages", "row": "アイパー", "outcome": "added", "key_or_id": "hair:aipa", "reason": ""}
+{"list": "mens-pages", "row": "アイロンパーマ", "outcome": "added", "key_or_id": "hair:iron_perm", "reason": ""}
+{"list": "mens-pages", "row": "アップバング", "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
+{"list": "mens-pages", "row": "カイゼル髭", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "mens-pages", "row": "コンマヘア", "outcome": "added", "key_or_id": "hair:comma_hair", "reason": ""}
+{"list": "mens-pages", "row": "ザンギリ", "outcome": "left-out", "key_or_id": "hair:zangiri", "reason": "generic word for hair cropped without a topknot; no described look beyond short hair"}
+{"list": "mens-pages", "row": "シャドウパーマ", "outcome": "added", "key_or_id": "hair:shadow_perm", "reason": ""}
+{"list": "mens-pages", "row": "スパイキー", "outcome": "held", "key_or_id": "ek-000489", "reason": ""}
+{"list": "mens-pages", "row": "スパイラルパーマ", "outcome": "added", "key_or_id": "hair:spiral_perm", "reason": ""}
+{"list": "mens-pages", "row": "スポーツ刈り", "outcome": "added", "key_or_id": "hair:sports_gari", "reason": ""}
+{"list": "mens-pages", "row": "ダウンパーマ", "outcome": "added", "key_or_id": "hair:down_perm", "reason": ""}
+{"list": "mens-pages", "row": "ツイストパーマ", "outcome": "added", "key_or_id": "hair:twist_perm", "reason": ""}
+{"list": "mens-pages", "row": "バリアート", "outcome": "added", "key_or_id": "hair:hair_art", "reason": ""}
+{"list": "mens-pages", "row": "ピンパーマ", "outcome": "added", "key_or_id": "hair:pin_perm", "reason": ""}
+{"list": "mens-pages", "row": "ベリーショート", "outcome": "held", "key_or_id": "ek-001223", "reason": ""}
+{"list": "mens-pages", "row": "マッシュ", "outcome": "added", "key_or_id": "hair:mash_bob", "reason": ""}
+{"list": "mens-pages", "row": "ラウンド髭", "outcome": "added", "key_or_id": "hair:circle_beard", "reason": ""}
+{"list": "mens-pages", "row": "リーゼント", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "mens-pages", "row": "一髻", "outcome": "added", "key_or_id": "hair:hitotsu_motodori", "reason": ""}
+{"list": "mens-pages", "row": "七三分け", "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
+{"list": "mens-pages", "row": "丸刈り", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "mens-pages", "row": "五厘刈り", "outcome": "left-out", "key_or_id": "hair:gorin_gari", "reason": "A clipper length (about 1.5-2 mm) of the all-over clip; buzz cut (ek-003564) and induction cut (hair:induction_cut) cover the look."}
+{"list": "mens-pages", "row": "側剃", "outcome": "held", "key_or_id": "ek-004686", "reason": ""}
+{"list": "mens-pages", "row": "八二分背頭", "outcome": "left-out", "key_or_id": "hair:eight_two_back", "reason": "Plain compound of the eight-two part (hair:eight_two_part) and hair slicked back (ek-001656)."}
+{"list": "mens-pages", "row": "六四分瀏海", "outcome": "added", "key_or_id": "hair:six_four_part", "reason": ""}
+{"list": "mens-pages", "row": "刈り上げ", "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
+{"list": "mens-pages", "row": "前刺頭", "outcome": "added", "key_or_id": "hair:spiky_front", "reason": ""}
+{"list": "mens-pages", "row": "圓寸", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "mens-pages", "row": "坊ちゃん刈り", "outcome": "added", "key_or_id": "hair:bocchan_gari", "reason": ""}
+{"list": "mens-pages", "row": "大背头", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "mens-pages", "row": "大銀杏", "outcome": "added", "key_or_id": "hair:oicho", "reason": ""}
+{"list": "mens-pages", "row": "奴髷", "outcome": "added", "key_or_id": "hair:yakko_mage", "reason": ""}
+{"list": "mens-pages", "row": "巴西卷", "outcome": "added", "key_or_id": "hair:brazil_curl", "reason": ""}
+{"list": "mens-pages", "row": "平頭", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "mens-pages", "row": "微分碎蓋頭", "outcome": "added", "key_or_id": "hair:broken_fringe", "reason": ""}
+{"list": "mens-pages", "row": "慎太郎刈り", "outcome": "added", "key_or_id": "hair:shintaro_gari", "reason": ""}
+{"list": "mens-pages", "row": "月代", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "mens-pages", "row": "束髮", "outcome": "held", "key_or_id": "ek-002103", "reason": ""}
+{"list": "mens-pages", "row": "栗子頭", "outcome": "added", "key_or_id": "hair:chestnut_head", "reason": ""}
+{"list": "mens-pages", "row": "氣墊燙", "outcome": "added", "key_or_id": "hair:air_cushion_perm", "reason": ""}
+{"list": "mens-pages", "row": "油頭", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "mens-pages", "row": "紋理燙", "outcome": "added", "key_or_id": "hair:texture_perm", "reason": ""}
+{"list": "mens-pages", "row": "総髪", "outcome": "added", "key_or_id": "hair:sohatsu", "reason": ""}
+{"list": "mens-pages", "row": "總角", "outcome": "added", "key_or_id": "hair:zongjiao", "reason": ""}
+{"list": "mens-pages", "row": "羊毛卷", "outcome": "added", "key_or_id": "hair:wool_curl", "reason": ""}
+{"list": "mens-pages", "row": "茶筅髷", "outcome": "added", "key_or_id": "hair:chasen_mage", "reason": ""}
+{"list": "mens-pages", "row": "萊斯利卷", "outcome": "added", "key_or_id": "hair:leslie_curl", "reason": ""}
+{"list": "mens-pages", "row": "西裝頭", "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
+{"list": "mens-pages", "row": "角刈り", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "mens-pages", "row": "角前髪", "outcome": "added", "key_or_id": "hair:sumi_maegami", "reason": ""}
+{"list": "mens-pages", "row": "角髪", "outcome": "added", "key_or_id": "hair:mizura", "reason": ""}
+{"list": "mens-pages", "row": "金錢鼠尾", "outcome": "added", "key_or_id": "hair:jinqian_shuwei", "reason": ""}
+{"list": "mens-pages", "row": "銀杏髷", "outcome": "added", "key_or_id": "hair:icho_mage", "reason": ""}
+{"list": "mens-pages", "row": "長髮", "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
+{"list": "mens-pages", "row": "飛機頭", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "zhwiki", "row": "\"Natural\"", "outcome": "added", "key_or_id": "hair:kinky_hair", "reason": ""}
+{"list": "zhwiki", "row": "Afro", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "zhwiki", "row": "Asymmetric cut", "outcome": "held", "key_or_id": "ek-000949", "reason": ""}
+{"list": "zhwiki", "row": "Bangs", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "zhwiki", "row": "Beehive", "outcome": "added", "key_or_id": "hair:beehive", "reason": ""}
+{"list": "zhwiki", "row": "Big hair", "outcome": "held", "key_or_id": "ek-001932", "reason": ""}
+{"list": "zhwiki", "row": "Braid", "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "zhwiki", "row": "Brush cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "zhwiki", "row": "Category:中國傳統髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "zhwiki", "row": "Category:中國古代髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:假髮", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:日本髮", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "zhwiki", "row": "Category:有胡女性", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:東亞傳統髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "zhwiki", "row": "Category:清朝髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:滿族髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:漢族傳統髮型", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:胡须", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; its members were taken"}
+{"list": "zhwiki", "row": "Category:髮禁", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Category:髮飾", "outcome": "left-out", "key_or_id": "", "reason": "subcategory, not a row; not expanded (wigs, hair bans, ornaments, older-period subcategories or people)"}
+{"list": "zhwiki", "row": "Cornrows", "outcome": "added", "key_or_id": "hair:cornrows", "reason": ""}
+{"list": "zhwiki", "row": "Devilock", "outcome": "added", "key_or_id": "hair:devilock", "reason": ""}
+{"list": "zhwiki", "row": "Dreadlocks", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "zhwiki", "row": "Emo", "outcome": "left-out", "key_or_id": "hair:emo", "reason": "A picture caption whose link leads to the music genre; no hair look is described."}
+{"list": "zhwiki", "row": "Finger waves", "outcome": "added", "key_or_id": "hair:finger_wave", "reason": ""}
+{"list": "zhwiki", "row": "Fishtail hair", "outcome": "added", "key_or_id": "hair:fishtail_braid", "reason": ""}
+{"list": "zhwiki", "row": "Flipped-up ends", "outcome": "held", "key_or_id": "ek-001185", "reason": ""}
+{"list": "zhwiki", "row": "Fontange", "outcome": "added", "key_or_id": "hair:fontange", "reason": ""}
+{"list": "zhwiki", "row": "French twist", "outcome": "added", "key_or_id": "hair:yakaimaki", "reason": ""}
+{"list": "zhwiki", "row": "Frosted tips", "outcome": "added", "key_or_id": "hair:frosted_tips", "reason": ""}
+{"list": "zhwiki", "row": "Full crown", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Half crown", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Half updo", "outcome": "held", "key_or_id": "ek-000775", "reason": ""}
+{"list": "zhwiki", "row": "Harvard clip", "outcome": "added", "key_or_id": "hair:ivy_league", "reason": ""}
+{"list": "zhwiki", "row": "Highlights", "outcome": "added", "key_or_id": "hair:highlights", "reason": ""}
+{"list": "zhwiki", "row": "Historic hairstyle", "outcome": "left-out", "key_or_id": "hair:hairstyle_generic", "reason": "Generic word."}
+{"list": "zhwiki", "row": "Induction cut", "outcome": "added", "key_or_id": "hair:induction_cut", "reason": ""}
+{"list": "zhwiki", "row": "Jheri curl", "outcome": "added", "key_or_id": "hair:jheri_curl", "reason": ""}
+{"list": "zhwiki", "row": "Layered hair", "outcome": "added", "key_or_id": "hair:layered_hair", "reason": ""}
+{"list": "zhwiki", "row": "Liberty spikes", "outcome": "added", "key_or_id": "hair:liberty_spikes", "reason": ""}
+{"list": "zhwiki", "row": "Line up", "outcome": "added", "key_or_id": "hair:shape_up", "reason": ""}
+{"list": "zhwiki", "row": "Lob", "outcome": "added", "key_or_id": "hair:lob", "reason": ""}
+{"list": "zhwiki", "row": "Marcel waves", "outcome": "added", "key_or_id": "hair:marcel_wave", "reason": ""}
+{"list": "zhwiki", "row": "Mod cut", "outcome": "added", "key_or_id": "hair:wings_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Mullet", "outcome": "added", "key_or_id": "hair:mullet", "reason": ""}
+{"list": "zhwiki", "row": "Pompadour", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "zhwiki", "row": "Ponyhawk", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "zhwiki", "row": "Princeton", "outcome": "added", "key_or_id": "hair:ivy_league", "reason": ""}
+{"list": "zhwiki", "row": "Professional cut", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Quiff", "outcome": "added", "key_or_id": "hair:quiff", "reason": ""}
+{"list": "zhwiki", "row": "Rattail", "outcome": "added", "key_or_id": "hair:rattail", "reason": ""}
+{"list": "zhwiki", "row": "Regular taper cut", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Ringlets", "outcome": "held", "key_or_id": "ek-002568", "reason": ""}
+{"list": "zhwiki", "row": "Shag cut", "outcome": "added", "key_or_id": "hair:shag", "reason": ""}
+{"list": "zhwiki", "row": "Shape-Up", "outcome": "added", "key_or_id": "hair:shape_up", "reason": ""}
+{"list": "zhwiki", "row": "Short back and sides", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Short brush cut", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "zhwiki", "row": "Short hair", "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "zhwiki", "row": "Spiky hair", "outcome": "held", "key_or_id": "ek-000489", "reason": ""}
+{"list": "zhwiki", "row": "Standard haircut", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Step cut", "outcome": "added", "key_or_id": "hair:step_cut", "reason": ""}
+{"list": "zhwiki", "row": "Surfer hair", "outcome": "added", "key_or_id": "hair:surfer_hair", "reason": ""}
+{"list": "zhwiki", "row": "Tail on back", "outcome": "added", "key_or_id": "hair:rattail", "reason": ""}
+{"list": "zhwiki", "row": "Taper cut", "outcome": "added", "key_or_id": "hair:regular_haircut", "reason": ""}
+{"list": "zhwiki", "row": "Tonsure", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "zhwiki", "row": "Waves", "outcome": "added", "key_or_id": "hair:waves_hairstyle", "reason": ""}
+{"list": "zhwiki", "row": "Weave", "outcome": "left-out", "key_or_id": "", "reason": "product or add-on"}
+{"list": "zhwiki", "row": "Wings", "outcome": "added", "key_or_id": "hair:wings_haircut", "reason": ""}
+{"list": "zhwiki", "row": "丁髷", "outcome": "added", "key_or_id": "hair:chonmage", "reason": ""}
+{"list": "zhwiki", "row": "七字剪或哥倫比亞7號髮型", "outcome": "added", "key_or_id": "hair:el_siete", "reason": ""}
+{"list": "zhwiki", "row": "三七分界", "outcome": "added", "key_or_id": "hair:seven_three_part", "reason": ""}
+{"list": "zhwiki", "row": "上頭", "outcome": "added", "key_or_id": "hair:sangtu", "reason": ""}
+{"list": "zhwiki", "row": "中間分界", "outcome": "held", "key_or_id": "ek-000202", "reason": ""}
+{"list": "zhwiki", "row": "九一分界", "outcome": "added", "key_or_id": "hair:nine_one_part", "reason": ""}
+{"list": "zhwiki", "row": "二分區式", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "zhwiki", "row": "二把頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki", "row": "五馬尾", "outcome": "left-out", "key_or_id": "hair:five_ponytails", "reason": "A picture caption without a description."}
+{"list": "zhwiki", "row": "仿莫霍克髮型", "outcome": "added", "key_or_id": "hair:fauxhawk", "reason": ""}
+{"list": "zhwiki", "row": "伊頓短髮", "outcome": "added", "key_or_id": "hair:eton_crop", "reason": ""}
+{"list": "zhwiki", "row": "侍童頭", "outcome": "added", "key_or_id": "hair:pageboy", "reason": ""}
+{"list": "zhwiki", "row": "修邊髮型", "outcome": "added", "key_or_id": "hair:shape_up", "reason": ""}
+{"list": "zhwiki", "row": "八二分界", "outcome": "added", "key_or_id": "hair:eight_two_part", "reason": ""}
+{"list": "zhwiki", "row": "公主頭", "outcome": "held", "key_or_id": "ek-000775", "reason": ""}
+{"list": "zhwiki", "row": "凱撒頭", "outcome": "added", "key_or_id": "hair:caesar_cut", "reason": ""}
+{"list": "zhwiki", "row": "凱撒髮型", "outcome": "added", "key_or_id": "hair:caesar_cut", "reason": ""}
+{"list": "zhwiki", "row": "分頭", "outcome": "left-out", "key_or_id": "hair:fentou", "reason": "A picture caption without a description; the word only says that the hair is parted, and parted hair is held."}
+{"list": "zhwiki", "row": "刮鬍刀", "outcome": "added", "key_or_id": "hair:razor_cut", "reason": ""}
+{"list": "zhwiki", "row": "剃光", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "zhwiki", "row": "剃光頭", "outcome": "held", "key_or_id": "ek-001484", "reason": ""}
+{"list": "zhwiki", "row": "剃度", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "zhwiki", "row": "剃髮易服", "outcome": "left-out", "key_or_id": "", "reason": "law or historical event"}
+{"list": "zhwiki", "row": "削邊頭", "outcome": "held", "key_or_id": "ek-001447", "reason": ""}
+{"list": "zhwiki", "row": "剪髮禮", "outcome": "added", "key_or_id": "hair:tonsure", "reason": ""}
+{"list": "zhwiki", "row": "力怎頭", "outcome": "added", "key_or_id": "hair:ducktail", "reason": ""}
+{"list": "zhwiki", "row": "包头巾 (发饰)", "outcome": "left-out", "key_or_id": "", "reason": "ornament: head-cloth article (the style 包髻 is taken from 髻)"}
+{"list": "zhwiki", "row": "古典短髮", "outcome": "left-out", "key_or_id": "hair:classic_short_hair", "reason": "A picture caption without a description."}
+{"list": "zhwiki", "row": "呆毛", "outcome": "held", "key_or_id": "ek-000059", "reason": ""}
+{"list": "zhwiki", "row": "四六分界", "outcome": "added", "key_or_id": "hair:six_four_part", "reason": ""}
+{"list": "zhwiki", "row": "圓髻", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki", "row": "埃德加髮型", "outcome": "added", "key_or_id": "hair:edgar_cut", "reason": ""}
+{"list": "zhwiki", "row": "墮馬髻", "outcome": "added", "key_or_id": "hair:duoma_ji", "reason": ""}
+{"list": "zhwiki", "row": "大拉翅", "outcome": "held", "key_or_id": "ek-004115", "reason": ""}
+{"list": "zhwiki", "row": "大背頭", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "zhwiki", "row": "奈德·凱利式鬍鬚", "outcome": "added", "key_or_id": "hair:ned_kelly_beard", "reason": ""}
+{"list": "zhwiki", "row": "妹妹頭", "outcome": "held", "key_or_id": "ek-000387", "reason": ""}
+{"list": "zhwiki", "row": "姬髮式", "outcome": "held", "key_or_id": "ek-001174", "reason": ""}
+{"list": "zhwiki", "row": "寸頭", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "zhwiki", "row": "山本頭", "outcome": "added", "key_or_id": "hair:yamamoto_cut", "reason": ""}
+{"list": "zhwiki", "row": "山羊鬍", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "zhwiki", "row": "島田髷", "outcome": "added", "key_or_id": "hair:shimada_mage", "reason": ""}
+{"list": "zhwiki", "row": "常春藤頭", "outcome": "added", "key_or_id": "hair:ivy_league", "reason": ""}
+{"list": "zhwiki", "row": "平頂", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "zhwiki", "row": "平頭", "outcome": "added", "key_or_id": "hair:flattop", "reason": ""}
+{"list": "zhwiki", "row": "康克頭", "outcome": "added", "key_or_id": "hair:conk", "reason": ""}
+{"list": "zhwiki", "row": "弄亂", "outcome": "held", "key_or_id": "ek-000546", "reason": ""}
+{"list": "zhwiki", "row": "弄起", "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
+{"list": "zhwiki", "row": "扭捲", "outcome": "left-out", "key_or_id": "hair:niujuan", "reason": "A picture caption without a description; it may mean twists or curls."}
+{"list": "zhwiki", "row": "披頭四髮型", "outcome": "added", "key_or_id": "hair:mop_top", "reason": ""}
+{"list": "zhwiki", "row": "挑染尖頭", "outcome": "added", "key_or_id": "hair:frosted_tips", "reason": ""}
+{"list": "zhwiki", "row": "接髮", "outcome": "left-out", "key_or_id": "", "reason": "product or add-on"}
+{"list": "zhwiki", "row": "推剪髮", "outcome": "added", "key_or_id": "hair:brush_cut", "reason": ""}
+{"list": "zhwiki", "row": "提圖斯頭", "outcome": "added", "key_or_id": "hair:titus_cut", "reason": ""}
+{"list": "zhwiki", "row": "插戴婆", "outcome": "left-out", "key_or_id": "", "reason": "people: an occupation"}
+{"list": "zhwiki", "row": "旗頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki", "row": "日本新娘的傳統髮型", "outcome": "left-out", "key_or_id": "", "reason": "descriptive picture caption, not a style name"}
+{"list": "zhwiki", "row": "月代", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "zhwiki", "row": "朝天髻", "outcome": "added", "key_or_id": "hair:chaotian_ji", "reason": ""}
+{"list": "zhwiki", "row": "束髮", "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "zhwiki", "row": "束髮", "outcome": "held", "key_or_id": "ek-002103", "reason": ""}
+{"list": "zhwiki", "row": "梳後", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "zhwiki", "row": "梳銀髻", "outcome": "added", "key_or_id": "hair:shuyin_ji", "reason": ""}
+{"list": "zhwiki", "row": "椎髻", "outcome": "added", "key_or_id": "hair:chui_ji", "reason": ""}
+{"list": "zhwiki", "row": "楚布", "outcome": "added", "key_or_id": "hair:oseledets", "reason": ""}
+{"list": "zhwiki", "row": "極短平頭", "outcome": "added", "key_or_id": "hair:induction_cut", "reason": ""}
+{"list": "zhwiki", "row": "欹髻", "outcome": "added", "key_or_id": "hair:katakashira", "reason": ""}
+{"list": "zhwiki", "row": "沖天辮", "outcome": "added", "key_or_id": "hair:sprout", "reason": ""}
+{"list": "zhwiki", "row": "油頭", "outcome": "held", "key_or_id": "ek-001656", "reason": ""}
+{"list": "zhwiki", "row": "法式短髮", "outcome": "added", "key_or_id": "hair:french_crop", "reason": ""}
+{"list": "zhwiki", "row": "法式髮辮", "outcome": "added", "key_or_id": "hair:french_braid", "reason": ""}
+{"list": "zhwiki", "row": "波浪", "outcome": "added", "key_or_id": "hair:waves_hairstyle", "reason": ""}
+{"list": "zhwiki", "row": "瀏海", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "zhwiki", "row": "燙髮", "outcome": "added", "key_or_id": "hair:perm", "reason": ""}
+{"list": "zhwiki", "row": "爆炸式", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "zhwiki", "row": "爆炸頭", "outcome": "held", "key_or_id": "ek-003717", "reason": ""}
+{"list": "zhwiki", "row": "特殊髮型", "outcome": "left-out", "key_or_id": "hair:special_hairstyle", "reason": "Generic heading for self-designed styles; its one example, figures cut into short hair, stands as hair:hair_art."}
+{"list": "zhwiki", "row": "理髮", "outcome": "left-out", "key_or_id": "", "reason": "activity or service"}
+{"list": "zhwiki", "row": "瑞秋·格林", "outcome": "added", "key_or_id": "hair:the_rachel", "reason": ""}
+{"list": "zhwiki", "row": "用笄的髻", "outcome": "left-out", "key_or_id": "", "reason": "descriptive picture caption, not a style name"}
+{"list": "zhwiki", "row": "男士長髮", "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
+{"list": "zhwiki", "row": "盤龍髻", "outcome": "left-out", "key_or_id": "hair:panlong_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki", "row": "短平頭", "outcome": "added", "key_or_id": "hair:crew_cut", "reason": ""}
+{"list": "zhwiki", "row": "短髮", "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "zhwiki", "row": "禿", "outcome": "added", "key_or_id": "hair:amasogi", "reason": ""}
+{"list": "zhwiki", "row": "禿髮令", "outcome": "left-out", "key_or_id": "", "reason": "law or punishment"}
+{"list": "zhwiki", "row": "窗簾式髮型", "outcome": "held", "key_or_id": "ek-002154", "reason": ""}
+{"list": "zhwiki", "row": "簪", "outcome": "left-out", "key_or_id": "", "reason": "product or add-on"}
+{"list": "zhwiki", "row": "精靈短髮", "outcome": "added", "key_or_id": "hair:pixie_cut", "reason": ""}
+{"list": "zhwiki", "row": "絡腮鬍", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "zhwiki", "row": "美人尖", "outcome": "left-out", "key_or_id": "", "reason": "hairline shape, not a style"}
+{"list": "zhwiki", "row": "聖陶利髮型", "outcome": "added", "key_or_id": "hair:centauri_hairstyle", "reason": ""}
+{"list": "zhwiki", "row": "膚感漸層", "outcome": "added", "key_or_id": "hair:skin_fade", "reason": ""}
+{"list": "zhwiki", "row": "自然卷", "outcome": "held", "key_or_id": "ek-000851", "reason": ""}
+{"list": "zhwiki", "row": "花椰菜頭", "outcome": "added", "key_or_id": "hair:broccoli_haircut", "reason": ""}
+{"list": "zhwiki", "row": "莫西幹頭", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "zhwiki", "row": "莫霍克髮型", "outcome": "held", "key_or_id": "ek-003280", "reason": ""}
+{"list": "zhwiki", "row": "蒂朵翻翹髮型", "outcome": "added", "key_or_id": "hair:dido_flip", "reason": ""}
+{"list": "zhwiki", "row": "蓬鬆感油頭", "outcome": "added", "key_or_id": "hair:quiff", "reason": ""}
+{"list": "zhwiki", "row": "蓬鬆髮型", "outcome": "added", "key_or_id": "hair:bouffant", "reason": ""}
+{"list": "zhwiki", "row": "蘑菇頭", "outcome": "held", "key_or_id": "ek-003886", "reason": ""}
+{"list": "zhwiki", "row": "衛生胡", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "zhwiki", "row": "辮子", "outcome": "held", "key_or_id": "ek-000062", "reason": ""}
+{"list": "zhwiki", "row": "通風口髮型", "outcome": "held", "key_or_id": "ek-000316", "reason": ""}
+{"list": "zhwiki", "row": "遮禿", "outcome": "added", "key_or_id": "hair:comb_over", "reason": ""}
+{"list": "zhwiki", "row": "邊落", "outcome": "added", "key_or_id": "hair:payot", "reason": ""}
+{"list": "zhwiki", "row": "鍋蓋頭", "outcome": "held", "key_or_id": "ek-003886", "reason": ""}
+{"list": "zhwiki", "row": "長發", "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
+{"list": "zhwiki", "row": "阿志頭", "outcome": "added", "key_or_id": "hair:azhi_tou", "reason": ""}
+{"list": "zhwiki", "row": "陰陽頭", "outcome": "added", "key_or_id": "hair:yinyang_tou", "reason": ""}
+{"list": "zhwiki", "row": "陸軍裝", "outcome": "held", "key_or_id": "ek-003564", "reason": ""}
+{"list": "zhwiki", "row": "雙馬尾", "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
+{"list": "zhwiki", "row": "霍霍爾", "outcome": "added", "key_or_id": "hair:oseledets", "reason": ""}
+{"list": "zhwiki", "row": "頭髮定型", "outcome": "left-out", "key_or_id": "", "reason": "activity or service"}
+{"list": "zhwiki", "row": "頭髮胸罩", "outcome": "left-out", "key_or_id": "", "reason": "photography pose"}
+{"list": "zhwiki", "row": "飾嘉", "outcome": "added", "key_or_id": "hair:shikha", "reason": ""}
+{"list": "zhwiki", "row": "馬尾", "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
+{"list": "zhwiki", "row": "馬賽爾波浪", "outcome": "added", "key_or_id": "hair:marcel_wave", "reason": ""}
+{"list": "zhwiki", "row": "髒辮", "outcome": "held", "key_or_id": "ek-003518", "reason": ""}
+{"list": "zhwiki", "row": "高平頭", "outcome": "added", "key_or_id": "hair:high_and_tight", "reason": ""}
+{"list": "zhwiki", "row": "高漸層", "outcome": "added", "key_or_id": "hair:hi_top_fade", "reason": ""}
+{"list": "zhwiki", "row": "髡刑", "outcome": "left-out", "key_or_id": "", "reason": "law or punishment"}
+{"list": "zhwiki", "row": "髡髮", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "zhwiki", "row": "髮型", "outcome": "left-out", "key_or_id": "hair:hairstyle_generic", "reason": "Generic word."}
+{"list": "zhwiki", "row": "髮型列表", "outcome": "left-out", "key_or_id": "", "reason": "general topic article or list page"}
+{"list": "zhwiki", "row": "髮尾", "outcome": "added", "key_or_id": "hair:nape_hair", "reason": ""}
+{"list": "zhwiki", "row": "髮蔭", "outcome": "added", "key_or_id": "hair:hanging_swept_bangs", "reason": ""}
+{"list": "zhwiki", "row": "髷", "outcome": "added", "key_or_id": "hair:mage", "reason": ""}
+{"list": "zhwiki", "row": "髻", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki", "row": "鬍鬚", "outcome": "held", "key_or_id": "ek-000638", "reason": ""}
+{"list": "zhwiki", "row": "鬍鬚樣式列表", "outcome": "left-out", "key_or_id": "", "reason": "general topic article or list page"}
+{"list": "zhwiki", "row": "鯔魚頭", "outcome": "added", "key_or_id": "hair:mullet", "reason": ""}
+{"list": "zhwiki", "row": "龐巴度頭", "outcome": "held", "key_or_id": "ek-003036", "reason": ""}
+{"list": "zhwiki-facial", "row": "Anchor beard", "outcome": "added", "key_or_id": "hair:anchor_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Chevron moustache", "outcome": "added", "key_or_id": "hair:chevron_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Chin curtain", "outcome": "added", "key_or_id": "hair:chin_curtain", "reason": ""}
+{"list": "zhwiki-facial", "row": "Chinstrap beard", "outcome": "added", "key_or_id": "hair:chinstrap_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Circle beard", "outcome": "added", "key_or_id": "hair:circle_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Dali moustache", "outcome": "added", "key_or_id": "hair:dali_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Designer stubble", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "zhwiki-facial", "row": "Ducktail", "outcome": "added", "key_or_id": "hair:ducktail_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Forkbeard", "outcome": "added", "key_or_id": "hair:forkbeard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Forked beard", "outcome": "added", "key_or_id": "hair:forkbeard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Friendly Mutton Chops", "outcome": "added", "key_or_id": "hair:friendly_mutton_chops", "reason": ""}
+{"list": "zhwiki-facial", "row": "Fu Manchu", "outcome": "added", "key_or_id": "hair:fu_manchu_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Garibaldi beard", "outcome": "added", "key_or_id": "hair:garibaldi_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Goat patch", "outcome": "added", "key_or_id": "hair:goat_patch", "reason": ""}
+{"list": "zhwiki-facial", "row": "Goatee", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "zhwiki-facial", "row": "Handlebar moustache", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Hollywoodian", "outcome": "added", "key_or_id": "hair:hollywoodian", "reason": ""}
+{"list": "zhwiki-facial", "row": "Horseshoe moustache", "outcome": "added", "key_or_id": "hair:horseshoe_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Hulihee", "outcome": "added", "key_or_id": "hair:hulihee", "reason": ""}
+{"list": "zhwiki-facial", "row": "Imperial moustache", "outcome": "added", "key_or_id": "hair:kaiser_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Lampshade moustache", "outcome": "added", "key_or_id": "hair:lampshade_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Mutton chops", "outcome": "added", "key_or_id": "hair:mutton_chops", "reason": ""}
+{"list": "zhwiki-facial", "row": "Neckbeard", "outcome": "added", "key_or_id": "hair:neckbeard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Ned Kelly beard", "outcome": "added", "key_or_id": "hair:ned_kelly_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Painter's brush", "outcome": "added", "key_or_id": "hair:painters_brush", "reason": ""}
+{"list": "zhwiki-facial", "row": "Pencil moustache", "outcome": "added", "key_or_id": "hair:pencil_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Pyramid moustache", "outcome": "added", "key_or_id": "hair:pyramid_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Shenandoah", "outcome": "added", "key_or_id": "hair:shenandoah", "reason": ""}
+{"list": "zhwiki-facial", "row": "Sideburns", "outcome": "held", "key_or_id": "ek-000926", "reason": ""}
+{"list": "zhwiki-facial", "row": "Sidewhiskers", "outcome": "added", "key_or_id": "hair:sidewhiskers", "reason": ""}
+{"list": "zhwiki-facial", "row": "Soul patch", "outcome": "added", "key_or_id": "hair:soul_patch", "reason": ""}
+{"list": "zhwiki-facial", "row": "Spade Beard", "outcome": "left-out", "key_or_id": "hair:spade_beard", "reason": "Only named as a 16th century fashion; no look is described."}
+{"list": "zhwiki-facial", "row": "Square Cut Beard", "outcome": "left-out", "key_or_id": "hair:square_cut_beard", "reason": "Only named as a 16th century fashion; no look is described."}
+{"list": "zhwiki-facial", "row": "Stiletto Beard", "outcome": "left-out", "key_or_id": "hair:stiletto_beard", "reason": "Only named as a 16th century fashion; no look is described."}
+{"list": "zhwiki-facial", "row": "The 弗蘭克·扎帕", "outcome": "added", "key_or_id": "hair:zappa", "reason": ""}
+{"list": "zhwiki-facial", "row": "Van Dyke beard", "outcome": "added", "key_or_id": "hair:van_dyke_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Verdi beard", "outcome": "added", "key_or_id": "hair:verdi_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "Walrus moustache", "outcome": "added", "key_or_id": "hair:walrus_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "Zapata moustache", "outcome": "added", "key_or_id": "hair:zapata_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "伊塔洛·巴爾博", "outcome": "added", "key_or_id": "hair:balbo_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "八字鬍", "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
+{"list": "zhwiki-facial", "row": "加里波第式", "outcome": "added", "key_or_id": "hair:garibaldi_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "大絡腮鬍", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "zhwiki-facial", "row": "小絡腮鬍", "outcome": "added", "key_or_id": "hair:joined_sideburn_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "小鬍子", "outcome": "held", "key_or_id": "ek-000958", "reason": ""}
+{"list": "zhwiki-facial", "row": "山羊鬍", "outcome": "held", "key_or_id": "ek-001110", "reason": ""}
+{"list": "zhwiki-facial", "row": "紅鬍子", "outcome": "left-out", "key_or_id": "", "reason": "colour of beard, not a style"}
+{"list": "zhwiki-facial", "row": "紫鬍子", "outcome": "left-out", "key_or_id": "", "reason": "colour of beard, not a style"}
+{"list": "zhwiki-facial", "row": "絡腮鬍", "outcome": "held", "key_or_id": "ek-003490", "reason": ""}
+{"list": "zhwiki-facial", "row": "英格蘭人 moustache", "outcome": "added", "key_or_id": "hair:english_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "衛生胡", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "衛生鬍", "outcome": "added", "key_or_id": "hair:toothbrush_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "連鬢鬍子", "outcome": "added", "key_or_id": "hair:joined_sideburn_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "金鬍子", "outcome": "left-out", "key_or_id": "", "reason": "colour of beard, not a style"}
+{"list": "zhwiki-facial", "row": "銀鬍子", "outcome": "left-out", "key_or_id": "", "reason": "colour of beard, not a style"}
+{"list": "zhwiki-facial", "row": "馬扎爾人 moustache", "outcome": "added", "key_or_id": "hair:hungarian_moustache", "reason": ""}
+{"list": "zhwiki-facial", "row": "髭", "outcome": "left-out", "key_or_id": "", "reason": "body part term, not a style"}
+{"list": "zhwiki-facial", "row": "髯", "outcome": "added", "key_or_id": "hair:joined_sideburn_beard", "reason": ""}
+{"list": "zhwiki-facial", "row": "鬍渣", "outcome": "held", "key_or_id": "ek-000904", "reason": ""}
+{"list": "zhwiki-facial", "row": "鬚", "outcome": "left-out", "key_or_id": "", "reason": "body part term, not a style"}
+{"list": "zhwiki-facial", "row": "鬢", "outcome": "left-out", "key_or_id": "", "reason": "body part term, not a style"}
+{"list": "zhwiki-text", "row": "一字頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "不狼兒", "outcome": "added", "key_or_id": "hair:pojiao", "reason": ""}
+{"list": "zhwiki-text", "row": "丫鬟", "outcome": "left-out", "key_or_id": "", "reason": "people"}
+{"list": "zhwiki-text", "row": "丸子頭", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki-text", "row": "二把頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "倭墮髻", "outcome": "added", "key_or_id": "hair:duoma_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "劉海", "outcome": "added", "key_or_id": "hair:bangs", "reason": ""}
+{"list": "zhwiki-text", "row": "包包頭", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki-text", "row": "包髻", "outcome": "added", "key_or_id": "hair:bao_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "半翻髻", "outcome": "left-out", "key_or_id": "hair:banfan_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "叉子頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "反綰髻", "outcome": "left-out", "key_or_id": "hair:fanwan_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "同心髻", "outcome": "left-out", "key_or_id": "hair:tongxin_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "回鶻髻", "outcome": "left-out", "key_or_id": "hair:huihu_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "圓髻", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki-text", "row": "垂環", "outcome": "added", "key_or_id": "hair:hollow_ring_updo", "reason": ""}
+{"list": "zhwiki-text", "row": "墜馬髻", "outcome": "added", "key_or_id": "hair:duoma_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "大拉翅", "outcome": "held", "key_or_id": "ek-004115", "reason": ""}
+{"list": "zhwiki-text", "row": "大燕尾", "outcome": "added", "key_or_id": "hair:yanwei", "reason": ""}
+{"list": "zhwiki-text", "row": "如意頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "婆焦", "outcome": "added", "key_or_id": "hair:pojiao", "reason": ""}
+{"list": "zhwiki-text", "row": "小二把頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "峨髻", "outcome": "left-out", "key_or_id": "hair:e_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "懶髻", "outcome": "left-out", "key_or_id": "hair:lan_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "扁方", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "扁髻", "outcome": "added", "key_or_id": "hair:yanwei", "reason": ""}
+{"list": "zhwiki-text", "row": "把頭兒", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "抓髻", "outcome": "left-out", "key_or_id": "hair:zhua_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "披髮", "outcome": "held", "key_or_id": "ek-000963", "reason": ""}
+{"list": "zhwiki-text", "row": "散髮", "outcome": "held", "key_or_id": "ek-000963", "reason": ""}
+{"list": "zhwiki-text", "row": "斷髮", "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
+{"list": "zhwiki-text", "row": "旗頭", "outcome": "added", "key_or_id": "hair:liangbatou", "reason": ""}
+{"list": "zhwiki-text", "row": "月代", "outcome": "added", "key_or_id": "hair:sakayaki", "reason": ""}
+{"list": "zhwiki-text", "row": "朝天髻", "outcome": "added", "key_or_id": "hair:chaotian_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "束髮", "outcome": "held", "key_or_id": "ek-002103", "reason": ""}
+{"list": "zhwiki-text", "row": "架子頭", "outcome": "added", "key_or_id": "hair:jiazitou", "reason": ""}
+{"list": "zhwiki-text", "row": "椎髻", "outcome": "added", "key_or_id": "hair:chui_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "櫛", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "流蘇", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "流蘇髻", "outcome": "added", "key_or_id": "hair:liusu_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "燕尾", "outcome": "added", "key_or_id": "hair:yanwei", "reason": ""}
+{"list": "zhwiki-text", "row": "盤龍髻", "outcome": "left-out", "key_or_id": "hair:panlong_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "笄", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "簪", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "索髮", "outcome": "left-out", "key_or_id": "hair:suo_fa", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "總角", "outcome": "added", "key_or_id": "hair:zongjiao", "reason": ""}
+{"list": "zhwiki-text", "row": "總髻", "outcome": "left-out", "key_or_id": "hair:zong_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "螺絲髻", "outcome": "left-out", "key_or_id": "hair:luosi_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "螺髻", "outcome": "left-out", "key_or_id": "hair:luo_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "軟翅頭", "outcome": "left-out", "key_or_id": "hair:ruanchi_tou", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "辮子頭", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "zhwiki-text", "row": "辮髪", "outcome": "added", "key_or_id": "hair:queue", "reason": ""}
+{"list": "zhwiki-text", "row": "辮髮盤頭", "outcome": "held", "key_or_id": "ek-001166", "reason": ""}
+{"list": "zhwiki-text", "row": "金錢鼠尾", "outcome": "added", "key_or_id": "hair:jinqian_shuwei", "reason": ""}
+{"list": "zhwiki-text", "row": "釵", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "鈿子", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "鑽天髻", "outcome": "left-out", "key_or_id": "hair:zuantian_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "長圓髻", "outcome": "held", "key_or_id": "ek-000158", "reason": ""}
+{"list": "zhwiki-text", "row": "雙平髻", "outcome": "left-out", "key_or_id": "hair:shuangping_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "雙環髻", "outcome": "added", "key_or_id": "hair:hollow_ring_updo", "reason": ""}
+{"list": "zhwiki-text", "row": "雙髻", "outcome": "held", "key_or_id": "ek-000288", "reason": ""}
+{"list": "zhwiki-text", "row": "雲髻", "outcome": "left-out", "key_or_id": "hair:yun_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "靈蛇髻", "outcome": "left-out", "key_or_id": "hair:lingshe_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "頭花", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "飛天髻", "outcome": "added", "key_or_id": "hair:feitian_ji", "reason": ""}
+{"list": "zhwiki-text", "row": "高髻", "outcome": "left-out", "key_or_id": "hair:e_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "髢", "outcome": "left-out", "key_or_id": "", "reason": "ornament"}
+{"list": "zhwiki-text", "row": "髽髻", "outcome": "left-out", "key_or_id": "hair:zhua_ji", "reason": "no described look in the list pages"}
+{"list": "zhwiki-text", "row": "鬟髻", "outcome": "added", "key_or_id": "hair:hollow_ring_updo", "reason": ""}
+{"list": "general-pages", "row": "victory rolls", "outcome": "added", "key_or_id": "hair:victory_rolls", "reason": ""}
+{"list": "general-pages", "row": "waterfall braid", "outcome": "added", "key_or_id": "hair:waterfall_braid", "reason": ""}
+{"list": "general-pages", "row": "messy bun", "outcome": "added", "key_or_id": "hair:messy_bun", "reason": ""}
+{"list": "general-pages", "row": "balayage", "outcome": "added", "key_or_id": "hair:balayage", "reason": ""}
+{"list": "general-pages", "row": "hush cut", "outcome": "added", "key_or_id": "hair:hush_cut", "reason": ""}
+{"list": "general-pages", "row": "butterfly cut", "outcome": "added", "key_or_id": "hair:butterfly_cut", "reason": ""}
+{"list": "general-pages", "row": "pin curls", "outcome": "added", "key_or_id": "hair:pin_curls", "reason": ""}
+{"list": "general-pages", "row": "Hollywood waves", "outcome": "added", "key_or_id": "hair:hollywood_waves", "reason": ""}
+{"list": "anime-tags", "row": "braided_base", "outcome": "added", "key_or_id": "braided_base", "reason": ""}
+{"list": "anime-tags", "row": "twintails_with_hair_base", "outcome": "added", "key_or_id": "twintails_with_hair_base", "reason": ""}
+{"list": "anime-tags", "row": "low_side_ponytail", "outcome": "added", "key_or_id": "low_side_ponytail", "reason": ""}
+{"list": "anime-tags", "row": "nape_braid", "outcome": "added", "key_or_id": "nape_braid", "reason": ""}
+{"list": "anime-tags", "row": "front_braid", "outcome": "added", "key_or_id": "front_braid", "reason": ""}
+{"list": "anime-tags", "row": "high-ended_braid", "outcome": "added", "key_or_id": "high-ended_braid", "reason": ""}
+{"list": "anime-tags", "row": "flower_in_braid", "outcome": "added", "key_or_id": "flower_in_braid", "reason": ""}
+{"list": "anime-tags", "row": "half_up_folded_hair", "outcome": "added", "key_or_id": "half_up_folded_hair", "reason": ""}
+{"list": "anime-tags", "row": "low_drills", "outcome": "added", "key_or_id": "low_drills", "reason": ""}
+{"list": "anime-tags", "row": "bun_with_untied_hair", "outcome": "added", "key_or_id": "bun_with_untied_hair", "reason": ""}
+{"list": "anime-tags", "row": "very_low_bun", "outcome": "added", "key_or_id": "very_low_bun", "reason": ""}
+{"list": "anime-tags", "row": "heart_hair_bun", "outcome": "added", "key_or_id": "heart_hair_bun", "reason": ""}
+{"list": "anime-tags", "row": "star_hair_bun", "outcome": "added", "key_or_id": "star_hair_bun", "reason": ""}
+{"list": "anime-tags", "row": "triangle_hair_bun_with_corners_toward_head", "outcome": "added", "key_or_id": "triangle_hair_bun_with_corners_toward_head", "reason": ""}
+{"list": "anime-tags", "row": "afro_puffs", "outcome": "added", "key_or_id": "afro_puffs", "reason": ""}
+{"list": "anime-tags", "row": "side_up_ring", "outcome": "added", "key_or_id": "side_up_ring", "reason": ""}
+{"list": "anime-tags", "row": "low-tied_hair_rings", "outcome": "added", "key_or_id": "low-tied_hair_rings", "reason": ""}
+{"list": "anime-tags", "row": "hair_knot", "outcome": "added", "key_or_id": "hair_knot", "reason": ""}
+{"list": "anime-tags", "row": "shuangyaji", "outcome": "added", "key_or_id": "shuangyaji", "reason": ""}
+{"list": "anime-tags", "row": "double_luo_ji", "outcome": "added", "key_or_id": "double_luo_ji", "reason": ""}
+{"list": "anime-tags", "row": "danyaji", "outcome": "added", "key_or_id": "danyaji", "reason": ""}
+{"list": "anime-tags", "row": "loosely_tucked_bangs", "outcome": "added", "key_or_id": "loosely_tucked_bangs", "reason": ""}
+{"list": "anime-tags", "row": "fanged_bangs", "outcome": "added", "key_or_id": "fanged_bangs", "reason": ""}
+{"list": "anime-tags", "row": "flipped_bangs", "outcome": "added", "key_or_id": "flipped_bangs", "reason": ""}
+{"list": "anime-tags", "row": "v-bangs", "outcome": "added", "key_or_id": "v-bangs", "reason": ""}
+{"list": "anime-tags", "row": "single_bang", "outcome": "added", "key_or_id": "single_bang", "reason": ""}
+{"list": "anime-tags", "row": "pointed_bangs", "outcome": "added", "key_or_id": "pointed_bangs", "reason": ""}
+{"list": "anime-tags", "row": "sideless_bangs", "outcome": "added", "key_or_id": "sideless_bangs", "reason": ""}
+{"list": "anime-tags", "row": "curly_bangs", "outcome": "added", "key_or_id": "curly_bangs", "reason": ""}
+{"list": "anime-tags", "row": "blunt_sidelocks", "outcome": "added", "key_or_id": "blunt_sidelocks", "reason": ""}
+{"list": "anime-tags", "row": "wavy_sidelocks", "outcome": "added", "key_or_id": "wavy_sidelocks", "reason": ""}
+{"list": "anime-tags", "row": "curly_sidelocks", "outcome": "added", "key_or_id": "curly_sidelocks", "reason": ""}
+{"list": "anime-tags", "row": "flipped_sidelocks", "outcome": "added", "key_or_id": "flipped_sidelocks", "reason": ""}
+{"list": "anime-tags", "row": "dyed_ahoge", "outcome": "added", "key_or_id": "dyed_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "lightning_ahoge", "outcome": "added", "key_or_id": "lightning_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "wilted_ahoge", "outcome": "added", "key_or_id": "wilted_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "question_mark_ahoge", "outcome": "added", "key_or_id": "question_mark_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "star_ahoge", "outcome": "added", "key_or_id": "star_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "halo_ahoge", "outcome": "added", "key_or_id": "halo_ahoge", "reason": ""}
+{"list": "anime-tags", "row": "heart-shaped_hair", "outcome": "added", "key_or_id": "heart-shaped_hair", "reason": ""}
+{"list": "anime-tags", "row": "flower-shaped_hair", "outcome": "added", "key_or_id": "flower-shaped_hair", "reason": ""}
+{"list": "anime-tags", "row": "star-shaped_hair", "outcome": "added", "key_or_id": "star-shaped_hair", "reason": ""}
+{"list": "anime-tags", "row": "tail-shaped_hair", "outcome": "added", "key_or_id": "tail-shaped_hair", "reason": ""}
+{"list": "anime-tags", "row": "hair_wings", "outcome": "added", "key_or_id": "hair_wings", "reason": ""}
+{"list": "anime-tags", "row": "lightning_hair", "outcome": "added", "key_or_id": "lightning_hair", "reason": ""}
+{"list": "anime-tags", "row": "plant_hair", "outcome": "added", "key_or_id": "plant_hair", "reason": ""}
+{"list": "anime-tags", "row": "mechanical_hair", "outcome": "added", "key_or_id": "mechanical_hair", "reason": ""}
+{"list": "anime-tags", "row": "slime_hair", "outcome": "added", "key_or_id": "slime_hair", "reason": ""}
+{"list": "anime-tags", "row": "food-themed_hair", "outcome": "added", "key_or_id": "food-themed_hair", "reason": ""}
+{"list": "anime-tags", "row": "cable_hair", "outcome": "added", "key_or_id": "cable_hair", "reason": ""}
+{"list": "anime-tags", "row": "cloud_hair", "outcome": "added", "key_or_id": "cloud_hair", "reason": ""}
+{"list": "anime-tags", "row": "ribbon_hair", "outcome": "added", "key_or_id": "ribbon_hair", "reason": ""}
+{"list": "anime-tags", "row": "ice_hair", "outcome": "added", "key_or_id": "ice_hair", "reason": ""}
+{"list": "anime-tags", "row": "energy_hair", "outcome": "added", "key_or_id": "energy_hair", "reason": ""}
+{"list": "anime-tags", "row": "intestine_hair", "outcome": "added", "key_or_id": "intestine_hair", "reason": ""}
+{"list": "anime-tags", "row": "hair_weapon", "outcome": "added", "key_or_id": "hair_weapon", "reason": ""}
+{"list": "anime-tags", "row": "see-through_hair", "outcome": "added", "key_or_id": "see-through_hair", "reason": ""}
+{"list": "anime-tags", "row": "single_hair_streak", "outcome": "added", "key_or_id": "single_hair_streak", "reason": ""}
+{"list": "anime-tags", "row": "patterned_hair", "outcome": "added", "key_or_id": "patterned_hair", "reason": ""}
+{"list": "anime-tags", "row": "striped_hair", "outcome": "added", "key_or_id": "striped_hair", "reason": ""}
+{"list": "anime-tags", "row": "spotted_hair", "outcome": "added", "key_or_id": "spotted_hair", "reason": ""}
+{"list": "anime-tags", "row": "iridescent_hair", "outcome": "added", "key_or_id": "iridescent_hair", "reason": ""}
+{"list": "anime-tags", "row": "raccoon_tails_(hairstyle)", "outcome": "added", "key_or_id": "raccoon_tails_(hairstyle)", "reason": ""}
+{"list": "anime-tags", "row": "colored_sidelocks", "outcome": "added", "key_or_id": "colored_sidelocks", "reason": ""}
+{"list": "anime-tags", "row": "hair_tattoo", "outcome": "added", "key_or_id": "hair_tattoo", "reason": ""}
+{"list": "anime-tags", "row": "mismatched_facial_hair", "outcome": "added", "key_or_id": "mismatched_facial_hair", "reason": ""}
+{"list": "anime-tags", "row": "braided_beard", "outcome": "added", "key_or_id": "braided_beard", "reason": ""}
+{"list": "anime-tags", "row": "tied_beard", "outcome": "added", "key_or_id": "tied_beard", "reason": ""}
+{"list": "anime-tags", "row": "beard_over_mouth", "outcome": "added", "key_or_id": "beard_over_mouth", "reason": ""}
+{"list": "anime-tags", "row": "braided_mustache", "outcome": "added", "key_or_id": "braided_mustache", "reason": ""}
+{"list": "anime-tags", "row": "jellyfish_cut", "outcome": "added", "key_or_id": "jellyfish_cut", "reason": ""}
+{"list": "anime-tags", "row": "scene_cut", "outcome": "added", "key_or_id": "scene_cut", "reason": ""}
+{"list": "anime-tags", "row": "zig-zag_part", "outcome": "added", "key_or_id": "zig-zag_part", "reason": ""}
+{"list": "anime-tags", "row": "hairline", "outcome": "added", "key_or_id": "hairline", "reason": ""}
+{"list": "anime-tags", "row": "temporal_hairline", "outcome": "added", "key_or_id": "temporal_hairline", "reason": ""}
+{"list": "anime-tags", "row": "hair_edges", "outcome": "added", "key_or_id": "hair_edges", "reason": ""}
+{"list": "anime-tags", "row": "balding", "outcome": "added", "key_or_id": "balding", "reason": ""}
+{"list": "anime-tags", "row": "tall_hair", "outcome": "added", "key_or_id": "tall_hair", "reason": ""}
+{"list": "anime-tags", "row": "forked_hair", "outcome": "added", "key_or_id": "forked_hair", "reason": ""}
+{"list": "anime-tags", "row": "hair_cape", "outcome": "added", "key_or_id": "hair_cape", "reason": ""}
+{"list": "anime-tags", "row": "crested_hair", "outcome": "added", "key_or_id": "crested_hair", "reason": ""}
+{"list": "anime-tags", "row": "peacock_hair", "outcome": "added", "key_or_id": "peacock_hair", "reason": ""}
+{"list": "anime-tags", "row": "hair_floating_upwards", "outcome": "added", "key_or_id": "hair_floating_upwards", "reason": ""}
+{"list": "anime-tags", "row": "naturally_detached_hair", "outcome": "added", "key_or_id": "naturally_detached_hair", "reason": ""}
+{"list": "anime-tags", "row": "hair_between_horns", "outcome": "added", "key_or_id": "hair_between_horns", "reason": ""}
+{"list": "anime-tags", "row": "hair_around_horn", "outcome": "added", "key_or_id": "hair_around_horn", "reason": ""}
+{"list": "anime-tags", "row": "hair_around_ear", "outcome": "added", "key_or_id": "hair_around_ear", "reason": ""}
+{"list": "anime-tags", "row": "hair_over_face", "outcome": "added", "key_or_id": "hair_over_face", "reason": ""}
+{"list": "anime-tags", "row": "hair_over_mouth", "outcome": "added", "key_or_id": "hair_over_mouth", "reason": ""}
+{"list": "anime-tags", "row": "hair_scarf", "outcome": "added", "key_or_id": "hair_scarf", "reason": ""}
+{"list": "anime-tags", "row": "wrapped_hair", "outcome": "added", "key_or_id": "wrapped_hair", "reason": ""}
+{"list": "anime-tags", "row": "bangs_blown_up", "outcome": "added", "key_or_id": "bangs_blown_up", "reason": ""}
+{"list": "anime-tags", "row": "hair_half_undone", "outcome": "added", "key_or_id": "hair_half_undone", "reason": ""}
+{"list": "anime-tags", "row": "burnt_hair", "outcome": "added", "key_or_id": "burnt_hair", "reason": ""}
+{"list": "web-sweep", "row": "knotless braids", "outcome": "added", "key_or_id": "hair:knotless_braids", "reason": ""}
+{"list": "web-sweep", "row": "Fulani braids", "outcome": "added", "key_or_id": "hair:fulani_braids", "reason": ""}
+{"list": "web-sweep", "row": "goddess braids", "outcome": "added", "key_or_id": "hair:goddess_braids", "reason": ""}
+{"list": "web-sweep", "row": "boho braids", "outcome": "added", "key_or_id": "hair:boho_braids", "reason": ""}
+{"list": "web-sweep", "row": "stitch braids", "outcome": "added", "key_or_id": "hair:stitch_braids", "reason": ""}
+{"list": "web-sweep", "row": "crochet braids", "outcome": "added", "key_or_id": "hair:crochet_braids", "reason": ""}
+{"list": "web-sweep", "row": "Ghana braids", "outcome": "added", "key_or_id": "hair:ghana_braids", "reason": ""}
+{"list": "web-sweep", "row": "lemonade braids", "outcome": "added", "key_or_id": "hair:lemonade_braids", "reason": ""}
+{"list": "web-sweep", "row": "feed-in braids", "outcome": "added", "key_or_id": "hair:feed-in_braids", "reason": ""}
+{"list": "web-sweep", "row": "tree braids", "outcome": "added", "key_or_id": "hair:tree_braids", "reason": ""}
+{"list": "web-sweep", "row": "yarn braids", "outcome": "added", "key_or_id": "hair:yarn_braids", "reason": ""}
+{"list": "web-sweep", "row": "braided bob", "outcome": "added", "key_or_id": "hair:braided_bob", "reason": ""}
+{"list": "web-sweep", "row": "faux locs", "outcome": "added", "key_or_id": "hair:faux_locs", "reason": ""}
+{"list": "web-sweep", "row": "goddess locs", "outcome": "added", "key_or_id": "hair:goddess_locs", "reason": ""}
+{"list": "web-sweep", "row": "passion twists", "outcome": "added", "key_or_id": "hair:passion_twists", "reason": ""}
+{"list": "web-sweep", "row": "spring twists", "outcome": "added", "key_or_id": "hair:spring_twists", "reason": ""}
+{"list": "web-sweep", "row": "Senegalese twists", "outcome": "added", "key_or_id": "hair:senegalese_twists", "reason": ""}
+{"list": "web-sweep", "row": "Marley twists", "outcome": "added", "key_or_id": "hair:marley_twists", "reason": ""}
+{"list": "web-sweep", "row": "Havana twists", "outcome": "added", "key_or_id": "hair:havana_twists", "reason": ""}
+{"list": "web-sweep", "row": "two-strand twists", "outcome": "added", "key_or_id": "hair:two-strand_twists", "reason": ""}
+{"list": "web-sweep", "row": "flat twists", "outcome": "added", "key_or_id": "hair:flat_twists", "reason": ""}
+{"list": "web-sweep", "row": "finger coils", "outcome": "added", "key_or_id": "hair:finger_coils", "reason": ""}
+{"list": "web-sweep", "row": "twist-out", "outcome": "added", "key_or_id": "hair:twist-out", "reason": ""}
+{"list": "web-sweep", "row": "braid-out", "outcome": "added", "key_or_id": "hair:braid-out", "reason": ""}
+{"list": "web-sweep", "row": "wash-and-go", "outcome": "added", "key_or_id": "hair:wash-and-go", "reason": ""}
+{"list": "web-sweep", "row": "teeny-weeny afro", "outcome": "added", "key_or_id": "hair:teeny_weeny_afro", "reason": ""}
+{"list": "web-sweep", "row": "silk press", "outcome": "added", "key_or_id": "hair:silk_press", "reason": ""}
+{"list": "web-sweep", "row": "low bun", "outcome": "added", "key_or_id": "hair:low_bun", "reason": ""}
+{"list": "web-sweep", "row": "sleek ponytail", "outcome": "added", "key_or_id": "hair:sleek_ponytail", "reason": ""}
+{"list": "web-sweep", "row": "curly ponytail", "outcome": "added", "key_or_id": "hair:curly_ponytail", "reason": ""}
+{"list": "web-sweep", "row": "French bob", "outcome": "added", "key_or_id": "hair:french_bob", "reason": ""}
+{"list": "web-sweep", "row": "bixie", "outcome": "added", "key_or_id": "hair:bixie", "reason": ""}
+{"list": "web-sweep", "row": "asymmetrical bob", "outcome": "added", "key_or_id": "hair:asymmetrical_bob", "reason": ""}
+{"list": "web-sweep", "row": "layered bob", "outcome": "added", "key_or_id": "hair:layered_bob", "reason": ""}
+{"list": "web-sweep", "row": "face-framing layers", "outcome": "added", "key_or_id": "hair:face-framing_layers", "reason": ""}
+{"list": "web-sweep", "row": "くびれヘア", "outcome": "added", "key_or_id": "hair:kubire_hair", "reason": ""}
+{"list": "web-sweep", "row": "ひし形シルエット", "outcome": "added", "key_or_id": "hair:hishigata_shiruetto", "reason": ""}
+{"list": "web-sweep", "row": "ハンサムショート", "outcome": "added", "key_or_id": "hair:hansamu_shoto", "reason": ""}
+{"list": "web-sweep", "row": "bottleneck bangs", "outcome": "added", "key_or_id": "hair:bottleneck_bangs", "reason": ""}
+{"list": "web-sweep", "row": "feathered bangs", "outcome": "added", "key_or_id": "hair:feathered_bangs", "reason": ""}
+{"list": "web-sweep", "row": "shaggy bangs", "outcome": "added", "key_or_id": "hair:shaggy_bangs", "reason": ""}
+{"list": "web-sweep", "row": "ワイドバング", "outcome": "added", "key_or_id": "hair:waido_bangu", "reason": ""}
+{"list": "web-sweep", "row": "2WAYバング", "outcome": "added", "key_or_id": "hair:2way_bangu", "reason": ""}
+{"list": "web-sweep", "row": "French bangs", "outcome": "added", "key_or_id": "hair:french_bangs", "reason": ""}
+{"list": "web-sweep", "row": "ケンニプモリ", "outcome": "added", "key_or_id": "hair:kennipumori", "reason": ""}
+{"list": "web-sweep", "row": "水波紋捲", "outcome": "added", "key_or_id": "hair:shuibowen_juan", "reason": ""}
+{"list": "web-sweep", "row": "麥穗捲", "outcome": "added", "key_or_id": "hair:maisui_juan", "reason": ""}
+{"list": "web-sweep", "row": "babylights", "outcome": "added", "key_or_id": "hair:babylights", "reason": ""}
+{"list": "web-sweep", "row": "money piece", "outcome": "added", "key_or_id": "hair:money_piece", "reason": ""}
+{"list": "web-sweep", "row": "イヤリングカラー", "outcome": "added", "key_or_id": "hair:iyaringu_kara", "reason": ""}
+{"list": "web-sweep", "row": "sombre", "outcome": "added", "key_or_id": "hair:sombre", "reason": ""}
+{"list": "web-sweep", "row": "beardstache", "outcome": "added", "key_or_id": "hair:beardstache", "reason": ""}
+{"list": "web-sweep", "row": "short boxed beard", "outcome": "added", "key_or_id": "hair:short_boxed_beard", "reason": ""}
+{"list": "web-sweep", "row": "corporate beard", "outcome": "added", "key_or_id": "hair:corporate_beard", "reason": ""}
+{"list": "web-sweep", "row": "faded beard", "outcome": "added", "key_or_id": "hair:faded_beard", "reason": ""}
+{"list": "web-sweep", "row": "patchy beard", "outcome": "added", "key_or_id": "hair:patchy_beard", "reason": ""}
+{"list": "web-sweep", "row": "extended goatee", "outcome": "added", "key_or_id": "hair:extended_goatee", "reason": ""}
+{"list": "web-sweep", "row": "Viking beard", "outcome": "added", "key_or_id": "hair:viking_beard", "reason": ""}
+{"list": "web-sweep", "row": "heavy stubble", "outcome": "added", "key_or_id": "hair:heavy_stubble", "reason": ""}
+{"list": "general-pages", "row": "box braids", "outcome": "added", "key_or_id": "hair:box_braids", "reason": ""}
+{"list": "general-pages", "row": "Bantu knots", "outcome": "added", "key_or_id": "hair:bantu_knots", "reason": ""}
+{"list": "web-sweep", "row": "ミニボブ", "outcome": "held", "key_or_id": "ek-011433", "reason": "same look as ek-011433, so it has no text of its own; its Japanese name became a synonym there"}
+{"list": "web-sweep", "row": "法式捲", "outcome": "held", "key_or_id": "ek-011505", "reason": "same look as ek-011505, so it has no text of its own; its Chinese name became a synonym there"}
+{"list": "web-sweep", "row": "Knot Bun", "outcome": "left-out", "key_or_id": "hair:knot_bun", "reason": "the pages do not agree on one look: one means a quick messy bun, two others a sleek low bun whose hair is knotted. None separates it from the hair bun (ek-000158), and no page in a second language was found"}
+{"list": "web-sweep", "row": "scruffy beard", "outcome": "left-out", "key_or_id": "hair:scruffy_beard", "reason": "the pages describe no single settled look: one gives 2 to 5 mm and no particular shape, one means two to four weeks of growth, one places it between light stubble and a full beard, and two use the name for stubble"}
+{"list": "web-sweep", "row": "micro braids", "outcome": "added", "key_or_id": "hair:micro_braids", "reason": ""}
+{"list": "web-sweep", "row": "jumbo braids", "outcome": "left-out", "key_or_id": "", "reason": "size variant"}
+{"list": "web-sweep", "row": "French curl braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "baby braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "microlocs", "outcome": "added", "key_or_id": "hair:microlocs", "reason": ""}
+{"list": "web-sweep", "row": "kinky twists", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "mini twists", "outcome": "left-out", "key_or_id": "", "reason": "size variant"}
+{"list": "web-sweep", "row": "frohawk", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "pineapple", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "編みおろし", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "wedge haircut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "U cut", "outcome": "added", "key_or_id": "hair:u_cut", "reason": ""}
+{"list": "web-sweep", "row": "羽毛剪", "outcome": "held", "key_or_id": "ek-011259", "reason": ""}
+{"list": "web-sweep", "row": "ソバージュ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "貝貝頭", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "鬚鬚瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "beach waves", "outcome": "added", "key_or_id": "hair:beach_waves", "reason": ""}
+{"list": "web-sweep", "row": "木馬捲", "outcome": "added", "key_or_id": "hair:muma_juan", "reason": ""}
+{"list": "web-sweep", "row": "人魚捲", "outcome": "left-out", "key_or_id": "", "reason": "no single look: the pages contradict one another. Two give an even, neat curl, one an irregular curl that is fluffy from the roots, one a curl with vertical lines and one wet, untidy S waves"}
+{"list": "web-sweep", "row": "果凍燙", "outcome": "added", "key_or_id": "hair:jelly_perm", "reason": ""}
+{"list": "web-sweep", "row": "空氣燙", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "アンブレラカラー", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "drop fade", "outcome": "added", "key_or_id": "hair:drop_fade", "reason": ""}
+{"list": "web-sweep", "row": "gunslinger beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "高層次剪", "outcome": "added", "key_or_id": "hair:high_layers", "reason": ""}
+{"list": "web-sweep", "row": "雲朵燙", "outcome": "held", "key_or_id": "ek-011505", "reason": ""}
+{"list": "web-sweep", "row": "ショートウルフ", "outcome": "added", "key_or_id": "hair:short_wolf", "reason": ""}
+{"list": "web-sweep", "row": "マッシュウルフ", "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
+{"list": "web-sweep", "row": "くびれボブ", "outcome": "left-out", "key_or_id": "", "reason": "the bob version of hair:kubire_hair; no source sets it apart as a look of its own"}
+{"list": "web-sweep", "row": "Birkin bangs", "outcome": "added", "key_or_id": "hair:birkin_bangs", "reason": ""}
+{"list": "web-sweep", "row": "sisterlocks", "outcome": "added", "key_or_id": "hair:microlocs", "reason": ""}
+{"list": "web-sweep", "row": "freeform locs", "outcome": "added", "key_or_id": "hair:freeform_locs", "reason": ""}
+{"list": "web-sweep", "row": "C字燙", "outcome": "held", "key_or_id": "ek-011237", "reason": ""}
+{"list": "web-sweep", "row": "C字彎", "outcome": "held", "key_or_id": "ek-011237", "reason": ""}
+{"list": "web-sweep", "row": "大旁分", "outcome": "held", "key_or_id": "ek-011251", "reason": ""}
+{"list": "web-sweep", "row": "ヨシンモリ", "outcome": "added", "key_or_id": "hair:yeosin_meori", "reason": ""}
+{"list": "web-sweep", "row": "うざバング", "outcome": "held", "key_or_id": "ek-000966", "reason": ""}
+{"list": "web-sweep", "row": "Italian bob", "outcome": "added", "key_or_id": "hair:italian_bob", "reason": ""}
+{"list": "web-sweep", "row": "bardot bangs", "outcome": "added", "key_or_id": "hair:bardot_bangs", "reason": ""}
+{"list": "web-sweep", "row": "zero fade", "outcome": "held", "key_or_id": "ek-011440", "reason": ""}
+{"list": "web-sweep", "row": "butterfly locs", "outcome": "added", "key_or_id": "hair:butterfly_locs", "reason": ""}
+{"list": "web-sweep", "row": "輪廓剪", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "小貓短髮", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "芭比捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "波波捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "逗號燙", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "外八捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "萊斯利捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "玉米鬚", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "微分碎蓋", "outcome": "held", "key_or_id": "ek-011211", "reason": ""}
+{"list": "web-sweep", "row": "マッシュヘア", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "ツイストスパイラル", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "カチモリ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "スパイキーショート", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "波ウェーブ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "flipped bob", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "bubble bob", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "flow haircut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "starter locs", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "straight-back cornrows", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "pull-through braid", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "boxer braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "stiletto beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "ducktail beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "Brett beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "魚尾剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "丸剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "少年剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "伊莉莎白捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "嬉皮捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "魚尾燙", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "富貴千金捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "葉子燙", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "線條染", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "愛心瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "花瓣捲瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "水母瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "胎毛燙瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "葫蘆瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "羽毛剪瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "八字空心瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "鋼鐵瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "夏莉頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "睡不醒頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "蘋果頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "馬桶蓋髮型", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "羽毛丸子頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "魚骨盤髮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "扭結馬尾", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "反轉辮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "法式盤髮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "側分油頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "巴西捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "センター分けマッシュ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "エギョモリ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ねじりんぱ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ソフトリーゼント", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ジグザグバング", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ネオマレット", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ひっつめ髪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "A-line bob", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "stacked bob", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "grown-out pixie", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "supermodel cut", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "scissor fade", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "burr cut", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "distressed locs", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "four-strand braid", "outcome": "added", "key_or_id": "hair:four_strand_braid", "reason": ""}
+{"list": "web-sweep", "row": "comb coils", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "pineapple updo", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "Bandholz", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "yeard", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "collarbone cut", "outcome": "added", "key_or_id": "hair:collarbone_cut", "reason": ""}
+{"list": "web-sweep", "row": "half-up space bun", "outcome": "added", "key_or_id": "hair:half_up_space_buns", "reason": ""}
+{"list": "web-sweep", "row": "蛋捲頭", "outcome": "added", "key_or_id": "hair:danjuan_tou", "reason": ""}
+{"list": "web-sweep", "row": "Japanese straightening", "outcome": "added", "key_or_id": "hair:shukumo_kyosei", "reason": ""}
+{"list": "web-sweep", "row": "digital perm", "outcome": "added", "key_or_id": "hair:digital_perm", "reason": ""}
+{"list": "web-sweep", "row": "錫紙燙", "outcome": "added", "key_or_id": "hair:xizhi_tang", "reason": ""}
+{"list": "web-sweep", "row": "韓系波浪燙", "outcome": "added", "key_or_id": "hair:cs_wave_perm", "reason": ""}
+{"list": "web-sweep", "row": "claw clip updo", "outcome": "added", "key_or_id": "hair:claw_clip_updo", "reason": ""}
+{"list": "web-sweep", "row": "ストレートパーマ", "outcome": "left-out", "key_or_id": "", "reason": "no look of its own: hotpepper.jp/magazine/425423 and biteki.com/483671 say it makes hair straight just as 縮毛矯正 does and differs in the process (no hot iron). It suits light curl or undoing an earlier perm, and the finish shown is like natural straight hair, held as ek-000525"}
+{"list": "web-sweep", "row": "溫塑燙", "outcome": "left-out", "key_or_id": "", "reason": "the pages disagree on what it is: hk01.com/article/240701 (Hong Kong) equates it with 數碼曲髮, while bella.tw/articles/hair/52737 (Taiwan) lists 溫塑燙 and 數位燙 as separate techniques. So it is not a synonym of hair:digital_perm"}
+{"list": "web-sweep", "row": "S型捲", "outcome": "held", "key_or_id": "ek-000345", "reason": ""}
+{"list": "web-sweep", "row": "韓系大波浪", "outcome": "held", "key_or_id": "ek-011352", "reason": ""}
+{"list": "web-sweep", "row": "漂髮", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "ブリーチ", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "bleached hair", "outcome": "left-out", "key_or_id": "", "reason": "a process without one look: it removes pigment, and the visible colour depends on what follows. bella.tw/articles/hair/39182 treats it as the base for pale and pastel shades, hotpepper.jp/magazine/147218 as the base for browns and beiges"}
+{"list": "web-sweep", "row": "黑長直", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-000016 (black hair), ek-000003 (long hair) and ek-000525 (straight hair). beauty321.com/post/42994 defines it as black, long hair without curl"}
+{"list": "web-sweep", "row": "黒髪ロング", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-000016 (black hair), ek-000003 (long hair) and ek-000525 (straight hair). beauty321.com/post/42994 defines it as black, long hair without curl"}
+{"list": "web-sweep", "row": "油頭推剪", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-001656 (hair slicked back) on top and ek-011256 (fade) at the sides. therighthairstyles.com/slick-back-fade-hairstyles-for-men pairs one with low, skin and taper fades"}
+{"list": "web-sweep", "row": "slick back fade", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-001656 (hair slicked back) on top and ek-011256 (fade) at the sides. therighthairstyles.com/slick-back-fade-hairstyles-for-men pairs one with low, skin and taper fades"}
+{"list": "web-sweep", "row": "髮簪盤髮", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: an updo, ek-002918, held with ek-001358 (hair stick) or ek-003123 (kanzashi). The shape is not fixed: biteki.com/1697886 shows a twisted bun (ek-000158), allabout.co.jp/gm/gc/475805 a 夜会巻き (ek-011498)"}
+{"list": "web-sweep", "row": "かんざしまとめ髪", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: an updo, ek-002918, held with ek-001358 (hair stick) or ek-003123 (kanzashi). The shape is not fixed: biteki.com/1697886 shows a twisted bun (ek-000158), allabout.co.jp/gm/gc/475805 a 夜会巻き (ek-011498)"}
+{"list": "web-sweep", "row": "V cut", "outcome": "added", "key_or_id": "hair:v_cut", "reason": ""}
+{"list": "web-sweep", "row": "ballerina bun", "outcome": "added", "key_or_id": "hair:ballerina_bun", "reason": ""}
+{"list": "web-sweep", "row": "clean-shaven", "outcome": "added", "key_or_id": "hair:clean_shaven", "reason": ""}
+{"list": "web-sweep", "row": "cornrow ponytail", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-011233 (cornrows) gathered into ek-000067 (ponytail)"}
+{"list": "web-sweep", "row": "afro fade", "outcome": "left-out", "key_or_id": "", "reason": "a combination of held elements: ek-011256 (fade) at the sides and, for the top only, ek-003717 (afro), whose own look also has volume at the sides"}
+{"list": "web-sweep", "row": "ネオウルフ", "outcome": "left-out", "key_or_id": "", "reason": "the pages give the name no common look, and all of them treat it as a softer kind of ek-004357 (wolf cut)"}
+{"list": "web-sweep", "row": "五分刈り", "outcome": "left-out", "key_or_id": "", "reason": "one length step (about 9 mm) of ek-003564 (buzz cut, 丸刈り), with no look of its own beyond that length"}
+{"list": "web-sweep", "row": "哪吒頭", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 哪吒頭 for the double buns of ek-000288"}
+{"list": "web-sweep", "row": "海灘波浪", "outcome": "left-out", "key_or_id": "", "reason": "no page that could be opened uses 海灘波浪 for the beach waves of ek-011678"}
+{"list": "near-tags", "row": "mizura", "outcome": "left-out", "key_or_id": "hair:age_mizura", "reason": "Broader: all mizura. The tag is on ek-011362."}
+{"list": "near-tags", "row": "anchor", "outcome": "left-out", "key_or_id": "hair:anchor_beard", "reason": "Namesake: ship's anchor. The tag is on ek-001607."}
+{"list": "near-tags", "row": "big_hair", "outcome": "left-out", "key_or_id": "hair:bouffant", "reason": "Broader: any big hair. The tag is on ek-001932."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:box_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "broccoli", "outcome": "left-out", "key_or_id": "hair:broccoli_haircut", "reason": "Namesake: vegetable. The tag is on ek-006394."}
+{"list": "near-tags", "row": "crew_cut", "outcome": "left-out", "key_or_id": "hair:brush_cut", "reason": "Sibling: crew cut is shorter at the sides and not bristling. The tag is on ek-011234."}
+{"list": "near-tags", "row": "hair_slicked_back", "outcome": "left-out", "key_or_id": "hair:brushed_back_bangs", "reason": "Broader: all hair is combed back. The tag is on ek-001656."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:bunkin_takashimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:burst_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "chevron_(symbol)", "outcome": "left-out", "key_or_id": "hair:chevron_moustache", "reason": "Namesake: V mark. No entry has the tag."}
+{"list": "near-tags", "row": "feixianji_(hairstyle)", "outcome": "left-out", "key_or_id": "hair:chigo_mage", "reason": "Sibling: the alias chigomage leads to this tag, which is the Chinese two-ring style; one tag fits only one entry. The tag is on ek-011296."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:chonmage_style", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "duck_tail", "outcome": "left-out", "key_or_id": "hair:ducktail", "reason": "Namesake: tail of a duck. No entry has the tag."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:eight_two_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "forehead", "outcome": "left-out", "key_or_id": "hair:exposed_forehead", "reason": "Broader: the forehead itself. The tag is on ek-000697."}
+{"list": "near-tags", "row": "mohawk", "outcome": "left-out", "key_or_id": "hair:fauxhawk", "reason": "Sibling: sides are shaved. The tag is on ek-003280."}
+{"list": "near-tags", "row": "french_braided_twintails", "outcome": "left-out", "key_or_id": "hair:french_braid", "reason": "Narrower: in two tails. No entry has the tag."}
+{"list": "near-tags", "row": "mutton_chops", "outcome": "left-out", "key_or_id": "hair:friendly_mutton_chops", "reason": "Broader: not joined by a moustache. The tag is on ek-011369."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:fukiwa", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:fukuro_tsuki", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:gakuya_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:genroku_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "flattop", "outcome": "left-out", "key_or_id": "hair:guile_cut", "reason": "Broader. The tag is on ek-011263."}
+{"list": "near-tags", "row": "hair_over_shoulder", "outcome": "left-out", "key_or_id": "hair:hair_swept_to_one_side", "reason": "Sibling: hair lies over one shoulder, whatever the parting. The tag is on ek-000607."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:half_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "flipped_hair", "outcome": "left-out", "key_or_id": "hair:haneke", "reason": "Broader. The tag is on ek-001185."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:hard_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "blunt_bangs", "outcome": "left-out", "key_or_id": "hair:heavy_bangs", "reason": "Sibling: cut straight, not thick. The tag is on ek-000133."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:hi_top_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "crew_cut", "outcome": "left-out", "key_or_id": "hair:high_and_tight", "reason": "Broader. The tag is on ek-011234."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:high_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "pompadour", "outcome": "left-out", "key_or_id": "hair:hisashigami", "reason": "Broader: also the men's style. The tag is on ek-003036."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:honda_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "horseshoe", "outcome": "left-out", "key_or_id": "hair:horseshoe_moustache", "reason": "Namesake: iron of a horse. The tag is on ek-006339."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:hosobake_ko_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:icho_gaeshi", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:icho_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "buzz_cut", "outcome": "left-out", "key_or_id": "hair:induction_cut", "reason": "Broader: any even clipper cut. The tag is on ek-003564."}
+{"list": "near-tags", "row": "connected_beard", "outcome": "left-out", "key_or_id": "hair:joined_sideburn_beard", "reason": "The notes disagree: moustache joined to the chin beard, or beard joined to the sideburns. No entry has the tag."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kamuro_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "undercut", "outcome": "left-out", "key_or_id": "hair:kariage", "reason": "Sibling: its wiki has the name 刈り上げ, but the long top falls over the clipped part. The tag is on ek-001447."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:katahazushi", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "kirigami", "outcome": "left-out", "key_or_id": "hair:kirikami", "reason": "Near spelling only: cut paper. No entry has the tag."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:ko_icho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:kobusho_fu", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kofun_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kogai_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:kyofu_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "lampshade", "outcome": "left-out", "key_or_id": "hair:lampshade_moustache", "reason": "Namesake: lamp part. No entry has the tag."}
+{"list": "near-tags", "row": "mohawk", "outcome": "left-out", "key_or_id": "hair:liberty_spikes", "reason": "Sibling: sides are shaved. The tag is on ek-003280."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:lob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:low_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:maeagari_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:makigami_set_curls", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "single_hair_bun", "outcome": "left-out", "key_or_id": "hair:man_bun", "reason": "Broader: one bun on anybody. The tag is on ek-000492."}
+{"list": "near-tags", "row": "ringlets", "outcome": "left-out", "key_or_id": "hair:many_fine_ringlets", "reason": "Broader: any ringlets. The tag is on ek-002568."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:mash_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:mid_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:mitsuwa_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "half_up_bun", "outcome": "left-out", "key_or_id": "hair:modern_samurai_hair", "reason": "Broader: on anybody, sides not shaved. The tag is on ek-000775."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:momoware", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "monkey_tail", "outcome": "left-out", "key_or_id": "hair:monkey_tail", "reason": "Namesake: tail of a monkey. The tag is on ek-003251."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:mop_top", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:nage_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "lone_nape_hair", "outcome": "left-out", "key_or_id": "hair:nape_hair", "reason": "Narrower: a single lock. The tag is on ek-005803."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:nine_one_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:ofuku", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:oicho", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:one_length", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:osafune", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:oshidori", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:otabako_bon", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:perm", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "queue", "outcome": "left-out", "key_or_id": "hair:queue", "reason": "Namesake: people in line. No entry has the tag."}
+{"list": "near-tags", "row": "flipped_bangs", "outcome": "left-out", "key_or_id": "hair:raised_bangs", "reason": "Related: fringe flipped, not lifted off the forehead. The tag is on ek-011542."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:ryowa", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "mizura", "outcome": "left-out", "key_or_id": "hair:sage_mizura", "reason": "Broader: all mizura. The tag is on ek-011362."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:sakayaki", "reason": "Related: the shaved crown is one part of it. The tag is on ek-011226."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:sakko", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "high_ponytail", "outcome": "left-out", "key_or_id": "hair:samurai_hair", "reason": "Broader. The tag is on ek-000444."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:seven_three_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:shimada_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:shingle_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "bob_cut", "outcome": "left-out", "key_or_id": "hair:short_bob", "reason": "Broader: any bob. The tag is on ek-000387."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:side_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "long_sideburns", "outcome": "left-out", "key_or_id": "hair:sidewhiskers", "reason": "Sibling. The tag is on ek-001713."}
+{"list": "near-tags", "row": "side_part", "outcome": "left-out", "key_or_id": "hair:six_four_part", "reason": "Broader: any side part. The tag is on ek-011436."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:skin_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "updo", "outcome": "left-out", "key_or_id": "hair:sokuhatsu", "reason": "Broader: any updo. The tag is on ek-002918."}
+{"list": "near-tags", "row": "spiked_hair", "outcome": "left-out", "key_or_id": "hair:spiky_front", "reason": "Broader: spikes anywhere. The tag is on ek-000489."}
+{"list": "near-tags", "row": "sprout", "outcome": "left-out", "key_or_id": "hair:sprout", "reason": "Namesake: plant. No entry has the tag."}
+{"list": "near-tags", "row": "hair_down", "outcome": "left-out", "key_or_id": "hair:suihatsu", "reason": "Broader: any untied hair. The tag is on ek-000963."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:suisha_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:sumi_maegami", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:taper_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "datehyogo", "outcome": "left-out", "key_or_id": "hair:tate_hyogo", "reason": "Sibling: one tall loop, not two fans; the label 立兵庫 is machine-made. No entry has the tag."}
+{"list": "near-tags", "row": "fade_(haircut)", "outcome": "left-out", "key_or_id": "hair:temple_fade", "reason": "Broader: any fade. The tag is on ek-011256."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:tojin_mage", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:tsubushi_shimada", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "rainbow_hair_shine", "outcome": "left-out", "key_or_id": "hair:tsuya", "reason": "Narrower: gloss in rainbow colours. No entry has the tag."}
+{"list": "near-tags", "row": "shuangyaji", "outcome": "left-out", "key_or_id": "hair:two_loop_topknots", "reason": "Broader: two buns or loops. The tag is on ek-011528."}
+{"list": "near-tags", "row": "waffle", "outcome": "left-out", "key_or_id": "hair:waffle_perm", "reason": "Namesake: food. No entry has the tag."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:wakashu_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "thick_mustache", "outcome": "left-out", "key_or_id": "hair:walrus_moustache", "reason": "Broader: any thick moustache. The tag is on ek-004078."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:wareshinobu", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:wari_kanoko", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "waves", "outcome": "left-out", "key_or_id": "hair:waves_hairstyle", "reason": "Namesake: water. The tag is on ek-002340."}
+{"list": "near-tags", "row": "wings", "outcome": "left-out", "key_or_id": "hair:wings_haircut", "reason": "Namesake: wings. The tag is on ek-000097."}
+{"list": "near-tags", "row": "curly_hair", "outcome": "left-out", "key_or_id": "hair:wool_curl", "reason": "Broader: any curls. The tag is on ek-000851."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:yakko_mage", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "split-color_hair", "outcome": "left-out", "key_or_id": "hair:yinyang_tou", "reason": "Related: two colours, not half shaved. The tag is on ek-001576."}
+{"list": "near-tags", "row": "datehyogo", "outcome": "left-out", "key_or_id": "hair:yoko_hyogo", "reason": "Unclear: the label is 伊達兵庫, by some sources another name of 横兵庫; the tag's note says only a rounder kind of hyogo knot. No entry has the tag."}
+{"list": "near-tags", "row": "nihongami", "outcome": "left-out", "key_or_id": "hair:yuiwata", "reason": "Broader: any traditional Japanese women's hair. The tag is on ek-011375."}
+{"list": "near-tags", "row": "chonmage", "outcome": "left-out", "key_or_id": "hair:zaimokuya_fu", "reason": "Broader or sibling: men's topknot in general. The tag is on ek-011226."}
+{"list": "near-tags", "row": "cornrows", "outcome": "left-out", "key_or_id": "hair:zigzag_cornrows", "reason": "Broader: any cornrows. The tag is on ek-011233."}
+{"list": "near-tags", "row": "hair_bun", "outcome": "left-out", "key_or_id": "hair:messy_bun", "reason": "Broader: any bun. The tag is on ek-000158."}
+{"list": "near-tags", "row": "gradient_hair", "outcome": "left-out", "key_or_id": "hair:balayage", "reason": "Broader: any gradual change of colour. The tag is on ek-000268."}
+{"list": "near-tags", "row": "wolf_cut", "outcome": "left-out", "key_or_id": "hair:hush_cut", "reason": "Sibling: also a layered cut with thin ends. The tag is on ek-004357."}
+{"list": "near-tags", "row": "layered_hair", "outcome": "left-out", "key_or_id": "hair:butterfly_cut", "reason": "Broader: any layers. The tag is on ek-011341."}
+{"list": "near-tags", "row": "wavy_hair", "outcome": "left-out", "key_or_id": "hair:hollywood_waves", "reason": "Broader: any waves. The tag is on ek-000345."}
+{"list": "near-tags", "row": "feixianji_(hairstyle)", "outcome": "left-out", "key_or_id": "hair:feitian_ji", "reason": "Sibling: 飛仙髻 with two rings, whereas 飛天髻 has several; the label 飞天髻 is machine-made. The tag is on ek-011296."}
+{"list": "near-tags", "row": "shuangyaji", "outcome": "left-out", "key_or_id": "hair:zongjiao", "reason": "Sibling: girls' two buns or loops, not the children's two horns; the label 总角 stands on mizura, a Japanese men's style. The tag is on ek-011528."}

@@ -282,12 +282,12 @@
 {"id": "ek-000284", "language": "zh", "value": "只露出角色臉部一側的側面像", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只露出角色脸部一侧的侧面像"}
 {"id": "ek-000285", "language": "zh", "value": "血液，可呈不同顏色或位於容器中", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "血液，可呈不同颜色或位于容器中"}
 {"id": "ek-000286", "language": "zh", "value": "長度及膝或略低於膝的襪子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长度及膝或略低于膝的袜子"}
-{"id": "ek-000287", "language": "zh", "value": "被風吹起或懸空飄動的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "被风吹起或悬空飘动的头发"}
-{"id": "ek-000288", "language": "zh", "value": "頭髮盤成兩個圓丸子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发盘成两个圆丸子"}
+{"id": "ek-000287", "language": "zh", "value": "被風吹起或懸空飄動的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "被风吹起或悬空飘动的头发"}
+{"id": "ek-000288", "language": "zh", "value": "頭髮盤成兩個圓丸子", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发盘成两个圆丸子"}
 {"id": "ek-000289", "language": "zh", "value": "皮膚表面泛出高光，常因沾溼、出汗或塗油所致", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "皮肤表面泛出高光，常因沾湿、出汗或涂油所致"}
 {"id": "ek-000290", "language": "zh", "value": "塗在臉上的彩妝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "涂在脸上的彩妆"}
 {"id": "ek-000291", "language": "zh", "value": "遮住面部的面具或面罩", "source": "amenorira", "origin": "source", "confirmed_by": null}
-{"id": "ek-000292", "language": "zh", "value": "長在臉上的鬍鬚等毛髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长在脸上的胡须等毛发"}
+{"id": "ek-000292", "language": "zh", "value": "長在臉上的鬍鬚等毛髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "长在脸上的胡须等毛发"}
 {"id": "ek-000293", "language": "zh", "value": "前襟繫扣的正裝襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "前襟系扣的正装衬衫"}
 {"id": "ek-000294", "language": "zh", "value": "觀看者第一人稱視角的構圖", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "观看者第一人称视角的构图"}
 {"id": "ek-000295", "language": "zh", "value": "短款的黑色褲子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "短款的黑色裤子"}
@@ -296,7 +296,7 @@
 {"id": "ek-000298", "language": "zh", "value": "用雙臂環抱住對方身體的親暱動作", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用双臂环抱住对方身体的亲昵动作"}
 {"id": "ek-000299", "language": "zh", "value": "藍綠色的頭髮，涵蓋青色與綠松石色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝绿色的头发，涵盖青色与绿松石色"}
 {"id": "ek-000300", "language": "zh", "value": "以藍色為主的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以蓝色为主的连衣裙"}
-{"id": "ek-000301", "language": "zh", "value": "鬆散地梳向一側、分界不明顯的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "松散地梳向一侧、分界不明显的刘海"}
+{"id": "ek-000301", "language": "zh", "value": "鬆散地梳向一側、分界不明顯的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "松散地梳向一侧、分界不明显的刘海"}
 {"id": "ek-000302", "language": "zh", "value": "馬一樣細長的獸耳", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "马一样细长的兽耳"}
 {"id": "ek-000303", "language": "zh", "value": "畫面傾斜取景的荷蘭角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "画面倾斜取景的荷兰角"}
 {"id": "ek-000304", "language": "zh", "value": "物體遮擋光線形成的影子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "物体遮挡光线形成的影子"}
@@ -311,13 +311,13 @@
 {"id": "ek-000313", "language": "zh", "value": "上身微微前傾但未到彎腰程度", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上身微微前倾但未到弯腰程度"}
 {"id": "ek-000314", "language": "zh", "value": "藍色緞帶打成的蝴蝶結裝飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝色缎带打成的蝴蝶结装饰"}
 {"id": "ek-000315", "language": "zh", "value": "帶馬耳或馬尾巴等特徵的女性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带马耳或马尾巴等特征的女性角色"}
-{"id": "ek-000316", "language": "zh", "value": "頭頂兩側向上拱起的髮流凹陷", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头顶两侧向上拱起的发流凹陷"}
+{"id": "ek-000316", "language": "zh", "value": "頭頂兩側向上拱起的髮流凹陷", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头顶两侧向上拱起的发流凹陷"}
 {"id": "ek-000317", "language": "zh", "value": "雙眼虹膜顏色不同", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双眼虹膜颜色不同"}
 {"id": "ek-000318", "language": "zh", "value": "衣物過緊勒入皮膚、使周圍皮肉鼓出的狀態", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衣物过紧勒入皮肤、使周围皮肉鼓出的状态"}
 {"id": "ek-000319", "language": "zh", "value": "口中分泌的液體，流出嘴外時用流口水（drooling）", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "口中分泌的液体，流出嘴外时用流口水（drooling）"}
 {"id": "ek-000320", "language": "zh", "value": "黑色的兩件式比基尼泳裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "黑色的两件式比基尼泳装"}
 {"id": "ek-000321", "language": "zh", "value": "顏色為白色的夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为白色的夹克"}
-{"id": "ek-000322", "language": "zh", "value": "在耳朵處或以下低位束起的雙馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在耳朵处或以下低位束起的双马尾"}
+{"id": "ek-000322", "language": "zh", "value": "在耳朵處或以下低位束起的雙馬尾", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在耳朵处或以下低位束起的双马尾"}
 {"id": "ek-000323", "language": "zh", "value": "白色的短襪或及膝襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "白色的短袜或及膝袜"}
 {"id": "ek-000324", "language": "zh", "value": "圖中有四位女性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "图中有四位女性角色"}
 {"id": "ek-000325", "language": "zh", "value": "紅色的裙子或短裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "红色的裙子或短裙"}
@@ -336,10 +336,10 @@
 {"id": "ek-000339", "language": "zh", "value": "中國傳統或中式風格的服裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "中国传统或中式风格的服装"}
 {"id": "ek-000340", "language": "zh", "value": "臉紅蔓延到鼻梁處", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脸红蔓延到鼻梁处"}
 {"id": "ek-000341", "language": "zh", "value": "植物莖上生長的扁平綠色葉片", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "植物茎上生长的扁平绿色叶片"}
-{"id": "ek-000342", "language": "zh", "value": "只把一側頭髮紮起、其餘自然散落的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只把一侧头发扎起、其余自然散落的发型"}
+{"id": "ek-000342", "language": "zh", "value": "只把一側頭髮紮起、其餘自然散落的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "只把一侧头发扎起、其余自然散落的发型"}
 {"id": "ek-000343", "language": "zh", "value": "狐狸般的蓬鬆尾巴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "狐狸般的蓬松尾巴"}
 {"id": "ek-000344", "language": "zh", "value": "多顆明顯外露的犬齒，如吸血鬼", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "多颗明显外露的犬齿，如吸血鬼"}
-{"id": "ek-000345", "language": "zh", "value": "呈波浪起伏弧度的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "呈波浪起伏弧度的头发"}
+{"id": "ek-000345", "language": "zh", "value": "呈波浪起伏弧度的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "呈波浪起伏弧度的头发"}
 {"id": "ek-000346", "language": "zh", "value": "腳底，大部分腳底可見時使用", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脚底，大部分脚底可见时使用"}
 {"id": "ek-000347", "language": "zh", "value": "由金屬環相連的鎖鏈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由金属环相连的锁链"}
 {"id": "ek-000348", "language": "zh", "value": "現實中存在或曾存在的動物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "现实中存在或曾存在的动物"}
@@ -380,7 +380,7 @@
 {"id": "ek-000384", "language": "zh", "value": "露出腳部、以帶或夾趾結構固定鞋底的開放式鞋類", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "露出脚部、以带或夹趾结构固定鞋底的开放式鞋类"}
 {"id": "ek-000385", "language": "zh", "value": "兜帽放下、沒有戴在頭上", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "兜帽放下、没有戴在头上"}
 {"id": "ek-000386", "language": "zh", "value": "格紋圖案的裙子，常見於校服造型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "格纹图案的裙子，常见于校服造型"}
-{"id": "ek-000387", "language": "zh", "value": "及耳到下巴長度的波波頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "及耳到下巴长度的波波头"}
+{"id": "ek-000387", "language": "zh", "value": "及耳到下巴長度的波波頭", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "及耳到下巴长度的波波头"}
 {"id": "ek-000388", "language": "zh", "value": "穿襪子、過膝襪或絲襪但不穿鞋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿袜子、过膝袜或丝袜但不穿鞋"}
 {"id": "ek-000389", "language": "zh", "value": "由砂、礫石或小石子構成的海灘", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由砂、砾石或小石子构成的海滩"}
 {"id": "ek-000390", "language": "zh", "value": "帶荷葉邊的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带荷叶边的连衣裙"}
@@ -392,7 +392,7 @@
 {"id": "ek-000396", "language": "zh", "value": "紅色為主的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "红色为主的连衣裙"}
 {"id": "ek-000397", "language": "zh", "value": "束住頭髮的黑色髮箍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "束住头发的黑色发箍"}
 {"id": "ek-000398", "language": "zh", "value": "膚色從棕到黑的男性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "肤色从棕到黑的男性角色"}
-{"id": "ek-000399", "language": "zh", "value": "捲成圓錐鑽頭狀的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "卷成圆锥钻头状的头发"}
+{"id": "ek-000399", "language": "zh", "value": "捲成圓錐鑽頭狀的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "卷成圆锥钻头状的头发"}
 {"id": "ek-000400", "language": "zh", "value": "長至大腿的靴子，至少蓋過膝蓋到大腿中部", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长至大腿的靴子，至少盖过膝盖到大腿中部"}
 {"id": "ek-000401", "language": "zh", "value": "有真實貓耳或貓尾特徵的女孩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有真实猫耳或猫尾特征的女孩"}
 {"id": "ek-000402", "language": "zh", "value": "用於遮雨遮陽的傘，有時也當武器使用", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于遮雨遮阳的伞，有时也当武器使用"}
@@ -482,7 +482,7 @@
 {"id": "ek-000486", "language": "zh", "value": "兩條垂直相交線構成的十字形符號或物件", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两条垂直相交线构成的十字形符号或物件"}
 {"id": "ek-000487", "language": "zh", "value": "尖耳長壽、外貌年輕的奇幻種族", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "尖耳长寿、外貌年轻的奇幻种族"}
 {"id": "ek-000488", "language": "zh", "value": "男性之間的戀愛或性愛描寫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "男性之间的恋爱或性爱描写"}
-{"id": "ek-000489", "language": "zh", "value": "頭髮呈尖刺狀豎起的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发呈尖刺状竖起的发型"}
+{"id": "ek-000489", "language": "zh", "value": "頭髮呈尖刺狀豎起的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发呈尖刺状竖起的发型"}
 {"id": "ek-000490", "language": "zh", "value": "模仿動物形狀的毛絨填充玩具", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "模仿动物形状的毛绒填充玩具"}
 {"id": "ek-000491", "language": "zh", "value": "上身穿的紅色襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上身穿的红色衬衫"}
 {"id": "ek-000492", "language": "zh", "value": "頭髮盤成一個圓形髮髻的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发盘成一个圆形发髻的发型"}
@@ -518,7 +518,7 @@
 {"id": "ek-000522", "language": "zh", "value": "繫在帽子上的緞帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在帽子上的缎带"}
 {"id": "ek-000523", "language": "zh", "value": "半圓形環狀頭飾，常鑲寶石，多為公主或偶像所戴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "半圆形环状头饰，常镶宝石，多为公主或偶像所戴"}
 {"id": "ek-000524", "language": "zh", "value": "緊閉成>_<形的眼睛，表高興或痛苦", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "紧闭成>_<形的眼睛，表高兴或痛苦"}
-{"id": "ek-000525", "language": "zh", "value": "沒有捲曲或波浪的直髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "没有卷曲或波浪的直发"}
+{"id": "ek-000525", "language": "zh", "value": "沒有捲曲或波浪的直髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "没有卷曲或波浪的直发"}
 {"id": "ek-000526", "language": "zh", "value": "日本傳統的單刃彎刀武士刀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本传统的单刃弯刀武士刀"}
 {"id": "ek-000527", "language": "zh", "value": "帶短刃和手柄的刀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带短刃和手柄的刀"}
 {"id": "ek-000528", "language": "zh", "value": "顏色為灰色的襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的衬衫"}
@@ -538,7 +538,7 @@
 {"id": "ek-000543", "language": "zh", "value": "一隻手放在自己胸口", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一只手放在自己胸口"}
 {"id": "ek-000544", "language": "zh", "value": "眼鏡戴在頭頂而非眼前", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "眼镜戴在头顶而非眼前"}
 {"id": "ek-000545", "language": "zh", "value": "純色或大面積為黃色的背景", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "纯色或大面积为黄色的背景"}
-{"id": "ek-000546", "language": "zh", "value": "髮絲蓬亂的頭髮，可為刻意造型或未經打理", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发丝蓬乱的头发，可为刻意造型或未经打理"}
+{"id": "ek-000546", "language": "zh", "value": "髮絲蓬亂的頭髮，可為刻意造型或未經打理", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发丝蓬乱的头发，可为刻意造型或未经打理"}
 {"id": "ek-000547", "language": "zh", "value": "長度約到肩或更短的雙馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长度约到肩或更短的双马尾"}
 {"id": "ek-000548", "language": "zh", "value": "菱形網眼的布料，多用於襪類而非捕魚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "菱形网眼的布料，多用于袜类而非捕鱼"}
 {"id": "ek-000549", "language": "zh", "value": "沒有肩帶的緊身連體衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "没有肩带的紧身连体衣"}
@@ -610,9 +610,9 @@
 {"id": "ek-000618", "language": "zh", "value": "著重描繪場景或景觀、淡化人物的圖像", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "着重描绘场景或景观、淡化人物的图像"}
 {"id": "ek-000619", "language": "zh", "value": "音符、休止符、調號、譜號等記譜符號", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "音符、休止符、调号、谱号等记谱符号"}
 {"id": "ek-000620", "language": "zh", "value": "穿在外層的黑色大衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿在外层的黑色大衣"}
-{"id": "ek-000621", "language": "zh", "value": "垂在臉側、耳前以外位置的單條辮子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "垂在脸侧、耳前以外位置的单条辫子"}
+{"id": "ek-000621", "language": "zh", "value": "垂在臉側、耳前以外位置的單條辮子", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "垂在脸侧、耳前以外位置的单条辫子"}
 {"id": "ek-000622", "language": "zh", "value": "角色有一條以上的尾巴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色有一条以上的尾巴"}
-{"id": "ek-000623", "language": "zh", "value": "在頸後等較低位置束起的馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在颈后等较低位置束起的马尾"}
+{"id": "ek-000623", "language": "zh", "value": "在頸後等較低位置束起的馬尾", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在颈后等较低位置束起的马尾"}
 {"id": "ek-000624", "language": "zh", "value": "刀劍等有刃武器的鞘", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "刀剑等有刃武器的鞘"}
 {"id": "ek-000625", "language": "zh", "value": "多股纖維扭絞成的結實繩索", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "多股纤维扭绞成的结实绳索"}
 {"id": "ek-000626", "language": "zh", "value": "表示憤怒的十字形青筋符號", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "表示愤怒的十字形青筋符号"}
@@ -627,7 +627,7 @@
 {"id": "ek-000635", "language": "zh", "value": "雙臂都放在自己腦後的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双臂都放在自己脑后的姿势"}
 {"id": "ek-000636", "language": "zh", "value": "胯前或胯後垂下的布片，兩側露出大腿", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "胯前或胯后垂下的布片，两侧露出大腿"}
 {"id": "ek-000637", "language": "zh", "value": "顏色為灰色的裙子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的裙子"}
-{"id": "ek-000638", "language": "zh", "value": "長在下巴、臉頰和脖子上的鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长在下巴、脸颊和脖子上的胡须"}
+{"id": "ek-000638", "language": "zh", "value": "長在下巴、臉頰和脖子上的鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "长在下巴、脸颊和脖子上的胡须"}
 {"id": "ek-000639", "language": "zh", "value": "帶帽舌的棒球帽，後部有時帶調節裝置", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带帽舌的棒球帽，后部有时带调节装置"}
 {"id": "ek-000640", "language": "zh", "value": "用手拿著電話", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用手拿着电话"}
 {"id": "ek-000641", "language": "zh", "value": "水手服式樣的白色翻領，背後多為方形", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "水手服式样的白色翻领，背后多为方形"}
@@ -652,7 +652,7 @@
 {"id": "ek-000660", "language": "zh", "value": "腿部在畫面內被截斷、與畫面邊緣留有空隙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "腿部在画面内被截断、与画面边缘留有空隙"}
 {"id": "ek-000661", "language": "zh", "value": "藍色的手指甲或腳趾甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝色的手指甲或脚趾甲"}
 {"id": "ek-000662", "language": "zh", "value": "手指交叉互扣，可以是自己的雙手或不同角色的手", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手指交叉互扣，可以是自己的双手或不同角色的手"}
-{"id": "ek-000663", "language": "zh", "value": "紮成兩側捲曲鑽頭狀的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扎成两侧卷曲钻头状的发型"}
+{"id": "ek-000663", "language": "zh", "value": "紮成兩側捲曲鑽頭狀的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "扎成两侧卷曲钻头状的发型"}
 {"id": "ek-000664", "language": "zh", "value": "用細繩取代寬帶的比基尼", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用细绳取代宽带的比基尼"}
 {"id": "ek-000665", "language": "zh", "value": "長到蓋住整隻手的袖子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长到盖住整只手的袖子"}
 {"id": "ek-000666", "language": "zh", "value": "用於連接帶子兩端的扣件", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于连接带子两端的扣件"}
@@ -662,7 +662,7 @@
 {"id": "ek-000670", "language": "zh", "value": "人物或物體被一圈輪廓線包裹以與背景區分", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "人物或物体被一圈轮廓线包裹以与背景区分"}
 {"id": "ek-000671", "language": "zh", "value": "衣物上作為裝飾的蓬鬆絨球", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衣物上作为装饰的蓬松绒球"}
 {"id": "ek-000672", "language": "zh", "value": "穿過並連接衣物的帶孔環形連接件，可為圓形、橢圓形、矩形或心形等", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿过并连接衣物的带孔环形连接件，可为圆形、椭圆形、矩形或心形等"}
-{"id": "ek-000673", "language": "zh", "value": "短髮中帶有至少長至肩部的長髮綹", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "短发中带有至少长至肩部的长发绺"}
+{"id": "ek-000673", "language": "zh", "value": "短髮中帶有至少長至肩部的長髮綹", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "短发中带有至少长至肩部的长发绺"}
 {"id": "ek-000674", "language": "zh", "value": "角色頭或身上長出的第三隻眼", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色头或身上长出的第三只眼"}
 {"id": "ek-000675", "language": "zh", "value": "被攝主體非常靠近鏡頭的特寫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "被摄主体非常靠近镜头的特写"}
 {"id": "ek-000676", "language": "zh", "value": "繫成蝴蝶結形狀的黃色飾結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系成蝴蝶结形状的黄色饰结"}
@@ -703,7 +703,7 @@
 {"id": "ek-000711", "language": "zh", "value": "只畫到腰部以上、下身在畫面內被截斷", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只画到腰部以上、下身在画面内被截断"}
 {"id": "ek-000712", "language": "zh", "value": "有人操縱的機器人或巨型機器人", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有人操纵的机器人或巨型机器人"}
 {"id": "ek-000713", "language": "zh", "value": "角色身上長出的狼尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色身上长出的狼尾"}
-{"id": "ek-000714", "language": "zh", "value": "從頭部兩側翹起的髮束", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从头部两侧翘起的发束"}
+{"id": "ek-000714", "language": "zh", "value": "從頭部兩側翹起的髮束", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从头部两侧翘起的发束"}
 {"id": "ek-000715", "language": "zh", "value": "一隻手臂自然垂在身側，另一隻做別的動作", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一只手臂自然垂在身侧，另一只做别的动作"}
 {"id": "ek-000716", "language": "zh", "value": "長不過膝的藍色短褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长不过膝的蓝色短裤"}
 {"id": "ek-000717", "language": "zh", "value": "套在襯衫外的黑色馬甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "套在衬衫外的黑色马甲"}
@@ -715,7 +715,7 @@
 {"id": "ek-000723", "language": "zh", "value": "以未來科技為背景的虛構作品類型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "以未来科技为背景的虚构作品类型"}
 {"id": "ek-000724", "language": "zh", "value": "在胸前或胸下繫帶打結的上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在胸前或胸下系带打结的上衣"}
 {"id": "ek-000725", "language": "zh", "value": "裙子或連衣裙側面的開衩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "裙子或连衣裙侧面的开衩"}
-{"id": "ek-000726", "language": "zh", "value": "把頭髮盤成環狀的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头发盘成环状的发型"}
+{"id": "ek-000726", "language": "zh", "value": "把頭髮盤成環狀的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "把头发盘成环状的发型"}
 {"id": "ek-000727", "language": "zh", "value": "上下兩件式的藍色比基尼泳裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上下两件式的蓝色比基尼泳装"}
 {"id": "ek-000728", "language": "zh", "value": "純白無色素如牛奶或雪的皮膚，與蒼白膚色不同", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "纯白无色素如牛奶或雪的皮肤，与苍白肤色不同"}
 {"id": "ek-000729", "language": "zh", "value": "用舌頭舔物體或身體部位", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用舌头舔物体或身体部位"}
@@ -764,7 +764,7 @@
 {"id": "ek-000772", "language": "zh", "value": "胯部明顯寬闊，至少與肩同寬", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "胯部明显宽阔，至少与肩同宽"}
 {"id": "ek-000773", "language": "zh", "value": "用包裝紙和緞帶包好的禮物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用包装纸和缎带包好的礼物"}
 {"id": "ek-000774", "language": "zh", "value": "強光進入鏡頭產生的光斑", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "强光进入镜头产生的光斑"}
-{"id": "ek-000775", "language": "zh", "value": "上半頭髮紮起下半自然披散", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上半头发扎起下半自然披散"}
+{"id": "ek-000775", "language": "zh", "value": "上半頭髮紮起下半自然披散", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "上半头发扎起下半自然披散"}
 {"id": "ek-000777", "language": "zh", "value": "常見於運動套裝的運動夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "常见于运动套装的运动夹克"}
 {"id": "ek-000778", "language": "zh", "value": "貼身直筒、下襬收窄的鉛筆裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "贴身直筒、下摆收窄的铅笔裙"}
 {"id": "ek-000779", "language": "zh", "value": "上衣一側或兩側肩帶從肩膀滑落", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上衣一侧或两侧肩带从肩膀滑落"}
@@ -837,7 +837,7 @@
 {"id": "ek-000848", "language": "zh", "value": "雙眉整體抬高、多表示驚訝的表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双眉整体抬高、多表示惊讶的表情"}
 {"id": "ek-000849", "language": "zh", "value": "戴在頭上的紅色帽子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "戴在头上的红色帽子"}
 {"id": "ek-000850", "language": "zh", "value": "較短、常到頸部以上的馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "较短、常到颈部以上的马尾"}
-{"id": "ek-000851", "language": "zh", "value": "整體呈自然捲曲的捲髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "整体呈自然卷曲的卷发"}
+{"id": "ek-000851", "language": "zh", "value": "整體呈自然捲曲的捲髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "整体呈自然卷曲的卷发"}
 {"id": "ek-000852", "language": "zh", "value": "上眼瞼畫成平直一線的鄙夷或空洞眼神", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上眼睑画成平直一线的鄙夷或空洞眼神"}
 {"id": "ek-000853", "language": "zh", "value": "單手插進一個口袋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单手插进一个口袋"}
 {"id": "ek-000854", "language": "zh", "value": "手插進自己的頭髮裡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手插进自己的头发里"}
@@ -889,7 +889,7 @@
 {"id": "ek-000901", "language": "zh", "value": "運動時支撐乳房的緊身上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "运动时支撑乳房的紧身上衣"}
 {"id": "ek-000902", "language": "zh", "value": "日本學生用的書包，分公文包式與肩包式", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本学生用的书包，分公文包式与肩包式"}
 {"id": "ek-000903", "language": "zh", "value": "一側短或梳起、另一側長的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一侧短或梳起、另一侧长的刘海"}
-{"id": "ek-000904", "language": "zh", "value": "短而剛長出的鬍茬", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "短而刚长出的胡茬"}
+{"id": "ek-000904", "language": "zh", "value": "短而剛長出的鬍茬", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "短而刚长出的胡茬"}
 {"id": "ek-000905", "language": "zh", "value": "舌尖沿上唇舔動，表示期待美食或俏皮挑逗", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "舌尖沿上唇舔动，表示期待美食或俏皮挑逗"}
 {"id": "ek-000906", "language": "zh", "value": "因穿著衣物曬黑而在皮膚上形成的深淺分界", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "因穿着衣物晒黑而在皮肤上形成的深浅分界"}
 {"id": "ek-000907", "language": "zh", "value": "把頭或下巴搭在某物上休息", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头或下巴搭在某物上休息"}
@@ -911,7 +911,7 @@
 {"id": "ek-000923", "language": "zh", "value": "冬季穿著的校服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "冬季穿着的校服"}
 {"id": "ek-000924", "language": "zh", "value": "讓人在水中漂浮的輪胎式游泳圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "让人在水中漂浮的轮胎式游泳圈"}
 {"id": "ek-000925", "language": "zh", "value": "上衣和裙子皆為黑色的水手服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上衣和裙子皆为黑色的水手服"}
-{"id": "ek-000926", "language": "zh", "value": "從髮際線沿臉頰長到耳下的鬢角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从发际线沿脸颊长到耳下的鬓角"}
+{"id": "ek-000926", "language": "zh", "value": "從髮際線沿臉頰長到耳下的鬢角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从发际线沿脸颊长到耳下的鬓角"}
 {"id": "ek-000927", "language": "zh", "value": "受維多利亞童裝與洛可可影響的日式服飾風格", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "受维多利亚童装与洛可可影响的日式服饰风格"}
 {"id": "ek-000928", "language": "zh", "value": "把液體吸入口中的吸管", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把液体吸入口中的吸管"}
 {"id": "ek-000929", "language": "zh", "value": "游泳比賽中穿著的競技泳裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "游泳比赛中穿着的竞技泳装"}
@@ -933,7 +933,7 @@
 {"id": "ek-000945", "language": "zh", "value": "兩個角色身高差距明顯", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两个角色身高差距明显"}
 {"id": "ek-000947", "language": "zh", "value": "用於書寫印刷繪畫或包裝的薄片材料", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于书写印刷绘画或包装的薄片材料"}
 {"id": "ek-000948", "language": "zh", "value": "重心壓在一條腿上、胯部外頂的站姿", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "重心压在一条腿上、胯部外顶的站姿"}
-{"id": "ek-000949", "language": "zh", "value": "髮型中有顯著不對稱的元素", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发型中有显著不对称的元素"}
+{"id": "ek-000949", "language": "zh", "value": "髮型中有顯著不對稱的元素", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发型中有显著不对称的元素"}
 {"id": "ek-000950", "language": "zh", "value": "長著狼耳或狼尾等狼特徵的女孩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长着狼耳或狼尾等狼特征的女孩"}
 {"id": "ek-000951", "language": "zh", "value": "雙腿全程併攏的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双腿全程并拢的姿势"}
 {"id": "ek-000952", "language": "zh", "value": "前景失焦模糊，常用於突出主體", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "前景失焦模糊，常用于突出主体"}
@@ -942,7 +942,7 @@
 {"id": "ek-000955", "language": "zh", "value": "角色伸手或伸腿去夠某物的動作", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色伸手或伸腿去够某物的动作"}
 {"id": "ek-000956", "language": "zh", "value": "帶翻領的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带翻领的连衣裙"}
 {"id": "ek-000957", "language": "zh", "value": "傍晚太陽沉入地平線的景象", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "傍晚太阳沉入地平线的景象"}
-{"id": "ek-000958", "language": "zh", "value": "上唇鼻下的一橫條鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上唇鼻下的一横条胡须"}
+{"id": "ek-000958", "language": "zh", "value": "上唇鼻下的一橫條鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "上唇鼻下的一横条胡须"}
 {"id": "ek-000959", "language": "zh", "value": "人物以0度角正對觀看者、頭身髖均朝向正面的構圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "人物以0度角正对观看者、头身髋均朝向正面的构图"}
 {"id": "ek-000960", "language": "zh", "value": "大腿處有較深環帶的連褲襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "大腿处有较深环带的连裤袜"}
 {"id": "ek-000961", "language": "zh", "value": "以聖誕老人為主題的紅白毛邊風格服裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以圣诞老人为主题的红白毛边风格服装"}
@@ -950,7 +950,7 @@
 {"id": "ek-000963", "language": "zh", "value": "將平時紮起的頭髮放下的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "将平时扎起的头发放下的发型"}
 {"id": "ek-000964", "language": "zh", "value": "龍身體後部長出的尾巴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "龙身体后部长出的尾巴"}
 {"id": "ek-000965", "language": "zh", "value": "大圓環形的耳環", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "大圆环形的耳环"}
-{"id": "ek-000966", "language": "zh", "value": "長度至少超過眼睛的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长度至少超过眼睛的刘海"}
+{"id": "ek-000966", "language": "zh", "value": "長度至少超過眼睛的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "长度至少超过眼睛的刘海"}
 {"id": "ek-000967", "language": "zh", "value": "遮住口鼻的口罩或忍者面罩", "source": "amenorira", "origin": "source", "confirmed_by": null}
 {"id": "ek-000968", "language": "zh", "value": "眼睛發光、瞳孔呈黃色四角星的表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "眼睛发光、瞳孔呈黄色四角星的表情"}
 {"id": "ek-000969", "language": "zh", "value": "經過現代化改造的巫女服裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "经过现代化改造的巫女服装"}
@@ -1078,7 +1078,7 @@
 {"id": "ek-001093", "language": "zh", "value": "戴在手上的藍色手套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "戴在手上的蓝色手套"}
 {"id": "ek-001094", "language": "zh", "value": "手中拿著脫下的衣物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手中拿着脱下的衣物"}
 {"id": "ek-001095", "language": "zh", "value": "屈腿發力使身體騰空跳起", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "屈腿发力使身体腾空跳起"}
-{"id": "ek-001096", "language": "zh", "value": "把頭髮別到耳朵後面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头发别到耳朵后面"}
+{"id": "ek-001096", "language": "zh", "value": "把頭髮別到耳朵後面", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "把头发别到耳朵后面"}
 {"id": "ek-001097", "language": "zh", "value": "塗了紅色口紅或本身紅潤的嘴唇", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "涂了红色口红或本身红润的嘴唇"}
 {"id": "ek-001098", "language": "zh", "value": "體格粗壯肌肉發達的女性角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "体格粗壮肌肉发达的女性角色"}
 {"id": "ek-001099", "language": "zh", "value": "紅色的髮箍，與紅色頭帶不同", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "红色的发箍，与红色头带不同"}
@@ -1092,7 +1092,7 @@
 {"id": "ek-001107", "language": "zh", "value": "以腳為畫面主體或特寫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以脚为画面主体或特写"}
 {"id": "ek-001108", "language": "zh", "value": "藍色的和服，含浴衣等", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝色的和服，含浴衣等"}
 {"id": "ek-001109", "language": "zh", "value": "兩列紐扣交疊的雙排扣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两列纽扣交叠的双排扣"}
-{"id": "ek-001110", "language": "zh", "value": "只長在下巴上的一撮鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只长在下巴上的一撮胡须"}
+{"id": "ek-001110", "language": "zh", "value": "只長在下巴上的一撮鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "只长在下巴上的一撮胡须"}
 {"id": "ek-001111", "language": "zh", "value": "一隻手放在自己臉頰上", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一只手放在自己脸颊上"}
 {"id": "ek-001112", "language": "zh", "value": "沿走道、橋梁等設置的防護欄杆", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "沿走道、桥梁等设置的防护栏杆"}
 {"id": "ek-001113", "language": "zh", "value": "圖像邊緣出現彩色重影的色差效果", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "图像边缘出现彩色重影的色差效果"}
@@ -1147,7 +1147,7 @@
 {"id": "ek-001163", "language": "zh", "value": "以等身抱枕圖案形式投稿的插畫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以等身抱枕图案形式投稿的插画"}
 {"id": "ek-001164", "language": "zh", "value": "以人類角色為造型的人偶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以人类角色为造型的人偶"}
 {"id": "ek-001165", "language": "zh", "value": "佩戴在頭、臉或頸部的布或布條", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "佩戴在头、脸或颈部的布或布条"}
-{"id": "ek-001166", "language": "zh", "value": "繞頭頂編成像髮箍或王冠的辮子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "绕头顶编成像发箍或王冠的辫子"}
+{"id": "ek-001166", "language": "zh", "value": "繞頭頂編成像髮箍或王冠的辮子", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "绕头顶编成像发箍或王冠的辫子"}
 {"id": "ek-001167", "language": "zh", "value": "從額頭紅到嘴邊的滿臉紅暈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从额头红到嘴边的满脸红晕"}
 {"id": "ek-001168", "language": "zh", "value": "吊帶衫或連衣裙上的極細肩帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "吊带衫或连衣裙上的极细肩带"}
 {"id": "ek-001169", "language": "zh", "value": "顏色為紅色的馬甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为红色的马甲"}
@@ -1155,18 +1155,18 @@
 {"id": "ek-001171", "language": "zh", "value": "在水下拍攝或整個場景都處於水中的圖像", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在水下拍摄或整个场景都处于水中的图像"}
 {"id": "ek-001172", "language": "zh", "value": "在人體結構、比例和光影上更接近真實的畫風", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在人体结构、比例和光影上更接近真实的画风"}
 {"id": "ek-001173", "language": "zh", "value": "只繫在一綹頭髮上的髮帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只系在一绺头发上的发带"}
-{"id": "ek-001174", "language": "zh", "value": "齊劉海加齊頰側髮、長直髮的公主切", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "齐刘海加齐颊侧发、长直发的公主切"}
+{"id": "ek-001174", "language": "zh", "value": "齊劉海加齊頰側髮、長直髮的公主切", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "齐刘海加齐颊侧发、长直发的公主切"}
 {"id": "ek-001175", "language": "zh", "value": "新娘婚禮上穿的西式禮服，通常為白色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "新娘婚礼上穿的西式礼服，通常为白色"}
 {"id": "ek-001176", "language": "zh", "value": "手持袋子或包", "source": "amenorira", "origin": "source", "confirmed_by": null}
 {"id": "ek-001177", "language": "zh", "value": "紮馬尾等髮型用的細橡皮圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扎马尾等发型用的细橡皮圈"}
 {"id": "ek-001178", "language": "zh", "value": "繫在頭髮上的鈴鐺", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在头发上的铃铛"}
-{"id": "ek-001179", "language": "zh", "value": "髮梢剪成一條直線的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发梢剪成一条直线的发型"}
+{"id": "ek-001179", "language": "zh", "value": "髮梢剪成一條直線的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发梢剪成一条直线的发型"}
 {"id": "ek-001180", "language": "zh", "value": "以花朵構成的背景", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以花朵构成的背景"}
 {"id": "ek-001181", "language": "zh", "value": "膝蓋後方的膕窩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "膝盖后方的腘窝"}
 {"id": "ek-001182", "language": "zh", "value": "把插畫中角色等局部放大另做一層的附加圖層", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把插画中角色等局部放大另做一层的附加图层"}
 {"id": "ek-001183", "language": "zh", "value": "棕色襯衫，各種樣式的上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "棕色衬衫，各种样式的上衣"}
 {"id": "ek-001184", "language": "zh", "value": "角色背向觀者、只能看到後腦", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色背向观者、只能看到后脑"}
-{"id": "ek-001185", "language": "zh", "value": "髮尾向外捲翹的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发尾向外卷翘的头发"}
+{"id": "ek-001185", "language": "zh", "value": "髮尾向外捲翹的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发尾向外卷翘的头发"}
 {"id": "ek-001186", "language": "zh", "value": "拍攝靜態照片的相機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "拍摄静态照片的相机"}
 {"id": "ek-001187", "language": "zh", "value": "圍在脖子上的白色圍巾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "围在脖子上的白色围巾"}
 {"id": "ek-001188", "language": "zh", "value": "可開關的門，包括建築、房間、櫃子或車輛上的門", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "可开关的门，包括建筑、房间、柜子或车辆上的门"}
@@ -1204,7 +1204,7 @@
 {"id": "ek-001220", "language": "zh", "value": "從背後貼近並抓住對方", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从背后贴近并抓住对方"}
 {"id": "ek-001221", "language": "zh", "value": "戴在腳踝上的腳鏈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "戴在脚踝上的脚链"}
 {"id": "ek-001222", "language": "zh", "value": "無袖無領、帶寬肩帶、穿在襯衫外的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "无袖无领、带宽肩带、穿在衬衫外的连衣裙"}
-{"id": "ek-001223", "language": "zh", "value": "長度及耳或及下頜，甚至更短的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长度及耳或及下颌，甚至更短的头发"}
+{"id": "ek-001223", "language": "zh", "value": "長度及耳或及下頜，甚至更短的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "长度及耳或及下颌，甚至更短的头发"}
 {"id": "ek-001224", "language": "zh", "value": "頭髮因重力在平面上散開", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发因重力在平面上散开"}
 {"id": "ek-001225", "language": "zh", "value": "掛在尾巴上的各種裝飾物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "挂在尾巴上的各种装饰物"}
 {"id": "ek-001226", "language": "zh", "value": "細長無四肢的肉食性爬行動物，頭部明顯可辨", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "细长无四肢的肉食性爬行动物，头部明显可辨"}
@@ -1228,7 +1228,7 @@
 {"id": "ek-001244", "language": "zh", "value": "四輪陸上客運汽車", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "四轮陆上客运汽车"}
 {"id": "ek-001245", "language": "zh", "value": "雙臂向身體兩側平直張開", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双臂向身体两侧平直张开"}
 {"id": "ek-001246", "language": "zh", "value": "用於施展或引導魔法的短細手持杖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于施展或引导魔法的短细手持杖"}
-{"id": "ek-001247", "language": "zh", "value": "頭髮垂在雙眼前，眼睛可被遮擋或透過髮絲看見", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发垂在双眼前，眼睛可被遮挡或透过发丝看见"}
+{"id": "ek-001247", "language": "zh", "value": "頭髮垂在雙眼前，眼睛可被遮擋或透過髮絲看見", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发垂在双眼前，眼睛可被遮挡或透过发丝看见"}
 {"id": "ek-001248", "language": "zh", "value": "吃相不雅沾在臉上的食物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "吃相不雅沾在脸上的食物"}
 {"id": "ek-001249", "language": "zh", "value": "整個瞳孔呈星形的眼睛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "整个瞳孔呈星形的眼睛"}
 {"id": "ek-001250", "language": "zh", "value": "巫女或傳統巫女裝；非傳統巫女裝另見 nontraditional_miko", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "巫女或传统巫女装；非传统巫女装另见 nontraditional_miko"}
@@ -1426,7 +1426,7 @@
 {"id": "ek-001444", "language": "zh", "value": "長及大腿的漁網襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长及大腿的渔网袜"}
 {"id": "ek-001445", "language": "zh", "value": "戴在角色角上的飾物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "戴在角色角上的饰物"}
 {"id": "ek-001446", "language": "zh", "value": "附在額頭或面具額頭處的寶石", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "附在额头或面具额头处的宝石"}
-{"id": "ek-001447", "language": "zh", "value": "側面或後腦剃短、頭頂留長的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "侧面或后脑剃短、头顶留长的发型"}
+{"id": "ek-001447", "language": "zh", "value": "側面或後腦剃短、頭頂留長的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "侧面或后脑剃短、头顶留长的发型"}
 {"id": "ek-001448", "language": "zh", "value": "單手張開、揮手或伸向觀看者的手勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单手张开、挥手或伸向观看者的手势"}
 {"id": "ek-001449", "language": "zh", "value": "以陶瓷、石材、玻璃或陶土磚等鋪成的地面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以陶瓷、石材、玻璃或陶土砖等铺成的地面"}
 {"id": "ek-001450", "language": "zh", "value": "被撕破的過膝襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "被撕破的过膝袜"}
@@ -1462,7 +1462,7 @@
 {"id": "ek-001481", "language": "zh", "value": "佩戴在身上用於收納槍械的槍套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "佩戴在身上用于收纳枪械的枪套"}
 {"id": "ek-001482", "language": "zh", "value": "以十二種動物對應年份的生肖體系", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以十二种动物对应年份的生肖体系"}
 {"id": "ek-001483", "language": "zh", "value": "位於臉頰上的傷疤", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "位于脸颊上的伤疤"}
-{"id": "ek-001484", "language": "zh", "value": "頭上完全沒有頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头上完全没有头发"}
+{"id": "ek-001484", "language": "zh", "value": "頭上完全沒有頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头上完全没有头发"}
 {"id": "ek-001485", "language": "zh", "value": "黃色的兩件式比基尼泳裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "黄色的两件式比基尼泳装"}
 {"id": "ek-001486", "language": "zh", "value": "纏在手臂上的布帶或皮帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "缠在手臂上的布带或皮带"}
 {"id": "ek-001487", "language": "zh", "value": "位於頭頂或頭後的黃色光環", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "位于头顶或头后的黄色光环"}
@@ -1498,7 +1498,7 @@
 {"id": "ek-001517", "language": "zh", "value": "室內穿的軟底包趾平底鞋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "室内穿的软底包趾平底鞋"}
 {"id": "ek-001518", "language": "zh", "value": "有線條但不過分壯碩的男性體型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有线条但不过分壮硕的男性体型"}
 {"id": "ek-001519", "language": "zh", "value": "展示設計細節的參考圖，常含多視角及說明", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "展示设计细节的参考图，常含多视角及说明"}
-{"id": "ek-001520", "language": "zh", "value": "頭髮被水打溼的角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发被水打湿的角色"}
+{"id": "ek-001520", "language": "zh", "value": "頭髮被水打溼的角色", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发被水打湿的角色"}
 {"id": "ek-001521", "language": "zh", "value": "陰險惡意的微笑，露齒時也含邪惡咧嘴笑", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "阴险恶意的微笑，露齿时也含邪恶咧嘴笑"}
 {"id": "ek-001522", "language": "zh", "value": "緞帶末端帶荷葉邊的蝴蝶結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "缎带末端带荷叶边的蝴蝶结"}
 {"id": "ek-001523", "language": "zh", "value": "至少一條腿纏著繃帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "至少一条腿缠着绷带"}
@@ -1632,7 +1632,7 @@
 {"id": "ek-001653", "language": "zh", "value": "在短褲裡面穿連褲襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在短裤里面穿连裤袜"}
 {"id": "ek-001654", "language": "zh", "value": "黃色裙子，包括迷你裙等多種長度", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "黄色裙子，包括迷你裙等多种长度"}
 {"id": "ek-001655", "language": "zh", "value": "南瓜，常與萬聖節相關", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "南瓜，常与万圣节相关"}
-{"id": "ek-001656", "language": "zh", "value": "用髮油向後固定的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用发油向后固定的发型"}
+{"id": "ek-001656", "language": "zh", "value": "用髮油向後固定的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用发油向后固定的发型"}
 {"id": "ek-001657", "language": "zh", "value": "身體、布偶或衣物上的可見縫線", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "身体、布偶或衣物上的可见缝线"}
 {"id": "ek-001658", "language": "zh", "value": "掛著十字架吊墜的項鍊", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "挂着十字架吊坠的项链"}
 {"id": "ek-001659", "language": "zh", "value": "顏色為灰色的短褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的短裤"}
@@ -1813,7 +1813,7 @@
 {"id": "ek-001839", "language": "zh", "value": "體育課制服中的短袖上衣，常為白底彩色滾邊", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "体育课制服中的短袖上衣，常为白底彩色滚边"}
 {"id": "ek-001840", "language": "zh", "value": "手持筷子；攥在掌心的不正確握法另見 nigiribashi", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手持筷子；攥在掌心的不正确握法另见 nigiribashi"}
 {"id": "ek-001841", "language": "zh", "value": "厚實針織的藍色毛衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "厚实针织的蓝色毛衣"}
-{"id": "ek-001842", "language": "zh", "value": "用辮子盤成的髮髻", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用辫子盘成的发髻"}
+{"id": "ek-001842", "language": "zh", "value": "用辮子盤成的髮髻", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用辫子盘成的发髻"}
 {"id": "ek-001843", "language": "zh", "value": "繫在襯衫領前的黃色領結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在衬衫领前的黄色领结"}
 {"id": "ek-001845", "language": "zh", "value": "便於攜帶的掌上遊戲機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "便于携带的掌上游戏机"}
 {"id": "ek-001846", "language": "zh", "value": "獸耳從帽子等頭飾中穿出", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "兽耳从帽子等头饰中穿出"}
@@ -1893,12 +1893,12 @@
 {"id": "ek-001924", "language": "zh", "value": "西式超級英雄或超級反派的服裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "西式超级英雄或超级反派的服装"}
 {"id": "ek-001925", "language": "zh", "value": "基督教十字架形狀的髮飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "基督教十字架形状的发饰"}
 {"id": "ek-001926", "language": "zh", "value": "角色佩戴多枚戒指", "source": "amenorira", "origin": "source", "confirmed_by": null}
-{"id": "ek-001927", "language": "zh", "value": "編成辮子的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "编成辫子的刘海"}
+{"id": "ek-001927", "language": "zh", "value": "編成辮子的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "编成辫子的刘海"}
 {"id": "ek-001928", "language": "zh", "value": "武器佩掛在角色背上", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "武器佩挂在角色背上"}
 {"id": "ek-001929", "language": "zh", "value": "領口呈V形的上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "领口呈V形的上衣"}
 {"id": "ek-001930", "language": "zh", "value": "立方體形狀的髮飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "立方体形状的发饰"}
 {"id": "ek-001931", "language": "zh", "value": "帶活塞、用於注射或抽取液體的注射器，可無針頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带活塞、用于注射或抽取液体的注射器，可无针头"}
-{"id": "ek-001932", "language": "zh", "value": "異常濃密蓬鬆的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "异常浓密蓬松的发型"}
+{"id": "ek-001932", "language": "zh", "value": "異常濃密蓬鬆的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "异常浓密蓬松的发型"}
 {"id": "ek-001933", "language": "zh", "value": "熊那樣小而圓的耳朵", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "熊那样小而圆的耳朵"}
 {"id": "ek-001934", "language": "zh", "value": "多個角色的頭互相靠在一起", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "多个角色的头互相靠在一起"}
 {"id": "ek-001935", "language": "zh", "value": "保護手臂的護具", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "保护手臂的护具"}
@@ -1931,7 +1931,7 @@
 {"id": "ek-001962", "language": "zh", "value": "從太空或鄰近星球表面看到的行星", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从太空或邻近星球表面看到的行星"}
 {"id": "ek-001963", "language": "zh", "value": "外形像腰帶的項圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "外形像腰带的项圈"}
 {"id": "ek-001964", "language": "zh", "value": "日本傳統的兜襠布", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本传统的兜裆布"}
-{"id": "ek-001965", "language": "zh", "value": "上半部分頭髮編成辮子固定、其餘披散的半紮髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上半部分头发编成辫子固定、其余披散的半扎发型"}
+{"id": "ek-001965", "language": "zh", "value": "上半部分頭髮編成辮子固定、其餘披散的半紮髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "上半部分头发编成辫子固定、其余披散的半扎发型"}
 {"id": "ek-001966", "language": "zh", "value": "紫色為主色調的畫面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "紫色为主色调的画面"}
 {"id": "ek-001967", "language": "zh", "value": "身上或物體上沾有汙垢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "身上或物体上沾有污垢"}
 {"id": "ek-001968", "language": "zh", "value": "跨越障礙的人工橋梁", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "跨越障碍的人工桥梁"}
@@ -1950,7 +1950,7 @@
 {"id": "ek-001981", "language": "zh", "value": "星形的帽子裝飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "星形的帽子装饰"}
 {"id": "ek-001982", "language": "zh", "value": "陽光折射形成的七彩弧狀光帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "阳光折射形成的七彩弧状光带"}
 {"id": "ek-001983", "language": "zh", "value": "顏色為灰色的過膝襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的过膝袜"}
-{"id": "ek-001984", "language": "zh", "value": "在耳部以下低位束起的雙辮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在耳部以下低位束起的双辫"}
+{"id": "ek-001984", "language": "zh", "value": "在耳部以下低位束起的雙辮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在耳部以下低位束起的双辫"}
 {"id": "ek-001985", "language": "zh", "value": "沒有袖子的夾克外套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "没有袖子的夹克外套"}
 {"id": "ek-001986", "language": "zh", "value": "源自希臘羅馬的寬鬆長上衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "源自希腊罗马的宽松长上衣"}
 {"id": "ek-001987", "language": "zh", "value": "無力垂下、無法豎起的動物長耳", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "无力垂下、无法竖起的动物长耳"}
@@ -2032,7 +2032,7 @@
 {"id": "ek-002064", "language": "zh", "value": "用像素化線條而非平滑線繪製的畫", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用像素化线条而非平滑线绘制的画"}
 {"id": "ek-002065", "language": "zh", "value": "單腿站立、另一腿抬起形成縱向一字馬", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "单腿站立、另一腿抬起形成纵向一字马"}
 {"id": "ek-002066", "language": "zh", "value": "襯衫領下打結繫住的白色領帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衬衫领下打结系住的白色领带"}
-{"id": "ek-002067", "language": "zh", "value": "彎成心形的呆毛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "弯成心形的呆毛"}
+{"id": "ek-002067", "language": "zh", "value": "彎成心形的呆毛", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "弯成心形的呆毛"}
 {"id": "ek-002068", "language": "zh", "value": "把食物給動物或他人", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把食物给动物或他人"}
 {"id": "ek-002069", "language": "zh", "value": "紫色領帶，繫在襯衫領口下方", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "紫色领带，系在衬衫领口下方"}
 {"id": "ek-002070", "language": "zh", "value": "襪口翻摺的復古短襪", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "袜口翻折的复古短袜"}
@@ -2067,7 +2067,7 @@
 {"id": "ek-002099", "language": "zh", "value": "藍色的分離或異色袖子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "蓝色的分离或异色袖子"}
 {"id": "ek-002101", "language": "zh", "value": "用於遠距離精準射擊、通常配瞄準鏡的步槍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于远距离精准射击、通常配瞄准镜的步枪"}
 {"id": "ek-002102", "language": "zh", "value": "多本書上下疊成一摞", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "多本书上下叠成一摞"}
-{"id": "ek-002103", "language": "zh", "value": "把頭髮在頭頂束成一撮的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头发在头顶束成一撮的发型"}
+{"id": "ek-002103", "language": "zh", "value": "把頭髮在頭頂束成一撮的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "把头发在头顶束成一撮的发型"}
 {"id": "ek-002104", "language": "zh", "value": "緊貼脖頸的粉色頸飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "紧贴脖颈的粉色颈饰"}
 {"id": "ek-002105", "language": "zh", "value": "注視畫面中可見的某個物體", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "注视画面中可见的某个物体"}
 {"id": "ek-002106", "language": "zh", "value": "下襬低過膝蓋的外套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "下摆低过膝盖的外套"}
@@ -2116,7 +2116,7 @@
 {"id": "ek-002151", "language": "zh", "value": "手裡握著鋼筆或圓珠筆", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手里握着钢笔或圆珠笔"}
 {"id": "ek-002152", "language": "zh", "value": "用兩根手指夾住某物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用两根手指夹住某物"}
 {"id": "ek-002153", "language": "zh", "value": "腹部明顯隆起的懷孕狀態", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "腹部明显隆起的怀孕状态"}
-{"id": "ek-002154", "language": "zh", "value": "額前向上拱起再垂落、向兩側分開的簾狀劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "额前向上拱起再垂落、向两侧分开的帘状刘海"}
+{"id": "ek-002154", "language": "zh", "value": "額前向上拱起再垂落、向兩側分開的簾狀劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "额前向上拱起再垂落、向两侧分开的帘状刘海"}
 {"id": "ek-002155", "language": "zh", "value": "替代缺失肢體的人造裝置，如假手假腿", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "替代缺失肢体的人造装置，如假手假腿"}
 {"id": "ek-002156", "language": "zh", "value": "帶柔軟尖角、角端常有飾物的小丑帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带柔软尖角、角端常有饰物的小丑帽"}
 {"id": "ek-002157", "language": "zh", "value": "衣物或物件上印有愛心圖案", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衣物或物件上印有爱心图案"}
@@ -2431,7 +2431,7 @@
 {"id": "ek-002470", "language": "zh", "value": "只在一隻手上戴的過肘長手套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只在一只手上戴的过肘长手套"}
 {"id": "ek-002472", "language": "zh", "value": "角色身上有多顆痣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色身上有多颗痣"}
 {"id": "ek-002473", "language": "zh", "value": "毛巾搭在脖子上，也可能垂過肩膀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "毛巾搭在脖子上，也可能垂过肩膀"}
-{"id": "ek-002474", "language": "zh", "value": "一側長一側短、斜線下垂的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一侧长一侧短、斜线下垂的刘海"}
+{"id": "ek-002474", "language": "zh", "value": "一側長一側短、斜線下垂的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "一侧长一侧短、斜线下垂的刘海"}
 {"id": "ek-002475", "language": "zh", "value": "接收無線電信號的金屬天線", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "接收无线电信号的金属天线"}
 {"id": "ek-002476", "language": "zh", "value": "同一部位有多對翅膀；普通翅膀之外另有頭翼或腰翼不因此算多對", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "同一部位有多对翅膀；普通翅膀之外另有头翼或腰翼不因此算多对"}
 {"id": "ek-002477", "language": "zh", "value": "顏色為灰色的帽子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的帽子"}
@@ -2523,7 +2523,7 @@
 {"id": "ek-002565", "language": "zh", "value": "沒有接袖的和服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "没有接袖的和服"}
 {"id": "ek-002566", "language": "zh", "value": "長有螯和扁平甲殼的甲殼動物螃蟹", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长有螯和扁平甲壳的甲壳动物螃蟹"}
 {"id": "ek-002567", "language": "zh", "value": "雙臂環到他人頸後，常見於擁抱", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双臂环到他人颈后，常见于拥抱"}
-{"id": "ek-002568", "language": "zh", "value": "捲成筒狀的垂墜捲髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "卷成筒状的垂坠卷发"}
+{"id": "ek-002568", "language": "zh", "value": "捲成筒狀的垂墜捲髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "卷成筒状的垂坠卷发"}
 {"id": "ek-002569", "language": "zh", "value": "夾克被拉下、滑落到手臂或肘部", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "夹克被拉下、滑落到手臂或肘部"}
 {"id": "ek-002570", "language": "zh", "value": "人體背部正中的縱向凹線", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "人体背部正中的纵向凹线"}
 {"id": "ek-002571", "language": "zh", "value": "大衣背後未縫合、延伸過腰的下襬", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "大衣背后未缝合、延伸过腰的下摆"}
@@ -2751,7 +2751,7 @@
 {"id": "ek-002796", "language": "zh", "value": "豹紋或豹子身體、臉部圖案；常為黃底黑色或棕色斑點，也可使用其他顏色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "豹纹或豹子身体、脸部图案；常为黄底黑色或棕色斑点，也可使用其他颜色"}
 {"id": "ek-002797", "language": "zh", "value": "用掛繩掛在脖子上的哨子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用挂绳挂在脖子上的哨子"}
 {"id": "ek-002798", "language": "zh", "value": "尾巴從衣物（如臀部開口）中伸出", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "尾巴从衣物（如臀部开口）中伸出"}
-{"id": "ek-002799", "language": "zh", "value": "從髮型中散落的單根髮絲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从发型中散落的单根发丝"}
+{"id": "ek-002799", "language": "zh", "value": "從髮型中散落的單根髮絲", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从发型中散落的单根发丝"}
 {"id": "ek-002800", "language": "zh", "value": "宇航員在太空穿著的全身防護服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "宇航员在太空穿着的全身防护服"}
 {"id": "ek-002801", "language": "zh", "value": "刀劍等已出鞘，且劍鞘仍出現在畫面中", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "刀剑等已出鞘，且剑鞘仍出现在画面中"}
 {"id": "ek-002803", "language": "zh", "value": "一隻手放在他人胸口", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一只手放在他人胸口"}
@@ -2867,7 +2867,7 @@
 {"id": "ek-002915", "language": "zh", "value": "雙手舉到頭頂模仿兔耳的手勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双手举到头顶模仿兔耳的手势"}
 {"id": "ek-002916", "language": "zh", "value": "對話或思想氣泡中的 !? 符號", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "对话或思想气泡中的 !? 符号"}
 {"id": "ek-002917", "language": "zh", "value": "以醋飯搭配魚類等食材的日本料理", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以醋饭搭配鱼类等食材的日本料理"}
-{"id": "ek-002918", "language": "zh", "value": "頭髮在腦後高高綰起的女性髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发在脑后高高绾起的女性发型"}
+{"id": "ek-002918", "language": "zh", "value": "頭髮在腦後高高綰起的女性髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发在脑后高高绾起的女性发型"}
 {"id": "ek-002919", "language": "zh", "value": "帶有字幕文字的截圖、偽截圖、插畫或視頻", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带有字幕文字的截图、伪截图、插画或视频"}
 {"id": "ek-002920", "language": "zh", "value": "披在身上的白色披風", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "披在身上的白色披风"}
 {"id": "ek-002921", "language": "zh", "value": "掛在聖誕樹上的裝飾球等飾品", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "挂在圣诞树上的装饰球等饰品"}
@@ -2888,7 +2888,7 @@
 {"id": "ek-002936", "language": "zh", "value": "未婚女性穿的長袖振袖和服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "未婚女性穿的长袖振袖和服"}
 {"id": "ek-002937", "language": "zh", "value": "美國高中或大學常見的校隊夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "美国高中或大学常见的校队夹克"}
 {"id": "ek-002938", "language": "zh", "value": "圖中寫有萬聖節快樂的祝福語", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "图中写有万圣节快乐的祝福语"}
-{"id": "ek-002939", "language": "zh", "value": "後短前長、越往前越長的鮑勃髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "后短前长、越往前越长的鲍勃发型"}
+{"id": "ek-002939", "language": "zh", "value": "後短前長、越往前越長的鮑勃髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "后短前长、越往前越长的鲍勃发型"}
 {"id": "ek-002940", "language": "zh", "value": "連接電視使用的家用遊戲主機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "连接电视使用的家用游戏主机"}
 {"id": "ek-002942", "language": "zh", "value": "棒狀化學發光棒", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "棒状化学发光棒"}
 {"id": "ek-002943", "language": "zh", "value": "一人雙腿盤在背上、手臂環住頸肩地被揹著的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一人双腿盘在背上、手臂环住颈肩地被背着的姿势"}
@@ -2928,10 +2928,10 @@
 {"id": "ek-002977", "language": "zh", "value": "店員穿的公司制服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "店员穿的公司制服"}
 {"id": "ek-002978", "language": "zh", "value": "體操或舞蹈穿的綠色緊身連衣褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "体操或舞蹈穿的绿色紧身连衣裤"}
 {"id": "ek-002979", "language": "zh", "value": "漂浮在水或其他液體表面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "漂浮在水或其他液体表面"}
-{"id": "ek-002980", "language": "zh", "value": "有明顯分縫、頭髮向兩側梳理的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有明显分缝、头发向两侧梳理的发型"}
+{"id": "ek-002980", "language": "zh", "value": "有明顯分縫、頭髮向兩側梳理的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "有明显分缝、头发向两侧梳理的发型"}
 {"id": "ek-002981", "language": "zh", "value": "嚴重燒傷癒合後留下的不規則疤痕", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "严重烧伤愈合后留下的不规则疤痕"}
 {"id": "ek-002982", "language": "zh", "value": "黑色的大腸髮圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "黑色的大肠发圈"}
-{"id": "ek-002983", "language": "zh", "value": "捲成鑽頭狀的鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "卷成钻头状的鬓发"}
+{"id": "ek-002983", "language": "zh", "value": "捲成鑽頭狀的鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "卷成钻头状的鬓发"}
 {"id": "ek-002984", "language": "zh", "value": "鞋底裝有輪子或冰刀的滑行鞋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "鞋底装有轮子或冰刀的滑行鞋"}
 {"id": "ek-002985", "language": "zh", "value": "畫面中同時出現多種語言的文字", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "画面中同时出现多种语言的文字"}
 {"id": "ek-002986", "language": "zh", "value": "以售賣酒類為主的酒吧場所", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以售卖酒类为主的酒吧场所"}
@@ -2983,7 +2983,7 @@
 {"id": "ek-003033", "language": "zh", "value": "印有蜘蛛網圖案的衣物或物品", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "印有蜘蛛网图案的衣物或物品"}
 {"id": "ek-003034", "language": "zh", "value": "眉頭緊皺、嘴角下撇的不悅表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "眉头紧皱、嘴角下撇的不悦表情"}
 {"id": "ek-003035", "language": "zh", "value": "斜挎或纏於腰間的黑色飾帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "斜挎或缠于腰间的黑色饰带"}
-{"id": "ek-003036", "language": "zh", "value": "前額頭髮向上梳成高捲的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "前额头发向上梳成高卷的发型"}
+{"id": "ek-003036", "language": "zh", "value": "前額頭髮向上梳成高捲的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "前额头发向上梳成高卷的发型"}
 {"id": "ek-003037", "language": "zh", "value": "當作大腿環使用的皮帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "当作大腿环使用的皮带"}
 {"id": "ek-003038", "language": "zh", "value": "平底、用於煎炒食物的鍋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "平底、用于煎炒食物的锅"}
 {"id": "ek-003039", "language": "zh", "value": "漂浮在水面的圓形睡蓮葉片", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "漂浮在水面的圆形睡莲叶片"}
@@ -2995,7 +2995,7 @@
 {"id": "ek-003045", "language": "zh", "value": "恰好由兩種顏色構成的蝴蝶結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "恰好由两种颜色构成的蝴蝶结"}
 {"id": "ek-003046", "language": "zh", "value": "角色位於長椅上，無論坐站躺", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色位于长椅上，无论坐站躺"}
 {"id": "ek-003047", "language": "zh", "value": "顏色為灰色的體毛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为灰色的体毛"}
-{"id": "ek-003048", "language": "zh", "value": "劉海被手或飾物固定，露出部分額頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "刘海被手或饰物固定，露出部分额头"}
+{"id": "ek-003048", "language": "zh", "value": "劉海被手或飾物固定，露出部分額頭", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "刘海被手或饰物固定，露出部分额头"}
 {"id": "ek-003049", "language": "zh", "value": "日本鎧甲中連接肩部的大塊矩形護肩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本铠甲中连接肩部的大块矩形护肩"}
 {"id": "ek-003050", "language": "zh", "value": "穿浴衣或和服配女僕圍裙的日式女僕", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "穿浴衣或和服配女仆围裙的日式女仆"}
 {"id": "ek-003051", "language": "zh", "value": "東亞傳說中繫在左手小指上、連接命中註定之人的紅線", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "东亚传说中系在左手小指上、连接命中注定之人的红线"}
@@ -3225,7 +3225,7 @@
 {"id": "ek-003277", "language": "zh", "value": "用於裝物品的粉色包", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于装物品的粉色包"}
 {"id": "ek-003278", "language": "zh", "value": "顏色為紅色的雨傘", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "颜色为红色的雨伞"}
 {"id": "ek-003279", "language": "zh", "value": "與膚色同色、畫在嘴部輪廓上的尖牙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "与肤色同色、画在嘴部轮廓上的尖牙"}
-{"id": "ek-003280", "language": "zh", "value": "兩側剃光、中間留長條並常豎起的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两侧剃光、中间留长条并常竖起的发型"}
+{"id": "ek-003280", "language": "zh", "value": "兩側剃光、中間留長條並常豎起的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "两侧剃光、中间留长条并常竖起的发型"}
 {"id": "ek-003281", "language": "zh", "value": "寫有祝福語、常插蠟燭的生日蛋糕", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "写有祝福语、常插蜡烛的生日蛋糕"}
 {"id": "ek-003282", "language": "zh", "value": "手裡拿著告示牌", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手里拿着告示牌"}
 {"id": "ek-003283", "language": "zh", "value": "嘴唇被畫成藍色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "嘴唇被画成蓝色"}
@@ -3431,7 +3431,7 @@
 {"id": "ek-003487", "language": "zh", "value": "淋糖漿和煉乳後食用的日式刨冰", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "淋糖浆和炼乳后食用的日式刨冰"}
 {"id": "ek-003488", "language": "zh", "value": "《艦隊Collection》島風的角色扮演", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《舰队Collection》岛风的角色扮演"}
 {"id": "ek-003489", "language": "zh", "value": "印有特定角色的衣物或物品", "source": "amenorira", "origin": "source", "confirmed_by": null}
-{"id": "ek-003490", "language": "zh", "value": "覆蓋下巴臉頰和鬢角、無缺口的絡腮鬍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "覆盖下巴脸颊和鬓角、无缺口的络腮胡"}
+{"id": "ek-003490", "language": "zh", "value": "覆蓋下巴臉頰和鬢角、無缺口的絡腮鬍", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "覆盖下巴脸颊和鬓角、无缺口的络腮胡"}
 {"id": "ek-003491", "language": "zh", "value": "擬人角色佩戴的龜殼或遺棄的龜殼，不與真實烏龜同用", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "拟人角色佩戴的龟壳或遗弃的龟壳，不与真实乌龟同用"}
 {"id": "ek-003492", "language": "zh", "value": "橫過胸前的綁帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "横过胸前的绑带"}
 {"id": "ek-003493", "language": "zh", "value": "中國原產的黑白大熊貓", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "中国原产的黑白大熊猫"}
@@ -3458,7 +3458,7 @@
 {"id": "ek-003515", "language": "zh", "value": "明顯被撕破的短褲，含做舊設計", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "明显被撕破的短裤，含做旧设计"}
 {"id": "ek-003516", "language": "zh", "value": "餐後食用的甜點", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "餐后食用的甜点"}
 {"id": "ek-003517", "language": "zh", "value": "在鼻部打孔的穿孔，含鼻中隔與鼻翼", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在鼻部打孔的穿孔，含鼻中隔与鼻翼"}
-{"id": "ek-003518", "language": "zh", "value": "頭髮扭成粗繩索狀的髒辮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发扭成粗绳索状的脏辫"}
+{"id": "ek-003518", "language": "zh", "value": "頭髮扭成粗繩索狀的髒辮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发扭成粗绳索状的脏辫"}
 {"id": "ek-003519", "language": "zh", "value": "裝有機械尾巴的角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "装有机械尾巴的角色"}
 {"id": "ek-003520", "language": "zh", "value": "脖子上纏著繃帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脖子上缠着绷带"}
 {"id": "ek-003521", "language": "zh", "value": "前襟短至腰部、後襬長及膝以下的禮服外套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "前襟短至腰部、后摆长及膝以下的礼服外套"}
@@ -3490,7 +3490,7 @@
 {"id": "ek-003547", "language": "zh", "value": "RPG中常見的軟泥狀黏液怪物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "RPG中常见的软泥状黏液怪物"}
 {"id": "ek-003548", "language": "zh", "value": "近乎垂直的巖壁懸崖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "近乎垂直的岩壁悬崖"}
 {"id": "ek-003549", "language": "zh", "value": "扁圓形、帶裝飾性螺旋花紋的棒棒糖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扁圆形、带装饰性螺旋花纹的棒棒糖"}
-{"id": "ek-003550", "language": "zh", "value": "圍巾等頸部衣物上方蓬起、形似烏賊鰭的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "围巾等颈部衣物上方蓬起、形似乌贼鳍的发型"}
+{"id": "ek-003550", "language": "zh", "value": "圍巾等頸部衣物上方蓬起、形似烏賊鰭的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "围巾等颈部衣物上方蓬起、形似乌贼鳍的发型"}
 {"id": "ek-003551", "language": "zh", "value": "用乳膠製成的連體緊身衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用乳胶制成的连体紧身衣"}
 {"id": "ek-003552", "language": "zh", "value": "古羅馬的羅馬數字", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "古罗马的罗马数字"}
 {"id": "ek-003553", "language": "zh", "value": "富含糖分的食品，如糖果", "source": "amenorira", "origin": "source", "confirmed_by": null}
@@ -3504,14 +3504,14 @@
 {"id": "ek-003561", "language": "zh", "value": "豬這種動物，也指豬造型的玩偶物品", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "猪这种动物，也指猪造型的玩偶物品"}
 {"id": "ek-003562", "language": "zh", "value": "手指或腳趾少於五根", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手指或脚趾少于五根"}
 {"id": "ek-003563", "language": "zh", "value": "同一角色多角度並排的角色設定圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "同一角色多角度并排的角色设定图"}
-{"id": "ek-003564", "language": "zh", "value": "用電推剪推成的圓寸短髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用电推剪推成的圆寸短发"}
+{"id": "ek-003564", "language": "zh", "value": "用電推剪推成的圓寸短髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "用电推剪推成的圆寸短发"}
 {"id": "ek-003565", "language": "zh", "value": "有長觸鬚和分節身體、用腹足游動的甲殼類蝦", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有长触须和分节身体、用腹足游动的甲壳类虾"}
 {"id": "ek-003566", "language": "zh", "value": "已死亡的人類屍體", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "已死亡的人类尸体"}
 {"id": "ek-003567", "language": "zh", "value": "嵌在文字中的小型彩色表情圖標", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "嵌在文字中的小型彩色表情图标"}
 {"id": "ek-003568", "language": "zh", "value": "看起來像機械或電子裝置的角", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "看起来像机械或电子装置的角"}
 {"id": "ek-003569", "language": "zh", "value": "騎乘馬或類似馬匹的生物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "骑乘马或类似马匹的生物"}
 {"id": "ek-003570", "language": "zh", "value": "收納保護樂器的樂器盒", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "收纳保护乐器的乐器盒"}
-{"id": "ek-003571", "language": "zh", "value": "中間呈圓弧形彎曲的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "中间呈圆弧形弯曲的刘海"}
+{"id": "ek-003571", "language": "zh", "value": "中間呈圓弧形彎曲的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "中间呈圆弧形弯曲的刘海"}
 {"id": "ek-003572", "language": "zh", "value": "兩人合作比出一個心形", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两人合作比出一个心形"}
 {"id": "ek-003573", "language": "zh", "value": "帶帽簷的高筒圓筒軍帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带帽檐的高筒圆筒军帽"}
 {"id": "ek-003574", "language": "zh", "value": "表面微笑而內心並非如此", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "表面微笑而内心并非如此"}
@@ -3655,7 +3655,7 @@
 {"id": "ek-003714", "language": "zh", "value": "表示身份或所屬的徽記", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "表示身份或所属的徽记"}
 {"id": "ek-003715", "language": "zh", "value": "比一般短褲更蓬鬆的短褲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "比一般短裤更蓬松的短裤"}
 {"id": "ek-003716", "language": "zh", "value": "保護喉部的護頸甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "保护喉部的护颈甲"}
-{"id": "ek-003717", "language": "zh", "value": "圓形蓬鬆的爆炸頭髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "圆形蓬松的爆炸头发型"}
+{"id": "ek-003717", "language": "zh", "value": "圓形蓬鬆的爆炸頭髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "圆形蓬松的爆炸头发型"}
 {"id": "ek-003718", "language": "zh", "value": "通過鏡子注視自己", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "通过镜子注视自己"}
 {"id": "ek-003719", "language": "zh", "value": "日本封建時代的武士，常穿傳統日式盔甲並持日本武器", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本封建时代的武士，常穿传统日式盔甲并持日本武器"}
 {"id": "ek-003720", "language": "zh", "value": "韓服、鶴氅等韓國傳統服裝的統稱", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "韩服、鹤氅等韩国传统服装的统称"}
@@ -3818,7 +3818,7 @@
 {"id": "ek-003883", "language": "zh", "value": "可斜挎的包，學生常用以裝書本", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "可斜挎的包，学生常用以装书本"}
 {"id": "ek-003884", "language": "zh", "value": "蘇格蘭傳統平頂帽，頂部常有絨球", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "苏格兰传统平顶帽，顶部常有绒球"}
 {"id": "ek-003885", "language": "zh", "value": "手指等從外側戳角色臉頰", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手指等从外侧戳角色脸颊"}
-{"id": "ek-003886", "language": "zh", "value": "四周等長的鍋蓋頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "四周等长的锅盖头"}
+{"id": "ek-003886", "language": "zh", "value": "四周等長的鍋蓋頭", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "四周等长的锅盖头"}
 {"id": "ek-003887", "language": "zh", "value": "因喜悅而非悲傷流下的眼淚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "因喜悦而非悲伤流下的眼泪"}
 {"id": "ek-003888", "language": "zh", "value": "把頭靠在他人肩上", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头靠在他人肩上"}
 {"id": "ek-003889", "language": "zh", "value": "整體漆成白色的盔甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "整体漆成白色的盔甲"}
@@ -4016,7 +4016,7 @@
 {"id": "ek-004085", "language": "zh", "value": "牽著氣球或氣球線", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "牵着气球或气球线"}
 {"id": "ek-004086", "language": "zh", "value": "嘴裡含著吸管喝飲料", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "嘴里含着吸管喝饮料"}
 {"id": "ek-004087", "language": "zh", "value": "帶護耳的俄羅斯冬帽，常用毛皮或毛皮鑲邊", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带护耳的俄罗斯冬帽，常用毛皮或毛皮镶边"}
-{"id": "ek-004088", "language": "zh", "value": "頭髮形成的假獸耳", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发形成的假兽耳"}
+{"id": "ek-004088", "language": "zh", "value": "頭髮形成的假獸耳", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发形成的假兽耳"}
 {"id": "ek-004089", "language": "zh", "value": "以AK-47為基礎的卡拉什尼科夫步槍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以AK-47为基础的卡拉什尼科夫步枪"}
 {"id": "ek-004090", "language": "zh", "value": "長到蓋住臀部的襯衫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长到盖住臀部的衬衫"}
 {"id": "ek-004091", "language": "zh", "value": "按規則在棋盤上移動棋子的桌面遊戲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "按规则在棋盘上移动棋子的桌面游戏"}
@@ -4278,7 +4278,7 @@
 {"id": "ek-004354", "language": "zh", "value": "印有Keep out等字樣的警示膠帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "印有Keep out等字样的警示胶带"}
 {"id": "ek-004355", "language": "zh", "value": "靠機械裝置上弦發射弩箭的弩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "靠机械装置上弦发射弩箭的弩"}
 {"id": "ek-004356", "language": "zh", "value": "象徵共產主義的錘子與鐮刀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "象征共产主义的锤子与镰刀"}
-{"id": "ek-004357", "language": "zh", "value": "頂部蓬鬆、頸部開始打薄的狼尾髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "顶部蓬松、颈部开始打薄的狼尾发型"}
+{"id": "ek-004357", "language": "zh", "value": "頂部蓬鬆、頸部開始打薄的狼尾髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "顶部蓬松、颈部开始打薄的狼尾发型"}
 {"id": "ek-004358", "language": "zh", "value": "未繫合、露出身體的長袍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "未系合、露出身体的长袍"}
 {"id": "ek-004359", "language": "zh", "value": "被打開通風的窗戶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "被打开通风的窗户"}
 {"id": "ek-004360", "language": "zh", "value": "由石頭鋪成的地面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由石头铺成的地面"}
@@ -4595,7 +4595,7 @@
 {"id": "ek-004683", "language": "zh", "value": "角色身後粉色的尾巴，多為獸人或動物特徵", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "角色身后粉色的尾巴，多为兽人或动物特征"}
 {"id": "ek-004684", "language": "zh", "value": "以粉色為主的吊帶背心", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以粉色为主的吊带背心"}
 {"id": "ek-004685", "language": "zh", "value": "保護小腿脛骨的運動護具", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "保护小腿胫骨的运动护具"}
-{"id": "ek-004686", "language": "zh", "value": "一側剃短、另一側保留長髮的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一侧剃短、另一侧保留长发的发型"}
+{"id": "ek-004686", "language": "zh", "value": "一側剃短、另一側保留長髮的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "一侧剃短、另一侧保留长发的发型"}
 {"id": "ek-004687", "language": "zh", "value": "《少女與戰車》黑森峰女子學園的校服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《少女与战车》黑森峰女子学园的校服"}
 {"id": "ek-004688", "language": "zh", "value": "《突擊莉莉》百合丘女子學院的校服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《突击莉莉》百合丘女子学院的校服"}
 {"id": "ek-004689", "language": "zh", "value": "纏繞在聖誕樹等處的一串串彩燈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "缠绕在圣诞树等处的一串串彩灯"}
@@ -5223,7 +5223,7 @@
 {"id": "ek-005331", "language": "zh", "value": "在泳裝外披一件敞開的輕薄外套", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在泳装外披一件敞开的轻薄外套"}
 {"id": "ek-005332", "language": "zh", "value": "帶蕾絲邊的頸圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带蕾丝边的颈圈"}
 {"id": "ek-005333", "language": "zh", "value": "裝食品雜貨的紙袋或塑料袋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "装食品杂货的纸袋或塑料袋"}
-{"id": "ek-005334", "language": "zh", "value": "夾入或編入以增加髮量的假髮片", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "夹入或编入以增加发量的假发片"}
+{"id": "ek-005334", "language": "zh", "value": "夾入或編入以增加髮量的假髮片", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "夹入或编入以增加发量的假发片"}
 {"id": "ek-005335", "language": "zh", "value": "象徵家族或氏族的紋章", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "象征家族或氏族的纹章"}
 {"id": "ek-005336", "language": "zh", "value": "《Angel Beats!》死後世界戰線的制服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《Angel Beats!》死后世界战线的制服"}
 {"id": "ek-005337", "language": "zh", "value": "長滿甘甜穀粒的玉米", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长满甘甜谷粒的玉米"}
@@ -5427,7 +5427,7 @@
 {"id": "ek-005537", "language": "zh", "value": "位於樹下的角色，站立坐臥均可", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "位于树下的角色，站立坐卧均可"}
 {"id": "ek-005538", "language": "zh", "value": "染色的復活節彩蛋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "染色的复活节彩蛋"}
 {"id": "ek-005539", "language": "zh", "value": "手裡握著帶壺嘴的茶壺", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手里握着带壶嘴的茶壶"}
-{"id": "ek-005540", "language": "zh", "value": "長達肩部或更長的鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长达肩部或更长的鬓发"}
+{"id": "ek-005540", "language": "zh", "value": "長達肩部或更長的鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "长达肩部或更长的鬓发"}
 {"id": "ek-005541", "language": "zh", "value": "為遊戲設計、帶靠枕和側支撐的旋轉椅", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "为游戏设计、带靠枕和侧支撑的旋转椅"}
 {"id": "ek-005542", "language": "zh", "value": "用力推動重物或推開他人", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用力推动重物或推开他人"}
 {"id": "ek-005543", "language": "zh", "value": "罩在泳裝外面的輕薄外衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "罩在泳装外面的轻薄外衣"}
@@ -5790,7 +5790,7 @@
 {"id": "ek-005909", "language": "zh", "value": "紅色的鼻子，包括小丑假鼻或凍紅、酒糟鼻", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "红色的鼻子，包括小丑假鼻或冻红、酒糟鼻"}
 {"id": "ek-005910", "language": "zh", "value": "嬰兒進食時圍在胸前的圍兜", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "婴儿进食时围在胸前的围兜"}
 {"id": "ek-005911", "language": "zh", "value": "身體細長、皮膚覆鱗的爬行動物蜥蜴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "身体细长、皮肤覆鳞的爬行动物蜥蜴"}
-{"id": "ek-005912", "language": "zh", "value": "兩側鬢髮向後紮入髮髻或馬尾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两侧鬓发向后扎入发髻或马尾"}
+{"id": "ek-005912", "language": "zh", "value": "兩側鬢髮向後紮入髮髻或馬尾", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "两侧鬓发向后扎入发髻或马尾"}
 {"id": "ek-005913", "language": "zh", "value": "彎腰從自己雙腿間向後看", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "弯腰从自己双腿间向后看"}
 {"id": "ek-005915", "language": "zh", "value": "商店或餐館正面的入口處", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "商店或餐馆正面的入口处"}
 {"id": "ek-005916", "language": "zh", "value": "測量用捲尺，包括裁縫軟尺與木工、建築用金屬捲尺", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "测量用卷尺，包括裁缝软尺与木工、建筑用金属卷尺"}
@@ -6175,7 +6175,7 @@
 {"id": "ek-006308", "language": "zh", "value": "織有獨特圖案的衣物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "织有独特图案的衣物"}
 {"id": "ek-006309", "language": "zh", "value": "體圓脂厚、無外耳廓的海生哺乳動物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "体圆脂厚、无外耳廓的海生哺乳动物"}
 {"id": "ek-006310", "language": "zh", "value": "頭帶從腦後繞過的耳機", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头带从脑后绕过的耳机"}
-{"id": "ek-006311", "language": "zh", "value": "由細碎髮絲組成、間有縫隙的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由细碎发丝组成、间有缝隙的刘海"}
+{"id": "ek-006311", "language": "zh", "value": "由細碎髮絲組成、間有縫隙的劉海", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "由细碎发丝组成、间有缝隙的刘海"}
 {"id": "ek-006312", "language": "zh", "value": "以暴力或言語欺壓他人的行為", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以暴力或言语欺压他人的行为"}
 {"id": "ek-006313", "language": "zh", "value": "閉眼或眼睛被遮擋時面朝下；低頭使用 head_down", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "闭眼或眼睛被遮挡时面朝下；低头使用 head_down"}
 {"id": "ek-006314", "language": "zh", "value": "表示咆哮的日文擬聲詞，常配張爪姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "表示咆哮的日文拟声词，常配张爪姿势"}
@@ -7254,3 +7254,91 @@
 {"id": "ek-010995", "language": "zh", "value": "發育期少女穿的、支撐力較小的內衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发育期少女穿的、支撑力较小的内衣"}
 {"id": "ek-010996", "language": "zh", "value": "年長男性與年幼男孩之間的情色或戀愛配對題材", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "年长男性与年幼男孩之间的情色或恋爱配对题材"}
 {"id": "ek-010997", "language": "zh", "value": "「你們這些蘿莉控」的梗圖臺詞", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "「你们这些萝莉控」的梗图台词"}
+{"id": "ek-011519", "language": "zh", "value": "辮子纏繞馬尾、髮髻、角或獸耳根部", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "辫子缠绕马尾、发髻、角或兽耳根部"}
+{"id": "ek-011520", "language": "zh", "value": "上圓下長、形似水母的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "上圆下长、形似水母的发型"}
+{"id": "ek-011521", "language": "zh", "value": "設計上與頭部脫離、懸浮在空中的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "设计上与头部脱离、悬浮在空中的头发"}
+{"id": "ek-011522", "language": "zh", "value": "一側頭髮盤成環形髮髻，其餘頭髮可以採用其他髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一侧头发盘成环形发髻，其余头发可以采用其他发型"}
+{"id": "ek-011523", "language": "zh", "value": "呈條紋狀配色的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "呈条纹状配色的头发"}
+{"id": "ek-011524", "language": "zh", "value": "將上半部分頭髮向內摺疊束起、其餘自然披散的半紮髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "将上半部分头发向内折叠束起、其余自然披散的半扎发型"}
+{"id": "ek-011525", "language": "zh", "value": "髮絲實體部分能讓光透過的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发丝实体部分能让光透过的头发"}
+{"id": "ek-011526", "language": "zh", "value": "一側或兩側下垂呈獠牙狀的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一侧或两侧下垂呈獠牙状的刘海"}
+{"id": "ek-011527", "language": "zh", "value": "頭髮垂下遮住大部分臉", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发垂下遮住大部分脸"}
+{"id": "ek-011528", "language": "zh", "value": "中國女性的雙髮髻或髮環髮型，宋代少女及侍女常見", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "中国女性的双发髻或发环发型，宋代少女及侍女常见"}
+{"id": "ek-011529", "language": "zh", "value": "由植物（通常為葉片）構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由植物（通常为叶片）构成的头发"}
+{"id": "ek-011530", "language": "zh", "value": "現實中無法複製的圖案狀髮色", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "现实中无法复制的图案状发色"}
+{"id": "ek-011531", "language": "zh", "value": "在盤成髮髻的同時留有雙馬尾或馬尾等垂落披散頭髮的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在盘成发髻的同时留有双马尾或马尾等垂落披散头发的发型"}
+{"id": "ek-011532", "language": "zh", "value": "向上延伸出很高空間的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "向上延伸出很高空间的发型"}
+{"id": "ek-011533", "language": "zh", "value": "頭頂少發但兩側尚存頭髮的禿頂", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头顶少发但两侧尚存头发的秃顶"}
+{"id": "ek-011534", "language": "zh", "value": "鬢髮末端向內或向外捲翹", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "鬓发末端向内或向外卷翘"}
+{"id": "ek-011535", "language": "zh", "value": "髮梢平齊的鬢髮，非姬髮式的一部分", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发梢平齐的鬓发，非姬发式的一部分"}
+{"id": "ek-011536", "language": "zh", "value": "耳上方太陽穴附近呈鋸齒形的髮際線", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "耳上方太阳穴附近呈锯齿形的发际线"}
+{"id": "ek-011537", "language": "zh", "value": "身體是人類但頭髮由黏液構成", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "身体是人类但头发由黏液构成"}
+{"id": "ek-011538", "language": "zh", "value": "額頭前只垂下一束劉海，其餘頭髮梳向側後方", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "额头前只垂下一束刘海，其余头发梳向侧后方"}
+{"id": "ek-011539", "language": "zh", "value": "在頸後等較低位置束起的側馬尾", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "在颈后等较低位置束起的侧马尾"}
+{"id": "ek-011540", "language": "zh", "value": "髮辮或髮束環繞耳朵，或耳朵從紮起的鬢髮中穿出", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "发辫或发束环绕耳朵，或耳朵从扎起的鬓发中穿出"}
+{"id": "ek-011541", "language": "zh", "value": "爆炸頭質感的雙丸子頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "爆炸头质感的双丸子头"}
+{"id": "ek-011542", "language": "zh", "value": "劉海向上或向外翻翹的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "刘海向上或向外翻翘的发型"}
+{"id": "ek-011543", "language": "zh", "value": "編入辮子中的花朵", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "编入辫子中的花朵"}
+{"id": "ek-011544", "language": "zh", "value": "雙馬尾在頭頂對摺成環的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双马尾在头顶对折成环的发型"}
+{"id": "ek-011545", "language": "zh", "value": "呆毛染成與其餘頭髮不同的顏色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "呆毛染成与其余头发不同的颜色"}
+{"id": "ek-011546", "language": "zh", "value": "在額頭中央匯成V形尖角的齊劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在额头中央汇成V形尖角的齐刘海"}
+{"id": "ek-011547", "language": "zh", "value": "部分頭髮向上方飄起的表現", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "部分头发向上方飘起的表现"}
+{"id": "ek-011548", "language": "zh", "value": "只遮住嘴部的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "只遮住嘴部的头发"}
+{"id": "ek-011549", "language": "zh", "value": "像肥皂泡油膜般泛出多變彩虹色的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "像肥皂泡油膜般泛出多变彩虹色的头发"}
+{"id": "ek-011550", "language": "zh", "value": "印在頭髮上的紋身", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "印在头发上的纹身"}
+{"id": "ek-011551", "language": "zh", "value": "盤成心形的丸子頭", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "盘成心形的丸子头"}
+{"id": "ek-011552", "language": "zh", "value": "編成辮子的鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "编成辫子的胡须"}
+{"id": "ek-011553", "language": "zh", "value": "頭髮形成的假翅膀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发形成的假翅膀"}
+{"id": "ek-011554", "language": "zh", "value": "從面前兩角之間穿過的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从面前两角之间穿过的刘海"}
+{"id": "ek-011555", "language": "zh", "value": "雙馬尾或雙辮只解開一側", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双马尾或双辫只解开一侧"}
+{"id": "ek-011556", "language": "zh", "value": "三角髮髻的尖端朝向頭部的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "三角发髻的尖端朝向头部的发型"}
+{"id": "ek-011557", "language": "zh", "value": "帶明顯卷度但不及鑽頭捲的鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带明显卷度但不及钻头卷的鬓发"}
+{"id": "ek-011558", "language": "zh", "value": "把頭髮當成圍巾繞在頸肩", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头发当成围巾绕在颈肩"}
+{"id": "ek-011559", "language": "zh", "value": "形似閃電的呆毛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "形似闪电的呆毛"}
+{"id": "ek-011560", "language": "zh", "value": "長髮或鬢髮在髮尾束成環狀", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长发或鬓发在发尾束成环状"}
+{"id": "ek-011561", "language": "zh", "value": "只有一縷頭髮帶有挑染", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "只有一缕头发带有挑染"}
+{"id": "ek-011562", "language": "zh", "value": "帶圓形等斑點花紋的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带圆形等斑点花纹的头发"}
+{"id": "ek-011563", "language": "zh", "value": "Emo與Scene風格的長側分劉海蓬鬆分層髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "Emo与Scene风格的长侧分刘海蓬松分层发型"}
+{"id": "ek-011564", "language": "zh", "value": "像雲一樣蓬鬆或由雲構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "像云一样蓬松或由云构成的头发"}
+{"id": "ek-011565", "language": "zh", "value": "頭髮呈整體大片垂落如簾幕或披風般定型的誇張髮型，如《寶可夢》露莎米奈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发呈整体大片垂落如帘幕或披风般定型的夸张发型，如《宝可梦》露莎米奈"}
+{"id": "ek-011566", "language": "zh", "value": "濃密到完全遮住嘴巴的鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "浓密到完全遮住嘴巴的胡须"}
+{"id": "ek-011567", "language": "zh", "value": "僅在髮尾處出現的螺旋捲髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "仅在发尾处出现的螺旋卷发型"}
+{"id": "ek-011568", "language": "zh", "value": "用絲帶等紮起的鬍鬚", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用丝带等扎起的胡须"}
+{"id": "ek-011569", "language": "zh", "value": "呆毛下垂、彎曲或捲縮以表現疲憊失落的畫法", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "呆毛下垂、弯曲或卷缩以表现疲惫失落的画法"}
+{"id": "ek-011570", "language": "zh", "value": "由線纜構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由线缆构成的头发"}
+{"id": "ek-011571", "language": "zh", "value": "綁成花朵形狀的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "绑成花朵形状的头发"}
+{"id": "ek-011572", "language": "zh", "value": "分縫呈鋸齒狀折線走向的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "分缝呈锯齿状折线走向的发型"}
+{"id": "ek-011573", "language": "zh", "value": "由金屬等非有機結構構成、形狀像頭髮的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由金属等非有机结构构成、形状像头发的头发"}
+{"id": "ek-011574", "language": "zh", "value": "在下巴下方編成、垂於胸前的辮子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在下巴下方编成、垂于胸前的辫子"}
+{"id": "ek-011575", "language": "zh", "value": "環繞在角周圍的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "环绕在角周围的头发"}
+{"id": "ek-011576", "language": "zh", "value": "用食物構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用食物构成的头发"}
+{"id": "ek-011577", "language": "zh", "value": "化作或連接武器形態的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "化作或连接武器形态的头发"}
+{"id": "ek-011578", "language": "zh", "value": "編髮部分靠上、下方頭髮散開的編髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "编发部分靠上、下方头发散开的编发"}
+{"id": "ek-011579", "language": "zh", "value": "區別於其餘頭髮的波浪狀鬢髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "区别于其余头发的波浪状鬓发"}
+{"id": "ek-011580", "language": "zh", "value": "不留劉海露出額頭髮際的表現", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "不留刘海露出额头发际的表现"}
+{"id": "ek-011581", "language": "zh", "value": "鬍鬚顏色與頭髮不同，禿頭角色不適用", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "胡须颜色与头发不同，秃头角色不适用"}
+{"id": "ek-011582", "language": "zh", "value": "紮成或呈現星形的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扎成或呈现星形的头发"}
+{"id": "ek-011583", "language": "zh", "value": "兩側沒有延伸髮片的劉海髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两侧没有延伸发片的刘海发型"}
+{"id": "ek-011584", "language": "zh", "value": "由緞帶構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由缎带构成的头发"}
+{"id": "ek-011585", "language": "zh", "value": "大量頭髮分成兩束", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "大量头发分成两束"}
+{"id": "ek-011587", "language": "zh", "value": "髮根用自身頭髮纏繞固定的雙馬尾", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发根用自身头发缠绕固定的双马尾"}
+{"id": "ek-011588", "language": "zh", "value": "除劉海外的頭髮像孔雀開屏般向外展開的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "除刘海外的头发像孔雀开屏般向外展开的发型"}
+{"id": "ek-011589", "language": "zh", "value": "髮帶纏繞住全部或大部分頭髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发带缠绕住全部或大部分头发"}
+{"id": "ek-011591", "language": "zh", "value": "繞過後頸區域的編髮", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "绕过后颈区域的编发"}
+{"id": "ek-011592", "language": "zh", "value": "紮在頸部以下的低髮髻", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扎在颈部以下的低发髻"}
+{"id": "ek-011593", "language": "zh", "value": "梳成左右兩個螺髻的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "梳成左右两个螺髻的发型"}
+{"id": "ek-011594", "language": "zh", "value": "髮際線處的細碎胎毛", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "发际线处的细碎胎毛"}
+{"id": "ek-011596", "language": "zh", "value": "紮成星形的丸子頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "扎成星形的丸子头"}
+{"id": "ek-011597", "language": "zh", "value": "編成辮子的長八字鬍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "编成辫子的长八字胡"}
+{"id": "ek-011598", "language": "zh", "value": "把頭髮本身打成結或蝴蝶結", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把头发本身打成结或蝴蝶结"}
+{"id": "ek-011599", "language": "zh", "value": "劉海被風向上吹起、露出額頭", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "刘海被风向上吹起、露出额头"}
+{"id": "ek-011601", "language": "zh", "value": "掖到一側卻仍鬆散垂在臉上的長劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "掖到一侧却仍松散垂在脸上的长刘海"}
+{"id": "ek-011603", "language": "zh", "value": "被燒焦或燎焦的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "被烧焦或燎焦的头发"}
+{"id": "ek-011605", "language": "zh", "value": "由冰構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由冰构成的头发"}
+{"id": "ek-011607", "language": "zh", "value": "形狀像問號的呆毛", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "形状像问号的呆毛"}
+{"id": "ek-011608", "language": "zh", "value": "頭髮染出多條橫向條紋的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "头发染出多条横向条纹的发型"}
+{"id": "ek-011609", "language": "zh", "value": "由閃電或火等能量構成的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "由闪电或火等能量构成的头发"}
+{"id": "ek-011610", "language": "zh", "value": "頭髮主體擺成心形", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发主体摆成心形"}
+{"id": "ek-011611", "language": "zh", "value": "呈閃電形狀或帶閃電紋的頭髮", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "呈闪电形状或带闪电纹的头发"}
+{"id": "ek-011612", "language": "zh", "value": "末端收成尖角形狀的劉海", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "末端收成尖角形状的刘海"}
+{"id": "ek-011613", "language": "zh", "value": "形似放鬆狀態鳥冠羽的髮型", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "形似放松状态鸟冠羽的发型"}

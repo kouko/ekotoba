@@ -95,6 +95,38 @@
       "retrieved": "2026-12-25",
       "derived_from": []
     },
+    "book-onnanoko-no-kamigata": {
+      "name": "おんなのこの髪型カタログ",
+      "url": "urn:isbn:9784758012270",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "一迅社, 2011-08-05",
+      "retrieved": "2026-12-27",
+      "derived_from": []
+    },
+    "book-mangachara-no-kamigata": {
+      "name": "マンガキャラの髪型資料集",
+      "url": "urn:isbn:9784331520864",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "廣済堂出版, 2017-03-20",
+      "retrieved": "2026-12-27",
+      "derived_from": []
+    },
+    "book-paryi-kami": {
+      "name": "Paryiが全力で教える「髪」の描き方 ヘアスタイルにこだわる作画流儀",
+      "url": "urn:isbn:9784815607166",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "SBクリエイティブ, 2021-07-21",
+      "retrieved": "2026-12-27",
+      "derived_from": []
+    },
+    "book-digital-kami": {
+      "name": "デジタルツールで描く！ キャラクターを引き立てる髪の描き方",
+      "url": "urn:isbn:9784839959654",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "マイナビ出版, 2016-08",
+      "retrieved": "2026-12-27",
+      "derived_from": []
+    },
     "web-page": {
       "name": "網頁",
       "url": null,
@@ -124,19 +156,28 @@
       "derived_from": []
     }
   },
+  "books": {
+    "9784758012270": "ja",
+    "9784331520864": "ja",
+    "9784815607166": "ja",
+    "9784839959654": "ja"
+  },
   "priority": {
-    "names.zh": ["wikidata", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary", "web-page"],
-    "names.ja": ["wikidata", "boorutan", "tagdb-updater", "getty-aat", "jta-glossary", "web-page"],
+    "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
+    "names.ja": [
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "web-page",
+      "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
+    ],
     "names.en": [
-      "comfyui-stylebook", "wikidata", "tagcomplete", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
+      "comfyui-stylebook", "wikidata", "tagcomplete", "tagdb-updater", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",
       "wangjue520", "movielabs", "web-page", "ekotoba"
     ],
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia", "getty-aat"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia", "getty-aat"],
-    "anime_tag": ["tagcomplete"],
-    "tag_aliases": ["tagcomplete"],
-    "usage_count": ["tagcomplete"]
+    "anime_tag": ["tagcomplete", "tagdb-updater"],
+    "tag_aliases": ["tagcomplete", "tagdb-updater"],
+    "usage_count": ["tagcomplete", "tagdb-updater"]
   },
   "snapshots": {
     "tagcomplete": [

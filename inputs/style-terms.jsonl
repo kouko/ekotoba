@@ -11,6 +11,7 @@
 {"key": "45_degree_lighting"}
 {"key": "abstract_expressionism"}
 {"key": "action_painting"}
+{"key": "afro_puffs", "anime_tag": "afro_puffs"}
 {"key": "airy_japanese_photography"}
 {"key": "ambient_occlusion"}
 {"key": "anaglyph", "anime_tag": "anaglyph"}
@@ -1394,8 +1395,11 @@
 {"key": "author:zinaida_serebriakova"}
 {"key": "author:zurbaran"}
 {"key": "baimiao"}
+{"key": "balding", "anime_tag": "balding"}
 {"key": "bamboo_pen_drawing"}
+{"key": "bangs_blown_up", "anime_tag": "bangs_blown_up"}
 {"key": "baroque"}
+{"key": "beard_over_mouth", "anime_tag": "beard_over_mouth"}
 {"key": "ben-day_dots", "anime_tag": "ben-day_dots"}
 {"key": "bevel_and_emboss"}
 {"key": "bird-and-flower_painting"}
@@ -1406,13 +1410,20 @@
 {"key": "blue-green_landscape"}
 {"key": "blue_hour"}
 {"key": "blueprint_(medium)", "anime_tag": "blueprint_(medium)"}
+{"key": "blunt_sidelocks", "anime_tag": "blunt_sidelocks"}
 {"key": "bokashi_(printing)"}
 {"key": "boneless_painting"}
+{"key": "braided_base", "anime_tag": "braided_base"}
+{"key": "braided_beard", "anime_tag": "braided_beard"}
+{"key": "braided_mustache", "anime_tag": "braided_mustache"}
 {"key": "broken_colour"}
 {"key": "brush_inking"}
 {"key": "brush_stroke", "anime_tag": "brush_stroke"}
+{"key": "bun_with_untied_hair", "anime_tag": "bun_with_untied_hair"}
+{"key": "burnt_hair", "anime_tag": "burnt_hair"}
 {"key": "butterfly_lighting", "names": {"zh": "蝴蝶光", "ja": "バタフライライティング", "en": "butterfly lighting"}}
 {"key": "byzantine_art"}
+{"key": "cable_hair", "anime_tag": "cable_hair"}
 {"key": "calendar_poster"}
 {"key": "calligraphic_brushwork"}
 {"key": "calligraphy", "anime_tag": "calligraphy"}
@@ -1591,10 +1602,12 @@
 {"key": "clay_animation"}
 {"key": "clean_digital_cinema"}
 {"key": "clean_linework"}
+{"key": "cloud_hair", "anime_tag": "cloud_hair"}
 {"key": "color_banding", "anime_tag": "color_banding"}
 {"key": "color_grading"}
 {"key": "color_halftone", "anime_tag": "color_halftone"}
 {"key": "colored_lineart", "anime_tag": "colored_lineart"}
+{"key": "colored_sidelocks", "anime_tag": "colored_sidelocks"}
 {"key": "colour_cycling"}
 {"key": "colour_negative_film"}
 {"key": "colour_reversal_slide_film"}
@@ -1605,10 +1618,14 @@
 {"key": "contour_drawing"}
 {"key": "corporate_memphis"}
 {"key": "craquelure"}
+{"key": "crested_hair", "anime_tag": "crested_hair"}
 {"key": "crosshatching", "anime_tag": "crosshatching"}
 {"key": "cubism", "anime_tag": "cubism"}
+{"key": "curly_bangs", "anime_tag": "curly_bangs"}
+{"key": "curly_sidelocks", "anime_tag": "curly_sidelocks"}
 {"key": "cutout_animation"}
 {"key": "cyanotype"}
+{"key": "danyaji", "anime_tag": "danyaji"}
 {"key": "design:1006_navy_chair"}
 {"key": "design:a_line"}
 {"key": "design:acanthus_motif"}
@@ -2848,19 +2865,23 @@
 {"key": "direct_on_camera_flash"}
 {"key": "dot_painting"}
 {"key": "double_exposure", "anime_tag": "double_exposure"}
+{"key": "double_luo_ji", "anime_tag": "double_luo_ji"}
 {"key": "double_outline"}
 {"key": "drip_painting"}
 {"key": "drybrush"}
 {"key": "dunhuang_style", "anime_tag": "dunhuang_style"}
 {"key": "duotone"}
+{"key": "dyed_ahoge", "anime_tag": "dyed_ahoge"}
 {"key": "earth_tone"}
 {"key": "eggshell_inlay"}
 {"key": "emakimono"}
+{"key": "energy_hair", "anime_tag": "energy_hair"}
 {"key": "engraving"}
 {"key": "etching"}
 {"key": "expressionism"}
 {"key": "faded_social_media_filter"}
 {"key": "fake_scan", "anime_tag": "fake_scan"}
+{"key": "fanged_bangs", "anime_tag": "fanged_bangs"}
 {"key": "fauvism"}
 {"key": "feathering"}
 {"key": "feature_phone_photo"}
@@ -2870,13 +2891,21 @@
 {"key": "fine_linework"}
 {"key": "finger_dotting"}
 {"key": "flat_design"}
+{"key": "flipped_bangs", "anime_tag": "flipped_bangs"}
+{"key": "flipped_sidelocks", "anime_tag": "flipped_sidelocks"}
 {"key": "flocking"}
+{"key": "flower-shaped_hair", "anime_tag": "flower-shaped_hair"}
+{"key": "flower_in_braid", "anime_tag": "flower_in_braid"}
 {"key": "fluorescent_ink"}
 {"key": "flying_white"}
+{"key": "folded_twintails", "anime_tag": "folded_twintails"}
+{"key": "food-themed_hair", "anime_tag": "food-themed_hair"}
 {"key": "foreground_middle_ground_and_background_layering"}
+{"key": "forked_hair", "anime_tag": "forked_hair"}
 {"key": "four_colour_printing"}
 {"key": "frame_within_a_frame"}
 {"key": "fresco"}
+{"key": "front_braid", "anime_tag": "front_braid"}
 {"key": "front_lighting"}
 {"key": "frutiger_aero", "anime_tag": "frutiger_aero"}
 {"key": "futurism"}
@@ -2898,7 +2927,445 @@
 {"key": "gothic_art"}
 {"key": "gradient_fill"}
 {"key": "grisaille"}
+{"key": "hair:2way_bangu"}
+{"key": "hair:a_line_silhouette"}
+{"key": "hair:age_mizura"}
+{"key": "hair:aipa"}
+{"key": "hair:air_cushion_perm"}
+{"key": "hair:airy_hair"}
+{"key": "hair:amasogi"}
+{"key": "hair:amasunzu"}
+{"key": "hair:anchor_beard"}
+{"key": "hair:as_perm"}
+{"key": "hair:asymmetrical_bob"}
+{"key": "hair:atsubin"}
+{"key": "hair:axtlacuilli"}
+{"key": "hair:azhi_tou"}
+{"key": "hair:babylights"}
+{"key": "hair:balayage"}
+{"key": "hair:balbo_beard"}
+{"key": "hair:ballerina_bun"}
+{"key": "hair:bangs"}
+{"key": "hair:bantu_knots"}
+{"key": "hair:bao_ji"}
+{"key": "hair:bardot_bangs"}
+{"key": "hair:beach_waves"}
+{"key": "hair:beardstache"}
+{"key": "hair:beehive"}
+{"key": "hair:binsogi"}
+{"key": "hair:birkin_bangs"}
+{"key": "hair:bixie"}
+{"key": "hair:blowout"}
+{"key": "hair:bocchan_gari"}
+{"key": "hair:body_perm"}
+{"key": "hair:boho_braids"}
+{"key": "hair:bottleneck_bangs"}
+{"key": "hair:bouffant"}
+{"key": "hair:box_bob"}
+{"key": "hair:box_braids"}
+{"key": "hair:braid-out"}
+{"key": "hair:braided_bob"}
+{"key": "hair:brazil_curl"}
+{"key": "hair:broccoli_haircut"}
+{"key": "hair:broken_fringe"}
+{"key": "hair:brush_cut"}
+{"key": "hair:brushed_back_bangs"}
+{"key": "hair:bunkin_takashimada"}
+{"key": "hair:burst_fade"}
+{"key": "hair:butterfly_cut"}
+{"key": "hair:butterfly_locs"}
+{"key": "hair:caesar_cut"}
+{"key": "hair:caul_hair"}
+{"key": "hair:centauri_hairstyle"}
+{"key": "hair:chaotian_ji"}
+{"key": "hair:chasen_mage"}
+{"key": "hair:chestnut_head"}
+{"key": "hair:chevron_moustache"}
+{"key": "hair:chigo_mage"}
+{"key": "hair:chin_curtain"}
+{"key": "hair:chinstrap_beard"}
+{"key": "hair:chonmage"}
+{"key": "hair:chonmage_style"}
+{"key": "hair:chui_ji"}
+{"key": "hair:circle_beard"}
+{"key": "hair:claw_clip_updo"}
+{"key": "hair:clean_shaven"}
+{"key": "hair:collarbone_cut"}
+{"key": "hair:comb_over"}
+{"key": "hair:comma_hair"}
+{"key": "hair:conk"}
+{"key": "hair:cornrows"}
+{"key": "hair:corporate_beard"}
+{"key": "hair:crew_cut"}
+{"key": "hair:crochet_braids"}
+{"key": "hair:croydon_facelift"}
+{"key": "hair:cs_wave_perm"}
+{"key": "hair:cuachichictli"}
+{"key": "hair:curled_ends"}
+{"key": "hair:curly_ponytail"}
+{"key": "hair:czupryna"}
+{"key": "hair:dali_moustache"}
+{"key": "hair:dandy_cut"}
+{"key": "hair:danjuan_tou"}
+{"key": "hair:devilock"}
+{"key": "hair:dido_flip"}
+{"key": "hair:digital_perm"}
+{"key": "hair:dojo_hige"}
+{"key": "hair:down_perm"}
+{"key": "hair:drop_fade"}
+{"key": "hair:ducktail"}
+{"key": "hair:ducktail_beard"}
+{"key": "hair:duoma_ji"}
+{"key": "hair:dutch_braid"}
+{"key": "hair:dwarven_beard"}
+{"key": "hair:edgar_cut"}
+{"key": "hair:eight_two_part"}
+{"key": "hair:el_siete"}
+{"key": "hair:english_moustache"}
+{"key": "hair:eton_crop"}
+{"key": "hair:exposed_forehead"}
+{"key": "hair:extended_goatee"}
+{"key": "hair:face-framing_layers"}
+{"key": "hair:fade"}
+{"key": "hair:faded_beard"}
+{"key": "hair:fallera_hairdo"}
+{"key": "hair:faux_locs"}
+{"key": "hair:fauxhawk"}
+{"key": "hair:feathered_bangs"}
+{"key": "hair:feathered_hair"}
+{"key": "hair:feed-in_braids"}
+{"key": "hair:feitian_ji"}
+{"key": "hair:finger_coils"}
+{"key": "hair:finger_wave"}
+{"key": "hair:fishtail_braid"}
+{"key": "hair:five_o_clock_shadow"}
+{"key": "hair:flat_twists"}
+{"key": "hair:flattop"}
+{"key": "hair:fontange"}
+{"key": "hair:forkbeard"}
+{"key": "hair:forward_curl"}
+{"key": "hair:four_strand_braid"}
+{"key": "hair:freeform_locs"}
+{"key": "hair:french_bangs"}
+{"key": "hair:french_bob"}
+{"key": "hair:french_braid"}
+{"key": "hair:french_crop"}
+{"key": "hair:friendly_mutton_chops"}
+{"key": "hair:frosted_tips"}
+{"key": "hair:fu_manchu_moustache"}
+{"key": "hair:fukiwa"}
+{"key": "hair:fukuro_tsuki"}
+{"key": "hair:fulani_braids"}
+{"key": "hair:gakuya_icho"}
+{"key": "hair:garconne"}
+{"key": "hair:garibaldi_beard"}
+{"key": "hair:genroku_shimada"}
+{"key": "hair:ghana_braids"}
+{"key": "hair:gibson_tuck"}
+{"key": "hair:goat_patch"}
+{"key": "hair:goddess_braids"}
+{"key": "hair:goddess_locs"}
+{"key": "hair:guile_cut"}
+{"key": "hair:hair_art"}
+{"key": "hair:hair_swept_to_one_side"}
+{"key": "hair:hair_whorl"}
+{"key": "hair:haki_hair"}
+{"key": "hair:half_cornrows"}
+{"key": "hair:half_up_space_buns"}
+{"key": "hair:haneke"}
+{"key": "hair:hanging_swept_bangs"}
+{"key": "hair:hansamu_shoto"}
+{"key": "hair:hard_part"}
+{"key": "hair:havana_twists"}
+{"key": "hair:heavy_bangs"}
+{"key": "hair:heavy_stubble"}
+{"key": "hair:hi_top_fade"}
+{"key": "hair:high_and_tight"}
+{"key": "hair:high_fade"}
+{"key": "hair:high_layers"}
+{"key": "hair:highlights"}
+{"key": "hair:hisashigami"}
+{"key": "hair:hishigata_shiruetto"}
+{"key": "hair:hitotsu_motodori"}
+{"key": "hair:hollow_ring_updo"}
+{"key": "hair:hollywood_waves"}
+{"key": "hair:hollywoodian"}
+{"key": "hair:honda_mage"}
+{"key": "hair:horseshoe_moustache"}
+{"key": "hair:hosobake_ko_icho"}
+{"key": "hair:hulihee"}
+{"key": "hair:hungarian_moustache"}
+{"key": "hair:hush_cut"}
+{"key": "hair:i_line_silhouette"}
+{"key": "hair:icho_gaeshi"}
+{"key": "hair:icho_mage"}
+{"key": "hair:igirisu_musubi"}
+{"key": "hair:imperial_beard"}
+{"key": "hair:induction_cut"}
+{"key": "hair:inward_ends"}
+{"key": "hair:iron_perm"}
+{"key": "hair:italian_bob"}
+{"key": "hair:ivy_league"}
+{"key": "hair:iyaringu_kara"}
+{"key": "hair:jelly_perm"}
+{"key": "hair:jheri_curl"}
+{"key": "hair:jiazitou"}
+{"key": "hair:jinqian_shuwei"}
+{"key": "hair:joined_sideburn_beard"}
+{"key": "hair:kai_mage"}
+{"key": "hair:kai_no_ji_chocho"}
+{"key": "hair:kaiser_moustache"}
+{"key": "hair:kamiage"}
+{"key": "hair:kamome_tabo"}
+{"key": "hair:kamuro_shimada"}
+{"key": "hair:kara_wa"}
+{"key": "hair:karako"}
+{"key": "hair:kariage"}
+{"key": "hair:katahazushi"}
+{"key": "hair:katakashira"}
+{"key": "hair:katsuyama_mage"}
+{"key": "hair:kennipumori"}
+{"key": "hair:keshi_bozu"}
+{"key": "hair:kinky_hair"}
+{"key": "hair:kirikami"}
+{"key": "hair:knotless_braids"}
+{"key": "hair:ko_icho"}
+{"key": "hair:kobusho_fu"}
+{"key": "hair:kofun_shimada"}
+{"key": "hair:kogai_mage"}
+{"key": "hair:kokei"}
+{"key": "hair:kubire_hair"}
+{"key": "hair:kururinpa"}
+{"key": "hair:kuruwa_tsubushi"}
+{"key": "hair:kushimaki"}
+{"key": "hair:kyofu_shimada"}
+{"key": "hair:lampshade_moustache"}
+{"key": "hair:layered_bob"}
+{"key": "hair:layered_hair"}
+{"key": "hair:lemonade_braids"}
+{"key": "hair:leslie_curl"}
+{"key": "hair:liangbatou"}
+{"key": "hair:liberty_spikes"}
+{"key": "hair:liusu_ji"}
+{"key": "hair:lob"}
+{"key": "hair:low_bun"}
+{"key": "hair:low_fade"}
+{"key": "hair:lowlights"}
+{"key": "hair:maeagari_bob"}
+{"key": "hair:magareito"}
+{"key": "hair:mage"}
+{"key": "hair:maisui_juan"}
+{"key": "hair:makigami_set_curls"}
+{"key": "hair:man_bun"}
+{"key": "hair:many_fine_ringlets"}
+{"key": "hair:marcel_wave"}
+{"key": "hair:marley_twists"}
+{"key": "hair:marumage"}
+{"key": "hair:mash_bob"}
+{"key": "hair:messy_bun"}
+{"key": "hair:micro_braids"}
+{"key": "hair:microlocs"}
+{"key": "hair:mid_fade"}
+{"key": "hair:mimikakushi"}
+{"key": "hair:mitsuwa_mage"}
+{"key": "hair:mixed_direction_curl"}
+{"key": "hair:mizura"}
+{"key": "hair:modern_samurai_hair"}
+{"key": "hair:momoware"}
+{"key": "hair:money_piece"}
+{"key": "hair:monkey_tail"}
+{"key": "hair:mop_top"}
+{"key": "hair:mori_hair"}
+{"key": "hair:mullet"}
+{"key": "hair:muma_juan"}
+{"key": "hair:mutton_chops"}
+{"key": "hair:nage_shimada"}
+{"key": "hair:nakazori"}
+{"key": "hair:nape_hair"}
+{"key": "hair:neckbeard"}
+{"key": "hair:ned_kelly_beard"}
+{"key": "hair:nihongami"}
+{"key": "hair:nihyakusan_kochi"}
+{"key": "hair:nine_one_part"}
+{"key": "hair:no_bangs"}
+{"key": "hair:ofuku"}
+{"key": "hair:oicho"}
+{"key": "hair:one_length"}
+{"key": "hair:osaetabo"}
+{"key": "hair:osafune"}
+{"key": "hair:oseledets"}
+{"key": "hair:oshidori"}
+{"key": "hair:osuberakashi"}
+{"key": "hair:otabako_bon"}
+{"key": "hair:pageboy"}
+{"key": "hair:painters_brush"}
+{"key": "hair:panini_beard"}
+{"key": "hair:part_perm"}
+{"key": "hair:passion_twists"}
+{"key": "hair:patchy_beard"}
+{"key": "hair:payot"}
+{"key": "hair:pegasus_mori"}
+{"key": "hair:pencil_moustache"}
+{"key": "hair:perm"}
+{"key": "hair:pin_curls"}
+{"key": "hair:pin_perm"}
+{"key": "hair:pixie_cut"}
+{"key": "hair:pojiao"}
+{"key": "hair:psychobilly_wedge"}
+{"key": "hair:punch_perm"}
+{"key": "hair:pyramid_moustache"}
+{"key": "hair:queue"}
+{"key": "hair:quiff"}
+{"key": "hair:raised_bangs"}
+{"key": "hair:rattail"}
+{"key": "hair:razor_cut"}
+{"key": "hair:receding_hairline"}
+{"key": "hair:regular_haircut"}
+{"key": "hair:reverse_curl"}
+{"key": "hair:rope_braid"}
+{"key": "hair:ryowa"}
+{"key": "hair:sage_mizura"}
+{"key": "hair:sakadatsu"}
+{"key": "hair:sakayaki"}
+{"key": "hair:sakko"}
+{"key": "hair:samurai_hair"}
+{"key": "hair:sangtu"}
+{"key": "hair:sarasara"}
+{"key": "hair:seiko_chan_cut"}
+{"key": "hair:sekirei_tabo"}
+{"key": "hair:semi_short"}
+{"key": "hair:senegalese_twists"}
+{"key": "hair:seven_three_part"}
+{"key": "hair:shadow_perm"}
+{"key": "hair:shag"}
+{"key": "hair:shaggy_bangs"}
+{"key": "hair:shape_up"}
+{"key": "hair:shaved_temple_corners"}
+{"key": "hair:shenandoah"}
+{"key": "hair:shiitake_tabo"}
+{"key": "hair:shikha"}
+{"key": "hair:shimada_mage"}
+{"key": "hair:shingle_bob"}
+{"key": "hair:shintaro_gari"}
+{"key": "hair:short_bob"}
+{"key": "hair:short_boxed_beard"}
+{"key": "hair:short_wolf"}
+{"key": "hair:shuibowen_juan"}
+{"key": "hair:shukumo_kyosei"}
+{"key": "hair:shuyin_ji"}
+{"key": "hair:side_cornrows"}
+{"key": "hair:side_part"}
+{"key": "hair:sidelock_of_youth"}
+{"key": "hair:sidewhiskers"}
+{"key": "hair:silk_press"}
+{"key": "hair:six_four_part"}
+{"key": "hair:skin_fade"}
+{"key": "hair:sleek_ponytail"}
+{"key": "hair:soft_hair"}
+{"key": "hair:sohatsu"}
+{"key": "hair:sokuhatsu"}
+{"key": "hair:sombre"}
+{"key": "hair:soul_patch"}
+{"key": "hair:spiky_front"}
+{"key": "hair:spiral_perm"}
+{"key": "hair:sports_gari"}
+{"key": "hair:spring_twists"}
+{"key": "hair:sprout"}
+{"key": "hair:step_cut"}
+{"key": "hair:stick_perm"}
+{"key": "hair:stiff_hair"}
+{"key": "hair:stitch_braids"}
+{"key": "hair:suihatsu"}
+{"key": "hair:suisha_mage"}
+{"key": "hair:suisho"}
+{"key": "hair:suji_mori"}
+{"key": "hair:sumi_maegami"}
+{"key": "hair:surfer_hair"}
+{"key": "hair:tabakan"}
+{"key": "hair:tama_musubi"}
+{"key": "hair:taper_fade"}
+{"key": "hair:tate_hyogo"}
+{"key": "hair:techno_cut"}
+{"key": "hair:teeny_weeny_afro"}
+{"key": "hair:tekomai_hakesaki"}
+{"key": "hair:temillotl"}
+{"key": "hair:temple_fade"}
+{"key": "hair:texture_perm"}
+{"key": "hair:textured_crop"}
+{"key": "hair:the_rachel"}
+{"key": "hair:three_pronged_beard"}
+{"key": "hair:titus_cut"}
+{"key": "hair:tojin_mage"}
+{"key": "hair:token_bitai"}
+{"key": "hair:tonsure"}
+{"key": "hair:toothbrush_moustache"}
+{"key": "hair:toro_bin"}
+{"key": "hair:tree_braids"}
+{"key": "hair:tsubuichi"}
+{"key": "hair:tsubushi_shimada"}
+{"key": "hair:tsuya"}
+{"key": "hair:twist-out"}
+{"key": "hair:twist_perm"}
+{"key": "hair:twist_tiara"}
+{"key": "hair:twisted_hair"}
+{"key": "hair:two-strand_twists"}
+{"key": "hair:two_loop_topknots"}
+{"key": "hair:tzotzocolli"}
+{"key": "hair:u_cut"}
+{"key": "hair:undone_topknot"}
+{"key": "hair:ura_mitsuami"}
+{"key": "hair:v_cut"}
+{"key": "hair:van_dyke_beard"}
+{"key": "hair:verdi_beard"}
+{"key": "hair:versailles_mori"}
+{"key": "hair:victory_rolls"}
+{"key": "hair:viking_beard"}
+{"key": "hair:waffle_perm"}
+{"key": "hair:waido_bangu"}
+{"key": "hair:wakashu_mage"}
+{"key": "hair:walrus_moustache"}
+{"key": "hair:wareshinobu"}
+{"key": "hair:wari_kanoko"}
+{"key": "hair:wash-and-go"}
+{"key": "hair:waterfall_braid"}
+{"key": "hair:waves_hairstyle"}
+{"key": "hair:widows_peak"}
+{"key": "hair:wings_haircut"}
+{"key": "hair:wool_curl"}
+{"key": "hair:xizhi_tang"}
+{"key": "hair:yakaimaki"}
+{"key": "hair:yakko_mage"}
+{"key": "hair:yamamoto_cut"}
+{"key": "hair:yanwei"}
+{"key": "hair:yarn_braids"}
+{"key": "hair:yeosin_meori"}
+{"key": "hair:yinyang_tou"}
+{"key": "hair:yoko_hyogo"}
+{"key": "hair:yuiwata"}
+{"key": "hair:yurufuwa_loose_wave"}
+{"key": "hair:zaimokuya_fu"}
+{"key": "hair:zapata_moustache"}
+{"key": "hair:zappa"}
+{"key": "hair:zigzag_cornrows"}
+{"key": "hair:zongjiao"}
+{"key": "hair_around_ear", "anime_tag": "hair_around_ear"}
+{"key": "hair_around_horn", "anime_tag": "hair_around_horn"}
+{"key": "hair_between_horns", "anime_tag": "hair_between_horns"}
+{"key": "hair_cape", "anime_tag": "hair_cape"}
+{"key": "hair_edges", "anime_tag": "hair_edges"}
+{"key": "hair_floating_upwards", "anime_tag": "hair_floating_upwards"}
+{"key": "hair_half_undone", "anime_tag": "hair_half_undone"}
+{"key": "hair_knot", "anime_tag": "hair_knot"}
+{"key": "hair_over_face", "anime_tag": "hair_over_face"}
+{"key": "hair_over_mouth", "anime_tag": "hair_over_mouth"}
+{"key": "hair_scarf", "anime_tag": "hair_scarf"}
+{"key": "hair_tattoo", "anime_tag": "hair_tattoo"}
+{"key": "hair_weapon", "anime_tag": "hair_weapon"}
+{"key": "hair_wings", "anime_tag": "hair_wings"}
+{"key": "hairline", "anime_tag": "hairline"}
 {"key": "halation"}
+{"key": "half_up_folded_hair", "anime_tag": "half_up_folded_hair"}
+{"key": "halo_ahoge", "anime_tag": "halo_ahoge"}
 {"key": "hand-coloured_photograph"}
 {"key": "hand_block_printed_textile"}
 {"key": "hand_coloured_print"}
@@ -2912,9 +3379,13 @@
 {"key": "hard_light"}
 {"key": "hd_2d"}
 {"key": "hdr_tone_mapping"}
+{"key": "heart-shaped_hair", "anime_tag": "heart-shaped_hair"}
+{"key": "heart_hair_bun", "anime_tag": "heart_hair_bun"}
+{"key": "high-ended_braid", "anime_tag": "high-ended_braid"}
 {"key": "high-key_lighting"}
 {"key": "highlight_lines"}
 {"key": "holographic_foil"}
+{"key": "ice_hair", "anime_tag": "ice_hair"}
 {"key": "illuminated_manuscript"}
 {"key": "image_noise"}
 {"key": "impasto", "anime_tag": "impasto"}
@@ -2928,8 +3399,11 @@
 {"key": "inking"}
 {"key": "instant_film"}
 {"key": "interlacing_artefacts"}
+{"key": "intestine_hair", "anime_tag": "intestine_hair"}
 {"key": "inverted_colors", "anime_tag": "inverted_colors"}
 {"key": "iridescent", "anime_tag": "iridescent"}
+{"key": "iridescent_hair", "anime_tag": "iridescent_hair"}
+{"key": "jellyfish_cut", "anime_tag": "jellyfish_cut"}
 {"key": "jump_cut"}
 {"key": "kano_school"}
 {"key": "kintsugi", "anime_tag": "kintsugi"}
@@ -2941,6 +3415,8 @@
 {"key": "lianhuanhua"}
 {"key": "light_leak"}
 {"key": "light_novel_illustration"}
+{"key": "lightning_ahoge", "anime_tag": "lightning_ahoge"}
+{"key": "lightning_hair", "anime_tag": "lightning_hair"}
 {"key": "ligne_claire", "anime_tag": "ligne_claire"}
 {"key": "limited_animation"}
 {"key": "linocut"}
@@ -2948,15 +3424,21 @@
 {"key": "lithography"}
 {"key": "long_exposure"}
 {"key": "loop_lighting"}
+{"key": "loosely_tucked_bangs", "anime_tag": "loosely_tucked_bangs"}
 {"key": "low-key_lighting"}
+{"key": "low-tied_hair_rings", "anime_tag": "low-tied_hair_rings"}
 {"key": "low_contrast"}
+{"key": "low_drills", "anime_tag": "low_drills"}
 {"key": "low_poly", "anime_tag": "low_poly"}
+{"key": "low_side_ponytail", "anime_tag": "low_side_ponytail"}
 {"key": "maki-e"}
 {"key": "matte_finish"}
+{"key": "mechanical_hair", "anime_tag": "mechanical_hair"}
 {"key": "mineral_pigment"}
 {"key": "minidv_camcorder_video"}
 {"key": "minimalism", "anime_tag": "minimalism"}
 {"key": "mirror_inlay"}
+{"key": "mismatched_facial_hair", "anime_tag": "mismatched_facial_hair"}
 {"key": "modern_korean_tv_drama"}
 {"key": "moire_pattern"}
 {"key": "mosaic_art", "anime_tag": "mosaic_art"}
@@ -2964,7 +3446,9 @@
 {"key": "mural", "anime_tag": "mural"}
 {"key": "muted_streaming_drama"}
 {"key": "nanga"}
+{"key": "nape_braid", "anime_tag": "nape_braid"}
 {"key": "natural_dyeing"}
+{"key": "naturally_detached_hair", "anime_tag": "naturally_detached_hair"}
 {"key": "negative", "anime_tag": "negative"}
 {"key": "neoclassicism"}
 {"key": "neon_palette", "anime_tag": "neon_palette"}
@@ -2984,12 +3468,16 @@
 {"key": "paper_texture", "anime_tag": "paper_texture"}
 {"key": "patina"}
 {"key": "pattern_infill"}
+{"key": "patterned_hair", "anime_tag": "patterned_hair"}
+{"key": "peacock_hair", "anime_tag": "peacock_hair"}
 {"key": "pearlescent"}
 {"key": "photo_tracing"}
 {"key": "photographic_retouching"}
 {"key": "photomontage"}
 {"key": "pictorialism"}
+{"key": "plant_hair", "anime_tag": "plant_hair"}
 {"key": "plasma_effect"}
+{"key": "pointed_bangs", "anime_tag": "pointed_bangs"}
 {"key": "pointillism", "anime_tag": "pointillism"}
 {"key": "pop_art", "anime_tag": "pop_art"}
 {"key": "post-impressionism"}
@@ -2999,6 +3487,8 @@
 {"key": "puppet_stop_motion_animation"}
 {"key": "puppetry"}
 {"key": "purikura_photo"}
+{"key": "question_mark_ahoge", "anime_tag": "question_mark_ahoge"}
+{"key": "raccoon_tails_(hairstyle)", "anime_tag": "raccoon_tails_(hairstyle)"}
 {"key": "radial_composition"}
 {"key": "raised_gesso"}
 {"key": "readymade"}
@@ -3013,6 +3503,7 @@
 {"key": "rembrandt_lighting"}
 {"key": "renaissance_art"}
 {"key": "retrofuturism"}
+{"key": "ribbon_hair", "anime_tag": "ribbon_hair"}
 {"key": "rice_paste_painting"}
 {"key": "rim_lighting"}
 {"key": "rinpa_school"}
@@ -3025,6 +3516,7 @@
 {"key": "s_curve_composition"}
 {"key": "sanding_back"}
 {"key": "scanlines", "anime_tag": "scanlines"}
+{"key": "scene_cut", "anime_tag": "scene_cut"}
 {"key": "scheme:accent_colour"}
 {"key": "scheme:accented_analogous"}
 {"key": "scheme:camaieu"}
@@ -3061,16 +3553,23 @@
 {"key": "scratchboard"}
 {"key": "scratched_paint", "anime_tag": "scratched_paint"}
 {"key": "screen_printing"}
+{"key": "see-through_hair", "anime_tag": "see-through_hair"}
 {"key": "sfumato"}
 {"key": "shan_shui"}
 {"key": "shaw_brothers_wuxia_film"}
 {"key": "shin-hanga"}
 {"key": "showa_retro_advertising_print"}
 {"key": "showa_tokusatsu"}
+{"key": "shuangyaji", "anime_tag": "shuangyaji"}
+{"key": "side_up_ring", "anime_tag": "side_up_ring"}
+{"key": "sideless_bangs", "anime_tag": "sideless_bangs"}
 {"key": "silver_leaf"}
+{"key": "single_bang", "anime_tag": "single_bang"}
+{"key": "single_hair_streak", "anime_tag": "single_hair_streak"}
 {"key": "single_stroke_brushwork"}
 {"key": "sixth_generation_console_3d"}
 {"key": "sketchy_linework"}
+{"key": "slime_hair", "anime_tag": "slime_hair"}
 {"key": "slip_painting"}
 {"key": "smear_frame", "anime_tag": "smear_frame"}
 {"key": "smooth_blending"}
@@ -3086,11 +3585,16 @@
 {"key": "split_lighting"}
 {"key": "sponging"}
 {"key": "spot_blacks"}
+{"key": "spotted_hair", "anime_tag": "spotted_hair"}
 {"key": "sprite_art", "anime_tag": "sprite_art"}
 {"key": "squash_and_stretch"}
+{"key": "star-shaped_hair", "anime_tag": "star-shaped_hair"}
+{"key": "star_ahoge", "anime_tag": "star_ahoge"}
+{"key": "star_hair_bun", "anime_tag": "star_hair_bun"}
 {"key": "step_printing"}
 {"key": "stippling_(texture)", "anime_tag": "stippling_(texture)"}
 {"key": "stonecut"}
+{"key": "striped_hair", "anime_tag": "striped_hair"}
 {"key": "style:16bit_pixel"}
 {"key": "style:35mm_slide_mount"}
 {"key": "style:3d_matte_painting"}
@@ -3794,30 +4298,38 @@
 {"key": "surrealism"}
 {"key": "symbolism_(art_movement)"}
 {"key": "synthwave", "anime_tag": "synthwave"}
+{"key": "tail-shaped_hair", "anime_tag": "tail-shaped_hair"}
 {"key": "taisho_roman"}
 {"key": "taiwan_new_cinema"}
 {"key": "taiwanese_hand_painted_film_billboard"}
 {"key": "taiwanese_televised_glove_puppetry"}
+{"key": "tall_hair", "anime_tag": "tall_hair"}
 {"key": "tarashikomi"}
 {"key": "tempera"}
+{"key": "temporal_hairline", "anime_tag": "temporal_hairline"}
 {"key": "tenebrism", "anime_tag": "tenebrism"}
 {"key": "texture_strokes"}
 {"key": "thangka"}
 {"key": "thick_outlines", "anime_tag": "thick_outlines"}
 {"key": "three-point_lighting"}
+{"key": "tied_beard", "anime_tag": "tied_beard"}
 {"key": "tilt-shift_photography"}
 {"key": "tinted_silent_film"}
 {"key": "top_lighting"}
+{"key": "triangle_hair_bun_with_corners_toward_head", "anime_tag": "triangle_hair_bun_with_corners_toward_head"}
 {"key": "triangular_composition"}
 {"key": "trompe_l'oeil", "anime_tag": "trompe_l'oeil"}
+{"key": "twintails_with_hair_base", "anime_tag": "twintails_with_hair_base"}
 {"key": "typewriting"}
 {"key": "ukiyo-e", "anime_tag": "ukiyo-e"}
 {"key": "undercranking"}
 {"key": "underlighting", "anime_tag": "underlighting"}
 {"key": "uniform_line_weight"}
+{"key": "v-bangs", "anime_tag": "v-bangs"}
 {"key": "vaporwave", "anime_tag": "vaporwave"}
 {"key": "varnish"}
 {"key": "vector_art", "anime_tag": "vector_art"}
+{"key": "very_low_bun", "anime_tag": "very_low_bun"}
 {"key": "vhs_artifacts", "anime_tag": "vhs_artifacts"}
 {"key": "vhs_video"}
 {"key": "visible_gouge_marks"}
@@ -3825,13 +4337,17 @@
 {"key": "wash_painting"}
 {"key": "washi"}
 {"key": "watercolor_effect", "anime_tag": "watercolor_effect"}
+{"key": "wavy_sidelocks", "anime_tag": "wavy_sidelocks"}
 {"key": "wet-on-wet"}
 {"key": "whip_shading"}
+{"key": "wilted_ahoge", "anime_tag": "wilted_ahoge"}
 {"key": "wood_grain"}
 {"key": "woodblock_printing"}
 {"key": "woodcut"}
+{"key": "wrapped_hair", "anime_tag": "wrapped_hair"}
 {"key": "x_ray_style"}
 {"key": "xieyi"}
 {"key": "y2k_aesthetic"}
 {"key": "yamato-e"}
 {"key": "yokohama_photography_hand_coloured"}
+{"key": "zig-zag_part", "anime_tag": "zig-zag_part"}

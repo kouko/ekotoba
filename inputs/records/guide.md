@@ -120,7 +120,8 @@ was printed is part of the look. A 3D animated film is `animation` and
 A value counts as verified only if its references hold
 
 1. at least two independent sources,
-2. on at least two web hosts, where all Wikipedia editions count as one,
+2. on at least two web hosts, where all Wikipedia editions count as one and each book
+   counts as a host,
 3. in at least two languages, and
 4. at least one in the **origin language**.
 
@@ -231,6 +232,25 @@ another page.
 
 Before you use a page for a new row, read the `robots.txt` of its host. If its rules keep
 Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take another page.
+
+### Books
+
+- Cite a printed book in `references` with the title of the book and the address
+  `urn:isbn:<ISBN-13>#page=<page>`: the ISBN in digits only, and the page number as
+  printed on the page, not that of the scan. `retrieved` is the day you read the page. If a
+  book prints no ISBN-13, stop and ask; never invent one.
+- Before you cite a book, add its ISBN and language to `books` in `inputs/sources.json`. The
+  build refuses any other ISBN or language.
+- All pages of one book are one source.
+- A translated edition is the same source as its original. So a text cites the Japanese
+  edition only. The Chinese edition 《这样画发型最好看》 supplies names only.
+- Japanese books alone never verify a text, however many there are: the rule above still
+  needs a second language. Such a text stays unverified and is published with its books.
+- Never store a passage or a picture of a book. Write the text in your own words. In
+  `source-quotes.jsonl` the `quote` of a book page is null, with the reason
+  `reuse not allowed`.
+- A second agent, not the writer, compares every statement that rests on a book with the
+  image of the page. Page images stay outside the repository and are never committed.
 
 ### Conduct
 
@@ -402,7 +422,7 @@ compare it with the source. The texts themselves stay in our own words.
 
   | `reason` | When |
   |---|---|
-  | `reuse not allowed` | the page or its site forbids quoting or reprinting; only then may a paraphrase follow |
+  | `reuse not allowed` | the page or its site forbids quoting or reprinting, or it is a page of a printed book; only then may a paraphrase follow |
   | `page refuses automated reading` | the page does not open for a program |
   | `text not in the page source` | the program does not find the text in the downloaded page |
   | `page holds no supporting sentence` | no sentence of the page supports the text by itself |
@@ -587,7 +607,8 @@ author `families` and `conditions` are `null`.
 
 Whether a word names the entry. `supported` and `refuted` need references under the
 rule in part 3; `unsettled` may have none. The build shows a `supported` word as confirmed by
-the AI and an `unsettled` one as unconfirmed.
+the AI and an `unsettled` one as unconfirmed. An `unsettled` row with `language` null holds the
+anime tag of the entry instead, when the tag names only a part of what the word names.
 
 ```jsonl
 {"id": "ek-999001", "language": "zh", "value": "範例底片", "verdict": "supported", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}]}

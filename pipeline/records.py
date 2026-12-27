@@ -17,7 +17,11 @@ research.jsonl    one researched value per row:
     "origin_language"     language of the subject's place of origin, or the
                           native language of a creator, such as "ja"
     "references"          [{"title", "url", "language", "retrieved"}], the pages
-                          read; "retrieved" is a date like "2026-12-24"
+                          read; "retrieved" is a date like "2026-12-24". A page of a
+                          printed book has the url
+                          "urn:isbn:<ISBN-13, digits only>#page=<printed page>" and
+                          the title of the book. "books" of sources.json must
+                          hold the ISBN and the language. So may every "url" below
     "origin_language_note"  why no page in the origin language was usable, else null.
                           It cannot stand beside a page in that language
     "credit_note"         only with the field "created", and optional: a text in Chinese
@@ -92,7 +96,8 @@ synonym-evidence.jsonl    {"id", "language", "value", "verdict", "references"}: 
                   "verdict" is "supported" or "refuted", which need references, or
                   "unsettled". A supported one counts as confirmed by the AI, in
                   any entry. An unsettled one is kept, the AI cannot confirm it,
-                  and it does not block the build
+                  and it does not block the build. With "language" null the value is
+                  the anime tag of the entry, whose verdict can only be "unsettled"
 
 source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "id"
@@ -103,7 +108,8 @@ source-quotes.jsonl   what a page says, as evidence for a field of a record:
     "quote"               the passage word for word, at most QUOTE_LIMIT characters,
                           or null when it cannot be read or reused
     "reason"              why there is no quote, else null. A page with the reason
-                          REUSE_BANNED in one row is quoted in none
+                          REUSE_BANNED in one row is quoted in none. A page of a
+                          book always has it
 
 source-paraphrases.jsonl   what a page that forbids quoting or reprinting says, reworded:
     "id", "field", "url", "language"   as in the row of source-quotes.jsonl for that
@@ -150,16 +156,16 @@ regional form fails the build, and so does a style on either side.
 Research counts as verified by the AI when a check with its hash says
 "supported" and the independent references are on two hosts at least, in two
 languages at least, and one is in the origin language or the note says why not.
-All editions of Wikipedia count as one host.
+All editions of Wikipedia count as one host, and so do all pages of one ISBN.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
 own language. Any change to the value, its references, origin language or notes
-changes the hash. An unverified value is published without its references.
+changes the hash. An unverified value is published with its references to books only.
 
 A quote is outside the hash: it adds evidence and changes no statement. It is on
 the record while a published value of its field, in any language, has the page in
-its references. A quote whose page left them, or whose values are all unverified,
-is left off, which does not fail the build; `Records.left_off_quotes` names it.
+its references. A quote whose page left them, or a web page whose values are all
+unverified, is left off, which does not fail the build; `Records.left_off_quotes` names it.
 The same holds for a paraphrase. It is also left off unless its check has its hash
 and says "supported"; `Records.left_off_paraphrases` names it with the reason.
 
@@ -184,8 +190,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
-    CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, entry_groups,
-    may_lack_traits, normalise,
+    BOOK_ADDRESS, CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY,
+    entry_groups, may_lack_traits, normalise,
 )
 from pipeline.files import read_rows
 
@@ -234,7 +240,7 @@ class Records:
     required: set  # ids of the entries whose values must be verified, the named creators included
     techniques: set  # ids of the entries that common styles name as techniques
     unverified: list  # {"id", "field", "language"} of each required value that is missing or unverified
-    verdicts: dict  # (entry id, language, normalised text) of a name or synonym -> its verdict
+    verdicts: dict  # (entry id, language or None, normalised text) of a name, synonym or tag -> its verdict
     left_off_quotes: list  # rows of source-quotes.jsonl whose page no published value of the field cites
     left_off_paraphrases: list  # {"paraphrase": row of source-paraphrases.jsonl, "reason": "uncited", "unchecked",
     #                              "changed" since its check, or "unsupported"}
@@ -419,17 +425,21 @@ def _in_order(families):
 
 def _researched(row, check):
     content = _in_order(row["value"]) if row["field"] == "families" else row["value"]
-    if not _is_verified(row, check):
-        return _value(content, RESEARCH_SOURCE, "ai")
     origin = _main_language(row["origin_language"])
     references = sorted(
         row["references"], key=lambda page: (_main_language(page["language"]) != origin, page["language"], page["url"])
     )
+    if not _is_verified(row, check):
+        books = [page for page in references if _is_book(page["url"])]
+        return _value(content, RESEARCH_SOURCE, "ai", references=books)
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
 
 
 def _site(url):
-    """Return the host of the address; the Wikipedias of all languages are one, as they copy from each other."""
+    """Return the host of the address, or the ISBN of a book.
+
+    The Wikipedias of all languages are one, as they copy from each other.
+    """
     host = _page(url)[0]
     return "wikipedia.org" if host.endswith(".wikipedia.org") else host
 
@@ -609,7 +619,9 @@ class _Files:
         self.entries = {entry["id"]: entry for entry in entries}
         self._groups = _groups(inputs)
         self._removed = removed
-        self._sources = removed.union(json.loads((inputs / "sources.json").read_text(encoding="utf-8"))["sources"])
+        register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+        self._sources = removed.union(register["sources"])
+        self._books = register.get("books", {})
         self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
         self._decided = set()
         self.stylebook = _read(inputs, "stylebook.jsonl", self._stylebook_key)
@@ -688,7 +700,7 @@ class _Files:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
         _check_language(row["origin_language"])
-        _check_references(row["references"])
+        self._check_references(row["references"])
         if row["origin_language_note"] is not None:
             _check_text(row["origin_language_note"])
             languages = {_main_language(reference["language"]) for reference in row["references"]}
@@ -726,10 +738,12 @@ class _Files:
     def _evidence_key(self, row):
         _check_fields(row, "id", "language", "value", "verdict", "references")
         self._check_entry(row["id"])
-        _check(row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
+        is_tag = row["language"] is None
+        _check(is_tag or row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
         _check_text(row["value"])
         _check(row["verdict"] in ("supported", "refuted", "unsettled"), f"unknown verdict {row['verdict']!r}")
-        _check_references(row["references"])
+        _check(not is_tag or row["verdict"] == "unsettled", "the verdict on an anime tag can only be unsettled")
+        self._check_references(row["references"])
         _check(row["references"] or row["verdict"] == "unsettled", f"{row['verdict']} without references")
         return row["id"], row["language"], normalise(row["value"])
 
@@ -742,6 +756,7 @@ class _Files:
             _check_text(reason)
         else:
             _check_passage(quote, "quote")
+        _check(not _is_book(row["url"]) or reason == REUSE_BANNED, f"a book page needs the reason {REUSE_BANNED!r}")
         return row["id"], row["field"], row["url"]
 
     def _paraphrase_key(self, row):
@@ -764,8 +779,27 @@ class _Files:
         field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
         self._check_entry(row["id"], is_creator=False if field == "conditions" else None)
-        _check_address(row["url"])
-        _check_language(row["language"])
+        self._check_page(row)
+
+    def _check_page(self, page):
+        """Check the address and language of a page; those of a book must be registered in sources.json."""
+        _check_address(page["url"])
+        _check_language(page["language"])
+        if _is_book(page["url"]):
+            isbn = _page(page["url"])[0]
+            _check(isbn in self._books, f"sources.json has no book with the ISBN {isbn}")
+            language = self._books[isbn]
+            _check(page["language"] == language, f"the book {isbn} is in {language!r}, not {page['language']!r}")
+
+    def _check_references(self, references):
+        _check(type(references) is list, "references is no list")
+        for reference in references:
+            _check_fields(reference, "title", "url", "language", "retrieved")
+            _check_text(reference["title"])
+            self._check_page(reference)
+            _check_date(reference["retrieved"])
+        urls = [reference["url"] for reference in references]
+        _check(len(set(urls)) == len(urls), "a page occurs twice in references")
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
@@ -853,7 +887,21 @@ def _check_language(code):
     _check(_is_language(code), f"{code!r} is no language code")
 
 
+def _is_book(url):
+    return urlsplit(url).scheme == "urn"
+
+
+def _check_book(url):
+    book = BOOK_ADDRESS.fullmatch(url)
+    _check(book, f"{url!r} is not of the form urn:isbn:<ISBN-13>#page=<printed page>")
+    weighted = sum(int(digit) * (3 if place % 2 else 1) for place, digit in enumerate(book[1]))
+    _check(weighted % 10 == 0, f"the ISBN of {url!r} has a wrong check digit")
+
+
 def _check_address(url):
+    if _is_book(url):
+        _check_book(url)
+        return
     address = urlsplit(url)
     _check(address.scheme in ("http", "https") and address.hostname, f"{url!r} is no web address")
     host, path, query = _page(url)
@@ -862,7 +910,12 @@ def _check_address(url):
 
 
 def _page(url):
-    """Return the host, path and query, the same for each spelling of the address of one page."""
+    """Return the host, path and query, the same for each spelling of the address of one page.
+
+    A book is one page here, whose host is its ISBN.
+    """
+    if _is_book(url):
+        return BOOK_ADDRESS.fullmatch(url)[1], "", ""
     address = urlsplit(url)
     return address.hostname.rstrip(".").removeprefix("www."), unquote(address.path).rstrip("/"), unquote(address.query)
 
@@ -894,15 +947,3 @@ def _check_outcome(check):
 def _check_date(content):
     _check(re.fullmatch(r"\d{4}-\d\d-\d\d", content), f"{content!r} is no date")
     date.fromisoformat(content)
-
-
-def _check_references(references):
-    _check(type(references) is list, "references is no list")
-    for reference in references:
-        _check_fields(reference, "title", "url", "language", "retrieved")
-        _check_text(reference["title"])
-        _check_address(reference["url"])
-        _check_language(reference["language"])
-        _check_date(reference["retrieved"])
-    urls = [reference["url"] for reference in references]
-    _check(len(set(urls)) == len(urls), "a page occurs twice in references")

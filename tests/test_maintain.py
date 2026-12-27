@@ -13,7 +13,7 @@ import pytest
 from ekotoba.dataset import load
 from pipeline.maintain import main
 from test_build import contents
-from test_records import banned_page, check, page, research, source_paraphrase, source_quote
+from test_records import banned_page, book, check, page, research, source_paraphrase, source_quote
 from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
 
 # sha256 of the UTF-8 texts ["水彩", null] and ["水彩画", null], made with shasum
@@ -837,6 +837,31 @@ def test_removed_source_takes_its_record_values(run, recorded, inputs, out):
     records = load(out).records
     assert records.keys() == {CATS} and records[CATS]["visual_traits"]["en"] is None
     assert run("rebuild")[0] == 0
+
+
+def test_removed_book_leaves_the_texts_that_cite_it(run, recorded, inputs, out):
+    source, isbn = "book-onnanoko-no-kamigata", "9784758012270"
+    cited = book(isbn=isbn)
+    name = {"value": "ねこみみ髪", "source": source, "url": cited["url"]}
+    add_rows(inputs / "design-words.jsonl", {"key": "cat ears", "synonyms": {"ja": [name]}})
+    row = research(CATS, "visual_traits", "en", "Ears of a cat.", references=[cited, page("en")])
+    write(inputs / "records" / "research.jsonl", row)
+    write(inputs / "records" / "checks.jsonl", check(row))
+    assert run("rebuild")[0] == 0
+    before = contents(inputs), contents(out)
+    trait = load(out).records[CATS]["visual_traits"]["en"]
+    assert trait["verified_by"] == "ai" and cited in trait["references"]
+
+    code, text = run("remove-source", source)
+    assert code == 0 and "消失的內容：1 項" in text and "消失的紀錄內容" not in text
+    assert (contents(inputs), contents(out)) == before
+
+    assert run("remove-source", source, "--apply")[0] == 0
+    assert run("rebuild")[0] == 0
+    assert load(out).records[CATS]["visual_traits"]["en"] == trait
+    for other in (book(), book(isbn=isbn, language="zh")):
+        write(inputs / "records" / "research.jsonl", {**row, "references": [other]})
+        assert run("rebuild")[0] == 1
 
 
 def test_failed_removal_restores_the_stylebook(run, recorded, inputs, out):
