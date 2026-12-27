@@ -1,13 +1,13 @@
 # Concept design of one picture — spec
 intent: 2026-12-28-concept-design-skill@312b495
-confirmed-behavior: 2026-12-28 @3797ffe
+confirmed-behavior: 2026-12-28 @0594146
 pre-build-review: not-required — private repository; one new skill of instructions, references and a template; no dataset, command or existing file format changes
 
 ## Requirements
 A *picture setting* is the written design of one still picture. The *association module* is the separate document that describes the nine-cell map (曼陀羅連想法) and the marking of how common an idea is (機率標示法). A *story* is what happens at the shown moment, with what came just before and may come next. A *saved character* is a file made by `character-design`.
 
 REQ-1 — One sentence is enough
-  WHEN the user gives one sentence about a picture, the skill shall show in one reply a complete picture setting with story, feeling, composition, light, colour and details, and every object that the setting lists shall have a specific kind or design, its material or colour, and its present state, with more for the objects that carry the story than for those in the background → Acceptance #1
+  WHEN the user gives one sentence about a picture, the skill shall show in one reply a complete picture setting with story, feeling, composition, light, colour and details, and the two or three objects that carry the story shall each have a specific kind, its visible form, and a relation to a person or another object, while every other listed object gets one short line with its kind or material → Acceptance #1
 REQ-2 — Who decided
   The skill shall keep everything the user said and mark each row 你決定的, AI 補的 or 還沒決定 → Acceptance #2
 REQ-3 — Other stories
@@ -52,8 +52,8 @@ REQ-18 — Other skills
 - Order: reading, core, story, visible feeling and details, composition, light, colour, words, checks. No source has the whole order; it is marked as own suggestion. Its parts rest on the research record of 2026-12-28.
 - Words are looked up after thinking, as in `character-design`, so that dataset entries do not narrow the ideas.
 - Checks are made on the text, at most two rounds, then stated openly: title, belongs to this story, visible feeling, other readings, physical agreement (agent-decided; same limit as `character-design`).
-- Every listed object is specific, asked for by the user on 2026-12-28. The dataset supports it: 88 chairs and stools, 30 lamps, 44 tables and desks; 16, 12 and 23 of them have a tag, so a design without one is also written as visible shape, material and joints. A name alone may mean nothing to an image model.
-- A kind must fit the place, period, owner and money of the story; a famous design is not better for being famous. Background objects get one short line, so that they do not compete with what is seen first (agent-decided).
+- Specific kinds help to draw an object and to tell place and period; relations and states tell what happens. The trial in `research/01-specific-objects.md` showed both (user-decided on 2026-12-28). So the story's objects get both, the others one line, wear or repair stands in one or two places, and nothing that the view hides is written.
+- A kind must fit the place, period, owner and money of the story; a famous design is not better for being famous and can steal attention. A name alone may mean nothing to an image model, so the visible form is written too.
 - An exact kind is chosen after the thing itself has been decided for the story, so that the dataset does not choose the content.
 - One file per picture, `scenes/<title>.md` in the user's working folder. It holds only the chosen version; other stories stay in the conversation. Saving rules follow `character-design` (agent-decided).
 - A person without a file is described only for this picture; reuse is the work of `character-design`.
@@ -102,7 +102,7 @@ flowchart TD
 | Quick, one sentence | says 「下雨的夜裡，一個人在快打烊的咖啡店」 | one sentence on the feeling as understood, the complete setting with marks and reasons, what belongs only to this story, four other stories numbered 2 to 5, and the question whether to change, switch or save |
 | In progress | waits | one short line before the lookups start |
 | Nothing to start from | says 「幫我想一張圖」 | one question on what the picture is for or should feel like, with a few different directions |
-| Objects | reads the details | each object with its kind, material or colour and state, such as 「曲木椅，深色木頭，椅背圓弧，椅面磨白」, not only 「椅子」; the ones that matter most in more detail |
+| Objects | reads the details | two or three story objects with kind, form and relation, such as 「拱形椅背的曲木椅，是店裡唯一沒疊起的一張，微微朝向門口」; every other object in one short line |
 | Story given | tells what happens | that story, no other stories |
 | No story | says 「不要故事」 | a setting without story; feeling, composition, light, colour and details complete |
 | Saved character | names a character with a file | the character's looks unchanged and a pointer to the file; expression and action for this picture |
