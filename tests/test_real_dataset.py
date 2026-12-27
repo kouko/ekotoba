@@ -911,7 +911,26 @@ def test_word_of_a_rarer_tag_is_found_by_tag_and_by_name(lookup, key, tag, name)
     ("hair:bantu_knots", ["Bantu knots", "班圖結"]),
     ("hair:feitian_ji", ["飛天髻"]),
     ("hair:short_bob", ["ミニボブ"]),
-    ("hair:yurufuwa_loose_wave", ["法式捲"]),
+    ("hair:yurufuwa_loose_wave", ["法式捲", "雲朵燙"]),
+    ("hair:beach_waves", ["beach waves", "ビーチウェーブ"]),
+    ("hair:collarbone_cut", ["鎖骨髮", "collarbone cut", "鎖骨レングスミディ"]),
+    ("hair:half_up_space_buns", ["half-up space buns", "ひつじヘア"]),
+    ("hair:danjuan_tou", ["蛋捲頭"]),
+    ("hair:high_layers", ["高層次剪", "ハイレイヤー"]),
+    ("hair:muma_juan", ["木馬捲"]),
+    ("hair:jelly_perm", ["果凍燙", "Jelly Perm"]),
+    ("hair:short_wolf", ["狼尾短髮", "ショートウルフ", "short wolf cut"]),
+    ("hair:yeosin_meori", ["ヨシンモリ"]),
+    ("hair:drop_fade", ["drop fade"]),
+    ("hair:birkin_bangs", ["Birkin bangs"]),
+    ("hair:bardot_bangs", ["Bardot bangs"]),
+    ("hair:italian_bob", ["Italian bob"]),
+    ("hair:microlocs", ["microlocs", "sisterlocks"]),
+    ("hair:freeform_locs", ["freeform locs"]),
+    ("hair:butterfly_locs", ["butterfly locs"]),
+    ("hair:micro_braids", ["micro braids"]),
+    ("hair:feathered_hair", ["羽毛剪", "feather cut"]),
+    ("hair:eight_two_part", ["大旁分", "deep side part"]),
 ])
 def test_common_style_of_the_web_pages_is_found_by_each_name(lookup, key, names):
     entry_id = selected_ids().get(key)
@@ -919,6 +938,17 @@ def test_common_style_of_the_web_pages_is_found_by_each_name(lookup, key, names)
     assert {name: [row["id"] for row in lookup("search", name)[1]["results"][:1]] for name in names} == {
         name: [entry_id] for name in names
     }
+
+
+def test_open_hair_rings_and_folded_twintails_are_two_looks(lookup):
+    rings, folded = (lookup("show", selected_ids()[key])[1] for key in ("hair_rings", "folded_twintails"))
+
+    assert [row["id"] for row in lookup("search", "変則ツインテール")[1]["results"]] == [folded["entry"]["id"]]
+    assert "変則ツインテール" not in {name["value"] for name in rings["entry"]["synonyms"]["ja"]}
+    assert rings["record"]["visual_traits"]["en"]["verified_by"]
+    # The pages of the book on folded twintails no longer stand behind the open rings.
+    urls = [{page["url"] for page in shown["record"]["visual_traits"]["en"]["references"]} for shown in (rings, folded)]
+    assert urls[0] and urls[1] and not urls[0] & urls[1]
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):

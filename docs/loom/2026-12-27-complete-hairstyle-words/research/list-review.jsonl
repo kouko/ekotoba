@@ -1153,11 +1153,11 @@
 {"list": "web-sweep", "row": "法式捲", "outcome": "held", "key_or_id": "ek-011505", "reason": "same look as ek-011505, so it has no text of its own; its Chinese name became a synonym there"}
 {"list": "web-sweep", "row": "Knot Bun", "outcome": "left-out", "key_or_id": "hair:knot_bun", "reason": "the pages do not agree on one look: one means a quick messy bun, two others a sleek low bun whose hair is knotted. None separates it from the hair bun (ek-000158), and no page in a second language was found"}
 {"list": "web-sweep", "row": "scruffy beard", "outcome": "left-out", "key_or_id": "hair:scruffy_beard", "reason": "the pages describe no single settled look: one gives 2 to 5 mm and no particular shape, one means two to four weeks of growth, one places it between light stubble and a full beard, and two use the name for stubble"}
-{"list": "web-sweep", "row": "micro braids", "outcome": "left-out", "key_or_id": "", "reason": "size variant"}
+{"list": "web-sweep", "row": "micro braids", "outcome": "added", "key_or_id": "hair:micro_braids", "reason": ""}
 {"list": "web-sweep", "row": "jumbo braids", "outcome": "left-out", "key_or_id": "", "reason": "size variant"}
 {"list": "web-sweep", "row": "French curl braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "baby braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "microlocs", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "microlocs", "outcome": "added", "key_or_id": "hair:microlocs", "reason": ""}
 {"list": "web-sweep", "row": "kinky twists", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "mini twists", "outcome": "left-out", "key_or_id": "", "reason": "size variant"}
 {"list": "web-sweep", "row": "frohawk", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
@@ -1165,15 +1165,106 @@
 {"list": "web-sweep", "row": "編みおろし", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "wedge haircut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "U cut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "羽毛剪", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "羽毛剪", "outcome": "held", "key_or_id": "ek-011259", "reason": ""}
 {"list": "web-sweep", "row": "ソバージュ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "貝貝頭", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "鬚鬚瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "beach waves", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "木馬捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "人魚捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "果凍燙", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "beach waves", "outcome": "added", "key_or_id": "hair:beach_waves", "reason": ""}
+{"list": "web-sweep", "row": "木馬捲", "outcome": "added", "key_or_id": "hair:muma_juan", "reason": ""}
+{"list": "web-sweep", "row": "人魚捲", "outcome": "left-out", "key_or_id": "", "reason": "no single look: the pages contradict one another. Two give an even, neat curl, one an irregular curl that is fluffy from the roots, one a curl with vertical lines and one wet, untidy S waves"}
+{"list": "web-sweep", "row": "果凍燙", "outcome": "added", "key_or_id": "hair:jelly_perm", "reason": ""}
 {"list": "web-sweep", "row": "空氣燙", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
 {"list": "web-sweep", "row": "アンブレラカラー", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
-{"list": "web-sweep", "row": "drop fade", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "drop fade", "outcome": "added", "key_or_id": "hair:drop_fade", "reason": ""}
 {"list": "web-sweep", "row": "gunslinger beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "高層次剪", "outcome": "added", "key_or_id": "hair:high_layers", "reason": ""}
+{"list": "web-sweep", "row": "雲朵燙", "outcome": "held", "key_or_id": "ek-011505", "reason": ""}
+{"list": "web-sweep", "row": "ショートウルフ", "outcome": "added", "key_or_id": "hair:short_wolf", "reason": ""}
+{"list": "web-sweep", "row": "マッシュウルフ", "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
+{"list": "web-sweep", "row": "くびれボブ", "outcome": "left-out", "key_or_id": "", "reason": "the bob version of hair:kubire_hair; no source sets it apart as a look of its own"}
+{"list": "web-sweep", "row": "Birkin bangs", "outcome": "added", "key_or_id": "hair:birkin_bangs", "reason": ""}
+{"list": "web-sweep", "row": "sisterlocks", "outcome": "added", "key_or_id": "hair:microlocs", "reason": ""}
+{"list": "web-sweep", "row": "freeform locs", "outcome": "added", "key_or_id": "hair:freeform_locs", "reason": ""}
+{"list": "web-sweep", "row": "C字燙", "outcome": "held", "key_or_id": "ek-011237", "reason": ""}
+{"list": "web-sweep", "row": "C字彎", "outcome": "held", "key_or_id": "ek-011237", "reason": ""}
+{"list": "web-sweep", "row": "大旁分", "outcome": "held", "key_or_id": "ek-011251", "reason": ""}
+{"list": "web-sweep", "row": "ヨシンモリ", "outcome": "added", "key_or_id": "hair:yeosin_meori", "reason": ""}
+{"list": "web-sweep", "row": "うざバング", "outcome": "held", "key_or_id": "ek-000966", "reason": ""}
+{"list": "web-sweep", "row": "Italian bob", "outcome": "added", "key_or_id": "hair:italian_bob", "reason": ""}
+{"list": "web-sweep", "row": "bardot bangs", "outcome": "added", "key_or_id": "hair:bardot_bangs", "reason": ""}
+{"list": "web-sweep", "row": "zero fade", "outcome": "held", "key_or_id": "ek-011440", "reason": ""}
+{"list": "web-sweep", "row": "butterfly locs", "outcome": "added", "key_or_id": "hair:butterfly_locs", "reason": ""}
+{"list": "web-sweep", "row": "輪廓剪", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "小貓短髮", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "芭比捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "波波捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "逗號燙", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "外八捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "萊斯利捲", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "玉米鬚", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "微分碎蓋", "outcome": "held", "key_or_id": "ek-011211", "reason": ""}
+{"list": "web-sweep", "row": "マッシュヘア", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "ツイストスパイラル", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "カチモリ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "スパイキーショート", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "波ウェーブ", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "flipped bob", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "bubble bob", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "flow haircut", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "starter locs", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "straight-back cornrows", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "pull-through braid", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "boxer braids", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "stiletto beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "ducktail beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "Brett beard", "outcome": "left-out", "key_or_id": "", "reason": "named by two sites only"}
+{"list": "web-sweep", "row": "魚尾剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "丸剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "少年剪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "伊莉莎白捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "嬉皮捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "魚尾燙", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "富貴千金捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "葉子燙", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "線條染", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "愛心瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "花瓣捲瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "水母瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "胎毛燙瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "葫蘆瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "羽毛剪瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "八字空心瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "鋼鐵瀏海", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "夏莉頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "睡不醒頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "蘋果頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "馬桶蓋髮型", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "羽毛丸子頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "魚骨盤髮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "扭結馬尾", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "反轉辮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "法式盤髮", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "側分油頭", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "巴西捲", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "センター分けマッシュ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "エギョモリ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ねじりんぱ", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ソフトリーゼント", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ジグザグバング", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ネオマレット", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "ひっつめ髪", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "A-line bob", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "stacked bob", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "grown-out pixie", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "supermodel cut", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "scissor fade", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "burr cut", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "distressed locs", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "four-strand braid", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "comb coils", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "pineapple updo", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "Bandholz", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "yeard", "outcome": "left-out", "key_or_id": "", "reason": "named by one site only"}
+{"list": "web-sweep", "row": "collarbone cut", "outcome": "added", "key_or_id": "hair:collarbone_cut", "reason": ""}
+{"list": "web-sweep", "row": "half-up space bun", "outcome": "added", "key_or_id": "hair:half_up_space_buns", "reason": ""}
+{"list": "web-sweep", "row": "蛋捲頭", "outcome": "added", "key_or_id": "hair:danjuan_tou", "reason": ""}

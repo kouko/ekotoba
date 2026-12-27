@@ -2947,9 +2947,12 @@
 {"key": "hair:bangs"}
 {"key": "hair:bantu_knots"}
 {"key": "hair:bao_ji"}
+{"key": "hair:bardot_bangs"}
+{"key": "hair:beach_waves"}
 {"key": "hair:beardstache"}
 {"key": "hair:beehive"}
 {"key": "hair:binsogi"}
+{"key": "hair:birkin_bangs"}
 {"key": "hair:bixie"}
 {"key": "hair:blowout"}
 {"key": "hair:bocchan_gari"}
@@ -2969,6 +2972,7 @@
 {"key": "hair:bunkin_takashimada"}
 {"key": "hair:burst_fade"}
 {"key": "hair:butterfly_cut"}
+{"key": "hair:butterfly_locs"}
 {"key": "hair:caesar_cut"}
 {"key": "hair:caul_hair"}
 {"key": "hair:centauri_hairstyle"}
@@ -2983,6 +2987,7 @@
 {"key": "hair:chonmage_style"}
 {"key": "hair:chui_ji"}
 {"key": "hair:circle_beard"}
+{"key": "hair:collarbone_cut"}
 {"key": "hair:comb_over"}
 {"key": "hair:comma_hair"}
 {"key": "hair:conk"}
@@ -2997,10 +3002,12 @@
 {"key": "hair:czupryna"}
 {"key": "hair:dali_moustache"}
 {"key": "hair:dandy_cut"}
+{"key": "hair:danjuan_tou"}
 {"key": "hair:devilock"}
 {"key": "hair:dido_flip"}
 {"key": "hair:dojo_hige"}
 {"key": "hair:down_perm"}
+{"key": "hair:drop_fade"}
 {"key": "hair:ducktail"}
 {"key": "hair:ducktail_beard"}
 {"key": "hair:duoma_ji"}
@@ -3032,6 +3039,7 @@
 {"key": "hair:fontange"}
 {"key": "hair:forkbeard"}
 {"key": "hair:forward_curl"}
+{"key": "hair:freeform_locs"}
 {"key": "hair:french_bangs"}
 {"key": "hair:french_bob"}
 {"key": "hair:french_braid"}
@@ -3057,6 +3065,7 @@
 {"key": "hair:hair_whorl"}
 {"key": "hair:haki_hair"}
 {"key": "hair:half_cornrows"}
+{"key": "hair:half_up_space_buns"}
 {"key": "hair:haneke"}
 {"key": "hair:hanging_swept_bangs"}
 {"key": "hair:hansamu_shoto"}
@@ -3067,6 +3076,7 @@
 {"key": "hair:hi_top_fade"}
 {"key": "hair:high_and_tight"}
 {"key": "hair:high_fade"}
+{"key": "hair:high_layers"}
 {"key": "hair:highlights"}
 {"key": "hair:hisashigami"}
 {"key": "hair:hishigata_shiruetto"}
@@ -3088,8 +3098,10 @@
 {"key": "hair:induction_cut"}
 {"key": "hair:inward_ends"}
 {"key": "hair:iron_perm"}
+{"key": "hair:italian_bob"}
 {"key": "hair:ivy_league"}
 {"key": "hair:iyaringu_kara"}
+{"key": "hair:jelly_perm"}
 {"key": "hair:jheri_curl"}
 {"key": "hair:jiazitou"}
 {"key": "hair:jinqian_shuwei"}
@@ -3145,6 +3157,8 @@
 {"key": "hair:marumage"}
 {"key": "hair:mash_bob"}
 {"key": "hair:messy_bun"}
+{"key": "hair:micro_braids"}
+{"key": "hair:microlocs"}
 {"key": "hair:mid_fade"}
 {"key": "hair:mimikakushi"}
 {"key": "hair:mitsuwa_mage"}
@@ -3157,6 +3171,7 @@
 {"key": "hair:mop_top"}
 {"key": "hair:mori_hair"}
 {"key": "hair:mullet"}
+{"key": "hair:muma_juan"}
 {"key": "hair:mutton_chops"}
 {"key": "hair:nage_shimada"}
 {"key": "hair:nakazori"}
@@ -3228,6 +3243,7 @@
 {"key": "hair:shintaro_gari"}
 {"key": "hair:short_bob"}
 {"key": "hair:short_boxed_beard"}
+{"key": "hair:short_wolf"}
 {"key": "hair:shuibowen_juan"}
 {"key": "hair:shuyin_ji"}
 {"key": "hair:side_cornrows"}
@@ -3312,6 +3328,7 @@
 {"key": "hair:yamamoto_cut"}
 {"key": "hair:yanwei"}
 {"key": "hair:yarn_braids"}
+{"key": "hair:yeosin_meori"}
 {"key": "hair:yinyang_tou"}
 {"key": "hair:yoko_hyogo"}
 {"key": "hair:yuiwata"}

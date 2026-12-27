@@ -5818,9 +5818,12 @@
 {"key": "hair:bangs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page", "wikidata"]}
 {"key": "hair:bantu_knots", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:bao_ji", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:bardot_bangs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:beach_waves", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:beardstache", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:beehive", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:binsogi", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page"]}
+{"key": "hair:birkin_bangs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:bixie", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:blowout", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:bocchan_gari", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5840,6 +5843,7 @@
 {"key": "hair:bunkin_takashimada", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page", "wikidata"]}
 {"key": "hair:burst_fade", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:butterfly_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:butterfly_locs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:caesar_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:caul_hair", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:centauri_hairstyle", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5854,6 +5858,7 @@
 {"key": "hair:chonmage_style", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-digital-kami"]}
 {"key": "hair:chui_ji", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:circle_beard", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:collarbone_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:comb_over", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:comma_hair", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:conk", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5868,10 +5873,12 @@
 {"key": "hair:czupryna", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:dali_moustache", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:dandy_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:danjuan_tou", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:devilock", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:dido_flip", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:dojo_hige", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:down_perm", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:drop_fade", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:ducktail", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:ducktail_beard", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:duoma_ji", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5903,6 +5910,7 @@
 {"key": "hair:fontange", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page"]}
 {"key": "hair:forkbeard", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:forward_curl", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-digital-kami"]}
+{"key": "hair:freeform_locs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:french_bangs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:french_bob", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:french_braid", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-digital-kami", "book-onnanoko-no-kamigata", "web-page", "wikidata"]}
@@ -5928,6 +5936,7 @@
 {"key": "hair:hair_whorl", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-paryi-kami", "web-page"]}
 {"key": "hair:haki_hair", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:half_cornrows", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-mangachara-no-kamigata", "web-page"]}
+{"key": "hair:half_up_space_buns", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:haneke", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-paryi-kami"]}
 {"key": "hair:hanging_swept_bangs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/bangs", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-paryi-kami", "web-page"]}
 {"key": "hair:hansamu_shoto", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5938,6 +5947,7 @@
 {"key": "hair:hi_top_fade", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:high_and_tight", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:high_fade", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:high_layers", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:highlights", "domain": "visual-basics", "category": "hair", "subcategory": "hair/colour", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page", "wikidata"]}
 {"key": "hair:hisashigami", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:hishigata_shiruetto", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -5959,8 +5969,10 @@
 {"key": "hair:induction_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:inward_ends", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-digital-kami", "book-mangachara-no-kamigata", "book-onnanoko-no-kamigata", "book-paryi-kami", "web-page"]}
 {"key": "hair:iron_perm", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:italian_bob", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:ivy_league", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:iyaringu_kara", "domain": "visual-basics", "category": "hair", "subcategory": "hair/colour", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:jelly_perm", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:jheri_curl", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:jiazitou", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:jinqian_shuwei", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -6016,6 +6028,8 @@
 {"key": "hair:marumage", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page", "wikidata"]}
 {"key": "hair:mash_bob", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-mangachara-no-kamigata", "book-onnanoko-no-kamigata", "web-page"]}
 {"key": "hair:messy_bun", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:micro_braids", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:microlocs", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:mid_fade", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:mimikakushi", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page"]}
 {"key": "hair:mitsuwa_mage", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -6028,6 +6042,7 @@
 {"key": "hair:mop_top", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:mori_hair", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-digital-kami", "book-onnanoko-no-kamigata", "wikidata"]}
 {"key": "hair:mullet", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:muma_juan", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:mutton_chops", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:nage_shimada", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:nakazori", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -6099,6 +6114,7 @@
 {"key": "hair:shintaro_gari", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:short_bob", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page"]}
 {"key": "hair:short_boxed_beard", "domain": "visual-basics", "category": "hair", "subcategory": "hair/facial-hair", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:short_wolf", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:shuibowen_juan", "domain": "visual-basics", "category": "hair", "subcategory": "hair/texture", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:shuyin_ji", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:side_cornrows", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-mangachara-no-kamigata", "web-page"]}
@@ -6183,6 +6199,7 @@
 {"key": "hair:yamamoto_cut", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:yanwei", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:yarn_braids", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "hair:yeosin_meori", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:yinyang_tou", "domain": "visual-basics", "category": "hair", "subcategory": "hair/length", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "hair:yoko_hyogo", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-onnanoko-no-kamigata", "web-page"]}
 {"key": "hair:yuiwata", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}

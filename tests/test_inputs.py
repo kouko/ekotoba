@@ -942,13 +942,15 @@ def test_every_common_or_new_hair_word_is_verified_or_explained(built):
     verified = verified_words(built, words)
     required = {row["id"] for row in stored("records/required")}
 
-    assert len(words) == 589
+    assert len(words) == 605
     assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
     assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
     assert {"hair:victory_rolls", "hair:messy_bun", "hair:balayage", "hair:zongjiao"} <= verified.keys()
     assert {"braided_base", "flipped_bangs", "jellyfish_cut", "hair_over_face"} <= verified.keys()
     assert {"hair:box_braids", "hair:goddess_locs", "hair:low_bun", "hair:kennipumori", "hair:money_piece"} <= verified.keys()
-    assert verified.keys() == priority_outcomes("verified", HAIR_RESEARCH)
+    assert {"hair:beach_waves", "hair:collarbone_cut", "hair:short_wolf", "hair:micro_braids"} <= verified.keys()
+    # The open hair rings are neither common nor new, but got another text here.
+    assert verified.keys() | {"hair_rings"} == priority_outcomes("verified", HAIR_RESEARCH)
     # These are no words of the dataset: only a Korean name was found, or the pages agree on no single look.
     assert (words.keys() - verified.keys()) | {"hair:drop_cut", "hair:knot_bun", "hair:scruffy_beard"} == (
         priority_outcomes("unverified", HAIR_RESEARCH) | priority_outcomes("left out", HAIR_RESEARCH)
@@ -961,7 +963,7 @@ def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
     words, unverified = described_hair_words(), priority_outcomes("unverified", HAIR_RESEARCH)
 
     assert {"hair:stick_perm", "hair:conk", "hair:induction_cut", "hair:shikha", "hair:wool_curl"} <= unverified
-    assert {"hair:honda_mage"} <= unverified
+    assert {"hair:honda_mage", "hair:danjuan_tou", "hair:muma_juan", "hair:microlocs", "hair:freeform_locs"} <= unverified
     # Two books of one language, and tags that no page describes.
     assert {"folded_twintails", "plant_hair", "colored_sidelocks", "hair_floating_upwards"} <= unverified
     assert not {"braided_twintails", "half_crown_braid"} & {row["key"] for row in stored("selection")}  # held under other keys

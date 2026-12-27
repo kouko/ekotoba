@@ -1000,7 +1000,7 @@
 {"list": "9784839959654", "row": "前髪アップのショートヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:raised_bangs_short_hair", "reason": "Plain compound of concepts that stand alone: raised bangs (new) + short hair (ek-000008)"}
 {"list": "9784839959654", "row": "センターパートのミディアムヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:centre_part_medium", "reason": "Plain compound of parted bangs (ek-000202) and medium hair (ek-000112)."}
 {"list": "9784839959654", "row": "前髪を立ち上げて斜めに流したミディアムヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:raised_swept_bangs_medium_hair", "reason": "Plain compound of concepts that stand alone: raised bangs (new) + swept bangs (ek-000301) + medium hair (ek-000112)"}
-{"list": "9784839959654", "row": "前髪を斜めに流したショートウルフ", "page": 33, "outcome": "left-out", "key_or_id": "hair:short_plus_wolf", "reason": "Plain compound: short hair + wolf cut (once also + swept bangs), all stand."}
+{"list": "9784839959654", "row": "前髪を斜めに流したショートウルフ", "page": 33, "outcome": "left-out", "key_or_id": "hair:short_plus_wolf", "reason": "Plain compound: short wolf cut (hair:short_wolf) + swept bangs, both stand."}
 {"list": "9784839959654", "row": "ウルフヘア", "page": 33, "outcome": "held", "key_or_id": "ek-004357", "reason": ""}
 {"list": "9784839959654", "row": "前髪下ろしたショートヘア", "page": 33, "outcome": "left-out", "key_or_id": "hair:bangs_down_short_hair", "reason": "Plain compound of concepts that stand alone: bangs (new) + short hair (ek-000008)"}
 {"list": "9784839959654", "row": "立てる、固める", "page": 34, "outcome": "added", "key_or_id": "hair:sakadatsu", "reason": ""}
@@ -1055,7 +1055,7 @@
 {"list": "9784839959654", "row": "お姫様風のアレンジ", "page": 45, "outcome": "left-out", "key_or_id": "hair:princess_arrangement", "reason": "caption phrase, no name: three French braids gathered into an updo"}
 {"list": "9784839959654", "row": "ツインテール", "page": 46, "outcome": "held", "key_or_id": "ek-000039", "reason": ""}
 {"list": "9784839959654", "row": "ピッグテール", "page": 46, "outcome": "held", "key_or_id": "ek-000547", "reason": ""}
-{"list": "9784839959654", "row": "変則ツインテール", "page": 46, "outcome": "held", "key_or_id": "ek-000726", "reason": ""}
+{"list": "9784839959654", "row": "変則ツインテール", "page": 46, "outcome": "added", "key_or_id": "folded_twintails", "reason": ""}
 {"list": "9784839959654", "row": "分け目をジグザグ", "page": 46, "outcome": "left-out", "key_or_id": "hair:zigzag_parting", "reason": "Phrase; parted hair (ek-002980) covers it and no source gives the zigzag line a name."}
 {"list": "9784839959654", "row": "ポニーテール", "page": 47, "outcome": "held", "key_or_id": "ek-000067", "reason": ""}
 {"list": "9784839959654", "row": "女性のロングヘア", "page": 48, "outcome": "held", "key_or_id": "ek-000003", "reason": ""}
@@ -1126,7 +1126,7 @@
 {"list": "9784839959654", "row": "サイドバング", "page": 69, "outcome": "held", "key_or_id": "ek-000065", "reason": ""}
 {"list": "9784839959654", "row": "男性のショートヘア", "page": 70, "outcome": "held", "key_or_id": "ek-000008", "reason": ""}
 {"list": "9784839959654", "row": "刈り上げ", "page": 70, "outcome": "added", "key_or_id": "hair:kariage", "reason": ""}
-{"list": "9784839959654", "row": "ショートウルフ", "page": 70, "outcome": "left-out", "key_or_id": "hair:short_plus_wolf", "reason": "Plain compound: short hair + wolf cut (once also + swept bangs), all stand."}
+{"list": "9784839959654", "row": "ショートウルフ", "page": 70, "outcome": "added", "key_or_id": "hair:short_wolf", "reason": ""}
 {"list": "9784839959654", "row": "立ち上げた前髪", "page": 70, "outcome": "added", "key_or_id": "hair:raised_bangs", "reason": ""}
 {"list": "9784839959654", "row": "つむじ", "page": 70, "outcome": "added", "key_or_id": "hair:hair_whorl", "reason": ""}
 {"list": "9784839959654", "row": "レイヤーショート", "page": 71, "outcome": "left-out", "key_or_id": "hair:length_plus_layers", "reason": "Plain compound: long hair or short hair + layered hair, all stand."}
