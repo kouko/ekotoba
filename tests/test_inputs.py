@@ -274,11 +274,26 @@ def test_adult_words_sentences_remain():
     assert "**Adult words** are part of the dataset and appear in ordinary results." in skill
 
 
+HIGHEST_COUNT = "- 一般標籤的使用次數取四份標籤清單中的最高值；"
+
+
+def takes_the_highest_count(rules):
+    """Return whether a rule begins with the whole sentence, so that no word before it can deny it."""
+    return any(line.startswith(HIGHEST_COUNT) for line in rules.splitlines())
+
+
+@pytest.mark.parametrize(("rule", "accepted"), [
+    (HIGHEST_COUNT + "媒材標籤不看使用次數。", True), ("- 不是" + HIGHEST_COUNT[2:] + "只看一份。", False),
+])
+def test_only_the_plain_sentence_states_the_highest_count(rule, accepted):
+    assert takes_the_highest_count(rule) is accepted
+
+
 def test_readme_takes_the_highest_count_of_the_lists():
     readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
     rules = readme.split("## 收錄規則")[1].split("\n## ")[0]
 
-    assert "一般標籤的使用次數取四份標籤清單中的最高值；" in rules
+    assert takes_the_highest_count(rules)
     assert "候選詞取自 `tagcomplete`，使用次數也是" not in readme
 
 

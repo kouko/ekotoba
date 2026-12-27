@@ -493,6 +493,16 @@ def _mapped_tags(mappings, lists):
     return claims
 
 
+def _highest_general_counts(texts):
+    """Return {normalised general tag: (its highest count, the tag, the list that gives it)}."""
+    highest = {}
+    for source, tag, category, count in _counted_tags(texts):
+        key, uses = normalise(tag), _uses(source, tag, count)
+        if category == GENERAL and (key not in highest or uses > highest[key][0]):
+            highest[key] = uses, tag.replace(" ", "_"), source
+    return highest
+
+
 def _with_highest_counts(claims, texts, mappings, inputs):
     """Return the claims with the tag, count and English name of each tag that the highest count admits.
 
@@ -505,28 +515,24 @@ def _with_highest_counts(claims, texts, mappings, inputs):
         normalise(row["anime_tag"]): row["key"] for row in mappings
         if "anime_tag" in row and normalise(row["anime_tag"]) in map(normalise, row.get("same_tags", []))
     }
-    highest, best = {}, {}
-    for source, tag, category, count in _counted_tags(texts):
+    for source, tag, category, count in _counted_tags({COUNT_SOURCE: texts.get(COUNT_SOURCE, [])}):
         key, uses = normalise(tag), _uses(source, tag, count)
-        if key in gained and category == GENERAL and (key not in best or uses > best[key][0]):
-            best[key] = uses, tag.replace(" ", "_"), source
-        if source == COUNT_SOURCE and (key in chosen or category == META or category == GENERAL and uses >= THRESHOLD):
+        if key in chosen or category == META or category == GENERAL and uses >= THRESHOLD:
             kept.add(key)
-        elif category != GENERAL or uses < THRESHOLD or key in kept:
-            continue
-        elif key not in highest or uses > highest[key][0]:
-            highest[key] = uses, tag.replace(" ", "_"), source
+    highest = _highest_general_counts(texts)
+    common = {key: facts for key, facts in highest.items() if facts[0] >= THRESHOLD and key not in kept}
     corrections = read_rows(Path(inputs, "corrections.jsonl"), optional=True)
     aliases = {normalise(row["add"]) for row in corrections if row["field"] == "tag_aliases" and "add" in row}
     selection = read_rows(Path(inputs, "selection.jsonl"), optional=True)
-    owners = (kept | highest.keys()) - {
+    owners = (kept | common.keys()) - {
         normalise(row["key"]) for row in selection if row["status"] in ("rejected", "review")
     }
     aliases |= {
         normalise(claim["value"]) for claim in claims
         if claim["field"] == "tag_aliases" and normalise(claim["key"]) in owners
     }
-    admitted = {key: facts for key, facts in highest.items() if key not in aliases}
+    admitted = {key: facts for key, facts in common.items() if key not in aliases}
+    best = {key: highest[key] for key in gained if key in highest}
     claims = [
         claim for claim in claims
         if claim["field"] not in ("anime_tag", "usage_count")

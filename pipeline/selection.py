@@ -223,7 +223,7 @@ def _read_style_terms(inputs, facts):
         # The build joins claims by key; mappings.jsonl holds a tag under another key.
         _check(tag is None or normalise(tag) == key, f"style term {row['key']} must have its anime tag {tag} as key")
         is_tag = key in facts and normalise(facts[key]["tag"] or "") == key
-        _check(tag is None or is_tag, f"style term {row['key']}: the count source has no such tag")
+        _check(tag is None or is_tag, f"style term {row['key']}: no list that counts tags has such a common tag")
         _check(tag is not None or not is_tag, f"style term {row['key']} is an anime tag; say so, or use another key")
         terms[key] = row
     return terms

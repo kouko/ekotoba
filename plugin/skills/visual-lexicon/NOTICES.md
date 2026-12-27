@@ -12,7 +12,7 @@ id. The licence texts are copied from the sources at the versions named here, un
 - Licence: MIT
 
 Used for Chinese descriptions, in `data/descriptions-amenorira.jsonl`, and for Chinese names and synonyms.
-Also used for the anime tags, usage counts and English names of some words whose highest count it has.
+Also used for tag aliases, and for the anime tags, usage counts and English names of some words whose highest count it has.
 Changed: converted from Simplified to Traditional Chinese.
 
 This version was published under this MIT licence:

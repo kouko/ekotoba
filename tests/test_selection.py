@@ -297,12 +297,14 @@ def test_style_term_with_a_mapped_tag_keeps_its_own_key(root):
     assert ids(root) == {"hair:rare": ("ek-000001", "selected")}
 
 
-@pytest.mark.parametrize(
-    "term", [{"key": "impasto"}, {"key": "typo", "anime_tag": "typo"}, {"key": "x", "anime_tag": "impasto"}]
-)
-def test_style_term_must_say_whether_it_is_a_tag(root, term):
+@pytest.mark.parametrize(("term", "reason"), [
+    ({"key": "impasto"}, "is an anime tag"),
+    ({"key": "typo", "anime_tag": "typo"}, "no list that counts tags has such a common tag"),
+    ({"key": "x", "anime_tag": "impasto"}, "must have its anime tag impasto as key"),
+])
+def test_style_term_must_say_whether_it_is_a_tag(root, term, reason):
     write_rows(root / "inputs" / "style-terms.jsonl", term)
-    with pytest.raises(SelectionError, match=term["key"]):
+    with pytest.raises(SelectionError, match=f"{term['key']}.*{reason}"):
         listed(root)
 
 

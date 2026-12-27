@@ -30,7 +30,7 @@ REQ-8 — The README states the rule
 - An existing entry that already has an anime tag takes a same-meaning tag as a tag alias. agent-decided: an entry holds one anime tag; most such cases are renamed tags, whose old name the entry has.
 - Equal highest counts take the first list in the order named above. agent-decided: gives a stable result.
 - No rule for keeping tags in or out is added: `inputs/judging-guide.md` step 2 to 4 and `inputs/exclusion-rules.json` apply unchanged. user-decided: 「這次只改出現次數的計算方式 不要額外追加其他的過濾邏輯」.
-- A tag joins an existing entry when a list itself names the two tags as the same one, through its alias column, or when the entry has the same English name and the texts show the same meaning. Other tags that look alike get their own entries, as today. agent-decided: Acceptance #1 and the flow of the intent ask that a tag with the same meaning joins; with the alias column alone, one thing had two entries. This adds no rule for keeping tags in or out.
+- A tag joins an existing entry when a list itself names the two tags as the same one, through its alias column: one is an alias of the other, or both have an alias in common and the texts show the same meaning. It also joins when the entry has the same English name and the texts show the same meaning. An alias pair does not join when the alias is also a tag of its own in a list, or already a word from another source, and the texts show another meaning, as with striped_headwear and striped_hat, or the Y2K aesthetic and y2k_fashion; both keep their entries. Other tags that look alike get their own entries, as today. agent-decided: Acceptance #1 and the flow of the intent ask that a tag with the same meaning joins; with the alias column alone, one thing had two entries. This adds no rule for keeping tags in or out.
 - Names, synonyms and descriptions come from the pinned lists; an empty name stays empty. No page is fetched. Pinned by the intent's Constraints.
 - When a list was removed from the register, the highest count is that of the lists that are left. agent-decided: follows how removed sources work today.
 
@@ -53,7 +53,7 @@ The command answers at once, so there is no progress output.
 | case | what the user does | what they see |
 |---|---|---|
 | new word, by tag or name | `ekotoba search duo` | the entry is listed with its Chinese and Japanese names, tag and usage count; exit 0 |
-| new word in full | `ekotoba show duo` | the usual fields; the usage count is 1375818 with the list it comes from; values are marked 未確認, like other general tags outside the most used; exit 0 |
+| new word in full | `ekotoba show duo` | the usual fields; the usage count is 1375818 with the list it comes from; values are marked 未確認, like other general tags outside the fixed core of 300; exit 0 |
 | new tag with the meaning of an existing entry | `ekotoba search "newsboy cap"` | the existing entry; `show` lists the new tag under 標籤別名, its Chinese name fills the empty 中文名稱, and the entry's count stays 19856; exit 0 |
 | a language without a name in the lists | `ekotoba show <tag>` | （無資料） for that name; exit 0 |
 | existing word | `ekotoba show long_hair` | the same as before; exit 0 |
