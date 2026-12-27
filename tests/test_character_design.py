@@ -16,7 +16,7 @@ TEMPLATE = SKILL / "templates" / "character-file.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
 MARKS = {"你決定的", "AI 補的", "還沒決定"}
 RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
-SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
+SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理|めめんち|松岡|配色アイデア帳|鷹氏シミ) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
 
 
 def sections(text):
@@ -63,8 +63,8 @@ def template():
     ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
     ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
     ("表情", ["混合表情"]),
-    ("配色", ["常用色", "角色標示色"]),
-    ("服裝", ["整套輪廓", "上半身", "下半身", "連身", "鞋子"]),
+    ("配色", ["常用色", "顏色的由來", "角色標示色"]),
+    ("服裝", ["整套輪廓", "設計重點", "上半身", "下半身", "連身", "鞋子"]),
     ("可以改和不能改的", ["可以改", "不能改"]),
 ])
 def test_template_has_the_fields(template, section, fields):
