@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-27-character-design-skill",
-  "content_digest": "b0708ff8e64e8bd8c721239427a0147ee00d8899",
+  "content_digest": "ad897ed959753207e7b2e173e0c06629a1e2c495",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
       "reused_run": {
-        "head_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
-        "ran_at": "2026-12-26T20:34:16.628362+00:00",
-        "content_digest": "b0708ff8e64e8bd8c721239427a0147ee00d8899"
+        "head_sha": "474b3266d1ff0e0449cc3fa46d4049b689d02cbf",
+        "ran_at": "2026-12-27T03:48:57.453702+00:00",
+        "content_digest": "ad897ed959753207e7b2e173e0c06629a1e2c495"
       }
     },
     {
@@ -22,54 +22,84 @@
   ],
   "verdicts": [
     {
+      "reviewer": "skill-reviewer-background",
       "vendor": "anthropic",
       "model": "claude-opus-5-6",
-      "verdict": "PASS",
-      "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
-      "review_target_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
-      "findings": [],
-      "reviewer": "reviewer-skill",
       "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
+      "review_target_sha": "9865076bf7070b2586e77fb1c0075034e7bed20d",
       "dimension_scores": {
-        "omission": "PASS",
-        "ambiguity": "PASS",
-        "inconsistency": "PASS",
-        "incorrect-fact": "PASS",
-        "missing-population": "PASS",
-        "user-judgment-leak": "PASS",
-        "deletion-first": "PASS"
-      }
+        "omission": "PASS — every Acceptance line has an instruction or a template field; the only gap is a listing text no agent executes",
+        "ambiguity": "PASS — I agree the five wording gaps already reported to the user are no worse than stated; none makes an executor lose data or write without consent",
+        "inconsistency": "PASS — one nit, where the template's default cells differ from the stated rule for open rows",
+        "incorrect-fact": "PASS_WITH_NOTES — 10 cited web pages were opened and support their claims, with one nit; the book page citations and the Adobe archetypes page (HTTP 403) were not independently checked",
+        "missing-population": "PASS — colour shares, head ratios and the three-second figure state their scope, and those without a reliable source say so",
+        "user-judgment-leak": "PASS — questions to the user concern the character, consent to save, or a taken name; the image-service notice states where the data goes and that quota may be used",
+        "deletion-first": "PASS — the background section is an explicit user request (REQ-22), and the example rewrite answers the copied-example failure recorded in the spec"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/templates/character-file.md:22",
+          "text": "nitpick (non-blocking): Rows start as 還沒決定 with （未確認） in the last column, here and in most later tables. Line 10 of the same file and the lookup rules in SKILL.md say a 還沒決定 row holds —. An agent that leaves an open row untouched on an early save would record a lookup result for an empty item.",
+          "fix": "Set the last column of every row that starts as 還沒決定 to —, and change test_every_item_shows_who_decided_it_and_its_lookup_result only if it stops passing. It already accepts —, and 未確認 still appears in the template comment."
+        },
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/concept.md:70",
+          "text": "nitpick (non-blocking): The realsound interview is cited for drawing first and for order not mattering, and both are in it. The designer also calls his case unusual (珍しい体験) and says the orthodox way starts from the settings (オーソドックスなやり方だと、はじめに設定があり). The retelling omits this, so his case reads as more typical than the source says.",
+          "fix": "Add one clause after 'the story followed': 'he calls this unusual; normally the settings come first'."
+        },
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "/Users/kouko/GitHub/ekotoba/.claude-plugin/marketplace.json:11",
+          "text": "suggestion (non-blocking): plugin.json and README.md now mention character design, but the marketplace entry for the same plugin still carries the old description. Someone browsing the marketplace listing would not learn that the skill exists.",
+          "fix": "Append the sentence added to plugin.json, 'Also turns an idea for a character into a reusable character file through conversation.', to the plugin description on this line."
+        }
+      ]
     },
     {
+      "reviewer": "code-reviewer-background",
       "vendor": "anthropic",
       "model": "claude-opus-5-6",
+      "lens": "code",
       "verdict": "PASS",
       "reviewed_sha": "e916809fbb0afaecb5f2d2ae2d3ff6660f865fa8",
-      "review_target_sha": "1d2617b19dd1895e9718913f3311b772446eba94",
-      "findings": [],
-      "reviewer": "reviewer-code",
-      "lens": "code",
+      "review_target_sha": "9865076bf7070b2586e77fb1c0075034e7bed20d",
       "dimension_scores": {
-        "security": "PASS",
-        "architecture": "PASS",
-        "correctness": "PASS",
+        "security": "PASS — only Markdown, two manifest fields and a read-only test are added; tag quoting for the shell stays with visual-lexicon, and sending a description to an image service needs the user's request plus a notice",
+        "architecture": "PASS — character-design reaches the vocabulary only through the visual-lexicon skill, and plugin/skills/visual-lexicon has no diff",
+        "correctness": "PASS — named paths exist; find, show and check behave as SKILL.md describes; low_ponytail, 1920s_(style) and child all return 確認",
         "naming": "PASS",
-        "tests": "PASS",
+        "tests": "PASS — tests/test_character_design.py 27 passed, none skipped; tests/test_plugin.py 26 passed; five mutations and the pre-background template each turned the matching test red",
         "refactoring": "PASS",
-        "cross-task-coherence": "PASS",
-        "external-surface-grounding": "PASS",
-        "principles-conformance": "PASS",
+        "cross-task-coherence": "PASS — template fields, SKILL.md section names and method files agree; REQ-1 to REQ-22 are each covered by a plan task",
+        "external-surface-grounding": "PASS — the only surface called is the sibling visual-lexicon skill, which SKILL.md names by path and whose commands I ran; no platform image API is assumed",
+        "principles-conformance": "PASS — tags must come from a lookup and carry a result, methods carry a source or an own-suggestion mark, and lookups stay offline",
         "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
-        "deliberate-simplification": "PASS",
-        "deletion-first": "PASS"
-      }
+        "deliberate-simplification": "PASS — no code shortcut was taken; leaving out a file validator is recorded in the spec with its reason",
+        "deletion-first": "PASS — no unrequested behaviour, flag or forwarding module found; the constraint-sheet template was merged away"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "anchor": ".claude-plugin/marketplace.json:11",
+          "text": "suggestion (non-blocking): The marketplace entry's description was identical to plugin.json's at the diff base. Only plugin.json gained the character sentence, so someone browsing the marketplace does not learn that the plugin designs characters. Installation and skill triggering are unaffected.",
+          "fix": "Append the sentence from plugin/.claude-plugin/plugin.json, 'Also turns an idea for a character into a reusable character file through conversation.', to the description on this line."
+        }
+      ]
     }
   ],
   "findings": [],
   "selection": null,
-  "intent_confirmed_sha": "30fd5440e4247f0d830d170e6240c374017ba537",
-  "tested_commit": "13b0fcb",
-  "reviewed_commit": "5c1f80f5358be341c7b2fabb5ba2cb8a12134aef",
+  "intent_confirmed_sha": "b4c51dd19d3a3d5d86afcce685f848936d29ac13",
+  "tested_commit": "474b326",
+  "reviewed_commit": "9865076bf7070b2586e77fb1c0075034e7bed20d",
   "acceptance_status": [
     {
       "acceptance": 1,
@@ -153,6 +183,10 @@
     },
     {
       "acceptance": 21,
+      "status": "works"
+    },
+    {
+      "acceptance": 22,
       "status": "works"
     }
   ]
