@@ -23,7 +23,9 @@ relative to this file's folder, except `scenes/` and `characters/`, in the user'
 | Means a saved picture, by title or file, or the one just saved in this conversation | "Change a saved picture" |
 
 To say who is where, or what someone ordinarily does there, is an idea and not yet a story:
-「一個人在咖啡店看窗外」. A story says what happens or has happened: 「她把鑰匙還給前房東」. `[own suggestion]`
+「一個人在咖啡店看窗外」. In a story something happens that changes something, 「她把鑰匙還給前房東」, or
+the user calls it the story. If unsure, keep every word and treat it as an idea, with the four other
+stories. `[own suggestion]`
 
 ## Which file to read
 
@@ -108,8 +110,8 @@ picture's world: reality, changed by what stands under 和現實不同的地方.
 **Who decided.** What the user said or chose is 你決定的 and keeps its meaning. What you add or infer
 is AI 補的, also after 「你決定」 or 「再特別一點」. A yes to the whole setting changes no mark. Of an
 option or story that they chose, what you had stated is 你決定的; all you add to it is AI 補的. A row
-has the mark of its main content, and a note marks each point that the other side decided, small
-details too:
+has the mark of its main content, and a note marks each point that the other side decided, an
+added size or material too:
 「長外套，深藍色（AI 補的）」 in the user's row.
 
 **Limits.** Set none on theme, intensity or number of people. Never sexualise a minor.
@@ -196,7 +198,8 @@ ordinary, then change the part that matters most of what you added: how the stor
 moment or the thing that belongs only to it, the visible feeling, or how it is seen. All that the user
 said must still happen, and "Distance from reality" still holds. If there are numbered stories, say in
 one line that they can still be chosen, without listing them. Show the result as a direct change, but
-the complete setting if the moment changed.
+the complete setting if the moment changed, with one line on what else changed with it, such as view,
+light, time or title.
 
 **A direct change**, 「改成從店裡往外看」. Change what was asked and what it directly affects, such as
 the light and what can be seen after a new view. All other rows stay word for word. If the change

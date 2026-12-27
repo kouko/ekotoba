@@ -8,10 +8,10 @@ For the AI. Remove every comment from the finished file.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - A result in the last column is one of: 已確認, 只是相近, 找不到, 未確認. Write — if there is nothing to look up.
-- Keep the sentence about left and right below.
+- Keep the sentence about left and right below, and write every side in every row as it says, never a bare 「在她左邊」.
 -->
 
-左右一律以看圖的人為準；人物身上的左右，以人物自己為準。
+左右的寫法：畫面裡的位置寫「畫面左側」或「畫面右側」；身體的左右寫「她自己的左手」。
 
 ## 這張圖
 

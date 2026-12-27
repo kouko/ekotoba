@@ -42,7 +42,7 @@ These steps are not the marks 常見 and 少見: an impossible story can be eith
 | The user | Do |
 |---|---|
 | says nothing about a story | Make the story map. Give one worked-out story and four others |
-| tells what happens | Write that story as told, and no others. Fill in what came before or after only where they left it open. Go on with "The moment" |
+| clearly tells what happens | Write that story as told, and no others. Fill in what came before or after only where they left it open. Go on with "The moment" |
 | wants no story | Leave out the section 故事 and write no event into another section. Go on with "From feeling to visible things". A picture needs no forced story, only something that matters most in it (fukurou p.120) |
 
 ## The story map
