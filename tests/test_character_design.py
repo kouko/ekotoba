@@ -13,6 +13,7 @@ import pytest
 SKILL = Path(__file__).resolve().parent.parent / "plugin" / "skills" / "character-design"
 INSTRUCTIONS = SKILL / "SKILL.md"
 TEMPLATE = SKILL / "templates" / "character-file.md"
+DEFINITIONS = SKILL / "references" / "fields.md"
 MARKS = {"你決定的", "AI 補的", "還沒決定"}
 RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
 SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
@@ -61,7 +62,7 @@ def template():
     ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
     ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
     ("表情", ["混合表情"]),
-    ("配色", ["代表色", "常用色"]),
+    ("配色", ["常用色", "角色標示色"]),
     ("服裝", ["上半身", "下半身", "連身", "鞋子"]),
     ("可以改和不能改的", ["可以改", "不能改"]),
 ])
@@ -85,6 +86,26 @@ def test_only_an_outfit_gives_colours_a_share(template):
     assert {"上半身", "下半身", "連身", "鞋子"} <= set(garments)
     assert colours == ["配色組合", "主色", "副色", "重點色"]
     assert [row for row in tables(held["配色"]) if "比例" in row] == []
+
+
+# Acceptance 26
+
+
+def test_every_field_of_the_template_has_a_complete_definition(template):
+    """A row label, a column or a list item is defined in its own section; a column can also be defined in the first one, for all tables."""
+    held = {heading: tables(body) for heading, body in sections(DEFINITIONS.read_text(encoding="utf-8")).items()}
+    shared = next(iter(held))
+    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("項目", "欄") if kind in row and all(row.values())}
+    undefined = []
+    for heading, body in sections(template).items():
+        rows = tables(body)
+        items = [row["項目"] for row in rows] + re.findall(r"^- (.+)：$", body, re.MULTILINE)
+        columns = {column for row in rows for column in row} - {"項目"}
+        undefined += [(heading, item) for item in items if (heading, "項目", item) not in defined]
+        undefined += [(heading, column) for column in sorted(columns) if not {(heading, "欄", column), (shared, "欄", column)} & defined]
+
+    assert undefined == []
+    assert list(held)[1:] == list(sections(template))
 
 
 # Acceptance 2, 9

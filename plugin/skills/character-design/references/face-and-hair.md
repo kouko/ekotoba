@@ -81,7 +81,7 @@ Source: 双木樹 p.24–27. The book groups them by gender; any character can w
 | Female, short | Natural bob: pure, cute. Layered: light, energetic. Wolf bob: cool, androgynous. Bob longer at the front: sharp, stylish. Curly: warm, soft. Ends flipped out: natural, breezy |
 | Female, long | Straight: calm, mature. Loose waves: bright, romantic. Twin tails: youthful; their height changes the mood. Half-up: neat, dressy. Braided: warm, classic. 姫カット: distinctive, mysterious |
 
-Describe hair by length, texture, fringe, parting, how it is tied and one irregular detail that comes from this person's day or habits. Colours are in `colour.md`. `[own suggestion]`
+Settle each point that 髮型 in `fields.md` names; the irregular detail comes from this person's day or habits. Colours are in `colour.md`. `[own suggestion]`
 
 ## Make-up
 
@@ -95,8 +95,6 @@ Optional. Add it when the character usually wears it, or when the user asks. `[o
 | Blush | Colour, strength, place: cheeks, under the eyes, nose |
 | Lips | Colour, matte or glossy, full or blurred edge |
 
-Write "none" if the bare face matters to the character. Make-up that goes with one outfit is written under that outfit; make-up for one picture stays out of the file.
-
 ## Glasses, beard, moles, scars and horns
 
 | Feature | Variants and what they tend to feel like | Source |
@@ -107,4 +105,4 @@ Write "none" if the bare face matters to the character. Make-up that goes with o
 | Scar | Shape and length; hints at a past event | `[own suggestion]` |
 | Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species | 双木樹 p.33 |
 
-For each one, write the place, side and count, with left and right from the character's own view. For moles, scars and similar features, also write the present state of this one: how old it is, its colour, edge and surface against the skin around it, and whether it moves with the skin or pulls. `[own suggestion]`
+`fields.md` says in which section each stands, and how its place, side, count and present state are written. `[own suggestion]`

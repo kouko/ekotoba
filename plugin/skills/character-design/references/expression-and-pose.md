@@ -15,20 +15,19 @@ Exception: a state from the second row goes in the character file when the chara
 
 ## Four usual habits
 
-Fill all four, each as something a viewer can see. Derive them from this person, as `concept.md` does for an impression: a trait alone gives everyone who has it the same habits. [own suggestion]
+平常的習慣 in `fields.md` says what each holds. Derive all four from this person, as `concept.md` does for an impression: a trait alone gives everyone who has it the same habits. [own suggestion]
 
-| Field | Ask about this person | Note |
-|---|---|---|
-| 站姿 (stance) | How have work, day or body taught them to stand while they wait? | weight, back, shoulders, feet |
-| 視線 (gaze) | What have they learned to watch, or to avoid, when someone talks to them? | direction, eyelids, head angle |
-| 表情 (expression) | What have their days or past left on the face when nothing happens? | brows, eyelids, mouth |
-| 手的習慣動作 (hand habit) | What do the hands still do, or miss, when idle or nervous? | which hand, what it touches, how |
+| Field | Ask about this person |
+|---|---|
+| 站姿 (stance) | How have work, day or body taught them to stand while they wait? |
+| 視線 (gaze) | What have they learned to watch, or to avoid, when someone talks to them? |
+| 表情 (expression) | What have their days or past left on the face when nothing happens? |
+| 手的習慣動作 (hand habit) | What do the hands still do, or miss, when idle or nervous? |
 
 Example of the form, for one person only: a bell ringer who has lost most of her hearing turns her left ear to the speaker, chin down, and watches the mouth. [own suggestion]
 
 - Choose habits that also fit the character's clothes and fixed accessories. [own suggestion]
-- Left and right are the character's own.
-- Write the pose in plain visible words. Do not use the letter codes A, B, C, D and N for poses: they sort movement for drawing, and their author says that only he uses them (ポーズの定理 p.9–10, 29).
+- Do not use the letter codes A, B, C, D and N for poses: they sort movement for drawing, and their author says that only he uses them (ポーズの定理 p.9–10, 29).
 
 ## Four attitudes
 
@@ -65,7 +64,7 @@ Start from one basic expression and replace only one part: brows, eyes or mouth 
 | 静かな怒り | happy | brows, now angry | eyes and mouth smile, outer brows raised |
 | 感動 | happy | eyes, now crying | a smile with flowing tears |
 
-Always write which emotions are mixed, which one leads, and which part of the face shows each. Example [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
+Settle which emotions are mixed, which one leads, and which part of the face shows each; 表情 in `fields.md` gives the form. Example of the content [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
 
 Opposite parts can be combined on purpose to show a mixed emotion (カリマリカ p.134, 139–140; 360° p.154–155). Treat a mismatch as an error only when nobody intended it, and name the emotions of an intended mix. Take what the user asked for as intended, and name the mix in your reply. [own suggestion]
 
@@ -87,6 +86,6 @@ The questions about a blank face, a mix, strength, and face against pose belong 
 
 ## Poses that do not fit
 
-Optional: name a pose that would break the character, why, and what the character does instead, all visible. For example, a floating angel does not stand with both feet flat and firm on the ground (双木樹 p.66). Naming a replacement is an [own suggestion].
+Optional: name a pose that would break the character, as 不適合的姿勢和原因 in `fields.md` says. For example, a floating angel does not stand with both feet flat and firm on the ground (双木樹 p.66). Naming a replacement is an [own suggestion].
 
 For a character who streams, everyday actions such as waving or holding a microphone or a game controller can be noted; choose them by what the character really does (双木樹 p.111).

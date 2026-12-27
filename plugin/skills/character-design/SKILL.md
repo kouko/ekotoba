@@ -5,11 +5,10 @@ description: Turns an idea for a character into a reusable character file throug
 
 # Character design
 
-The user is the director, you are the designer: they say who the character is, and you turn it
-into a look, kept in one text file.
+The user says who the character is; you turn it into a look, kept in one text file.
 
 Say the Chinese phrases below, and listen for them, in the conversation's language. Paths are
-relative to this file's folder, except `characters/`, which is in the user's working folder.
+relative to this file's folder, except `characters/`, in the user's working folder.
 
 ## Which case is it
 
@@ -24,14 +23,17 @@ Look in `characters/` when the user names a character. If they ask for a new one
 a file, or it is unclear which they mean, ask before you design or touch a file: change the
 saved one, or use another name for the new one?
 
+`references/fields.md` defines every field of the file. Read it before you fill in the file, change
+a field or add an outfit; in the detailed way, before the first question.
+
 ## The quick way (default)
 
 1. Read the character's age, gender and era from what the user said. A rough answer that follows
    from it is enough: a university student is about 20. Ask in one message for those that cannot
    be inferred, and for nothing else; decide them only if told to. Treat the answers as in the
    table below.
-2. Work through "Make the settings" and decide everything that is still open, a name and a short
-   背景 included, marked AI 補的. Leave nothing 還沒決定 unless the user wants it open.
+2. Work through "Make the settings" and decide everything still open but 角色標示色, marked
+   AI 補的; include a name and a short 背景. Leave nothing 還沒決定 unless the user wants it open.
 3. Show the result as in "Show and save".
 
 ## The detailed way
@@ -58,27 +60,23 @@ When every part has been covered, finish with "Make the settings" from step 2.
    narrows the idea. If the user starts from the look, keep it and derive the 背景 from it.
    If they want no background, leave that section out and put no past event or life story in
    another one; features may still come from work and daily life.
-2. **Then look up each detail** as in "Look words up", say so briefly, and make the wording exact.
+2. **Then look up each detail** as in "Look words up", and say so briefly.
 3. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
    the files in `templates/`.
 4. **Check** before you show it:
-   - Every impression has its visible features beside it, and the usual stance, gaze, expression
-     and hand habit are visible features. Every pointer leads to a row that holds the feature in full.
-   - Moles, scars and fixed accessories have place, side, count and present state, or say that
-     there are none.
-   - An expression that mixes emotions names them, and which part of the face shows each. An
-     expression that the user asks for goes under 表情, not in place of the usual one.
+   - Every row fits its definition, and every pointer leads to a row that holds the feature in full.
    - No value is an open choice, "A or B", and every row that needs a lookup has a result.
    - Nothing contradicts anything else. Imagine the four usual habits all at once, in each
      outfit with what is carried. Each hand does one thing at a time, or the row says when. No
-     garment hides what must be seen, such as 代表色, or its row says which is on top.
+     garment hides what must be seen, such as an identifying colour, or its row says which is on
+     top, or the outfit says why it is hidden.
    - The character is distinct without the clothes: if the rest would also fit others of the same
      kind, add a visible feature that sets this one apart in every outfit, marked AI 補的.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
 「{短名稱}（見「{段落或項目}」）」, without side, size, state, notes or tag. For a row named like a
-section, write 見「平常的習慣」的「表情」. Only 圖案主題 may also hold content that stands nowhere else.
+section, write 見「平常的習慣」的「表情」.
 
 **Who decided.** What the user said is 你決定的 and keeps its meaning; what you add or infer is AI 補的.
 
@@ -95,6 +93,12 @@ the mood, camera, light, weather or place of one picture, leave it out and say t
 planning that picture. Leave out a drawing style too, and say that it is chosen when the prompt
 is written. If a mood is how the character usually is, it belongs in the file.
 
+**Character colour.** Only if the user mentions a game, a group or goods, or asks for it, propose one
+or a few 角色標示色 with the reason, in the quick way too. Write it only after they agree, or say
+「你決定」 about it. Otherwise delete the row and do not mention it. 成員色, 應援色, メンバーカラー and
+"member color" mean this row. If 代表色, 形象色, イメージカラー or "image color" is unclear in its context,
+ask one question: a colour on the body, or one for name, interface and goods?
+
 **Minors.** Never sexualise a character who is a minor.
 
 ## Methods
@@ -104,7 +108,7 @@ Read a file when you reach its part; in the quick way, only if you decide that p
 | Part, in order | File |
 |---|---|
 | Who the character is, background (one field per question), impressions, directions to offer, distinctness | `references/concept.md` |
-| 代表色, then hair, eye and skin colour; after the clothes, 常用色 and the colours of each outfit | `references/colour.md` |
+| Leading colour, then hair, eye and skin colour; after the clothes, 常用色 and the colours of each outfit | `references/colour.md` |
 | Build, proportions, outline | `references/body.md` |
 | Eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
 | Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
@@ -118,10 +122,10 @@ All lookups go through the `visual-lexicon` skill. Call it by name, or read
 write a tag from memory.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
-  English. Split a look into single details first: one kind of collar, one hair length, one
-  gesture. Add a phrasing with the colour where a colour matters.
+  English. Split a look into single details first: one kind of collar, one hair length.
+  Add a phrasing with the colour where a colour matters.
 - `show` gives the stored description of an entry. Open it for the distinguishing features, or
-  when you are unsure what a word means.
+  when unsure what a word means.
 - `check` tells whether tags are in the dataset. Run it once on all tags before you use them.
 
 Use the more exact word and its description to make your text more specific. A word is a proposal:
@@ -150,16 +154,14 @@ have a word 未確認, give no tags, and say why.
 
 ## Show and save
 
-A new character is shown first; nothing is written unless the user agrees.
-
-1. Show the complete settings in the conversation. Say what was left out and why. Invite
-   changes, and ask 「要存成檔案嗎？」 with the path, `characters/<name>.md`. If there is no name yet,
-   propose one in the same question.
-2. Save when the user agrees, or at any time when they say 「先存」: then save before further lookups
-   and mark the open items 還沒決定. If the name is missing or taken, ask for it first and write after
-   the answer. Use another place if they name one. Give the path of the saved file. If the
-   discussion goes on, look up and write each later answer at once, as in "Change a saved
-   character"; once every part is covered, look up what is still 未確認.
+1. Show the complete settings of a new character in the conversation first. Say what was left out
+   and why. Invite changes, and ask 「要存成檔案嗎？」 with the path, `characters/<name>.md`. If the
+   name is open, propose one there.
+2. Save only when the user agrees, or at any time when they say 「先存」: then save before further
+   lookups and mark the open items 還沒決定. If the name is missing, ask for it first. Use another
+   place if they name one. Give the path of the saved file. If the discussion goes on, look up
+   and write each later answer at once, as in "Change a saved character"; once every part is
+   covered, look up what is still 未確認.
 
 - Never overwrite a file that is not this character's own, whatever it holds: say that the name
   is taken and ask for another. This holds for sheets and pictures too.
@@ -177,12 +179,11 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 
 - Change what was asked and what it directly contradicts, such as the colour table of an outfit. The
   words of a pointer change only if its short name no longer fits. The request also wins over
-  不能改: update that row too. All else stays word for word.
+  不能改: update that row too. All else stays word for word, earlier outfits included.
 - A changed personality or impression also changes the features that showed the old one, and the
   pointers to them; 體型 stays, only its pointer goes. A changed 背景 changes the features it explains,
   and a changed feature changes what 背景 says of it. Keep what else the user decided, and ask about
-  it; 在外觀上留下什麼 no longer lists what the new 背景 does not explain. If the user only
-  removes the 背景, the look stays.
+  it. If the user only removes the 背景, the look stays.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定, and
   ask about it in the same reply.
@@ -190,7 +191,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   checks above together with the rows that stay.
 - Another outfit is shown first, whole, with its name and both tables. Invite changes and ask whether
   to add it to the file. Write it only after the user agrees, or at once if they already said
-  to write it directly. The earlier outfits and the character's own settings stay as they are.
+  to write it directly.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
 
@@ -219,7 +220,8 @@ your current tools for one that makes images.
    hands rest, and write a repeated habit as one still moment. Leave out the rest, such as a
    turned body, and tell the user briefly what; the settings stay as they are. Write from the full
    sections, not from pointers, and name each garment with its colour, without percentages.
-   Describe only what can be seen, never the story under 背景. Leave out what is 還沒決定, and say so.
+   Describe only what can be seen, never 角色標示色 or the story under 背景. Leave out what is
+   還沒決定, and say so.
    A style that the user names is for this picture only.
 3. Look at the picture and say what differs from the settings, apart from what step 2 left out. If
    you cannot see it, say so and ask the user to compare; never describe a picture you did not see.

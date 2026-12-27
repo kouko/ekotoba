@@ -1,6 +1,6 @@
 # Clothes
 
-Turn who the character is into garments that can be seen, item by item. Colours are in `colour.md`.
+Turn who the character is into garments that can be seen, item by item. Colours are in `colour.md`; 服裝 in `fields.md` says which garment stands in which row and how it is written.
 
 ## Start from identity
 
@@ -9,21 +9,6 @@ Clothes tell the viewer who someone is and what part they play (https://cinapse.
 Take the job, era, place and habits already known, and give each important one a visible garment or detail. Ask what this person's days need from the garment and what they have done to it. Example, for one person only: a piano tuner's waistcoat has one deep pocket, pulled long by the tuning lever. `[own suggestion]`
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
-
-## Write each garment
-
-`[own suggestion]` for this whole section.
-
-- Write the upper and the lower garment as separate items. Write a one-piece garment (dress, jumpsuit, robe worn alone) once, as a one-piece, and do not invent a separate lower garment. A long garment worn over trousers or a skirt, such as a 長衫, is the upper garment, with its length; the trousers or skirt are the lower one.
-- Write outer layers, footwear and accessories as their own items.
-- Name the kind of garment first, then its visible parts: collar, sleeves, length, fastening.
-
-For each garment, fill two more columns:
-
-| Column | What to write |
-|---|---|
-| 版型 (fit) | how close or loose it sits, and where on the body |
-| 材質 (material) | 「{布料}，{厚薄}，{軟硬}，{光澤}」: the cloth, thick or thin, soft or hard, matt or shiny |
 
 ## How the clothes are worn
 

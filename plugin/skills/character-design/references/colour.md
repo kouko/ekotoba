@@ -4,14 +4,12 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the representative colour (代表色) early, once motifs and personality are known (双木樹 p.48).
+1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
 2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## Hair, eye and skin colour
 
-Write all three. Give each a hue and how light, dark or muted it is, because a hue alone, such as "brown", leaves too much open. The reason for it comes from this person. `[own suggestion]`
-
-If one item has two colours, such as hair with lighter ends, write both and where each one is. Use the same form for garment colours. `[own suggestion]`
+Decide all three. A hue alone, such as "brown", leaves too much open; 臉與頭髮 in `fields.md` gives the form, which garment colours use too. The reason for each colour comes from this person. `[own suggestion]`
 
 ## Impressions of hues
 
@@ -27,8 +25,6 @@ Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue
 | Pink | gentleness, cuteness, love |
 | White | purity, innocence, sacredness, transparency |
 | Black | authority, darkness, coolness, villainy |
-
-In the character file, name the colour that gives an impression, not only "calm colours". What only one outfit shows stands under that outfit. `[own suggestion]`
 
 ## Shares of the area
 
@@ -49,7 +45,7 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 - For three roles, plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
 - Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in 「白色系：{衣物}（約 50%）、{衣物}（約 20%）」 with 約 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
 - Hair counts in the shares. Everyday skin does not; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair, keep them and add 「頭髮不計入」 under 配色組合. `[own suggestion]`
-- 代表色 stays visible in every outfit, though its share may differ. If an outfit is meant to hide it, say why. `[own suggestion]`
+- An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, 配色組合 says why. `[own suggestion]`
 
 ## Place of the accent
 
@@ -73,7 +69,7 @@ Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
 
 Ask one at a time, only for what is still open. `[own suggestion]`
 
-- Which colour should people remember this character by?
+- Should people recognise this character by a colour, or by something else, such as hair shape, an accessory or build?
 - Should the colours feel close and calm, or in strong contrast?
 - What should the eye go to first: the face, a garment or an object the character always carries?
 - Are there colours this character would never wear?
