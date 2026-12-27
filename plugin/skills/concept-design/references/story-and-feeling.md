@@ -14,7 +14,7 @@ Illustrators and editors say what they have understood before the work begins: h
 
 A guide for ordering illustrations separates what is required, what is wished for and what is left free: https://eshinavi.com/illustration-reference-guide/. The use here is `[own suggestion]`.
 
-- **Fixed**: everything the user said, also an ordinary idea. "One person" stays one person in view; someone else can matter without being seen.
+- **Fixed**: everything the user said, also an ordinary idea. One person who is named is the main person; others may stand in the background of a public place. If the user means alone, as in "only one" or 「一個人在快打烊的咖啡店」, someone else, such as staff, may be implied, but is seen only if the person still is alone.
 - **Open**: everything else. Fill it. Ask of a word already given what is missing: who gets it, where is it, what is done with it (fukurou p.140).
 - If the user describes a finished image, take its parts first and add only what it lacks (fukurou p.121).
 
@@ -65,7 +65,7 @@ A manga artist thinks of what comes before and after even for a single illustrat
 
 `[own suggestion]`
 
-- Name one thing or action that exists because of this event. Set it into each of the other four stories. If it still makes sense in one of them, it does not count.
+- Name one thing or action that exists because of this event. Set it into each of the other four stories and look for any reason why it could be there, not only yours. If there is one, it does not count.
 - With a given story, use three other stories that could happen in the same place for this test, and do not show them.
 - Usually the relation makes it particular, not the object: a ticket fits any terminal; a ticket that is held out to someone who has already turned away does not.
 - Say in the reply which one it is.

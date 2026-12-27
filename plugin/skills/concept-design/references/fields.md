@@ -48,7 +48,7 @@ For each person who matters: one `###` heading with a name or a short role, used
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 外觀 | Lets the person be drawn, and keeps a saved character the same person | For a saved character, where the file is and which outfit is worn. For anyone else, a look for this picture only: age, build, face, hair and clothes, as far as they are seen. For both, a state that only this picture has, such as wet shoulders. For a saved character also another outfit, hair or colour, but only if the user stated it for this picture | A look copied from the character file, or a change to it that the AI made up. A lasting character → a character file. A face or pose of this moment → 表情, 動作 | Saved: 「{名字}：{檔案路徑}，{服裝名稱}」, then what the user stated differently, 「只限這張圖：{不同的地方}（你決定的）」, then the state. — in the last column if it only points. Otherwise the parts from large to small, each as something seen |
+| 外觀 | Lets the person be drawn, and keeps a saved character the same person | For a saved character, where the file is and which outfit is worn. For anyone else, a look for this picture only: age, build, face, hair and clothes, as far as they are seen. For both, a state that only this picture has, such as wet shoulders. For a saved character also another outfit, hair or colour, but only if the user stated it for this picture | A look copied from the character file, or a change to it that the AI made up. A lasting character → a character file. A face or pose of this moment → 表情, 動作 | Saved: 「{名字}：{檔案路徑}，{服裝名稱}」, then what the user stated differently, 「只限這張圖：{不同的地方}（你決定的）」, then the state. If the user only named an outfit, details may be added, marked （AI 補的）. — in the last column if it only points. Otherwise the parts from large to small, each as something seen |
 | 表情 | Shows what the person feels, if the face can be seen | Brows, eyes, mouth and where the person looks, at this moment | The usual face of a saved character → its file. The name of a feeling alone → 感受 1 and on | What each part does. If the face is hidden or too small, say what is seen instead, such as the back of the head |
 | 動作 | Shows what happens, also when the face is not seen, and places people toward each other | How the body is held, what each hand does, and the distance to other people | What the event means → 這一刻. An object in full → its own row | One still moment that a body can do. Each hand does one thing |
 
@@ -82,7 +82,7 @@ The two or three objects that carry the story or, without a story, the feeling. 
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 主要物件 1 | The object that tells the most about what happens; it stays if space or detail is short | One object that would be missed if it were gone | A person → 人物. An object that only shows what kind of place it is → 其他物件 | As the columns below |
+| 主要物件 1 | The object that tells the most about what happens; it stays if space or detail is short | One object that would be missed if it were gone | A person → 人物. An object that only shows the place or adds a small trace → 其他物件 | As the columns below |
 | 主要物件 2 | Supports the first or stands against it, so that the two together tell something | As 主要物件 1 | As 主要物件 1 | As the columns below |
 | 主要物件 3（可省略） | Adds one more trace, such as of what came before | As 主要物件 1 | A repetition of what the first two tell | As the columns below. Leave out if two are enough |
 
@@ -110,7 +110,7 @@ What else is needed to know the place. Leave the section out if the main objects
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 其他物件 | Makes the place believable without taking the eye from the main objects | One object, one group of equal objects, or people who only belong to the place | An object that tells what happens → 主要物件. The room itself → 地點與年代. A lamp that gives the light → 光源 | One row and one short line each: the object with its kind or material. The rules for objects above hold here too |
+| 其他物件 | Makes the place believable without taking the eye from the main objects | One object, one group of equal objects, or people who only belong to the place; also a small trace that supports the story | An object that carries the story, always the one that belongs only to it → 主要物件. The room itself → 地點與年代. A lamp that gives the light → 光源 | One row and one short line each: the object with its kind or material. The rules for objects above hold here too |
 
 ## 構圖
 

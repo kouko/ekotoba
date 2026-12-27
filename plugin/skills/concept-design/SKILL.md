@@ -60,7 +60,7 @@ pictures.
 ## The slow way
 
 Ask one question per message, about one thing, in this order: feeling; story; people; what makes
-the feeling visible; place, time and weather; main objects; composition; light; colour; title. Skip
+the feeling visible; place; time and weather; main objects; composition; light; colour; title. Skip
 what is known. Look nothing up until the end.
 
 | The user answers | Do |
@@ -91,7 +91,7 @@ whatever its step.
 8. **Fill in** a copy of the template, following its note. Never edit the template itself.
 9. **Check** before you show it:
    - All that the user said is there with its meaning, and every row has its mark and, if it needs
-     a lookup, its result.
+     a lookup, its result; that includes every row under 其他物件.
    - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
    - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
      "Do the parts agree?" in `references/light-and-colour.md` are met.
@@ -136,8 +136,10 @@ tag from memory. Tell the user in one short line that you are looking words up, 
    English. Split a row into single details first. `references/fields.md` says which rows have no
    lookup.
 2. For each object, main or other, try more exact kinds too, such as a named chair design. Take one
-   only if it fits the rules for objects. `show` tells what an entry looks like.
-3. Run `check` once on all tags that you want to use.
+   only if it fits the rules for objects.
+3. Read with `show` what an entry means and when it is used, before you call it 已確認: a tag for a
+   clear winter theme does not fit every picture set in winter.
+4. Run `check` once on all tags that you want to use.
 
 A word makes your text more exact; it never replaces what was decided. A kind without a tag stays,
 described by its visible features. For a minor use only entries without a sexual meaning.
@@ -150,7 +152,7 @@ user that the stored tag has no backslash.
 |---|---|
 | 已確認 | The word means this detail, and `check` gives 確認. For a word without a tag: it is in the dataset and means this detail; write 無標籤 in place of the tag |
 | 只是相近 | The word is only similar, or covers only part of the detail; say which part |
-| 找不到 | No word fits after a second try with other phrasings. The detail stays in words, without a tag |
+| 找不到 | No word fits after two searches that were really made, the second with other phrasings. The detail stays in words, without a tag |
 | 未確認 | It could not be looked up, or the user stopped or saved before it was |
 
 The dataset puts its own marks 已確認 and 未確認 on entries. They are about its sources, not about the
@@ -168,7 +170,8 @@ too. If something else they chose does not fit the new story, keep it and say so
 quick way, but list the four stories not used now, the last one among them.
 A story keeps its number for the whole conversation: after a switch from 1 to 3, the list is 1, 2,
 4, 5. If the user wants stories other than these, number the new ones on from 6. If no others are
-in the conversation, as with a saved picture, offer four, numbered 2 to 5, and let the user choose.
+in the conversation, as with a picture saved in an earlier one, offer four, numbered 2 to 5, and let
+the user choose.
 
 **One part, another or more unusual**, 「光線再特別一點」. Offer a few options for this part only, as
 "Widen one thing on request" in `references/association.md` and the file for that part say. Letter
@@ -178,22 +181,25 @@ direct change.
 
 **The whole is still too ordinary**, 「還是太平淡了」. Do not ask first. Say in one line what makes it
 ordinary, then change the part that matters most of what you added: how the story is told, such as its
-moment or the thing that belongs only to it, the visible feeling, or how it is seen. Offer another story
-only in the list. Show the result as a direct change.
+moment or the thing that belongs only to it, the visible feeling, or how it is seen. If there are
+numbered stories, say in one line that they can still be chosen, without listing them. Show the result
+as a direct change.
 
 **A direct change**, 「改成從店裡往外看」. Change what was asked and what it directly affects, such as
 the light and what can be seen after a new view. All other rows stay word for word. If the change
 contradicts something else that the user decided, keep both, say so and suggest a change. If the
 user gives up the story, take out its section and its traces in other rows. Look the changed rows
 up, and do step 9 for them and what they touch. Show each changed row with its old and new value,
-and say what else had to change. Show the complete setting when the user asks.
+and its new 為什麼 if that changed, and say what else had to change. Show the complete setting when
+the user asks.
 
 ## Save
 
 Save only when the user asks, as `scenes/<title>.md` or at the place they name, and give the path.
 The file holds the setting and nothing else from the conversation.
 
-- If the name is taken by another picture, never overwrite it: say so and ask for another name.
+- If the name is taken by another picture, or another file in `scenes/` holds the same title, never
+  overwrite it: say so and ask for another name.
 - In a file name, write `-` for signs it cannot hold, such as `/`, `:` or `?`.
 - Never save inside this plugin's folder: an update replaces it.
 - If the file cannot be written, give its whole text to copy, and the reason.
@@ -211,9 +217,9 @@ setting is shown" hold, and:
 
 ## Sources of the methods
 
-The method files give each method's page or URL. What they mark `[own suggestion]` is this
-plugin's own advice, without an outside source. Give these when asked. Page numbers are the ones
-printed in the book, not those of a scan or an e-book file. Short names:
+The method files give each method's page or URL. What they mark `[own suggestion]`, and
+all of the workflow in this file, is this plugin's own advice, without an outside source. Give
+these when asked. Page numbers are the ones printed in the book, not those of a scan or an e-book file. Short names:
 
 | Short name | Book |
 |---|---|

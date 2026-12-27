@@ -22,11 +22,12 @@ The matter to think about stands in the middle of the grid, and what belongs to 
 
 - Put a concrete case and a question there: "an old man at a bus terminal at five in the morning: why does he not get on?" An abstract word such as "loneliness" brings back symbols that everybody uses for it.
 - Write the fixed points beside it. Put no answer of your own into it.
+- If only an aim is known, such as a feeling, put a person, a place and an hour of your own there, and different ones in the next map. They are not fixed points.
 - If the centre holds two questions, choose the one whose answer changes more.
 
 ## Fill the nine cells
 
-Eight cells surround the centre. All eight are filled; the last, forced ones can be the most unusual: https://www.idea-soken.com/mandal-art. The method prescribes no directions. The steps and the list are `[own suggestion]`.
+Eight cells surround the centre. All eight are filled; unique ideas are commonly said to come often in the last, forced one: https://www.idea-soken.com/mandal-art. The method prescribes no directions. The steps and the list are `[own suggestion]`.
 
 1. **Name what is used up.** Write the three to five answers that come to mind first. Name the category of each, such as "waits for someone who does not come". These categories may fill at most two cells together. They are where the common ideas come from.
 2. **Choose directions that differ in kind** for the other cells, so that each asks the centre something else. Take those that suit this centre, or make up others:
@@ -50,7 +51,7 @@ A filled cell can become the centre of a new grid: https://ja.wikipedia.org/wiki
 2. Make each the centre of a small map and add three or four answers. Ask what exactly is there, who did it, and what would be different if it were true. The fixed points still hold.
 3. Join two cells if together they give one clearer answer. A drawing teacher joins "soaked" and "bouquet" in this way into one soaked bouquet: fukurou p.145.
 
-Stop there. All 81 cells are rarely worth the time.
+Stop there. A full form with 81 cells exists, but is rarely worth the time.
 
 ## Estimate how common each idea is
 
@@ -85,5 +86,5 @@ When the user wants other or more unusual versions of one idea or one part: `[ow
 ## What is known about the effect
 
 - Verbalized Sampling gave more varied poems, stories and jokes than asking directly, in its authors' own tests: https://arxiv.org/abs/2510.01171.
-- A later paper found that a plain list often gave more variety than the older methods. In its table for one model, asking for probabilities gave more variety than a list in stories, and less in descriptions for images: https://arxiv.org/abs/2610.01382.
+- A later paper found that asking for a plain list often gave more variety than all other methods it tried, asking for probabilities included. In its table for one model, probabilities led only in stories, and only when weak answers were filtered out; in raw variety the list led there too, and in image captions it led on both measures: https://arxiv.org/abs/2610.01382.
 - Both measured variety over many answers from one prompt. Neither tested this map, the choice from both ends or the two marks, and neither shows that a single result becomes better. So judge each answer by itself. `[own suggestion]`

@@ -61,13 +61,14 @@ Go through these after light and colour, and again after every change of place, 
 
 | Look at | It agrees if |
 |---|---|
-| Hour and sky | The outside light fits hour, season and weather. Under a closed rain cloud there is no sunbeam and no hard shadow; the light is weak and wide (hikari p.147) |
+| Hour and sky | The outside light fits hour, season and weather. Under a closed rain cloud there is no sunbeam and no hard shadow; the light is weak and soft (hikari p.147) |
 | Shadows | They fall away from the source. Two separate sources can give two shadows (gurney p.50) |
 | Colour of the shadows | It comes from what else shines or reflects into them: the sky by day, another lamp or a wall indoors (gurney p.50) |
 | Wet things | Cloth that takes up water is darker and heavier; what sheds water shines (hikari p.148) |
 | Reflections | A wet floor or street reflects most when seen at a low angle, little from steeply above (gurney p.200). They show only what is there, in its colour `[own suggestion]` |
 | Window glass | At night, one sees from the dark street into the lit room. From inside a bright room, the glass mostly mirrors the room; outside, only bright things show, unless the light near the glass is off `[own suggestion]` |
 | Rain | At night it is seen where light catches it, near a lamp or a bright window, and by its traces elsewhere `[own suggestion]` |
+| Exception colour | It lies where light reaches it `[own suggestion]` |
 | People and lamps | Someone could have lit what is on, and what they do is possible in this light `[own suggestion]` |
 
 Repair a contradiction in what the AI added. If two things that the user fixed contradict each other, keep both, say so in the reply and suggest a change. `[own suggestion]`

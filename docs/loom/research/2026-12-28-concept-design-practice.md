@@ -148,12 +148,33 @@ Smaller alternatives:
 ### Mandal-Art and probability marking
 
 The user already decided that stories use this method, as a module separate from the picture and
-prompt rules. Evidence for its effect is mixed:
+prompt rules. The sources of the method, checked by reading on 2026-12-28:
 
-- The Gacha paper (arXiv 2610.01382, authors' own evaluation), as summarised in the user's research
-  note of 2026-12-25, reports that asking for probabilities gave more variety than a plain list in
-  story writing, and less in image prompts. This supports using it for the story, not for camera,
-  light or colour.
+- https://ja.wikipedia.org/wiki/マンダラート : the matter stands in the centre cell, related things
+  around it. A surrounding cell is copied to the centre of a new sheet and the step repeated. A form
+  of 9×9 with 81 cells also exists.
+- https://www.idea-soken.com/mandal-art : filling all eight cells is its rule. It passes on as a
+  common view, not as a study, that unique ideas often come in the last, forced cell.
+- https://arxiv.org/abs/2510.01171 (abstract of v4 read): Verbalized Sampling asks for a probability
+  distribution over a set of responses. The authors report 1.6 to 2.1 times the diversity of direct
+  prompting in creative writing (poems, stories, jokes).
+- https://arxiv.org/abs/2610.01382 (the Gacha paper, v1, HTML partly read; authors' own evaluation):
+  section 3.2 says that a prompted list "often outperforms all existing approaches we tried", and
+  those include Verbalized Sampling. Table 2 covers four models; these are its values for Claude Opus
+  4.8. They came through a tool's extraction and were not checked against the page itself.
+
+  | Task | Method | Quality-gated diversity | Raw diversity |
+  |---|---|---|---|
+  | Creative writing | list | 5.65 | 9.67 |
+  | Creative writing | verbalized | 6.91 | 8.31 |
+  | Image captions | list | 6.78 | 7.89 |
+  | Image captions | verbalized | 3.58 | 3.92 |
+
+Evidence for its effect is mixed:
+
+- In the Gacha paper the list did better overall. For this model, probabilities led only in creative
+  writing and only on the quality-gated measure. That is weak support for using them for the story,
+  and none for camera, light or colour.
 - The local control pilot of 2026-12-27 (one character, 32 texts; its files are not in Git)
   kept the associations fixed. Similar appearance choices recurred with and without probabilities;
   it neither tested the map nor picture stories.
