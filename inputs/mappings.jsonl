@@ -1680,7 +1680,7 @@
 {"key": "style:silver_age", "wikidata": "Q430544"}
 {"key": "style:silverpoint", "wikidata": "Q111772909"}
 {"key": "style:slit_scan", "wikidata": "Q119725"}
-{"key": "style:snow_globe", "wikidata": "Q262046"}
+{"key": "style:snow_globe", "wikidata": "Q262046", "anime_tag": "snow_globe", "same_tags": ["snow_globe"]}
 {"key": "style:soap_carving", "wikidata": "Q126263929"}
 {"key": "style:social_realism", "wikidata": "Q837024"}
 {"key": "style:soft_body_dynamics", "wikidata": "Q7553953"}
@@ -1873,9 +1873,12 @@
 {"key": "4-finger_heart_hands", "same_tags": ["four-finger_heart_hands"]}
 {"key": ":x", "same_tags": ["x_mouth"]}
 {"key": "affectionate", "same_tags": ["platonic_affection"]}
+{"key": "animal_foreskin", "same_tags": ["prepuce"]}
 {"key": "aqua_gemstone", "same_tags": ["aqua_gem"]}
 {"key": "arm_around_back", "same_tags": ["arm_around_another's_back"]}
 {"key": "arms_around_waist", "same_tags": ["arms_around_another's_waist"]}
+{"key": "baseball", "same_tags": ["baseball_(sport)"]}
+{"key": "basketball", "same_tags": ["basketball_(sport)"]}
 {"key": "big_nose", "same_tags": ["large_nose"]}
 {"key": "blood_on_hands", "same_tags": ["blood_on_hand"]}
 {"key": "blue_gemstone", "same_tags": ["blue_gem"]}
@@ -1883,12 +1886,33 @@
 {"key": "breast_curtain", "same_tags": ["single_breast_curtain"]}
 {"key": "bridal_garter", "same_tags": ["frilled_thigh_strap"]}
 {"key": "cabbie_hat", "same_tags": ["newsboy_cap"]}
+{"key": "camera:mirror_selfie", "anime_tag": "mirror_selfie", "same_tags": ["mirror_selfie"]}
+{"key": "camera:mugshot", "anime_tag": "mugshot", "same_tags": ["mugshot"]}
 {"key": "champion_uniform", "same_tags": ["champion_uniform_(pokemon)"]}
 {"key": "clitoris_piercing", "same_tags": ["clitoral_piercing"]}
+{"key": "clock-shaped_pupils", "same_tags": ["clock_eyes"]}
 {"key": "cover_image", "same_tags": ["textless_cover_page"]}
 {"key": "cum_pool", "same_tags": ["cum_puddle"]}
 {"key": "cup_ramen", "same_tags": ["instant_cup_noodles"]}
 {"key": "dark_halo", "same_tags": ["corrupted_halo"]}
+{"key": "design:awning", "anime_tag": "awning", "same_tags": ["awning"]}
+{"key": "design:candelabrum", "anime_tag": "candelabra", "same_tags": ["candelabra"]}
+{"key": "design:classic_lolita", "anime_tag": "classic_lolita", "same_tags": ["classic_lolita"]}
+{"key": "design:cobblestone", "anime_tag": "cobblestone", "same_tags": ["cobblestone"]}
+{"key": "design:decora", "anime_tag": "decora", "same_tags": ["decora"]}
+{"key": "design:emo_fashion", "anime_tag": "emo_fashion", "same_tags": ["emo_fashion"]}
+{"key": "design:fairy_kei", "anime_tag": "fairy_kei", "same_tags": ["fairy_kei"]}
+{"key": "design:fleur_de_lis", "anime_tag": "fleur-de-lis", "same_tags": ["fleur-de-lis"]}
+{"key": "design:fusuma", "anime_tag": "fusuma", "same_tags": ["fusuma"]}
+{"key": "design:living_room", "anime_tag": "living_room", "same_tags": ["living_room"]}
+{"key": "design:mansion", "anime_tag": "mansion", "same_tags": ["mansion"]}
+{"key": "design:nightstand", "anime_tag": "nightstand", "same_tags": ["nightstand"]}
+{"key": "design:pyramid", "anime_tag": "pyramid_(structure)", "same_tags": ["pyramid_(structure)"]}
+{"key": "design:rust", "anime_tag": "rust", "same_tags": ["rust"]}
+{"key": "design:snakeskin_print", "anime_tag": "snake_print", "same_tags": ["snake_print"]}
+{"key": "design:wall_lamp", "anime_tag": "wall_lamp", "same_tags": ["wall_lamp"]}
+{"key": "design:yami_kawaii", "anime_tag": "yami_kawaii", "same_tags": ["yami_kawaii"]}
+{"key": "design:zebra_print", "anime_tag": "zebra_print", "same_tags": ["zebra_print"]}
 {"key": "dress_pants", "same_tags": ["suit_pants"]}
 {"key": "floating_earring", "same_tags": ["floating_earrings"]}
 {"key": "flower_(symbol)", "same_tags": ["flower_symbol"]}
@@ -1899,9 +1923,12 @@
 {"key": "holding_jacket", "same_tags": ["holding_unworn_jacket"]}
 {"key": "holding_shoes", "same_tags": ["holding_unworn_shoes"]}
 {"key": "incoming_hug", "same_tags": ["hugging_viewer"]}
+{"key": "interface_headset", "same_tags": ["interface_headset_(evangelion)"]}
 {"key": "jujutsu_tech_uniform", "same_tags": ["jujutsu_high_school_uniform"]}
 {"key": "large_wings", "same_tags": ["oversized_wings"]}
 {"key": "load_bearing_vest", "same_tags": ["load-bearing_vest"]}
+{"key": "magical_musket", "same_tags": ["magical_musket_(madoka_magica)"]}
+{"key": "map", "same_tags": ["map_(object)"]}
 {"key": "mechanical_eye", "same_tags": ["single_mechanical_eye"]}
 {"key": "naked_bandage", "same_tags": ["naked_bandages"]}
 {"key": "night_raven_college_uniform", "same_tags": ["night_raven_college_school_uniform"]}
@@ -1909,11 +1936,14 @@
 {"key": "no_legwear", "same_tags": ["missing_legwear"]}
 {"key": "no_tail", "same_tags": ["missing_tail"]}
 {"key": "opened_by_self", "same_tags": ["opening_own_clothes"]}
+{"key": "p90", "same_tags": ["fn_p90"]}
 {"key": "palette_(object)", "same_tags": ["paint_palette"]}
 {"key": "pearl_(gemstone)", "same_tags": ["pearl"]}
 {"key": "penis_grab", "same_tags": ["grabbing_another's_penis"]}
 {"key": "pink_gemstone", "same_tags": ["pink_gem"]}
 {"key": "pirate", "same_tags": ["pirate_costume"]}
+{"key": "plugsuit", "same_tags": ["plugsuit_(evangelion)"]}
+{"key": "presenting_pussy", "same_tags": ["presenting_own_pussy"]}
 {"key": "purple_gemstone", "same_tags": ["purple_gem"]}
 {"key": "red_gemstone", "same_tags": ["red_gem"]}
 {"key": "reflective_water", "same_tags": ["reflective_liquid"]}
@@ -1924,8 +1954,11 @@
 {"key": "sleeve_grab", "same_tags": ["grabbing_another's_sleeve"]}
 {"key": "sleeves_past_elbows", "same_tags": ["three-quarter_sleeves"]}
 {"key": "splash_page", "same_tags": ["full_page_comic"]}
+{"key": "test_plugsuit", "same_tags": ["test_plugsuit_(evangelion)"]}
 {"key": "toeless_footwear", "same_tags": ["open-toe_boots", "open-toe_shoes"]}
 {"key": "tokyo_(city)", "same_tags": ["tokyo"]}
+{"key": "translucent_bunnysuit_(redthorns)", "same_tags": ["translucent_bunnysuit"]}
+{"key": "trick_or_treat", "same_tags": ["trick_or_treat_(phrase)"]}
 {"key": "uncommon_stimulation", "same_tags": ["unconventional_stimulation"]}
 {"key": "untied_footwear", "same_tags": ["untied_shoelaces"]}
 {"key": "volleyball", "same_tags": ["volleyball_(sport)"]}

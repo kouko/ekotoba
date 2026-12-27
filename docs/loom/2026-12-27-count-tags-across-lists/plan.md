@@ -22,7 +22,7 @@ charter: 1.1
 **W1-01 Judge the tags and rebuild**  after: W0-01, W0-02  acceptance: 1, 2, 4, 7, 8
 - Files: inputs/, plugin/skills/visual-lexicon/data/, README.md, tests/test_inputs.py, tests/test_real_dataset.py, docs/loom/2026-12-27-count-tags-across-lists/research/
 - Test: A1 positive: every-common-tag-has-outcome; negative: missing-tag-named. A2 positive: duo-found; boundary: newsboy-cap-finds-cabbie-hat. A4 positive: entries-unchanged; negative: changed-entry-named. A7 positive: rules-reject; negative: username-absent. A8 positive: readme-highest; negative: old-wording-absent.
-- Risk: REQ-1, REQ-2, REQ-4, REQ-7, REQ-8. Parallel judges use the unchanged guide; a second judge repeats a sample blind. Renames come only from the lists' alias columns. Existing real-dataset cases preserved, widened.
+- Risk: REQ-1, REQ-2, REQ-4, REQ-7, REQ-8. Parallel judges use the unchanged guide; a second judge repeats a sample blind. A tag joins an entry through a list's alias column, or by the same English name and the same meaning in the texts. Existing real-dataset cases preserved, widened.
 
 ## Simplicity check
 - Renamed tags as correction rows instead of W0-02 — declined: `show` would name AI as the source of a list's name, against non-negotiable 2 of `PRINCIPLES.md`; the hair change decided the same for mapped tags

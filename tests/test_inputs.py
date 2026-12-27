@@ -363,7 +363,10 @@ def test_mappings_belong_to_style_terms_or_known_tags():
     terms = {row["key"] for row in read_rows(INPUTS / "style-terms.jsonl")}
     rows = read_rows(INPUTS / "mappings.jsonl")
     keys = [row["key"] for row in rows]
-    joining = {row["key"] for row in rows if row.keys() == {"key", "same_tags"}}  # an entry that takes in a renamed tag
+    joining = {  # an entry that takes in a renamed tag, or its first tag with the names of that tag
+        row["key"] for row in rows
+        if row.keys() == {"key", "same_tags"} or row.keys() == {"key", "anime_tag", "same_tags"} and row["anime_tag"] in row["same_tags"]
+    }
 
     assert len(keys) == len(set(keys))
     assert not terms & set(MAPPED_TAGS)

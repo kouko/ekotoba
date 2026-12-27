@@ -382,7 +382,17 @@ def spellings(entry):
 
 
 # These had no tag before the counts of all lists were read, and nothing of them is gone.
-TAG_BY_HIGHEST_COUNT = {"ek-006557": {None}, "ek-006619": {None}}  # complementary_colors, retrofuturism
+TAG_BY_HIGHEST_COUNT = {"ek-006557", "ek-006619"}  # complementary_colors, retrofuturism
+JOINED_A_TAG = {  # entries without a tag that a common tag of the same name and meaning joined
+    "ek-009381", "ek-009657", "ek-009753", "ek-009812", "ek-009819", "ek-009882", "ek-009932", "ek-009952", "ek-009977",
+    "ek-010001", "ek-010213", "ek-010238", "ek-010327", "ek-010436", "ek-010490", "ek-010578", "ek-010741", "ek-010789",
+    "ek-010798", "ek-011077", "ek-011184",
+}
+
+
+def tag_gained(before, *further):
+    """Return what `lost` gives for the entries of `before` that had no tag and have one now."""
+    return {key: {None} for key in before.keys() & (TAG_BY_HIGHEST_COUNT | JOINED_A_TAG | {*further})}
 
 
 def test_former_entries_keep_id_and_tag(dataset):
@@ -393,7 +403,7 @@ def test_former_entries_keep_id_and_tag(dataset):
 
     assert len(before) == 7517 and len(dataset.entries) > len(before)
     changed = {key: {row["tag"]} for key, row in before.items() if tags.get(key, "gone") != row["tag"]}
-    assert changed == TAG_BY_HIGHEST_COUNT
+    assert changed == tag_gained(before)
 
 
 def test_former_words_are_found_except_the_refuted_ones(dataset):
@@ -503,8 +513,7 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 # Acceptance 6 and 10 of the design change
 
 
-# ganguro had no tag before the hair words; its own tag was added, and nothing of it is gone.
-TAG_GAINED = {"ek-010009": {None}} | TAG_BY_HIGHEST_COUNT
+GANGURO = "ek-010009"  # had no tag before the hair words; its own tag was added, and nothing of it is gone
 
 
 def facts(entry):
@@ -531,7 +540,7 @@ def test_entries_from_before_the_design_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_DESIGN.read_text(encoding="utf-8"))
 
     assert len(before) == 9591
-    assert lost(before, dataset) == corrected_words(*MOVED, "close-up") | TAG_BY_HIGHEST_COUNT
+    assert lost(before, dataset) == corrected_words(*MOVED, "close-up") | tag_gained(before)
 
 
 def corrected_words(*keys):
@@ -829,14 +838,14 @@ def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
 
     assert len(before) == 10995 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == corrected_words("close-up", "wide_shot") | TAG_GAINED
+    assert lost(before, dataset) == corrected_words("close-up", "wide_shot") | tag_gained(before, GANGURO)
 
 
 def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_HAIR.read_text(encoding="utf-8"))
 
     assert len(before) == 11185 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == TAG_GAINED
+    assert lost(before, dataset) == tag_gained(before, GANGURO)
 
 
 # Acceptance 1, 2, 4 and 7 of the highest counts
@@ -880,6 +889,7 @@ def test_every_common_tag_has_an_outcome(dataset, cache):  # noqa: F811
     ("duo", "duo", 1375818),
     ("white streaks", "white_streaks", 35582),
     ("newsboy cap", "cabbie_hat", 19856),  # joined to an older entry, which keeps its count
+    ("living room", "living_room", 1427),  # joined to an older entry that had no tag
 ])
 def test_common_tag_that_the_oldest_list_lacks_is_found(lookup, query, key, count):
     [checked] = lookup("check", query)[1]["results"]
@@ -896,8 +906,8 @@ def test_entries_from_before_the_highest_counts_keep_names_descriptions_and_coun
     planted = replace(dataset, entries={**dataset.entries, jitome["id"]: changed})
 
     assert len(before) == 11701 and len(dataset.entries) > len(before)
-    assert lost(before, dataset) == TAG_BY_HIGHEST_COUNT
-    assert lost(before, planted).keys() - TAG_BY_HIGHEST_COUNT.keys() == {jitome["id"]}
+    assert lost(before, dataset) == tag_gained(before)
+    assert lost(before, planted).keys() - tag_gained(before).keys() == {jitome["id"]}
 
 
 def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):

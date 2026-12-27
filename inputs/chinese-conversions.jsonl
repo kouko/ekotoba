@@ -458,19 +458,15 @@
 {"source": "发用皮带", "traditional": "髮用皮帶", "whole": true}
 {"source": "台球杆", "traditional": "檯球桿", "whole": true}
 {"source": "台球杆子", "traditional": "檯球桿子", "whole": true}
-{"source": "吉方卷", "traditional": "吉方捲", "whole": true}
 {"source": "垂胸发", "traditional": "垂胸髮", "whole": true}
 {"source": "头巾系手臂", "traditional": "頭巾繫手臂", "whole": true}
-{"source": "威化卷", "traditional": "威化捲", "whole": true}
 {"source": "岩洞内部", "traditional": "岩洞內部", "whole": true}
 {"source": "巨岩", "traditional": "巨岩", "whole": true}
 {"source": "干牧草", "traditional": "乾牧草", "whole": true}
 {"source": "干饲料", "traditional": "乾飼料", "whole": true}
-{"source": "幸运方向卷", "traditional": "幸運方向捲", "whole": true}
 {"source": "弗里吉亚帽", "traditional": "弗里吉亞帽", "whole": true}
 {"source": "弗里吉亚软帽", "traditional": "弗里吉亞軟帽", "whole": true}
 {"source": "快熟面", "traditional": "快熟麵", "whole": true}
-{"source": "惠方卷", "traditional": "惠方捲", "whole": true}
 {"source": "手冲手势", "traditional": "手沖手勢", "whole": true}
 {"source": "手帕系臂", "traditional": "手帕繫臂", "whole": true}
 {"source": "手臂系方巾", "traditional": "手臂繫方巾", "whole": true}
@@ -502,10 +498,8 @@
 {"source": "绿色系带软帽", "traditional": "綠色繫帶軟帽", "whole": true}
 {"source": "背带结", "traditional": "背帶結", "whole": true}
 {"source": "脂肪卷", "traditional": "脂肪捲", "whole": true}
-{"source": "脆皮威化卷", "traditional": "脆皮威化捲", "whole": true}
 {"source": "臂系方巾", "traditional": "臂繫方巾", "whole": true}
 {"source": "自拍杆", "traditional": "自拍桿", "whole": true}
-{"source": "节分惠方卷", "traditional": "節分惠方捲", "whole": true}
 {"source": "藤蔓缠发", "traditional": "藤蔓纏髮", "whole": true}
 {"source": "袋装面", "traditional": "袋裝麵", "whole": true}
 {"source": "证书卷筒", "traditional": "證書捲筒", "whole": true}
@@ -516,3 +510,4 @@
 {"source": "钟花", "traditional": "鐘花", "whole": true}
 {"source": "钢炼军装", "traditional": "鋼鍊軍裝", "whole": true}
 {"source": "黑色系带软帽", "traditional": "黑色繫帶軟帽", "whole": true}
+{"source": "惠方卷寿司", "traditional": "惠方卷壽司", "whole": true}

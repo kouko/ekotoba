@@ -30,7 +30,7 @@ REQ-8 — The README states the rule
 - An existing entry that already has an anime tag takes a same-meaning tag as a tag alias. agent-decided: an entry holds one anime tag; most such cases are renamed tags, whose old name the entry has.
 - Equal highest counts take the first list in the order named above. agent-decided: gives a stable result.
 - No rule for keeping tags in or out is added: `inputs/judging-guide.md` step 2 to 4 and `inputs/exclusion-rules.json` apply unchanged. user-decided: 「這次只改出現次數的計算方式 不要額外追加其他的過濾邏輯」.
-- A tag joins an existing entry only when a list itself names the two tags as the same one, through its alias column. Tags that merely look alike get their own entries, as today. agent-decided: judging likeness would be a new rule.
+- A tag joins an existing entry when a list itself names the two tags as the same one, through its alias column, or when the entry has the same English name and the texts show the same meaning. Other tags that look alike get their own entries, as today. agent-decided: Acceptance #1 and the flow of the intent ask that a tag with the same meaning joins; with the alias column alone, one thing had two entries. This adds no rule for keeping tags in or out.
 - Names, synonyms and descriptions come from the pinned lists; an empty name stays empty. No page is fetched. Pinned by the intent's Constraints.
 - When a list was removed from the register, the highest count is that of the lists that are left. agent-decided: follows how removed sources work today.
 
