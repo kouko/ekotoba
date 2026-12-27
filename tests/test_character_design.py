@@ -48,11 +48,12 @@ def template():
     return TEMPLATE.read_text(encoding="utf-8")
 
 
-# Acceptance 1, 5, 6, 16, 18
+# Acceptance 1, 5, 6, 16, 18, 22
 
 
 @pytest.mark.parametrize(("section", "fields"), [
     ("基本資料", ["名字", "年齡", "性別", "年代與世界", "身分", "個性"]),
+    ("背景", ["現在的生活", "一件往事", "在外觀上留下什麼", "想要的東西或缺點"]),
     ("印象", ["印象"]),
     ("辨識特徵", ["特徵 1"]),
     ("身體", ["體型", "頭身比例", "剪影"]),

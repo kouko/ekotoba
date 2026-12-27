@@ -31,8 +31,8 @@ saved one, or use another name for the new one?
    from it is enough: a university student is about 20. Ask in one message for those that cannot
    be inferred, and for nothing else; decide them only if told to. Treat the answers as in the
    table below.
-2. Work through "Make the settings" and decide everything that is still open, a name included.
-   Leave nothing 還沒決定 unless the user wants it open.
+2. Work through "Make the settings" and decide everything that is still open, a name and a short
+   背景 included, marked AI 補的. Leave nothing 還沒決定 unless the user wants it open.
 3. Show the result as in "Show and save".
 
 ## The detailed way
@@ -56,13 +56,15 @@ When every part has been covered, finish with "Make the settings" from step 2.
 
 1. **Decide the look first**, from the user's idea and the methods, in your own words. Do not
    open the word dataset yet and never begin from a list of its entries: that narrows the idea.
-   The same holds for the directions that you offer.
+   The same holds for the directions that you offer. If the user starts from the look, keep it and
+   derive the 背景 from it. If they want no background, leave that section out.
 2. **Then look up each detail** as in "Look words up", say so briefly, and make the wording exact.
 3. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
    the files in `templates/`.
 4. **Check** before you show it:
    - Every impression, such as cold or reliable, has its visible features beside it, and the
-     usual stance, gaze, expression and hand habit are visible features.
+     usual stance, gaze, expression and hand habit are visible features. Every feature under
+     在外觀上留下什麼 also stands in its own section.
    - Moles, scars and fixed accessories have place, side, count and present state, or say that
      there are none. Upper and lower garments are separate, unless it is a one-piece.
    - An expression that mixes emotions names them, and which part of the face shows each. An
@@ -98,7 +100,7 @@ Read a file when you reach its part; in the quick way, only if you decide that p
 
 | Part, in order | File |
 |---|---|
-| Who the character is, impressions, directions to offer, distinctness | `references/concept.md` |
+| Who the character is, background (one field per question), impressions, directions to offer, distinctness | `references/concept.md` |
 | Main colours, then hair, eye and skin colour; again after the clothes for the shares and the accent | `references/colour.md` |
 | Build, proportions, outline | `references/body.md` |
 | Eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
@@ -172,7 +174,9 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 - Change what was asked and what it directly contradicts, such as the same hair colour under
   辨識特徵. The request also wins over 不能改: update that row too. All else stays word for word.
 - A changed personality or impression also changes the features that showed the old one, under
-  印象 and 平常的習慣. Keep those that the user decided, and ask about them.
+  印象 and 平常的習慣. In the same way, a changed 背景 changes the features it explains, and a
+  changed feature changes what 背景 says of it. Keep what else the user decided, and ask about it.
+  If the user only removes the 背景, the look stays.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定 wherever it
   stands, and ask in the same reply what should happen to it.
@@ -204,8 +208,8 @@ at the tools you have now for one that makes images.
 1. Before the first picture, say that the character's description goes to the platform's image
    service and may use its quota. Their request is the permission; do not wait.
 2. Make one picture from the settings: front view, full body, natural expression, plain
-   background. Leave out what is 還沒決定, and say so. A style that the user names is for this
-   picture only.
+   background. Describe only what can be seen, never the story under 背景. Leave out what is
+   還沒決定, and say so. A style that the user names is for this picture only.
 3. Look at the picture and say what differs from the settings. If you cannot see it, say so and
    ask the user to compare; never describe a picture you did not see.
 4. Ask whether it is right. Before approval, enter nothing.
@@ -219,7 +223,8 @@ at the tools you have now for one that makes images.
 
 **There is none**, or the tool fails: say so plainly, 「這裡沒有產圖工具」 or the reason it gave. Then
 give a description to copy to another platform: one paragraph in plain words with the whole
-look, and view, expression, background and omissions as above. No model's commands, no quality words.
+look, and view, expression, backdrop and omissions as above, the story under 背景 among them. No
+model's commands, no quality words.
 
 ## Sources of the methods
 

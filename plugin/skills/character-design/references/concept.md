@@ -58,6 +58,17 @@ Put every impression into visible terms: 双木樹 p.101. An impression with not
 
 Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
 
+## Background
+
+A short background gives the details of the look a reason. A manga course links looks and inner self with surroundings such as family, friends and money: https://www.clipstudio.net/oekaki/archives/152182. A game character course takes looks, personality and surroundings together at the sketch stage: https://oic.ac.jp/syllabus/2025/pdf/D0350C2B.pdf.
+
+1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Ask how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
+2. **One past event, with the reaction.** The same event leaves different people different, so the reaction says more than the event. `[own suggestion]`
+3. **What these leave on the look.** Take both through the steps of "From impression to visible feature". One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
+4. **A want or a flaw**, only if it adds something that the rest does not say. `[own suggestion]`
+
+Either side can come first; one artist draws first and finds personality and story afterwards: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
+
 ## When the user does not know
 
 Offer several directions, usually three `[own suggestion]`. For each one, say (双木樹 p.106):

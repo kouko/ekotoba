@@ -5,7 +5,7 @@ For the AI. Remove every comment from the finished file.
 - Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
 - Every section above 服裝 holds only what is true in every outfit. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline, stands under that outfit, also when the user named it. If it is always worn or carried, it is a 固定配件.
-- Write each value as something that can be seen in a picture; basics, such as a name, are plain facts.
+- Write each value as something that can be seen in a picture; basics, such as a name, and 背景 are plain facts.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - The last column holds the dataset's word, its tag and one result: 已確認, 只是相近, 找不到 or 未確認. Write — if there is nothing to look up or the row is 還沒決定.
 - Keep the two sentences that stand outside the comments, about left and right and about 印象.
@@ -24,6 +24,20 @@ For the AI. Remove every comment from the finished file.
 | 年代與世界 | | 還沒決定 | （未確認） |
 | 身分 | | 還沒決定 | （未確認） |
 | 個性 | | 還沒決定 | — |
+
+## 背景（可省略）
+
+<!-- One or two sentences per cell.
+- 現在的生活: home, money, people, small habits, what they care about when buying things. Not the age and job again.
+- 一件往事: one event only, and how the character reacted to it.
+- 在外觀上留下什麼: the visible features that come from these two. Each also stands in its own section, with the same words and mark. -->
+
+| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+|---|---|---|---|
+| 現在的生活 | | 還沒決定 | — |
+| 一件往事 | | 還沒決定 | — |
+| 在外觀上留下什麼 | | 還沒決定 | — |
+| 想要的東西或缺點（可省略） | | 還沒決定 | — |
 
 ## 印象
 
