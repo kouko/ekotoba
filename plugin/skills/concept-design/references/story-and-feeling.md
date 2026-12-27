@@ -18,6 +18,23 @@ A guide for ordering illustrations separates what is required, what is wished fo
 - **Open**: everything else. Fill it. Ask of a word already given what is missing: who gets it, where is it, what is done with it (fukurou p.140).
 - If the user describes a finished image, take its parts first and add only what it lacks (fukurou p.121).
 
+## Distance from reality
+
+A character designer ranks works by how far they are from reality and how much of that viewers accept, by his own estimate: rikuno pp.68–71. The three steps and all rules here are `[own suggestion]`.
+
+| Step | Meaning |
+|---|---|
+| 罕見但可能 | It could happen, but one hardly ever sees it |
+| 誇張 | A real thing, taken beyond its real size, number or strength |
+| 現實中不可能 | It cannot happen in reality |
+
+These steps are not the marks 常見 and 少見: an impossible story can be either.
+
+- **An everyday idea.** The shown setting holds at least one thing of the first two steps that serves the story or the feeling; it may be the thing that belongs only to this story. A random oddity does not count. Put nothing impossible there. At least one of the four other stories holds something impossible that can be seen at its moment; if the user chooses it, the setting follows the next rule, while the listed stories stay as they are.
+- **An unreal idea.** Take it literally; never explain it as a dream, a metaphor or a costume unless the user does. Say what differs from reality and what visibly follows from it, under 和現實不同的地方, and let what you add follow from that. The four other stories stay in this world and use its rule, so that none would work with an ordinary person or place. Do not flatten it to an ordinary place with one odd detail. A rare thing need not be added as well.
+- **The user asks for realism.** Add nothing exaggerated or impossible, in the other stories either. Something unusual but possible is still welcome.
+- **The story is given or not wanted.** The same holds for the setting, but only in details; the user's story stays as told.
+
 ## Which way to a story
 
 `[own suggestion]`

@@ -16,7 +16,7 @@ INSTRUCTIONS = SKILL / "SKILL.md"
 TEMPLATE = SKILL / "templates" / "picture-setting.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
 METHODS = ["association.md", "story-and-feeling.md", "composition.md", "light-and-colour.md"]
-SOURCE = re.compile(r"\b(?:fukurou|sideranch|date1|date2|hikari|gurney) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
+SOURCE = re.compile(r"\b(?:fukurou|sideranch|date1|date2|hikari|gurney|rikuno) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
 RESULT = "詞彙庫的詞：標籤（結果）"
 
 
@@ -36,6 +36,7 @@ def bare(name):
 @pytest.mark.parametrize(("section", "fields"), [
     ("這張圖", ["標題", "用途", "想要的感受"]),
     ("故事", ["這一刻", "之前", "之後", "只屬於這個故事的東西"]),
+    ("和現實不同的地方", ["不同的地方"]),
     ("人物", ["外觀", "表情", "動作"]),
     ("看得見的感受", ["感受"]),
     ("地點、時間與天氣", ["地點與年代", "時間", "天氣"]),

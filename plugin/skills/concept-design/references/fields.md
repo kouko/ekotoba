@@ -42,6 +42,18 @@ What happens. The picture shows only 這一刻; the rest leaves traces in it. Le
 | 之後 | Gives the moment a direction, such as where someone looks or what lies ready. Guides only | What may come next; it may stay uncertain | An event that the picture shows → 這一刻 | One sentence. No lookup |
 | 只屬於這個故事的東西 | Keeps the picture from being one that fits any story; a later change must not lose it unnoticed. Guides only | One concrete thing or action that would make no sense in another story | A thing that suits every such place, like a cup in a café. The thing in full → its own row | A pointer; 為什麼 says why another story would not have it |
 
+## 和現實不同的地方（可省略）
+
+The rules of this picture's world, where they are not those of reality. All later sections rest on them. Leave the section out if nothing in the picture is exaggerated or impossible.
+
+| 項目 | What it is for | Holds | Does not hold | How to write |
+|---|---|---|---|---|
+| 不同的地方 1 | Keeps the world the same through later changes, and tells every check what counts as a contradiction here | One thing that is exaggerated or impossible in reality and true in this picture, whether the user or you brought it in | Something unusual but possible → its own row elsewhere. What breaks the rules of this world → 刻意不合理的地方 | 內容: the rule in one sentence, as a plain fact, not as a dream or a comparison. No lookup; the things that show it are looked up in their own rows |
+
+| 欄 | What it is for | Holds | Does not hold | How to write |
+|---|---|---|---|---|
+| 看得見的結果 | Makes the rule show in the picture and not only in the text | What follows from the rule and is seen, such as what it does to things, clothes, light or how people behave | A thing in full → its own row. A result that this view hides | Pointers, never empty |
+
 ## 人物（可省略）
 
 For each person who matters: one `###` heading with a name or a short role, used only once, and its table. People who are only part of the place stand under 其他物件. Leave the section out if nobody matters in the picture.
@@ -143,8 +155,8 @@ The colours of the picture as a whole, after the light. The colour of one thing 
 
 ## 刻意不合理的地方（可省略）
 
-What breaks nature or logic on purpose. Leave the section out if there is nothing; an unintended contradiction is a mistake to repair, not an entry here.
+What breaks the rules of this picture's own world on purpose. Leave the section out if there is nothing; an unintended contradiction is a mistake to repair, not an entry here.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 不合理的地方 | Protects the break from being "corrected" later, and shows that it is no mistake | One thing that could not be so, such as a light without a source | Something unusual but possible. A contradiction between two things that the user fixed without meaning it → tell the user | One row each: what it is, with pointers to the rows it touches. 為什麼 gives its purpose, never empty. No lookup |
+| 不合理的地方 | Protects the break from being "corrected" later, and shows that it is no mistake | One thing that could not be so even in this world, such as a light without a source | Something unusual but possible. What the user's idea makes true, and what follows from it → 和現實不同的地方. A contradiction between two things that the user fixed without meaning it → tell the user | One row each: what it is, with pointers to the rows it touches. 為什麼 gives its purpose, never empty. No lookup |

@@ -41,7 +41,7 @@ Dark takes less important parts back (gurney p.68). It can also hide something, 
 
 Light is possible by default. If it hides what the story needs, first move the lamp, the person or the viewer. Only if this fails, or if the unreal light is itself the point, make an exception. Known examples: a table and children kept brighter than the lamp would allow, so that the food looks good (https://ddnavi.com/article/d1051618/a/), and a shadow with nothing to cast it, to lead the eye (hikari p.158).
 
-- The AI adds at most one in a picture. Those that the user wants all stay. `[own suggestion]`
+- The AI adds at most one unreal light to a picture, and none if the user asked for realism. Such a light only helps to show the scene; it is no event in it. Those that the user wants all stay. `[own suggestion]`
 - Each goes under 刻意不合理的地方, with what it does for the story. "Looks better" is no purpose. Without a purpose, it is a mistake: repair it. `[own suggestion]`
 
 ## Colour, after composition and light
@@ -61,7 +61,7 @@ Go through these after light and colour, and again after every change of place, 
 
 | Look at | It agrees if |
 |---|---|
-| Hour and sky | The outside light fits hour, season and weather. Under a closed rain cloud there is no sunbeam and no hard shadow; the light is weak and soft (hikari p.147) |
+| Hour and sky | The outside light fits hour, season and weather. Under a closed rain cloud there is no sunbeam and no hard shadow; the light is weak and does not reach far, and colours are pale (hikari p.147) |
 | Shadows | They fall away from the source. Two separate sources can give two shadows (gurney p.50) |
 | Colour of the shadows | It comes from what else shines or reflects into them: the sky by day, another lamp or a wall indoors (gurney p.50) |
 | Wet things | Cloth that takes up water is darker and heavier; what sheds water shines (hikari p.148) |

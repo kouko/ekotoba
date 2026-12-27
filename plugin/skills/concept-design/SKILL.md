@@ -78,10 +78,11 @@ way. If you offered five stories, list the four not used, with the numbers they 
 No single source has the whole of this order `[own suggestion]`. A part that is decided stays,
 whatever its step.
 
-1. **Reading.** Say what the feeling is; separate what is fixed from what is open. If the picture
-   shows a saved character, read the file now, as in "A character with a name".
-2. **Story**, given, unwanted or found with a map, as "Which way to a story" in
-   `references/story-and-feeling.md` says; then the moment and what belongs only to it.
+1. **Reading.** Say what the feeling is; separate what is fixed from what is open; settle how far the
+   picture is from reality, as in "Distance from reality" in `references/story-and-feeling.md`. If
+   the picture shows a saved character, read the file now, as in "A character with a name".
+2. **Story**, given, unwanted or found with a map, as "Which way to a story" in the same
+   file says; then the moment and what belongs only to it.
 3. **Visible feeling and details**: people, place, time, weather, objects.
 4. **Composition**, from what must be seen.
 5. **Light**, from the place, the hour and the composition.
@@ -93,12 +94,16 @@ whatever its step.
    - All that the user said is there with its meaning, and every row has its mark and, if it needs
      a lookup, its result; that includes every row under 其他物件.
    - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
+   - The picture keeps to "Distance from reality".
    - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
      "Do the parts agree?" in `references/light-and-colour.md` are met.
 
    If something is not met, revise only what you added, look up what changed, and check again, at
    most two rounds. If it still fails, or only a change to something the user decided could meet it,
    leave it as it is; tell the user what is not met, why, and what change you suggest.
+
+**One world.** Wherever these files ask what is possible, real or in agreement, the measure is this
+picture's world: reality, changed by what stands under 和現實不同的地方.
 
 **Who decided.** What the user said or chose is 你決定的 and keeps its meaning. What you add or infer
 is AI 補的, also after 「你決定」 or 「再特別一點」. A yes to the whole setting changes no mark. Of an
@@ -179,6 +184,10 @@ them A, B, C, so that they are not taken for stories; mark each 常見 or 少見
 Change nothing until the user chooses; after 「你決定」, choose yourself. Then treat the choice as a
 direct change.
 
+**More or less real**, 「再奇幻一點」, 「寫實一點」. Offer options as for one part, each saying what would
+differ from reality. The choice is a direct change, also of 和現實不同的地方 and of all that follows
+from it. If nothing exaggerated or impossible is left, that section goes.
+
 **The whole is still too ordinary**, 「還是太平淡了」. Do not ask first. Say in one line what makes it
 ordinary, then change the part that matters most of what you added: how the story is told, such as its
 moment or the thing that belongs only to it, the visible feeling, or how it is seen. If there are
@@ -219,7 +228,8 @@ setting is shown" hold, and:
 
 The method files give each method's page or URL. What they mark `[own suggestion]`, and
 all of the workflow in this file, is this plugin's own advice, without an outside source. Give
-these when asked. Page numbers are the ones printed in the book, not those of a scan or an e-book file. Short names:
+these when asked. Page numbers are the ones printed in the book, not those of a scan or an
+e-book file. Short names:
 
 | Short name | Book |
 |---|---|
@@ -229,3 +239,4 @@ these when asked. Page numbers are the ones printed in the book, not those of a 
 | date2 | ダテナオト『イラスト〈光と色彩〉解体新書』, マイナビ出版, 2022 |
 | hikari | ゾウノセ『デジタルイラストの「光と影」描き方事典』, SBクリエイティブ, 2024 |
 | gurney | James Gurney, *Color and Light*, Andrews McMeel, 2010 |
+| rikuno | RIKUNO（上村雅春）《日本动漫绘画中的人物设计 2》, 武晨晓 译, 电子工业出版社, 2018; Chinese edition of a book by Film Art, 2016 |

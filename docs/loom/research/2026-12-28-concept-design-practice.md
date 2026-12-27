@@ -184,6 +184,19 @@ frequency. On 2026-12-28 the
 user agreed to use the module for the story and for the feeling and details, and for other steps
 only on request.
 
+### Distance from reality
+
+Source: RIKUNO (上村雅春), 《日本动漫绘画中的人物设计 2》, 电子工业出版社, 2018, the Chinese edition of a
+Film Art book of 2016; printed pages 68–71, read as page images on 2026-12-27.
+
+- The author gives works an "F value": how far their world is from reality, and how much of that
+  their viewers accept. It is meant to fit a character's look to the world and the audience.
+- He calls it a subjective estimate from his own experience. His list also mixes in romance and the
+  size of the audience, so it does not measure one thing. The skill uses neither numbers nor grades.
+- The user asked for the idea on 2026-12-28, for this skill and later for `character-design`. The
+  three steps 罕見但可能, 誇張 and 現實中不可能, and the defaults that go with them, are not in the book.
+- Whether these defaults make a picture less bland is untested.
+
 ## Limitations and open questions
 
 - Weak: Korean and Chinese craft interviews, real filled-in briefs outside *Magic*, rainy night
