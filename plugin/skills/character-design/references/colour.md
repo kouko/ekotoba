@@ -58,7 +58,7 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 
 ## Place of the colours
 
-Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. The table is `[own suggestion]`.
+Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
 
 | The character | Place | Role in this outfit |
 |---|---|---|
@@ -68,6 +68,7 @@ Decide this for each outfit, once its garments and the carried objects are settl
 
 Write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
 
+- A special colour of the hair, eyes or skin stays in its own row under 臉與頭髮. Shown: it needs no second place on the clothes; hair or unusual skin has the role of its area, eyes have none. Hidden: the row of the garment or accessory that covers it says so, and only the part still visible counts in the shares, never as 重點色.
 - A small area on a conspicuous part, such as hat, shoes, bag, accessory or weapon, tightens the whole (松岡 p.52). Ribbons are small but easily noticed (配色アイデア帳 p.57). An accent can also be spread over the body (seen in the drawings, 双木樹 p.36–39).
 - One place or a few is a choice. A scattered accent makes the figure look unfocused, and grouping it works well (松岡 p.52); an accent in one place only can leave the other areas empty, and can be spread without much more area (めめんち p.47). Take one place for a single clear point, a few to tie the figure together. `[own suggestion]`
 - Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations).

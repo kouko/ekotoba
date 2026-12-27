@@ -97,8 +97,8 @@ person's life, role or clothes, or it is unclear what it describes, the characte
       garment hides what must be seen, such as an identifying colour, or its row says which is on
       top, or the outfit says why it is hidden.
     - The five checks are met: the three **recognition checks** of "Is the character recognised?",
-      small, same white shirt and face alone; and for each outfit made now **the outfit check** in
-      `references/costume.md` and, if it has 重點色, **the accent check** in `references/colour.md`.
+      small, same white shirt and face alone; and for each outfit made or redesigned now
+      **the outfit check** in `references/costume.md` and, if it has 重點色, **the accent check** in `references/colour.md`.
       If one is not, revise only what you added, look up what changed, and check
       all of step 10 again, at most two rounds. If it still fails, or only a change to something the
       user decided could meet it, change nothing more; "Show and save" says what to tell. If you change
@@ -247,9 +247,10 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
 - A file may have no 人物核心, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
-  unasked; only an outfit made now has 整套輪廓 and, unless the character is plain, 設計重點. Take the
-  character as plain if the user says so, or if the file has no 人物核心 and each outfit has 整套輪廓
-  but no 設計重點. Directions for a file without a core start from 個性 and 背景.
+  unasked; only an outfit made now has 整套輪廓 and, unless the character is plain, 設計重點. If there is
+  no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
+  辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
+  outfit. Directions for a file without a core start from 個性 and 背景.
   An earlier row 想要的東西或缺點 stays under 背景; if the user changes what the character wants, change
   that row.
 - If the change makes something else impossible, such as short hair and the ribbon of a
@@ -257,15 +258,21 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay. The outfit and accent checks may revise only an
-  outfit made now, before it is shown. Otherwise the five checks change nothing here unless
-  the user asks; if the change itself breaks one, say so.
+  outfit made or redesigned now, before it is shown. Otherwise the five checks change nothing here
+  unless the user asks; if the change itself breaks one, say so.
+- **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
+  of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
+  Keep what the user decided and the large shape: 整套輪廓 or, without that row, the outline that the
+  present garments make. If the user names no density, keep the one in 設計重點, or take 適中 if there
+  is none. Make the outfit and accent checks and show their lines. Update 整套輪廓 and 設計重點 where
+  they exist; where 設計重點 is missing, name density and standout part only in the reply.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
   整套輪廓 and 版型.
 - Another outfit is shown first, whole, with its name, both tables and the lines of its checks.
-  Invite changes and ask whether to add it to the file. Write it only after the user agrees, or at once if they already asked
-  for that.
+  Invite changes and ask whether to add it to the file. Write it only after the user agrees, or at
+  once if they already asked for that.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
 
