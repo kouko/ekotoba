@@ -3,7 +3,7 @@
 Entries are added without tests for single words: the general checks here guard
 every entry, an added one as soon as it is in the snapshot. Add a general check,
 over all entries, only for a new kind of error. The tests of single words that
-are left say in a comment why no general check catches their error.
+are left say in a comment why they stay.
 
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message. The exception: a test that checks what
@@ -11,12 +11,12 @@ the rebuild did with a dropped text names that text, to assert its presence or
 its absence in its entry.
 
 fixtures/snapshot.json holds every entry of the dataset as `snapshot_rows` gives
-it: for each id the hash of its tag, of every spelling that finds it, and of its
-`facts`. Make it again only after a deliberate change of an entry, or when
-entries were added, and read its diff: each changed line is an entry that
-changed. The command, from the root of the repository:
+it: for each id one hash for every text and place that the entry shows, made
+from the field, the language and the text. Make it again only after a deliberate
+change of an entry, or when entries were added, and read its diff: each changed
+line is an entry that changed. The command, from the root of the repository:
 
-PYTHONPATH=.:tests:plugin/skills/visual-lexicon uv run python -c 'import json, test_real_dataset as t; t.SNAPSHOT.write_text(json.dumps(t.snapshot_rows(t.load(t.DATA)), separators=(",", ":")).replace("},", "},\n") + "\n")'
+PYTHONPATH=.:tests:plugin/skills/visual-lexicon uv run python -c 'import json, test_real_dataset as t; t.SNAPSHOT.write_text(json.dumps(t.snapshot_rows(t.load(t.DATA)), separators=(",", ":")).replace("],", "],\n") + "\n")'
 """
 
 import csv
@@ -89,6 +89,10 @@ STILL_HELD = {
     ("design:fusuma", "names", "zh", "襖"),
 }
 SNAPSHOT = Path(__file__).parent / "fixtures" / "snapshot.json"
+SNAPSHOT_FIELDS = (
+    "category", "subcategory", "secondary_categories", "anime_tag", "tag_aliases", "names", "synonyms", "search_forms",
+    "descriptions", "usage_count",
+)
 # The highest id before each of these word lists was added; ids are given in order.
 LAST_BEFORE_DESIGN, LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-009593", "ek-010997", "ek-011187"
 COUNTED = {  # source -> the columns of a tag, its category and its count
@@ -159,15 +163,21 @@ def test_changed_folder_that_no_fixture_registered_is_loaded_again(tmp_path):
     assert main(["sources"], root=folder) == 0  # the error was not kept either
 
 
-def texts(entry, *fields):
-    """Yield every text of these fields, and the source's own text where it was converted."""
+def placed_texts(entry, *fields):
+    """Yield (field, language or None, text) of these fields; the source's own text of a converted one is a field apart."""
     for field in fields:
         content = entry[field]
-        for part in content.values() if field in ("names", "synonyms", "descriptions") else [content]:
+        for language, part in content.items() if field in ("names", "synonyms", "descriptions") else [(None, content)]:
             for value in part if isinstance(part, list) else [part] if part else []:
-                yield value["value"]
+                value = {"value": value} if isinstance(value, str) else value  # search_forms holds bare texts
+                yield field, language, value["value"]
                 if "original" in value:
-                    yield value["original"]
+                    yield f"{field}.original", language, value["original"]
+
+
+def texts(entry, *fields):
+    """Yield every text of these fields, and the source's own text where it was converted."""
+    return (text for _, _, text in placed_texts(entry, *fields))
 
 
 def spelling(text):
@@ -465,22 +475,13 @@ def spellings(entry):
     return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "anime_tag")}
 
 
-def facts(entry):
-    """Return the hash of each main name, synonym and description with its language, and of the usage count."""
-    shown = [(field, language, entry[field][language]) for field in ("names", "descriptions") for language in LANGUAGES]
-    shown += [("synonyms", language, value) for language in LANGUAGES for value in entry["synonyms"][language]]
-    shown.append(("usage_count", None, entry["usage_count"]))
-    return {spelling_hash(f"{field} {language} {value['value']}") for field, language, value in shown if value}
-
-
 def snapshot_rows(dataset):
-    """Return {id: the hashes of its tag, spellings and `facts`} of every entry, as fixtures/snapshot.json holds them."""
+    """Return {id: a hash of each text with its field and language} of every entry, as fixtures/snapshot.json holds them.
+
+    The field and the language are in the hash, so a lost text shows although another field spells the same.
+    """
     return {
-        key: {
-            "tag": spelling_hash(entry["anime_tag"]["value"]) if entry["anime_tag"] else None,
-            "words": sorted(map(spelling_hash, spellings(entry))),
-            "facts": sorted(facts(entry)),
-        }
+        key: sorted(spelling_hash(f"{field} {language} {text}") for field, language, text in placed_texts(entry, *SNAPSHOT_FIELDS))
         for key, entry in sorted(dataset.entries.items())
     }
 
@@ -503,7 +504,8 @@ def test_each_kind_of_loss_or_change_is_named(dataset):
     before = {key: snapshot[key] for key in two}
     entry = two[whole]
     other = {"value": "planted"}
-    synonyms = entry["synonyms"]
+    synonyms, described = entry["synonyms"], entry["descriptions"]["zh"]
+    assert "original" in described
     defects = {
         "tag changed": (whole, {"anime_tag": other}),
         "tag removed": (whole, {"anime_tag": None}),
@@ -513,6 +515,9 @@ def test_each_kind_of_loss_or_change_is_named(dataset):
         "synonym lost": (whole, {"synonyms": {**synonyms, "en": synonyms["en"][1:]}}),
         "synonym gained": (whole, {"synonyms": {**synonyms, "en": [*synonyms["en"], other]}}),
         "case of a name changed": (whole, {"names": {**entry["names"], "en": {"value": "Chibi"}}}),
+        "original changed": (whole, {"descriptions": {**entry["descriptions"], "zh": {**described, "original": "planted"}}}),
+        "search form lost": (whole, {"search_forms": entry["search_forms"][1:]}),
+        "category changed": (whole, {"category": other}),
         "count changed": (whole, {"usage_count": {"value": entry["usage_count"]["value"] + 1}}),
     }
     for language in LANGUAGES:
@@ -613,7 +618,7 @@ def test_all_four_design_fields_hold_verified_styles(lookup):
     assert [field for field, total in fields.items() if not total] == []
 
 
-# Stays, like the next one: no general check holds which places a word has, so a place lost or gained shows only here.
+# Stays, like the next one: the snapshot fails too when a place is lost or gained, but it does not say which are right.
 def test_art_deco_is_one_word_in_both_lists(lookup):
     listed = [lookup("design", "architecture-style"), lookup("styles", "print-graphic")]
 
@@ -785,7 +790,7 @@ def test_name_that_a_page_uses_is_the_main_name_of_a_new_hair_word(dataset):
     assert listed == {}
 
 
-# Stays: no general check holds the place of a word; the loader only knows which places exist.
+# Stays: the snapshot fails too when a word changes its place, but it does not say which place is right.
 @pytest.mark.parametrize(("key", "subcategory"), [
     ("v-bangs", "hair/bangs"), ("braided_beard", "hair/facial-hair"), ("patterned_hair", "hair/colour"), ("hair_knot", "hair/hairstyle"),
 ])

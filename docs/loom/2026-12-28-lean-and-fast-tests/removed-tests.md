@@ -8,8 +8,8 @@ of its own; the docstring of the file says so.
 
 | Short name | Test in `tests/test_real_dataset.py` | What it covers |
 |---|---|---|
-| snapshot | `test_no_entry_lost_or_changed_what_the_snapshot_holds` | Every entry: its tag, names, synonyms, aliases, search forms, descriptions and count. It now also fails when an entry **gains** one of them; before, only a loss, a change or a gained tag failed. |
-| wrong names | `test_no_recorded_wrong_name_stands_in_its_entry` | All rows of `inputs/dropped-claims.jsonl`, `REFUTED`, `NAMES_OF_ANOTHER_THING` and `WRONG_NAMES`, each for its own entry and language. |
+| snapshot | `test_no_entry_lost_or_changed_what_the_snapshot_holds` | Every entry: its category, subcategory, further places, tag, names, synonyms, aliases, search forms, descriptions and count, and the source's own text of a converted one. Each text is held with its field and language, so a lost one shows although another field spells the same. It now also fails when an entry **gains** one of them; before, only a loss, a change or a gained tag failed. |
+| wrong names | `test_no_recorded_wrong_name_stands_in_its_entry` | All rows of `inputs/dropped-claims.jsonl`, `REFUTED`, `NAMES_OF_ANOTHER_THING` and `WRONG_NAMES`, each for its own entry, field and language; a wrong name is looked for in the names and synonyms. Limit: in another language, a tag alias or a search form it is not named, because `太師椅` is wrong in Japanese but right in Chinese for `design:taishi_chair`; the snapshot still fails there. |
 | search forms | `test_every_name_synonym_tag_and_alias_is_what_the_search_compares` | Every name, synonym, tag, alias and search form of every entry (167,157 spellings) matches its entry as a whole name or synonym. |
 | rebuild | `test_real_rebuild_identical` | The shipped files equal what the inputs give. |
 | small data | tests in `tests/test_cli_search.py`, `test_cli_entry.py`, `test_cli_styles.py` | Order of the results, exact match, shown fields and marks. |
@@ -20,7 +20,9 @@ P1 to P8 and K1 to K4 were planted in separate copies of the repository, by an
 edit of the inputs and a rebuild. The old file, the new file, `tests/test_inputs.py`
 and `tests/test_plugin.py` then ran on that copy. Without a defect all 460 cases of
 that run passed. P9 and P10 changed the search or the loaded data in memory, and
-P11 is the negative test that stays in the file.
+P11 is the negative test that stays in the file. Later, each single text of each
+field that the snapshot holds was removed from its entry in memory: 349,292 trials,
+and the comparison with the snapshot named the entry in all of them.
 
 | Trial | Planted defect | Kept checks that failed |
 |---|---|---|
@@ -34,7 +36,7 @@ P11 is the negative test that stays in the file.
 | P8 | Texts marked as verified for three words that have none (`camera:freelensing`, `scheme:pentad`, `design:atomic_age_design`) | `test_each_page_behind_a_verified_text_has_a_quote_or_a_reason` in `test_inputs.py` |
 | P9 | The search no longer compares Japanese synonyms | search forms (1,871 spellings named) |
 | P10 | An exception of the wrong-name check is no longer needed | wrong names |
-| P11 | Count, tag, name, synonym, alias or description changed, lost or gained; an entry lost or added | `changed`, the comparison behind the snapshot check, in `test_each_kind_of_loss_or_change_is_named` |
+| P11 | Category, count, tag, name, synonym, alias, search form, description or original text changed, lost or gained (not every combination); an entry lost or added | `changed`, the comparison behind the snapshot check, in `test_each_kind_of_loss_or_change_is_named` |
 
 ## Removed tests
 
@@ -67,13 +69,15 @@ new entry, but it does not say that the two share a name.
 
 ## Tests of single words that stay
 
-For K1 to K4 no other test failed.
+For K1 to K4 no other test failed at the time. Since then the snapshot holds the
+places of a word too, so it also fails for K2 and K3 (tried in memory). It is made
+again with every addition and does not say which place is right, so their tests stay.
 
 | Test | Cases | Why it stays |
 |---|---|---|
 | `test_name_of_a_creator_keeps_its_mark` | 15 | K1: a name marked as checked without evidence (`艾爾吉`) failed only here. |
-| `test_word_of_a_rarer_tag_stands_in_its_own_group` | 4 | K2: another subcategory for `hair_knot` failed only here. |
-| `test_art_deco_is_one_word_in_both_lists`, `test_picture_only_style_is_in_no_design_list` | 2 | K3: a further place lost or gained failed only here. |
+| `test_word_of_a_rarer_tag_stands_in_its_own_group` | 4 | K2: another subcategory for `hair_knot` failed here, and now in the snapshot too. |
+| `test_art_deco_is_one_word_in_both_lists`, `test_picture_only_style_is_in_no_design_list` | 2 | K3: a further place lost or gained failed here, and now in the snapshot too. |
 | `test_real_merged_id_names_successor` | 2 | K4: another successor, or none, for `ek-008921` failed only here. |
 | `test_tag_narrower_than_its_word_is_unconfirmed` | 2 | The mark of a tag is held nowhere else, like that of a name (K1). Not tried on its own. |
 | `test_hair_word_shows_its_tag_and_the_list_that_has_it` | 4 | The snapshot does not hold the source of a tag. A wrong source in the shipped files alone fails the rebuild test; one that the build itself gives would not. Not tried. |
@@ -82,11 +86,12 @@ For K1 to K4 no other test failed.
 | `test_check_offers_near_spellings_but_no_unrelated_word` | 1 | The limit of similarity was set by real words that the small data lacks. |
 | `test_a_dropped_minor_text_is_present_in_its_entry`, `test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word` | 5 | Safety tests; they stay by the task's rule. |
 
-## What guards the parts that the snapshot does not hold
+## What guards the places, and the parts that the snapshot does not hold
 
-- **Category and further places**: the loader checks that the place exists and the
-  rebuild test that it equals the inputs. A wrong place in the inputs is caught
-  only for the words named in `test_inputs.py` and in the tests above.
+- **Category and further places**: the snapshot fails when one changes, the loader
+  checks that the place exists and the rebuild test that it equals the inputs. A
+  place that is wrong when the snapshot is made is caught only for the words named
+  in `test_inputs.py` and in the tests above.
 - **Record texts**: the build refuses a required text that differs from the one
   that was checked, or whose pages changed (tried on `hair_rings`).
 - **The list a tag comes from**: the rebuild test, and the test named above.
