@@ -1,8 +1,8 @@
 # Removed tests of `tests/test_real_dataset.py`
 
-Compared with commit f6f83ff: 20 test functions with 169 cases are gone and 5 with
-19 cases are new, so the file went from 232 to 82 cases. No new entry needs a test
-of its own; the docstring of the file says so.
+Compared with commit 658b8c0, where this change starts: 26 test functions with 175
+cases are gone and 9 with 23 cases are new, so the file went from 234 to 82 cases.
+No new entry needs a test of its own; the docstring of the file says so.
 
 ## The checks that catch the errors now
 
@@ -12,7 +12,7 @@ of its own; the docstring of the file says so.
 | wrong names | `test_no_recorded_wrong_name_stands_in_its_entry` | All rows of `inputs/dropped-claims.jsonl`, `REFUTED`, `NAMES_OF_ANOTHER_THING` and `WRONG_NAMES`, each for its own entry, field and language; a wrong name is looked for in the names and synonyms. Limit: in another language, a tag alias or a search form it is not named, because `太師椅` is wrong in Japanese but right in Chinese for `design:taishi_chair`; the snapshot still fails there. |
 | search forms | `test_every_name_synonym_tag_and_alias_is_what_the_search_compares` | Every name, synonym, tag, alias and search form of every entry (167,157 spellings) matches its entry as a whole name or synonym. |
 | rebuild | `test_real_rebuild_identical` | The shipped files equal what the inputs give. |
-| small data | tests in `tests/test_cli_search.py`, `test_cli_entry.py`, `test_cli_styles.py` | Order of the results, exact match, shown fields and marks. |
+| small data | tests in `tests/test_cli_search.py`, `test_cli_entry.py`, `test_cli_styles.py` | Order of the results (`test_order_is_match_kind_then_count_then_id`), exact match, shown fields and marks (`test_empty_field_shown`). |
 
 ## How the defects were tried
 
@@ -37,11 +37,18 @@ and the comparison with the snapshot named the entry in all of them.
 | P9 | The search no longer compares Japanese synonyms | search forms (1,871 spellings named) |
 | P10 | An exception of the wrong-name check is no longer needed | wrong names |
 | P11 | Category, count, tag, name, synonym, alias, search form, description or original text changed, lost or gained (not every combination); an entry lost or added | `changed`, the comparison behind the snapshot check, in `test_each_kind_of_loss_or_change_is_named` |
+| P12 | The spellings that the five older files held removed from every 97th of their entries, in memory (5,963 losses, tried in the acceptance test) | snapshot, each time |
 
 ## Removed tests
 
 | Removed test | Cases | Kind of defect | Kept check | Trial |
 |---|---|---|---|---|
+| `test_former_entries_keep_id_and_tag` | 1 | entry or tag of the first 7,517 entries lost or changed | snapshot | P6, P11, P12 |
+| `test_former_words_are_found_except_the_refuted_ones` | 1 | name, synonym, tag or alias of the first 7,517 entries lost | snapshot | P1, P11, P12 |
+| `test_entries_from_before_the_design_words_keep_id_names_and_tag` | 1 | the same for the 9,591 entries before the design words | snapshot | P11, P12 |
+| `test_entries_from_before_the_camera_words_keep_id_names_and_tag` | 1 | the same for the 10,995 entries before the camera words | snapshot | P11, P12 |
+| `test_entries_from_before_the_hair_words_keep_id_names_and_tag` | 1 | the same for the 11,185 entries before the hair words | snapshot | P11, P12 |
+| `test_entries_from_before_the_highest_counts_keep_names_descriptions_and_count` | 1 | the same for the 11,701 entries before the highest counts, and a description or count changed | snapshot | P11, P12 |
 | `test_formerly_excluded_tag_is_a_full_entry` | 17 | entry, tag or name lost; place wrong; tag excluded again | snapshot; `test_formerly_excluded_tags_are_selected_and_placed` in `test_inputs.py`; `test_the_exclusion_list_is_empty` | P6, P11; the last two by reading |
 | `test_formerly_excluded_tag_is_found_by_search` | 17 | name or tag lost, or missed by the search | snapshot, search forms | P1, P6, P9 |
 | `test_jitome_by_name` | 4 | name lost, or missed by the search | snapshot, search forms | P1, P9 |
@@ -63,7 +70,11 @@ and the comparison with the snapshot named the entry in all of them.
 | `test_name_of_two_looks_shows_both` | 2 | name lost in one of two entries | snapshot, search forms | P1, P9 |
 | `test_hair_word_without_a_chinese_name_is_found_in_english` | 1 | name gained; missing data not shown | snapshot, small data | P11; the display by reading |
 
-Not caught any more: a **new** entry that takes a name of an older one and comes
+Not caught any more: an error that already stood in the dataset when the snapshot
+was first made, although an older file held the right text. None was known: the six
+comparisons with the older files passed until they were removed.
+
+Also not caught any more: a **new** entry that takes a name of an older one and comes
 before it in the results. The snapshot fails when the entry is added, as for every
 new entry, but it does not say that the two share a name.
 
