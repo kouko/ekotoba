@@ -1,0 +1,109 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-count-tags-across-lists",
+  "content_digest": "984abd0ec83e12fcaa98ffc6e8f2815cf837592c",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "78d68bb31aed1950761f4469a45875f11f7fb1b5",
+        "ran_at": "2026-12-27T16:21:52.862644+00:00",
+        "content_digest": "984abd0ec83e12fcaa98ffc6e8f2815cf837592c"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-27-count-tags-across-lists/evidence/probes/test_added_tag_words.py",
+      "artifact": "docs/loom/2026-12-27-count-tags-across-lists/evidence/probes/test_added_tag_words.py",
+      "result": "pass",
+      "command_digest": "3df5430312d0568ef95d54f9ee01b7d4e7eb9647ece4c4452365b02002422a51"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "c03e15b17ecb83cb2452e1afbdac73f20710a42b",
+      "review_target_sha": "78d68bb31aed1950761f4469a45875f11f7fb1b5",
+      "dimension_scores": {
+        "security": "PASS — data-only delta; no secret, local path or new input handling",
+        "architecture": "PASS — no code changed since the last round",
+        "correctness": "PASS — the vague tags now follow one literal reading of guide step 3; every new entry shows the highest count and no common tag lacks an outcome",
+        "naming": "PASS",
+        "tests": "PASS — test_sources and test_selection run on a clean export of the target: 82 passed; no test file changed in this delta",
+        "refactoring": "PASS — no code changed since the last round",
+        "cross-task-coherence": "PASS — selections, decisions, descriptions and the README total agree with each other",
+        "external-surface-grounding": "PASS — no external call added or changed",
+        "principles-conformance": "PASS — new values name their sources and stay unconfirmed; no core name or description is unconfirmed",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS — no code changed since the last round",
+        "deletion-first": "PASS — no code or mechanism added"
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "reviewer-docs",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "docs",
+      "verdict": "PASS",
+      "reviewed_sha": "c03e15b17ecb83cb2452e1afbdac73f20710a42b",
+      "review_target_sha": "78d68bb31aed1950761f4469a45875f11f7fb1b5",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS — the verdicts on the disputed tags now follow the unchanged judging guide, as spec.md:32 says",
+        "incorrect-fact": "PASS — the README totals match the data",
+        "missing-population": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "cc349ec51cadebd2eea5bd5abfdc4ce91043f789",
+  "tested_commit": "78d68bb",
+  "reviewed_commit": "3a0083de16b5fda2f2fb2524a8ed8074677beb9f",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    }
+  ]
+}

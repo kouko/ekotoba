@@ -43,17 +43,30 @@ LISTED = [
 JUDGED = ["grape", "sailor_senshi_uniform", "jitome", "watercolor_(medium)"]
 
 
-def write_sources(root, tags):
-    """Write the snapshots of `tags` and the register that pins them."""
+def write_sources(root, tags, elsewhere=()):
+    """Write the snapshots of `tags` and the register that pins them.
+
+    `elsewhere` holds rows of the other lists that count tags: list, tag, category and count.
+    """
     cache = root / "cache"
     cache.mkdir(exist_ok=True)
     with open(cache / "tags.csv", "w", encoding="utf-8", newline="") as file:
         csv.writer(file).writerows(row[:4] for row in tags)
     with open(cache / "zh.csv", "w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(["标签", "分类", "中文名", "中文同义词", "说明"])
+        writer.writerow(["标签", "分类", "图数", "中文名", "中文同义词", "说明"])
         kinds = {0: "通用", 5: "元标签", 4: "角色"}
-        writer.writerows((tag, kinds[kind], *texts) for tag, kind, _, _, *texts in tags)
+        writer.writerows((tag, kinds[kind], count, *texts) for tag, kind, count, _, *texts in tags)
+        rows = [row for source, *row in elsewhere if source == "wangjue520"]
+        writer.writerows((tag, kinds[kind], count, "名", "", "") for tag, kind, count in rows)
+    with open(cache / "tagdb.csv", "w", encoding="utf-8", newline="") as file:
+        rows = [row for source, *row in elsewhere if source == "tagdb-updater"]
+        csv.writer(file).writerows((tag.replace("_", " "), kind, count, "", "") for tag, kind, count in rows)
+    with open(cache / "amenorira.csv", "w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(["tag", "category", "aliases", "zh", "count", "notes"])
+        rows = [row for source, *row in elsewhere if source == "amenorira"]
+        writer.writerows((tag, kind, "", "名", count, "") for tag, kind, count in rows)
     (cache / "wiki.db").unlink(missing_ok=True)
     database = sqlite3.connect(cache / "wiki.db")
     with database:
@@ -61,6 +74,8 @@ def write_sources(root, tags):
         database.execute("INSERT INTO tags VALUES ('jitome', 'A [[look]] of scorn, not [[lolidom]].')")
     database.close()
     files = {"tagcomplete": "tags.csv", "wangjue520": "zh.csv", "danbooru-wiki": "wiki.db"}
+    if elsewhere:
+        files |= {"tagdb-updater": "tagdb.csv", "amenorira": "amenorira.csv"}
     snapshots = {
         source: [{"path": path, "url": path, "sha256": hashlib.sha256((cache / path).read_bytes()).hexdigest()}]
         for source, path in files.items()
@@ -121,6 +136,91 @@ def test_candidate_holds_what_a_judge_needs(root):
         },
         "rule": None,
         "kept_out": [],
+    }
+
+
+ELSEWHERE = [  # list, tag, category, count
+    ("tagdb-updater", "two_people", 0, 3000), ("wangjue520", "two_people", 0, 3500), ("amenorira", "two_people", 0, 4000),
+    ("tagdb-updater", "rare_thing", 0, 1000), ("amenorira", "rare_thing", 0, 1000),
+    ("tagdb-updater", "scarce", 0, 999), ("wangjue520", "scarce", 0, 999), ("amenorira", "scarce", 0, 999),
+    ("tagdb-updater", "a_person", 0, 900), ("wangjue520", "a_person", 4, 8000), ("amenorira", "a_person", 4, 8000),
+    ("amenorira", "scornful_eyes", 0, 5000),  # an alias of jitome
+    ("amenorira", "corrected_alias", 0, 5000),
+    ("amenorira", "thick_paint", 0, 5000),  # an alias of impasto
+    ("amenorira", "grape", 0, 9000), ("amenorira", "impasto", 0, 9000), ("amenorira", "watercolor_(medium)", 0, 9000),
+]
+
+
+def counts(root):
+    return {key: candidate["count"] for key, candidate in listed(root).items()}
+
+
+def test_highest_count_of_the_lists_admits_a_general_tag(root):
+    before = counts(root)
+    write_sources(root, TAGS, ELSEWHERE)
+    add = {"id": "ek-000001", "field": "tag_aliases", "language": None, "by": "ai", "add": "corrected_alias"}
+    write_rows(root / "inputs" / "corrections.jsonl", add)
+
+    assert counts(root) == before | {"two_people": 4000, "rare_thing": 1000, "impasto": 9000}
+
+    register = json.loads((root / "inputs" / "sources.json").read_text(encoding="utf-8"))
+    write_rows(root / "inputs" / "sources.json", {**register, "removed": ["amenorira"]})
+    assert counts(root) == before | {"two_people": 3500, "rare_thing": 1000}
+
+
+def test_chosen_term_keeps_its_low_count_and_its_aliases(root):
+    write_rows(root / "inputs" / "style-terms.jsonl", {"key": "impasto", "anime_tag": "impasto"})
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "anime_tag": "rare_thing"})
+    before = counts(root)
+    write_sources(root, TAGS, ELSEWHERE)
+
+    assert before["impasto"] == 541
+    assert counts(root) == before | {"two_people": 4000, "corrected_alias": 5000}
+
+
+def test_alias_of_a_tag_that_is_no_candidate_is_one(root):
+    write_sources(root, TAGS, [row for row in ELSEWHERE if row[1] == "thick_paint"])
+
+    assert counts(root)["thick_paint"] == 5000
+
+
+def test_alias_of_a_tag_without_an_entry_is_a_candidate(root):
+    write_sources(root, TAGS, ELSEWHERE)
+    before = counts(root)
+    without = [{"key": "jitome", "verdict": "review"}, {"key": "impasto", "verdict": "reject"}]
+
+    save(root, select("grape"), *({**row, "reason": "unclear"} for row in without), partial=True)
+
+    freed = before | {"scornful_eyes": 5000, "thick_paint": 5000}
+    assert counts(root) == freed
+    freed_verdicts = [{**without[1], "key": key, "reason": "unclear"} for key in ("scornful_eyes", "thick_paint")]
+    save(root, *freed_verdicts, partial=True)
+    assert counts(root) == freed
+    save(root, select("impasto"), partial=True)  # it can hold its alias again
+    assert counts(root) == {key: count for key, count in freed.items() if key != "thick_paint"}
+
+
+def test_entry_shows_the_highest_count_and_its_list(root):
+    write_sources(root, TAGS, ELSEWHERE)
+    chosen = ["grape", "two_people", "rare_thing"]
+    save(root, *(select(key, derived_from=[]) for key in chosen), partial=True)
+
+    build(root / "inputs", read_claims(root / "inputs", root / "cache"), root / "data")
+
+    shown = {
+        entry["anime_tag"]["value"]: [
+            (value["value"], value["source"])
+            for value in (entry["anime_tag"], entry["usage_count"], entry["names"]["en"])
+        ]
+        for entry in load(root / "data").entries.values()
+    }
+    assert shown == {
+        "grape": [("grape", "tagcomplete"), (5000, "tagcomplete"), ("grape", "tagcomplete")],
+        "two_people": [("two_people", "amenorira"), (4000, "amenorira"), ("two people", "amenorira")],
+        # The first of equal lists gives tag and count. The English name is that of the first list with the tag.
+        "rare_thing": [
+            ("rare_thing", "tagdb-updater"), (1000, "tagdb-updater"), ("rare thing", "tagcomplete"),
+        ],
     }
 
 
@@ -197,12 +297,14 @@ def test_style_term_with_a_mapped_tag_keeps_its_own_key(root):
     assert ids(root) == {"hair:rare": ("ek-000001", "selected")}
 
 
-@pytest.mark.parametrize(
-    "term", [{"key": "impasto"}, {"key": "typo", "anime_tag": "typo"}, {"key": "x", "anime_tag": "impasto"}]
-)
-def test_style_term_must_say_whether_it_is_a_tag(root, term):
+@pytest.mark.parametrize(("term", "reason"), [
+    ({"key": "impasto"}, "is an anime tag"),
+    ({"key": "typo", "anime_tag": "typo"}, "no list that counts tags has such a common tag"),
+    ({"key": "x", "anime_tag": "impasto"}, "must have its anime tag impasto as key"),
+])
+def test_style_term_must_say_whether_it_is_a_tag(root, term, reason):
     write_rows(root / "inputs" / "style-terms.jsonl", term)
-    with pytest.raises(SelectionError, match=term["key"]):
+    with pytest.raises(SelectionError, match=f"{term['key']}.*{reason}"):
         listed(root)
 
 

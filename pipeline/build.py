@@ -13,9 +13,11 @@ A claim is one fact read from a source, a dict of
     source        source id
     article_url, revision   optional
     origin        optional: "ai" for a name in our own words; otherwise "source"
-A source makes at most one claim per key for each field other than "synonyms"
-and "tag_aliases". Claims for a key that is not selected are ignored once
-their field and source are checked.
+    joined        optional: true for a fact of another tag that joined the entry.
+                  It ranks after every claim without it, whatever the source
+Apart from joined claims, a source makes at most one claim per key for each field
+other than "synonyms" and "tag_aliases". Claims for a key that is not selected are
+ignored once their field and source are checked.
 
 The inputs folder holds these files. Keys and tags are compared after
 `normalise`, so "wet_clothes" and "wet clothes" are the same.
@@ -65,7 +67,8 @@ confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "
 records/          optional, with stylebook.jsonl: the records of styles, terms and
                   creators. `pipeline.records` describes the files
 mappings.jsonl    optional, as `pipeline.sources` describes it. The key of a row
-                  with "anime_tag" must be selected or retired
+                  with "anime_tag" or "same_tags" must be selected or retired,
+                  and no tag of "same_tags" may be a selected key
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
 
@@ -371,10 +374,14 @@ def _read_selection(path):
 
 def _check_tag_mappings(path, selection):
     known = {normalise(row["key"]) for row in selection if row["status"] in ("selected", "retired")}
+    selected = {normalise(row["key"]) for row in selection if row["status"] == "selected"}
     for row in read_rows(path, optional=True):
-        if "anime_tag" in row:
-            what = f"{row['key']} is mapped to the anime tag {row['anime_tag']!r}"
+        same_tags = row.get("same_tags", [])
+        for tag in filter(None, [row.get("anime_tag"), *same_tags]):
+            what = f"{row['key']} is mapped to the anime tag {tag!r}"
             _check(normalise(row["key"]) in known, f"{what}, but there is no such word")
+        for tag in same_tags:
+            _check(normalise(tag) not in selected, f"{row['key']} has the same tag {tag!r}, which is an entry of its own")
 
 
 def _check_successors(successors, existing):
@@ -551,7 +558,7 @@ def _group_claims(claims, register, selected, blocked, dropped):
             claim = {**claim, "value": _without_tag_form(claim["value"], language)}
             if normalise(claim["value"]) in blocked:
                 continue
-        rank = register["priority"][slot].index(source)
+        rank = claim.get("joined", False), register["priority"][slot].index(source)
         grouped[key].setdefault((field, language), []).append((rank, json.dumps(claim, sort_keys=True), claim))
 
     for key, fields in grouped.items():
@@ -560,7 +567,8 @@ def _group_claims(claims, register, selected, blocked, dropped):
             fields[field, language] = list(ordered.values())
             if field not in LIST_FIELDS:
                 what = f"{key}: {field} {language or ''}".rstrip()
-                _check_unique((claim["source"] for claim in ordered.values()), f"{what} from source")
+                own = (claim["source"] for claim in ordered.values() if not claim.get("joined"))
+                _check_unique(own, f"{what} from source")
     return grouped, matched
 
 
@@ -592,6 +600,7 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
     synonyms = {}
     for language in LANGUAGES:
         others = fields.get(("names", language), [])[1:] + fields.get(("synonyms", language), [])
+        others.sort(key=lambda claim: claim.get("joined", False))
         synonyms[language] = _distinct([_value(claim, convert, language) for claim in others], names[language])
     anime_tag = first("anime_tag")
     entry = {

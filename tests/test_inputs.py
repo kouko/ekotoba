@@ -274,6 +274,29 @@ def test_adult_words_sentences_remain():
     assert "**Adult words** are part of the dataset and appear in ordinary results." in skill
 
 
+HIGHEST_COUNT = "- 一般標籤的使用次數取四份標籤清單中的最高值；"
+
+
+def takes_the_highest_count(rules):
+    """Return whether a rule begins with the whole sentence, so that no word before it can deny it."""
+    return any(line.startswith(HIGHEST_COUNT) for line in rules.splitlines())
+
+
+@pytest.mark.parametrize(("rule", "accepted"), [
+    (HIGHEST_COUNT + "媒材標籤不看使用次數。", True), ("- 不是" + HIGHEST_COUNT[2:] + "只看一份。", False),
+])
+def test_only_the_plain_sentence_states_the_highest_count(rule, accepted):
+    assert takes_the_highest_count(rule) is accepted
+
+
+def test_readme_takes_the_highest_count_of_the_lists():
+    readme = (INPUTS.parent / "README.md").read_text(encoding="utf-8")
+    rules = readme.split("## 收錄規則")[1].split("\n## ")[0]
+
+    assert takes_the_highest_count(rules)
+    assert "候選詞取自 `tagcomplete`，使用次數也是" not in readme
+
+
 IMAGE_PROMPT_INTENT = INPUTS.parent / "docs" / "loom" / "intent" / "2026-12-23-image-prompt-v1.md"
 IMAGE_PROMPT_ACCEPTANCE = [  # the intent's acceptance lines; line 7 as the clause removal left it
     "1. 用中文、日文或英文描述同一個單人畫面，三種語言都能取得提示詞。",
@@ -353,11 +376,17 @@ def test_style_terms_are_candidates(root):  # noqa: F811
 
 def test_mappings_belong_to_style_terms_or_known_tags():
     terms = {row["key"] for row in read_rows(INPUTS / "style-terms.jsonl")}
-    keys = [row["key"] for row in read_rows(INPUTS / "mappings.jsonl")]
+    rows = read_rows(INPUTS / "mappings.jsonl")
+    keys = [row["key"] for row in rows]
+    joining = {  # an entry that takes in a renamed tag, or its first tag with the names of that tag
+        row["key"] for row in rows
+        if row.keys() == {"key", "same_tags"} or row.keys() == {"key", "anime_tag", "same_tags"} and row["anime_tag"] in row["same_tags"]
+    }
 
     assert len(keys) == len(set(keys))
     assert not terms & set(MAPPED_TAGS)
-    assert set(keys) - terms == set(MAPPED_TAGS)
+    assert set(keys) - terms - joining == set(MAPPED_TAGS)
+    assert joining <= selected_keys()
 
 
 def test_every_article_has_its_url_and_revision():
@@ -966,8 +995,10 @@ def test_hair_word_with_unsupported_text_stays_unverified(built, capsys):
     assert {"hair:honda_mage", "hair:danjuan_tou", "hair:muma_juan", "hair:microlocs", "hair:xizhi_tang"} <= unverified
     # Two books of one language, and tags that no page describes.
     assert {"folded_twintails", "plant_hair", "colored_sidelocks", "hair_floating_upwards"} <= unverified
-    assert not {"braided_twintails", "half_crown_braid"} & {row["key"] for row in stored("selection")}  # held under other keys
-    for key in unverified:
+    # Their texts were withdrawn after the check; as common tags they are words of their own, without those texts.
+    withdrawn = {"braided_twintails", "half_crown_braid"}
+    words |= {row["key"]: row["id"] for row in stored("selection") if row["key"] in withdrawn}
+    for key in unverified | withdrawn:
         assert main(["show", words[key]], root=built[1]) == 0
         shown = capsys.readouterr().out
         assert "未查證" in shown, key

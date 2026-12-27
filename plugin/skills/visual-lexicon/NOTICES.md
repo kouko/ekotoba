@@ -12,6 +12,7 @@ id. The licence texts are copied from the sources at the versions named here, un
 - Licence: MIT
 
 Used for Chinese descriptions, in `data/descriptions-amenorira.jsonl`, and for Chinese names and synonyms.
+Also used for tag aliases, and for the anime tags, usage counts and English names of some words whose highest count it has.
 Changed: converted from Simplified to Traditional Chinese.
 
 This version was published under this MIT licence:
@@ -410,8 +411,8 @@ SOFTWARE.
 - Licence: MIT
 
 Used for Japanese names and synonyms, and for the anime tags, usage counts and tag aliases of
-some words whose tag `tagcomplete` lacks. It fills gaps from community lists, among
-them `boorutan`, whose notice is above.
+some words whose tag `tagcomplete` lacks or counts less often, and for their English names.
+It fills gaps from community lists, among them `boorutan`, whose notice is above.
 
 ```text
 MIT License
@@ -444,8 +445,8 @@ SOFTWARE.
 - Version: 7054ae0949d88e5c39fe0754ad0d5798c783a4c4
 - Licence: MIT
 
-Used for Chinese names and synonyms. Changed: converted from Simplified to
-Traditional Chinese.
+Used for Chinese names and synonyms, and for the anime tags, usage counts and English names of
+some words whose highest count it has. Changed: converted from Simplified to Traditional Chinese.
 
 This data derives from `amenorira`, taken while that was under the MIT licence.
 Both notices are kept: the text below holds that of wangjue520 and, under

@@ -45,8 +45,8 @@ and neutral. Never quote a source text or use explicit words in a reason.
 
 1. The source of every description that supports the decision, in any language.
 2. If no description does: the sources of the names and synonyms that do.
-3. If only the tag itself does: `tagcomplete`. A candidate without a tag or any
-   text has an empty list.
+3. If only the tag itself does: the source of the first English name
+   that the candidate shows. A candidate without a tag or any text has an empty list.
 
 Leave out a source whose text is wrong or did not help. Use the source ids as
 the candidate shows them.
