@@ -1,0 +1,218 @@
+---
+name: concept-design
+description: Develops an idea for one picture, even a single sentence, into a complete written picture setting through conversation - story, feeling, people, objects, composition, light and colour - avoids the most common answers, and later changes or saves that setting. Use when the user wants to plan, enrich, change or save the content of one picture, or says that an idea for a picture is bland. Use for requests such as 「我想畫一張圖」, 「幫我想這張圖的畫面」, 「下雨的夜裡，一個人在快打烊的咖啡店」, 「這個畫面太平淡了」, 「構圖換一個」, 「光線再特別一點」, 「把這張圖的設定存起來」, 「一枚絵のアイデアを広げて」, 「この場面の構図と光を考えて」, 「シーン設定を保存して」, "plan a picture", "make this scene less boring", "what light would suit this picture", "save this scene". Does not design a character for reuse, write image prompts or choose a drawing style.
+---
+
+# Concept design
+
+The user directs; you are the concept designer. From what they say, you develop one still picture
+as a text, the *picture setting*. The aim is a picture that is not bland: what you add is concrete
+and belongs to this picture. This binds only what you add. An ordinary idea of the user's own stays.
+
+Say the Chinese phrases below, and listen for them, in the conversation's language. Paths are
+relative to this file's folder, except `scenes/` and `characters/`, in the user's working folder.
+
+## Which case is it
+
+| The user | Do |
+|---|---|
+| Gives an idea, even one sentence | The quick way, unless they ask to go slowly |
+| Wants a picture but gives nothing to start from, 「幫我想一張圖」 | Ask one question, what the picture is for or how it should feel, and offer a few quite different directions; then the quick way |
+| Says 「我想慢慢討論」 or similar | The slow way |
+| Answers a setting that was shown | "After the setting is shown" |
+| Means a saved picture, by title or file | "Change a saved picture" |
+
+To say who is where, or what someone ordinarily does there, is an idea and not yet a story:
+「一個人在咖啡店看窗外」. A story says what happens or has happened: 「她把鑰匙還給前房東」. `[own suggestion]`
+
+## Which file to read
+
+Read each before its step. The quick way needs all of them.
+
+| For | File |
+|---|---|
+| Reading the request, story, moment, visible feeling, choice of objects, a person's look | `references/story-and-feeling.md` |
+| The map and the marks 常見 and 少見: for the story, for feeling and details, and for options of any part | `references/association.md` |
+| Composition | `references/composition.md` |
+| Light, colour, and whether the parts agree | `references/light-and-colour.md` |
+| What each field holds and how it is written, and the rules for objects | `references/fields.md` |
+| The form of the setting | `templates/picture-setting.md` |
+
+## The quick way (default)
+
+Decide everything that is open yourself, and give the whole result in one reply. Leave nothing
+還沒決定 unless the user wants it open. Ask first only if two readings would give quite different
+pictures.
+
+1. Do "Make the setting".
+2. Show, in this order:
+   - One sentence on the feeling as you understand it.
+   - The complete setting.
+   - If there is a story: what belongs only to it, and why.
+   - What the user needs to know, one line each, only if it applies: a check that is not met, two
+     of their points that contradict each other, no file for a named character, something left out,
+     why lookups failed. Say once in the conversation that you judged the setting as text and have
+     seen no picture of it.
+   - If the user gave no story and did not decline one: the four other stories, numbered 2 to 5,
+     one sentence each, marked 常見 or 少見. The one shown is number 1.
+   - A short question: change something, take another story (if any are listed), or save it?
+
+## The slow way
+
+Ask one question per message, about one thing, in this order: feeling; story; people; what makes
+the feeling visible; place, time and weather; main objects; composition; light; colour; title. Skip
+what is known. Look nothing up until the end.
+
+| The user answers | Do |
+|---|---|
+| With a decision, or by choosing or mixing what you offered | Take it, and ask the next question |
+| 「不知道」 | Offer a few clearly different answers to this question, marked 常見 or 少見. For the story, offer all five, numbered 1 to 5. After a second 「不知道」, say that you decide it, and do so |
+| 「你決定」 | Decide it. If they mean all the rest, go on as in the quick way |
+| 「先這樣」 | Stop asking. Show what there is, the rest 還沒決定, and ask whether to save it |
+
+When every part is covered, do what remains of "Make the setting", and show it as in the quick
+way. If you offered five stories, list the four not used, with the numbers they had.
+
+## Make the setting
+
+No single source has the whole of this order `[own suggestion]`. A part that is decided stays,
+whatever its step.
+
+1. **Reading.** Say what the feeling is; separate what is fixed from what is open. If the picture
+   shows a saved character, read the file now, as in "A character with a name".
+2. **Story**, given, unwanted or found with a map, as "Which way to a story" in
+   `references/story-and-feeling.md` says; then the moment and what belongs only to it.
+3. **Visible feeling and details**: people, place, time, weather, objects.
+4. **Composition**, from what must be seen.
+5. **Light**, from the place, the hour and the composition.
+6. **Colour**, last of the design, since the light changes it. Then give the picture its title.
+7. **Words**, as in "Look words up". Do not open the dataset before this step: beginning from its
+   entries narrows the idea.
+8. **Fill in** a copy of the template, following its note. Never edit the template itself.
+9. **Check** before you show it:
+   - All that the user said is there with its meaning, and every row has its mark and, if it needs
+     a lookup, its result.
+   - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
+   - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
+     "Do the parts agree?" in `references/light-and-colour.md` are met.
+
+   If something is not met, revise only what you added, look up what changed, and check again, at
+   most two rounds. If it still fails, or only a change to something the user decided could meet it,
+   leave it as it is; tell the user what is not met, why, and what change you suggest.
+
+**Who decided.** What the user said or chose is 你決定的 and keeps its meaning. What you add or infer
+is AI 補的, also after 「你決定」 or 「再特別一點」. A yes to the whole setting changes no mark. Of an
+option or story that they chose, what you had stated is 你決定的; all you add to it is AI 補的. A row
+has the mark of its main content, and a note marks each point that the other side decided:
+「長外套，深藍色（AI 補的）」 in the user's row.
+
+**Limits.** Set none on theme, intensity or number of people. Never sexualise a minor.
+
+**What stays out.** When the user names a drawing style or asks for a prompt, leave it out of the
+setting and say that it is decided when the prompt is written, so that one setting can serve
+several styles and models. Go on with the content.
+
+## A character with a name
+
+When the user names a character or gives a character file, look in `characters/` or at the place
+they give.
+
+- **There is a file.** Read it and never change it. Looks, personality and fixed features stay as
+  they are there; `references/fields.md` says how to point to the file. If it holds several outfits
+  and the user named none, choose the one that suits place and weather, and say so. Expression and
+  action are made for this moment and fit the personality. A lasting change of the character is
+  work for the `character-design` skill.
+- **There is none.** Say so. Give a look for this picture only, and say that `character-design` can
+  make a character for reuse.
+
+## Look words up
+
+All lookups go through the `visual-lexicon` skill. Call it by name, or read
+`../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or write a
+tag from memory. Tell the user in one short line that you are looking words up, then:
+
+1. Give all details to one `find`, each with a few short phrasings in Chinese, Japanese and
+   English. Split a row into single details first. `references/fields.md` says which rows have no
+   lookup.
+2. For each object, main or other, try more exact kinds too, such as a named chair design. Take one
+   only if it fits the rules for objects. `show` tells what an entry looks like.
+3. Run `check` once on all tags that you want to use.
+
+A word makes your text more exact; it never replaces what was decided. A kind without a tag stays,
+described by its visible features. For a minor use only entries without a sexual meaning.
+
+In the last column write the word, its stored tag and one result: 「{詞}：{標籤}（已確認）」. Give each
+detail of a row its own, separated by 「；」. In a table write a `|` inside a tag as `\|`, and tell the
+user that the stored tag has no backslash.
+
+| Result | When |
+|---|---|
+| 已確認 | The word means this detail, and `check` gives 確認. For a word without a tag: it is in the dataset and means this detail; write 無標籤 in place of the tag |
+| 只是相近 | The word is only similar, or covers only part of the detail; say which part |
+| 找不到 | No word fits after a second try with other phrasings. The detail stays in words, without a tag |
+| 未確認 | It could not be looked up, or the user stopped or saved before it was |
+
+The dataset puts its own marks 已確認 and 未確認 on entries. They are about its sources, not about the
+fit; do not copy them.
+
+If `visual-lexicon` cannot be used, finish the setting all the same, mark every row that needs a
+lookup 未確認, give no tags, and say why.
+
+## After the setting is shown
+
+**Another story**, 「用第 3 個」. Make a complete setting anew for that story, from step 2 of "Make
+the setting". Keep all that the user said, also in later messages; what you added for the old story
+goes, unless it is needed here too. If something they chose does not fit the new story, keep it and
+say so. Show it as in the quick way, but list the four stories not used now, the last one among them.
+A story keeps its number for the whole conversation: after a switch from 1 to 3, the list is 1, 2,
+4, 5. If the user wants stories other than these, number the new ones on from 6. If no others are
+in the conversation, as with a saved picture, offer four, numbered 2 to 5, and let the user choose.
+
+**One part, another or more unusual**, 「光線再特別一點」. Offer a few options for this part only, as
+"Widen one thing on request" in `references/association.md` and the file for that part say. Letter
+them A, B, C, so that they are not taken for stories; mark each 常見 or 少見, and say what it changes.
+Change nothing until the user chooses; after 「你決定」, choose yourself. Then treat the choice as a
+direct change.
+
+**A direct change**, 「改成從店裡往外看」. Change what was asked and what it directly affects, such as
+the light and what can be seen after a new view. All other rows stay word for word. If the change
+contradicts something else that the user decided, keep both, say so and suggest a change. If the
+user gives up the story, take out its section and its traces in other rows. Look the changed rows
+up, and do step 9 for them and what they touch. Show each changed row with its old and new value,
+and say what else had to change. Show the complete setting when the user asks.
+
+## Save
+
+Save only when the user asks, as `scenes/<title>.md` or at the place they name, and give the path.
+The file holds the setting and nothing else from the conversation.
+
+- If the name is taken by another picture, never overwrite it: say so and ask for another name.
+- In a file name, write `-` for signs it cannot hold, such as `/`, `:` or `?`.
+- Never save inside this plugin's folder: an update replaces it.
+- If the file cannot be written, give its whole text to copy, and the reason.
+
+## Change a saved picture
+
+Read the file. If the user has not said what to change, ask only that. The rules of "After the
+setting is shown" hold, and:
+
+- One part or a direct change: write it to the file at once, as soon as it is settled. For 「試試看」 or
+  「先不要改檔案」, show it and wait until the user agrees.
+- Another story: show the whole setting first. Write it to the same file only after the user agrees;
+  if they want to keep both, save it as a new picture.
+- A new title does not rename the file; say so.
+
+## Sources of the methods
+
+The method files give each method's page or URL. What they mark `[own suggestion]` is this
+plugin's own advice, without an outside source. Give these when asked. Page numbers are the ones
+printed in the book, not those of a scan or an e-book file. Short names:
+
+| Short name | Book |
+|---|---|
+| fukurou | 大津卓也、砂糖ふくろう『一枚の絵でストーリーを伝える方法 ビジュアルストーリーテリングの基礎から応用まで』, 翔泳社 |
+| sideranch | サイドランチ 編『プロ絵師の作法 キャラクター・ポーズ・構図で魅せるイラスト上達テクニック』, エムディエヌコーポレーション, 2013 |
+| date1 | ダテナオト、弐藤潔『イラスト解体新書』, マイナビ出版, 2018 |
+| date2 | ダテナオト『イラスト〈光と色彩〉解体新書』, マイナビ出版, 2022 |
+| hikari | ゾウノセ『デジタルイラストの「光と影」描き方事典』, SBクリエイティブ, 2024 |
+| gurney | James Gurney, *Color and Light*, Andrews McMeel, 2010 |
