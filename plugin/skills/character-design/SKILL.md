@@ -170,8 +170,8 @@ tag as `\|`, and tell the user that the stored tag has no backslash.
 | 找不到 | No word fits after a second try with other phrasings. The detail stays in words, without a tag |
 | 未確認 | It could not be looked up, or the user stopped or saved before it was |
 
-Look up every decided row, age, gender, 剪影 and 整套輪廓 included, except 名字, 個性, 角色標示色,
-不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
+Look up every decided row, age, gender, 剪影 and 整套輪廓 included, except 名字, 個性, 顏色的由來,
+角色標示色, 設計重點, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
 可以改和不能改的; these, and a row that is 還沒決定, have —. Do not copy the dataset's own marks 已確認 and 未確認 on an entry: they are
 about its sources, not the word's fit.
 
@@ -282,7 +282,8 @@ your current tools for one that makes images.
    what build, hair and garments give if a row is missing; only the view, such as front and full
    body, may stand before it. Then the details. Name each garment
    with its colour, without percentages.
-   Describe only what can be seen, never 角色標示色, 人物核心 or the story under 背景. Leave out what is
+   Describe only what can be seen, never 角色標示色, 顏色的由來, 設計重點, 人物核心 or
+   the story under 背景. Leave out what is
    還沒決定, and say so.
    A style that the user names is for this picture only.
 3. Look at the picture and say what differs from the settings, apart from what step 2 left out. If

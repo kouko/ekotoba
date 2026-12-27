@@ -163,11 +163,12 @@ Colours that hold for the character whatever the outfit. No shares: they stand u
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
 | 常用色 | Keeps new outfits looking like one person's wardrobe. Guides only; a picture takes the colours of its outfit | The colours that the character usually wears, with those of the hair and of 固定配件 if they are part of the look; an outfit may use others too. Until there are clothes, the leading colour | Eye and skin colour, and the exact hair colour → 臉與頭髮. The colours and shares of one outfit → its colour table. A colour for name, interface and goods → 角色標示色 | Each colour, and what kind of garment usually has it; hair and 固定配件 as pointers. Look up the plain colour; 找不到 is a good result |
+| 顏色的由來（可省略） | Tells why this colour belongs to the character, so that a new outfit or direction keeps it and can choose its place again. Guides only | One colour that means something to this character, and the concrete reason | A colour that only suits the personality, or a liking that you made up. Where it is worn → the garment's row. A colour that people recognise the character by → 辨識特徵. The event behind it in full → 一件往事 | 「{顏色}：{理由}」, one sentence, which also says whether the character shows the colour, hides it or does not care. The mark is that of the colour; a note marks a reason from the other side. No lookup. Leave out if there is no concrete reason; for a plain character, unless the user gave both colour and reason |
 | 角色標示色（可省略） | Lets a name, a menu or goods point to the character, and tells members of a group apart. Guides only: in a picture it could colour the clothes by mistake | The colour or combination that stands for the character in name, interface and goods. Its fixed names: 角色標示色, "character color", キャラクターカラー | A colour that people recognise on the body → 辨識特徵. If the user wants this colour on the character, it is also a colour of the hair or a garment → that row | Each colour, then the template's words about its use. It may equal or differ from the colours on the body; a difference is no contradiction. No lookup. Leave out unless "Character colour" in `../SKILL.md` calls for it |
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 顏色和用在哪裡 | Lets the same shade be chosen again for the same use, and for no other | The colour, and what it is used for | A share → 比例 of an outfit | A hue plus how light, dark or muted it is, then the use |
+| 顏色和用在哪裡 | Lets the same shade be chosen again for the same use, and for no other | The colour, and what it is used for; in 顏色的由來, the reason in place of the use | A share → 比例 of an outfit | A hue plus how light, dark or muted it is, then the use or the reason |
 
 ## 服裝
 
@@ -175,11 +176,12 @@ For each outfit: one `###` heading, its table of garments and, directly below, i
 
 The heading holds the outfit's own name, short and used only once, such as its use or season; while the clothes are open, its occasion or 平常服裝. A description of the clothes does not belong there but in the rows.
 
-The table of garments. After 整套輪廓, name the kind of garment first in each row, then its visible parts:
+The table of garments. After 設計重點, name the kind of garment first in each row, then its visible parts:
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
 | 整套輪廓 | Tells this outfit apart when the figure is small, and gives a picture description its large shape before the details | The shape that the clothes of this outfit make together over the body | The outline of body and hair → 剪影. A single garment → its row | Say where it is wide, where it is narrow, how long it is and where it slants; vague words alone do not do. Every outfit made or added now has this row. An older outfit without it stays so unless the user asks |
+| 設計重點（可省略） | Tells a later change or a new picture which part of the outfit must stay noticeable, and how plain the rest should be. Guides only; a picture takes the look from the garment rows | How much decoration the outfit has, its density, and the one part that is meant to stand out | The look of that part, and the reason for it → its row, 人物核心, 背景 or 身分. The shape of the whole → 整套輪廓. What people recognise in every outfit → 辨識特徵 | 「{密度}；{重點部位}」: 簡潔, 適中 or 繁複, then a short name of the part as its row calls it. The mark is that of the part; a note marks a density from the other side. No lookup. Leave out for a plain character |
 | 上半身 | Decides neckline and sleeves, the part of the outfit that is still seen in a half-length picture | The garment of the upper body; also a long one worn over trousers or a skirt, such as a 長衫, and in a row of its own a waistcoat, cardigan or other layer that stays on as part of the top | A layer that comes off as outerwear → 外套. The trousers or skirt → 下半身 | Kind, then collar, sleeves, length, fastening and colour |
 | 下半身 | Decides the line of the legs and how freely the character can move, sit or stride | The trousers or skirt | A one-piece garment → 連身 | Kind, then length, cut, fastening and colour |
 | 連身 | Keeps it from being drawn as a separate top and skirt | A one-piece garment: a dress, a jumpsuit, a robe worn alone. It replaces 上半身 and 下半身; do not invent a separate lower garment | An apron → 配件 | As the two rows above. If there is none, or while the kind is open, delete this row and keep those two |
@@ -201,7 +203,7 @@ The table of colours. "Shares of the area" in `colour.md` says how to choose the
 | 配色組合 | Sets how calm or how strong in contrast the outfit should look, and guides which share to change if a garment changes. Guides only | The pattern of the shares, and why it fits | The single colours → the rows below | The pattern, then the reason in a few words. Also who chose the roles, if not the one who gave the shares; and why, if the outfit hides an identifying colour on purpose |
 | 主色（面積最大） | The colour that the outfit is seen as from a distance; if a picture shrinks its area, it looks like another outfit | The colour with the largest area | Which colour identifies the character → 辨識特徵 | Several colours of one role have one row each; near colours that form one group share a row |
 | 副色（可省略） | Divides the outfit into clear parts | A colour that supports the main one | A small area that draws the eye → 重點色 | As 主色. Leave out if the pattern has none |
-| 重點色（可省略） | Leads the eye to what should be noticed first | The colour of a small area that draws the eye | A colour for name, interface and goods → 角色標示色 | As 主色. Leave out if the pattern has none |
+| 重點色（可省略） | Leads the eye to what should be noticed on the outfit | The colour of a small area that draws the eye | A colour that the character hides → only the row of the garment. A colour for name, interface and goods → 角色標示色 | As 主色. Leave out if the pattern has none |
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
