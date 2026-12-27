@@ -2,7 +2,7 @@
 originator: kouko
 kind: product
 needs-design: yes — 查詢結果會多出新的詞條，新詞條的使用次數可能來自不同清單；repo 沒有 DESIGN.md 或 ui-flows 文件定義這部分
-status: confirmed 2026-12-27
+status: open
 intent_confirmed_sha: 7ae3cdc159877259cc97c1b6b9eb7a22e38d5c7e
 publication: automatic — authorized 2026-12-27 by kouko
 
@@ -59,6 +59,7 @@ flowchart TD
 - 1,000 次的門檻不變。
 - 只使用已保存的清單，不連線到 Danbooru。
 - 沒有合適的既有譯名時留空，不自行翻譯。
+- user-decided — 「這次只改出現次數的計算方式 不要額外追加其他的過濾邏輯」：判斷標準沿用現有的，不新增過濾規則。
 - 不設定要收錄多少詞；逐一判斷後回報實際數量。
 
 ## Value case
@@ -73,6 +74,7 @@ flowchart TD
 - 更新現有詞條的使用次數。
 - 下載更新的標籤清單。
 - 調整主題詞或媒材標籤的收錄方式。
+- 補充眉型詞彙，之後另外處理。
 
 ## Open questions
 - none
