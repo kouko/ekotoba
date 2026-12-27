@@ -1,0 +1,135 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-27-deeper-outfits-and-colour-placement",
+  "content_digest": "2a22bc50bf5bb06c786882905b12445c3b83d77d",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "607e857cbe6e7a37756eab2442a8f7c6599a3e35",
+        "ran_at": "2026-12-27T16:28:12.273286+00:00",
+        "content_digest": "2a22bc50bf5bb06c786882905b12445c3b83d77d"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "The change is instruction prose plus a field list that tests/test_character_design.py already checks. The adversary found three important gaps by reading (redesigns, plain files, body colours), all fixed in ab355d6; only a search for fixed wording could pin them, so no case was kept."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "code-1",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "c03e15b17ecb83cb2452e1afbdac73f20710a42b",
+      "review_target_sha": "3ac199e7aee93a645303dd49602a7426b9fc8605",
+      "dimension_scores": {
+        "security": "PASS — instruction text, a template and a test pattern; no executable input path, secret or permission is added",
+        "architecture": "PASS — methods stay in references, field definitions in fields.md, order and conversation rules in SKILL.md",
+        "correctness": "PASS — a shown special colour on clothes, hair or skin is now the 重點色, and an eye colour is repeated as 重點色 on a conspicuous garment or item, unless the user forbids it or has fixed another accent",
+        "naming": "PASS",
+        "tests": "PASS — tests/test_character_design.py run by me at the target: 29 passed, none skipped",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS — colour.md, fields.md, costume.md and SKILL.md agree on the changed accent, shares and redesign density rules",
+        "external-surface-grounding": "N/A — no call into an external API, SDK, tool or CLI is added",
+        "principles-conformance": "PASS_WITH_NOTES — sources and own-suggestion marks are present and the p.137 row now exists; not independently checked: whether the cited book pages say what the skill and research file attribute to them",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md in the repository",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "skill-1",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "c03e15b17ecb83cb2452e1afbdac73f20710a42b",
+      "review_target_sha": "3ac199e7aee93a645303dd49602a7426b9fc8605",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS_WITH_NOTES — no wrong fact remains; I did not open the cited book pages myself and rely on the recorded page checks of testers E, I and K",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "b739b29e0e3dbeeec31c712ffd24ef7ea0d98b19",
+  "tested_commit": "607e857",
+  "reviewed_commit": "3ac199e7aee93a645303dd49602a7426b9fc8605",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "works"
+    },
+    {
+      "acceptance": 9,
+      "status": "works"
+    },
+    {
+      "acceptance": 10,
+      "status": "works"
+    },
+    {
+      "acceptance": 11,
+      "status": "works"
+    },
+    {
+      "acceptance": 12,
+      "status": "works"
+    },
+    {
+      "acceptance": 13,
+      "status": "works"
+    },
+    {
+      "acceptance": 14,
+      "status": "works"
+    },
+    {
+      "acceptance": 15,
+      "status": "works"
+    }
+  ]
+}
