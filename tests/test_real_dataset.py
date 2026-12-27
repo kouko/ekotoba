@@ -11,8 +11,10 @@ every spelling that found it. fixtures/before-design.json holds the same for the
 dataset before design words were added and authors became creators (commit
 b40ad18), and fixtures/before-camera.json before camera, photography and
 colour-scheme words were added (commit 6c00289), and fixtures/before-hair.json
-before the hair words of books and web lists were added (commit 374a665). Never
-make any of them again from a later dataset.
+before the hair words of books and web lists were added (commit 374a665).
+fixtures/before-counts.json holds it for the dataset before the counts of all
+lists were read (commit 8dd429a), with the hashes of `facts` too. Never make any
+of them again from a later dataset.
 """
 
 import csv
@@ -61,6 +63,11 @@ BEFORE = Path(__file__).parent / "fixtures" / "before-expansion.json"
 BEFORE_DESIGN = BEFORE.with_name("before-design.json")
 BEFORE_CAMERA = BEFORE.with_name("before-camera.json")
 BEFORE_HAIR = BEFORE.with_name("before-hair.json")
+BEFORE_COUNTS = BEFORE.with_name("before-counts.json")
+COUNTED = {  # source -> the columns of a tag, its category, its count and its aliases, and what parts the aliases
+    "tagcomplete": (0, 1, 2, 3, ","), "tagdb-updater": (0, 1, 2, 3, ","),
+    "amenorira": (0, 1, 4, 2, "|"), "wangjue520": (0, 2, 3, 6, "|"),
+}
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
     "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
@@ -85,7 +92,7 @@ MOVED = {  # key of the entry that a name left -> the name, its Simplified form,
 DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
     "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
-    "ショタ", "幼女", "蘿莉(?!塔)", "萝莉", "正太",
+    "ショタ", "幼女", "[蘿萝]莉(?!塔)", "正太",
 )
 FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
     "bitch_brat", "child_on_child", "kodomo_doushi", "kono_lolicon_domome", "loli", "lolicon", "mesugaki",
@@ -159,9 +166,10 @@ def test_formerly_excluded_tag_is_found_by_search(lookup, tag):
         assert entry_id in found, query
 
 
-def test_a_rare_tag_is_still_not_collected(lookup):
-    """The 17 came back; a tag below the threshold that no entry names is still missing."""
-    code, report = lookup("check", "lolidom")  # 894 posts, and an alias of no entry
+@pytest.mark.parametrize("tag", ["igote", "lolidom"])
+def test_a_rare_or_undecided_tag_is_not_collected(lookup, tag):
+    """The 17 came back; a tag that every list counts below the threshold, or that waits for a decision, is still missing."""
+    code, report = lookup("check", tag)  # no entry has them as an alias
 
     assert (code, report["results"][0]["status"]) == (1, "not_found")
 
@@ -197,7 +205,7 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     dress = (
         "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
         "デコロリ", "華ロリ", "中華ロリータ", "姫ロリ", "王子ロリ", "古典蘿莉", "甜蘿莉", "和風蘿莉", "哥德蘿莉", "古典萝莉", "甜萝莉",
-        "和风萝莉", "哥德萝莉", "黒を基調にする黒ロリと対になる",
+        "和风萝莉", "哥德萝莉", "经典萝莉塔", "黒を基調にする黒ロリと対になる",
     )
 
     assert [text for text in refused if not is_forbidden(text)] == []
@@ -498,14 +506,21 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 TAG_GAINED = {"ek-010009": {None}} | TAG_BY_HIGHEST_COUNT
 
 
+def facts(entry):
+    """Return the hash of each main name and description with its language, and of the usage count."""
+    shown = {(field, language): entry[field][language] for field in ("names", "descriptions") for language in LANGUAGES}
+    shown["usage_count", None] = entry["usage_count"]
+    return {spelling_hash(f"{field} {language} {value['value']}") for (field, language), value in shown.items() if value}
+
+
 def lost(before, dataset):
-    """Return {id: hashes of its tag and spellings that are gone} of each entry of `before` that lost any."""
+    """Return {id: hashes of its tag, spellings and `facts` that are gone} of each entry of `before` that lost any."""
     gone = {}
     for key, row in before.items():
         entry = dataset.entries.get(key)
         kept = {spelling_hash(text) for text in spellings(entry)} if entry else set()
         tag = spelling_hash(entry["anime_tag"]["value"]) if entry and entry["anime_tag"] else None
-        words = set(row["words"]) - kept
+        words = set(row["words"]) - kept | set(row.get("facts", ())) - (facts(entry) if entry else set())
         if entry is None or words or tag != row["tag"]:
             gone[key] = words | ({row["tag"]} if tag != row["tag"] else set())
     return gone
@@ -821,6 +836,75 @@ def test_entries_from_before_the_hair_words_keep_id_names_and_tag(dataset):
 
     assert len(before) == 11185 and len(dataset.entries) > len(before)
     assert lost(before, dataset) == TAG_GAINED
+
+
+# Acceptance 1, 2, 4 and 7 of the highest counts
+
+
+def common_tags(cache):
+    """Return {general tag that a list counts 1,000 times or more: the tags that a list gives it as an alias}."""
+    common, owners = {}, {}
+    register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))
+    for source, (tag, category, count, aliases, mark) in COUNTED.items():
+        for file in register["snapshots"][source]:
+            with (cache / file["path"]).open(encoding="utf-8-sig", newline="") as stream:
+                for row in csv.reader(stream):
+                    if row[category] in ("0", "通用"):
+                        for alias in filter(None, row[aliases].split(mark)):
+                            owners.setdefault(normalise(alias), set()).add(normalise(row[tag]))
+                        if int(row[count] or 0) >= 1000:
+                            common[normalise(row[tag])] = set()
+    return {tag: owners.get(tag, set()) for tag in common}
+
+
+def without_an_outcome(common, dataset):
+    """Return the tags of `common` in no entry, for which neither they nor a tag they are an alias of has a reason."""
+    held = {normalise(text) for entry in dataset.entries.values() for text in texts(entry, "anime_tag", "tag_aliases")}
+    explained = {
+        normalise(row["key"]) for row in stored("selection") if row["status"] in ("rejected", "review") and row["reason"].strip()
+    }
+    return sorted(tag for tag, owners in common.items() if tag not in held and not explained & {tag, *owners})
+
+
+def test_every_common_tag_has_an_outcome(dataset, cache):  # noqa: F811
+    common = common_tags(cache)
+    without_duo = {key: entry for key, entry in dataset.entries.items() if key != selected_ids()["duo"]}
+
+    assert len(common) > 10000
+    assert without_an_outcome(common, dataset) == []
+    assert without_an_outcome(common, replace(dataset, entries=without_duo)) == ["duo"]
+
+
+@pytest.mark.parametrize(("query", "key", "count"), [
+    ("duo", "duo", 1375818),
+    ("white streaks", "white_streaks", 35582),
+    ("newsboy cap", "cabbie_hat", 19856),  # joined to an older entry, which keeps its count
+])
+def test_common_tag_that_the_oldest_list_lacks_is_found(lookup, query, key, count):
+    [checked] = lookup("check", query)[1]["results"]
+    entry = lookup("show", key)[1]["entry"]
+
+    assert entry["id"] in [row["id"] for row in lookup("search", query)[1]["results"]]
+    assert (checked["status"], checked["entry_id"], entry["usage_count"]["value"]) == ("confirmed", entry["id"], count)
+
+
+def test_entries_from_before_the_highest_counts_keep_names_descriptions_and_count(dataset):
+    before = json.loads(BEFORE_COUNTS.read_text(encoding="utf-8"))
+    jitome = dataset.entries[selected_ids()["jitome"]]
+    changed = {**jitome, "usage_count": {**jitome["usage_count"], "value": 1}}
+    planted = replace(dataset, entries={**dataset.entries, jitome["id"]: changed})
+
+    assert len(before) == 11701 and len(dataset.entries) > len(before)
+    assert lost(before, dataset) == TAG_BY_HIGHEST_COUNT
+    assert lost(before, planted).keys() - TAG_BY_HIGHEST_COUNT.keys() == {jitome["id"]}
+
+
+def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
+    tags = ("masterpiece", "bluesky_username", "hatsune_miku", "touhou")
+    rejected = {row["key"] for row in stored("selection") if row["status"] == "rejected" and row["origin"] == "rule"}
+
+    assert "bluesky_username" in rejected  # only the newer lists count it 1,000 times
+    assert [tag for tag in tags if lookup("check", tag)[1]["results"][0]["status"] == "confirmed"] == []
 
 
 @pytest.mark.parametrize(("fixture", "research", "two_senses"), [

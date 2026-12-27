@@ -38,4 +38,4 @@ charter: 1.1
 3. Simplified Chinese converts wrongly. The existing build check and conversion file handle it; new phrases are added there.
 4. Other open branches edit the same generated data; whichever merges later rebuilds.
 5. agent-decided: undecided tags stay out with a reason, and are listed for the user at acceptance.
-6. The plan review's prototype admitted 2,611 tags, the spec measured 2,596. W0-01 explains the difference before judging starts.
+6. user-decided 2026-12-27: the 15 tags between two earlier estimates (2,596 and 2,611) need no explanation (「沒必要管15個詞的差異啦」). The candidates that the finished code lists are judged.
