@@ -1,6 +1,6 @@
 # Reusable character settings through conversation — plan
-intent: 2026-12-27-character-design-skill@b508995
-spec: docs/loom/2026-12-27-character-design-skill/spec.md@eb2ac6d
+intent: 2026-12-27-character-design-skill@d03928d
+spec: docs/loom/2026-12-27-character-design-skill/spec.md@f79ecb3
 charter: 1.1
 
 ## Task DAG
@@ -69,6 +69,11 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 - Test: A12 positive: patterns-sourced; negative: own-rule-unmarked. A23 positive: outfit-shares; boundary: near-colours. A24 positive: short-name; negative: content-twice.
 - Risk: REQ-12, REQ-23, REQ-24. Existing column and field tests change first and keep what they cover: materials stay demanded, now in one column. No test for prose (agent-decided).
 
+**W2-06 Colour that identifies, character colour and field definitions**  after: W2-05  acceptance: 16, 23, 25, 26
+- Files: plugin/skills/character-design/references/fields.md, plugin/skills/character-design/SKILL.md, plugin/skills/character-design/templates/*.md, plugin/skills/character-design/references/*.md, tests/test_character_design.py
+- Test: A16 positive: identifying-colour; negative: colour-forced. A23 positive: visible-in-outfit; boundary: hidden-with-reason. A25 positive: asked-colour; negative: unasked-colour. A26 positive: every-field-defined; negative: undefined-field.
+- Risk: REQ-16, REQ-23, REQ-25, REQ-26. Definitions move out of template comments into one file, so none stands twice. The field test drops 代表色, which the user removed, and keeps every other case.
+
 ## Simplicity check
 - One task for all method files — declined: three writers in parallel are faster, and the shared test and packet keep the marks alike
 - One task for SKILL.md and the description — declined: its Test line would pass the word limit
@@ -84,9 +89,12 @@ The method files are reworked from the v7 draft with the v8 change list; both ar
 ② — behaviour — 要先修這 3 項再合併嗎？如果要，新增服裝也請選一種（A 先給你看，你同意才寫入；B 維持直接寫入）
 ② — behaviour — 要照這個版本加進 PR #8 嗎？
 ② — behaviour — 第 4 項加上這兩點後，可以定案嗎？
+② — behaviour — 要改成這個結構嗎？
+② — behaviour — 照這個設計修改嗎？
 
 ## Risks
 1. Conversations depend on the AI model, so answers differ between runs; the trials check the obligations, not fixed wording.
 2. A platform with an image tool may be missing during the trials; the acceptance report then says which part was not tried with a real tool.
 3. Method text comes from books that forbid copying; reviewers check that it is in own words.
 4. New requirements REQ-23 and REQ-24 (2026-12-27) change the file format, so a new review episode starts. Earlier results still hold for the lookup skill (14); every row about the file, the conversation or the picture is tried again.
+5. REQ-25, REQ-26 and the dropped 代表色 field (2026-12-27) belong to the same new review episode as risk 4, which has had no review round yet.
