@@ -1,5 +1,5 @@
 # Lean tests for the shipped dataset, and a faster suite — plan
-intent: 2026-12-28-lean-and-fast-tests@6b660e7
+intent: 2026-12-28-lean-and-fast-tests@ff79591
 charter: 1.1
 
 ## Current State Evidence

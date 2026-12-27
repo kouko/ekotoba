@@ -1,6 +1,6 @@
 # Removed tests of `tests/test_real_dataset.py`
 
-Compared with commit cc51f44: 20 test functions with 169 cases are gone and 5 with
+Compared with commit f6f83ff: 20 test functions with 169 cases are gone and 5 with
 19 cases are new, so the file went from 232 to 82 cases. No new entry needs a test
 of its own; the docstring of the file says so.
 
