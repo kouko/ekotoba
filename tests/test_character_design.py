@@ -1,0 +1,175 @@
+"""The character-design skill's files: what a character file can hold, and where each method comes from.
+
+Whether a conversation leads to a good character is a question of meaning, so
+fresh agents check that. Here the fields and the sources are really there.
+"""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+SKILL = Path(__file__).resolve().parent.parent / "plugin" / "skills" / "character-design"
+INSTRUCTIONS = SKILL / "SKILL.md"
+TEMPLATE = SKILL / "templates" / "character-file.md"
+DEFINITIONS = SKILL / "references" / "fields.md"
+MARKS = {"你決定的", "AI 補的", "還沒決定"}
+RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
+SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
+
+
+def sections(text):
+    """Return the text under each `## ` heading, by heading."""
+    return dict(re.findall(r"^## (.+)\n((?:(?!## ).*(?:\n|\Z))*)", text, re.MULTILINE))
+
+
+def tables(text):
+    """Return every table row of `text` as a dict of its column names and cells."""
+    rows, header = [], None
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            header = None
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if header is None:
+            header = cells
+        elif set(line) - set("|-: "):
+            rows.append(dict(zip(header, cells, strict=True)))
+    return rows
+
+
+def unsourced(text):
+    """Return the headings of the sections that give no source, or say that there is no section."""
+    return [heading for heading, body in sections(text).items() if not SOURCE.search(body)] if sections(text) else ["(no section)"]
+
+
+@pytest.fixture
+def template():
+    return TEMPLATE.read_text(encoding="utf-8")
+
+
+# Acceptance 1, 5, 6, 16, 18, 22, 23
+
+
+@pytest.mark.parametrize(("section", "fields"), [
+    ("基本資料", ["名字", "年齡", "性別", "年代與世界", "身分", "個性"]),
+    ("背景", ["現在的生活", "一件往事", "在外觀上留下什麼", "想要的東西或缺點"]),
+    ("印象", ["印象"]),
+    ("辨識特徵", ["特徵 1"]),
+    ("身體", ["體型", "頭身比例", "剪影"]),
+    ("臉與頭髮", ["臉型", "眼型", "平常的眉型", "髮型", "髮色", "瞳色", "膚色"]),
+    ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
+    ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
+    ("表情", ["混合表情"]),
+    ("配色", ["常用色", "角色標示色"]),
+    ("服裝", ["上半身", "下半身", "連身", "鞋子"]),
+    ("可以改和不能改的", ["可以改", "不能改"]),
+])
+def test_template_has_the_fields(template, section, fields):
+    [body] = [body for heading, body in sections(template).items() if heading.removesuffix("（可省略）") == section]
+    labels = [row["項目"].removesuffix("（可省略）") for row in tables(body)]
+
+    assert [field for field in fields if field not in labels] == []
+
+
+def test_template_asks_for_the_details_of_a_mark_or_fixed_accessory(template):
+    for row in tables(sections(template)["痣、傷疤與固定配件"]):
+        assert {"位置", "左右", "數量", "目前狀態"} <= row.keys(), row
+
+
+def test_only_an_outfit_gives_colours_a_share(template):
+    held = sections(template)
+    garments = [row["項目"] for row in tables(held["服裝"]) if {"版型", "材質"} <= row.keys()]
+    colours = [row["項目"].split("（")[0] for row in tables(held["服裝"]) if {"顏色和用在哪裡", "比例"} <= row.keys()]
+
+    assert {"上半身", "下半身", "連身", "鞋子"} <= set(garments)
+    assert colours == ["配色組合", "主色", "副色", "重點色"]
+    assert [row for row in tables(held["配色"]) if "比例" in row] == []
+
+
+# Acceptance 26
+
+
+def test_every_field_of_the_template_has_a_complete_definition(template):
+    """A row label, a column or a list item is defined, purpose included, in its own section; a column can also be defined in the first one, for all tables."""
+    held = {heading: tables(body) for heading, body in sections(DEFINITIONS.read_text(encoding="utf-8")).items()}
+    shared = next(iter(held))
+    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("項目", "欄") if kind in row and row.get("What it is for") and all(row.values())}
+    undefined = []
+    for heading, body in sections(template).items():
+        rows = tables(body)
+        items = [row["項目"] for row in rows] + re.findall(r"^- (.+)：$", body, re.MULTILINE)
+        columns = {column for row in rows for column in row} - {"項目"}
+        undefined += [(heading, item) for item in items if (heading, "項目", item) not in defined]
+        undefined += [(heading, column) for column in sorted(columns) if not {(heading, "欄", column), (shared, "欄", column)} & defined]
+
+    assert undefined == []
+    assert list(held)[1:] == list(sections(template))
+
+
+# Acceptance 2, 9
+
+
+def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
+    rows = tables(template)
+
+    assert rows
+    for row in rows:
+        assert row["誰決定的"] in MARKS, row
+        result = row["詞彙庫的詞：標籤（結果）"]
+        assert result == "—" or (row["誰決定的"] != "還沒決定" and "未確認" in result), row
+    assert [word for word in MARKS | RESULTS if word not in template] == []
+
+
+# Acceptance 7, 19
+
+
+def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
+    names = [*sections(template), *(row["項目"] for row in tables(template))]
+
+    assert [name for name in names if re.search("畫風|風格|心情|氣氛|鏡頭|光線|打光", name)] == []
+
+
+# Acceptance 12
+
+
+@pytest.mark.parametrize("name", [
+    "concept.md", "body.md", "face-and-hair.md", "costume.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
+])
+def test_every_section_of_a_method_file_has_a_source(name):
+    path = SKILL / "references" / name
+
+    assert path.is_file(), f"{name} does not exist"
+    assert unsourced(path.read_text(encoding="utf-8")) == [], f"sections of {name} without a source"
+
+
+# The skill's own instructions
+
+
+def named_paths(text):
+    """Return the files that `text` names in backticks or links, as written from the skill's folder."""
+    return set(re.findall(r"[`(]((?:\.\./|references/|templates/)[\w./-]+)[`)]", text))
+
+
+def test_header_gives_the_name_of_the_folder_and_a_description():
+    header = INSTRUCTIONS.read_text(encoding="utf-8").split("---")[1]
+
+    assert re.search(r"^name: (.+)$", header, re.MULTILINE).group(1) == SKILL.name
+    assert re.search(r"^description: \S", header, re.MULTILINE)
+
+
+def test_instructions_name_every_method_and_template_and_only_files_that_exist():
+    named = named_paths(INSTRUCTIONS.read_text(encoding="utf-8"))
+    held = {str(path.relative_to(SKILL)) for folder in ("references", "templates") for path in (SKILL / folder).glob("*.md")}
+
+    assert held - named == set()
+    assert [path for path in sorted(named) if not (SKILL / path).exists()] == []
+
+
+def test_plugin_manifest_and_readme_mention_the_skill():
+    plugin = SKILL.parents[1]
+    manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+
+    assert "character" in manifest["description"] and SKILL.name in manifest["keywords"]
+    assert f"`{SKILL.name}`" in (plugin.parent / "README.md").read_text(encoding="utf-8")
