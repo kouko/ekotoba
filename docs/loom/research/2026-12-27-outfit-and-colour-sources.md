@@ -21,6 +21,7 @@ Every page below was opened as an image on 2026-12-27. Page numbers are the prin
 | Add large items that change the outline, such as a hat, a large ribbon or a jacket | 双木樹 p.54 |
 | Test the outline while working. The base outfit is easy to read, but tends to look common | 双木樹 p.55 |
 | Then small ornaments, buttons, embroidery and accessories, and the shape of sleeves and hem taken from the motif, without breaking the outline; the accent colour adds impact | 双木樹 p.56 |
+| For another outfit of the same character: choose its genre, such as Japanese or Western, and list what is characteristic of the original. Sketch the outline of the base garment first, so that the design stays within the genre. Then work the original's motifs into it while keeping what marks the garment type, and keep the colour balance close to the original (page opened 2026-12-28) | 双木樹 p.137 |
 | Number, kind and arrangement of elements change the impression. Begin simple and add number and kinds little by little. Repeated or aligned elements hold together; many kinds without order look messy. Simple parts make a complex part stand out | めめんち p.27 |
 | Make a contrast between parts with many and few elements, and between large and small patterns or ornaments; a clear point to notice makes the outfit easy to read. Many elements look showy and individual; much blank space looks refined, but can look lacking | めめんち p.31 |
 | Before designing, note the theme, a rough outline, the elements wanted and the density | めめんち p.32 |

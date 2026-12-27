@@ -81,7 +81,7 @@ settled as plain.
      「你決定」.
 
    From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
-3. **A special colour**, once 背景 is settled, as in "A special colour": only with a concrete reason in
+3. **背景, if wanted, and the impressions; then a special colour**, as in "A special colour": only with a concrete reason in
    this person; for a plain character, only if the user gave colour and reason.
 4. **Body, face and hair.**
 5. **Clothes**, as in "From base garment to design".
@@ -267,9 +267,9 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
   of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
   Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
-  garments. If the user names no density, keep the present one, or go one step up if they find the outfit
-  too plain, one down if too ornate; without 設計重點, judge it from the garments. At the last step it
-  stays: make the standout part clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
+  garments. Take a density that the user names: 簡潔, 適中, 繁複 or words such as 「很簡單」. Otherwise go
+  one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
+  present one; without 設計重點, judge it from the garments. At the last step it stays: make the standout part clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
   outfit checks. Update 整套輪廓 and 設計重點 only if they exist; without 設計重點, name density and standout
   part in the reply. For a plain character follow "Start from identity" in `references/costume.md`
   instead. Show and write a redesign like another outfit, below.
