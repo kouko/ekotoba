@@ -3,7 +3,9 @@
 Entries are added without tests for single words: the general checks here guard
 every entry, an added one as soon as it is in the snapshot. Add a general check,
 over all entries, only for a new kind of error. The tests of single words that
-are left say in a comment why they stay.
+are left say in a comment why they stay. A wrong name found later is recorded with
+`uv run python -m pipeline.maintain drop --file FILE` when a source gave it, and
+otherwise in WRONG_NAMES.
 
 A text that sexualises minors is known here only by its hash and never appears
 in this file or in a failure message. The exception: a test that checks what
@@ -11,12 +13,14 @@ the rebuild did with a dropped text names that text, to assert its presence or
 its absence in its entry.
 
 fixtures/snapshot.json holds every entry of the dataset as `snapshot_rows` gives
-it: for each id one hash for every text and place that the entry shows, made
-from the field, the language and the text. Make it again only after a deliberate
-change of an entry, or when entries were added, and read its diff: each changed
-line is an entry that changed. The command, from the root of the repository:
+it: for each id one hash for every text, place and count in SNAPSHOT_FIELDS, made
+with its field and language; not the domain, marks or sources. Make it again only
+after a deliberate change of an entry, or when entries were added. Each line of its
+diff is a changed or added entry, except the former last line before added ones;
+look up the ids in the diff of plugin/skills/visual-lexicon/data to see the texts.
+The command, from the root of the repository (-B: no __pycache__ in the skill):
 
-PYTHONPATH=.:tests:plugin/skills/visual-lexicon uv run python -c 'import json, test_real_dataset as t; t.SNAPSHOT.write_text(json.dumps(t.snapshot_rows(t.load(t.DATA)), separators=(",", ":")).replace("],", "],\n") + "\n")'
+PYTHONPATH=.:tests:plugin/skills/visual-lexicon uv run python -B -c 'import json, test_real_dataset as t; t.SNAPSHOT.write_text(json.dumps(t.snapshot_rows(t.load(t.DATA)), separators=(",", ":")).replace("],", "],\n") + "\n")'
 """
 
 import csv
@@ -34,6 +38,7 @@ from ekotoba import cli
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
 from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
 from pipeline import maintain
+from pipeline.records import LAST_ID_BEFORE_DESIGN
 from test_build import contents
 from test_dataset import FIXTURE
 from test_inputs import (  # noqa: F401 (cache is a fixture)
@@ -94,7 +99,7 @@ SNAPSHOT_FIELDS = (
     "descriptions", "usage_count",
 )
 # The highest id before each of these word lists was added; ids are given in order.
-LAST_BEFORE_DESIGN, LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-009593", "ek-010997", "ek-011187"
+LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-010997", "ek-011187"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -257,7 +262,7 @@ def re_included_entries(dataset):
 def ids_with_wording_that_sexualises_minors(dataset):
     """Return the ids of such records, and of such entries among those added since before the design words."""
     is_forbidden = finder_of_wording_that_sexualises_minors()
-    added = {entry_id for entry_id in dataset.entries if entry_id > LAST_BEFORE_DESIGN}
+    added = {entry_id for entry_id in dataset.entries if entry_id > LAST_ID_BEFORE_DESIGN}
     assert dataset.records and len(added) > 1150
     records = [
         entry_id
@@ -286,6 +291,7 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
     assert ids_with_wording_that_sexualises_minors(dataset) == ([], [])
 
 
+# Stays: what the check above reads holds no such wording, so only this shows that it would find it in these words.
 @pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako"])
 def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(dataset, key):
     # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
@@ -379,6 +385,7 @@ def not_matched_exactly(dataset):
     """Return [(id, spelling)] of the spellings that a search does not match with their entry as a whole name or synonym.
 
     It asks the functions behind the search about one entry at a time: with 167,000 spellings, a command for each is too slow.
+    These are internal functions; `test_entry_is_found_by_its_names` is the check through the command.
     """
     missed = []
     for entry_id, entry in dataset.entries.items():
@@ -468,9 +475,9 @@ def test_wrong_name_is_named_in_each_place_where_it_can_stand(dataset):
 # The snapshot of every entry
 
 
-def spelling_hash(text):
+def short_hash(text):
     """Return a short hash of the exact text, so that a change of case or of an underscore shows too."""
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
+    return text_hash(text)[:8]
 
 
 def spellings(entry):
@@ -483,7 +490,7 @@ def snapshot_rows(dataset):
     The field and the language are in the hash, so a lost text shows although another field spells the same.
     """
     return {
-        key: sorted(spelling_hash(f"{field} {language} {text}") for field, language, text in placed_texts(entry, *SNAPSHOT_FIELDS))
+        key: sorted(short_hash(f"{field} {language} {text}") for field, language, text in placed_texts(entry, *SNAPSHOT_FIELDS))
         for key, entry in sorted(dataset.entries.items())
     }
 
@@ -599,7 +606,7 @@ def test_input_change_detected(cache, tmp_path):  # noqa: F811
 
 def test_every_old_author_is_found_as_a_creator(dataset, lookup):
     authors = {row["id"] for row in stored("selection") if row["key"].startswith("author:")}
-    ids = sorted(key for key in authors & dataset.entries.keys() if key <= LAST_BEFORE_DESIGN)
+    ids = sorted(key for key in authors & dataset.entries.keys() if key <= LAST_ID_BEFORE_DESIGN)
 
     assert len(ids) == 1217 and set(ids) <= dataset.domain_entries["visual-creators"]
     # A few spread over all of them, because each search reads the whole dataset.
@@ -667,6 +674,7 @@ def test_old_domain_name_is_unknown(lookup):
     assert report["domains"] == ["visual-basics", "visual-creators"]
 
 
+# Stays: the snapshot would fail too, but made again without the text it would pass; this holds that the text is back.
 def test_a_dropped_minor_text_is_present_in_its_entry(lookup):
     """The text-level minor drop retired on 2026-12-26, so its texts come back to their entries."""
     register = json.loads((INPUTS / "sources.json").read_text(encoding="utf-8"))

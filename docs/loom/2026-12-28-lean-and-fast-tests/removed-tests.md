@@ -9,7 +9,7 @@ No new entry needs a test of its own; the docstring of the file says so.
 | Short name | Test in `tests/test_real_dataset.py` | What it covers |
 |---|---|---|
 | snapshot | `test_no_entry_lost_or_changed_what_the_snapshot_holds` | Every entry: its category, subcategory, further places, tag, names, synonyms, aliases, search forms, descriptions and count, and the source's own text of a converted one. Each text is held with its field and language, so a lost one shows although another field spells the same. It now also fails when an entry **gains** one of them; before, only a loss, a change or a gained tag failed. |
-| wrong names | `test_no_recorded_wrong_name_stands_in_its_entry` | All rows of `inputs/dropped-claims.jsonl`, `REFUTED`, `NAMES_OF_ANOTHER_THING` and `WRONG_NAMES`, each for its own entry, field and language; a wrong name is looked for in the names and synonyms of its language and in the tag aliases, which have none. Limit: in another language or a search form it is not named, because several hundred texts recorded as wrong in Japanese are right in Chinese, such as `太師椅` for `design:taishi_chair`; the snapshot still fails there. |
+| wrong names | `test_no_recorded_wrong_name_stands_in_its_entry` | All rows of `inputs/dropped-claims.jsonl`, `REFUTED`, `NAMES_OF_ANOTHER_THING` and `WRONG_NAMES`, each for its own entry, field and language; a wrong name is looked for in the names and synonyms of its language and in the tag aliases, which have none. Limit: it is not named in another language, in a search form, as the anime tag itself, or in another spelling, such as one with an extra space. Other languages and search forms stay out because 674 texts recorded as wrong in Japanese stand as Chinese names or synonyms of the same entry (not judged), such as `太師椅` for `design:taishi_chair`. The snapshot still fails in each of these cases. |
 | search forms | `test_every_name_synonym_tag_and_alias_is_what_the_search_compares` | Every name, synonym, tag, alias and search form of every entry (167,157 spellings) matches its entry as a whole name or synonym. |
 | rebuild | `test_real_rebuild_identical` | The shipped files equal what the inputs give. |
 | small data | tests in `tests/test_cli_search.py`, `test_cli_entry.py`, `test_cli_styles.py` | Order of the results (`test_order_is_match_kind_then_count_then_id`), exact match, shown fields and marks (`test_empty_field_shown`). |
@@ -18,7 +18,7 @@ No new entry needs a test of its own; the docstring of the file says so.
 
 P1 to P8 and K1 to K4 were planted in separate copies of the repository, by an
 edit of the inputs and a rebuild. The old file, the new file, `tests/test_inputs.py`
-and `tests/test_plugin.py` then ran on that copy. Without a defect all 460 cases of
+and `tests/test_plugin.py` then ran on that copy. Without a defect all cases of
 that run passed. P9 and P10 changed the search or the loaded data in memory, and
 P11 is the negative test that stays in the file. Later, each single text of each
 field that the snapshot holds was removed from its entry in memory: 349,292 trials,
@@ -95,7 +95,7 @@ again with every addition and does not say which place is right, so their tests 
 | `test_open_hair_rings_and_folded_twintails_rest_on_different_pages` | 1 | Which pages stand behind which look is a judgement that no general check holds. A changed text or page fails the build until it is checked again; a wrong check would pass. |
 | `test_a_rare_or_undecided_tag_is_not_collected`, `test_colour_names_wait_for_their_own_change`, `test_common_tags_that_are_no_vocabulary_are_not_collected` | 7 | They guard what must not be added. The snapshot is made again with every addition, so a wrong one would pass with the others. |
 | `test_check_offers_near_spellings_but_no_unrelated_word` | 1 | The limit of similarity was set by real words that the small data lacks. |
-| `test_a_dropped_minor_text_is_present_in_its_entry`, `test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word` | 5 | Safety tests; they stay by the task's rule. |
+| `test_a_dropped_minor_text_is_present_in_its_entry`, `test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word` | 5 | The first: the snapshot would fail too, but made again without the text it would pass; this test holds that the text is back. The second: the records and added entries that the check reads hold no such wording, so only this test shows that it would be found in these words. |
 
 ## What guards the places, and the parts that the snapshot does not hold
 
