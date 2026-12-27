@@ -57,14 +57,15 @@ When every part has been covered, finish with "Make the settings" from step 2.
 1. **Decide the look first**, from the user's idea and the methods, in your own words. Do not
    open the word dataset yet and never begin from a list of its entries: that narrows the idea.
    The same holds for the directions that you offer. If the user starts from the look, keep it and
-   derive the 背景 from it. If they want no background, leave that section out.
+   derive the 背景 from it. If they want no background, leave that section out and put no past event
+   or life story in another one; features may still come from work and daily life.
 2. **Then look up each detail** as in "Look words up", say so briefly, and make the wording exact.
 3. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
    the files in `templates/`.
 4. **Check** before you show it:
-   - Every impression, such as cold or reliable, has its visible features beside it, and the
-     usual stance, gaze, expression and hand habit are visible features. Every feature under
-     在外觀上留下什麼 also stands in its own section.
+   - Every impression has its visible features beside it, and the usual stance, gaze, expression
+     and hand habit are visible features. Every feature under 印象 and 在外觀上留下什麼 also stands in
+     its own section.
    - Moles, scars and fixed accessories have place, side, count and present state, or say that
      there are none. Upper and lower garments are separate, unless it is a one-piece.
    - An expression that mixes emotions names them, and which part of the face shows each. An
@@ -81,16 +82,17 @@ When every part has been covered, finish with "Make the settings" from step 2.
 
 - Details that you add to something the user decided get a row of their own below it: 「髮型」 stays
   你決定的, and 「髮型的細節」 is AI 補的. If the user decides one part of your row, split it in the same way.
-- A mark, scar, accessory or garment keeps one row. Its mark is that of the thing itself, and
-  the cells say which points are yours: 「長外套，{領型}（AI 補的）」.
-- Under 印象 the mark is for the impression only; each of its features also stands in its own
-  section, with its own mark there. A feature has the same words and mark wherever it is
-  repeated; if it would join items with different marks, make two rows.
+- A mole, scar, accessory or garment keeps one row. Its mark is that of the thing itself, and a note
+  marks each point that the other side decided: 「長外套，{領型}（AI 補的）」 in the user's row,
+  「{顏色}（你決定的）」 in yours.
+- Under 印象 the mark is for the impression only; each feature has its own mark in its own section.
+  Wherever else a feature is repeated, it keeps its words, mark and notes. If a row would join
+  items with different marks, make two; under 背景 they still count as one field.
 
 **What stays out.** The file holds only what lasts from picture to picture. If the user mentions
 the mood, camera, light, weather or place of one picture, leave it out and say that it is for
-planning that picture. If they mention a drawing style, leave it out and say that it is chosen
-when the prompt is written. If a mood is how the character usually is, it belongs in the file.
+planning that picture. Leave out a drawing style too, and say that it is chosen when the prompt
+is written. If a mood is how the character usually is, it belongs in the file.
 
 **Minors.** Never sexualise a character who is a minor.
 
@@ -173,10 +175,11 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 
 - Change what was asked and what it directly contradicts, such as the same hair colour under
   辨識特徵. The request also wins over 不能改: update that row too. All else stays word for word.
-- A changed personality or impression also changes the features that showed the old one, under
-  印象 and 平常的習慣. In the same way, a changed 背景 changes the features it explains, and a
-  changed feature changes what 背景 says of it. Keep what else the user decided, and ask about it.
-  If the user only removes the 背景, the look stays.
+- A changed personality or impression also changes the features that showed the old one, in every
+  section that has them. In the same way, a changed 背景 changes the features it explains, and a
+  changed feature changes what 背景 says of it. Keep what else the user decided, and ask about it;
+  在外觀上留下什麼 no longer lists what the new 背景 does not explain. If the user only removes the
+  背景, the look stays.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定 wherever it
   stands, and ask in the same reply what should happen to it.
@@ -223,8 +226,8 @@ at the tools you have now for one that makes images.
 
 **There is none**, or the tool fails: say so plainly, 「這裡沒有產圖工具」 or the reason it gave. Then
 give a description to copy to another platform: one paragraph in plain words with the whole
-look, and view, expression, backdrop and omissions as above, the story under 背景 among them. No
-model's commands, no quality words.
+look, and view, expression and backdrop as above. Leave out the story under 背景; leave out what is
+還沒決定 too, and say so. No model's commands, no quality words.
 
 ## Sources of the methods
 

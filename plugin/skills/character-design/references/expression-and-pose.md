@@ -1,6 +1,6 @@
 # Expression and pose
 
-How to turn a character's manner into a visible stance, gaze, expression and hand habit. The results fill the sections 平常的習慣 and 表情 of the character file. Every link between a pose or face and a trait is a tendency, not a rule; the reason comes from the person.
+How to turn a character's manner into a visible stance, gaze, expression and hand habit. The results fill the sections 平常的習慣 and 表情 of the character file. Every link between a pose or face and a trait is a tendency, not a rule.
 
 ## Lasting trait or one picture's state
 

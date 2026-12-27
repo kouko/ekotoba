@@ -60,14 +60,14 @@ Example, for one person only: a retired tram conductor seems reliable because sh
 
 ## Background
 
-A short background gives the details of the look a reason. A manga course links looks and inner self with surroundings such as family, friends and money: https://www.clipstudio.net/oekaki/archives/152182. A game character course takes looks, personality and surroundings together at the sketch stage: https://oic.ac.jp/syllabus/2025/pdf/D0350C2B.pdf.
+A short background gives the details of the look a reason. `[own suggestion]` A manga course links looks and inner self with surroundings such as family, friends and money: https://www.clipstudio.net/oekaki/archives/152182. A game character course takes looks, personality and surroundings together at the sketch stage: https://oic.ac.jp/syllabus/2025/pdf/D0350C2B.pdf.
 
 1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Ask how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
 2. **One past event, with the reaction.** The same event leaves different people different, so the reaction says more than the event. `[own suggestion]`
 3. **What these leave on the look.** Take both through the steps of "From impression to visible feature". One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
 4. **A want or a flaw**, only if it adds something that the rest does not say. `[own suggestion]`
 
-Either side can come first; one artist draws first and finds personality and story afterwards: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
+Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
 
 ## When the user does not know
 
@@ -87,11 +87,11 @@ The user may choose one, mix them, or leave the choice to you. Settle a mix into
 
 ## Is the character distinct?
 
-Ask yourself: would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived in the same way as the features of an impression. `[own suggestion]`
+Would this description also fit another character of the same kind? If so, add at least one visible feature that belongs to this one, derived like the features of an impression. `[own suggestion]`
 
 As a second test, leave out the clothes. Hair, face, colours and outline should still tell the character apart: 双木樹 p.138.
 
-One or two strong features are easier to remember than many small ones. `[own suggestion]`
+Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
 
 ## Several characters together
 

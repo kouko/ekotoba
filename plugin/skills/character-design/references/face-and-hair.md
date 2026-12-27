@@ -1,6 +1,6 @@
 # Face and hair
 
-Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. The usual expression is in `expression-and-pose.md`.
+Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. `[own suggestion]` The usual expression is in `expression-and-pose.md`.
 
 ## From personality to face and hair
 

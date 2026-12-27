@@ -15,7 +15,7 @@ If one item has two colours, such as hair with lighter ends, write both and wher
 
 ## Impressions of hues
 
-Common impressions (双木樹 p.48). They are tendencies, not rules; the reason comes from the person. One hue can point in opposite directions. This table says nothing about how much area a hue should cover.
+Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue can point in opposite directions. The reason comes from the person. `[own suggestion]` This table says nothing about how much area a hue should cover.
 
 | Hue | Tends to suggest |
 |---|---|

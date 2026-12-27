@@ -44,7 +44,6 @@ Choose what matters for this character and leave the rest out. `[own suggestion]
 | Signs of life or work | The part that this person's work or habit has changed, and how |
 
 - Compare with other people or objects when the user has no number.
-- An impression needs its feature: name the part that shows it, and why this person has it.
 - If the user does not know, offer builds that differ in height, width and mass, not three versions of the same slim figure.
 
 ## Head-to-body ratio

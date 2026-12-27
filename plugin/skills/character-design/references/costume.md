@@ -41,7 +41,7 @@ The same shirt says different things when it is buttoned to the neck or worn ope
 
 ## Base garment and modifier
 
-A plain garment plus one changed detail shifts the impression (双木樹 p.145, 149, 159). These are tendencies, not rules: write the visible detail in the garment's row.
+A plain garment plus one changed detail shifts the impression (双木樹 p.145, 149, 159). These are tendencies, not rules. Write the visible detail in the garment's row. `[own suggestion]`
 
 | Base | Visible detail | Tends to look | Source |
 |---|---|---|---|
@@ -96,7 +96,7 @@ The order of work follows 双木樹 p.137:
 
 In the character file: `[own suggestion]`
 
-- Give the new outfit its own name. Show it first; "Change a saved character" in `../SKILL.md` says when to write it. Add it beside the earlier outfits, and do not overwrite or edit those.
+- Show the new outfit first; "Change a saved character" in `../SKILL.md` says how and when to write it.
 - Leave build, face, hair, eye and skin colour, marks of the body and fixed accessories as they are.
 - If the outfit needs another hairstyle or a fixed accessory taken off, ask the user first, unless they already said so. Write the difference under this outfit only.
 

@@ -30,7 +30,7 @@ For the AI. Remove every comment from the finished file.
 <!-- One or two sentences per cell.
 - 現在的生活: home, money, people, small habits, what they care about when buying things. Not the age and job again.
 - 一件往事: one event only, and how the character reacted to it.
-- 在外觀上留下什麼: the visible features that come from these two. Each also stands in its own section, with the same words and mark. -->
+- 在外觀上留下什麼: the visible features that come from these two. Each also stands in its own section, with the same words, mark and notes. -->
 
 | 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
@@ -51,7 +51,7 @@ For the AI. Remove every comment from the finished file.
 
 ## 辨識特徵
 
-<!-- What separates this character from others of the same kind. At least 1, usually 5 to 8. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it in every outfit. -->
+<!-- What separates this character from others of the same kind. At least 1, usually a few, the strongest first. Repeat them in every picture, so they must agree with the sections below. 圖案主題: the theme and what carries it in every outfit. -->
 
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
