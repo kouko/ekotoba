@@ -25,7 +25,10 @@ picture of a book is stored.
   facial-hair pages of the English, Japanese and Chinese Wikipedia, and pages on men's hairstyles
   (`mens-pages`). `general-pages` holds the well-known styles that none of these lists or books
   has; acceptance testing found them missing. `anime-tags` holds the looks that only the rarer
-  Danbooru hair tags name, each under its tag.
+  Danbooru hair tags name, each under its tag. `web-sweep` holds the common styles that web pages
+  on hairstyles name and that none of the above had. A style was taken when at least three sites
+  name it; 24 names are left out, 21 because only two sites name them and 3 because they are only
+  a size of a style that is in. Two styles are left out because the pages agree on no single look.
 - `missing-names.jsonl`: the 8 Chinese and 74 Japanese names that hair words lacked before this
   change, each filled or left empty with a reason.
 
@@ -36,5 +39,16 @@ stands in at least two of the chosen lists (`lists`), or when at least two indep
 men's hairstyles list it (`mens-lists`). `common_because` names the first of these that holds. The
 mark was set before the research of the texts started.
 
+The styles of `web-sweep` are not common by this definition: none has a heading in a book, stands
+in two of the chosen lists or on two of the men's pages.
+
 One word that two men's pages list is left out of the dataset: `hair:drop_cut` has only a Korean
 name, and an entry needs a Chinese, Japanese or English one.
+
+## Totals of the change
+
+The change adds 489 entries. The look of 313 of them is verified, that of 128 is described but
+unverified, and 48 have no text yet. 141 of them carry an anime tag, and 74 tags became
+aliases of an entry. Of the entries from before the change, 163 differ: 99 have another text or
+other sources, 21 only list their synonyms in another order, because a name from a page or a book
+now goes before the label of a tag list. The dataset now holds 686 hair entries, 404 of them verified.

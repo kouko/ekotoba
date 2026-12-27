@@ -1423,8 +1423,6 @@
 {"id": "ek-006311", "language": "zh", "value": "稀疏劉海", "verdict": "unsettled", "references": []}
 {"id": "ek-006311", "language": "zh", "value": "稀薄劉海", "verdict": "unsettled", "references": []}
 {"id": "ek-006311", "language": "zh", "value": "細絲劉海", "verdict": "unsettled", "references": []}
-{"id": "ek-011519", "language": "zh", "value": "編髮髮根", "verdict": "unsettled", "references": []}
-{"id": "ek-011519", "language": "zh", "value": "髮根編髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011519", "language": "zh", "value": "編髮盤髮根", "verdict": "unsettled", "references": []}
 {"id": "ek-011519", "language": "zh", "value": "辮子紮髮根", "verdict": "unsettled", "references": []}
 {"id": "ek-011519", "language": "zh", "value": "辮子纏繞髮根", "verdict": "unsettled", "references": []}
@@ -1437,7 +1435,6 @@
 {"id": "ek-011523", "language": "zh", "value": "條紋髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011523", "language": "zh", "value": "挑染條紋髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011523", "language": "zh", "value": "斑馬紋髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011523", "language": "zh", "value": "條狀挑染髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011523", "language": "zh", "value": "條紋髮型", "verdict": "unsettled", "references": []}
 {"id": "ek-011523", "language": "zh", "value": "條紋頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011527", "language": "zh", "value": "頭髮遮臉", "verdict": "unsettled", "references": []}
@@ -1456,7 +1453,6 @@
 {"id": "ek-011530", "language": "zh", "value": "圖案髮型", "verdict": "unsettled", "references": []}
 {"id": "ek-011530", "language": "zh", "value": "圖案髮色", "verdict": "unsettled", "references": []}
 {"id": "ek-011530", "language": "zh", "value": "帶圖案的頭髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011530", "language": "zh", "value": "紋理頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011530", "language": "zh", "value": "花紋頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011530", "language": "zh", "value": "花色頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011531", "language": "zh", "value": "髮髻帶散落長髮", "verdict": "unsettled", "references": []}
@@ -1469,7 +1465,6 @@
 {"id": "ek-011536", "language": "zh", "value": "太陽穴髮際線", "verdict": "unsettled", "references": []}
 {"id": "ek-011536", "language": "zh", "value": "額角髮際線", "verdict": "unsettled", "references": []}
 {"id": "ek-011536", "language": "zh", "value": "顳部髮際線", "verdict": "unsettled", "references": []}
-{"id": "ek-011536", "language": "zh", "value": "鬢髮尖", "verdict": "unsettled", "references": []}
 {"id": "ek-011536", "language": "zh", "value": "鬢角尖髮際線", "verdict": "unsettled", "references": []}
 {"id": "ek-011539", "language": "zh", "value": "低位側馬尾", "verdict": "unsettled", "references": []}
 {"id": "ek-011539", "language": "ja", "value": "ルーズサイドテール", "verdict": "unsettled", "references": []}
@@ -1497,8 +1492,6 @@
 {"id": "ek-011549", "language": "zh", "value": "幻彩頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011549", "language": "zh", "value": "珠光頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011549", "language": "zh", "value": "虹光頭髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011549", "language": "zh", "value": "鐳射頭髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011550", "language": "zh", "value": "頭髮紋身", "verdict": "unsettled", "references": []}
 {"id": "ek-011550", "language": "zh", "value": "髮上紋身", "verdict": "unsettled", "references": []}
 {"id": "ek-011550", "language": "zh", "value": "髮絲紋身", "verdict": "unsettled", "references": []}
 {"id": "ek-011550", "language": "zh", "value": "髮紋身", "verdict": "unsettled", "references": []}
@@ -1529,15 +1522,10 @@
 {"id": "ek-011561", "language": "zh", "value": "單束挑染", "verdict": "unsettled", "references": []}
 {"id": "ek-011561", "language": "zh", "value": "單條挑染", "verdict": "unsettled", "references": []}
 {"id": "ek-011561", "language": "zh", "value": "單根挑染", "verdict": "unsettled", "references": []}
-{"id": "ek-011569", "language": "zh", "value": "蔫掉的呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011569", "language": "zh", "value": "下垂呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011569", "language": "zh", "value": "垂頭喪氣呆毛", "verdict": "unsettled", "references": []}
-{"id": "ek-011569", "language": "zh", "value": "彎曲呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011569", "language": "zh", "value": "無力呆毛", "verdict": "unsettled", "references": []}
-{"id": "ek-011569", "language": "zh", "value": "耷拉呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011569", "language": "zh", "value": "萎靡呆毛", "verdict": "unsettled", "references": []}
-{"id": "ek-011569", "language": "zh", "value": "蔫了的呆毛", "verdict": "unsettled", "references": []}
-{"id": "ek-011569", "language": "zh", "value": "蔫呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011569", "language": "zh", "value": "軟趴趴呆毛", "verdict": "unsettled", "references": []}
 {"id": "ek-011572", "language": "zh", "value": "鋸齒分縫", "verdict": "unsettled", "references": []}
 {"id": "ek-011572", "language": "zh", "value": "Z字形分縫", "verdict": "unsettled", "references": []}
@@ -1553,8 +1541,6 @@
 {"id": "ek-011580", "language": "zh", "value": "髮界線", "verdict": "unsettled", "references": []}
 {"id": "ek-011580", "language": "zh", "value": "髮際", "verdict": "unsettled", "references": []}
 {"id": "ek-011580", "language": "zh", "value": "額頭髮際", "verdict": "unsettled", "references": []}
-{"id": "ek-011580", "language": "zh", "value": "額頭線", "verdict": "unsettled", "references": []}
-{"id": "ek-011580", "language": "zh", "value": "額頭際線", "verdict": "unsettled", "references": []}
 {"id": "ek-011581", "language": "zh", "value": "顏色不匹配的鬍鬚", "verdict": "unsettled", "references": []}
 {"id": "ek-011581", "language": "zh", "value": "鬍鬚與頭髮顏色不同", "verdict": "unsettled", "references": []}
 {"id": "ek-011581", "language": "zh", "value": "異色鬍鬚", "verdict": "unsettled", "references": []}
@@ -1563,14 +1549,10 @@
 {"id": "ek-011581", "language": "zh", "value": "鬍鬚顏色不匹配", "verdict": "unsettled", "references": []}
 {"id": "ek-011587", "language": "zh", "value": "髮根纏繞雙馬尾", "verdict": "unsettled", "references": []}
 {"id": "ek-011587", "language": "zh", "value": "髮根用頭髮纏繞的雙馬尾", "verdict": "unsettled", "references": []}
-{"id": "ek-011587", "language": "zh", "value": "髮圈式雙馬尾", "verdict": "unsettled", "references": []}
 {"id": "ek-011587", "language": "zh", "value": "髮束纏繞雙馬尾", "verdict": "unsettled", "references": []}
 {"id": "ek-011587", "language": "zh", "value": "髮根綁髮雙馬尾", "verdict": "unsettled", "references": []}
 {"id": "ek-011587", "language": "zh", "value": "纏繞式雙馬尾", "verdict": "unsettled", "references": []}
-{"id": "ek-011589", "language": "zh", "value": "包裹頭髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011589", "language": "zh", "value": "包住頭髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011589", "language": "zh", "value": "髮帶包髮", "verdict": "unsettled", "references": []}
-{"id": "ek-011589", "language": "zh", "value": "頭髮纏繞", "verdict": "unsettled", "references": []}
 {"id": "ek-011589", "language": "zh", "value": "纏髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011591", "language": "zh", "value": "後頸辮", "verdict": "unsettled", "references": []}
 {"id": "ek-011591", "language": "zh", "value": "後頸側辮", "verdict": "unsettled", "references": []}
@@ -1591,3 +1573,5 @@
 {"id": "ek-011610", "language": "zh", "value": "心型髮型", "verdict": "unsettled", "references": []}
 {"id": "ek-011610", "language": "zh", "value": "心形髮", "verdict": "unsettled", "references": []}
 {"id": "ek-011610", "language": "zh", "value": "愛心髮型", "verdict": "unsettled", "references": []}
+{"id": "ek-011533", "language": "zh", "value": "禿頭", "verdict": "unsettled", "references": []}
+{"id": "ek-011549", "language": "zh", "value": "雷射頭髮", "verdict": "unsettled", "references": []}

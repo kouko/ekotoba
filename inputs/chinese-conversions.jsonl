@@ -437,7 +437,6 @@
 {"source": "水母发", "traditional": "水母髮", "whole": true}
 {"source": "浮游发", "traditional": "浮游髮", "whole": true}
 {"source": "电缆发", "traditional": "電纜髮", "whole": true}
-{"source": "粘液发", "traditional": "粘液髮", "whole": true}
 {"source": "线缆发", "traditional": "線纜髮", "whole": true}
 {"source": "缎带发", "traditional": "緞帶髮", "whole": true}
 {"source": "缠发", "traditional": "纏髮", "whole": true}
@@ -447,3 +446,6 @@
 {"source": "额前细发", "traditional": "額前細髮", "whole": true}
 {"source": "颞部发际线", "traditional": "顳部髮際線", "whole": true}
 {"source": "高发", "traditional": "高髮", "whole": true}
+{"source": "粘液发", "traditional": "黏液髮", "whole": true}
+{"source": "镭射头发", "traditional": "雷射頭髮", "whole": true}
+{"source": "双马尾折环", "traditional": "雙馬尾摺環", "whole": true}

@@ -157,10 +157,10 @@
     }
   },
   "priority": {
-    "names.zh": ["wikidata", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary", "web-page"],
+    "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "boorutan", "tagdb-updater", "getty-aat", "jta-glossary", "book-onnanoko-no-kamigata",
-      "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "web-page"
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "web-page",
+      "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [
       "comfyui-stylebook", "wikidata", "tagcomplete", "tagdb-updater", "getty-aat", "fashionpedia", "naer-terms", "jta-glossary",

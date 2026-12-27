@@ -148,8 +148,6 @@ CITED_BEFORE_THE_LATER_SCAN = {
     "radial_composition", "s_curve_composition", "design:coromandel_screen", "author:k_hole", "author:vetements",
     "author:wan_guchan",
 }
-# TEMPORARY: the hair words whose repaired sources are imported next. The repair removes this set.
-BARRED_UNTIL_THE_REPAIR = {"full_beard", "hair:flattop", "hair:kururinpa", "hair:rattail", "hair:rope_braid"}
 # They forbid automated reading. The entries were verified before the scan of 2026-12-26 found that.
 BARRED_SITES = BARRED_LATER | {
     "fashionsnap.com", "slrlounge.com", "photographylife.com", "analoguewonderland.co.uk", "royaltalens.com", "order.capture.com",
@@ -944,14 +942,15 @@ def test_every_common_or_new_hair_word_is_verified_or_explained(built):
     verified = verified_words(built, words)
     required = {row["id"] for row in stored("records/required")}
 
-    assert len(words) == 526
+    assert len(words) == 589
     assert {"hime_cut", "undercut", "stubble", "hair:french_braid", "hair:crew_cut", "hair:chonmage"} <= verified.keys()
     assert {"hair:momoware", "hair:widows_peak", "hair:lowlights", "hair:temillotl"} <= verified.keys()
     assert {"hair:victory_rolls", "hair:messy_bun", "hair:balayage", "hair:zongjiao"} <= verified.keys()
     assert {"braided_base", "flipped_bangs", "jellyfish_cut", "hair_over_face"} <= verified.keys()
+    assert {"hair:box_braids", "hair:goddess_locs", "hair:low_bun", "hair:kennipumori", "hair:money_piece"} <= verified.keys()
     assert verified.keys() == priority_outcomes("verified", HAIR_RESEARCH)
-    # Only a Korean name of hair:drop_cut was found, so it is no word of the dataset.
-    assert (words.keys() - verified.keys()) | {"hair:drop_cut"} == (
+    # These are no words of the dataset: only a Korean name was found, or the pages agree on no single look.
+    assert (words.keys() - verified.keys()) | {"hair:drop_cut", "hair:knot_bun", "hair:scruffy_beard"} == (
         priority_outcomes("unverified", HAIR_RESEARCH) | priority_outcomes("left out", HAIR_RESEARCH)
     )
     # The build stops when a required word loses its check.
@@ -1036,14 +1035,10 @@ def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_readi
     older = {ids[key] for key in VERIFIED_BEFORE_THE_SCAN | CITED_BEFORE_THE_LATER_SCAN}
     of_list = {row.get("id") or ids[row["key"]] for row in listed} - older
     files = ("research", "source-quotes", "source-paraphrases")
-    to_repair = {ids[key] for key in BARRED_UNTIL_THE_REPAIR}
-    hair_ids = set(described_hair_words().values()) - to_repair
+    hair_ids = set(described_hair_words().values())
     rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list | hair_ids]
     names = [row["name"] for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl")]
-    hair = [
-        (row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")
-        if (row.get("id") or ids.get(row["key"])) not in to_repair
-    ] + names
+    hair = [(row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")] + names
 
     assert len(rows) > 1000 and hair and len(hair_ids & {row["id"] for row in rows}) > 400
     assert barred_pages(BARRED_SITES, rows, listed, hair) == set()
@@ -1055,7 +1050,7 @@ def test_sites_barred_later_are_cited_only_by_the_named_older_entries():
     rows = [*stored("design-words"), *(row for name in files for row in stored(f"records/{name}"))]
     citing = {row.get("key") or keys[row["id"]] for row in rows if barred_pages(BARRED_LATER, row)}
 
-    assert citing == CITED_BEFORE_THE_LATER_SCAN | BARRED_UNTIL_THE_REPAIR
+    assert citing == CITED_BEFORE_THE_LATER_SCAN
     data = "https://www.moedict.tw/a/%E9%AB%AE.json"
     assert barred_pages(BARRED_LATER, data, "https://www.moedict.tw/%E9%AB%AE", "https://notsohu.com/a") == {data}
 

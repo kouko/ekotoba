@@ -64,7 +64,7 @@ BEFORE_HAIR = BEFORE.with_name("before-hair.json")
 CAMERA_GROUPS = {"lenses", "focus", "exposure", "filters", "faults", "film", "cameras", "techniques"}
 HAIR_LISTS = {
     "aat", "enwiki", "enwiki-facial", "jawiki", "jawiki-facial", "jawiki-text", "zhwiki", "zhwiki-facial", "zhwiki-text",
-    "mens-pages", "general-pages", "anime-tags",
+    "mens-pages", "general-pages", "anime-tags", "web-sweep",
 }
 CHOSEN_LISTS = {"naer-journalism", "naer-visual-arts", "naer-design", "getty-aat", "movielabs"}
 NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older word that means something else
@@ -772,6 +772,38 @@ def test_every_name_of_the_word_list_is_held(dataset, research):
     assert missing == {}
 
 
+def test_name_that_a_page_uses_is_the_main_name_of_a_new_hair_word(dataset):
+    listed = {}
+    for row, entry in camera_words(dataset, HAIR_RESEARCH):
+        for language in ("zh", "ja") if row["outcome"] == "added" else ():
+            name, shown = row["names"].get(language), entry["names"][language] if entry else None
+            if name and (shown is None or normalise(shown.get("original", shown["value"])) != normalise(name["value"])):
+                listed[row["key"], language] = shown and shown["value"]
+
+    assert listed == {}
+
+
+def test_label_of_a_tag_list_that_names_another_look_is_not_shown(dataset):
+    ids = selected_ids()
+    keys = ("forked_hair", "high-ended_braid", "ribbon_hair", "slime_hair", "danyaji", "balding")
+    entries = {key: dataset.entries[ids[key]] for key in keys}
+    zh = {
+        key: [name["value"] for name in filter(None, [entry["names"]["zh"], *entry["synonyms"]["zh"]])]
+        for key, entry in entries.items()
+    }
+
+    assert (zh["forked_hair"][0], zh["high-ended_braid"], zh["danyaji"]) == ("分叉髮型", [], ["單丫髻"])
+    assert not {"頭髮分叉", "髮帶頭髮", "粘液髮"} & {name for names in zh.values() for name in names}
+    assert {"黏液髮", "禿頭"} <= {*zh["slime_hair"], *zh["balding"]}
+
+
+@pytest.mark.parametrize(("key", "subcategory"), [
+    ("v-bangs", "hair/bangs"), ("braided_beard", "hair/facial-hair"), ("patterned_hair", "hair/colour"), ("hair_knot", "hair/hairstyle"),
+])
+def test_word_of_a_rarer_tag_stands_in_its_own_group(dataset, key, subcategory):
+    assert dataset.entries[selected_ids()[key]]["subcategory"]["value"] == subcategory
+
+
 def test_entries_from_before_the_camera_words_keep_id_names_and_tag(dataset):
     before = json.loads(BEFORE_CAMERA.read_text(encoding="utf-8"))
 
@@ -857,7 +889,7 @@ def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, sour
     ("raccoon_tails_(hairstyle)", "raccoon_tails_(hairstyle)", "浣熊條紋"),
     ("jellyfish_cut", "jellyfish_cut", "クラゲヘア"),
     ("hair_over_face", "hair_over_face", "頭髮遮臉"),
-    ("braided_base", "bun_with_braided_base", "編髮髮根"),
+    ("braided_base", "bun_with_braided_base", "辮子纏繞髮根"),
     ("braid", "plait", "三つ編み"),
     ("hair:feathered_hair", "feathered_hair", "Feathered hair"),
     ("twin_braids", "twin_braids", "三つ編みツインテール"),
@@ -867,6 +899,26 @@ def test_word_of_a_rarer_tag_is_found_by_tag_and_by_name(lookup, key, tag, name)
 
     assert [row["entry_id"] for row in lookup("check", tag)[1]["results"]] == [entry_id]
     assert [row["id"] for row in lookup("search", name)[1]["results"][:1]] == [entry_id]
+
+
+@pytest.mark.parametrize(("key", "names"), [  # one word of each group that the web pages name, then the three repaired ones
+    ("hair:knotless_braids", ["knotless braids"]),
+    ("hair:goddess_locs", ["goddess locs"]),
+    ("hair:low_bun", ["low bun", "低丸子頭", "低めお団子"]),
+    ("hair:french_bangs", ["French bangs", "法式瀏海"]),
+    ("hair:money_piece", ["money piece", "フェイスフレーミングカラー"]),
+    ("hair:box_braids", ["box braids", "分格褶辮"]),
+    ("hair:bantu_knots", ["Bantu knots", "班圖結"]),
+    ("hair:feitian_ji", ["飛天髻"]),
+    ("hair:short_bob", ["ミニボブ"]),
+    ("hair:yurufuwa_loose_wave", ["法式捲"]),
+])
+def test_common_style_of_the_web_pages_is_found_by_each_name(lookup, key, names):
+    entry_id = selected_ids().get(key)
+
+    assert {name: [row["id"] for row in lookup("search", name)[1]["results"][:1]] for name in names} == {
+        name: [entry_id] for name in names
+    }
 
 
 def test_hair_word_without_a_chinese_name_is_found_in_english(lookup, capsys, tmp_path):
