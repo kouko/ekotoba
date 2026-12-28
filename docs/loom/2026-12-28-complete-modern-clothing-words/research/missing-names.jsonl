@@ -44,6 +44,8 @@
 {"key": "clothing:bedroom_slippers", "language": "ja", "outcome": "empty", "name": null, "reason": "No page read uses a name of its own for this item in this language."}
 {"key": "clothing:big_collar_cape", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses a name for a cape with a very large collar"}
 {"key": "clothing:big_collar_cape", "language": "zh", "outcome": "empty", "name": null, "reason": "No Chinese page using a name was looked up or found; web search budget was used up."}
+{"key": "clothing:big_t_shirt", "language": "en", "outcome": "empty", "name": null, "reason": "No page read gives an English name for this word."}
+{"key": "clothing:big_t_shirt", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read gives a Chinese name for this word."}
 {"key": "clothing:block_check", "language": "en", "outcome": "empty", "name": null, "reason": "searched block check pages (Wikipedia Check and Gingham, fabric shop search); the only readable uses were on a Chinese page and a site stating AI drafting"}
 {"key": "clothing:block_check", "language": "zh", "outcome": "empty", "name": null, "reason": "the only Chinese page read gives 棋盤格紋 for 市松 (checkerboard), already held as ek-001316; searches showed no separate Chinese name"}
 {"key": "clothing:boa", "language": "zh", "outcome": "empty", "name": null, "reason": "羽毛圍巾 not seen. Web search budget ran out, so not every word was searched."}
@@ -181,6 +183,8 @@
 {"key": "clothing:gun_club_check", "language": "zh", "outcome": "empty", "name": null, "reason": "No saved page gives a Chinese name; the Chinese search for this word was limited."}
 {"key": "clothing:gurkha_shorts", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read used a Chinese name for this item"}
 {"key": "clothing:gym_bag", "language": "zh", "outcome": "empty", "name": null, "reason": "The check refused 健身包: Only page is united-athle.hk, a Hong Kong product menu (健身包); Hong Kong only pages do not count."}
+{"key": "clothing:half_coat", "language": "en", "outcome": "empty", "name": null, "reason": "Only Japanese pages gloss 'half coat' (Japanese-made English per 大辞泉)."}
+{"key": "clothing:half_coat", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese name; 中長版大衣 means a different length range."}
 {"key": "clothing:half_dress", "language": "ja", "outcome": "empty", "name": null, "reason": "no Japanese word for half dress found"}
 {"key": "clothing:half_dress", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese word for half dress found"}
 {"key": "clothing:half_moon_bag", "language": "en", "outcome": "empty", "name": null, "reason": "No fetched page uses a word of this language for exactly this item."}
@@ -241,9 +245,15 @@
 {"key": "clothing:line_socks", "language": "en", "outcome": "empty", "name": null, "reason": "no page read gives a name of its own; striped tube socks is narrower"}
 {"key": "clothing:line_socks", "language": "zh", "outcome": "empty", "name": null, "reason": "no Taiwan page read names them; 條紋襪 covers all-over stripes (wider)"}
 {"key": "clothing:lip_ring", "language": "zh", "outcome": "empty", "name": null, "reason": "唇環 not found on saved pages; zh wiki page fetch gave 404. Web search budget ran out, so not every word was searched."}
+{"key": "clothing:long_belt", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'long belt' as a name."}
+{"key": "clothing:long_belt", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses 長腰帶."}
+{"key": "clothing:long_cut_and_sew", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'longline tee'."}
+{"key": "clothing:long_cut_and_sew", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses 長版T恤 for this."}
 {"key": "clothing:long_length", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses a en name for this item"}
 {"key": "clothing:long_one_piece", "language": "en", "outcome": "empty", "name": null, "reason": "所讀網頁中沒有英文的同背景名稱，暫缺。"}
 {"key": "clothing:long_one_piece", "language": "zh", "outcome": "empty", "name": null, "reason": "所讀網頁中沒有以中文稱呼此詞（同一背景）的名稱，暫缺。"}
+{"key": "clothing:long_tank_top", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'longline tank top'."}
+{"key": "clothing:long_tank_top", "language": "zh", "outcome": "empty", "name": null, "reason": "Only a search result page carries 長版背心, which is the name of the long gilet here."}
 {"key": "clothing:loop_tie", "language": "en", "outcome": "empty", "name": null, "reason": "English pages name the bolo tie, which is the neighbouring word of another origin."}
 {"key": "clothing:loop_tie", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a name of its own for this word in this language."}
 {"key": "clothing:lumberjack_shirt", "language": "ja", "outcome": "empty", "name": null, "reason": "可用來源只有禁止自動讀取的辭典與無出處的維基；圖鑑的「チェックウールシャツ」意思較廣，不採用"}
@@ -306,6 +316,7 @@
 {"key": "clothing:outdoor_style", "language": "zh", "outcome": "empty", "name": null, "reason": "The page read means gorpcore by 戶外風, which has its own entry."}
 {"key": "clothing:oval_ring_belt", "language": "en", "outcome": "empty", "name": null, "reason": "No saved English page names it."}
 {"key": "clothing:oval_ring_belt", "language": "zh", "outcome": "empty", "name": null, "reason": "Saved pages grepped; no name seen. Web search budget ran out, so not every word was searched."}
+{"key": "clothing:oversized_jacket", "language": "zh", "outcome": "empty", "name": null, "reason": "Only a product name on the pages read."}
 {"key": "clothing:padded_blouson", "language": "en", "outcome": "empty", "name": null, "reason": "No page read in this batch uses an English name for it."}
 {"key": "clothing:padded_blouson", "language": "zh", "outcome": "empty", "name": null, "reason": "Searched 鋪棉夾克, 鋪棉外套, 中綿外套: these fit any padded jacket, not the gathered-hem blouson."}
 {"key": "clothing:pantsu", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses an English word with the same background and tone."}
@@ -410,9 +421,13 @@
 {"key": "clothing:shirt_coat", "language": "zh", "outcome": "empty", "name": null, "reason": "No Chinese page using a name for this coat was found"}
 {"key": "clothing:shirtwaist_dress", "language": "ja", "outcome": "empty", "name": null, "reason": "シャツウエスト also means a blouse"}
 {"key": "clothing:shirtwaist_dress", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese word with this background found"}
+{"key": "clothing:short_blouson", "language": "en", "outcome": "empty", "name": null, "reason": "'cropped blouson' stands on no page read."}
+{"key": "clothing:short_blouson", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese name for this cut."}
 {"key": "clothing:short_boots", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses a name of its own for this item in this language."}
 {"key": "clothing:short_cardigan", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses an English name for the word itself."}
 {"key": "clothing:short_cardigan", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese name for the word itself."}
+{"key": "clothing:short_necklace", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'short necklace' as a name."}
+{"key": "clothing:short_necklace", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses 短項鍊."}
 {"key": "clothing:shotsu", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses an English word with the same background and tone."}
 {"key": "clothing:shotsu", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese word with the same background; the neighbouring word is not put in."}
 {"key": "clothing:side_zip_boots", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a Chinese name for the type (側拉鍊 appears only as a feature of single boots)"}
@@ -513,6 +528,8 @@
 {"key": "clothing:wajian", "language": "ja", "outcome": "empty", "name": null, "reason": "所讀網頁中沒有日文的同背景名稱，暫缺。"}
 {"key": "clothing:watch_cap", "language": "zh", "outcome": "empty", "name": null, "reason": "AAT 水手帽 is the white sailor hat. Web search budget ran out, so not every word was searched."}
 {"key": "clothing:wellington_boots", "language": "ja", "outcome": "empty", "name": null, "reason": "Only Wikipedia gives ウェリントン・ブーツ; no second page with it was found among the pages read."}
+{"key": "clothing:wide_shorts", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'wide shorts' or 'wide-leg shorts'; only Google AI Mode offers them."}
+{"key": "clothing:wide_shorts", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese name; 寬版短褲 is offered only by Google AI Mode."}
 {"key": "clothing:wide_silhouette", "language": "en", "outcome": "empty", "name": null, "reason": "No fetched page uses a word of this language for exactly this item."}
 {"key": "clothing:winchester_shirt", "language": "ja", "outcome": "empty", "name": null, "reason": "クレリックシャツ is the neighbour's name"}
 {"key": "clothing:winchester_shirt", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese name with this background found"}
@@ -633,6 +650,7 @@
 {"id": "ek-010334", "language": "zh", "outcome": "empty", "name": null, "reason": "Taiwan pages only gloss Normcore with an idiom (反璞歸真) or describe it; none uses a settled name"}
 {"id": "ek-010352", "language": "ja", "outcome": "filled", "name": {"value": "メッシュ", "source": "web-page", "url": "https://rire-et-rire.com/handmade/mesh_material/"}, "reason": ""}
 {"id": "ek-010383", "language": "ja", "outcome": "filled", "name": {"value": "エナメル革", "source": "web-page", "url": "https://tsuchiya-kaban.jp/blogs/library/20180813"}, "reason": ""}
+{"id": "ek-010444", "language": "zh", "outcome": "filled", "name": {"value": "靜奢風", "source": "web-page", "url": "https://www.bella.tw/articles/trends/45767"}, "reason": ""}
 {"id": "ek-010563", "language": "ja", "outcome": "filled", "name": {"value": "絹", "source": "web-page", "url": "https://oggi.jp/7087654"}, "reason": ""}
 {"id": "ek-010569", "language": "ja", "outcome": "filled", "name": {"value": "スケーターファッション", "source": "web-page", "url": "https://www.descente.co.jp/media/sports/26275/"}, "reason": ""}
 {"id": "ek-010569", "language": "zh", "outcome": "filled", "name": {"value": "滑板時尚", "source": "web-page", "url": "https://www.tatlerasia.com/style/fashion/skater-style-zh-hant"}, "reason": ""}

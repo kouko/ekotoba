@@ -54,6 +54,7 @@
 {"key": "clothing:big_collar", "outcome": "verified", "reason": ""}
 {"key": "clothing:big_collar_cape", "outcome": "verified", "reason": ""}
 {"key": "clothing:big_collar_shirt", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:big_t_shirt", "outcome": "unverified", "reason": "visual_traits zh: AI summary only: cut wide from the start and not necessarily very long, unlike an oversized T-shirt in a larger size; shops mix the two names; visual_traits ja: AI summary only: cut wide from the start and not necessarily very long, unlike an oversized T-shirt in a larger size; shops mix the two names; visual_traits en: AI summary only: cut wide from the start, unlike an oversized T-shirt in a larger size; shops mix the two names; note: Japanese sources only; the difference from オーバーサイズTシャツ rests on an AI summary."}
 {"key": "clothing:birds_eye_pattern", "outcome": "verified", "reason": ""}
 {"key": "clothing:block_check", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:blouson", "outcome": "verified", "reason": ""}
@@ -269,6 +270,7 @@
 {"key": "clothing:gurkha_shorts", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:gym_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:hair_accessories", "outcome": "verified", "reason": ""}
+{"key": "clothing:half_coat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Japanese sources only; they differ on the hem (waist vs. thigh)."}
 {"key": "clothing:half_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: No non-English page was found. The sources differ in scope: half dress was applied variously over time (Regency women's dress, men's frock, a less common Victorian level), so no particular garments are told."}
 {"key": "clothing:half_moon_bag", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only"}
 {"key": "clothing:half_zip_sweatshirt", "outcome": "verified", "reason": ""}
@@ -346,11 +348,14 @@
 {"key": "clothing:locket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:logo_print", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:london_stripe", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"key": "clothing:long_belt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese sources (a magazine article and the book) describe it."}
 {"key": "clothing:long_cardigan", "outcome": "verified", "reason": ""}
+{"key": "clothing:long_cut_and_sew", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: One shop guide and the book, both Japanese. No page read for ロングカットソー as a synonym."}
 {"key": "clothing:long_length", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_necklace", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_one_piece", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The difference from the held word is not proven by any page, so none is asserted. Only ja.wikipedia (ワンピース) sets a length: longer than mid-calf; Japanese pages only."}
 {"key": "clothing:long_sleeved_t_shirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:long_tank_top", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese sources describe the item; the hem position rests on the book's outfit drawing."}
 {"key": "clothing:long_vest", "outcome": "verified", "reason": ""}
 {"key": "clothing:loop_tie", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The pages give ループタイ, ポーラー・タイ and ボロタイ as names of one kind of tie; no page shows a visible difference. No zh or en name of its own. No page of standing names the material of the cord."}
 {"key": "clothing:loose_scarf_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -381,6 +386,7 @@
 {"key": "clothing:midi_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:midi_skirt", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Sources differ on the hem: ja Wikipedia says below the knee so that it is covered, en Wikipedia says mid-calf."}
 {"key": "clothing:military_watch", "outcome": "unverified", "reason": "historical_background: no independent source in the language of origin"}
+{"key": "clothing:mini_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:mini_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:mitsuzoroi", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: No page read shows a difference in tone or usage from スリーピース; the dictionary gives them as equals, and the texts assert none. No page in a second language uses the word. The 1666 origin rests on one magazine's report and concerns the three-piece manner of dress, not the word."}
 {"key": "clothing:moccasins", "outcome": "verified", "reason": ""}
@@ -432,6 +438,9 @@
 {"key": "clothing:outdoor_watch", "outcome": "verified", "reason": ""}
 {"key": "clothing:oval_ring_belt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Thin: the oval form rests on the book name only; other pages describe ring belts in general; Japanese only. (pages in: ja; origin language ja.)"}
 {"key": "clothing:over_knee_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:oversized_coat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Sleeves, length and shoulders rest on the book alone."}
+{"key": "clothing:oversized_jacket", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"key": "clothing:oversized_t_shirt", "outcome": "unverified", "reason": "visual_traits: AI summary only: body and sleeves tend to be long; note: The usual length rests on an AI summary only."}
 {"key": "clothing:oxford_cloth", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:oxford_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:oxford_shoes", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -548,10 +557,12 @@
 {"key": "clothing:shirt_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:shirt_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:shirtwaist_dress", "outcome": "unverified", "reason": "historical_background: one independent source only; note: The look told is that of the shirtdress; what sets this name apart (1950s, full skirt) rests on English Wikipedia alone and is told in the history. The Japanese dictionary (シャツウエスト) only says the word can mean a one-piece with a shirt front."}
+{"key": "clothing:short_blouson", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The short length and the drawn details rest on the book alone (the other pages describe the blouson in general); no page besides the book and a magazine search listing uses the name."}
 {"key": "clothing:short_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:short_cardigan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The word itself is described by Japanese sources only."}
 {"key": "clothing:short_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:short_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:short_necklace", "outcome": "unverified", "reason": "visual_traits zh: AI summary only: between the base of the neck and the collarbone, about 30 to 45 cm; visual_traits ja: AI summary only: it sits between the base of the neck and the collarbone, about 30 to 45 cm (the saved answer says 首元〜鎖骨付近, およそ30〜45cm); all else is supported by the book.; visual_traits en: AI summary only: between the base of the neck and the collarbone, about 30 to 45 cm; note: No web page read uses the name. The statement that it sits around the base of the neck to the collarbone (about 30-45 cm) rests on an AI summary alone; the chain drawing rests on the book."}
 {"key": "clothing:short_trench_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:shotsu", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:shoulder_padding", "outcome": "verified", "reason": ""}
@@ -695,6 +706,7 @@
 {"key": "clothing:whiskering", "outcome": "verified", "reason": ""}
 {"key": "clothing:wide_leg_jeans", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:wide_leg_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:wide_shorts", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Text rests on the book's drawings and captions alone; no readable page describes the cut."}
 {"key": "clothing:wide_silhouette", "outcome": "verified", "reason": ""}
 {"key": "clothing:winchester_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Both pages are English; no page in a second language found (no web search available). The two pages do not explicitly contrast its tone with \"contrast-collar shirt\"."}
 {"key": "clothing:windbreaker", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -913,7 +925,6 @@
 {"id": "ek-001281", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001298", "outcome": "verified", "reason": ""}
 {"id": "ek-001316", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
-{"id": "ek-001325", "outcome": "unverified", "reason": "visual_traits: no text"}
 {"id": "ek-001355", "outcome": "verified", "reason": ""}
 {"id": "ek-001359", "outcome": "verified", "reason": ""}
 {"id": "ek-001367", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -1130,7 +1141,6 @@
 {"id": "ek-010353", "outcome": "verified", "reason": ""}
 {"id": "ek-010383", "outcome": "verified", "reason": ""}
 {"id": "ek-010435", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
-{"id": "ek-010444", "outcome": "unverified", "reason": "visual_traits: no text"}
 {"id": "ek-010474", "outcome": "verified", "reason": ""}
 {"id": "ek-010524", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-010536", "outcome": "verified", "reason": ""}

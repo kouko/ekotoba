@@ -1658,6 +1658,7 @@
 {"key": "clothing:big_collar"}
 {"key": "clothing:big_collar_cape"}
 {"key": "clothing:big_collar_shirt"}
+{"key": "clothing:big_t_shirt"}
 {"key": "clothing:birds_eye_pattern"}
 {"key": "clothing:block_check"}
 {"key": "clothing:blouson"}
@@ -1873,6 +1874,7 @@
 {"key": "clothing:gurkha_shorts"}
 {"key": "clothing:gym_bag"}
 {"key": "clothing:hair_accessories"}
+{"key": "clothing:half_coat"}
 {"key": "clothing:half_dress"}
 {"key": "clothing:half_moon_bag"}
 {"key": "clothing:half_zip_sweatshirt"}
@@ -1950,11 +1952,14 @@
 {"key": "clothing:locket"}
 {"key": "clothing:logo_print"}
 {"key": "clothing:london_stripe"}
+{"key": "clothing:long_belt"}
 {"key": "clothing:long_cardigan"}
+{"key": "clothing:long_cut_and_sew"}
 {"key": "clothing:long_length"}
 {"key": "clothing:long_necklace"}
 {"key": "clothing:long_one_piece"}
 {"key": "clothing:long_sleeved_t_shirt"}
+{"key": "clothing:long_tank_top"}
 {"key": "clothing:long_vest"}
 {"key": "clothing:loop_tie"}
 {"key": "clothing:loose_scarf_ring"}
@@ -1985,6 +1990,7 @@
 {"key": "clothing:midi_length"}
 {"key": "clothing:midi_skirt"}
 {"key": "clothing:military_watch"}
+{"key": "clothing:mini_bag"}
 {"key": "clothing:mini_length"}
 {"key": "clothing:mitsuzoroi"}
 {"key": "clothing:moccasins"}
@@ -2036,6 +2042,9 @@
 {"key": "clothing:outdoor_watch"}
 {"key": "clothing:oval_ring_belt"}
 {"key": "clothing:over_knee_boots"}
+{"key": "clothing:oversized_coat"}
+{"key": "clothing:oversized_jacket"}
+{"key": "clothing:oversized_t_shirt"}
 {"key": "clothing:oxford_cloth"}
 {"key": "clothing:oxford_shirt"}
 {"key": "clothing:oxford_shoes"}
@@ -2152,10 +2161,12 @@
 {"key": "clothing:shirt_dress"}
 {"key": "clothing:shirt_jacket"}
 {"key": "clothing:shirtwaist_dress"}
+{"key": "clothing:short_blouson"}
 {"key": "clothing:short_boots"}
 {"key": "clothing:short_cardigan"}
 {"key": "clothing:short_coat"}
 {"key": "clothing:short_length"}
+{"key": "clothing:short_necklace"}
 {"key": "clothing:short_trench_coat"}
 {"key": "clothing:shotsu"}
 {"key": "clothing:shoulder_padding"}
@@ -2299,6 +2310,7 @@
 {"key": "clothing:whiskering"}
 {"key": "clothing:wide_leg_jeans"}
 {"key": "clothing:wide_leg_pants"}
+{"key": "clothing:wide_shorts"}
 {"key": "clothing:wide_silhouette"}
 {"key": "clothing:winchester_shirt"}
 {"key": "clothing:windbreaker"}

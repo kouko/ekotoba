@@ -55,7 +55,51 @@ These Taiwan names were looked for last, as further names of the entries beside 
 | 泰迪外套 | none | found only in the title of a sale notice, which does not describe the coat |
 | 機能風 | techwear | wider than the entry: the page uses it for city and for gorpcore clothes, never for techwear |
 | 機車外套 | motorcycle jacket | one seller's title for a jacket with a stand-up collar, without a description |
+| 平口上衣 | tube top | the only page read that uses it for this top is on a site that forbids automated reading |
 | 甜辣風 | 甘辛ミックス | the Taiwan pages use it for a sexy Y2K or gyaru look, not for this mix |
+
+### Found by the last acceptance test
+
+These were found by the last acceptance test, after the last word round, and are not researched yet.
+
+| Names | What is missing |
+|---|---|
+| 發熱衣, ヒートテック (a brand name), thermal top | an entry |
+| 德訓鞋, ジャーマントレーナー, German army trainer | an entry |
+| 尾戒, ピンキーリング, pinky ring | an entry |
+| 隱形襪, フットカバー, no-show socks | an entry |
+| 老帽, ローキャップ, dad hat | an entry |
+| 鹽系, 塩系 | an entry |
+| 雲朵包, ギャザーバッグ | an entry |
+| 緞面裙 | an entry |
+| 西部風 | an entry for the clothing; ek-004503 is the picture style, and ek-014763 has the English name Cowboycore only |
+| 山系ファッション | a further name of 山系穿搭 |
+| 連身褲 | a further name of the jumpsuit |
+| puffer vest, 衝鋒衣, 破壞牛仔褲, 細肩帶洋裝, キャミワンピース, 馬汀鞋, 碎花洋裝, 花柄ワンピース, サイクルパンツ, 都會休閒, コテージコア, 洋蔥式穿搭, レイヤードスタイル | further names; each thing is found by another name |
+
+### Size, width and length words still to research
+
+Each is a name in the book made of a size, width or length word and a type that has its own entry.
+By the user's rule each is a type of its own; the research follows in this change.
+
+| Names in the book | Entry of the type |
+|---|---|
+| ワイドベルト (バックルワイドベルト), 細ベルト (バックル細ベルト) | ek-000120 belt |
+| ワイドバングル | ek-001403 bangle |
+| ワイドカチューシャ | ek-000088 hairband |
+| ナローネックレス | ek-000155 necklace |
+| ミニショルダーバッグ | ek-000922 shoulder bag |
+| ミニトートバッグ | clothing:tote_bag |
+| オーバーベスト | ek-000741 sweater vest |
+| ミドルベスト | ek-000185 vest |
+| ボリュームシャツ | ek-000684 blouse |
+| スリーブレスロングジャケット | ek-001985 sleeveless jacket |
+| ワイドカーゴパンツ | ek-005940 cargo pants |
+| ハイウエストデニム, 細身デニム | ek-000939 jeans |
+| ロングのタイトスカート | ek-000778 pencil skirt |
+| ラップロングスカート | ek-014210 wrap skirt |
+| ロングペチコート | ek-006824 petticoat |
+| ロングパニエ | clothing:modern_pannier |
 
 ## Files
 
