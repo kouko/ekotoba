@@ -1,6 +1,6 @@
 {
   "files": {
-    "catalogue.json": "f51db59e17c6798f3fac2199159400d576e04c3d9b6773fc3430800b38f1099b",
+    "catalogue.json": "41eae14428190f1ebc2c61a66bd5b9ee424181ec7f52da586b1b9de5a668c71a",
     "descriptions-amenorira.jsonl": "99b86d96b06f229f9cd200c33b741f9a3708b610361c9be02c6b3113662da49d",
     "descriptions-getty-aat.jsonl": "fc135aebe6ca41f5b6e9a9c75af43ec12d263f46ca6938e7ffc0bc46d1175260",
     "descriptions-wikipedia.jsonl": "c578eb22c6743394f79e493ea06fe2ad16ab4e495520850d541298e45b88e352",
@@ -12,9 +12,9 @@
     "retired.jsonl": "03860908869c835dfb36bec424b483316e65d58c91e051291d1d352faa0bc18c",
     "sources.json": "5547ba95033cff0bbe0aa9dd91142884e48959353239b9955a9e10126e619563",
     "visual-basics-body.jsonl": "5d89013124614f6ff12e7f2adbd9c8dbf988c8e611b6701dac2e72a6215d48da",
-    "visual-basics-clothing.jsonl": "a37febcc67202d43415957edc342bc37ffe049ac4893ff1a7a0e5f0abae57ba6",
+    "visual-basics-clothing.jsonl": "9c8d3cb5f27b0b1a1b11beb2003cb46071c2b063b8499b6f3dbda6b22b537f9b",
     "visual-basics-composition.jsonl": "c77f64584cd264638cb5432a884b57c0d17683e0b34acce4843cf81819ea3dd2",
-    "visual-basics-design.jsonl": "ac33e376ed61f1b98973a4d654f858fde473b4ae3f7b931eea4814e0cd75af2d",
+    "visual-basics-design.jsonl": "c6dc890245ffc97078ee8bf8948d47bf894db2389eb8dd327254880386f5e243",
     "visual-basics-face.jsonl": "096edb699b26e5531483cc779b762af3e7f12fcc06d1d0f6b8ea3adc231b13ad",
     "visual-basics-hair.jsonl": "d88b05d79049c47df80ff324c310b71e93cb15b2fd83d3af2a6660d8fed78326",
     "visual-basics-light-colour.jsonl": "aea73fde0ebcd29889ca59655c6a25f0ce9d9beedfb9a81361d8b7a5565b4f89",
