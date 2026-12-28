@@ -1,6 +1,6 @@
 {
   "files": {
-    "catalogue.json": "41eae14428190f1ebc2c61a66bd5b9ee424181ec7f52da586b1b9de5a668c71a",
+    "catalogue.json": "d046f1d55dc9f2ad477af49dbaad7fa3bcb50c503388ff8120cc8a5a42f4739b",
     "descriptions-amenorira.jsonl": "ac51a214e380f844c25c5186e6fc4f787aa3ac38b0c17df1c91d6ac4aa7c8c87",
     "descriptions-getty-aat.jsonl": "d09ae82303476c522315014aaae9171d46711770e3be80e5a0de8ecfa83d407d",
     "descriptions-wikipedia.jsonl": "c578eb22c6743394f79e493ea06fe2ad16ab4e495520850d541298e45b88e352",
@@ -20,12 +20,13 @@
     "visual-basics-light-colour.jsonl": "aea73fde0ebcd29889ca59655c6a25f0ce9d9beedfb9a81361d8b7a5565b4f89",
     "visual-basics-nature.jsonl": "6251724f97fe2f7deab20fdc0442262434907d495bac09e89cb1b6b07d360925",
     "visual-basics-objects.jsonl": "407168e426d2e41b851bfc8fdd929d46c9ef39235dc562952da74b26b37256d6",
+    "visual-basics-overlays.jsonl": "c48c78c0ddd64f49ffd412451631028e0d8920d5fc93527416ad1ab8b2e5924e",
     "visual-basics-pose.jsonl": "1bf7f98fa7aaf1e92b5e3c30c78b8439c63151d11d25e3594a8a008aabd9b18b",
     "visual-basics-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "visual-basics-scene.jsonl": "b41281e76c22fd53d78273e07278de7812f1da5504c0050be2364f4ed3bfb7b1",
+    "visual-basics-scene.jsonl": "47546c35c0811cd25868793d47cbf967ad15e757b9ebf8b8d15677d56bd32a04",
     "visual-basics-style.jsonl": "b9a78c82be5f1ce21d1f59ed1ef68fd1d77aba344970e7325a5987fe49b18e73",
     "visual-basics-subject.jsonl": "f32940ce1a259fc59099648bb2a73affe93f315cec233db8a259c6472caa0826",
-    "visual-basics-symbols.jsonl": "671743db5de02501dd9514774ce60ebfc74766b20dbab0f35e43e100682f12dc",
+    "visual-basics-symbols.jsonl": "592b182048e4a684df37f35e2b4b9a94feb45526a8c8ebb236b5e8288a6c2080",
     "visual-creators-creator.jsonl": "ff5fa7e52c587e1afd41fc81c4e9156d0272dea086e55920c1067a85b86ab4f9",
     "visual-creators-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
