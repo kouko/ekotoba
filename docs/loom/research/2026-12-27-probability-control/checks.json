@@ -1,0 +1,80 @@
+[
+  {
+    "source": "plain-1.json",
+    "sha256": "95ab1bef304d44ed630edf09b8977a9350b5420d283ca3197bbd2c57221dbf46",
+    "count": 8,
+    "structural_issues": [],
+    "text_char_lengths": [
+      210,
+      214,
+      215,
+      209,
+      218,
+      218,
+      224,
+      227
+    ],
+    "text_char_mean": 216.875,
+    "outside_soft_180_240": [],
+    "probability_sum": null
+  },
+  {
+    "source": "probability-1.json",
+    "sha256": "4265ca8c3a15b165197b6b7b0699df29c0edaef85ca0d87e7a9694c675255380",
+    "count": 8,
+    "structural_issues": [],
+    "text_char_lengths": [
+      232,
+      228,
+      236,
+      239,
+      231,
+      234,
+      235,
+      253
+    ],
+    "text_char_mean": 236,
+    "outside_soft_180_240": [
+      8
+    ],
+    "probability_sum": 1.0
+  },
+  {
+    "source": "plain-2.json",
+    "sha256": "9f36f8b0e57f0e47965836fde060cda49a6977e0bebe6890f23160a965f9c141",
+    "count": 8,
+    "structural_issues": [],
+    "text_char_lengths": [
+      206,
+      211,
+      212,
+      217,
+      211,
+      220,
+      217,
+      226
+    ],
+    "text_char_mean": 215,
+    "outside_soft_180_240": [],
+    "probability_sum": null
+  },
+  {
+    "source": "probability-2.json",
+    "sha256": "8a1d93ff23842ea4732874a2e49498550fe561890329f67b9c06f3d1c928247d",
+    "count": 8,
+    "structural_issues": [],
+    "text_char_lengths": [
+      209,
+      211,
+      209,
+      210,
+      222,
+      216,
+      225,
+      221
+    ],
+    "text_char_mean": 215.375,
+    "outside_soft_180_240": [],
+    "probability_sum": 1.0
+  }
+]

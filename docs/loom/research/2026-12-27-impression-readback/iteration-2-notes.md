@@ -1,0 +1,23 @@
+# Text-only iteration 2
+
+User authorized iterating from the target-unaware text feedback. Targets remain those recorded in intent.md; do not change them to match a reader. No new images or production skill edits.
+
+Before the new readback, revised only visible cues implicated in earlier feedback, keeping the motifs, main silhouettes and identifying hair/body structures:
+
+- A: retain sturdy square workwear and repair panel. Round pocket lower corners and eyebrow outer ends, ease cuffs, move folio to the side and stop enclosing the torso with both arms. Test whether practical/sturdy survives without as much guarded stiffness. Do not simply add the adjective approachable or mandate a smile.
+- B: retain diagonal rainwear and a closed opaque envelope. Open a larger white-shirt area, expose two fasteners and white sleeves, slightly widen the eyes, carry envelope at one hip and leave the other palm open. Test whether protection/closure can coexist with less distance. Holding a sealed envelope is not evidence of a secret; do not demand that a reviewer infer privacy ethics.
+- C: retain curved hair, compact build and accordion structure. Remove the one-sided raised mouth corner, use a slightly parted level mouth; remove extra radial seams. Test whether lightness/interaction survives without the smirk or excess detail. Do not equate offering a card with being cooperative.
+
+The versions differ in several bundled cues, so this is a practical revision, not a single-feature causal experiment. The author knows targets and past feedback; the new reader will not. Moral reliability and actual cooperation may remain unestablished from appearance even if unwanted readings decrease. Avoid optimizing until a model claims to infer unknowable personality.
+
+For a more comparable reading, original and revised descriptions are mixed and randomly assigned neutral numeric IDs for ONE fresh reader. That reader gets neither target, prior feedback, version labels nor pairing key, and judges each description independently. Similar texts may reveal pairs, so label hiding is not guaranteed blindness. Two readings per pair are in one context and are not independent samples. Preserve originals, revised input, shuffled input, mapping and output. No numeric quality score; distinguish primary impressions, alternative readings and non-mentions. Stop after this one revision/readback; report residual mismatches rather than endlessly tuning to the same model.
+
+## Observed results
+
+The new reader processed all six descriptions without viewing images. Its output is iteration-2-readback.json; the preserved mapping is iteration-2-label-map.json. Below compares original and revised versions WITHIN this new reader, not against a different reader's earlier wording.
+
+- A, original P2 versus revised P1: original read as square/hard-edged, practical and restrained; revised as substantial/stable, practical/durable, quiet and relaxed. Practical weight was retained and relaxed posture was noticed. Approachable was not directly stated, and the alternative reading still mentioned a flat mouth as possibly stiff/unresponsive. Partial shift, not full target alignment.
+- B, original P5 versus revised P6: original read as elongated/neat, closed and formally distant; revised as neat/elongated, brighter/layered, gesturing/inviting. Reader cited the visible white-shirt area and upward palm. This is a change toward less closed presentation in this reading, but no direct protective/careful reading. An upward palm could also mean questioning, explanation or confusion. Several cues changed together; no attribution to one cause.
+- C, original P3 versus revised P4: original read as rounded/lively, playful, inviting interaction, with smirk/mockery as an alternative; revised as soft/approachable, natural/relaxed, moving toward interaction, with hesitation or distraction as alternatives. Interaction cue survived; stable adaptability/cooperation remained unestablished. The phrase natural/relaxed may partially echo the writer's '自然微分', a lexical cue rather than independent inference from geometry. Preserve this tested wording; a later version should prefer a literal lip-gap description rather than polishing the text to evoke the desired adjective.
+
+Conclusion: one revision plus a target-unaware text readback is executable and can expose changes and residual mismatches before generating pictures. It does not prove quality improvement, image success, audience agreement, reduced monetary cost or a generally effective skill. This iteration stops here; production skills are unchanged. Do not optimize until a reader endorses an unverifiable moral trait.
