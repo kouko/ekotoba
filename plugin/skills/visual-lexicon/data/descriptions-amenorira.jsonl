@@ -913,7 +913,7 @@
 {"id": "ek-000924", "language": "zh", "value": "讓人在水中漂浮的輪胎式游泳圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "让人在水中漂浮的轮胎式游泳圈"}
 {"id": "ek-000925", "language": "zh", "value": "上衣和裙子皆為黑色的水手服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "上衣和裙子皆为黑色的水手服"}
 {"id": "ek-000926", "language": "zh", "value": "從髮際線沿臉頰長到耳下的鬢角", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "从发际线沿脸颊长到耳下的鬓角"}
-{"id": "ek-000927", "language": "zh", "value": "受維多利亞童裝與洛可可影響的日式服飾風格", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "受维多利亚童装与洛可可影响的日式服饰风格"}
+{"id": "ek-000927", "language": "zh", "value": "受維多利亞童裝與洛可可影響的日式服飾風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "受维多利亚童装与洛可可影响的日式服饰风格"}
 {"id": "ek-000928", "language": "zh", "value": "把液體吸入口中的吸管", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "把液体吸入口中的吸管"}
 {"id": "ek-000929", "language": "zh", "value": "游泳比賽中穿著的競技泳裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "游泳比赛中穿着的竞技泳装"}
 {"id": "ek-000930", "language": "zh", "value": "雙手叉腰的姿勢", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "双手叉腰的姿势"}
@@ -5093,7 +5093,7 @@
 {"id": "ek-005156", "language": "zh", "value": "用手拉開自己或他人的嘴巴", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用手拉开自己或他人的嘴巴"}
 {"id": "ek-005157", "language": "zh", "value": "嘴裡叼著一根百奇餅乾棒", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "嘴里叼着一根百奇饼干棒"}
 {"id": "ek-005158", "language": "zh", "value": "黃金製成或呈金色的王冠", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "黄金制成或呈金色的王冠"}
-{"id": "ek-005159", "language": "zh", "value": "融合運動休閒與街頭亞文化的城市流行服飾風格", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "融合运动休闲与街头亚文化的城市流行服饰风格"}
+{"id": "ek-005159", "language": "zh", "value": "融合運動休閒與街頭亞文化的城市流行服飾風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "融合运动休闲与街头亚文化的城市流行服饰风格"}
 {"id": "ek-005160", "language": "zh", "value": "《東方Project》中琪露諾的代稱⑨，意為笨蛋", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《东方Project》中琪露诺的代称⑨，意为笨蛋"}
 {"id": "ek-005161", "language": "zh", "value": "日本漫畫的封面頁，含真實與虛構封面", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "日本漫画的封面页，含真实与虚构封面"}
 {"id": "ek-005162", "language": "zh", "value": "拉下眼瞼並吐舌的鬼臉", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "拉下眼睑并吐舌的鬼脸"}
@@ -7614,7 +7614,7 @@
 {"id": "ek-011898", "language": "zh", "value": "手指夾著御札，常見於陰陽師或巫女", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "手指夹着御札，常见于阴阳师或巫女"}
 {"id": "ek-011899", "language": "zh", "value": "在連帽衫外面再穿夾克", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "在连帽衫外面再穿夹克"}
 {"id": "ek-011900", "language": "zh", "value": "繫在下巴下方固定帽子的帶子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在下巴下方固定帽子的带子"}
-{"id": "ek-011901", "language": "zh", "value": "基於90年代末至2000年代初潮流的時尚風格", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "基于90年代末至2000年代初潮流的时尚风格"}
+{"id": "ek-011901", "language": "zh", "value": "基於90年代末至2000年代初潮流的時尚風格", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "基于90年代末至2000年代初潮流的时尚风格"}
 {"id": "ek-011902", "language": "zh", "value": "心跳文學部中學生們穿的校服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "心跳文学部中学生们穿的校服"}
 {"id": "ek-011903", "language": "zh", "value": "高達系列中的機師服，外形接近宇航服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "高达系列中的机师服，外形接近宇航服"}
 {"id": "ek-011904", "language": "zh", "value": "從手榴彈上拔下的保險銷", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "从手榴弹上拔下的保险销"}

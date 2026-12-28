@@ -180,9 +180,10 @@ picture of it is in this plugin or in the Git repository.
 - Retrieved: 2026-12-28
 - Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
 
-Used for Japanese names and synonyms of clothing words, each with the page that prints it. The
-rights in the book stay with its authors and publisher. No passage or picture of it is in this
-plugin or in the Git repository. The book prints no ISBN; it is the one on the publisher's page.
+Used for Japanese names and synonyms of clothing words, and as a source of facts for their
+descriptions, which are in our own words, each with the page that prints it. The rights in the
+book stay with its authors and publisher. No passage or picture of it is in this plugin or in
+the Git repository. The book prints no ISBN; it is the one on the publisher's page.
 
 ## book-digital-kami
 

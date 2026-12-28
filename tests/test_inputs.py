@@ -1080,6 +1080,117 @@ def test_hair_texts_hold_no_passage_of_a_book_or_barred_site_and_cite_no_chinese
     assert barred and [row["id"] for row in barred if row["quote"]] == []
 
 
+def described_clothing_words():
+    """Return the ids of the ways of dressing that the change of the clothing words added or that its book shows."""
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    listed = {
+        row.get("key") or row["id"] for row in read_rows(CLOTHING_RESEARCH / "word-list.jsonl")
+        if row["subcategory"] == "design/fashion-style"
+    }
+    listed |= {row["key_or_id"] for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    return {ids.get(word, word) for word in listed}
+
+
+def unverified_clothing_fields():
+    """Return {id: the fields that its row in text-outcomes.jsonl gives a reason for}, without the verified words."""
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    rows = read_rows(CLOTHING_RESEARCH / "text-outcomes.jsonl")
+    fields = {
+        row.get("id") or ids[row["key"]]: set(re.findall(r"(visual_traits|historical_background)(?: \w\w)?: \S", row["reason"]))
+        for row in rows if row["outcome"] == "unverified"
+    }
+    assert set() not in fields.values()
+    return fields
+
+
+def test_every_clothing_word_is_verified_or_explained(built):
+    words, explained = described_clothing_words(), unverified_clothing_fields()
+    records, required = cli.load(built[1]).records, {row["id"] for row in stored("records/required")}
+    unverified = {}
+    for word in words:
+        record = records.get(word)  # a word held before the design words has none until it has a text
+        lacking = {
+            "visual_traits": not record or not all(text and text["verified_by"] for text in record["visual_traits"].values()),
+            "historical_background": bool(record) and not all(
+                text["verified_by"] for text in record["historical_background"].values() if text
+            ),
+        }
+        if any(lacking.values()):
+            unverified[word] = {field for field, is_lacking in lacking.items() if is_lacking}
+
+    assert unverified == {word: fields for word, fields in explained.items() if word in words}
+    # The build stops when a required word loses its check.
+    assert words & required == words - unverified.keys()
+
+
+def test_clothing_word_with_unsupported_text_stays_unverified(built, capsys):
+    labels = {"visual_traits": "視覺特徵：", "historical_background": "歷史背景："}
+    explained = {word: fields for word, fields in unverified_clothing_fields().items() if word in described_clothing_words()}
+
+    assert explained
+    for word, fields in explained.items():
+        assert main(["show", word], root=built[1]) == 0
+        shown = capsys.readouterr().out.splitlines()
+        marks = {field: ["；未查證" in line for line in shown if labels[field] in line] for field in fields}
+        assert marks == {field: [True] * 3 for field in fields}, word
+
+
+CLOTHING_COLOURS = {
+    "zh": "黑|白|灰|藍|紅|綠|黃|紫|粉|棕|褐|米色|卡其(?!褲)|大地色|中性|原色",
+    "ja": "黒|白|グレー|灰|紺|ネイビー|赤|青|緑|黄|紫|ピンク|茶|ベージュ|カーキ|パステル|アースカラー|中間色|原色",
+    "en": r"\b(?:black|white|gr[ae]y|navy|beige|khaki|brown|red|blue|green|yellow|purple|pink)\b|\bpastel|\bneutral|\bearth(?:y| tones)",
+}
+STYLES_WITHOUT_COLOURS = {"ek-009649", "ek-010051"}  # athleisure and grunge: texts checked before this change
+
+
+def without_items_or_colours(styles, dataset):
+    """Return {(id, what its traits do not name)} of these styles: two garments or bags, or a colour in each language."""
+    items = {
+        entry["names"]["en"]["value"].lower() for entry in dataset.entries.values()
+        if entry["names"]["en"] and (entry["category"]["value"] == "clothing" or entry["subcategory"]["value"] == "objects/bags")
+    }
+    lacking = set()
+    for style in styles:
+        texts = dataset.records[style]["visual_traits"] if style in dataset.records else {}
+        traits = {language: (texts.get(language) or {"value": ""})["value"] for language in CLOTHING_COLOURS}
+        if sum(item in traits["en"].lower() for item in items) < 2:
+            lacking.add((style, "items"))
+        lacking |= {(style, language) for language, colours in CLOTHING_COLOURS.items() if not re.search(colours, traits[language])}
+    return lacking
+
+
+def test_text_of_each_style_of_the_book_names_items_and_colours(built):
+    dataset, ids = cli.load(built[1]), {row["key"]: row["id"] for row in stored("selection")}
+    styles = {ids.get(row["key_or_id"], row["key_or_id"]) for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    unnamed = {(style, language) for style in STYLES_WITHOUT_COLOURS for language in CLOTHING_COLOURS}
+
+    assert without_items_or_colours(styles, dataset) == unnamed
+    style = ids["design:kireime_style"]
+    text = dataset.records[style]["visual_traits"]["en"]
+    text["value"] = re.sub(CLOTHING_COLOURS["en"], "", text["value"])
+    assert without_items_or_colours(styles, dataset) == unnamed | {(style, "en")}
+
+
+def test_clothing_text_that_rests_on_the_book_names_its_page_and_shows_no_passage(built, capsys):
+    isbn, title = "9784046063106", "イラストレーターのための 現代ファッション大図鑑"
+    words, cited = described_clothing_words(), {}
+    for row in stored("records/research"):
+        for page in row["references"]:
+            if row["id"] in words and page["url"].startswith(f"urn:isbn:{isbn}#page="):
+                cited.setdefault(row["id"], set()).add(page["url"].split("=")[1])
+
+    assert cited and cited.keys() & unverified_clothing_fields().keys()
+    for word, pages in cited.items():
+        assert main(["show", word], root=built[1]) == 0
+        lines = capsys.readouterr().out.splitlines()
+        shown = {
+            page for page in pages for line, after in zip(lines, lines[1:])
+            if line.startswith("依據") and title in line and f"\t第 {page} 頁\tISBN {isbn}\t日文" in line
+            and after == "（無原句：不收錄書籍原文）"
+        }
+        assert shown == pages, word
+
+
 def barred_pages(sites, *contents):
     """Return the addresses in `contents` on these `sites`; the data files of moedict.tw are barred, its pages are not."""
     urls = set(re.findall(r'https?://[^\s"]+', json.dumps(contents, ensure_ascii=False)))

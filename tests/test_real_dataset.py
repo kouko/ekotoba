@@ -126,12 +126,12 @@ CLOTHING_NAMES_WITH_TWO_SENSES = {  # main name of a clothing word -> the older 
     "scarf ring": "ek-014187", "iライン": "ek-011303", "v-cut": "ek-011702", "毛皮": "ek-006098",
 }
 BOOK_HEADINGS = {"COLUMN", "上品カジュアル系", "ギャル系", "個性派系"}  # of pages that belong to none of the 54 styles
-# Excepted: lollipops, チロリアン (Tyrolean), and the names of the dress style Lolita fashion (the user's decision of
+# Excepted: lollipops, チロリアン (Tyrolean), カロリーヌ (Caroline), and the names of the dress style Lolita fashion (the user's decision of
 # 2026-12-25). The names in
 # DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
 DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
-    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ|アン)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
+    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ|アン|ーヌ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "[蘿萝]莉(?!塔)", "[蘿萝洛][莉麗丽]塔(?:情[結结]|控)", "正太",
 )
 FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
@@ -252,7 +252,7 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     dress = (
         "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
         "デコロリ", "華ロリ", "中華ロリータ", "姫ロリ", "王子ロリ", "古典蘿莉", "甜蘿莉", "和風蘿莉", "哥德蘿莉", "古典萝莉", "甜萝莉",
-        "和风萝莉", "哥德萝莉", "经典萝莉塔", "黒を基調にする黒ロリと対になる", "チロリアン",
+        "和风萝莉", "哥德萝莉", "经典萝莉塔", "黒を基調にする黒ロリと対になる", "チロリアン", "カロリーヌ",
     )
 
     assert [text for text in refused if not is_forbidden(text)] == []
@@ -797,6 +797,23 @@ def test_every_style_of_the_book_has_an_entry(dataset):
 
     assert len(notes) == 54 and styles == notes.keys() | BOOK_HEADINGS
     assert [style for style, word in notes.items() if ids.get(word, word) not in dataset.entries] == []
+
+
+def incomplete_notes(notes, styles):
+    """Return {(style, what its note lacks)}, with "note" for each of `styles` that has none."""
+    lacking = {(style, "note") for style in styles - {note["style"] for note in notes}}
+    fields = ("key_or_id", "impression", "silhouette", "items", "colours", "pages")
+    return lacking | {(note["style"], field) for note in notes for field in fields if not note[field]}
+
+
+def test_each_style_of_the_book_has_a_complete_note():
+    notes = read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")
+    styles = {row["style"] for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["style"]} - BOOK_HEADINGS
+
+    assert incomplete_notes(notes, styles) == set()
+    assert incomplete_notes([{**notes[0], "colours": []}, *notes[2:]], styles) == {
+        (notes[0]["style"], "colours"), (notes[1]["style"], "note"),
+    }
 
 
 def test_no_outcome_contradicts_a_name_or_another_list(dataset):
