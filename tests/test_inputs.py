@@ -1132,22 +1132,13 @@ def test_every_clothing_word_is_verified_or_explained(built):
 def test_clothing_word_with_unsupported_text_stays_unverified(built, capsys):
     labels = {"visual_traits": "視覺特徵：", "historical_background": "歷史背景："}
     explained = {word: fields for word, fields in unverified_clothing_fields().items() if word in described_clothing_words()}
-    ids, without_text = {row["key"]: row["id"] for row in stored("selection")}, set()
-    said_to_have_none = {
-        row.get("id") or ids[row["key"]] for row in read_rows(CLOTHING_RESEARCH / "text-outcomes.jsonl")
-        if row["reason"].startswith("visual_traits: no text")
-    }
 
     assert explained
     for word, fields in explained.items():
         assert main(["show", word], root=built[1]) == 0
         shown = capsys.readouterr().out.splitlines()
-        if all(line.endswith("（無資料）") for line in shown if any(label in line for label in labels.values())):
-            without_text.add(word)
-            continue
         marks = {field: ["；未查證" in line for line in shown if labels[field] in line] for field in fields}
         assert marks == {field: [language in texts for language in ("zh", "ja", "en")] for field, texts in fields.items()}, word
-    assert without_text == said_to_have_none
 
 
 CLOTHING_COLOURS = {

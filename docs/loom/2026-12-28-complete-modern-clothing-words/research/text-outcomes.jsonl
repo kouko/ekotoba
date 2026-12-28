@@ -157,6 +157,7 @@
 {"key": "clothing:crew_neck_cardigan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:crew_neck_pullover", "outcome": "verified", "reason": ""}
 {"key": "clothing:crew_neck_sweater", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:cricket_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:crochet_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:crocodile_embossed_leather", "outcome": "verified", "reason": ""}
 {"key": "clothing:cropped_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -228,7 +229,6 @@
 {"key": "clothing:flat_top_ring", "outcome": "verified", "reason": ""}
 {"key": "clothing:fleece_jacket", "outcome": "unverified", "reason": "visual_traits en: sources in one language only; visual_traits zh: sources in one language only"}
 {"key": "clothing:floor_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"key": "clothing:floral_pattern", "outcome": "verified", "reason": ""}
 {"key": "clothing:french_sleeve_top", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:friendship_bracelet", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:frisco_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
@@ -610,7 +610,6 @@
 {"key": "clothing:teikiire", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 第二言語の頁面は見つからなかった。weblio は Wikipedia の転載のため別資料に数えない。"}
 {"key": "clothing:tenjiku", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Japanese pages only. 天竺 is also the name of a thick plain-weave cotton, and the Felissimo page mixes the woven and knitted senses."}
 {"key": "clothing:tennis_shoes", "outcome": "verified", "reason": ""}
-{"key": "clothing:tennis_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: The texts rest on one English site (Gentleman's Gazette), one source and one language; no page separates the look from the cricket sweater, and its writer says in a comment that he uses the two names pretty much interchangeably. 網球毛衣 is at present the Chinese name of the held cricket sweater entry and leaves it; its only page is a shop blog."}
 {"key": "clothing:thai_fisherman_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:thick_rimmed_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:thong_sandals", "outcome": "verified", "reason": ""}
@@ -822,7 +821,7 @@
 {"id": "ek-000476", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-000478", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-000481", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
-{"id": "ek-000486", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-000486", "outcome": "verified", "reason": ""}
 {"id": "ek-000495", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"id": "ek-000509", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-000517", "outcome": "verified", "reason": ""}
@@ -834,7 +833,7 @@
 {"id": "ek-000574", "outcome": "verified", "reason": ""}
 {"id": "ek-000588", "outcome": "verified", "reason": ""}
 {"id": "ek-000612", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-000633", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-000633", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: visual_traits 與 historical_background 只有英文來源（Wikipedia、Wiktionary）；沒找到可讀的非英文頁面描述形狀，日文維基與英文維基算同一來源。"}
 {"id": "ek-000639", "outcome": "verified", "reason": ""}
 {"id": "ek-000642", "outcome": "verified", "reason": ""}
 {"id": "ek-000644", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
@@ -869,14 +868,14 @@
 {"id": "ek-000962", "outcome": "verified", "reason": ""}
 {"id": "ek-000965", "outcome": "verified", "reason": ""}
 {"id": "ek-000984", "outcome": "verified", "reason": ""}
-{"id": "ek-001012", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-001012", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001035", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001039", "outcome": "verified", "reason": ""}
 {"id": "ek-001048", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001085", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"id": "ek-001126", "outcome": "verified", "reason": ""}
 {"id": "ek-001139", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
-{"id": "ek-001141", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-001141", "outcome": "verified", "reason": ""}
 {"id": "ek-001158", "outcome": "verified", "reason": ""}
 {"id": "ek-001161", "outcome": "verified", "reason": ""}
 {"id": "ek-001162", "outcome": "verified", "reason": ""}
@@ -892,7 +891,7 @@
 {"id": "ek-001298", "outcome": "verified", "reason": ""}
 {"id": "ek-001316", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-001355", "outcome": "verified", "reason": ""}
-{"id": "ek-001359", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-001359", "outcome": "verified", "reason": ""}
 {"id": "ek-001367", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001368", "outcome": "verified", "reason": ""}
 {"id": "ek-001403", "outcome": "verified", "reason": ""}
@@ -991,7 +990,7 @@
 {"id": "ek-003883", "outcome": "verified", "reason": ""}
 {"id": "ek-003898", "outcome": "verified", "reason": ""}
 {"id": "ek-003948", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
-{"id": "ek-003965", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-003965", "outcome": "verified", "reason": ""}
 {"id": "ek-003972", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-003989", "outcome": "verified", "reason": ""}
 {"id": "ek-004040", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -1055,8 +1054,8 @@
 {"id": "ek-005889", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-005940", "outcome": "verified", "reason": ""}
 {"id": "ek-006018", "outcome": "verified", "reason": ""}
-{"id": "ek-006019", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
-{"id": "ek-006061", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-006019", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"id": "ek-006061", "outcome": "verified", "reason": ""}
 {"id": "ek-006077", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-006200", "outcome": "verified", "reason": ""}
 {"id": "ek-006213", "outcome": "verified", "reason": ""}
@@ -1065,7 +1064,7 @@
 {"id": "ek-006407", "outcome": "verified", "reason": ""}
 {"id": "ek-006681", "outcome": "verified", "reason": ""}
 {"id": "ek-006744", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
-{"id": "ek-006781", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-006781", "outcome": "verified", "reason": ""}
 {"id": "ek-006802", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-006824", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-006884", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -1142,12 +1141,12 @@
 {"id": "ek-012952", "outcome": "verified", "reason": ""}
 {"id": "ek-013177", "outcome": "verified", "reason": ""}
 {"id": "ek-013220", "outcome": "verified", "reason": ""}
-{"id": "ek-013277", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-013277", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"id": "ek-013364", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"id": "ek-013484", "outcome": "verified", "reason": ""}
-{"id": "ek-013516", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
-{"id": "ek-013583", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
-{"id": "ek-013584", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-013516", "outcome": "verified", "reason": ""}
+{"id": "ek-013583", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"id": "ek-013584", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"id": "ek-013604", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-013721", "outcome": "verified", "reason": ""}
 {"id": "ek-013889", "outcome": "verified", "reason": ""}
@@ -1159,7 +1158,7 @@
 {"id": "ek-014082", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014162", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014163", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
-{"id": "ek-014164", "outcome": "unverified", "reason": "visual_traits: held text of an earlier change, not checked in this one; historical_background: held text of an earlier change, not checked in this one"}
+{"id": "ek-014164", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014173", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014174", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014194", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}

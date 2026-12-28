@@ -1761,6 +1761,7 @@
 {"key": "clothing:crew_neck_cardigan"}
 {"key": "clothing:crew_neck_pullover"}
 {"key": "clothing:crew_neck_sweater"}
+{"key": "clothing:cricket_sweater"}
 {"key": "clothing:crochet_bag"}
 {"key": "clothing:crocodile_embossed_leather"}
 {"key": "clothing:cropped_length"}
@@ -1832,7 +1833,6 @@
 {"key": "clothing:flat_top_ring"}
 {"key": "clothing:fleece_jacket"}
 {"key": "clothing:floor_length"}
-{"key": "clothing:floral_pattern"}
 {"key": "clothing:french_sleeve_top"}
 {"key": "clothing:friendship_bracelet"}
 {"key": "clothing:frisco_pants"}
@@ -2214,7 +2214,6 @@
 {"key": "clothing:teikiire"}
 {"key": "clothing:tenjiku"}
 {"key": "clothing:tennis_shoes"}
-{"key": "clothing:tennis_sweater"}
 {"key": "clothing:thai_fisherman_pants"}
 {"key": "clothing:thick_rimmed_glasses"}
 {"key": "clothing:thong_sandals"}

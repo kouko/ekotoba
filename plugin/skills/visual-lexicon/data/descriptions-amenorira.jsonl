@@ -479,7 +479,7 @@
 {"id": "ek-000483", "language": "zh", "value": "燃料燃燒發出光和熱的火焰", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "燃料燃烧发出光和热的火焰"}
 {"id": "ek-000484", "language": "zh", "value": "漫畫中用於表現運動的線條", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "漫画中用于表现运动的线条"}
 {"id": "ek-000485", "language": "zh", "value": "畫面中表現相互浪漫情意或情侶行為的兩人", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "画面中表现相互浪漫情意或情侣行为的两人"}
-{"id": "ek-000486", "language": "zh", "value": "兩條垂直相交線構成的十字形符號或物件", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "两条垂直相交线构成的十字形符号或物件"}
+{"id": "ek-000486", "language": "zh", "value": "兩條垂直相交線構成的十字形符號或物件", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "两条垂直相交线构成的十字形符号或物件"}
 {"id": "ek-000487", "language": "zh", "value": "尖耳長壽、外貌年輕的奇幻種族", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "尖耳长寿、外貌年轻的奇幻种族"}
 {"id": "ek-000488", "language": "zh", "value": "男性之間的戀愛或性愛描寫", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "男性之间的恋爱或性爱描写"}
 {"id": "ek-000489", "language": "zh", "value": "頭髮呈尖刺狀豎起的髮型", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "头发呈尖刺状竖起的发型"}
@@ -1124,7 +1124,7 @@
 {"id": "ek-001138", "language": "zh", "value": "神社授予、用於驅邪保平安的御札符紙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "神社授予、用于驱邪保平安的御札符纸"}
 {"id": "ek-001139", "language": "zh", "value": "完全用稻草編成的帽子", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "完全用稻草编成的帽子"}
 {"id": "ek-001140", "language": "zh", "value": "樹木或灌木的枝條", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "树木或灌木的枝条"}
-{"id": "ek-001141", "language": "zh", "value": "有色鏡片的眼鏡；普通黑色鏡片太陽鏡不使用此標籤", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "有色镜片的眼镜；普通黑色镜片太阳镜不使用此标签"}
+{"id": "ek-001141", "language": "zh", "value": "有色鏡片的眼鏡；普通黑色鏡片太陽鏡不使用此標籤", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "有色镜片的眼镜；普通黑色镜片太阳镜不使用此标签"}
 {"id": "ek-001142", "language": "zh", "value": "中世紀穿在衣物或鎧甲外、兩側開口的無袖外衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "中世纪穿在衣物或铠甲外、两侧开口的无袖外衣"}
 {"id": "ek-001143", "language": "zh", "value": "衣服正中央的荷葉邊", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "衣服正中央的荷叶边"}
 {"id": "ek-001144", "language": "zh", "value": "以棕色為主的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以棕色为主的连衣裙"}
@@ -1341,7 +1341,7 @@
 {"id": "ek-001356", "language": "zh", "value": "正反兩面顏色或花紋不同的布料", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "正反两面颜色或花纹不同的布料"}
 {"id": "ek-001357", "language": "zh", "value": "使用魔法的人，通常為女性", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "使用魔法的人，通常为女性"}
 {"id": "ek-001358", "language": "zh", "value": "用於固定或裝飾頭髮的細長棒狀髮飾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "用于固定或装饰头发的细长棒状发饰"}
-{"id": "ek-001359", "language": "zh", "value": "外觀呈錨形的符號圖案", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "外观呈锚形的符号图案"}
+{"id": "ek-001359", "language": "zh", "value": "外觀呈錨形的符號圖案", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "外观呈锚形的符号图案"}
 {"id": "ek-001360", "language": "zh", "value": "主要用於軍事作戰目的的載具", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "主要用于军事作战目的的载具"}
 {"id": "ek-001361", "language": "zh", "value": "經典的紅白兩色精靈球", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "经典的红白两色精灵球"}
 {"id": "ek-001362", "language": "zh", "value": "武士等穿著的日本傳統鎧甲", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "武士等穿着的日本传统铠甲"}
@@ -3921,7 +3921,7 @@
 {"id": "ek-003962", "language": "zh", "value": "貼身直筒剪裁的連衣裙", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "贴身直筒剪裁的连衣裙"}
 {"id": "ek-003963", "language": "zh", "value": "套在手上使用的利爪狀武器", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "套在手上使用的利爪状武器"}
 {"id": "ek-003964", "language": "zh", "value": "至少兩人共用一條圍巾", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "至少两人共用一条围巾"}
-{"id": "ek-003965", "language": "zh", "value": "鏡片帶藍色色調的眼鏡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "镜片带蓝色色调的眼镜"}
+{"id": "ek-003965", "language": "zh", "value": "鏡片帶藍色色調的眼鏡", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "镜片带蓝色色调的眼镜"}
 {"id": "ek-003966", "language": "zh", "value": "粉色鏡片的眼鏡", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "粉色镜片的眼镜"}
 {"id": "ek-003968", "language": "zh", "value": "恰好由兩種顏色構成的絲帶", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "恰好由两种颜色构成的丝带"}
 {"id": "ek-003969", "language": "zh", "value": "《塞爾達傳說》中的英傑之服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《塞尔达传说》中的英杰之服"}
@@ -5982,7 +5982,7 @@
 {"id": "ek-006057", "language": "zh", "value": "標記低音音域的譜號", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "标记低音音域的谱号"}
 {"id": "ek-006058", "language": "zh", "value": "糖與明膠打成的鬆軟糖果，可烤或加進熱可可", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "糖与明胶打成的松软糖果，可烤或加进热可可"}
 {"id": "ek-006059", "language": "zh", "value": "《龍與虎》中大橋高中的校服", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《龙与虎》中大桥高中的校服"}
-{"id": "ek-006061", "language": "zh", "value": "鑲有金屬鉚釘的頸部項圈", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "镶有金属铆钉的颈部项圈"}
+{"id": "ek-006061", "language": "zh", "value": "鑲有金屬鉚釘的頸部項圈", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "镶有金属铆钉的颈部项圈"}
 {"id": "ek-006062", "language": "zh", "value": "Fate中Saber所持的黃金劍", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "Fate中Saber所持的黄金剑"}
 {"id": "ek-006063", "language": "zh", "value": "圖中可見被切斷脫離身體的肢體", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "图中可见被切断脱离身体的肢体"}
 {"id": "ek-006064", "language": "zh", "value": "腳掌相對、膝蓋外張的坐姿", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "脚掌相对、膝盖外张的坐姿"}
@@ -6575,7 +6575,7 @@
 {"id": "ek-006778", "language": "zh", "value": "精液留在口中或射入口內", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "精液留在口中或射入口内"}
 {"id": "ek-006779", "language": "zh", "value": "恰好三人的群交行為", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "恰好三人的群交行为"}
 {"id": "ek-006780", "language": "zh", "value": "內褲透過自己穿的連褲襪可見", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "内裤透过自己穿的连裤袜可见"}
-{"id": "ek-006781", "language": "zh", "value": "繫在腰間、以吊帶夾住大腿襪的內衣", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "系在腰间、以吊带夹住大腿袜的内衣"}
+{"id": "ek-006781", "language": "zh", "value": "繫在腰間、以吊帶夾住大腿襪的內衣", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "系在腰间、以吊带夹住大腿袜的内衣"}
 {"id": "ek-006782", "language": "zh", "value": "一方仰臥、雙方面對面的性交體位", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "一方仰卧、双方面对面的性交体位"}
 {"id": "ek-006783", "language": "zh", "value": "帶壞笑、顯得調皮挑逗的表情", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "带坏笑、显得调皮挑逗的表情"}
 {"id": "ek-006784", "language": "zh", "value": "以角色臀部為畫面主要焦點的圖", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "以角色臀部为画面主要焦点的图"}
@@ -9229,7 +9229,7 @@
 {"id": "ek-013513", "language": "zh", "value": "自己捂住耳朵，多為不想聽見", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "自己捂住耳朵，多为不想听见"}
 {"id": "ek-013514", "language": "zh", "value": "《偶像大師》中綴滿荷葉邊與毛皮的Cute & Girly服裝", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "《偶像大师》中缀满荷叶边与毛皮的Cute & Girly服装"}
 {"id": "ek-013515", "language": "zh", "value": "各類帶扣中呈金色的那種", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "各类带扣中呈金色的那种"}
-{"id": "ek-013516", "language": "zh", "value": "羊毛或合成纖維製成的保暖針織帽", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "羊毛或合成纤维制成的保暖针织帽"}
+{"id": "ek-013516", "language": "zh", "value": "羊毛或合成纖維製成的保暖針織帽", "source": "amenorira", "origin": "source", "confirmed_by": "ai", "original": "羊毛或合成纤维制成的保暖针织帽"}
 {"id": "ek-013517", "language": "zh", "value": "睪丸從衣物中滑出或勉強可見", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "睾丸从衣物中滑出或勉强可见"}
 {"id": "ek-013518", "language": "zh", "value": "長著恐龍尾巴的角色", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "长着恐龙尾巴的角色"}
 {"id": "ek-013519", "language": "zh", "value": "疊放整齊的衣物", "source": "amenorira", "origin": "source", "confirmed_by": null, "original": "叠放整齐的衣物"}

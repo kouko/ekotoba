@@ -927,7 +927,10 @@ def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses
 
 
 def shared_names(dataset):
-    """Return {(name, language): ids} of the names that the clothing change added and that stand on two entries or more."""
+    """Return {(name, language): ids} of the names that the clothing change added and that stand on two entries or more.
+
+    A name in Chinese characters alone is one name in Chinese and in Japanese.
+    """
     held = {}
     for key in dataset.domain_entries["visual-basics"]:
         for language in LANGUAGES:
@@ -938,7 +941,12 @@ def shared_names(dataset):
         for row, _ in camera_words(dataset, CLOTHING_RESEARCH) for language in LANGUAGES
         for name in [row["names"].get(language), *row["synonyms"].get(language, [])] if name
     }
-    return {place: sorted(held[place]) for place in added if len(held.get(place, ())) > 1}
+    owners = {
+        (text, language): held.get((text, language), set())
+        | (held.get((text, {"zh": "ja", "ja": "zh"}.get(language)), set()) if re.fullmatch(r"[\u3005\u4e00-\u9fff]+", text) else set())
+        for text, language in added
+    }
+    return {place: sorted(ids) for place, ids in owners.items() if len(ids) > 1}
 
 
 def names_in(entry, language):
@@ -966,6 +974,34 @@ def test_row_of_the_book_and_the_lists_points_to_an_entry_with_its_word(dataset)
                     unexplained.append((row["row"], entry["id"]))
 
     assert unexplained == []
+
+
+def test_row_of_the_book_and_the_lists_says_whether_this_change_added_its_word(dataset):
+    ids, wrong, unknown = selected_ids(), [], []
+    for table in ("book-review.jsonl", "list-review.jsonl"):
+        for row in read_rows(CLOTHING_RESEARCH / table):
+            if row["key_or_id"]:
+                entry_id = ids.get(row["key_or_id"], row["key_or_id"])
+                if row["outcome"] != ("added" if entry_id > LAST_BEFORE_CLOTHING else "held"):
+                    wrong.append((row["row"], entry_id))
+            unknown += [part for part in row.get("consists_of") or [] if re.match(r"\w+:|ek-", part)
+                        and ids.get(part, part) not in dataset.entries]
+
+    assert (wrong, unknown) == ([], [])
+
+
+def test_style_of_the_book_stands_on_the_entry_with_its_name(dataset):
+    """The style and the Japanese name of the entry are one word, apart from a general word for a style at the end."""
+    def bare(name):
+        return re.sub("(?:系|風|ファッション|スタイル|ルック)+$", "", name)
+
+    ids, wrong = selected_ids(), []
+    for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl"):
+        names = names_in(dataset.entries[ids.get(row["key_or_id"], row["key_or_id"])], "ja")
+        if bare(normalise(row["style"])) not in {bare(name) for name in names}:
+            wrong.append((row["style"], row["key_or_id"]))
+
+    assert wrong == []
 
 
 def test_every_style_of_the_book_is_listed_among_the_fashion_styles(dataset, lookup):

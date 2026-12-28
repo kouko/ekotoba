@@ -3869,7 +3869,6 @@
 {"id": "ek-014389", "key": "clothing:flat_top_ring", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014390", "key": "clothing:fleece_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014391", "key": "clothing:floor_length", "status": "selected", "reason": null, "core": false}
-{"id": "ek-014780", "key": "clothing:floral_pattern", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014134", "key": "clothing:flounce_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014155", "key": "clothing:fob_seal", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014035", "key": "clothing:fontange", "status": "selected", "reason": null, "core": false}
@@ -4375,7 +4374,7 @@
 {"id": "ek-014928", "key": "clothing:teikiire", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014929", "key": "clothing:tenjiku", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014930", "key": "clothing:tennis_shoes", "status": "selected", "reason": null, "core": false}
-{"id": "ek-014931", "key": "clothing:tennis_sweater", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014931", "key": "clothing:cricket_sweater", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014623", "key": "clothing:thai_fisherman_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014624", "key": "clothing:thick_rimmed_glasses", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014932", "key": "clothing:thong_sandals", "status": "selected", "reason": null, "core": false}

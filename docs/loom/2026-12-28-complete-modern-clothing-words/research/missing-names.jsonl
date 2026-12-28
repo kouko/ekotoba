@@ -93,6 +93,8 @@
 {"key": "clothing:creepers", "language": "zh", "outcome": "empty", "name": null, "reason": "No page found that uses a Chinese name for exactly this item."}
 {"key": "clothing:crew_neck_pullover", "language": "en", "outcome": "empty", "name": null, "reason": "No page read in this batch uses an English name for it."}
 {"key": "clothing:crew_neck_pullover", "language": "zh", "outcome": "empty", "name": null, "reason": "The check refused 圓領套頭上衣: All three Ruten listings are mainland drop-shipping (面料名稱, 洋氣, 寬松; one ships from Hong Kong); 圓領套頭上衣 appears only in those titles."}
+{"key": "clothing:cricket_sweater", "language": "ja", "outcome": "empty", "name": null, "reason": "No page read gives this sweater a name of its own; チルデンセーター is the name of the tennis sweater."}
+{"key": "clothing:cricket_sweater", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read gives this sweater a name of its own; 網球毛衣 is the name of the tennis sweater."}
 {"key": "clothing:cropped_pants", "language": "zh", "outcome": "empty", "name": null, "reason": "Only 九分褲 (ankle) and 七分褲 (calf) found, each narrower. Web search budget ran out, so not every word was searched."}
 {"key": "clothing:cross_strap_sandals", "language": "zh", "outcome": "empty", "name": null, "reason": "No page found that uses a Chinese name for exactly this item."}
 {"key": "clothing:cummerbund", "language": "zh", "outcome": "empty", "name": null, "reason": "查到的中文時尚頁面或辭典沒有用名稱稱呼此物；中文維基的「寬腰帶」並非原產語言，不採用。"}
@@ -440,7 +442,6 @@
 {"key": "clothing:teikiire", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese word for the Japanese gate-shown pass holder found"}
 {"key": "clothing:tenjiku", "language": "en", "outcome": "empty", "name": null, "reason": "English jersey is the neighbouring word of another origin."}
 {"key": "clothing:tenjiku", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a name of its own for this word in this language."}
-{"key": "clothing:tennis_sweater", "language": "ja", "outcome": "empty", "name": null, "reason": "テニスセーター is given only by Japanese Wikipedia; チルデンセーター belongs to the cricket sweater entry"}
 {"key": "clothing:thai_fisherman_pants", "language": "zh", "outcome": "empty", "name": null, "reason": "No page using a Chinese name for this item could be saved: zh Wikipedia has no article and the one Taiwan article found is refused by robots.txt."}
 {"key": "clothing:three_quarter_length", "language": "zh", "outcome": "empty", "name": null, "reason": "Only 七分袖 and 七分褲, each narrower. Web search budget ran out, so not every word was searched."}
 {"key": "clothing:thrift_store_chic", "language": "ja", "outcome": "empty", "name": null, "reason": "No fetched page uses a word of this language for exactly this item."}
@@ -551,7 +552,7 @@
 {"id": "ek-000828", "language": "ja", "outcome": "filled", "name": {"value": "ポーチ", "source": "web-page", "url": "https://www.weblio.jp/content/%E3%83%9D%E3%83%BC%E3%83%81"}, "reason": ""}
 {"id": "ek-001039", "language": "ja", "outcome": "filled", "name": {"value": "スタッドピアス", "source": "web-page", "url": "https://ajm-orderjewelry.com/glossary/"}, "reason": ""}
 {"id": "ek-001048", "language": "ja", "outcome": "filled", "name": {"value": "ハンドバッグ", "source": "web-page", "url": "https://www.weblio.jp/content/%E3%83%8F%E3%83%B3%E3%83%89%E3%83%90%E3%83%83%E3%82%B0"}, "reason": ""}
-{"id": "ek-001141", "language": "ja", "outcome": "empty", "name": null, "reason": "No page was read for this held word; the row of the book (色つきサングラス, p. 35) came to it after the research."}
+{"id": "ek-001141", "language": "ja", "outcome": "filled", "name": {"value": "色めがね", "source": "web-page", "url": "https://www.weblio.jp/content/色めがね"}, "reason": ""}
 {"id": "ek-001594", "language": "ja", "outcome": "empty", "name": null, "reason": "找到的日文頁面只定義ティアードスカート（較窄的款式），沒有頁面為 layered skirt 命名。"}
 {"id": "ek-001686", "language": "ja", "outcome": "filled", "name": {"value": "厚底シューズ", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=237"}, "reason": ""}
 {"id": "ek-001686", "language": "zh", "outcome": "filled", "name": {"value": "厚底鞋", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/厚底鞋"}, "reason": ""}
@@ -574,7 +575,7 @@
 {"id": "ek-005178", "language": "ja", "outcome": "filled", "name": {"value": "ブーツイン", "source": "web-page", "url": "https://www.wwdjapan.com/articles/1480415"}, "reason": ""}
 {"id": "ek-005678", "language": "ja", "outcome": "filled", "name": {"value": "パッチワーク", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=221"}, "reason": ""}
 {"id": "ek-005843", "language": "ja", "outcome": "filled", "name": {"value": "サテン", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=108"}, "reason": ""}
-{"id": "ek-006019", "language": "ja", "outcome": "empty", "name": null, "reason": "No page was read for this held word; the row of the book (ゴールドリング, p. 36) came to it after the research."}
+{"id": "ek-006019", "language": "ja", "outcome": "filled", "name": {"value": "ゴールドリング", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=36"}, "reason": ""}
 {"id": "ek-006232", "language": "ja", "outcome": "filled", "name": {"value": "ドレスシューズ", "source": "web-page", "url": "https://ginzamag.com/fashion/mensitem_2"}, "reason": ""}
 {"id": "ek-006884", "language": "ja", "outcome": "filled", "name": {"value": "アンダーシャツ", "source": "web-page", "url": "https://oceans.tokyo.jp/choice/fashion/mens/whtieshirts-inner-mens"}, "reason": ""}
 {"id": "ek-009024", "language": "ja", "outcome": "filled", "name": {"value": "ウールフェルト", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=141"}, "reason": ""}
@@ -618,8 +619,8 @@
 {"id": "ek-011901", "language": "ja", "outcome": "filled", "name": {"value": "Y2Kファッション", "source": "web-page", "url": "https://oggi.jp/7238056"}, "reason": ""}
 {"id": "ek-012171", "language": "ja", "outcome": "filled", "name": {"value": "キルティングジャケット", "source": "web-page", "url": "https://precious.jp/articles/-/15945"}, "reason": ""}
 {"id": "ek-012745", "language": "ja", "outcome": "filled", "name": {"value": "花柄スカート", "source": "web-page", "url": "https://precious.jp/articles/-/26380"}, "reason": ""}
-{"id": "ek-013277", "language": "ja", "outcome": "empty", "name": null, "reason": "No page was read for this held word; the row of the book (シルバー ネックレス, p. 45) came to it after the research."}
+{"id": "ek-013277", "language": "ja", "outcome": "filled", "name": {"value": "シルバーネックレス", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=146"}, "reason": ""}
 {"id": "ek-013364", "language": "ja", "outcome": "filled", "name": {"value": "ベルボトム", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ベルボトム"}, "reason": ""}
-{"id": "ek-013583", "language": "ja", "outcome": "empty", "name": null, "reason": "No page was read for this held word; the row of the book (シルバーブレスレット, p. 129) came to it after the research."}
-{"id": "ek-013584", "language": "ja", "outcome": "empty", "name": null, "reason": "No page was read for this held word; the row of the book (シルバーピアス, p. 69) came to it after the research."}
+{"id": "ek-013583", "language": "ja", "outcome": "filled", "name": {"value": "シルバーブレスレット", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=129"}, "reason": ""}
+{"id": "ek-013584", "language": "ja", "outcome": "filled", "name": {"value": "シルバーイヤリング", "source": "web-page", "url": "https://precious.jp/articles/-/3537"}, "reason": ""}
 {"id": "ek-013889", "language": "ja", "outcome": "filled", "name": {"value": "ネックウォーマー", "source": "web-page", "url": "https://hinata.me/article/825689309293075094"}, "reason": ""}

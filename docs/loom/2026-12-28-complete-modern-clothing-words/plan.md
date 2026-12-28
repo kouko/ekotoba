@@ -65,4 +65,3 @@ rebuilds the plugin data and corrects the counts in README.md.
 18. skipped-by-instruction: adversarial 2026-12-28
 19. user-decided 2026-12-28: words are not merged lightly; one with its own background or tone is an entry (guide.md, "One word or two"). agent-decided: "duplicate" in Acceptance 7 means one word twice in one sense.
 20. agent-decided: a name of this change stands on two entries only with a reason in `research/shared-names.jsonl`; that test replaces the clothing case of held-word-not-added-twice, which read main names only.
-21. Fourteen held words got their book row only when the rows were mapped again. They have no checked text yet; `research/text-outcomes.jsonl` names them.
