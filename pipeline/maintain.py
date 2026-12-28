@@ -378,6 +378,10 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
         if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
             raise Refused(f"第 {idx} 行缺少 visual_traits（至少需一種語言）")
+        for field, values in (("names", names), ("visual_traits", traits)):
+            unknown = sorted(set(values) - set(LANGUAGES))
+            if unknown:
+                raise Refused(f"第 {idx} 行 {field} 語言代碼不合法：{'、'.join(unknown)}")
         if "historical_background" in row:
             if (
                 not isinstance(background, dict)
@@ -394,6 +398,10 @@ def _add_words(arguments, places):
                 or (url.startswith("urn:isbn:") and re.fullmatch(r"urn:isbn:[0-9Xx-]+(?:#page=\d+)?", url))
             ):
                 raise Refused(f"第 {idx} 行 reference url 格式不合法：{url}")
+        urls = [ref["url"] for ref in refs]
+        duplicated = sorted({url for url in urls if urls.count(url) > 1})
+        if duplicated:
+            raise Refused(f"第 {idx} 行 references 有重複的 url：{'、'.join(duplicated)}")
         rows.append(row)
 
     selection_path = inputs / "selection.jsonl"

@@ -49,7 +49,7 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
 1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic, and their `historical_background` where a citable source states it.
 2. Drop abstract concepts, ungrounded guesses, and hyper-specific commercial SKUs.
 3. For each candidate, reverse-lookup in `plugin/skills/visual-lexicon/bin/ekotoba find` with at least **two phrasings or languages**:
-   - Exists with complete `visual_traits` -> skip (unless it lacks `historical_background` and a citable source exists).
+   - Exists with complete `visual_traits` -> skip (unless `plugin/skills/visual-lexicon/bin/ekotoba show <id | anime tag | tag alias> --json` reports it lacks `historical_background` — `record` is null, or `record.historical_background` is null in all three languages — and a citable source exists).
    - Exists but lacks `visual_traits` -> keep (marks as enrich-only).
    - Not found -> keep as a new word candidate.
 4. Write `/tmp/enrich-batch-<N>.jsonl`.
