@@ -20,6 +20,8 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 | **Keren-mi & Deliberate Lie（ケレン味・嘘）** | Originating from Kabuki stagecraft; deliberately exaggerating silhouette, proportion, colour, or staging beyond strict realism for dramatic punch. | Prevents designs from feeling flat or overly cautious. |
 | **Reality vs Realism（リアリティ vs リアリズム）** | *Realism*（リアリズム）copies physical/historical facts faithfully. *Reality*（リアリティ）is psychological believability—making the audience trust that a thing truly belongs in that world via wear, material, light, and context. | Keeps deliberate breaks believable; realism is a tool, not always the goal. |
 | **Subtraction（引き算）** | Removing non-core cues so the main silhouette, colour palette, and focal point stay readable. | Prevents over-stacked "chimera" designs（キメラ・量産型）. |
+| **Mandala Association（マンダラート）** | Placing a concrete question at the centre of a 9-cell grid, marking the 3–5 first-thought cliché answers to leave behind, and filling the surrounding cells from distinct directions. | Forces ideation beyond the first few obvious options, for both visual and non-visual traits. |
+| **Verbalized Sampling（機率標示法）** | Estimating how commonly people or models would give each candidate (roughly `≥20%` → `常見`, `≤5%` → `少見`) before choosing. | Surfaces genuinely rare yet natural options instead of repeating the same top-ranked picks. |
 
 ### Two Entry Streams（兩種起手流派）
 
@@ -44,8 +46,9 @@ The same 4 steps apply to both **visual elements**（物件、服裝、髮型、
    - **Grounding axis（底座軸）**: era, region, climate, social class, function, material.
    - **Break axis（破格軸）**: desired emotional cue（記号化）and one contrasting direction（掛け合わせ／ギャップ）.
 3. **Dual-track recall（雙軌召回）**:
-   - For **visual elements**: call `visual-lexicon` with `--subcategory <id>` using `--sort record` (grounded designs) and `--sort balanced` (high-recognition Danbooru 標籤 + designs). Read `visual_traits` / descriptions for promising candidates. Add user input or web search supplements only when needed and label their source.
-   - For **non-visual traits**（個性、行動原理、習慣）: brainstorm directly along the two axes without forcing irrelevant lexicon lookups; where helpful, note a visible cue (posture, action, prop) that expresses the trait.
+   - For **visual elements**: call `visual-lexicon` with `--subcategory <id>` using `--sort record` (grounded designs) and `--sort balanced` (high-recognition Danbooru 標籤 + designs). Read `visual_traits` / descriptions for promising candidates. For **option ③** (or when the user asks for fresh/different ideas), also run **`ekotoba find '<詞>' --subcategory <id> --sample 10`** or **`ekotoba pool --subcategory <id> --sample 10`** to draw genuinely random mid/back-catalogue entries (kept in shuffled order to counter position bias). Add user input or web search supplements only when needed and label their source.
+   - For **option ③ divergence (both visual and non-visual)**: run a quick **Mandala grid（マンダラート）** around the brief—exclude 3–5 obvious first-thought answers, fill distinct directions (era shift, borrowed region, material contrast, misplaced/repaired item, opposite expectation), and apply **Verbalized Sampling（機率標示法）** to label candidates `常見` / `少見`. Pick from the **`少見`** end that still fits the brief naturally, and collide it with the random `--sample` pool when visual. Keep the 9-cell map and rough probability numbers as **internal working notes**—do not print them to the user unless asked.
+   - For **non-visual traits**（個性、行動原理、習慣）: apply the same Mandala + `常見` / `少見` check along the two axes without forcing irrelevant lexicon lookups; where helpful, note a visible cue (posture, action, prop) that expresses the trait.
 4. **Assemble the 3-lane shortlist（三方向備選清單）**: For each target category, return 3 concise options:
    - **① Grounded（考據合理款）**: Best matches era, region, and function—anchors *reality*（リアリティ）.
    - **② Symbolic（符號印象款／記号化）**: Maximizes instant readability of mood or role via silhouette, colour, or motif.

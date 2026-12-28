@@ -50,3 +50,13 @@ def test_plugin_json_and_readme_list_motif_expansion():
     plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
     assert "motif-expansion" in plugin["keywords"]
     assert "motif-expansion" in README.read_text(encoding="utf-8")
+
+
+def test_motif_expansion_includes_mandala_and_random_sampling():
+    text = MOTIF.read_text(encoding="utf-8")
+    assert "マンダラート" in text
+    assert "Verbalized Sampling" in text
+    assert "常見" in text and "少見" in text
+    assert "--sample" in text
+    assert "working notes" in text.lower()
+    assert "動漫標籤" not in text
