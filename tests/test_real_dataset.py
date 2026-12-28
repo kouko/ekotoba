@@ -43,6 +43,7 @@ from test_build import contents
 from test_dataset import FIXTURE
 from test_inputs import (  # noqa: F401 (cache is a fixture)
     CAMERA_RESEARCH,
+    CLOTHING_RESEARCH,
     ERAS,
     HAIR_RESEARCH,
     NAMES_OF_ANOTHER_THING,
@@ -99,7 +100,7 @@ SNAPSHOT_FIELDS = (
     "descriptions", "usage_count",
 )
 # The highest id before each of these word lists was added; ids are given in order.
-LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR = "ek-010997", "ek-011187"
+LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR, LAST_BEFORE_CLOTHING = "ek-010997", "ek-011187", "ek-014212"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -116,11 +117,21 @@ HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word out
     "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
 }
-# Excepted: lollipops, and the names of the dress style Lolita fashion (the user's decision of 2026-12-25). The names in
+CLOTHING_LISTS = {
+    "aat", "fashionpedia", "kfashion-aihub", "styles", "topism", "wikipedia-ja", "wikipedia-ko", "wikipedia-zh", "x-memory",
+}
+CLOTHING_NAMES_WITH_TWO_SENSES = {  # main name of a clothing word -> the older word that means something else
+    "canvas": "ek-006494", "whiskers": "ek-002204", "ボーイッシュ": "ek-002140", "裏地": "ek-001356", "肩パッド": "ek-002007",
+    "開襟シャツ": "ek-002351", "燈籠褲": "ek-003989", "ミュール": "ek-011741", "圓領": "ek-011827", "culottes": "ek-014055",
+    "scarf ring": "ek-014187", "iライン": "ek-011303", "v-cut": "ek-011702", "毛皮": "ek-006098",
+}
+BOOK_HEADINGS = {"COLUMN", "上品カジュアル系", "ギャル系", "個性派系"}  # of pages that belong to none of the 54 styles
+# Excepted: lollipops, チロリアン (Tyrolean), and the names of the dress style Lolita fashion (the user's decision of
+# 2026-12-25). The names in
 # DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
 DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
-    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
+    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ|アン)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "[蘿萝]莉(?!塔)", "[蘿萝洛][莉麗丽]塔(?:情[結结]|控)", "正太",
 )
 FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
@@ -236,12 +247,12 @@ def test_only_names_of_the_dress_style_pass_the_safeguard():
     refused = (
         "蘿莉", "萝莉", "ロリ", "ロリコン", "甘ロリコン", "ロリータコンプレックス", "ロリータ・コンプレックス",
         "姫ロリコン", "面白ロリ", "白ロリ少女", "甜蘿莉控", "古典萝莉控", "黒ロリとロリ",
-        "蘿莉塔情結", "萝莉塔情结", "萝莉塔控", "蘿莉塔控", "洛麗塔情結",
+        "蘿莉塔情結", "萝莉塔情结", "萝莉塔控", "蘿莉塔控", "洛麗塔情結", "プチロリ",
     )
     dress = (
         "蘿莉塔", "ロリィタ", "ロリータ", "甘ロリ", "ゴスロリ", "クラロリ", "和ロリ", "ミリロリ", "黒ロリ", "白ロリ", "カジュロリ",
         "デコロリ", "華ロリ", "中華ロリータ", "姫ロリ", "王子ロリ", "古典蘿莉", "甜蘿莉", "和風蘿莉", "哥德蘿莉", "古典萝莉", "甜萝莉",
-        "和风萝莉", "哥德萝莉", "经典萝莉塔", "黒を基調にする黒ロリと対になる",
+        "和风萝莉", "哥德萝莉", "经典萝莉塔", "黒を基調にする黒ロリと対になる", "チロリアン",
     )
 
     assert [text for text in refused if not is_forbidden(text)] == []
@@ -748,17 +759,44 @@ def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
     assert unsettled([*rows, {**rows[0], "row": "no outcome", "outcome": ""}], dataset) == ["no outcome"]
 
 
-def test_every_hair_word_of_the_books_and_lists_has_an_outcome(dataset):
-    books, lists = read_rows(HAIR_RESEARCH / "book-review.jsonl"), read_rows(HAIR_RESEARCH / "list-review.jsonl")
-    added = {row["key"] for row in read_rows(HAIR_RESEARCH / "word-list.jsonl") if "key" in row}
+@pytest.mark.parametrize(("research", "isbns", "in_books", "list_names"), [
+    (HAIR_RESEARCH, {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}, {
+        ("9784331520864", 109, "口ひげ＋あごひげ", "hair:van_dyke_beard"), ("9784758012270", 14, "バング", "hair:bangs"),
+    }, HAIR_LISTS),
+    (CLOTHING_RESEARCH, {"9784046063106"}, {
+        ("9784046063106", 3, "アメカジ", "ek-009616"), ("9784046063106", 4, "きれいめ", "design:kireime_style"),
+    }, CLOTHING_LISTS),
+], ids=["hair", "clothing"])
+def test_every_word_of_the_books_and_lists_has_an_outcome(dataset, research, isbns, in_books, list_names):
+    books, lists = read_rows(research / "book-review.jsonl"), read_rows(research / "list-review.jsonl")
+    reasons = {row["key"]: row["common_because"] for row in read_rows(research / "word-list.jsonl") if "key" in row}
+    named = {row["key_or_id"] for row in [*books, *lists] if row["outcome"] == "added"}
 
-    assert {row["list"] for row in books} == {"9784758012270", "9784331520864", "9784815607166", "9784839959654"}
-    assert {("9784331520864", 109, "口ひげ＋あごひげ", "hair:van_dyke_beard"), ("9784758012270", 14, "バング", "hair:bangs")} <= {
-        (row["list"], row["page"], row["row"], row["key_or_id"]) for row in books
-    }
-    assert {row["list"] for row in lists} == HAIR_LISTS
+    assert {row["list"] for row in books} == isbns
+    assert in_books <= {(row["list"], row["page"], row["row"], row["key_or_id"]) for row in books}
+    assert {row["list"] for row in lists} == list_names
     assert unsettled([*books, *lists], dataset) == []
-    assert {row["key_or_id"] for row in [*books, *lists] if row["outcome"] == "added"} == added
+    assert named <= reasons.keys()
+    # Only a word that the web research gave stands in no book or list; no hair word has that reason.
+    assert {key: reasons[key] for key in reasons.keys() - named if reasons[key] != "web"} == {}
+
+
+def test_added_word_that_the_dataset_lacks_is_named(dataset):
+    rows = [row for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["row"] == "きれいめ"]
+    word = selected_ids().get("design:kireime_style")
+    without = replace(dataset, entries={key: entry for key, entry in dataset.entries.items() if key != word})
+
+    assert unsettled(rows, dataset) == []
+    assert set(unsettled(rows, without)) == {"きれいめ"}
+
+
+def test_every_style_of_the_book_has_an_entry(dataset):
+    styles = {row["style"] for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["style"]}
+    notes = {row["style"]: row["key_or_id"] for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    ids = selected_ids()
+
+    assert len(notes) == 54 and styles == notes.keys() | BOOK_HEADINGS
+    assert [style for style, word in notes.items() if ids.get(word, word) not in dataset.entries] == []
 
 
 def test_no_outcome_contradicts_a_name_or_another_list(dataset):
@@ -779,7 +817,7 @@ def test_no_outcome_contradicts_a_name_or_another_list(dataset):
     assert contradicting([*rows, {**rows[0], "row": "telephoto lens"}]) == {"color print film", "telephoto lens"}
 
 
-@pytest.mark.parametrize("research", [CAMERA_RESEARCH, HAIR_RESEARCH], ids=["camera", "hair"])
+@pytest.mark.parametrize("research", [CAMERA_RESEARCH, HAIR_RESEARCH, CLOTHING_RESEARCH], ids=["camera", "hair", "clothing"])
 def test_every_name_of_the_word_list_is_held(dataset, research):
     missing = {}
     for row, entry in camera_words(dataset, research):
@@ -791,9 +829,10 @@ def test_every_name_of_the_word_list_is_held(dataset, research):
     assert missing == {}
 
 
-def test_name_that_a_page_uses_is_the_main_name_of_a_new_hair_word(dataset):
+@pytest.mark.parametrize("research", [HAIR_RESEARCH, CLOTHING_RESEARCH], ids=["hair", "clothing"])
+def test_name_that_a_page_uses_is_the_main_name_of_a_new_word(dataset, research):
     listed = {}
-    for row, entry in camera_words(dataset, HAIR_RESEARCH):
+    for row, entry in camera_words(dataset, research):
         for language in ("zh", "ja") if row["outcome"] == "added" else ():
             name, shown = row["names"].get(language), entry["names"][language] if entry else None
             if name and (shown is None or normalise(shown.get("original", shown["value"])) != normalise(name["value"])):
@@ -857,7 +896,8 @@ def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
 @pytest.mark.parametrize(("last_before", "research", "two_senses"), [
     (LAST_BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
     (LAST_BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
-], ids=["camera", "hair"])
+    (LAST_BEFORE_CLOTHING, CLOTHING_RESEARCH, CLOTHING_NAMES_WITH_TWO_SENSES),
+], ids=["camera", "hair", "clothing"])
 def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses):
     before = {key for key in dataset.entries if key <= last_before}
     owners = {}
@@ -882,6 +922,22 @@ def unexplained_gaps(rows, dataset):
         and not (row["outcome"] == "filled" and names[place] and names[place]["value"] == row["name"]["value"])
         and not (row["outcome"] == "empty" and names[place] is None and row["reason"].strip())
     ]
+
+
+def test_missing_name_of_a_clothing_word_is_filled_or_explained(dataset):
+    """Every word that the book maps to, and every new one, has a name or the reason why it has none."""
+    ids = selected_ids()
+    rows = [{**row, "id": row.get("id") or ids.get(row["key"])} for row in read_rows(CLOTHING_RESEARCH / "missing-names.jsonl")]
+    book = {ids.get(row["key_or_id"], row["key_or_id"]) for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl")} - {None}
+    new = {entry["id"] for row, entry in camera_words(dataset, CLOTHING_RESEARCH) if "key" in row and entry}
+    lacking = {
+        (key, language) for key in book | new for language in ("zh", "ja") if not dataset.entries[key]["names"][language]
+    }
+    empty = [row for row in rows if row["outcome"] == "empty"]
+
+    assert unexplained_gaps(rows, dataset) == []
+    assert lacking - {(row["id"], row["language"]) for row in empty} == set()
+    assert unexplained_gaps([{**empty[0], "reason": " "}], dataset) == [(empty[0]["id"], empty[0]["language"])]
 
 
 def test_missing_name_of_a_hair_word_is_filled_or_explained(dataset):

@@ -1,0 +1,61 @@
+# Book and lists behind the clothing words
+
+Only names, page numbers and addresses are kept here. No passage or picture of the book is stored.
+
+## Book
+
+| Book | ISBN | Use |
+|---|---|---|
+| イラストレーターのための 現代ファッション大図鑑 (KADOKAWA, 2023-10-12) | 9784046063106, from the publisher's page; the book prints none | every style and named item, pattern, material and silhouette reviewed; Japanese names taken |
+
+## Item lists
+
+All were read on 2026-12-28.
+
+| `list` | Source | Licence or terms as read |
+|---|---|---|
+| `aat` | [Getty Art & Architecture Thesaurus](https://data.getty.edu/vocab/sparql) | ODC-By 1.0, seen in a web search only |
+| `fashionpedia` | [Fashionpedia](https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_val2020.json) | CC BY 4.0 |
+| `kfashion-aihub` | [AI Hub, K-Fashion image dataset page](https://www.aihub.or.kr/aihubdata/data/view.do?dataSetSn=51) | none found; only the labels on the page were taken |
+| `wikipedia-ja` | [Japanese Wikipedia, clothing templates](https://ja.wikipedia.org/wiki/Template:被服) | CC BY-SA 4.0 |
+| `wikipedia-zh` | [Chinese Wikipedia, clothing templates](https://zh.wikipedia.org/zh-tw/Template:服装) | CC BY-SA 4.0 |
+| `wikipedia-ko` | [Korean Wikipedia, clothing navigation box](https://ko.wikipedia.org/wiki/옷) | CC BY-SA 4.0 |
+| `x-memory` | [x-Memory fashion glossary](https://www.x-memory.jp/glossary/fashion/) | all rights reserved, no clause on quoting; headwords only |
+| `topism` | [TopIsm glossary](https://topism.jp/pages/jiten) | no clause on quoting seen; headwords only |
+
+Uniforms, armour, national and ritual dress were left out of the lists before the review, because
+they are outside this change. The filter of `aat` is automatic, so some historical items remain.
+
+## Style lists
+
+The rows of all style lists stand together under `styles`. They were read on 2026-12-28.
+
+| Source | Terms as read |
+|---|---|
+| [Precious.jp](https://precious.jp/articles/-/28774), [Oggi.jp](https://oggi.jp/6274836) | no ban on quoting on the page; site terms not read |
+| Wikipedia categories: [ja](https://ja.wikipedia.org/wiki/Category:ファッションの傾向を表す言葉), [en](https://en.wikipedia.org/wiki/Category:Fashion_aesthetics), [zh](https://zh.wikipedia.org/wiki/Category:時尚美學), [ko](https://ko.wikipedia.org/wiki/분류:패션_미학) | CC BY-SA 4.0 |
+| [Victoria and Albert Museum, Mused](https://www.vam.ac.uk/mused/fashion/dress-to-impress-the-fashion-cores-you-need-to-know) | free for non-commercial research with acknowledgement |
+| [Hipster Wars paper](https://acberg.com/papers/hipster_eccv14.pdf), [FashionStyle14 paper](https://esslab.jp/~ess/publications/TakagiICCVW2017.pdf) | no terms on quoting read |
+| [Perfect Image](https://www.perfectimage.com.tw/穿搭風格/), [The Edit](https://the-edit.co.kr/69725) | all rights reserved; no ban on quoting seen |
+| [AI Hub, K-Fashion image dataset page](https://www.aihub.or.kr/aihubdata/data/view.do?aihubDataSe=realm&dataSetSn=51) | quoting the page not addressed |
+| [LUCK-D](https://www.luck-d.com/agit/story/720) | posts may not be used without consent; names only |
+
+The four editions of Wikipedia count as one publisher. Sites whose `robots.txt` or terms refuse
+automated reading were dropped, and so were pages that read as written by AI. One round of category
+queries went to `/w/api.php` of Wikipedia before its `robots.txt` was read; nothing from the replies
+was kept, and the queries were not repeated.
+
+## Files
+
+- `word-list.jsonl`: every word added (`key`) or already held (`id`), with its names and their addresses.
+- `book-review.jsonl`: every named thing of the book, by page and style, with its outcome: added,
+  held, or left out with a reason. `consists_of` lists the known words in a one-off name.
+- `list-review.jsonl`: the same for each row of the lists above.
+- `missing-names.jsonl`: names that a held word lacked before this change, and those that a new word
+  lacks, each filled or left empty with a reason.
+- `text-outcomes.jsonl`: whether the texts of a word are verified, or the reason why not.
+- `style-notes.jsonl`: one prepared note for each of the 54 styles of the book.
+
+`common_because` says why a word is in the list: `book` (it stands in the book), `lists` (it stands
+in at least two of the chosen lists), `web` (the web research gave it), or null (another research
+result led to a held word). `common` is true for the second of these only.

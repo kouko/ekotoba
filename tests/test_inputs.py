@@ -156,6 +156,26 @@ BARRED_SITES = BARRED_LATER | {
     "nationalgeographic.com", "fashionunited.com", "richardphotolab.com", "cinestillfilm.com", "minnacamera.com",
     "dictionnaire-academie.fr", "skylum.com", "color-meanings.com", "glass.photo",
 }
+# The scan of 2026-12-28 added these. They hold for the clothing words added then; older entries may cite them.
+BARRED_FOR_CLOTHING = {
+    "bustle.com", "elitedaily.com", "encyclopedia.com", "homesandgardens.com", "inverse.com", "livingetc.com",
+    "marieclaire.co.uk", "marieclaire.com", "nylon.com", "romper.com", "smartlog.jp", "thezoereport.com",
+    "wallpaper.com", "whowhatwear.com", "wmagazine.com", "womanandhome.com", "analogshift.com", "asos.com",
+    "baila.hpplus.jp", "blacklapel.com", "brahmin.com", "brooksbrothers.com", "cabourn.com", "camolots.com",
+    "dictionary.com", "eleminist.com", "gearpatrol.com", "hbx.com", "herinterest.com", "hespokestyle.com",
+    "highsnobiety.com", "history.com", "ironheart.co.uk", "mentalfloss.com", "midnightvelvet.com", "outfittrends.com",
+    "papermag.com", "popovleather.com", "primermagazine.com", "propercloth.com", "rothco.com", "scmp.com",
+    "ssense.com", "standardandstrange.com", "stylerave.com", "thehouseoffoxy.com", "thesource.com", "vice.com",
+    "view.asiae.co.kr", "whowhatwear.co.uk", "wwd.com", "hypebeast.com", "britannica.com", "today.line.me",
+    "sewguide.com", "luxe.digital", "nooteboomtextiles.com", "taylorstitch.com", "kamakurashirts.com",
+    "irishtimes.com", "pierstbarth.com", "barocco.com", "loopedinlooks.com", "tokyolife.co.jp", "sothebys.com",
+    "theweek.com", "connerhats.com", "bestreviews.com", "themodestman.com", "japan-avenue.com", "woolmark.com",
+    "woolmark.jp", "substack.com", "manofmany.com", "fatherly.com", "schottnyc.com", "thefield.co.uk",
+    "countrylife.co.uk", "ourlette.com", "rakuten.co.jp", "rakuten.ne.jp", "elle.com", "thecreativecurator.com",
+    "textileglossary.com", "mellysews.com", "pastemagazine.com", "puracashmere.com", "strathberry.com",
+    "sciencehistory.org", "vitalydesign.com", "degsandsal.com", "menswearhouse.com", "feebee.com.tw", "jckonline.com",
+    "inquirer.com", "irishexaminer.com",
+}
 VERIFIED_BEFORE_THE_SCAN = {
     "style:super8_home_movie", "style:y2k_digicam", "high-key_lighting", "direct_on_camera_flash",
 }
@@ -208,6 +228,7 @@ EXAMPLES = {  # the searches that the spec names -> the English name of the word
 DESIGN_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-25-expand-design-fields" / "research"
 CAMERA_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-camera-colour" / "research"
 HAIR_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-27-complete-hairstyle-words" / "research"
+CLOTHING_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-28-complete-modern-clothing-words" / "research"
 
 
 def categories():
@@ -538,7 +559,11 @@ def test_at_least_1150_design_words_have_a_name_with_its_source(built):
 
     assert len(entries) >= 1150
     assert min(entry["id"] for entry in entries) > LAST_ID_BEFORE_DESIGN
-    assert [entry["id"] for entry in entries if not entry["names"]["en"]] == []
+    explained = {
+        keys.get(row["key"], row["key"]) for row in read_rows(CLOTHING_RESEARCH / "missing-names.jsonl")
+        if row["language"] == "en" and row["outcome"] == "empty" and row["reason"]
+    }
+    assert [entry["id"] for entry in entries if not entry["names"]["en"] and entry["id"] not in explained] == []
     assert [name["value"] for name in names if name["source"] == "web-page" and not name.get("article_url")] == []
 
 
@@ -1079,6 +1104,18 @@ def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_readi
 
     assert len(rows) > 1000 and hair and len(hair_ids & {row["id"] for row in rows}) > 400
     assert barred_pages(BARRED_SITES, rows, listed, hair) == set()
+
+
+def test_no_new_clothing_word_rests_on_a_site_that_forbids_automated_reading():
+    ids = {row["key"]: row["id"] for row in stored("selection")}
+    tables = [read_rows(CLOTHING_RESEARCH / f"{name}.jsonl") for name in ("word-list", "missing-names")]
+    new = {ids[row["key"]] for row in tables[0] if "key" in row}
+    files = ("research", "checks", "source-quotes", "source-paraphrases", "synonym-evidence")
+    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in new]
+
+    assert len(new) > 500
+    assert barred_pages(BARRED_SITES | BARRED_FOR_CLOTHING, tables, rows) == set()
+    assert barred_pages(BARRED_FOR_CLOTHING, "https://www.bustle.com/style") == {"https://www.bustle.com/style"}
 
 
 def test_sites_barred_later_are_cited_only_by_the_named_older_entries():

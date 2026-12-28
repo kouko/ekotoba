@@ -143,6 +143,14 @@
       "retrieved": "2026-12-28",
       "derived_from": []
     },
+    "book-gendai-fashion": {
+      "name": "イラストレーターのための 現代ファッション大図鑑",
+      "url": "urn:isbn:9784046063106",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "KADOKAWA, 2023-10-12",
+      "retrieved": "2026-12-28",
+      "derived_from": []
+    },
     "book-digital-kami": {
       "name": "デジタルツールで描く！ キャラクターを引き立てる髪の描き方",
       "url": "urn:isbn:9784839959654",
@@ -186,12 +194,13 @@
     "9784815607166": "ja",
     "9784839959654": "ja",
     "9784798637921": "ja",
-    "9784837309093": "ja"
+    "9784837309093": "ja",
+    "9784046063106": "ja"
   },
   "priority": {
     "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "book-seifuku-kouryaku", "web-page",
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "book-seifuku-kouryaku", "book-gendai-fashion", "web-page",
       "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [

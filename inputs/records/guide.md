@@ -236,6 +236,11 @@ serious specialist sites are acceptable; look for a better page first.
 Not a source: a search result you did not open, AI-generated pages, lists of
 prompts for image generators, shops and stock-picture tags, forums and comments.
 
+One exception (user, 2026-12-28): when no page that can be read gives a needed fact, a
+reference may name the answer of Google AI Mode, with the title
+`Google AI Mode: <question>`. Its `quote` is null with the reason `AI summary`. The field
+stays unverified, and the `reason` of its check names the statement that rests on the answer.
+
 Never use:
 
 - `danbooru.donmai.us`: do not request it, do not quote it.
@@ -452,6 +457,7 @@ compare it with the source. The texts themselves stay in our own words.
   | `terms of use could not be read` | the terms of the site did not open |
   | `terms of use were not read` | nobody has looked at the terms of the site yet |
   | `no passage was recorded` | the page was read, but the passage was not written down at the time |
+  | `AI summary` | the reference is an answer of Google AI Mode, as part 3 allows |
 
 - An empty list of conditions states nothing, so it gets no row.
 
