@@ -115,7 +115,7 @@
 {"key": "clothing:corset_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:cotton_lace", "outcome": "verified", "reason": ""}
 {"key": "clothing:court_sneakers", "outcome": "verified", "reason": ""}
-{"key": "clothing:cowichan_sweater", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"key": "clothing:cowichan_sweater", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: sources in one language only; visual_traits zh: sources in one language only"}
 {"key": "clothing:cowl_neck", "outcome": "verified", "reason": ""}
 {"key": "clothing:cpo_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:creepers", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -175,7 +175,7 @@
 {"key": "clothing:flat_band_ring", "outcome": "verified", "reason": ""}
 {"key": "clothing:flat_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:flat_top_ring", "outcome": "verified", "reason": ""}
-{"key": "clothing:fleece_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:fleece_jacket", "outcome": "unverified", "reason": "visual_traits en: sources in one language only; visual_traits zh: sources in one language only"}
 {"key": "clothing:floor_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:french_sleeve_top", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:friendship_bracelet", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -323,7 +323,7 @@
 {"key": "clothing:puff_sleeve_blouse", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:puff_sleeve_sweater", "outcome": "verified", "reason": ""}
 {"key": "clothing:pullover", "outcome": "verified", "reason": ""}
-{"key": "clothing:pullover_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
+{"key": "clothing:pullover_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: one independent source only"}
 {"key": "clothing:quilted_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:ra_ra_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:rain_hat", "outcome": "verified", "reason": ""}
@@ -335,7 +335,7 @@
 {"key": "clothing:ringer_t_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:round_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:round_neck", "outcome": "verified", "reason": ""}
-{"key": "clothing:rugby_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
+{"key": "clothing:rugby_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: one independent source only"}
 {"key": "clothing:running_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:sacoche", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:saddle_shoes", "outcome": "verified", "reason": ""}
@@ -585,7 +585,7 @@
 {"id": "ek-000458", "outcome": "verified", "reason": ""}
 {"id": "ek-000459", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-000466", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-000476", "outcome": "verified", "reason": ""}
+{"id": "ek-000476", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-000478", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-000481", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-000495", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
@@ -686,7 +686,7 @@
 {"id": "ek-001958", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001960", "outcome": "verified", "reason": ""}
 {"id": "ek-001980", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-001986", "outcome": "verified", "reason": ""}
+{"id": "ek-001986", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-001994", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-002044", "outcome": "verified", "reason": ""}
 {"id": "ek-002079", "outcome": "verified", "reason": ""}
@@ -847,7 +847,7 @@
 {"id": "ek-009991", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"id": "ek-010016", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"id": "ek-010031", "outcome": "verified", "reason": ""}
-{"id": "ek-010084", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"id": "ek-010084", "outcome": "unverified", "reason": "visual_traits en: no independent source in the language of origin; visual_traits zh: no independent source in the language of origin"}
 {"id": "ek-010089", "outcome": "verified", "reason": ""}
 {"id": "ek-010091", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-010132", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -875,8 +875,8 @@
 {"id": "ek-010768", "outcome": "verified", "reason": ""}
 {"id": "ek-010779", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"id": "ek-010781", "outcome": "verified", "reason": ""}
-{"id": "ek-010783", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
-{"id": "ek-010787", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"id": "ek-010783", "outcome": "unverified", "reason": "visual_traits ja: sources in one language only"}
+{"id": "ek-010787", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits ja: sources in one language only"}
 {"id": "ek-010798", "outcome": "verified", "reason": ""}
 {"id": "ek-010810", "outcome": "verified", "reason": ""}
 {"id": "ek-011730", "outcome": "verified", "reason": ""}
@@ -904,19 +904,19 @@
 {"id": "ek-013721", "outcome": "verified", "reason": ""}
 {"id": "ek-013889", "outcome": "verified", "reason": ""}
 {"id": "ek-014062", "outcome": "verified", "reason": ""}
-{"id": "ek-014072", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
-{"id": "ek-014074", "outcome": "verified", "reason": ""}
+{"id": "ek-014072", "outcome": "unverified", "reason": "historical_background en: one independent source only; historical_background zh: one independent source only; visual_traits en: sources in one language only"}
+{"id": "ek-014074", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014077", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014079", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014082", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-014162", "outcome": "verified", "reason": ""}
-{"id": "ek-014163", "outcome": "verified", "reason": ""}
-{"id": "ek-014173", "outcome": "verified", "reason": ""}
+{"id": "ek-014162", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
+{"id": "ek-014163", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
+{"id": "ek-014173", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014174", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-014194", "outcome": "verified", "reason": ""}
+{"id": "ek-014194", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014195", "outcome": "unverified", "reason": "historical_background: one independent source only; historical_background: sources in one language only"}
 {"id": "ek-014207", "outcome": "verified", "reason": ""}
 {"id": "ek-014208", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"id": "ek-014210", "outcome": "verified", "reason": ""}
+{"id": "ek-014210", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014211", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "objects:carabiner", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: no independent source in the language of origin"}

@@ -910,12 +910,16 @@ def priority_outcomes(outcome, folder=DESIGN_RESEARCH):
     return {row["key"] for row in rows if row["outcome"] == outcome}
 
 
+CHECKED_WITH_THE_CLOTHING = {"design:o_line"}  # unverified in the design words; its text was checked in a later change
+
+
 def test_priority_word_with_unsupported_text_stays_unverified(built, capsys):
     priority = priority_words("furniture/list.jsonl") | priority_words("word-list.jsonl")
     unverified, left_out = priority_outcomes("unverified"), priority_outcomes("left out")
     ids, records = {row["key"]: row["id"] for row in stored("selection")}, cli.load(built[1]).records
 
     assert {"design:khmer_architecture", "design:o_line"} <= unverified
+    unverified -= CHECKED_WITH_THE_CLOTHING
     assert priority - verified_words(built, priority).keys() == unverified | left_out
     assert (unverified - ids.keys(), left_out & ids.keys()) == (set(), set())
     for key in unverified:
@@ -931,7 +935,7 @@ def test_verified_word_without_background_is_listed(built):
     }
 
     assert "design:shabby_chic" in without and not {"design:cornice", "design:openwork"} & without
-    assert without == priority_outcomes("no background")
+    assert without - CHECKED_WITH_THE_CLOTHING == priority_outcomes("no background")
 
 
 def priority_camera_words():
@@ -1081,32 +1085,31 @@ def test_hair_texts_hold_no_passage_of_a_book_or_barred_site_and_cite_no_chinese
 
 
 def described_clothing_words():
-    """Return the ids of the ways of dressing that the change of the clothing words added or that its book shows."""
+    """Return the ids of the words that the change of the clothing words added or gave a text, or that its book shows."""
     ids = {row["key"]: row["id"] for row in stored("selection")}
-    listed = {
-        row.get("key") or row["id"] for row in read_rows(CLOTHING_RESEARCH / "word-list.jsonl")
-        if row["subcategory"] == "design/fashion-style"
-    }
-    listed |= {row["key_or_id"] for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    listed = {row.get("key") or row["id"] for row in read_rows(CLOTHING_RESEARCH / "word-list.jsonl")}
+    listed |= {row["key_or_id"] for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["key_or_id"]}
     return {ids.get(word, word) for word in listed}
 
 
 def unverified_clothing_fields():
-    """Return {id: the fields that its row in text-outcomes.jsonl gives a reason for}, without the verified words."""
+    """Return {id: {field: languages}} of the texts that text-outcomes.jsonl gives a reason for; no language means all."""
     ids = {row["key"]: row["id"] for row in stored("selection")}
-    rows = read_rows(CLOTHING_RESEARCH / "text-outcomes.jsonl")
-    fields = {
-        row.get("id") or ids[row["key"]]: set(re.findall(r"(visual_traits|historical_background)(?: \w\w)?: \S", row["reason"]))
-        for row in rows if row["outcome"] == "unverified"
-    }
-    assert set() not in fields.values()
+    fields = {}
+    for row in read_rows(CLOTHING_RESEARCH / "text-outcomes.jsonl"):
+        if row["outcome"] == "unverified":
+            reasons = re.findall(r"(visual_traits|historical_background)(?: (\w\w))?: \S", row["reason"])
+            assert reasons, row
+            languages = fields[row.get("id") or ids[row["key"]]] = {}
+            for field, language in reasons:
+                languages.setdefault(field, set()).update([language] if language else ["zh", "ja", "en"])
     return fields
 
 
 def test_every_clothing_word_is_verified_or_explained(built):
     words, explained = described_clothing_words(), unverified_clothing_fields()
-    records, required = cli.load(built[1]).records, {row["id"] for row in stored("records/required")}
-    unverified = {}
+    dataset, required = cli.load(built[1]), {row["id"] for row in stored("records/required")}
+    records, unverified = dataset.records, {}
     for word in words:
         record = records.get(word)  # a word held before the design words has none until it has a text
         lacking = {
@@ -1118,9 +1121,11 @@ def test_every_clothing_word_is_verified_or_explained(built):
         if any(lacking.values()):
             unverified[word] = {field for field, is_lacking in lacking.items() if is_lacking}
 
-    assert unverified == {word: fields for word, fields in explained.items() if word in words}
-    # The build stops when a required word loses its check.
-    assert words & required == words - unverified.keys()
+    assert unverified == {word: set(fields) for word, fields in explained.items() if word in words}
+    # The build stops when a required word loses its check. An art style is required only with checked families and
+    # conditions, so quilting and tie-dye (words of the category style) are verified here and not required.
+    art_styles = {word for word in words if dataset.entries[word]["category"]["value"] == "style"}
+    assert words & required - art_styles == words - unverified.keys() - art_styles
 
 
 def test_clothing_word_with_unsupported_text_stays_unverified(built, capsys):
@@ -1132,7 +1137,7 @@ def test_clothing_word_with_unsupported_text_stays_unverified(built, capsys):
         assert main(["show", word], root=built[1]) == 0
         shown = capsys.readouterr().out.splitlines()
         marks = {field: ["；未查證" in line for line in shown if labels[field] in line] for field in fields}
-        assert marks == {field: [True] * 3 for field in fields}, word
+        assert marks == {field: [language in texts for language in ("zh", "ja", "en")] for field, texts in fields.items()}, word
 
 
 CLOTHING_COLOURS = {
@@ -1140,7 +1145,6 @@ CLOTHING_COLOURS = {
     "ja": "黒|白|グレー|灰|紺|ネイビー|赤|青|緑|黄|紫|ピンク|茶|ベージュ|カーキ|パステル|アースカラー|中間色|原色",
     "en": r"\b(?:black|white|gr[ae]y|navy|beige|khaki|brown|red|blue|green|yellow|purple|pink)\b|\bpastel|\bneutral|\bearth(?:y| tones)",
 }
-STYLES_WITHOUT_COLOURS = {"ek-009649", "ek-010051"}  # athleisure and grunge: texts checked before this change
 
 
 def without_items_or_colours(styles, dataset):
@@ -1162,30 +1166,32 @@ def without_items_or_colours(styles, dataset):
 def test_text_of_each_style_of_the_book_names_items_and_colours(built):
     dataset, ids = cli.load(built[1]), {row["key"]: row["id"] for row in stored("selection")}
     styles = {ids.get(row["key_or_id"], row["key_or_id"]) for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
-    unnamed = {(style, language) for style in STYLES_WITHOUT_COLOURS for language in CLOTHING_COLOURS}
 
-    assert without_items_or_colours(styles, dataset) == unnamed
+    assert without_items_or_colours(styles, dataset) == set()
     style = ids["design:kireime_style"]
     text = dataset.records[style]["visual_traits"]["en"]
     text["value"] = re.sub(CLOTHING_COLOURS["en"], "", text["value"])
-    assert without_items_or_colours(styles, dataset) == unnamed | {(style, "en")}
+    assert without_items_or_colours(styles, dataset) == {(style, "en")}
 
 
 def test_clothing_text_that_rests_on_the_book_names_its_page_and_shows_no_passage(built, capsys):
     isbn, title = "9784046063106", "イラストレーターのための 現代ファッション大図鑑"
-    words, cited = described_clothing_words(), {}
+    words, cited, titles = described_clothing_words(), {}, set()
     for row in stored("records/research"):
         for page in row["references"]:
-            if row["id"] in words and page["url"].startswith(f"urn:isbn:{isbn}#page="):
+            if page["url"].startswith(f"urn:isbn:{isbn}#page="):
                 cited.setdefault(row["id"], set()).add(page["url"].split("=")[1])
+                titles.add(page["title"])
 
-    assert cited and cited.keys() & unverified_clothing_fields().keys()
+    assert titles == {title}
+    assert cited.keys() <= words
+    assert cited.keys() & unverified_clothing_fields().keys()
     for word, pages in cited.items():
         assert main(["show", word], root=built[1]) == 0
         lines = capsys.readouterr().out.splitlines()
         shown = {
             page for page in pages for line, after in zip(lines, lines[1:])
-            if line.startswith("依據") and title in line and f"\t第 {page} 頁\tISBN {isbn}\t日文" in line
+            if line.startswith("依據") and f"：{title}\t第 {page} 頁\tISBN {isbn}\t日文" in line
             and after == "（無原句：不收錄書籍原文）"
         }
         assert shown == pages, word
