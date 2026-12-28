@@ -14207,3 +14207,4 @@
 {"key": "uniform:inverted_pleat", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
 {"key": "uniform:wrap_skirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
 {"key": "uniform:snap_button", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
+{"key": "design:nanchatte_seifuku", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
