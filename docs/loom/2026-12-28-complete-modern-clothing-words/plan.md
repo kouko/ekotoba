@@ -16,9 +16,9 @@ rebuilds the plugin data and corrects the counts in README.md.
 ### Wave 0 — the words
 
 **W0-01 Word list, names and import**  after: none  acceptance: 1, 2, 6, 7
-- Files: docs/loom/2026-12-28-complete-modern-clothing-words/research/, inputs/, plugin/skills/visual-lexicon/data/, plugin/skills/visual-lexicon/NOTICES.md, README.md, tests/test_inputs.py, tests/test_real_dataset.py, tests/fixtures/before-clothing.json
+- Files: docs/loom/2026-12-28-complete-modern-clothing-words/research/, inputs/, plugin/skills/visual-lexicon/data/, plugin/skills/visual-lexicon/NOTICES.md, README.md, tests/test_inputs.py, tests/test_real_dataset.py, tests/fixtures/snapshot.json
 - Test: A1 positive: book-rows-have-outcomes; negative: added-row-missing-is-named. A2 positive: listed-names-held; boundary: missing-chinese-found-by-another-name (existing). A6 positive: gap-filled-or-explained; negative: gap-without-reason-named. A7 positive: old-ids-and-names-kept; negative: held-word-not-added-twice.
-- Risk: REQ-1, REQ-2, REQ-6, REQ-7. The fixture records the dataset first. agent-decided: list and common mark are fixed before texts are researched; hairstyle test helpers are parametrised, their cases preserved.
+- Risk: REQ-1, REQ-2, REQ-6, REQ-7. The old snapshot is compared before it is made again. agent-decided: list and common mark are fixed before texts are written; hairstyle test helpers are parametrised, their cases preserved.
 
 ### Wave 1 — checked content
 
@@ -49,9 +49,16 @@ rebuilds the plugin data and corrects the counts in README.md.
 2. A page image can be misread. A second agent compares every book-based statement with the page.
 3. user-decided 2026-12-28: merge this change once its checks find no problem (「途中沒有明顯問題可以直接合併」, typed 「圖中」); a failed or unresolved check returns to the user first.
 4. user-decided 2026-12-28: the fashion world is the main field of research (「搜尋的領域應該要包含時尚界」); film, games, animation and manga support it.
-5. user-decided 2026-12-28: Google's AI Mode is used through a browser. agent-decided: it only leads to pages; names and statements come from opened pages, since the guide bars AI-generated text as a source.
-6. The branches `test/2026-12-28-lean-and-fast-tests` and `feat/2026-12-26-expand-colour-culture` edit some same files; whichever merges later resolves them and rebuilds the data.
+5. user-decided 2026-12-28: Google's AI Mode is used through a browser. It leads to pages first; Risk 12 says when its answer itself is used.
+6. The branch `feat/2026-12-26-expand-colour-culture` edits some same files; whichever merges later resolves them and rebuilds the data.
 7. agent-decided: a source that blocks programs or asks for a human check is left; it is not worked around.
 8. user-decided 2026-12-28: an item's text leaves colour out unless it identifies the item; a customary colour is worded as common, not required; styles always name colours. `inputs/records/guide.md` holds the rule.
 9. user-decided 2026-12-28: an item's text tells its common variants, such as lengths, where sourced; no link field.
 10. agent-decided 2026-12-28, after the user's question: garment lengths are describing words like the held sleeve lengths, so they are entries whose texts name the items they are common for.
+11. user-decided 2026-12-28: a name that tells a cut or form of its own is a type and gets an entry without proof of being classic. agent-decided: names that only add a material or pattern need that proof.
+12. user-decided 2026-12-28: when no readable page gives a fact, an AI Mode answer may be cited. The text stays unverified and names the statement; `inputs/records/guide.md` gets this exception.
+13. user-decided 2026-12-28: every word, new or held, that the book maps to is researched and checked before the merge.
+14. agent-decided: new rows cite no site whose robots.txt or terms refuse automated reading, and no page that reads as AI-written or machine-translated. Existing rows on such sites stay and are reported.
+15. Main gained 223 clothing and uniform words on 2026-12-28. agent-decided: thirteen planned words are the same garments and map to those ids; checked texts replace one-book texts field by field, other fields stay.
+16. agent-decided: a Chinese name found only in listings needs two Taiwan users or one authority; else it stays empty.
+17. agent-decided: `clothing:silk_scarf` stays although the pages that showed it as a classic were barred later; its text rests on usable pages.
