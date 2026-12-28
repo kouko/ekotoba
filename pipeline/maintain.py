@@ -369,6 +369,10 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少合法的 key")
         if subcat not in subcat_meta:
             raise Refused(f"第 {idx} 行子分類不存在：{subcat}")
+        secondary = row.get("secondary_categories")
+        if secondary is not None:
+            if not isinstance(secondary, list) or not all(isinstance(s, str) and s in subcat_meta for s in secondary):
+                raise Refused(f"第 {idx} 行 secondary_categories 包含不存在的子分類：{secondary}")
         if not isinstance(names, dict) or not any(isinstance(v, str) and v.strip() for v in names.values()):
             raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
         if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
@@ -377,7 +381,10 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少 references")
         for ref in refs:
             url = ref.get("url") if isinstance(ref, dict) else None
-            if not isinstance(url, str) or not url.startswith(("http://", "https://", "urn:isbn:")):
+            if not isinstance(url, str) or not (
+                url.startswith(("http://", "https://"))
+                or (url.startswith("urn:isbn:") and re.fullmatch(r"urn:isbn:[0-9Xx-]+(?:#page=\d+)?", url))
+            ):
                 raise Refused(f"第 {idx} 行 reference url 格式不合法：{url}")
         rows.append(row)
 
