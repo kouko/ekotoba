@@ -239,7 +239,8 @@ CANDIDATES_SHOWN = 5
 SIMILAR = 0.85
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
-      ekotoba find <想法...> [--json]
+      ekotoba find <想法...> [--limit <筆數>] [--json]
+      ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
@@ -332,7 +333,13 @@ def _parse(argv):
     search.add_argument("words", nargs="+")
     search.add_argument("--domain")
     search.add_argument("--all", action="store_true")
-    add_command("find", _find).add_argument("ideas", nargs="+", type=_idea)
+    find = add_command("find", _find)
+    find.add_argument("ideas", nargs="+", type=_idea)
+    find.add_argument("--limit", type=int, default=CANDIDATES_SHOWN)
+    pool = add_command("pool", _pool)
+    pool.add_argument("--subcategory", required=True)
+    pool.add_argument("--with-tag", action="store_true")
+    pool.add_argument("--limit", type=int)
     add_command("show", _show).add_argument("query", type=_query)
     styles = add_command("styles", _styles)
     styles.add_argument("family", nargs="*")
@@ -460,12 +467,15 @@ def _find(arguments, dataset):
     for entry_id, entry in dataset.entries.items():
         record = dataset.records.get(entry_id)
         searched.append((entry, record, _searched_texts(entry, record)))
-    results = [_found(query, phrasings, searched, names) for query, phrasings in arguments.ideas]
+    if arguments.limit is not None and arguments.limit < 1:
+        raise CommandError("usage", USAGE)
+    limit = arguments.limit if arguments.limit is not None else CANDIDATES_SHOWN
+    results = [_found(query, phrasings, searched, names, limit) for query, phrasings in arguments.ideas]
     code = 0 if all(result["total"] for result in results) else 1
     return code, {"results": results}, "\n".join(_found_text(result) for result in results)
 
 
-def _found(query, phrasings, searched, names):
+def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN):
     """Return the result of the find report for one idea."""
     ranked = []
     creator_total = 0
@@ -478,7 +488,7 @@ def _found(query, phrasings, searched, names):
             ranked.append((_order(level, entry), entry, record, field, text, phrasing))
     ranked.sort(key=lambda item: item[0])
     candidates = []
-    for _, entry, record, field, text, phrasing in ranked[:CANDIDATES_SHOWN]:
+    for _, entry, record, field, text, phrasing in ranked[:limit]:
         places = {
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
@@ -503,6 +513,59 @@ def _found_text(result):
             f"  另有 {result['creator_total']} 位創作者相符；用 ekotoba search 加上 --domain {CREATOR_DOMAIN} 可查看"
         )
     return "\n".join(lines)
+
+
+def _pool(arguments, dataset):
+    subcategory = arguments.subcategory
+    names = {domain["id"]: _category_names(domain) for domain in dataset.catalogue["domains"]}
+    found = []
+    for entry_id, entry in dataset.entries.items():
+        if entry["subcategory"]["value"] == subcategory:
+            membership = "primary"
+        elif any(place["value"] == subcategory for place in entry["secondary_categories"]):
+            membership = "secondary"
+        else:
+            continue
+        if arguments.with_tag and not _content(entry["anime_tag"]):
+            continue
+        record = dataset.records.get(entry_id)
+        found.append((entry, record, membership))
+    found.sort(
+        key=lambda item: (
+            0 if item[2] == "primary" else 1,
+            (count := _content(item[0]["usage_count"])) is None,
+            -(count or 0),
+            item[0]["id"],
+        )
+    )
+    total = len(found)
+    if arguments.limit is not None and arguments.limit < 1:
+        raise CommandError("usage", USAGE)
+    limit = arguments.limit if arguments.limit is not None else total
+    items = []
+    for entry, record, membership in found[:limit]:
+        places = {
+            part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
+            for part in ("category", "subcategory")
+        }
+        items.append({**_result(entry, record, "subcategory", subcategory), **places, "membership": membership})
+    primary_total = sum(1 for _, _, m in found if m == "primary")
+    secondary_total = total - primary_total
+    payload = {
+        "subcategory": subcategory,
+        "total": total,
+        "primary_total": primary_total,
+        "secondary_total": secondary_total,
+        "entries": items,
+    }
+    if not total:
+        return 1, payload, "找不到相符的子分類詞彙"
+    shown = f"，顯示前 {len(items)} 筆" if total > len(items) else ""
+    lines = [f"{subcategory}\t共 {total} 筆（主分類 {primary_total}、次要分類 {secondary_total}）{shown}"]
+    for item in items:
+        mark = "主分類" if item["membership"] == "primary" else f"次要分類（主：{item['subcategory']['name']}）"
+        lines.append(f"  {_line(item)}\t{mark}")
+    return 0, payload, "\n".join(lines)
 
 
 def _search_form(text):
