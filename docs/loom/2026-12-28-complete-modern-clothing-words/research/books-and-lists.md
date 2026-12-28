@@ -49,10 +49,12 @@ was kept, and the queries were not repeated.
 
 - `word-list.jsonl`: every word added (`key`) or already held (`id`), with its names and their addresses.
 - `book-review.jsonl`: every named thing of the book, by page and style, with its outcome: added,
-  held, or left out with a reason. `consists_of` lists the known words in a one-off name.
+  held, or left out with a reason. `consists_of` lists the known words in a one-off name. A row whose
+  word is no name of its entry says in `reason` why it stands there.
 - `list-review.jsonl`: the same for each row of the lists above.
 - `missing-names.jsonl`: names that a held word lacked before this change, and those that a new word
   lacks, each filled or left empty with a reason.
+- `shared-names.jsonl`: each name of `word-list.jsonl` that stands on two entries or more, and why.
 - `text-outcomes.jsonl`: whether the texts of a word are verified, or the reason why not.
 - `style-notes.jsonl`: one prepared note for each of the 54 styles of the book.
 
