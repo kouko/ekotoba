@@ -1,0 +1,73 @@
+---
+name: enrich-lexicon
+description: Project-local development workflow to expand the ekotoba dataset safely using an Orchestrator + fresh-worker-subagent loop and `python -m pipeline.maintain add-words`. Supports both web research mode and scanned-book image mode (`urn:isbn:<ISBN>#page=<N>`). Works in Claude Code, Antigravity CLI (agy), and Codex.
+---
+
+# enrich-lexicon (Development Skill)
+
+Expand `ekotoba` with concrete, drawable visual entries without bloating the main conversation or manually editing `inputs/*.jsonl`.
+
+This is a **project-local developer skill** (lives in `.agents/skills/enrich-lexicon/`, symlinked from `.claude/skills/enrich-lexicon`) and is **not** shipped in `plugin/skills/`.
+
+## Architecture: Orchestrator + Fresh Worker Subagents
+
+Long-running enrichment loops degrade if one conversation accumulates dozens of web pages or scanned book images. Split the work:
+
+- **Orchestrator (main conversation)**: stays lightweight. Tracks only the target topic/pages, completed count, tried sub-topics, and batch index. Never dumps raw search pages or scanned images into the main context.
+- **Worker subagent (fresh context per batch, discarded after returning)**: runs one bounded batch (e.g., 20 candidates from web OR 5–10 scanned book pages), deduplicates against `ekotoba`, writes `/tmp/enrich-batch-<N>.jsonl`, and returns only the file path and a short count summary.
+  - If the current host cannot spawn subagents, run one single batch directly and stop.
+
+## Input JSONL Schema (`pipeline.maintain add-words`)
+
+Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
+
+```json
+{
+  "key": "furniture:karimoku_k_chair",
+  "subcategory": "objects/furniture",
+  "source": "web-page",
+  "names": {"zh": "Karimoku K 椅", "ja": "カリモク60 Kチェア", "en": "Karimoku K-Chair"},
+  "visual_traits": {"zh": "細窄木質扶手配深綠莫凱特絨面拉釦靠背的單人沙發椅"},
+  "references": [{"title": "Karimoku 60", "url": "https://www.karimoku60.com/", "language": "ja"}]
+}
+```
+
+- `source` (optional): defaults to `"web-page"`. For books, use the registered source ID in `inputs/sources.json` (e.g. `"book-seiyou-fashion-nenpyo"`).
+- `references[].url`: must start with `http://`, `https://`, or `urn:isbn:` (for books: `urn:isbn:<ISBN>#page=<N>`).
+- `names` and `visual_traits`: at least one non-empty language entry (`zh`, `ja`, or `en`).
+- `subcategory`: must exist in `inputs/categories.json`.
+
+## Two Modes
+
+### Mode 1: Web Research Mode
+1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic.
+2. Drop abstract concepts, ungrounded guesses, and hyper-specific commercial SKUs.
+3. For each candidate, reverse-lookup in `plugin/skills/visual-lexicon/bin/ekotoba find` with at least **two phrasings or languages**:
+   - Exists with complete `visual_traits` -> skip.
+   - Exists but lacks `visual_traits` -> keep (marks as enrich-only).
+   - Not found -> keep as a new word candidate.
+4. Write `/tmp/enrich-batch-<N>.jsonl`.
+
+### Mode 2: Scanned Book Image Mode
+1. Confirm the book's source ID is registered in `inputs/sources.json` and note its ISBN.
+2. Orchestrator assigns **5–10 scanned page image paths** per fresh worker subagent (never load dozens of images into one context).
+3. Worker reads the assigned pages, extracts concrete visual terms and their drawable traits, deduplicates against `ekotoba` with two phrasings, sets `source` to the book's ID, and cites `urn:isbn:<ISBN>#page=<N>`.
+4. Write `/tmp/enrich-batch-<N>.jsonl` and finish so the image context is freed.
+
+## Orchestrator Loop & Stop Conditions
+
+1. Create or reuse a dedicated feature branch (never edit `main` directly).
+2. For each batch:
+   - Dispatch a fresh worker subagent to produce `/tmp/enrich-batch-<N>.jsonl`.
+   - Run the deterministic importer:
+     ```sh
+     uv run python -m pipeline.maintain add-words /tmp/enrich-batch-<N>.jsonl
+     ```
+     This validates all rows upfront, deduplicates, writes `inputs/style-terms.jsonl`, `inputs/design-words.jsonl`, `inputs/selection.jsonl`, `inputs/decisions.jsonl`, and `inputs/records/research.jsonl`, runs `rebuild`, and prints `added / enriched / skipped`.
+   - Run `uv run pytest` to verify dataset integrity.
+   - Create a checkpoint commit with the batch counts.
+3. **Stop conditions** (halt the loop immediately when any triggers):
+   - Target total count (or end of assigned book pages) is reached.
+   - **2 consecutive batches** yield zero valid new/enriched items (topic saturated).
+   - `add-words` or `uv run pytest` fails and cannot be resolved cleanly.
+4. Open a PR for human review before merging into `main`.

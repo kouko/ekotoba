@@ -287,6 +287,10 @@ def _parse(argv):
     remove.add_argument("source")
     remove.add_argument("--apply", action="store_true")
 
+    add_words = add_command("add-words", _add_words, f"未接受這些新詞：{unchanged}")
+    add_words.add_argument("file")
+    add_words.add_argument("--no-rebuild", action="store_true")
+
     # Every option starts with two hyphens. A leading space, removed again below,
     # keeps argparse from taking a tag such as -_- for an option.
     arguments = parser.parse_args(
@@ -325,6 +329,192 @@ def _fetch(arguments, places):
         _step("寫入本機的 Danbooru wiki 檔案")
         write_local_wiki(places.inputs, places.cache, places.local_wiki)
     print(f"來源檔案都是指定的版本。套用到資料集：{COMMAND} rebuild")
+    return 0
+
+
+def _add_words(arguments, places):
+    """Validate, deduplicate, and append web or scanned-book word entries into inputs/."""
+    import datetime
+    import re
+
+    batch_path = Path(arguments.file)
+    if not batch_path.is_file():
+        raise Refused(f"找不到檔案：{batch_path}")
+    inputs = Path(places.inputs)
+    categories_data = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
+    subcat_meta = {}
+    for domain in categories_data["domains"]:
+        for category in domain["categories"]:
+            for sub in category["subcategories"]:
+                subcat_meta[sub["id"]] = (domain["id"], category["id"])
+
+    raw_lines = [line for line in batch_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not raw_lines:
+        raise Refused("輸入檔案是空的")
+
+    rows = []
+    for idx, line in enumerate(raw_lines, 1):
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise Refused(f"第 {idx} 行 JSON 格式錯誤：{error}") from error
+        if not isinstance(row, dict):
+            raise Refused(f"第 {idx} 行必須是 JSON 物件")
+        key = row.get("key")
+        subcat = row.get("subcategory")
+        names = row.get("names")
+        traits = row.get("visual_traits")
+        refs = row.get("references")
+        if not isinstance(key, str) or not key.strip():
+            raise Refused(f"第 {idx} 行缺少合法的 key")
+        if subcat not in subcat_meta:
+            raise Refused(f"第 {idx} 行子分類不存在：{subcat}")
+        secondary = row.get("secondary_categories")
+        if secondary is not None:
+            if not isinstance(secondary, list) or not all(isinstance(s, str) and s in subcat_meta for s in secondary):
+                raise Refused(f"第 {idx} 行 secondary_categories 包含不存在的子分類：{secondary}")
+        if not isinstance(names, dict) or not any(isinstance(v, str) and v.strip() for v in names.values()):
+            raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
+        if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
+            raise Refused(f"第 {idx} 行缺少 visual_traits（至少需一種語言）")
+        if not isinstance(refs, list) or not refs:
+            raise Refused(f"第 {idx} 行缺少 references")
+        for ref in refs:
+            url = ref.get("url") if isinstance(ref, dict) else None
+            if not isinstance(url, str) or not (
+                url.startswith(("http://", "https://"))
+                or (url.startswith("urn:isbn:") and re.fullmatch(r"urn:isbn:[0-9Xx-]+(?:#page=\d+)?", url))
+            ):
+                raise Refused(f"第 {idx} 行 reference url 格式不合法：{url}")
+        rows.append(row)
+
+    selection_path = inputs / "selection.jsonl"
+    style_terms_path = inputs / "style-terms.jsonl"
+    design_words_path = inputs / "design-words.jsonl"
+    decisions_path = inputs / "decisions.jsonl"
+    research_path = inputs / "records" / "research.jsonl"
+
+    selection_rows = read_rows(selection_path, optional=True)
+    research_rows = read_rows(research_path, optional=True)
+    existing_ids = {r["key"]: r["id"] for r in selection_rows if "key" in r and "id" in r}
+    max_num = max(
+        (int(m.group(1)) for r in selection_rows if (m := re.fullmatch(r"ek-(\d+)", r.get("id") or ""))),
+        default=0,
+    )
+    existing_traits = {
+        (r["id"], r["language"])
+        for r in research_rows
+        if r.get("field") == "visual_traits" and r.get("value")
+    }
+
+    today = datetime.date.today().isoformat()
+    new_style_terms, new_design_words, new_selection, new_decisions, new_research = [], [], [], [], []
+    added = enriched = skipped = 0
+
+    for row in rows:
+        key = row["key"].strip()
+        subcat = row["subcategory"]
+        domain_id, cat_id = subcat_meta[subcat]
+        source = row.get("source") or "web-page"
+        refs = [
+            {
+                "title": r.get("title") or r["url"],
+                "url": r["url"],
+                "language": r.get("language") or "en",
+                "retrieved": r.get("retrieved") or today,
+            }
+            for r in row["references"]
+        ]
+        first_url = refs[0]["url"]
+
+        if key in existing_ids:
+            entry_id = existing_ids[key]
+            missing_langs = [
+                (lang, val.strip())
+                for lang, val in row["visual_traits"].items()
+                if isinstance(val, str) and val.strip() and (entry_id, lang) not in existing_traits
+            ]
+            if not missing_langs:
+                skipped += 1
+                continue
+            for lang, val in missing_langs:
+                new_research.append({
+                    "id": entry_id,
+                    "field": "visual_traits",
+                    "language": lang,
+                    "value": val,
+                    "derived_from": [source] if source != "web-page" else [],
+                    "origin_language": lang,
+                    "references": refs,
+                    "origin_language_note": None,
+                })
+                existing_traits.add((entry_id, lang))
+            enriched += 1
+            continue
+
+        max_num += 1
+        entry_id = f"ek-{max_num:06d}"
+        existing_ids[key] = entry_id
+        new_style_terms.append({"key": key})
+        new_design_words.append({
+            "key": key,
+            "names": {
+                lang: {"value": val.strip(), "source": source, "url": first_url}
+                for lang, val in row["names"].items()
+                if isinstance(val, str) and val.strip()
+            },
+        })
+        new_selection.append({
+            "id": entry_id,
+            "key": key,
+            "status": "selected",
+            "reason": None,
+            "core": False,
+        })
+        new_decisions.append({
+            "key": key,
+            "domain": domain_id,
+            "category": cat_id,
+            "subcategory": subcat,
+            "secondary_categories": row.get("secondary_categories") or [],
+            "source": "ekotoba",
+            "origin": "ai",
+            "derived_from": [source] if source != "web-page" else [],
+        })
+        for lang, val in row["visual_traits"].items():
+            if isinstance(val, str) and val.strip():
+                new_research.append({
+                    "id": entry_id,
+                    "field": "visual_traits",
+                    "language": lang,
+                    "value": val.strip(),
+                    "derived_from": [source] if source != "web-page" else [],
+                    "origin_language": lang,
+                    "references": refs,
+                    "origin_language_note": None,
+                })
+                existing_traits.add((entry_id, lang))
+        added += 1
+
+    def _append(path, items):
+        if not items:
+            return
+        with path.open("a", encoding="utf-8") as handle:
+            for item in items:
+                handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+
+    _append(style_terms_path, new_style_terms)
+    _append(design_words_path, new_design_words)
+    _append(selection_path, new_selection)
+    _append(decisions_path, new_decisions)
+    _append(research_path, new_research)
+
+    if not arguments.no_rebuild and (added or enriched):
+        code = _rebuild(arguments, places)
+        if code != 0:
+            return code
+
+    print(f"add-words 完成：新增 {added} 筆、補外形 {enriched} 筆、跳過 {skipped} 筆")
     return 0
 
 
