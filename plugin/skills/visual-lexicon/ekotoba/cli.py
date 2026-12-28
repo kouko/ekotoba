@@ -282,6 +282,7 @@ NO_QUOTE_REASONS = {  # another reason is shown as it is stored
     "no exact passage could be taken from the page": "無法從網頁取出一字不差的句子",
     "quote removed: the words alone read more widely than the page": "單看那句話，意思會超出網頁的原意",
     "no passage was recorded": "當時沒有記下原句",
+    "AI summary": "來源是 AI 產生的摘要",
 }
 GROUP_NAMES = {"technique": "技法", "style": "風格", "concept": "概念"}
 DESIGN_PLACES = {  # the subcategories of "design", in the order shown

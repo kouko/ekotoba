@@ -1,20 +1,34 @@
 {"key": "clothing:a_line_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:accessories", "outcome": "verified", "reason": ""}
 {"key": "clothing:acid_wash_denim", "outcome": "verified", "reason": ""}
+{"key": "clothing:african_pattern", "outcome": "verified", "reason": ""}
+{"key": "clothing:all_in_one", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Japanese pages only. No page says it is a women's fashion word; dictionaries give it for overalls and tsunagi."}
 {"key": "clothing:all_over_print", "outcome": "verified", "reason": ""}
+{"key": "clothing:alpargatas", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:amabuta_pocket", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: フラップポケットと同じ形で、呼び名の由来だけが違う。「古い仕立て用語」という語感は頁面で未確認。第二言語の頁面は見つからなかった（検索は利用できず直接参照のみ）。 與フラップポケット的區別（語感上的差異）未獲證明。"}
 {"key": "clothing:analog_watch", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:androgynous_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: usual colours black, white, grey, navy, beige and olive (neutrals); note: The usual colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
 {"key": "clothing:ankle_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:ankle_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:ankle_strap_pumps", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:anorak", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:apron_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:argyle_socks", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"key": "clothing:army_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:asymmetrical_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:asymmetrical_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:athletic_shoes", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:attache_case", "outcome": "verified", "reason": ""}
+{"key": "clothing:b_kei", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Visual traits rest on a Japanese page and the book only; no second-language page describes them. Colours come only from the book colour schemes. No zh or en name."}
+{"key": "clothing:babushka", "outcome": "verified", "reason": ""}
+{"key": "clothing:baby_bonnet", "outcome": "verified", "reason": ""}
 {"key": "clothing:baby_tee", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:backless_loafers", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:baggy_fit", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only one page (vocabulary.com) supports the text; the sleeve and fold details had no readable source and were cut."}
 {"key": "clothing:baja_hoodie", "outcome": "verified", "reason": ""}
 {"key": "clothing:baker_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:ballet_flats", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:balloon_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:balloon_silhouette", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:balmacaan_coat", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:banana_cargo_pants", "outcome": "verified", "reason": ""}
@@ -22,14 +36,17 @@
 {"key": "clothing:band_collar_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:band_t_shirt", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:bandana_print", "outcome": "verified", "reason": ""}
+{"key": "clothing:bando", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). That バンド is older or dated beside ベルト is not proven by any page."}
 {"key": "clothing:barrel_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:barrette", "outcome": "verified", "reason": ""}
 {"key": "clothing:baseball_t_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:basket_bag", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:basketball_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:basketball_tank", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:basque_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:beach_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:beaver_hat", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:bedroom_slippers", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The traits rest on English pages only (Wiktionary and Wikipedia); no page in a second language was found for them."}
 {"key": "clothing:bermuda_shorts", "outcome": "verified", "reason": ""}
 {"key": "clothing:big_collar", "outcome": "verified", "reason": ""}
 {"key": "clothing:big_collar_cape", "outcome": "verified", "reason": ""}
@@ -37,11 +54,16 @@
 {"key": "clothing:birds_eye_pattern", "outcome": "verified", "reason": ""}
 {"key": "clothing:block_check", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:blouson", "outcome": "verified", "reason": ""}
+{"key": "clothing:boa", "outcome": "verified", "reason": ""}
 {"key": "clothing:board_shorts", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:boat_neck", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:boat_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:bobby_pin", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only; visual_traits ja: sources in one language only; visual_traits en: one independent source only"}
+{"key": "clothing:bodycon_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:bohemian_fashion", "outcome": "verified", "reason": ""}
 {"key": "clothing:bondage_pants", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:bonsac", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:booty_shorts", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Wiktionary pages (one source); a cruder or sexier tone is not stated by any page beyond booty being slang for buttocks."}
 {"key": "clothing:boston_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:boston_glasses", "outcome": "unverified", "reason": "historical_background: no independent source in the language of origin"}
 {"key": "clothing:botanical_print", "outcome": "verified", "reason": ""}
@@ -54,11 +76,15 @@
 {"key": "clothing:bra_top", "outcome": "verified", "reason": ""}
 {"key": "clothing:braided_belt", "outcome": "verified", "reason": ""}
 {"key": "clothing:breton_stripe", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:brimmed_hat", "outcome": "verified", "reason": ""}
 {"key": "clothing:browline_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:bucket_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:buckle_shoes", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:bush_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Wikipedia treats bush jacket and safari jacket as one garment; that the word calls up British army dress more than safari is not stated by any page. No second-language page used for the word."}
 {"key": "clothing:business_backpack", "outcome": "verified", "reason": ""}
+{"key": "clothing:business_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:button_down_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:canadian_tuxedo", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The look rests on English Wikipedia and Wiktionary, one language; no sourced usual colour. The 1951 Bing Crosby story rests on English Wikipedia alone, which words it as reported. No page in another language uses the name."}
 {"key": "clothing:canvas_fabric", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:canvas_shoes", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:canvas_tote", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -84,22 +110,29 @@
 {"key": "clothing:charm_bracelet", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:charm_jewellery", "outcome": "verified", "reason": ""}
 {"key": "clothing:charm_necklace", "outcome": "verified", "reason": ""}
+{"key": "clothing:check_pattern", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:chef_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:chelsea_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:chemise_dress", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
+{"key": "clothing:cheongsam", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: zh 長衫 is Hong Kong usage and also names the man's long robe. Whether cheongsam and qipao differ in tone for English speakers is not proven; en Wikipedia says they are used interchangeably."}
 {"key": "clothing:chimayo_pattern", "outcome": "verified", "reason": ""}
+{"key": "clothing:chinese_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:chinos", "outcome": "verified", "reason": ""}
+{"key": "clothing:chokki", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:chore_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:chunky_heel_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:chunky_loafers", "outcome": "verified", "reason": ""}
+{"key": "clothing:chunky_sneaker", "outcome": "verified", "reason": ""}
 {"key": "clothing:chunky_sneakers", "outcome": "verified", "reason": ""}
 {"key": "clothing:cigarette_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:circle_pin", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:clear_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:clear_material", "outcome": "verified", "reason": ""}
 {"key": "clothing:cloche_hat", "outcome": "verified", "reason": ""}
 {"key": "clothing:clogs", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:clutch_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:coach_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:coat_with_attached_cape", "outcome": "verified", "reason": ""}
 {"key": "clothing:cobra_belt", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:cocoon_silhouette", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:coin_necklace", "outcome": "verified", "reason": ""}
@@ -115,27 +148,35 @@
 {"key": "clothing:corset_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:cotton_lace", "outcome": "verified", "reason": ""}
 {"key": "clothing:court_sneakers", "outcome": "verified", "reason": ""}
+{"key": "clothing:coverall_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 第二言語の頁面は作業着としてのつなぎを述べるのみで、日本の上着の用法は日本語頁面だけ。All About は「本来はシャツジャケット型の総称」とし、ja Wikipedia（本来はつなぎ）と食い違う。"}
+{"key": "clothing:cowboycore", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only one page (V&A, English) was found that describes the word; no second source or language. No dated history found."}
 {"key": "clothing:cowichan_sweater", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: sources in one language only; visual_traits zh: sources in one language only"}
 {"key": "clothing:cowl_neck", "outcome": "verified", "reason": ""}
 {"key": "clothing:cpo_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:creepers", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:crew_neck_cardigan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:crew_neck_pullover", "outcome": "verified", "reason": ""}
 {"key": "clothing:crew_neck_sweater", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:crochet_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:crocodile_embossed_leather", "outcome": "verified", "reason": ""}
 {"key": "clothing:cropped_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:cropped_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages support the text; no English or Chinese description page. (pages in: ja; origin language en.)"}
+{"key": "clothing:cropped_t_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:cross_strap_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:crossbody_bag", "outcome": "verified", "reason": ""}
-{"key": "clothing:divided_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:cummerbund", "outcome": "verified", "reason": ""}
 {"key": "clothing:cupro", "outcome": "verified", "reason": ""}
 {"key": "clothing:cut_and_sewn", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:cut_off_hem", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:dad_loafer", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: 名稱只見於書（第194頁）；「dad」帶父親不時髦鞋子玩笑的語感只在球鞋頁面得到支持，故文本未寫。視覺特徵沒有第二個語言的來源。 與厚底樂福鞋（held詞）的區別未獲證明。書第194頁的圖中，其中一隻鞋畫有類似鞋帶的線條，而維基百科的樂福鞋是不繫鞋帶的鞋，故文本不寫有無鞋帶。"}
 {"key": "clothing:deck_pants", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:denim_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:diamond_ring", "outcome": "verified", "reason": ""}
 {"key": "clothing:digital_watch", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:dinner_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only"}
 {"key": "clothing:distressed_finish", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:divided_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:dog_collar_necklace", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: English pages only; no second language."}
 {"key": "clothing:dolman_sleeve_blouson", "outcome": "verified", "reason": ""}
 {"key": "clothing:dolman_sleeves", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:double_breasted_coat", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -160,16 +201,26 @@
 {"key": "clothing:ear_cuff", "outcome": "verified", "reason": ""}
 {"key": "clothing:ear_wrap", "outcome": "verified", "reason": ""}
 {"key": "clothing:easy_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:emblem_patch", "outcome": "verified", "reason": ""}
+{"key": "clothing:embossed_fabric", "outcome": "verified", "reason": ""}
 {"key": "clothing:embroidered_lace", "outcome": "verified", "reason": ""}
 {"key": "clothing:engineer_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:erimaki", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). That the word sounds older than マフラー is not proven by any page; only that it is Japanese beside the loanword."}
 {"key": "clothing:escargot_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:espadrilles", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:ethnic_pattern", "outcome": "verified", "reason": ""}
+{"key": "clothing:eyeshade", "outcome": "verified", "reason": ""}
+{"key": "clothing:fake_layered_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The only page read that puts レイヤードシャツ on a one-piece garment is a shop product title; dictionaries use レイヤード for actual layering as well (ek-005764). Japanese pages only."}
+{"key": "clothing:fascinator_headcloth", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only English pages were read; no second-language source for this older sense."}
+{"key": "clothing:ferronniere", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:field_pants", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:fisherman_sandal", "outcome": "verified", "reason": ""}
 {"key": "clothing:fishing_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:fit_and_flare_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:flannel_shirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:flared_cropped_pants", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: No dictionary entry; the texts rest on a Chinese and a Japanese fashion article, the English name only on a shop category page."}
 {"key": "clothing:flared_leggings", "outcome": "verified", "reason": ""}
+{"key": "clothing:flared_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:flared_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:flared_sleeve_top", "outcome": "verified", "reason": ""}
 {"key": "clothing:flat_band_ring", "outcome": "verified", "reason": ""}
@@ -177,46 +228,87 @@
 {"key": "clothing:flat_top_ring", "outcome": "verified", "reason": ""}
 {"key": "clothing:fleece_jacket", "outcome": "unverified", "reason": "visual_traits en: sources in one language only; visual_traits zh: sources in one language only"}
 {"key": "clothing:floor_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:floral_pattern", "outcome": "verified", "reason": ""}
 {"key": "clothing:french_sleeve_top", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:friendship_bracelet", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:frisco_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:fudi", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:full_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:full_sleeve_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:fur", "outcome": "verified", "reason": ""}
+{"key": "clothing:furugi_style", "outcome": "unverified", "reason": "historical_background: one independent source only; note: Colours come only from the book colour schemes."}
 {"key": "clothing:gaiters", "outcome": "verified", "reason": ""}
 {"key": "clothing:garrison_belt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:garter", "outcome": "verified", "reason": ""}
 {"key": "clothing:gathered_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:gathered_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:gel_bracelet", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Wikipedia has one article for gel bracelets and silicone wristbands, so the line between them is loose. The Japanese page covers silicone wristbands in general; no Japanese or Chinese word for gel bracelet was found."}
+{"key": "clothing:gender_neutral_clothing", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The newer tone tied to talk of gender identity is not proven; no page separates its look from unisex (ek-010721). English pages only. No usual items or colours are told."}
+{"key": "clothing:genderless_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: clothes are often black, white, grey or earth tones (beige, khaki, brown); historical_background: one independent source only; note: The usual clothing colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
 {"key": "clothing:gilet", "outcome": "verified", "reason": ""}
 {"key": "clothing:gingham_shirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:glasses_chain", "outcome": "verified", "reason": ""}
 {"key": "clothing:gobelin_fabric", "outcome": "verified", "reason": ""}
+{"key": "clothing:gom_pan", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: 「子ども向けが多い・家庭的な俗語」という語感は未確認。oggi はイージーパンツの別称としてゴムパンを挙げる。他の日本語頁面でこの語を述べるものは見つからず、第二言語もない。 イージーパンツ（held詞）との違いは証明されていない。"}
+{"key": "clothing:gomu_zori", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Japanese pages only. That it sounds older or homelier than ビーチサンダル is not proven; ja Wikipedia gives it as another name of the beach sandal."}
 {"key": "clothing:gown_coat", "outcome": "verified", "reason": ""}
+{"key": "clothing:grandad_collar", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Both pages are English; no page in a second language found. The background stands on one page (en Wikipedia). The detachable-collar origin was cut: only a shop page and a \"citation needed\" passage carried it."}
 {"key": "clothing:graphic_t_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:guernsey_sweater", "outcome": "verified", "reason": ""}
 {"key": "clothing:gun_club_check", "outcome": "verified", "reason": ""}
 {"key": "clothing:gurkha_sandals", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:gurkha_shorts", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:gym_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:hair_accessories", "outcome": "verified", "reason": ""}
+{"key": "clothing:half_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: No non-English page was found. The sources differ in scope: half dress was applied variously over time (Regency women's dress, men's frock, a less common Victorian level), so no particular garments are told."}
+{"key": "clothing:half_moon_bag", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only"}
 {"key": "clothing:half_zip_sweatshirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:halterneck_vest", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:hand_warmers", "outcome": "verified", "reason": ""}
+{"key": "clothing:hanpu", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only"}
+{"key": "clothing:harness_belt", "outcome": "verified", "reason": ""}
 {"key": "clothing:harrington_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:harris_tweed", "outcome": "verified", "reason": ""}
+{"key": "clothing:heeled_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:heeled_loafers", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:heeled_shoes", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:heibaipei", "outcome": "verified", "reason": ""}
 {"key": "clothing:henley_shirt", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:hickory_stripe", "outcome": "verified", "reason": ""}
+{"key": "clothing:high_neck", "outcome": "verified", "reason": ""}
+{"key": "clothing:high_neck_sweater", "outcome": "unverified", "reason": "visual_traits ja: sources in one language only; visual_traits en: sources in one language only"}
 {"key": "clothing:hiking_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:hip_huggers", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only English pages were used; no second-language page for this word was found. The Wikipedia Low-rise article lists hip-hugger as one name of the low-rise cut."}
 {"key": "clothing:hobo_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:horizontal_stripes", "outcome": "verified", "reason": ""}
 {"key": "clothing:horsebit_belt", "outcome": "verified", "reason": ""}
 {"key": "clothing:horsebit_loafers", "outcome": "verified", "reason": ""}
+{"key": "clothing:hot_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Sources differ on the year the name appeared (1970 or the spring-summer 1971 Paris collections); the text says around 1970."}
 {"key": "clothing:house_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:hunting_vest", "outcome": "verified", "reason": ""}
 {"key": "clothing:i_line_silhouette", "outcome": "verified", "reason": ""}
+{"key": "clothing:infant_creeper", "outcome": "verified", "reason": ""}
+{"key": "clothing:inner_layer", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:japanese_gown_robe", "outcome": "verified", "reason": ""}
+{"key": "clothing:jersey_pullover", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:jewelry_watch", "outcome": "verified", "reason": ""}
+{"key": "clothing:jiaoxie", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Only Wikipedia (Chinese and English editions) was found, which counts as one source; it does not meet the two-source rule. The pages treat 絞纈 as an old name of 扎染."}
+{"key": "clothing:jiipan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Japanese pages only; no second language, as the word is used only in Japanese."}
+{"key": "clothing:jinken", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only; visual_traits ja: sources in one language only; visual_traits en: one independent source only; historical_background: one independent source only; note: No page says the word 人絹 is dated today; the pages show it as the short form of 人造絹糸, another name of rayon. The history comes from Japanese Wikipedia alone."}
 {"key": "clothing:jogger_pants", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:jorts", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: English pages only; a search of the saved pages found no page in a second language. The tone of the word (ironic, dad or 1990s image) is not proven."}
 {"key": "clothing:just_size", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:kaban", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). That 鞄 calls up school or business more than バッグ does rests on uses on the cited pages, not on a statement about tone."}
 {"key": "clothing:kangaroo_pocket", "outcome": "verified", "reason": ""}
+{"key": "clothing:kawajan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The difference from the held word is not proven by any page, so none is asserted. No page calls the word colloquial. Japanese pages only, the word being Japanese."}
+{"key": "clothing:kegawa", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 「和語の古い言い方」という語感は未確認。第二言語の頁面はない。"}
+{"key": "clothing:kerchief", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The traits rest on English pages only (Wikipedia and Wiktionary); how it differs from a headscarf is stated on no page read."}
+{"key": "clothing:kesho", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). That 化粧 sounds older or more formal than メイク is not proven by any page. The claim that it is a native word was not used."}
 {"key": "clothing:key_case", "outcome": "verified", "reason": ""}
+{"key": "clothing:key_holder", "outcome": "verified", "reason": ""}
 {"key": "clothing:keyhole_neckline", "outcome": "verified", "reason": ""}
-{"key": "clothing:kikuzushi", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"key": "clothing:kikuzushi", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only"}
+{"key": "clothing:knapsack", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only English pages; current use is labelled differently (Longman: American; Wiktionary: dated in the UK)."}
 {"key": "clothing:knee_length", "outcome": "verified", "reason": ""}
 {"key": "clothing:knee_length_shorts", "outcome": "verified", "reason": ""}
 {"key": "clothing:knickerbockers", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -226,43 +318,63 @@
 {"key": "clothing:knit_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:knit_top", "outcome": "verified", "reason": ""}
 {"key": "clothing:knuckle_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:koshipan", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only; visual_traits ja: sources in one language only; visual_traits en: one independent source only; historical_background: one independent source only; note: The traits rest on Japanese pages only. The dictionary gives 腰パン as the same as 腰穿き; what is specific to 腰パン is the Japanese fashion history, told on Japanese and English Wikipedia."}
+{"key": "clothing:kyahan_leg_wraps", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only"}
 {"key": "clothing:lace_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:lace_up", "outcome": "verified", "reason": ""}
+{"key": "clothing:lace_up_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:lace_up_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:lapeled_vest", "outcome": "verified", "reason": ""}
 {"key": "clothing:lavalier_necklace", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:layered_accessories", "outcome": "verified", "reason": ""}
+{"key": "clothing:leather_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:linen_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:lining", "outcome": "verified", "reason": ""}
+{"key": "clothing:lip_ring", "outcome": "verified", "reason": ""}
 {"key": "clothing:little_black_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:locket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:logo_print", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:london_stripe", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:long_length", "outcome": "verified", "reason": ""}
+{"key": "clothing:long_one_piece", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The difference from the held word is not proven by any page, so none is asserted. Only ja.wikipedia (ワンピース) sets a length: longer than mid-calf; Japanese pages only."}
 {"key": "clothing:long_sleeved_t_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_vest", "outcome": "verified", "reason": ""}
+{"key": "clothing:loop_tie", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The pages give ループタイ, ポーラー・タイ and ボロタイ as names of one kind of tie; no page shows a visible difference. No zh or en name of its own. No page of standing names the material of the cord."}
+{"key": "clothing:loose_scarf_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:low_top_sneakers", "outcome": "verified", "reason": ""}
+{"key": "clothing:low_waist", "outcome": "verified", "reason": ""}
 {"key": "clothing:lumberjack_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:m_65_field_jacket", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:ma_1_jacket", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:mackinaw_coat", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:maekake", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Japanese pages only; no second language. 前垂れ is also the held ja name of ek-000636 (pelvic curtain), a different sense. ja Wikipedia and Weblio also use 前掛け for aprons in general."}
+{"key": "clothing:mariniere", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only"}
 {"key": "clothing:market_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:marukubi", "outcome": "verified", "reason": ""}
+{"key": "clothing:matched_ensemble", "outcome": "verified", "reason": ""}
 {"key": "clothing:maxi_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:maxi_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:maxi_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:medashi_bo", "outcome": "unverified", "reason": "historical_background: one independent source only; note: 與バラクラバ指同一形制；「令人聯想到搶匪」有頁面支持，「聯想到滑雪者」與新舊語感差異未見日文頁面證明。"}
 {"key": "clothing:melange_fabric", "outcome": "verified", "reason": ""}
+{"key": "clothing:meriyasu_knit", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Japanese pages only. The pages give it as equal to 天竺編み and 平編み; the difference is the old word and its tie to socks and underwear."}
 {"key": "clothing:mermaid_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:mesh_cap", "outcome": "verified", "reason": ""}
 {"key": "clothing:metallic_fabric", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:mid_calf_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:mid_length", "outcome": "verified", "reason": ""}
+{"key": "clothing:middy_blouse", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only; no second language found. Pages give no length or cut beyond the sailor collar. ek-014160 sailor blouse is a close neighbour."}
 {"key": "clothing:midi_dress", "outcome": "verified", "reason": ""}
 {"key": "clothing:midi_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:midi_skirt", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Sources differ on the hem: ja Wikipedia says below the knee so that it is covered, en Wikipedia says mid-calf."}
 {"key": "clothing:military_watch", "outcome": "unverified", "reason": "historical_background: no independent source in the language of origin"}
 {"key": "clothing:mini_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:mitsuzoroi", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: No page read shows a difference in tone or usage from スリーピース; the dictionary gives them as equals, and the texts assert none. No page in a second language uses the word. The 1666 origin rests on one magazine's report and concerns the three-piece manner of dress, not the word."}
 {"key": "clothing:moccasins", "outcome": "verified", "reason": ""}
 {"key": "clothing:mock_neck", "outcome": "verified", "reason": ""}
 {"key": "clothing:mock_neck_sweater", "outcome": "verified", "reason": ""}
 {"key": "clothing:mock_neck_t_shirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:modern_pannier", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages describe the present-day underskirt. (pages in: ja; origin language ja.)"}
 {"key": "clothing:mods_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:mohair", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:monk_strap_shoes", "outcome": "verified", "reason": ""}
@@ -271,6 +383,7 @@
 {"key": "clothing:mountain_pants", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:mountain_parka", "outcome": "verified", "reason": ""}
 {"key": "clothing:muff", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:muffler", "outcome": "verified", "reason": ""}
 {"key": "clothing:mules", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:multicolor_horizontal_stripes", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:n_3b_jacket", "outcome": "verified", "reason": ""}
@@ -278,78 +391,137 @@
 {"key": "clothing:native_american_jewellery", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:native_american_pattern", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:navy_blazer", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:neck_gaiter", "outcome": "verified", "reason": ""}
 {"key": "clothing:neck_pouch", "outcome": "verified", "reason": ""}
+{"key": "clothing:neck_scarf", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: One English page only. No page separates a neck scarf from a neckerchief (ek-000221), so the difference is not proven."}
 {"key": "clothing:net_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:newspaper_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:nijubenkei", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: ガンクラブチェックと同じ柄で、弁慶格子にちなむ和名という違いだけ。和装の趣という語感を直接述べる頁面はない。第二言語の頁面はない。 ガンクラブチェック（held詞）との違いは証明されていない。"}
 {"key": "clothing:non_prescription_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:nordic_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:nylon", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:odd_jacket", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: The only page on the look says a sport coat is also known as an odd jacket; no difference in tone or period from sport coat is shown beyond what the name itself means (different from the trousers). One source, one language; no further search was possible."}
+{"key": "clothing:old_clothes_remake", "outcome": "verified", "reason": ""}
 {"key": "clothing:ombre_check", "outcome": "verified", "reason": ""}
+{"key": "clothing:one_piece", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
+{"key": "clothing:one_shoulder_bag", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Boundary with ek-000922 is thin: the dictionary says only that a bag hung on one shoulder is so called."}
+{"key": "clothing:one_shoulder_neckline", "outcome": "verified", "reason": ""}
 {"key": "clothing:one_wash_denim", "outcome": "verified", "reason": ""}
 {"key": "clothing:open_collar_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:open_collar_sweater", "outcome": "verified", "reason": ""}
+{"key": "clothing:open_pumps", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The definition of the open pump stands on the Japanese Wikipedia passage only."}
+{"key": "clothing:open_shoulder_blouse", "outcome": "verified", "reason": ""}
+{"key": "clothing:open_toe_pumps", "outcome": "verified", "reason": ""}
+{"key": "clothing:open_toe_short_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:opera_hat", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only"}
+{"key": "clothing:ortega_pattern", "outcome": "unverified", "reason": "historical_background: one independent source only; note: 與held詞（チマヨ柄等）的區別未獲證明：towelab 稱チマヨ柄為別稱。「オルテガ柄」因奧爾特加家而得名只有商店部落格說明，故未寫入文本；歷史段落只寫奇馬約織物（en Wikipedia 單一來源）。"}
+{"key": "clothing:outdoor_style", "outcome": "verified", "reason": ""}
 {"key": "clothing:outdoor_watch", "outcome": "verified", "reason": ""}
+{"key": "clothing:oval_ring_belt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Thin: the oval form rests on the book name only; other pages describe ring belts in general; Japanese only. (pages in: ja; origin language ja.)"}
+{"key": "clothing:over_knee_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:oxford_cloth", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:oxford_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:oxford_shoes", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:padded_blouson", "outcome": "verified", "reason": ""}
 {"key": "clothing:padded_jacket", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:palazzo_pants", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:panama_hat", "outcome": "verified", "reason": ""}
+{"key": "clothing:pantsu", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:parachute_pants", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:patent_leather_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:pea_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:peasant_top", "outcome": "verified", "reason": ""}
 {"key": "clothing:pedal_pushers", "outcome": "verified", "reason": ""}
+{"key": "clothing:pencil_silhouette", "outcome": "verified", "reason": ""}
 {"key": "clothing:pencil_stripe", "outcome": "verified", "reason": ""}
 {"key": "clothing:peplum", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:peplum_vest", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:pharaoh_coat", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:pierced_earrings", "outcome": "verified", "reason": ""}
 {"key": "clothing:pillow_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:pintuck_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:placket", "outcome": "verified", "reason": ""}
 {"key": "clothing:plain_pattern", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"key": "clothing:plain_pumps", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:plain_toe_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:platform_pumps", "outcome": "verified", "reason": ""}
 {"key": "clothing:platform_sneakers", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:platform_sole", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:playsuit", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only; no second language."}
 {"key": "clothing:pleated_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:pleated_trousers", "outcome": "verified", "reason": ""}
 {"key": "clothing:pleats_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:pochette", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:pocket_square", "outcome": "verified", "reason": ""}
 {"key": "clothing:polka_dot_tie", "outcome": "verified", "reason": ""}
+{"key": "clothing:polo_coat", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:polo_collar", "outcome": "verified", "reason": ""}
 {"key": "clothing:polyester", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:polyurethane", "outcome": "unverified", "reason": "historical_background: one independent source only; note: No Chinese name is given: Taiwan usage was not confirmed. As a picture word it is weak: the pages describe a polymer and a fibre, not a look."}
+{"key": "clothing:popover", "outcome": "unverified", "reason": "visual_traits en: one independent source only; historical_background: one independent source only; note: The look is the pullover shirt's; what sets popover apart (Ivy wardrobe, American prep) comes from one English site (Heddels). No second-language page uses the word; the Japanese page describes the pull-over shirt form only."}
 {"key": "clothing:prairie_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
+{"key": "clothing:prince_of_wales_check", "outcome": "verified", "reason": ""}
+{"key": "clothing:promise_ring_cord", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: 第二言語の頁面はない（英語の promise ring は指輪を指す）。語感が古いことは「当初はこう呼ばれた」という記述による。"}
 {"key": "clothing:prussian_collar", "outcome": "verified", "reason": ""}
 {"key": "clothing:puff_sleeve_blouse", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:puff_sleeve_sweater", "outcome": "verified", "reason": ""}
+{"key": "clothing:puffer_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:pullover", "outcome": "verified", "reason": ""}
 {"key": "clothing:pullover_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: one independent source only"}
+{"key": "clothing:pussy_bow", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Both pages are English; no page in a second language found."}
+{"key": "clothing:qipao", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Difference of tone from cheongsam and china dress is not proven by a page; en Wikipedia says qipao and cheongsam are interchangeable. Whether zh 旗袍 should move here is for the merger to decide."}
+{"key": "clothing:quilt", "outcome": "unverified", "reason": "historical_background: one independent source only; note: No page of standing says how the padded surface looks or which stitching design is most common."}
 {"key": "clothing:quilted_coat", "outcome": "verified", "reason": ""}
+{"key": "clothing:quilted_scarf", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Japanese pages only; no second language."}
 {"key": "clothing:ra_ra_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"key": "clothing:railroad_cap", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: One page (Murase) uses the name and gives it as another name of the work cap, with the same background; no difference from ワークキャップ is shown, and no page says it is usually hickory stripe. The traits rest on two Japanese pages, one of which uses only ワークキャップ; no second language."}
 {"key": "clothing:rain_hat", "outcome": "verified", "reason": ""}
+{"key": "clothing:rain_shoes", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages were read; usage of レインシューズ also covers boot types."}
 {"key": "clothing:ranch_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:raw_denim", "outcome": "verified", "reason": ""}
 {"key": "clothing:rayon", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:reagan_shoes", "outcome": "unverified", "reason": "historical_background: one independent source only; note: 雷根鞋名稱由來只有一個台灣購物推薦網站（my-best）說明；沒有第二個中文來源。"}
 {"key": "clothing:reindeer_pattern", "outcome": "verified", "reason": ""}
+{"key": "clothing:reiso", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
+{"key": "clothing:remade_vintage_clothing", "outcome": "verified", "reason": ""}
+{"key": "clothing:retro_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: the items and colours by decade (1950s swing dresses, cherry red, polka dots; 1970s flares, mustard, brown; 1980s shoulder-pad blazers, neon); note: The items by decade and their colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
 {"key": "clothing:riders_jacket", "outcome": "verified", "reason": ""}
+{"key": "clothing:riding_breeches", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:ringer_t_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:rock_chic", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: All of it rests on one English styling-service page (one source, one language). No history is told: that page alone cannot support it. No page says rock chic is the polished or women's version of rock style."}
+{"key": "clothing:rock_t_shirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:roll_cap", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Japanese pages only (shops and the book); no second language. A dictionary gives another sense for ロールキャップ."}
+{"key": "clothing:roll_up", "outcome": "unverified", "reason": "visual_traits ja: one independent source only"}
 {"key": "clothing:round_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:round_neck", "outcome": "verified", "reason": ""}
+{"key": "clothing:rucksack", "outcome": "verified", "reason": ""}
 {"key": "clothing:rugby_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits en: one independent source only"}
+{"key": "clothing:running_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:running_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:sabrina_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Sources differ on the length (mid-calf in 大辞泉, 八分 or 九分 in ja Wikipedia); en page covers capri pants, not the Japanese name."}
 {"key": "clothing:sacoche", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:saddle_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:safari_hat", "outcome": "verified", "reason": ""}
 {"key": "clothing:safari_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:sagging", "outcome": "verified", "reason": ""}
 {"key": "clothing:sailor_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:salopette", "outcome": "verified", "reason": ""}
+{"key": "clothing:saron", "outcome": "unverified", "reason": "historical_background: one independent source only; note: en sarong carries the same Malay background but is held as the main English name of ek-001570; the merger may wish to move it."}
+{"key": "clothing:sarouel_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:scarf_belt", "outcome": "verified", "reason": ""}
-{"key": "clothing:loose_scarf_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:sciarpina", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:sebiro", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
+{"key": "clothing:second_hand_clothes", "outcome": "verified", "reason": ""}
+{"key": "clothing:see_through_fabric", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: The older, nostalgic tone rests on one stylist quoted by one magazine. Japanese pages only."}
+{"key": "clothing:semi_flared_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages (oggi.jp and Japanese Wikipedia) support the text. (pages in: ja; origin language ja.)"}
+{"key": "clothing:sequins", "outcome": "verified", "reason": ""}
+{"key": "clothing:shades", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only English pages. A cool tone is not stated by any page; only that the word is informal."}
 {"key": "clothing:shawl_collar_cardigan", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:shearling_coat", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:shearling_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:sheath_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only English sources (Wikipedia and Wiktionary); no second language. (pages in: en; origin language en.)"}
 {"key": "clothing:sheepskin_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:sheer_fabric", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: No page writes シアー生地 itself; the pages write シアー素材. The difference from シースルー is one stylist quoted by one magazine."}
 {"key": "clothing:sherpa_fleece_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:shift_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:shirring", "outcome": "verified", "reason": ""}
@@ -358,16 +530,22 @@
 {"key": "clothing:shirt_collar", "outcome": "verified", "reason": ""}
 {"key": "clothing:shirt_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:shirt_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:shirtwaist_dress", "outcome": "unverified", "reason": "historical_background: one independent source only; note: The look told is that of the shirtdress; what sets this name apart (1950s, full skirt) rests on English Wikipedia alone and is told in the history. The Japanese dictionary (シャツウエスト) only says the word can mean a one-piece with a shirt front."}
+{"key": "clothing:short_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:short_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:short_trench_coat", "outcome": "verified", "reason": ""}
+{"key": "clothing:shotsu", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:shoulder_padding", "outcome": "verified", "reason": ""}
 {"key": "clothing:side_stripe_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:side_zip", "outcome": "verified", "reason": ""}
 {"key": "clothing:side_zip_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:signet_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:silicone_wristband", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:silk_scarf", "outcome": "verified", "reason": ""}
+{"key": "clothing:simple_style", "outcome": "verified", "reason": ""}
 {"key": "clothing:single_breasted", "outcome": "verified", "reason": ""}
 {"key": "clothing:single_riders_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:six_panel_cap", "outcome": "verified", "reason": ""}
 {"key": "clothing:skater_dress", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:skater_skirt", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:skinny_jeans", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -375,81 +553,133 @@
 {"key": "clothing:skinny_tie", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:skirt_layered_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:skort", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
+{"key": "clothing:skullcap_beanie", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Text rests on one English page only."}
+{"key": "clothing:slacks", "outcome": "verified", "reason": ""}
+{"key": "clothing:slicker", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:slim_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:slim_silhouette", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:sling_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:sling_waist_bag", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only"}
+{"key": "clothing:slingback_pump", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:slingback_pumps", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:slip_dress", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:slip_on_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:slit_jeans", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Thin: only the book (two drawings, p.63 and p.167); Japanese only, no second source."}
 {"key": "clothing:slit_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:slit_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:slouch_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:snood", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:snow_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:spats_leggings", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Japanese pages only; no second language for this Japanese coinage. That speakers hear it as dated rests on the Wikipedia account of the renaming; it also says shops returned to スパッツ after 2016."}
+{"key": "clothing:spectacles", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only English pages. \"formal or old-fashioned\" rests on the Longman label."}
 {"key": "clothing:spikes", "outcome": "verified", "reason": ""}
 {"key": "clothing:sport_coat", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"key": "clothing:sports_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:spring_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:square_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:square_cut_swim_trunks", "outcome": "verified", "reason": ""}
+{"key": "clothing:square_scarf", "outcome": "verified", "reason": ""}
 {"key": "clothing:stand_collar_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:stand_collar_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:stitching", "outcome": "verified", "reason": ""}
+{"key": "clothing:stocking_cap", "outcome": "verified", "reason": ""}
+{"key": "clothing:stockings", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:stone_ring", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Japanese pages only; no second language."}
 {"key": "clothing:straight_jeans", "outcome": "verified", "reason": ""}
 {"key": "clothing:strap_pumps", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:strappy_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:summer_knit", "outcome": "verified", "reason": ""}
+{"key": "clothing:summer_sweater", "outcome": "verified", "reason": ""}
+{"key": "clothing:sunbonnet", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:surplice_neckline", "outcome": "verified", "reason": ""}
 {"key": "clothing:suspender_pants", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:sweatshirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:sweatsuit", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only for the text."}
 {"key": "clothing:sweetheart_neckline", "outcome": "verified", "reason": ""}
 {"key": "clothing:tabi_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:taikaku", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). A police use is not proven; the army use rests on one Wikipedia article."}
 {"key": "clothing:tailored_coat", "outcome": "verified", "reason": ""}
+{"key": "clothing:tailored_collar", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages describe the form. (pages in: ja; origin language en.)"}
 {"key": "clothing:tailored_jacket", "outcome": "verified", "reason": ""}
+{"key": "clothing:tailsuit", "outcome": "verified", "reason": ""}
+{"key": "clothing:tanpan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:tapered_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:tartan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:tassel_necklace", "outcome": "verified", "reason": ""}
 {"key": "clothing:tea_dress", "outcome": "verified", "reason": ""}
+{"key": "clothing:teikiire", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 第二言語の頁面は見つからなかった。weblio は Wikipedia の転載のため別資料に数えない。"}
+{"key": "clothing:tenjiku", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Japanese pages only. 天竺 is also the name of a thick plain-weave cotton, and the Felissimo page mixes the woven and knitted senses."}
+{"key": "clothing:tennis_shoes", "outcome": "verified", "reason": ""}
+{"key": "clothing:tennis_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: The texts rest on one English site (Gentleman's Gazette), one source and one language; no page separates the look from the cricket sweater, and its writer says in a comment that he uses the two names pretty much interchangeably. 網球毛衣 is at present the Chinese name of the held cricket sweater entry and leaves it; its only page is a shop blog."}
 {"key": "clothing:thai_fisherman_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:thick_rimmed_glasses", "outcome": "verified", "reason": ""}
+{"key": "clothing:thong_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:three_piece_suit", "outcome": "verified", "reason": ""}
+{"key": "clothing:three_quarter_length", "outcome": "verified", "reason": ""}
+{"key": "clothing:thrift_store_chic", "outcome": "unverified", "reason": "visual_traits: AI summary only: colours lean to warm earth tones, soft neutrals and faded vintage shades; historical_background: one independent source only; note: Only the English Wikipedia article (with a sources banner) describes the style; no second page and no zh or ja name. The colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
+{"key": "clothing:tie_tack", "outcome": "verified", "reason": ""}
 {"key": "clothing:tiered_skirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:tights", "outcome": "verified", "reason": ""}
 {"key": "clothing:tilden_sweater", "outcome": "verified", "reason": ""}
 {"key": "clothing:tilden_vest", "outcome": "verified", "reason": ""}
 {"key": "clothing:tippet", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:top_handle_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:topcoat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The difference from a spring coat rests on English Wikipedia alone (one source, one language); no page says a topcoat is worn at any time of year. The Japanese dictionary equates トップコート with スプリングコート."}
+{"key": "clothing:tops", "outcome": "verified", "reason": ""}
+{"key": "clothing:topstitching", "outcome": "verified", "reason": ""}
+{"key": "clothing:torena", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only; visual_traits ja: sources in one language only; historical_background: sources in one language only; note: The naming by 石津謙介 rests on Japanese Wikipedia alone."}
+{"key": "clothing:toriuchi_bo", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The difference from the held word is not proven by any page, so none is asserted. No page says that the word is older or old-fashioned."}
 {"key": "clothing:tortoiseshell_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:tote_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:trench_cape", "outcome": "verified", "reason": ""}
 {"key": "clothing:triangle_scarf", "outcome": "verified", "reason": ""}
+{"key": "clothing:trucker_jacket", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only"}
 {"key": "clothing:trumpet_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:trunks", "outcome": "verified", "reason": ""}
+{"key": "clothing:tsunagi", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only"}
 {"key": "clothing:tube_socks", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:tuck", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:tuck_in", "outcome": "verified", "reason": ""}
 {"key": "clothing:tulle_skirt", "outcome": "verified", "reason": ""}
+{"key": "clothing:tuque", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only; no second language."}
 {"key": "clothing:turn_down_collar_jacket", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:turtleneck_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:tuxedo_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:tweed_jacket", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:twill", "outcome": "verified", "reason": ""}
 {"key": "clothing:twinset", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:two_piece_set", "outcome": "verified", "reason": ""}
 {"key": "clothing:tyrolean_hat", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:u_neck", "outcome": "verified", "reason": ""}
+{"key": "clothing:undogutsu", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:v_cut_vamp", "outcome": "verified", "reason": ""}
 {"key": "clothing:v_neck_cardigan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:velour", "outcome": "verified", "reason": ""}
+{"key": "clothing:vertical_stripes", "outcome": "verified", "reason": ""}
 {"key": "clothing:vest_layered_pullover", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:viscose", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:voluminous_sleeves", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages. (pages in: ja; origin language ja.)"}
+{"key": "clothing:wajian", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The difference from the held word is not proven by any page, so none is asserted. One Taiwan page for the cut-in sense, no second source; bella.tw/articles/Trends/9083 uses 挖肩 for shoulder cutouts, so the word has two senses."}
 {"key": "clothing:wallabee_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:washed_finish", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:watch_cap", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only"}
 {"key": "clothing:watch_chain", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:water_shoes", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:waxed_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:wedge_sandals", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:wellington_boots", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Whether 膠靴 and 長靴 keep to ek-003295 is for the merger; zh and ja names are from Wikipedia editions not of the origin language."}
 {"key": "clothing:wellington_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:western_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:whiskering", "outcome": "verified", "reason": ""}
 {"key": "clothing:wide_leg_jeans", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:wide_leg_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:wide_silhouette", "outcome": "verified", "reason": ""}
+{"key": "clothing:winchester_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Both pages are English; no page in a second language found (no web search available). The two pages do not explicitly contrast its tone with \"contrast-collar shirt\"."}
 {"key": "clothing:windbreaker", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:wingtip_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:work_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"key": "clothing:work_cap", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
+{"key": "clothing:work_cap", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only"}
+{"key": "clothing:work_clothes", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:work_jacket", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "clothing:work_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:work_shirt", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -458,8 +688,11 @@
 {"key": "clothing:wrap_coat", "outcome": "verified", "reason": ""}
 {"key": "clothing:wrap_dress", "outcome": "verified", "reason": ""}
 {"key": "clothing:wrap_top", "outcome": "verified", "reason": ""}
+{"key": "clothing:zigzag", "outcome": "verified", "reason": ""}
 {"key": "clothing:zip_around_wallet", "outcome": "verified", "reason": ""}
+{"key": "clothing:zip_off_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:zip_up", "outcome": "verified", "reason": ""}
+{"key": "clothing:zip_up_hoodie", "outcome": "verified", "reason": ""}
 {"key": "design:akamoji_kei", "outcome": "verified", "reason": ""}
 {"key": "design:all_black_outfit", "outcome": "verified", "reason": ""}
 {"key": "design:aomoji_kei", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -492,7 +725,7 @@
 {"key": "design:korean_fashion", "outcome": "verified", "reason": ""}
 {"key": "design:mannish_style", "outcome": "verified", "reason": ""}
 {"key": "design:menslike_style", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
-{"key": "design:mode_fashion", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
+{"key": "design:mode_fashion", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only"}
 {"key": "design:mojikei", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
 {"key": "design:monochrome_outfit", "outcome": "verified", "reason": ""}
 {"key": "design:natural_style", "outcome": "verified", "reason": ""}
@@ -501,18 +734,19 @@
 {"key": "design:old_money", "outcome": "verified", "reason": ""}
 {"key": "design:one_tone_outfit", "outcome": "verified", "reason": ""}
 {"key": "design:onii_kei", "outcome": "verified", "reason": ""}
-{"key": "design:otona_gyaru", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: one independent source only"}
+{"key": "design:otona_gyaru", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: sources in one language only"}
 {"key": "design:resort_style", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "design:rock_fashion", "outcome": "verified", "reason": ""}
 {"key": "design:ryousangata", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "design:semi_formal", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"key": "design:sexy_style", "outcome": "verified", "reason": ""}
-{"key": "design:shibuya_kei_fashion", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
+{"key": "design:shibuya_kei_fashion", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only"}
 {"key": "design:sporty_style", "outcome": "verified", "reason": ""}
 {"key": "design:surfer_style", "outcome": "verified", "reason": ""}
 {"key": "design:trad_style", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"key": "design:vsco_girl", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"key": "design:waist_mark", "outcome": "verified", "reason": ""}
+{"key": "objects:carabiner", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: no independent source in the language of origin"}
 {"id": "ek-000010", "outcome": "verified", "reason": ""}
 {"id": "ek-000013", "outcome": "verified", "reason": ""}
 {"id": "ek-000019", "outcome": "verified", "reason": ""}
@@ -588,6 +822,7 @@
 {"id": "ek-000476", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-000478", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-000481", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
+{"id": "ek-000486", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-000495", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"id": "ek-000509", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-000517", "outcome": "verified", "reason": ""}
@@ -599,6 +834,7 @@
 {"id": "ek-000574", "outcome": "verified", "reason": ""}
 {"id": "ek-000588", "outcome": "verified", "reason": ""}
 {"id": "ek-000612", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"id": "ek-000633", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-000639", "outcome": "verified", "reason": ""}
 {"id": "ek-000642", "outcome": "verified", "reason": ""}
 {"id": "ek-000644", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
@@ -633,12 +869,14 @@
 {"id": "ek-000962", "outcome": "verified", "reason": ""}
 {"id": "ek-000965", "outcome": "verified", "reason": ""}
 {"id": "ek-000984", "outcome": "verified", "reason": ""}
+{"id": "ek-001012", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-001035", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001039", "outcome": "verified", "reason": ""}
 {"id": "ek-001048", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001085", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"id": "ek-001126", "outcome": "verified", "reason": ""}
 {"id": "ek-001139", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"id": "ek-001141", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-001158", "outcome": "verified", "reason": ""}
 {"id": "ek-001161", "outcome": "verified", "reason": ""}
 {"id": "ek-001162", "outcome": "verified", "reason": ""}
@@ -654,6 +892,7 @@
 {"id": "ek-001298", "outcome": "verified", "reason": ""}
 {"id": "ek-001316", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-001355", "outcome": "verified", "reason": ""}
+{"id": "ek-001359", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-001367", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-001368", "outcome": "verified", "reason": ""}
 {"id": "ek-001403", "outcome": "verified", "reason": ""}
@@ -752,6 +991,7 @@
 {"id": "ek-003883", "outcome": "verified", "reason": ""}
 {"id": "ek-003898", "outcome": "verified", "reason": ""}
 {"id": "ek-003948", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"id": "ek-003965", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-003972", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-003989", "outcome": "verified", "reason": ""}
 {"id": "ek-004040", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -815,6 +1055,8 @@
 {"id": "ek-005889", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-005940", "outcome": "verified", "reason": ""}
 {"id": "ek-006018", "outcome": "verified", "reason": ""}
+{"id": "ek-006019", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-006061", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-006077", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-006200", "outcome": "verified", "reason": ""}
 {"id": "ek-006213", "outcome": "verified", "reason": ""}
@@ -823,6 +1065,7 @@
 {"id": "ek-006407", "outcome": "verified", "reason": ""}
 {"id": "ek-006681", "outcome": "verified", "reason": ""}
 {"id": "ek-006744", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
+{"id": "ek-006781", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-006802", "outcome": "unverified", "reason": "historical_background: sources in one language only; visual_traits: sources in one language only"}
 {"id": "ek-006824", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-006884", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -834,6 +1077,7 @@
 {"id": "ek-009476", "outcome": "verified", "reason": ""}
 {"id": "ek-009603", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-009616", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"id": "ek-009647", "outcome": "verified", "reason": ""}
 {"id": "ek-009722", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-009732", "outcome": "verified", "reason": ""}
 {"id": "ek-009766", "outcome": "verified", "reason": ""}
@@ -898,8 +1142,12 @@
 {"id": "ek-012952", "outcome": "verified", "reason": ""}
 {"id": "ek-013177", "outcome": "verified", "reason": ""}
 {"id": "ek-013220", "outcome": "verified", "reason": ""}
+{"id": "ek-013277", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-013364", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
 {"id": "ek-013484", "outcome": "verified", "reason": ""}
+{"id": "ek-013516", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-013583", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
+{"id": "ek-013584", "outcome": "unverified", "reason": "visual_traits: no text; the row of the book came to this held word after the research"}
 {"id": "ek-013604", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-013721", "outcome": "verified", "reason": ""}
 {"id": "ek-013889", "outcome": "verified", "reason": ""}
@@ -911,6 +1159,7 @@
 {"id": "ek-014082", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014162", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014163", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
+{"id": "ek-014164", "outcome": "unverified", "reason": "visual_traits: held text of an earlier change, not checked in this one; historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014173", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014174", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014194", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
@@ -919,4 +1168,3 @@
 {"id": "ek-014208", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"id": "ek-014210", "outcome": "unverified", "reason": "historical_background: held text of an earlier change, not checked in this one"}
 {"id": "ek-014211", "outcome": "unverified", "reason": "historical_background: one independent source only"}
-{"key": "objects:carabiner", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: no independent source in the language of origin"}

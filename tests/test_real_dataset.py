@@ -120,18 +120,13 @@ HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word out
 CLOTHING_LISTS = {
     "aat", "fashionpedia", "kfashion-aihub", "styles", "topism", "wikipedia-ja", "wikipedia-ko", "wikipedia-zh", "x-memory",
 }
-CLOTHING_NAMES_WITH_TWO_SENSES = {  # main name of a clothing word -> the older word that means something else
-    "canvas": "ek-006494", "whiskers": "ek-002204", "ボーイッシュ": "ek-002140", "裏地": "ek-001356", "肩パッド": "ek-002007",
-    "開襟シャツ": "ek-002351", "燈籠褲": "ek-003989", "ミュール": "ek-011741", "圓領": "ek-011827", "culottes": "ek-014055",
-    "scarf ring": "ek-014187", "iライン": "ek-011303", "v-cut": "ek-011702", "毛皮": "ek-006098",
-}
 BOOK_HEADINGS = {"COLUMN", "上品カジュアル系", "ギャル系", "個性派系"}  # of pages that belong to none of the 54 styles
-# Excepted: lollipops, チロリアン (Tyrolean), カロリーヌ (Caroline), and the names of the dress style Lolita fashion (the user's decision of
-# 2026-12-25). The names in
+# Excepted: lollipops, チロリアン (Tyrolean), カロリーヌ (Caroline), テロリスト (terrorist), and the names of the dress
+# style Lolita fashion (the user's decision of 2026-12-25). The names in
 # DRESS_STYLES pass as whole names only, so not as a part of a longer word in kanji or katakana.
 DRESS_STYLES = "(?<![一-鿿ァ-ヺー])(?:ミリ|黒|白|カジュ|デコ|華|姫|王子)ロリ(?![一-鿿ァ-ヺー])|(?:古典|甜|和[風风]|哥德)[蘿萝]莉(?![一-鿿])"
 WORDS_FOR_MINORS = (
-    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)ロリ(?!ポップ|ィタ|ータ|アン|ーヌ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
+    "(?<!甘)(?<!ゴス)(?<!クラ)(?<!和)(?<!テ)ロリ(?!ポップ|ィタ|ータ|アン|ーヌ)", "ロリコン", "ロリ[ーィ]タ[・ ]?コンプレックス",
     "ショタ", "幼女", "[蘿萝]莉(?!塔)", "[蘿萝洛][莉麗丽]塔(?:情[結结]|控)", "正太",
 )
 FORMERLY_EXCLUDED = [  # the tags that inputs/exclusions.jsonl held until 2026-12-25
@@ -202,9 +197,10 @@ def spelling(text):
 
 
 def test_every_reason_for_a_missing_quote_has_a_chinese_text(dataset):
-    reasons = {row["reason"] for record in dataset.records.values() for row in record["source_quotes"]} - {None}
+    shown = {row["reason"] for record in dataset.records.values() for row in record["source_quotes"]} - {None}
+    kept = {row["reason"] for row in read_rows(INPUTS / "records" / "source-quotes.jsonl")} - {None}  # shown once its text is verified
 
-    assert reasons and reasons <= NO_QUOTE_REASONS.keys()
+    assert shown and shown <= kept <= NO_QUOTE_REASONS.keys()
 
 
 # Acceptance 8 of the first dataset
@@ -913,8 +909,7 @@ def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
 @pytest.mark.parametrize(("last_before", "research", "two_senses"), [
     (LAST_BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
     (LAST_BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
-    (LAST_BEFORE_CLOTHING, CLOTHING_RESEARCH, CLOTHING_NAMES_WITH_TWO_SENSES),
-], ids=["camera", "hair", "clothing"])
+], ids=["camera", "hair"])
 def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses):
     before = {key for key in dataset.entries if key <= last_before}
     owners = {}
@@ -929,6 +924,56 @@ def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses
 
     assert added and not {entry["id"] for entry in added} & before
     assert shared == two_senses
+
+
+def shared_names(dataset):
+    """Return {(name, language): ids} of the names that the clothing change added and that stand on two entries or more."""
+    held = {}
+    for key in dataset.domain_entries["visual-basics"]:
+        for language in LANGUAGES:
+            for text in names_in(dataset.entries[key], language):
+                held.setdefault((text, language), set()).add(key)
+    added = {
+        (normalise(name["value"]), language)
+        for row, _ in camera_words(dataset, CLOTHING_RESEARCH) for language in LANGUAGES
+        for name in [row["names"].get(language), *row["synonyms"].get(language, [])] if name
+    }
+    return {place: sorted(held[place]) for place in added if len(held.get(place, ())) > 1}
+
+
+def names_in(entry, language):
+    names = [entry["names"][language], *(entry["synonyms"].get(language) or [])]
+    return {normalise(text) for name in names if name for text in (name["value"], name.get("original", name["value"]))}
+
+
+def test_name_of_a_clothing_word_stands_on_two_entries_only_with_a_reason(dataset):
+    rows = read_rows(CLOTHING_RESEARCH / "shared-names.jsonl")
+    ids = {entry["id"] for row, entry in camera_words(dataset, CLOTHING_RESEARCH) if "key" in row and entry}
+
+    assert ids and min(ids) > LAST_BEFORE_CLOTHING
+    assert [row["name"] for row in rows if not row["reason"].strip()] == []
+    assert {(row["name"], row["language"]): row["ids"] for row in rows} == shared_names(dataset)
+
+
+def test_row_of_the_book_and_the_lists_points_to_an_entry_with_its_word(dataset):
+    """A row whose word is no name of its entry says why it stands there."""
+    ids, unexplained = selected_ids(), []
+    for table in ("book-review.jsonl", "list-review.jsonl"):
+        for row in read_rows(CLOTHING_RESEARCH / table):
+            if row["key_or_id"] and not row["reason"].strip():
+                entry = dataset.entries[ids.get(row["key_or_id"], row["key_or_id"])]
+                if all(normalise(row["row"]) not in names_in(entry, language) for language in LANGUAGES):
+                    unexplained.append((row["row"], entry["id"]))
+
+    assert unexplained == []
+
+
+def test_every_style_of_the_book_is_listed_among_the_fashion_styles(dataset, lookup):
+    ids = selected_ids()
+    styles = {ids.get(row["key_or_id"], row["key_or_id"]) for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    listed = {word["id"] for word in lookup("design", "fashion-style", "--all")[1]["results"]}
+
+    assert styles and styles - listed == set()
 
 
 def unexplained_gaps(rows, dataset):

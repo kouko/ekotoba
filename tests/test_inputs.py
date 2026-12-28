@@ -174,7 +174,7 @@ BARRED_FOR_CLOTHING = {
     "countrylife.co.uk", "ourlette.com", "rakuten.co.jp", "rakuten.ne.jp", "elle.com", "thecreativecurator.com",
     "textileglossary.com", "mellysews.com", "pastemagazine.com", "puracashmere.com", "strathberry.com",
     "sciencehistory.org", "vitalydesign.com", "degsandsal.com", "menswearhouse.com", "feebee.com.tw", "jckonline.com",
-    "inquirer.com", "irishexaminer.com",
+    "inquirer.com", "irishexaminer.com", "ehow.com", "hm.com", "mammut.com",
 }
 VERIFIED_BEFORE_THE_SCAN = {
     "style:super8_home_movie", "style:y2k_digicam", "high-key_lighting", "direct_on_camera_flash",
@@ -790,8 +790,9 @@ def terms_without_a_name(result):
     # The words of 2026-12-25-expand-design-fields may lack a Chinese or Japanese name (its REQ-5).
     terms = [row["id"] for row in stored("records/required")
              if row["kind"] == "term" and row["id"] <= LAST_ID_BEFORE_DESIGN]
-    # A name that no page or book gives a hair word stays empty, with the reason in this list.
-    explained = {(row["id"], row["language"]) for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl") if row["reason"]}
+    # A name that no page or book gives a hair or clothing word stays empty, with the reason in these lists.
+    lists = read_rows(HAIR_RESEARCH / "missing-names.jsonl") + read_rows(CLOTHING_RESEARCH / "missing-names.jsonl")
+    explained = {(row.get("id"), row["language"]) for row in lists if row["reason"]}
     return [(keys[term], language) for term in terms for language, name in entries[term]["names"].items()
             if not name and (term, language) not in explained]
 
@@ -1131,13 +1132,22 @@ def test_every_clothing_word_is_verified_or_explained(built):
 def test_clothing_word_with_unsupported_text_stays_unverified(built, capsys):
     labels = {"visual_traits": "視覺特徵：", "historical_background": "歷史背景："}
     explained = {word: fields for word, fields in unverified_clothing_fields().items() if word in described_clothing_words()}
+    ids, without_text = {row["key"]: row["id"] for row in stored("selection")}, set()
+    said_to_have_none = {
+        row.get("id") or ids[row["key"]] for row in read_rows(CLOTHING_RESEARCH / "text-outcomes.jsonl")
+        if row["reason"].startswith("visual_traits: no text")
+    }
 
     assert explained
     for word, fields in explained.items():
         assert main(["show", word], root=built[1]) == 0
         shown = capsys.readouterr().out.splitlines()
+        if all(line.endswith("（無資料）") for line in shown if any(label in line for label in labels.values())):
+            without_text.add(word)
+            continue
         marks = {field: ["；未查證" in line for line in shown if labels[field] in line] for field in fields}
         assert marks == {field: [language in texts for language in ("zh", "ja", "en")] for field, texts in fields.items()}, word
+    assert without_text == said_to_have_none
 
 
 CLOTHING_COLOURS = {
