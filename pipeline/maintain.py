@@ -378,11 +378,13 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
         if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
             raise Refused(f"第 {idx} 行缺少 visual_traits（至少需一種語言）")
-        if "historical_background" in row and (
-            not isinstance(background, dict)
-            or not any(isinstance(v, str) and v.strip() for v in background.values())
-        ):
-            raise Refused(f"第 {idx} 行 historical_background 格式錯誤（需語言代碼對應非空字串）")
+        if "historical_background" in row:
+            if (
+                not isinstance(background, dict)
+                or set(background) != set(LANGUAGES)
+                or not all(isinstance(background[lang], str) and background[lang].strip() for lang in LANGUAGES)
+            ):
+                raise Refused(f"第 {idx} 行 historical_background 需 zh、ja、en 三種語言皆為非空字串")
         if not isinstance(refs, list) or not refs:
             raise Refused(f"第 {idx} 行缺少 references")
         for ref in refs:

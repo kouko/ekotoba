@@ -149,6 +149,7 @@ def test_add_words_writes_historical_background_research_rows(tmp_path, capsys):
                 "historical_background": {
                     "zh": "1960年代日本量產家具的代表作品。",
                     "ja": "1960年代の日本の量産家具を代表する一脚。",
+                    "en": "A representative piece of 1960s Japanese mass-produced furniture.",
                 },
                 "references": [{"title": "Karimoku 60", "url": "https://www.karimoku60.com/", "language": "ja"}],
             },
@@ -165,8 +166,9 @@ def test_add_words_writes_historical_background_research_rows(tmp_path, capsys):
     assert [(r["id"], r["language"], r["value"]) for r in background] == [
         ("ek-000011", "zh", "1960年代日本量產家具的代表作品。"),
         ("ek-000011", "ja", "1960年代の日本の量産家具を代表する一脚。"),
+        ("ek-000011", "en", "A representative piece of 1960s Japanese mass-produced furniture."),
     ]
-    assert [r["origin_language"] for r in background] == ["zh", "ja"]
+    assert [r["origin_language"] for r in background] == ["zh", "ja", "en"]
     assert all(r["derived_from"] == [] and r["origin_language_note"] is None for r in background)
     assert all(r["references"][0]["url"] == "https://www.karimoku60.com/" for r in background)
 
@@ -200,7 +202,11 @@ def test_add_words_enriches_only_missing_background_for_existing_key(tmp_path, c
                 "subcategory": "objects/furniture",
                 "names": {"zh": "既有椅子"},
                 "visual_traits": {"zh": "不應覆蓋的新外形"},
-                "historical_background": {"zh": "木椅的歷史背景。", "ja": "木椅子の歴史的背景。"},
+                "historical_background": {
+                    "zh": "木椅的歷史背景。",
+                    "ja": "木椅子の歴史的背景。",
+                    "en": "The chair's historical background.",
+                },
                 "references": [{"title": "Ref", "url": "https://example.com/chair", "language": "zh"}],
             },
         ],
@@ -215,6 +221,7 @@ def test_add_words_enriches_only_missing_background_for_existing_key(tmp_path, c
         ("visual_traits", "zh", "既有四腳木椅"),
         ("historical_background", "zh", "木椅的歷史背景。"),
         ("historical_background", "ja", "木椅子の歴史的背景。"),
+        ("historical_background", "en", "The chair's historical background."),
     ]
 
     # A rerun with different background text skips the key and replaces nothing.
@@ -226,7 +233,11 @@ def test_add_words_enriches_only_missing_background_for_existing_key(tmp_path, c
                 "subcategory": "objects/furniture",
                 "names": {"zh": "既有椅子"},
                 "visual_traits": {"zh": "不應覆蓋的新外形"},
-                "historical_background": {"zh": "不應覆蓋的背景。"},
+                "historical_background": {
+                    "zh": "不應覆蓋的背景。",
+                    "ja": "上書きしない背景。",
+                    "en": "Background that must not overwrite.",
+                },
                 "references": [{"title": "Ref", "url": "https://example.com/chair", "language": "zh"}],
             },
         ],

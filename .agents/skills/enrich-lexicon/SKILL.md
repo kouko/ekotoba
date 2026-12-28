@@ -28,7 +28,11 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
   "source": "web-page",
   "names": {"zh": "Karimoku K 椅", "ja": "カリモク60 Kチェア", "en": "Karimoku K-Chair"},
   "visual_traits": {"zh": "細窄木質扶手配深綠莫凱特絨面拉釦靠背的單人沙發椅"},
-  "historical_background": {"zh": "1960 年代日本量產家具的代表作，以細窄扶手與低座高聞名"},
+  "historical_background": {
+    "zh": "1960 年代日本量產家具的代表作，以細窄扶手與低座高聞名",
+    "ja": "1960年代の日本の量産家具を代表する一脚で、細い肘掛けと低い座面で知られる",
+    "en": "A representative piece of 1960s Japanese mass-produced furniture, known for its slim armrests and low seat height"
+  },
   "references": [{"title": "Karimoku 60", "url": "https://www.karimoku60.com/", "language": "ja"}]
 }
 ```
@@ -36,7 +40,7 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
 - `source` (optional): defaults to `"web-page"`. For books, use the registered source ID in `inputs/sources.json` (e.g. `"book-seiyou-fashion-nenpyo"`).
 - `references[].url`: must start with `http://`, `https://`, or `urn:isbn:` (for books: `urn:isbn:<ISBN>#page=<N>`). URLs on `donmai.us` or `pixiv.net` (including subdomains) are rejected by `pipeline/records.py`.
 - `names` and `visual_traits`: at least one non-empty language entry (`zh`, `ja`, or `en`).
-- `historical_background` (optional): same language-map format as `visual_traits`. Fill it only when a citable source supports the text — never guess. Existing values are never overwritten; only missing languages are appended.
+- `historical_background` (optional): when present, must provide all three languages `zh`, `ja`, and `en` together, each a non-empty string, with no other language keys. Fill it only when a citable source supports the text — never guess. Existing values are never overwritten; only missing languages are appended.
 - `subcategory`: must exist in `inputs/categories.json`.
 
 ## Two Modes

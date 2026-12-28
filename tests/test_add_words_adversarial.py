@@ -213,9 +213,25 @@ def test_invalid_secondary_categories_rejected(tmp_path):
     assert _snapshot_inputs(inputs) == before
 
 
-@pytest.mark.parametrize("bad_background", [None, "文字", ["文字"], {}, {"zh": ""}, {"zh": None}, {"zh": 123}])
+@pytest.mark.parametrize(
+    "bad_background",
+    [
+        None,
+        "文字",
+        ["文字"],
+        {},
+        {"zh": ""},
+        {"zh": None},
+        {"zh": 123},
+        {"zh": "只有中文"},
+        {"zh": "中文", "ja": "日本語"},
+        {"zh": "中文", "ja": "日本語", "en": ""},
+        {"zh": "中文", "ja": "日本語", "en": 123},
+        {"zh": "中文", "ja": "日本語", "en": "English", "fr": "Français"},
+    ],
+)
 def test_invalid_historical_background_refused(tmp_path, bad_background):
-    """historical_background, when present, must be a language map with a non-empty string."""
+    """historical_background, when present, must give non-empty zh, ja and en strings, with no extra language."""
     inputs = _make_inputs(tmp_path)
     before = _snapshot_inputs(inputs)
     batch = tmp_path / "bad_background.jsonl"
