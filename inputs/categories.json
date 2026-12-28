@@ -84,7 +84,8 @@
           "subcategories": [
             {"id": "clothing/tops", "name": {"zh": "上衣與外套", "en": "Tops and outerwear"}, "holds": "shirts, sweaters, vests, jackets, coats, cloaks"},
             {"id": "clothing/bottoms-dresses", "name": {"zh": "裙裝、褲裝與洋裝", "en": "Skirts, trousers and dresses"}},
-            {"id": "clothing/uniforms", "name": {"zh": "制服與工作服", "en": "Uniforms and work clothes"}, "holds": "uniforms of schools, services, teams and jobs; aprons"},
+            {"id": "clothing/uniforms", "name": {"zh": "制服與工作服", "en": "Uniforms and work clothes"}, "holds": "uniforms of services, teams and jobs; aprons; school uniforms belong to school-uniform"},
+            {"id": "clothing/school-uniform", "name": {"zh": "學校制服", "en": "School uniforms"}, "holds": "school uniforms of all styles and schools, both real and fictional; garment parts and details keep their part subcategory with school-uniform as a secondary category"},
             {"id": "clothing/traditional", "name": {"zh": "傳統服飾", "en": "Traditional dress"}, "holds": "dress of a culture or a past age, religious robes, cloth wraps"},
             {"id": "clothing/swimwear", "name": {"zh": "泳裝", "en": "Swimwear"}},
             {"id": "clothing/outfits", "name": {"zh": "全身套裝與扮裝", "en": "Full-body outfits and costumes"}, "holds": "bodysuits, leotards, protective suits, costumes; not dresses, uniforms or swimwear"},
