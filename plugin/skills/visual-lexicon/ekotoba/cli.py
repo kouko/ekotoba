@@ -238,8 +238,8 @@ CANDIDATES_SHOWN = 5
 # The least difflib ratio of a similar spelling. At 0.80, masterpiece resembles mantelpiece.
 SIMILAR = 0.85
 USAGE = """\
-用法：ekotoba search <詞彙...> [--domain <領域>] [--all] [--json]
-      ekotoba find <想法...> [--limit <筆數>] [--json]
+用法：ekotoba search <詞彙...> [--domain <領域>] [--subcategory <子分類編號>] [--sort balanced|record|tag] [--all] [--json]
+      ekotoba find <想法...> [--subcategory <子分類編號>] [--sort balanced|record|tag] [--limit <筆數>] [--json]
       ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
@@ -253,7 +253,8 @@ NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
 
 # How well an entry matches, best first.
-EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, DESCRIPTION = range(5)
+EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, SUBSTRING, DESCRIPTION = range(6)
+SORT_MODES = ("balanced", "record", "tag")
 TEXT_FIELDS = {"descriptions", "visual_traits", "historical_background"}  # those that match at the level DESCRIPTION
 
 # The dot between the parts of a name, in the ways it is written. It touches a letter,
@@ -332,9 +333,13 @@ def _parse(argv):
     search = add_command("search", _search)
     search.add_argument("words", nargs="+")
     search.add_argument("--domain")
+    search.add_argument("--subcategory")
+    search.add_argument("--sort", default="balanced")
     search.add_argument("--all", action="store_true")
     find = add_command("find", _find)
     find.add_argument("ideas", nargs="+", type=_idea)
+    find.add_argument("--subcategory")
+    find.add_argument("--sort", default="balanced")
     find.add_argument("--limit", type=int, default=CANDIDATES_SHOWN)
     pool = add_command("pool", _pool)
     pool.add_argument("--subcategory", required=True)
@@ -428,22 +433,27 @@ def _search(arguments, dataset):
             raise CommandError("unknown_domain", message, domains=domains)
         visible = dataset.domain_entries[arguments.domain]
 
+    _check_sort(arguments.sort)
+    if arguments.subcategory is not None:
+        _check_subcategory(arguments.subcategory, dataset)
     role = _id_named(" ".join(arguments.words), ROLES) if arguments.domain == CREATOR_DOMAIN else None
     ranked = []
     creator_total = 0
     for entry_id in visible:
         entry = dataset.entries[entry_id]
+        if arguments.subcategory is not None and not _in_subcategory(entry, arguments.subcategory):
+            continue
         record = dataset.records.get(entry_id)
         match = _role_match(record, role) if role else _match(_searched_texts(entry, record), arguments.words)
         if match and arguments.domain is None and entry["domain"] == CREATOR_DOMAIN:
             creator_total += 1
         elif match:
             level, field, text = match
-            ranked.append((_order(level, entry), _result(entry, record, field, text)))
-    ranked.sort(key=lambda item: item[0])
+            ranked.append((level, entry, record, _result(entry, record, field, text)))
+    ranked = _rank_items(ranked, arguments.sort)
 
     total = len(ranked)
-    results = [result for _, result in (ranked if arguments.all else ranked[:SHOWN])]
+    results = [item[3] for item in (ranked if arguments.all else ranked[:SHOWN])]
     report = {"total": total, "creator_total": creator_total, "results": results}
     if not results and not creator_total:
         return 1, report, "找不到相符的詞\n可以換一個詞，或改用描述詢問 agent"
@@ -455,27 +465,103 @@ def _search(arguments, dataset):
     return 0, report, "\n".join(lines)
 
 
+def _check_sort(mode):
+    if mode not in SORT_MODES:
+        message = f"沒有這個排序模式：{mode}\n可用的模式：{'、'.join(SORT_MODES)}"
+        raise CommandError("invalid_sort", message, sort=mode, modes=list(SORT_MODES))
+
+
+def _check_subcategory(subcategory, dataset):
+    valid = {
+        sub["id"]
+        for domain in dataset.catalogue["domains"]
+        for category in domain["categories"]
+        for sub in category["subcategories"]
+    }
+    if subcategory not in valid:
+        message = f"沒有這個子分類：{subcategory}"
+        raise CommandError("unknown_subcategory", message, subcategory=subcategory)
+
+
+def _in_subcategory(entry, subcategory):
+    return entry["subcategory"]["value"] == subcategory or any(
+        place["value"] == subcategory for place in entry["secondary_categories"]
+    )
+
+
 def _order(level, entry):
     """Return the sort key of an entry that matches at this level: the better match, then the more used."""
     count = _content(entry["usage_count"])
     return level, count is None, -(count or 0), entry["id"]
 
 
+def _rank_items(items, mode="balanced"):
+    """Sort `(level, entry, record, *rest)` according to `mode`."""
+    if mode == "tag":
+        return sorted(items, key=lambda item: _order(item[0], item[1]))
+    if mode == "record":
+        return sorted(
+            items,
+            key=lambda item: (
+                item[0],
+                _verifier(item[2]) is None,
+                item[2] is None,
+                (count := _content(item[1]["usage_count"])) is None,
+                -(count or 0),
+                item[1]["id"],
+            ),
+        )
+    by_level = {}
+    for item in items:
+        by_level.setdefault(item[0], []).append(item)
+    out = []
+    for level in sorted(by_level):
+        bucket = by_level[level]
+        with_rec = sorted(
+            [item for item in bucket if item[2] is not None],
+            key=lambda item: (
+                _verifier(item[2]) is None,
+                (count := _content(item[1]["usage_count"])) is None,
+                -(count or 0),
+                item[1]["id"],
+            ),
+        )
+        without_rec = sorted(
+            [item for item in bucket if item[2] is None],
+            key=lambda item: (
+                (count := _content(item[1]["usage_count"])) is None,
+                -(count or 0),
+                item[1]["id"],
+            ),
+        )
+        for i in range(max(len(with_rec), len(without_rec))):
+            if i < len(with_rec):
+                out.append(with_rec[i])
+            if i < len(without_rec):
+                out.append(without_rec[i])
+    return out
+
+
 def _find(arguments, dataset):
+    _check_sort(arguments.sort)
+    if arguments.subcategory is not None:
+        _check_subcategory(arguments.subcategory, dataset)
     names = {domain["id"]: _category_names(domain) for domain in dataset.catalogue["domains"]}
     searched = []  # prepared once, because normalising the texts takes most of the time of a search
     for entry_id, entry in dataset.entries.items():
+        if arguments.subcategory is not None and not _in_subcategory(entry, arguments.subcategory):
+            continue
         record = dataset.records.get(entry_id)
         searched.append((entry, record, _searched_texts(entry, record)))
     if arguments.limit is not None and arguments.limit < 1:
         raise CommandError("usage", USAGE)
     limit = arguments.limit if arguments.limit is not None else CANDIDATES_SHOWN
-    results = [_found(query, phrasings, searched, names, limit) for query, phrasings in arguments.ideas]
+    results = [_found(query, phrasings, searched, names, limit, arguments.sort) for query, phrasings in arguments.ideas]
     code = 0 if all(result["total"] for result in results) else 1
     return code, {"results": results}, "\n".join(_found_text(result) for result in results)
 
 
-def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN):
+def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode="balanced"):
     """Return the result of the find report for one idea."""
     ranked = []
     creator_total = 0
@@ -485,8 +571,8 @@ def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN):
             creator_total += 1
         elif matches:
             (level, field, text), phrasing = min(matches, key=lambda match: match[0][0])
-            ranked.append((_order(level, entry), entry, record, field, text, phrasing))
-    ranked.sort(key=lambda item: item[0])
+            ranked.append((level, entry, record, field, text, phrasing))
+    ranked = _rank_items(ranked, sort_mode)
     candidates = []
     for _, entry, record, field, text, phrasing in ranked[:limit]:
         places = {
@@ -602,7 +688,18 @@ def _match(texts, words):
         if contained:
             missing -= contained
             if query not in spellings:
-                level = max(level, JOINED_NAME if is_joined_name else PARTIAL)
+                if is_joined_name:
+                    level = max(level, JOINED_NAME)
+                elif any(
+                    word.isascii() and not any(
+                        re.search(rf"(?<![a-z0-9]){re.escape(word)}(?![a-z0-9])", spelling)
+                        for spelling in spellings
+                    )
+                    for word in contained
+                ):
+                    level = max(level, SUBSTRING)
+                else:
+                    level = max(level, PARTIAL)
             found.append((level, -len(contained), field, text))
     if missing:
         return None
