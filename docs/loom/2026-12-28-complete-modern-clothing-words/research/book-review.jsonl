@@ -3931,7 +3931,7 @@
 {"list": "9784046063106", "row": "アニマル柄ファーバッグ", "page": 237, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-001048", "ek-000537", "ek-000228"]}
 {"list": "9784046063106", "row": "イラストリング", "page": 237, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000414", "illustrated face"]}
 {"list": "9784046063106", "row": "キャラクター柄", "page": 237, "style": "原宿系", "outcome": "held", "key_or_id": "ek-003489", "reason": "Character print."}
-{"list": "9784046063106", "row": "ギンガムチェック柄", "page": 237, "style": "原宿系", "outcome": "held", "key_or_id": "ek-012006", "reason": "Gingham check; ek-010021 is the gingham cloth."}
+{"list": "9784046063106", "row": "ギンガムチェック柄", "page": 237, "style": "原宿系", "outcome": "held", "key_or_id": "ek-012006", "reason": "A name of the entry with the general word 柄."}
 {"list": "9784046063106", "row": "クリアバッグ", "page": 237, "style": "原宿系", "outcome": "added", "key_or_id": "clothing:clear_bag", "reason": ""}
 {"list": "9784046063106", "row": "シリコンブレスレット", "page": 237, "style": "原宿系", "outcome": "added", "key_or_id": "clothing:silicone_wristband", "reason": ""}
 {"list": "9784046063106", "row": "ストロベリーリング", "page": 237, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000414", "strawberry"]}
@@ -4217,7 +4217,7 @@
 {"list": "9784046063106", "row": "中綿ブルゾン", "page": 257, "style": "量産型", "outcome": "added", "key_or_id": "clothing:padded_blouson", "reason": "A blouson with filling, short and gathered at the hem."}
 {"list": "9784046063106", "row": "切替デザインスカート", "page": 257, "style": "量産型", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000013"]}
 {"list": "9784046063106", "row": "エナメルシューズ", "page": 258, "style": "量産型", "outcome": "added", "key_or_id": "clothing:patent_leather_shoes", "reason": ""}
-{"list": "9784046063106", "row": "ギンガムチェック柄", "page": 258, "style": "量産型", "outcome": "held", "key_or_id": "ek-012006", "reason": "Gingham check; ek-010021 is the gingham cloth."}
+{"list": "9784046063106", "row": "ギンガムチェック柄", "page": 258, "style": "量産型", "outcome": "held", "key_or_id": "ek-012006", "reason": "A name of the entry with the general word 柄."}
 {"list": "9784046063106", "row": "シフォン素材", "page": 258, "style": "量産型", "outcome": "held", "key_or_id": "ek-009793", "reason": "Chiffon."}
 {"list": "9784046063106", "row": "ストラップバッグ", "page": 258, "style": "量産型", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000180", "ek-001740"]}
 {"list": "9784046063106", "row": "チュール素材", "page": 258, "style": "量産型", "outcome": "held", "key_or_id": "ek-010710", "reason": "Tulle."}

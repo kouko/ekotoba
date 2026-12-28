@@ -1834,7 +1834,7 @@
 {"list": "kfashion-aihub", "row": "아가일", "outcome": "held", "key_or_id": "ek-001953", "reason": "A Korean word for it; the dataset keeps no Korean names."}
 {"list": "topism", "row": "アーガイル", "outcome": "held", "key_or_id": "ek-001953", "reason": "A short or another written form of a name of the entry."}
 {"list": "topism", "row": "市松模様", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "topism", "row": "ギンガムチェック", "outcome": "held", "key_or_id": "ek-010021", "reason": "The name of the entry with the general word for a check; it is not given as a name while the entry has no text."}
+{"list": "topism", "row": "ギンガムチェック", "outcome": "held", "key_or_id": "ek-012006", "reason": ""}
 {"list": "topism", "row": "セニック・プリント", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "topism", "row": "ノルディック柄", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "topism", "row": "ヘリンボーン", "outcome": "held", "key_or_id": "ek-010079", "reason": ""}
