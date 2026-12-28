@@ -77,6 +77,9 @@ These were found by the last acceptance tests and the word round between them, a
 | 保暖內衣 | a further name of 發熱衣, or an entry; not looked into |
 | トートリュック, 托特後背包, tote backpack | an entry; no page that may be used names it in any language |
 | ナイロンパンツ | an entry, once a page shows it as a type of its own. The book names it (p. 93); no page read shows that it is the same as wind pants |
+| 3WAYバッグ, convertible backpack | an entry, beside the tote backpack; no usable page was found that uses either name for exactly this type |
+| 薄底鞋, slim-sole sneakers, カーブパンツ, 無痕內衣, ベルクロサンダル, velcro sandals | further names of entries that are found by another name; no usable page was found that uses them for exactly this type |
+| カーブデニム, シームレスブラ, seamless bra, ドライTシャツ, 毛呢外套, 分趾鞋 | further names of entries that are found by another name; not looked for |
 
 ## Files
 

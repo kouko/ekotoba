@@ -130,6 +130,8 @@
 {"key": "clothing:chore_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:chunky_heel_boots", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:chunky_loafers", "outcome": "verified", "reason": ""}
+{"key": "clothing:chunky_sandals", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese sources; no page tells how it differs from platform sandals. No Chinese or English name found."}
+{"key": "clothing:chunky_shoes", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The look rests on one book caption; the English page only uses the name. No Chinese name found."}
 {"key": "clothing:chunky_sneaker", "outcome": "verified", "reason": ""}
 {"key": "clothing:chunky_sneakers", "outcome": "verified", "reason": ""}
 {"key": "clothing:cigarette_pants", "outcome": "verified", "reason": ""}
@@ -172,6 +174,7 @@
 {"key": "clothing:crochet_bag", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:crocodile_embossed_leather", "outcome": "verified", "reason": ""}
 {"key": "clothing:cropped_cardigan", "outcome": "verified", "reason": ""}
+{"key": "clothing:cropped_chinos", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The look rests on the book and one shop page. No Chinese name found."}
 {"key": "clothing:cropped_length", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:cropped_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages support the text; no English or Chinese description page. (pages in: ja; origin language en.)"}
 {"key": "clothing:cropped_rugby_shirt", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The short form rests on the book alone; no Chinese or English name found on a readable page."}
@@ -506,6 +509,7 @@
 {"key": "clothing:platform_sole", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:playsuit", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only; no second language."}
 {"key": "clothing:pleated_blouse", "outcome": "verified", "reason": ""}
+{"key": "clothing:pleated_mini_skirt", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: The matching rests on single outfit examples; the Chinese and English pages otherwise only use the name."}
 {"key": "clothing:pleated_trousers", "outcome": "verified", "reason": ""}
 {"key": "clothing:pleats_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:pochette", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
@@ -685,6 +689,7 @@
 {"key": "clothing:tailored_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:tailsuit", "outcome": "verified", "reason": ""}
 {"key": "clothing:tanpan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
+{"key": "clothing:tapered_jeans", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
 {"key": "clothing:tapered_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:tartan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:tassel_necklace", "outcome": "verified", "reason": ""}
@@ -767,6 +772,7 @@
 {"key": "clothing:wide_leg_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:wide_shorts", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Text rests on the book's drawings and captions alone; no readable page describes the cut."}
 {"key": "clothing:wide_silhouette", "outcome": "verified", "reason": ""}
+{"key": "clothing:wide_skirt", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Rests on the book alone; no page tells how it differs from a full skirt. No Chinese or English name found."}
 {"key": "clothing:wide_slacks", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The texts rest on Japanese pages only; the Chinese and English pages only use the name."}
 {"key": "clothing:winchester_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Both pages are English; no page in a second language found (no web search available). The two pages do not explicitly contrast its tone with \"contrast-collar shirt\"."}
 {"key": "clothing:windbreaker", "outcome": "unverified", "reason": "historical_background: one independent source only"}

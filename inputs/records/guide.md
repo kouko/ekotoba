@@ -107,14 +107,14 @@ silhouette or heel, length or filling, is a type and gets an entry: collarless c
 down jacket. It needs no proof of being classic. Thin sources leave its text unverified; they are no reason to
 leave the word out.
 
-One word of width, size, length, rise, fit or sleeve length on a type that has an entry makes an entry of its
+One word of width, size, volume, length, rise, fit or sleeve length on a type that has an entry makes an entry of its
 own, because such pieces are matched and used in other ways: wide belt, mini tote, high-waisted jeans,
 long-sleeved shirt. Never file such a name under the wider word. Two or more of these words, or one of them
 together with a cloth, colour, pattern or trimming, make no entry: high-waisted wide pants, leather mini handbag.
 The review table then gives that reason, and `consists_of` names every entry the name is made of. A phrase that
 only describes a shape, such as "a skirt with volume", is no name of a type and stays with the word it describes.
-On a type already named by its cut, such as the flared or the tight skirt, a word of width, size, length, rise,
-fit or sleeve length makes an entry only when the whole is common as one word, used on several pages or in shops,
+On a type already named by its cut, such as the flared or the tight skirt, a word of width, size, volume, length,
+rise, fit or sleeve length makes an entry only when the whole is common as one word, used on several pages or in shops,
 like ロングタイトスカート.
 
 A name that only adds a colour, material, pattern or decoration to an item, such as white sneakers, is no type,
@@ -326,11 +326,15 @@ Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take anot
   edition only. The Chinese edition 《这样画发型最好看》 supplies names only.
 - Japanese books alone never verify a text, however many there are: the rule above still
   needs a second language. Such a text stays unverified and is published with its books.
-- Never store a passage or a picture of a book. Write the text in your own words. In
+- Never store a passage or a picture of a book. Write each sentence in your own words and in your
+  own order; copies mostly come in with styling tips ("worn with X it looks Y"), so leave out a tip
+  that belongs to one drawing. In
   `source-quotes.jsonl` the `quote` of a book page is null, with the reason
   `reuse not allowed`.
 - A second agent, not the writer, compares every statement that rests on a book with the
-  image of the page. Page images stay outside the repository and are never committed.
+  image of the page. Before a batch is imported, each sentence is also compared with the wording of its
+  page, and one that follows the book's phrase or order is reworded. Page images and text read from
+  them stay outside the repository and are never committed.
 
 ### Conduct
 

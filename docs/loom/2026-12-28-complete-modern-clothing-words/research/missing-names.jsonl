@@ -84,6 +84,9 @@
 {"key": "clothing:chokki", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses an English word with the same background and tone."}
 {"key": "clothing:chokki", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese word with the same background; the neighbouring word is not put in."}
 {"key": "clothing:chore_jacket", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese page opened uses a name for the chore jacket (工裝外套 was found only for the barn jacket); searched Traditional Chinese fashion media and shops"}
+{"key": "clothing:chunky_sandals", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
+{"key": "clothing:chunky_sandals", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
+{"key": "clothing:chunky_shoes", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
 {"key": "clothing:chunky_sneaker", "language": "zh", "outcome": "empty", "name": null, "reason": "老爹鞋 belongs to the dad sneaker and 厚底球鞋 to ek-014525 (platform sneakers)"}
 {"key": "clothing:circle_pin", "language": "en", "outcome": "empty", "name": null, "reason": "No page that may be read prints a name for it"}
 {"key": "clothing:circle_pin", "language": "zh", "outcome": "empty", "name": null, "reason": "搜尋中文名（圓形胸針、環形胸針等）未找到以固定名稱稱呼此物的頁面"}
@@ -112,6 +115,8 @@
 {"key": "clothing:crew_neck_pullover", "language": "zh", "outcome": "empty", "name": null, "reason": "The check refused 圓領套頭上衣: All three Ruten listings are mainland drop-shipping (面料名稱, 洋氣, 寬松; one ships from Hong Kong); 圓領套頭上衣 appears only in those titles."}
 {"key": "clothing:cricket_sweater", "language": "ja", "outcome": "empty", "name": null, "reason": "No page read gives this sweater a name of its own; チルデンセーター is the name of the tennis sweater."}
 {"key": "clothing:cricket_sweater", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read gives this sweater a name of its own; 網球毛衣 is the name of the tennis sweater."}
+{"key": "clothing:cropped_chinos", "language": "en", "outcome": "empty", "name": null, "reason": "the only page found with the name reads as machine-translated"}
+{"key": "clothing:cropped_chinos", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
 {"key": "clothing:cropped_pants", "language": "zh", "outcome": "empty", "name": null, "reason": "Only 九分褲 (ankle) and 七分褲 (calf) found, each narrower. Web search budget ran out, so not every word was searched."}
 {"key": "clothing:cropped_rugby_shirt", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses cropped rugby shirt"}
 {"key": "clothing:cropped_rugby_shirt", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read gives a Chinese name"}
@@ -608,6 +613,8 @@
 {"key": "clothing:wide_shorts", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses 'wide shorts' or 'wide-leg shorts'; only Google AI Mode offers them."}
 {"key": "clothing:wide_shorts", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese name; 寬版短褲 is offered only by Google AI Mode."}
 {"key": "clothing:wide_silhouette", "language": "en", "outcome": "empty", "name": null, "reason": "No fetched page uses a word of this language for exactly this item."}
+{"key": "clothing:wide_skirt", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
+{"key": "clothing:wide_skirt", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a name for this type"}
 {"key": "clothing:winchester_shirt", "language": "ja", "outcome": "empty", "name": null, "reason": "クレリックシャツ is the neighbour's name"}
 {"key": "clothing:winchester_shirt", "language": "zh", "outcome": "empty", "name": null, "reason": "no Chinese name with this background found"}
 {"key": "clothing:windbreaker_pants", "language": "zh", "outcome": "empty", "name": null, "reason": "防風褲 on no saved page"}

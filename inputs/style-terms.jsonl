@@ -1734,6 +1734,8 @@
 {"key": "clothing:chore_jacket"}
 {"key": "clothing:chunky_heel_boots"}
 {"key": "clothing:chunky_loafers"}
+{"key": "clothing:chunky_sandals"}
+{"key": "clothing:chunky_shoes"}
 {"key": "clothing:chunky_sneaker"}
 {"key": "clothing:chunky_sneakers"}
 {"key": "clothing:cigarette_pants"}
@@ -1776,6 +1778,7 @@
 {"key": "clothing:crochet_bag"}
 {"key": "clothing:crocodile_embossed_leather"}
 {"key": "clothing:cropped_cardigan"}
+{"key": "clothing:cropped_chinos"}
 {"key": "clothing:cropped_length"}
 {"key": "clothing:cropped_pants"}
 {"key": "clothing:cropped_rugby_shirt"}
@@ -2110,6 +2113,7 @@
 {"key": "clothing:platform_sole"}
 {"key": "clothing:playsuit"}
 {"key": "clothing:pleated_blouse"}
+{"key": "clothing:pleated_mini_skirt"}
 {"key": "clothing:pleated_trousers"}
 {"key": "clothing:pleats_pants"}
 {"key": "clothing:pochette"}
@@ -2289,6 +2293,7 @@
 {"key": "clothing:tailored_jacket"}
 {"key": "clothing:tailsuit"}
 {"key": "clothing:tanpan"}
+{"key": "clothing:tapered_jeans"}
 {"key": "clothing:tapered_pants"}
 {"key": "clothing:tartan"}
 {"key": "clothing:tassel_necklace"}
@@ -2371,6 +2376,7 @@
 {"key": "clothing:wide_leg_pants"}
 {"key": "clothing:wide_shorts"}
 {"key": "clothing:wide_silhouette"}
+{"key": "clothing:wide_skirt"}
 {"key": "clothing:wide_slacks"}
 {"key": "clothing:winchester_shirt"}
 {"key": "clothing:windbreaker"}

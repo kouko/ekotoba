@@ -3739,6 +3739,8 @@
 {"id": "ek-014304", "key": "clothing:chore_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014305", "key": "clothing:chunky_heel_boots", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014306", "key": "clothing:chunky_loafers", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015058", "key": "clothing:chunky_sandals", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015059", "key": "clothing:chunky_shoes", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014759", "key": "clothing:chunky_sneaker", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014307", "key": "clothing:chunky_sneakers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014308", "key": "clothing:cigarette_pants", "status": "selected", "reason": null, "core": false}
@@ -3793,6 +3795,7 @@
 {"id": "ek-014336", "key": "clothing:crochet_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014337", "key": "clothing:crocodile_embossed_leather", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014974", "key": "clothing:cropped_cardigan", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015060", "key": "clothing:cropped_chinos", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014338", "key": "clothing:cropped_length", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014765", "key": "clothing:cropped_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015029", "key": "clothing:cropped_rugby_shirt", "status": "selected", "reason": null, "core": false}
@@ -4216,6 +4219,7 @@
 {"id": "ek-014864", "key": "clothing:platform_sole", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014865", "key": "clothing:playsuit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014526", "key": "clothing:pleated_blouse", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015061", "key": "clothing:pleated_mini_skirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014527", "key": "clothing:pleated_trousers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014528", "key": "clothing:pleats_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014032", "key": "clothing:pluderhose", "status": "selected", "reason": null, "core": false}
@@ -4448,6 +4452,7 @@
 {"id": "ek-014926", "key": "clothing:tailsuit", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014125", "key": "clothing:tam_o_shanter", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014927", "key": "clothing:tanpan", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015062", "key": "clothing:tapered_jeans", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014619", "key": "clothing:tapered_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014620", "key": "clothing:tartan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014167", "key": "clothing:tassel_loafer", "status": "selected", "reason": null, "core": false}
@@ -4540,6 +4545,7 @@
 {"id": "ek-014660", "key": "clothing:wide_leg_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014996", "key": "clothing:wide_shorts", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014956", "key": "clothing:wide_silhouette", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015063", "key": "clothing:wide_skirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015056", "key": "clothing:wide_slacks", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014957", "key": "clothing:winchester_shirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014661", "key": "clothing:windbreaker", "status": "selected", "reason": null, "core": false}
