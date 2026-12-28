@@ -213,6 +213,17 @@ def test_invalid_secondary_categories_rejected(tmp_path):
     assert _snapshot_inputs(inputs) == before
 
 
+@pytest.mark.parametrize("bad_background", [None, "文字", ["文字"], {}, {"zh": ""}, {"zh": None}, {"zh": 123}])
+def test_invalid_historical_background_refused(tmp_path, bad_background):
+    """historical_background, when present, must be a language map with a non-empty string."""
+    inputs = _make_inputs(tmp_path)
+    before = _snapshot_inputs(inputs)
+    batch = tmp_path / "bad_background.jsonl"
+    _write_jsonl(batch, [_valid_row(historical_background=bad_background)])
+    assert _run(batch, inputs, tmp_path) == 1
+    assert _snapshot_inputs(inputs) == before
+
+
 def test_atomic_failure_leaves_all_five_files_untouched(tmp_path):
     inputs = _make_inputs(tmp_path)
     before = _snapshot_inputs(inputs)
