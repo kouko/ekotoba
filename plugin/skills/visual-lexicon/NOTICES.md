@@ -160,6 +160,18 @@ Used for Japanese names and paraphrased appearance and historical background fac
 each with the page that prints it. The rights in the book stay with its author and publisher.
 No passage or picture of it is in this plugin or in the Git repository.
 
+## book-seifuku-kouryaku
+
+- Name: 女子中・高生の制服攻略本
+- URL: https://www.kadokawa.co.jp/
+- Version: KADOKAWA, 2020-03-31
+- Retrieved: 2026-12-28
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
+
+Used for Japanese names, paraphrased visual descriptions, and page citations of Japanese girls'
+school uniform terms. The rights in the book stay with its author and publisher. No passage or
+picture of it is in this plugin or in the Git repository.
+
 ## book-digital-kami
 
 - Name: デジタルツールで描く！ キャラクターを引き立てる髪の描き方

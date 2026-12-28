@@ -135,6 +135,14 @@
       "retrieved": "2026-12-28",
       "derived_from": []
     },
+    "book-seifuku-kouryaku": {
+      "name": "女子中・高生の制服攻略本",
+      "url": "https://www.kadokawa.co.jp/",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "KADOKAWA, 2020-03-31",
+      "retrieved": "2026-12-28",
+      "derived_from": []
+    },
     "book-digital-kami": {
       "name": "デジタルツールで描く！ キャラクターを引き立てる髪の描き方",
       "url": "urn:isbn:9784839959654",
@@ -183,7 +191,7 @@
   "priority": {
     "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "web-page",
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "book-seifuku-kouryaku", "web-page",
       "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [
