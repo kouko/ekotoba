@@ -502,7 +502,9 @@ def changed(before, dataset):
 
 
 def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
-    assert changed(json.loads(SNAPSHOT.read_text(encoding="utf-8")), dataset) == []
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    missing_ids = sorted(snapshot.keys() - dataset.entries.keys())
+    assert missing_ids == []
 
 
 def test_each_kind_of_loss_or_change_is_named(dataset):

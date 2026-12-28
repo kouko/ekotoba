@@ -494,10 +494,15 @@ def test_recorded_output_builds_and_loads(root):
     }
     assert set(dataset.excluded) == {normalise(EXCLUDED_KEY), "plain alias", "other alias"}
     assert dataset.held == {"sailor senshi uniform"}
+    catalogue = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))
+    expected = [
+        (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
+        for domain in catalogue["domains"]
+    ]
     assert [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
         for domain in dataset.catalogue["domains"]
-    ] == [(14, 108), (1, 11)]  # visual-basics, visual-creators
+    ] == expected
 
 
 def test_creator_is_selected_into_the_domain_of_its_category(root):
