@@ -211,6 +211,7 @@ When the command could not be carried out (exit code 2):
 import argparse
 import difflib
 import json
+import random
 import re
 from pathlib import Path
 
@@ -238,9 +239,9 @@ CANDIDATES_SHOWN = 5
 # The least difflib ratio of a similar spelling. At 0.80, masterpiece resembles mantelpiece.
 SIMILAR = 0.85
 USAGE = """\
-用法：ekotoba search <詞彙...> [--domain <領域>] [--subcategory <子分類編號>] [--sort balanced|record|tag] [--all] [--json]
-      ekotoba find <想法...> [--subcategory <子分類編號>] [--sort balanced|record|tag] [--limit <筆數>] [--json]
-      ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--json]
+用法：ekotoba search <詞彙...> [--domain <領域>] [--subcategory <子分類編號>] [--sort balanced|record|tag] [--sample <筆數>] [--seed <整數>] [--all] [--json]
+      ekotoba find <想法...> [--subcategory <子分類編號>] [--sort balanced|record|tag] [--limit <筆數>] [--sample <筆數>] [--seed <整數>] [--json]
+      ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--sample <筆數>] [--seed <整數>] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
@@ -336,16 +337,22 @@ def _parse(argv):
     search.add_argument("--domain")
     search.add_argument("--subcategory")
     search.add_argument("--sort", default="balanced")
+    search.add_argument("--sample", type=int)
+    search.add_argument("--seed", type=int)
     search.add_argument("--all", action="store_true")
     find = add_command("find", _find)
     find.add_argument("ideas", nargs="+", type=_idea)
     find.add_argument("--subcategory")
     find.add_argument("--sort", default="balanced")
     find.add_argument("--limit", type=int, default=CANDIDATES_SHOWN)
+    find.add_argument("--sample", type=int)
+    find.add_argument("--seed", type=int)
     pool = add_command("pool", _pool)
     pool.add_argument("--subcategory", required=True)
     pool.add_argument("--with-tag", action="store_true")
     pool.add_argument("--limit", type=int)
+    pool.add_argument("--sample", type=int)
+    pool.add_argument("--seed", type=int)
     add_command("show", _show).add_argument("query", type=_query)
     styles = add_command("styles", _styles)
     styles.add_argument("family", nargs="*")
@@ -454,7 +461,13 @@ def _search(arguments, dataset):
     ranked = _rank_items(ranked, arguments.sort)
 
     total = len(ranked)
-    results = [item[3] for item in (ranked if arguments.all else ranked[:SHOWN])]
+    if arguments.sample is not None:
+        if arguments.sample < 1:
+            raise CommandError("usage", USAGE)
+        selected = random.Random(arguments.seed).sample(ranked, min(arguments.sample, total))
+    else:
+        selected = ranked if arguments.all else ranked[:SHOWN]
+    results = [item[3] for item in selected]
     report = {"total": total, "creator_total": creator_total, "results": results}
     if not results and not creator_total:
         return 1, report, "找不到相符的詞\n可以換一個詞，或改用描述詢問 agent"
@@ -556,13 +569,18 @@ def _find(arguments, dataset):
         searched.append((entry, record, _searched_texts(entry, record)))
     if arguments.limit is not None and arguments.limit < 1:
         raise CommandError("usage", USAGE)
+    if arguments.sample is not None and arguments.sample < 1:
+        raise CommandError("usage", USAGE)
     limit = arguments.limit if arguments.limit is not None else CANDIDATES_SHOWN
-    results = [_found(query, phrasings, searched, names, limit, arguments.sort) for query, phrasings in arguments.ideas]
+    results = [
+        _found(query, phrasings, searched, names, limit, arguments.sort, arguments.sample, arguments.seed)
+        for query, phrasings in arguments.ideas
+    ]
     code = 0 if all(result["total"] for result in results) else 1
     return code, {"results": results}, "\n".join(_found_text(result) for result in results)
 
 
-def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode="balanced"):
+def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode="balanced", sample=None, seed=None):
     """Return the result of the find report for one idea."""
     ranked = []
     creator_total = 0
@@ -574,8 +592,12 @@ def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode=
             (level, field, text), phrasing = min(matches, key=lambda match: match[0][0])
             ranked.append((level, entry, record, field, text, phrasing))
     ranked = _rank_items(ranked, sort_mode)
+    if sample is not None:
+        selected = random.Random(seed).sample(ranked, min(sample, len(ranked)))
+    else:
+        selected = ranked[:limit]
     candidates = []
-    for _, entry, record, field, text, phrasing in ranked[:limit]:
+    for _, entry, record, field, text, phrasing in selected:
         places = {
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
@@ -628,9 +650,16 @@ def _pool(arguments, dataset):
     total = len(found)
     if arguments.limit is not None and arguments.limit < 1:
         raise CommandError("usage", USAGE)
-    limit = arguments.limit if arguments.limit is not None else total
+    if arguments.sample is not None:
+        if arguments.sample < 1:
+            raise CommandError("usage", USAGE)
+        rng = random.Random(arguments.seed)
+        selected = rng.sample(found, min(arguments.sample, total))
+    else:
+        limit = arguments.limit if arguments.limit is not None else total
+        selected = found[:limit]
     items = []
-    for entry, record, membership in found[:limit]:
+    for entry, record, membership in selected:
         places = {
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")

@@ -161,6 +161,14 @@ All lookups go through the `visual-lexicon` skill. Call it by name, or read
 `../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or
 write a tag from memory.
 
+When expanding an open or vague character brief into options—both **visual elements**
+(hair, outfits, accessories, colours) and **non-visual traits** (personality, behavioral
+principles, habits)—delegate to the **`motif-expansion`** skill by name using **Stream A
+(character/performance-first)**; do not cross-read its internal files. For large character
+builds (3+ categories), dispatch parallel `motif-expansion` lookups with a compact context
+brief so raw lookup output stays out of the main conversation. After assembling selections,
+apply **subtraction**（引き算）to keep the silhouette and 3-colour balance clean.
+
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
   English. Split a look into single details first, such as one hair length.
   Add a phrasing with the colour where a colour matters.
