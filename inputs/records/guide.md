@@ -53,6 +53,84 @@ or a yellowed print, is overall tone and belongs to the style.
 A subject or a genre alone, such as street photography or portrait, is no style.
 Neither is an object, such as a cassette box, nor one effect, such as film grain.
 
+### Colour of clothing
+
+- An item's text leaves colour out by default: describe cut, collar, pockets, length and material.
+- Name a colour when it is part of what identifies the item, such as the indigo of denim or the two tones of a
+  varsity jacket.
+- When an item has a customary colour but others count too, such as a khaki trench coat, write one sourced phrase
+  that says "commonly" (常見為…, …が定番), never as a requirement.
+- A way of dressing (`design/fashion-style`) always names its usual colours, unless no source names any; then the
+  colour is left out and the reason is recorded, for the modern clothing words in the `reason` of their row in
+  `docs/loom/2026-12-28-complete-modern-clothing-words/research/text-outcomes.jsonl`.
+- The colour that one drawing or photograph happens to show is no colour of the item.
+
+### Variants of clothing
+
+- After the features that every such item has, an item's text names its common variants in one sentence where a
+  source gives them: length, width, heel height, collar or material that visibly change it.
+- Word a variant as a variant, never as a feature that the item must have. Name the variant's own word when the
+  dataset holds one, such as crop top.
+- Without a source, leave variants out. Compound names that a list or book uses are leads, no source for "common".
+
+A word that describes garments, such as a length, fit or waistline, is an entry of its own, as sleeve lengths are.
+Its text says where the hem or line falls on the body and names the items it is common for.
+
+### One word or two
+
+Decided by the user on 2026-12-28, for words and names added from then on, in every category. Names added
+earlier stay where they are until someone reviews them.
+
+- **A different word is a different entry.** Do not merge two words because they are similar, because one page
+  calls them the same, or because their texts read alike. Skinny pants and tight pants are two entries.
+- Apply the tests in this order: look and scope, then background and tone, then the synonyms field.
+- If the look, cut, construction or scope differs, they are two entries. A narrower or wider word is never a
+  synonym: a barrette is no synonym of hair clip.
+- **Two names for the same thing** are two entries when one of them has a background or a tone of its own:
+  another origin, period, country, class, trade or subculture, or a word that calls up another person or time.
+  Examples: 背広 beside スーツ, 前掛け beside waist apron, 人絹 beside レーヨン. The historical background of each
+  carries its background and tone; the trait text says only how the look differs, if it does. Judge the tone as
+  speakers of that language hear it. The difference needs a source like any other statement; without one the text
+  stays unverified and says so.
+- A name goes into the synonyms field only when it differs in nothing but
+  - spelling, script, abbreviation or word order;
+  - region: today's word of another region for the same thing, even with another etymology, when it calls up
+    nothing else, such as braces and suspenders;
+  - wording, such as jean shorts and denim shorts.
+- When you cannot tell, keep them apart and write down the doubt.
+- Two entries share a name only when they truly differ in sense, a background of its own included; when no
+  difference is known, the name stays on the older entry and the newer one goes without it.
+- An entry is a duplicate only when the same word stands twice in the same sense. Two entries for スーツ and 背広 are
+  no duplicates.
+
+### What counts as a type of garment
+
+A name that tells a cut, construction or form of its own, such as a collar, neckline, sleeve, closure,
+silhouette or heel, length or filling, is a type and gets an entry: collarless coat, cape blouse, ankle boots,
+down jacket. It needs no proof of being classic. Thin sources leave its text unverified; they are no reason to
+leave the word out.
+
+One word of width, size, volume, length, rise, fit or sleeve length on a type that has an entry makes an entry of its
+own, because such pieces are matched and used in other ways: wide belt, mini tote, high-waisted jeans,
+long-sleeved shirt. Never file such a name under the wider word. Two or more of these words, or one of them
+together with a cloth, colour, pattern or trimming, make no entry: high-waisted wide pants, leather mini handbag.
+The review table then gives that reason, and `consists_of` names every entry the name is made of. A phrase that
+only describes a shape, such as "a skirt with volume", is no name of a type and stays with the word it describes.
+On a type already named by its cut, such as the flared or the tight skirt, a word of width, size, volume, length,
+rise, fit or sleeve length makes an entry only when the whole is common as one word, used on several pages or in shops,
+like ロングタイトスカート.
+
+A name that only adds a colour, material, pattern or decoration to an item, such as white sneakers, is no type,
+unless a source describes the compound as a standard item of its own, as with the denim jacket; a shop that sells
+or lists it does not show that. A cloth word gets an entry only if the garment is a named type of its own, such as
+satin skirt or leather jacket. When you cannot tell whether a name is a type, give it an entry and write down the
+doubt.
+
+### Planning a vocabulary round
+
+- Look for existing datasets and word lists that may be used before searching word by word.
+- Set no target number of words. Check whether the common words are covered, and report the counts afterwards.
+
 ### Necessary conditions
 
 A condition is **necessary** when the look is not recognisable without it.
@@ -215,6 +293,11 @@ serious specialist sites are acceptable; look for a better page first.
 Not a source: a search result you did not open, AI-generated pages, lists of
 prompts for image generators, shops and stock-picture tags, forums and comments.
 
+One exception (user, 2026-12-28): when no page that can be read gives a needed fact, a
+reference may name the answer of Google AI Mode, with the title
+`Google AI Mode: <question>`. Its `quote` is null with the reason `AI summary`. The field
+stays unverified, and the `reason` of its check names the statement that rests on the answer.
+
 Never use:
 
 - `danbooru.donmai.us`: do not request it, do not quote it.
@@ -246,11 +329,15 @@ Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take anot
   edition only. The Chinese edition 《这样画发型最好看》 supplies names only.
 - Japanese books alone never verify a text, however many there are: the rule above still
   needs a second language. Such a text stays unverified and is published with its books.
-- Never store a passage or a picture of a book. Write the text in your own words. In
+- Never store a passage or a picture of a book. Write each sentence in your own words and in your
+  own order; copies mostly come in with styling tips ("worn with X it looks Y"), so leave out a tip
+  that belongs to one drawing. In
   `source-quotes.jsonl` the `quote` of a book page is null, with the reason
   `reuse not allowed`.
 - A second agent, not the writer, compares every statement that rests on a book with the
-  image of the page. Page images stay outside the repository and are never committed.
+  image of the page. Before a batch is imported, each sentence is also compared with the wording of its
+  page, and one that follows the book's phrase or order is reworded. Page images and text read from
+  them stay outside the repository and are never committed.
 
 ### Conduct
 
@@ -431,6 +518,7 @@ compare it with the source. The texts themselves stay in our own words.
   | `terms of use could not be read` | the terms of the site did not open |
   | `terms of use were not read` | nobody has looked at the terms of the site yet |
   | `no passage was recorded` | the page was read, but the passage was not written down at the time |
+  | `AI summary` | the reference is an answer of Google AI Mode, as part 3 allows |
 
 - An empty list of conditions states nothing, so it gets no row.
 

@@ -1,0 +1,114 @@
+{"name": "長袖襯衫", "language": "zh", "ids": ["ek-000010", "ek-015034"], "reason": "A shirt may have sleeves of any length; a long-sleeved shirt is only the one whose sleeves reach the wrist."}
+{"name": "髮飾", "language": "zh", "ids": ["ek-000019", "ek-000066", "ek-014793"], "reason": "Hair ornament is one decorative thing for the hair and hair ribbon is a ribbon tied in it; hair accessories is the group word that also takes in plain hair ties and clips."}
+{"name": "耳墜", "language": "zh", "ids": ["ek-000071", "ek-014365"], "reason": "Earrings are every ornament worn on the ear; drop earrings are only those with a part hanging below the earlobe."}
+{"name": "絲襪", "language": "zh", "ids": ["ek-000078", "ek-014919"], "reason": "Pantyhose is one piece from the waist to the toes; stockings are two separate legs that do not join at the waist."}
+{"name": "タイツ", "language": "ja", "ids": ["ek-000078", "ek-014936"], "reason": "Pantyhose is typically sheer; tights are the thicker, opaque kind."}
+{"name": "短靴", "language": "zh", "ids": ["ek-000091", "ek-001368", "ek-014902"], "reason": "Boots are of any height and ankle boots end around the ankle bone; ショートブーツ is any boot with a short shaft, which may end above the ankle."}
+{"name": "熱褲", "language": "zh", "ids": ["ek-000095", "ek-000257", "ek-014805"], "reason": "Shorts may reach the knee and short shorts are named for their length alone; hot pants are extremely short, usually tight and tied to stage, dance and club wear."}
+{"name": "皮鞋", "language": "zh", "ids": ["ek-000105", "ek-006232", "ek-014824"], "reason": "Shoes are of any material and dress shoes are those for smart or formal wear; leather shoes are named for the material alone."}
+{"name": "一字夾", "language": "zh", "ids": ["ek-000122", "ek-014747"], "reason": "A hairclip is any small fastener for the hair; a bobby pin is only the flat pin with two springy prongs."}
+{"name": "メッシュ", "language": "ja", "ids": ["ek-000156", "ek-010352"], "reason": "One is a fabric with small holes; the other is hair with streaks of another colour."}
+{"name": "かばん", "language": "ja", "ids": ["ek-000180", "ek-003883", "ek-014814"], "reason": "A bag is any container for carrying and a satchel has a front flap and a strap; 鞄 is the Japanese word for a carrying case of leather or canvas, as in 学生鞄."}
+{"name": "スカーフ", "language": "ja", "ids": ["ek-000190", "ek-000221"], "reason": "A scarf is a cloth of any shape worn round the neck, shoulders or head; a neckerchief is a triangle, or a square folded into one, worn round the neck."}
+{"name": "マフラー", "language": "ja", "ids": ["ek-000190", "ek-014840"], "reason": "A scarf is a cloth worn round the neck in any season; a muffler is only the warm winter kind."}
+{"name": "方巾", "language": "zh", "ids": ["ek-000221", "ek-001165", "ek-014917"], "reason": "A neckerchief is a cloth worn round the neck and a bandana is a kerchief with a paisley pattern; a square scarf is named for its shape, wherever it is worn."}
+{"name": "寬腰帶", "language": "zh", "ids": ["ek-000262", "ek-015023"], "reason": "A sash is a band of cloth wound or tied around the body; a wide belt is a belt with a broad band, often closed with a buckle."}
+{"name": "襯衫領", "language": "zh", "ids": ["ek-000280", "ek-014570"], "reason": "A detached collar is a separate piece without a shirt; a shirt collar is the collar that is part of a shirt."}
+{"name": "ピアス", "language": "ja", "ids": ["ek-000332", "ek-014861"], "reason": "A piercing is the hole or stud through any part of the body; pierced earrings are earrings that need such a hole in the ear."}
+{"name": "旗袍", "language": "zh", "ids": ["ek-000339", "ek-000588"], "reason": "Chinese clothes are Chinese dress in general; the china dress is the one fitted dress with a mandarin collar and side slits."}
+{"name": "繫帶涼鞋", "language": "zh", "ids": ["ek-000384", "ek-004565", "ek-014610"], "reason": "Sandals are any open shoe held by straps and an ankle lace-up is any shoe with laces wound round the ankle; strappy sandals have several fixed straps across the foot."}
+{"name": "過膝靴", "language": "zh", "ids": ["ek-000400", "ek-014857"], "reason": "Thigh boots reach up the thigh; over-the-knee boots only need to cover the knee."}
+{"name": "寶石戒指", "language": "zh", "ids": ["ek-000414", "ek-005661", "ek-014920"], "reason": "A ring may be a plain band and an ornate ring is one with conspicuous decoration of any kind; ストーンリング is a ring set with a stone, which may be slender."}
+{"name": "鑽戒", "language": "zh", "ids": ["ek-000414", "ek-014347"], "reason": "A ring may be a plain band or carry any stone; a diamond ring is set with diamonds."}
+{"name": "braces", "language": "en", "ids": ["ek-000476", "ek-012471"], "reason": "One is the pair of straps that hold up trousers; the other is the wires on teeth."}
+{"name": "運動鞋", "language": "zh", "ids": ["ek-000521", "ek-014736"], "reason": "Sneakers are casual shoes that come from sport; athletic shoes are all shoes made for sport, sneakers being one kind."}
+{"name": "大翻領", "language": "zh", "ids": ["ek-000540", "ek-014246"], "reason": "A wing collar stands up with two small folded points; an oversized collar is an unusually large collar of any shape."}
+{"name": "懶人鞋", "language": "zh", "ids": ["ek-000569", "ek-014594"], "reason": "Loafers are leather shoes of moccasin make; a slip-on shoe is any shoe without laces, canvas sneakers included."}
+{"name": "ヘアゴム", "language": "ja", "ids": ["ek-000592", "ek-001177"], "reason": "Hair bobbles are the band with balls on it; a hair tie is any stretchy loop, a plain one included."}
+{"name": "スパッツ", "language": "ja", "ids": ["ek-000633", "ek-014914"], "reason": "Bike shorts are the short cycling garment; スパッツ is the older Japanese word for a knit leg garment that is ankle length in its basic sense."}
+{"name": "前垂れ", "language": "ja", "ids": ["ek-000636", "ek-014829"], "reason": "A pelvic curtain is a panel of cloth that hangs from the hips as part of a costume; 前掛け is the Japanese working apron tied at the waist."}
+{"name": "褲裙", "language": "zh", "ids": ["ek-000646", "ek-014350"], "reason": "Hakama are the pleated Japanese garment worn over a kimono; culottes are Western shorts that look like a skirt."}
+{"name": "立領", "language": "zh", "ids": ["ek-000753", "ek-002186", "ek-002212", "ek-014233"], "reason": "A high collar is any collar that rises up the neck, a popped collar is a fold-down collar turned up and a mandarin collar belongs to Chinese dress; a band collar is a low plain band without a collar leaf."}
+{"name": "白パンツ", "language": "ja", "ids": ["ek-000761", "ek-006677"], "reason": "One is a pair of white trousers; the other is white underpants."}
+{"name": "吊飾", "language": "zh", "ids": ["ek-000821", "ek-014297"], "reason": "A pendant hangs from a necklace; a charm is a small ornament hooked onto a bracelet, a necklace or a thing carried."}
+{"name": "whiskers", "language": "en", "ids": ["ek-000926", "ek-002204", "ek-014658"], "reason": "Sideburns are hair on a face and the second are the whiskers of an animal; the third are worn lines on the thighs of jeans."}
+{"name": "緊身牛仔褲", "language": "zh", "ids": ["ek-000939", "ek-014585"], "reason": "Jeans are denim trousers of any cut; skinny jeans fit closely down the whole leg."}
+{"name": "腕錶", "language": "zh", "ids": ["ek-000940", "ek-001281"], "reason": "A watch may also be a pocket watch; a wristwatch is worn on the wrist."}
+{"name": "アシンメトリー", "language": "ja", "ids": ["ek-000949", "ek-009647"], "reason": "One is hair cut to two lengths; the other is anything that lacks symmetry."}
+{"name": "手拿包", "language": "zh", "ids": ["ek-001048", "ek-014313"], "reason": "A handbag has a handle; a clutch bag has none and is held in the hand."}
+{"name": "黑白配", "language": "zh", "ids": ["ek-001155", "ek-013326", "ek-014801"], "reason": "The first is a couple of two skin colours and the second a picture of black set against white; the third is an outfit of black and white."}
+{"name": "beanie", "language": "en", "ids": ["ek-001161", "ek-014907"], "reason": "One is a knitted cap; the other is a small round cap that may be sewn from panels of cloth or felt."}
+{"name": "毛皮", "language": "ja", "ids": ["ek-001192", "ek-006098", "ek-014396", "ek-014816"], "reason": "Body fur is hair on a living body and a pelt is a skin taken off the animal; fur is the dressed material of clothes, for which 毛皮 is the native Japanese word and means the real pelt only."}
+{"name": "毛皮", "language": "zh", "ids": ["ek-001192", "ek-006098", "ek-014396", "ek-014816"], "reason": "Body fur is hair on a living body and a pelt is a skin taken off the animal; fur is the dressed material of clothes, for which 毛皮 is the native Japanese word and means the real pelt only."}
+{"name": "吊帶裙", "language": "zh", "ids": ["ek-001218", "ek-001437", "ek-014593"], "reason": "A suspender skirt is a skirt with straps and a sundress is a light summer dress; a slip dress looks like an underslip on thin straps."}
+{"name": "吊帶褲", "language": "zh", "ids": ["ek-001231", "ek-014890"], "reason": "Overalls may have cloth over the back; サロペット usually means the kind with straps alone at the back."}
+{"name": "ワンショルダー", "language": "ja", "ids": ["ek-001315", "ek-014848"], "reason": "One is a bare shoulder on a figure, whatever bares it; the other is a neckline cut over one shoulder."}
+{"name": "チェック", "language": "ja", "ids": ["ek-001316", "ek-014755"], "reason": "Checkered clothes carry a checkerboard of two colours; check is every pattern of crossing lines, tartan and gingham included."}
+{"name": "復古風", "language": "zh", "ids": ["ek-001344", "ek-014881"], "reason": "One is a way of drawing that imitates older pictures; the other is a way of dressing."}
+{"name": "裏地", "language": "ja", "ids": ["ek-001356", "ek-014448"], "reason": "A two-sided fabric shows two different faces of one cloth; a lining is a separate layer sewn inside a garment."}
+{"name": "低腰", "language": "zh", "ids": ["ek-001400", "ek-014828"], "reason": "Lowleg is underwear or swimwear with low-cut sides; a low waist is a waistline below the natural waist on any garment."}
+{"name": "西裝領", "language": "zh", "ids": ["ek-001488", "ek-014925"], "reason": "Lapels are only the turned-back fronts; a tailored collar is the whole collar with its lapels and notch."}
+{"name": "鑰匙圈", "language": "zh", "ids": ["ek-001493", "ek-014819"], "reason": "One is the key itself; the other is what keys are kept on."}
+{"name": "室內拖鞋", "language": "zh", "ids": ["ek-001517", "ek-014745"], "reason": "Slippers are the group; bedroom slippers are the soft kind for the bedroom and the home."}
+{"name": "紗籠", "language": "zh", "ids": ["ek-001570", "ek-014891"], "reason": "The sarong (パレオ) is the cloth tied over swimwear; サロン is the tube of cloth worn as a long skirt in the Malay and Indonesian world."}
+{"name": "蛋糕裙", "language": "zh", "ids": ["ek-001594", "ek-014626"], "reason": "A layered skirt has layers that lie over one another; a tiered skirt has sections sewn one below another."}
+{"name": "厚底鞋", "language": "zh", "ids": ["ek-001686", "ek-004262", "ek-005717"], "reason": "Platform footwear is every shoe on a thick sole; platform heels also have a high heel, and platform boots have a shaft."}
+{"name": "キーホルダー", "language": "ja", "ids": ["ek-001785", "ek-014819"], "reason": "A charm is the small ornament that hangs from a thing; a key holder is what keys are kept on."}
+{"name": "鉛筆條紋", "language": "zh", "ids": ["ek-001938", "ek-014516"], "reason": "A pinstripe is a very thin line; a pencil stripe is heavier."}
+{"name": "フリンジ", "language": "ja", "ids": ["ek-001980", "ek-011201"], "reason": "One is a trim of hanging threads; the other is hair over the forehead."}
+{"name": "工作服", "language": "zh", "ids": ["ek-001994", "ek-002977", "ek-010781", "ek-014958"], "reason": "A jumpsuit is one piece with legs and an employee uniform is issued by an employer; workwear is a fashion modelled on labourers' clothes, and work clothes are those really worn for work."}
+{"name": "墊肩", "language": "zh", "ids": ["ek-002007", "ek-014575"], "reason": "The older entry is wider: it covers padding in a garment lining and also the guards of protective gear; shoulder padding is only the padding hidden inside a garment."}
+{"name": "肩パッド", "language": "ja", "ids": ["ek-002007", "ek-014575"], "reason": "The older entry is wider: it covers padding in a garment lining and also the guards of protective gear; shoulder padding is only the padding hidden inside a garment."}
+{"name": "開衩裙", "language": "zh", "ids": ["ek-002057", "ek-014596"], "reason": "A showgirl skirt is a stage costume; a slit skirt is any skirt with an opening from the hem."}
+{"name": "ボーイッシュ", "language": "ja", "ids": ["ek-002140", "ek-014679"], "reason": "One is a girl of boyish character; the other is a way of dressing that borrows from boys."}
+{"name": "ヒゲ", "language": "ja", "ids": ["ek-002204", "ek-014658"], "reason": "One is the whiskers of an animal; the other is worn lines on the thighs of jeans."}
+{"name": "格紋圍巾", "language": "zh", "ids": ["ek-002286", "ek-003005"], "reason": "A plaid scarf has bands of colour that cross both ways; a checkered scarf is named for squares."}
+{"name": "開襟シャツ", "language": "ja", "ids": ["ek-002351", "ek-014502"], "reason": "An open collar is any collar left unbuttoned; a camp shirt is a shirt made to be worn that way."}
+{"name": "機車夾克", "language": "zh", "ids": ["ek-002432", "ek-014547"], "reason": "A leather jacket is named for its material, whatever its cut; a motorcycle jacket is the zipped cut made for riders."}
+{"name": "高腰牛仔褲", "language": "zh", "ids": ["ek-002971", "ek-015001"], "reason": "The one is any trousers with a high waist, whatever the cloth; the other is only the pair made of denim."}
+{"name": "商務包", "language": "zh", "ids": ["ek-002975", "ek-014753"], "reason": "A briefcase is a narrow hard case; a work bag is any bag used for work, backpacks and totes included."}
+{"name": "量產型", "language": "zh", "ids": ["ek-003043", "ek-014719"], "reason": "Jirai kei is dark and based on black; Ryosangata is the pale, sweet look of concert fans."}
+{"name": "喇叭", "language": "zh", "ids": ["ek-003065", "ek-003182", "ek-003931", "ek-009973"], "reason": "The first three are a megaphone, a loudspeaker and a trumpet; the fourth is an outline of clothes that widens to the hem."}
+{"name": "芭蕾平底鞋", "language": "zh", "ids": ["ek-003185", "ek-004807", "ek-014229"], "reason": "Flats are any shoe without a heel and ballet slippers are worn to dance; ballet flats are street shoes that look like them."}
+{"name": "蕾絲裙", "language": "zh", "ids": ["ek-003335", "ek-014441"], "reason": "One is a dress with a lace edge; the other is a skirt made of lace."}
+{"name": "燕尾服", "language": "ja", "ids": ["ek-003521", "ek-014926"], "reason": "A tailcoat is the coat alone; a tail suit is the whole outfit with trousers, waistcoat and tie."}
+{"name": "燕尾服", "language": "zh", "ids": ["ek-003521", "ek-014926"], "reason": "A tailcoat is the coat alone; a tail suit is the whole outfit with trousers, waistcoat and tie."}
+{"name": "襪帶", "language": "zh", "ids": ["ek-003580", "ek-006706", "ek-006781", "ek-014139", "ek-014784"], "reason": "The first is a garter for legwear, the second the straps of a garter belt, the third the belt at the waist and the fourth a man's strap with a clip below the knee; garters are any band round the leg."}
+{"name": "jersey", "language": "en", "ids": ["ek-003948", "ek-010146", "ek-014809"], "reason": "The first is a team shirt and the second a knitted fabric; the third is the British word for a pullover."}
+{"name": "燈籠褲", "language": "zh", "ids": ["ek-003989", "ek-004569", "ek-006802", "ek-014434"], "reason": "Puffy pants and harem pants are gathered at the ankle, the latter with a deep crotch, and bloomers are worn under a skirt; knickerbockers end at the knee with a button or buckle."}
+{"name": "氣球褲", "language": "zh", "ids": ["ek-003989", "ek-014742"], "reason": "Puffy pants are gathered in tight at the ankle; balloon pants curve in to a narrow hem."}
+{"name": "傘裙", "language": "zh", "ids": ["ek-004470", "ek-014385"], "reason": "A circle skirt is cut from a full circle of cloth; a flared skirt widens to the hem by any cut, gores included."}
+{"name": "綁帶鞋", "language": "zh", "ids": ["ek-004565", "ek-014443"], "reason": "An ankle lace-up has laces wound round the ankle; a lace-up shoe is closed with a lace through eyelets on the foot."}
+{"name": "落肩夾克", "language": "zh", "ids": ["ek-004778", "ek-014367"], "reason": "An off-shoulder jacket leaves the shoulders bare; a dropped shoulder jacket covers them and has its seam on the upper arm."}
+{"name": "duster", "language": "en", "ids": ["ek-004923", "ek-014371"], "reason": "One is a tool for cleaning; the other is a long light coat."}
+{"name": "綁帶涼鞋", "language": "zh", "ids": ["ek-004981", "ek-014823"], "reason": "Gladiator sandals have a row of straps up the foot or leg; レースアップサンダル is held by laces that are tied."}
+{"name": "打褶", "language": "zh", "ids": ["ek-005679", "ek-014637"], "reason": "Gathers are many soft folds drawn up on a thread; a tuck is one flat fold sewn in place."}
+{"name": "軍褲", "language": "zh", "ids": ["ek-005940", "ek-014735"], "reason": "Cargo pants are named for the large pockets on the thighs; アーミーパンツ are named for the army they come from, with or without such pockets."}
+{"name": "canvas", "language": "en", "ids": ["ek-006494", "ek-014274"], "reason": "One is the look of a painting ground in a picture; the other is the cloth for bags, shoes and tents."}
+{"name": "パンツ", "language": "ja", "ids": ["ek-006662", "ek-014859"], "reason": "One is underwear; the other is the fashion trade's word for trousers."}
+{"name": "ホットパンツ", "language": "ja", "ids": ["ek-006879", "ek-014805"], "reason": "Micro shorts are named for their length alone; hot pants are usually tight and tied to stage, dance and club wear."}
+{"name": "トランクス", "language": "ja", "ids": ["ek-007157", "ek-014943"], "reason": "Boxers are underwear; trunks are shorts for swimming and boxing."}
+{"name": "晨衣", "language": "zh", "ids": ["ek-007163", "ek-014808"], "reason": "A negligee is a light nightdress; a dressing gown is a robe worn over nightwear."}
+{"name": "ゴブラン織", "language": "ja", "ids": ["ek-009504", "ek-014403"], "reason": "One is a woven picture for the wall; the other is a thick cloth in that look for clothes and bags."}
+{"name": "bohemian style", "language": "en", "ids": ["ek-009707", "ek-014749"], "reason": "One is a way to furnish a room; the other is a way of dressing."}
+{"name": "裙撐", "language": "zh", "ids": ["ek-009746", "ek-014839"], "reason": "A bustle is a dress outline that stands out behind; パニエ is an underskirt that spreads the whole skirt."}
+{"name": "寬版", "language": "zh", "ids": ["ek-010362", "ek-014956"], "reason": "An oversized silhouette is cut larger than the body needs; ワイドシルエット is any broad outline, wide trousers included."}
+{"name": "パニエ", "language": "ja", "ids": ["ek-010370", "ek-014049", "ek-014839"], "reason": "The first is the dress outline, wide at the hips, and the second the hooped frame of the eighteenth century under it; the third is the soft underskirt of tulle worn today."}
+{"name": "retro style", "language": "en", "ids": ["ek-010468", "ek-014881"], "reason": "One is a term for art and design of any kind; the other is a way of dressing."}
+{"name": "亮片", "language": "zh", "ids": ["ek-010524", "ek-012361", "ek-014897"], "reason": "Sequined fabric is the cloth and glitter is a loose powder; sequins are the single small discs."}
+{"name": "スパンコール", "language": "ja", "ids": ["ek-010524", "ek-014897"], "reason": "Sequined fabric is the cloth; sequins are the single small discs."}
+{"name": "iライン", "language": "ja", "ids": ["ek-011303", "ek-014424"], "reason": "One is the outline of hair; the other is the outline of clothes."}
+{"name": "v-cut", "language": "en", "ids": ["ek-011702", "ek-014646"], "reason": "One is the lower edge of hair; the other is the opening of a shoe."}
+{"name": "ミュール", "language": "ja", "ids": ["ek-011741", "ek-014487"], "reason": "High heel sandals are open sandals on a heel; mules are any shoe with nothing behind the heel, flat ones included."}
+{"name": "圓領", "language": "zh", "ids": ["ek-011827", "ek-014208", "ek-014550"], "reason": "A crew neck is a close neckline and a Peter Pan collar is a flat collar with rounded corners; a round neck is any curved neckline."}
+{"name": "fascinator", "language": "en", "ids": ["ek-011992", "ek-014775"], "reason": "One is a small ornament worn on the head at weddings and races; the other is a soft wool or lace scarf over the head."}
+{"name": "長衫", "language": "zh", "ids": ["ek-012214", "ek-014756"], "reason": "The changpao is the long robe; the cheongsam is a tight dress with side slits."}
+{"name": "喇叭褲", "language": "zh", "ids": ["ek-013364", "ek-014779"], "reason": "Bell-bottoms end in a large bell; flared trousers also take in a slight widening."}
+{"name": "culottes", "language": "en", "ids": ["ek-014055", "ek-014350"], "reason": "One is men's breeches of the eighteenth century; the other is a divided skirt."}
+{"name": "scarf ring", "language": "en", "ids": ["ek-014187", "ek-014456"], "reason": "One is the loop sewn on a sailor uniform; the other is a loose ring that a scarf is drawn through."}
+{"name": "帆布", "language": "ja", "ids": ["ek-014274", "ek-014797"], "reason": "The cloth is the same; canvas is the general and the loan word, and 帆布 (はんぷ) is the native Japanese word, used for its sturdy craft tone."}
+{"name": "帆布", "language": "zh", "ids": ["ek-014274", "ek-014797"], "reason": "The cloth is the same; canvas is the general and the loan word, and 帆布 (はんぷ) is the native Japanese word, used for its sturdy craft tone."}
+{"name": "creepers", "language": "en", "ids": ["ek-014333", "ek-014806"], "reason": "One is a shoe with a very thick crepe sole; the other is a baby's one-piece garment."}
+{"name": "短版", "language": "zh", "ids": ["ek-014338", "ek-014573"], "reason": "Cropped is a length that looks cut off, on trousers too; short length is the short end of the lengths of coats and jackets."}
+{"name": "窄管褲", "language": "zh", "ids": ["ek-014586", "ek-014910"], "reason": "Skinny pants cling to the leg; slim-fit pants leave a little more ease."}
+{"name": "カシュクール", "language": "ja", "ids": ["ek-014612", "ek-014672"], "reason": "One is a crossed neckline on any garment; the other is the top that wraps across."}

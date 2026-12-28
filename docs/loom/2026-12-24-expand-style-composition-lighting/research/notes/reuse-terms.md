@@ -647,3 +647,7 @@ zenn.dev
 zh.wikipedia.org
 zunzheng.com
 ```
+
+## Corrections
+
+- 2026-12-28: blog.pinkoi.com, listed above as never opened, is not quoted. Section 13 of [Pinkoi's terms](https://www.pinkoi.com/policy) asks for prior written consent to quote or reprint, except where the law allows it; this holds for all sites of pinkoi.com.
