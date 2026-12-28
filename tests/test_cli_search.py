@@ -599,3 +599,27 @@ def test_subcategory_filter_on_search_and_find(capsys):
     err = json.loads(capsys.readouterr().out)
     assert err["error"] == "unknown_subcategory"
 
+
+def test_pool_sample_and_seed(capsys):
+    from ekotoba.cli import main
+
+    code = main(["pool", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "42", "--json"])
+    assert code == 0
+    first = json.loads(capsys.readouterr().out)
+    assert first["schema_version"] == 3
+    assert len(first["entries"]) == 5
+
+    code = main(["pool", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "42", "--json"])
+    assert code == 0
+    repeat = json.loads(capsys.readouterr().out)
+    assert [r["id"] for r in repeat["entries"]] == [r["id"] for r in first["entries"]]
+
+    code = main(["pool", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "99", "--json"])
+    assert code == 0
+    other = json.loads(capsys.readouterr().out)
+    assert [r["id"] for r in other["entries"]] != [r["id"] for r in first["entries"]]
+
+    code = main(["pool", "--subcategory", "objects/furniture", "--sample", "0", "--json"])
+    assert code == 2
+    assert json.loads(capsys.readouterr().out)["error"] == "usage"
+

@@ -211,6 +211,7 @@ When the command could not be carried out (exit code 2):
 import argparse
 import difflib
 import json
+import random
 import re
 from pathlib import Path
 
@@ -240,7 +241,7 @@ SIMILAR = 0.85
 USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--subcategory <子分類編號>] [--sort balanced|record|tag] [--all] [--json]
       ekotoba find <想法...> [--subcategory <子分類編號>] [--sort balanced|record|tag] [--limit <筆數>] [--json]
-      ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--json]
+      ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--sample <筆數>] [--seed <整數>] [--json]
       ekotoba show <編號、動漫標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
@@ -345,6 +346,8 @@ def _parse(argv):
     pool.add_argument("--subcategory", required=True)
     pool.add_argument("--with-tag", action="store_true")
     pool.add_argument("--limit", type=int)
+    pool.add_argument("--sample", type=int)
+    pool.add_argument("--seed", type=int)
     add_command("show", _show).add_argument("query", type=_query)
     styles = add_command("styles", _styles)
     styles.add_argument("family", nargs="*")
@@ -627,9 +630,16 @@ def _pool(arguments, dataset):
     total = len(found)
     if arguments.limit is not None and arguments.limit < 1:
         raise CommandError("usage", USAGE)
-    limit = arguments.limit if arguments.limit is not None else total
+    if arguments.sample is not None:
+        if arguments.sample < 1:
+            raise CommandError("usage", USAGE)
+        rng = random.Random(arguments.seed)
+        selected = rng.sample(found, min(arguments.sample, total))
+    else:
+        limit = arguments.limit if arguments.limit is not None else total
+        selected = found[:limit]
     items = []
-    for entry, record, membership in found[:limit]:
+    for entry, record, membership in selected:
         places = {
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
