@@ -54,10 +54,33 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "find", "show", "styles", "design", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {"search", "find", "pool", "show", "styles", "design", "check", "sources"}
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_SKILL_DIR}", str(SKILL.parent))) == SKILL.parent / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
+
+
+def test_pool_and_find_limit(capsys, tmp_path):
+    wiki = tmp_path / "absent.jsonl"
+    assert main(["pool", "--subcategory", "clothing/school-uniform", "--limit", "5", "--json"], local_wiki=wiki) == 0
+    pool_data = json.loads(capsys.readouterr().out)
+    assert pool_data["primary_total"] == 96
+    assert pool_data["secondary_total"] == 54
+    assert pool_data["total"] == 150
+    assert len(pool_data["entries"]) == 5
+
+    assert main(["pool", "--subcategory", "clothing/school-uniform", "--with-tag", "--limit", "3", "--json"], local_wiki=wiki) == 0
+    tagged = json.loads(capsys.readouterr().out)
+    assert len(tagged["entries"]) == 3
+    assert all(entry["anime_tag"] for entry in tagged["entries"])
+
+    assert main(["find", "水手服", "--limit", "8", "--json"], local_wiki=wiki) == 0
+    found = json.loads(capsys.readouterr().out)
+    assert len(found["results"][0]["candidates"]) == 8
+
+    assert main(["pool", "--subcategory", "clothing/school-uniform", "--limit", "0"], local_wiki=wiki) == 2
+    assert main(["find", "水手服", "--limit", "0"], local_wiki=wiki) == 2
+    assert main(["pool", "--subcategory", "clothing/does-not-exist"], local_wiki=wiki) == 1
 
 
 # The skill folder on its own
