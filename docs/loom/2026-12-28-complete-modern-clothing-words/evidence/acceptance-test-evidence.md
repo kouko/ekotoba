@@ -1,8 +1,8 @@
 # Complete modern clothing words — acceptance test evidence
 
-Tried on 2026-12-28, in a clean copy of the project at ed53d44.
+Tried on 2026-12-28, in clean copies of the project: line 8, the counts and the suite at 95b3d6d, all other lines at ed53d44 or earlier as the re-runs say.
 
-Complete package suite in a clean clone at ed53d44: `uv run pytest -q -rs` → 916 passed, 0 failed, 0 skipped, 56 s.
+Complete package suite in a clean clone at 95b3d6d: `uv run pytest -q -rs` → 916 passed, 0 failed, 0 skipped, 54 s.
 The adversarial step was skipped on the user's instruction (plan, Risk 18). Independent testers, never the implementer, tried every line.
 
 ## 1. 書中 54 種穿搭風格，以及有名稱的衣服、包、鞋、小物飾品、花紋素材與輪廓都逐一檢查過：已收錄的對應到原有詞條，符合條件的新增，其餘記下沒有收錄的原因。
@@ -12,7 +12,7 @@ The adversarial step was skipped on the user's instruction (plan, Risk 18). Inde
 
 ## 2. 用中文、日文或英文能查到書裡沒有的常用現代款式與穿搭風格；某個語言沒有既有名稱時留空，仍可用其他語言查到。
 - How I tried it: Common words chosen by the testers were searched in Chinese, Japanese and English with `ekotoba search <word>`: 145, 69, 45 and 59 words in four rounds. Every miss was searched again after its fix, and all names of the new entries were searched.
-- What came back: All names of the new entries find their own entry first. Still without an entry, all in the gap table: tote backpack, 3WAY / convertible backpack, nylon pants, low cap, gathered bag, padded headband. Several gap rows say "not looked for". "barrel-leg jeans" finds nothing and is not in the table; "barrel jeans" works.
+- What came back: All names of the new entries find their own entry first. Still without an entry, all in the gap table: tote backpack, 3WAY / convertible backpack, nylon pants, low cap, gathered bag, padded headband. Several gap rows say "not looked for". "barrel-leg jeans" finds nothing, "barrel jeans" works; the former is in the table since 95b3d6d.
 - Evidence: tester notes of this change, commits named under the re-runs below.
 
 ## 3. 書裡對應到的已收錄詞，以及這次新增的詞，可以查看外觀特徵並知道是否查證過；無法查證的標為未查證並記下原因。
@@ -42,7 +42,7 @@ The adversarial step was skipped on the user's instruction (plan, Risk 18). Inde
 
 ## 8. 54 種風格各有一筆整理資料，寫出整體感覺、輪廓、典型單品、配色與書中頁碼，供下一次修改角色設計 skill 使用。
 - How I tried it: Script and eye over `research/style-notes.jsonl`.
-- What came back: 54 notes, 54 different entries, no empty required field, every id opens.
+- What came back: 54 notes, 54 different entries, no empty required field, every id opens. At ed53d44 this was wrong: 35 notes held an internal key instead of the id, found by the closing review. Fixed at 95b3d6d, where `ekotoba show` opened all 54 ids; see the last re-run.
 - Evidence: tester notes of this change, commits named under the re-runs below.
 
 ## 9-16. chat flows
@@ -64,5 +64,12 @@ The adversarial step was skipped on the user's instruction (plan, Risk 18). Inde
 
 - Lines 1, 2, 3, 4, 5 and 7, and the flows search, show and source question: work. No defect found.
 - Counts: 14,210 active entries on the base, 15,060 now, 850 new, 0 ids lost (two retired ids on both sides are not counted). The tester printed 15,058 because the retired ids were subtracted twice; recounted by the main agent from two plain copies.
-- Marks of the 850: traits and background verified 398; traits only 165; traits unverified 287. 179 of the last show no source for the look, because the build publishes only book references of unverified values (existing rule of `pipeline/records.py`).
+- Marks of the 850: traits and background verified 59; traits verified with no background recorded 339 (ek-014886 among them has an unverified ja text); traits verified with an unverified background 165; traits unverified 287. 179 of the last show no source for the look, because the build publishes only book references of unverified values (existing rule of `pipeline/records.py`).
 - Live chat, one question about 量產型 (look, items, colours, source), Claude Code with only this plugin loaded from the clean copy: it announced the lookup, ran `search` and `show ek-014719`, named items and colours, marked the background unverified, and gave the book with pages 256 and 257. 21 s.
+
+## Re-run on 2026-12-28, at 95b3d6d, after the closing review
+
+- Run by the main agent, not by an independent tester: line 8 (`ekotoba show` on the id of every note: 54 of 54 open), the counts and the complete suite.
+- The other lines were not tried again: this commit changed punctuation in 32 zh texts and one colour, three ja texts, the ids of the notes, the guide, and removed one entry (化粧, make-up, out of scope).
+- Counts: 15,059 active entries, 849 new, 0 ids lost; ek-014818 stays unused.
+- Marks of the 849: 59 / 339 / 165 as above; traits unverified 286, 178 of them show no source.
