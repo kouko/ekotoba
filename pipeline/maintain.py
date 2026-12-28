@@ -391,7 +391,7 @@ def _add_words(arguments, places):
     research_rows = read_rows(research_path, optional=True)
     existing_ids = {r["key"]: r["id"] for r in selection_rows if "key" in r and "id" in r}
     max_num = max(
-        (int(m.group(1)) for r in selection_rows if (m := re.fullmatch(r"ek-(\d+)", r.get("id", "")))),
+        (int(m.group(1)) for r in selection_rows if (m := re.fullmatch(r"ek-(\d+)", r.get("id") or ""))),
         default=0,
     )
     existing_traits = {
