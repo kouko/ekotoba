@@ -1168,8 +1168,9 @@ def without_items_or_colours(styles, dataset):
 
 def test_text_of_each_style_of_the_book_names_items_and_colours(built):
     dataset, ids = cli.load(built[1]), {row["key"]: row["id"] for row in stored("selection")}
-    styles = {ids.get(row["key_or_id"], row["key_or_id"]) for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
+    styles = {row["key_or_id"] for row in read_rows(CLOTHING_RESEARCH / "style-notes.jsonl")}
 
+    assert styles - dataset.entries.keys() == set()
     assert without_items_or_colours(styles, dataset) == set()
     style = ids["design:kireime_style"]
     text = dataset.records[style]["visual_traits"]["en"]

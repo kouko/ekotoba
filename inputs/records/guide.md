@@ -60,7 +60,9 @@ Neither is an object, such as a cassette box, nor one effect, such as film grain
   varsity jacket.
 - When an item has a customary colour but others count too, such as a khaki trench coat, write one sourced phrase
   that says "commonly" (常見為…, …が定番), never as a requirement.
-- A way of dressing (`design/fashion-style`) always names its usual colours.
+- A way of dressing (`design/fashion-style`) always names its usual colours, unless no source names any; then the
+  colour is left out and the reason is recorded, for the modern clothing words in the `reason` of their row in
+  `docs/loom/2026-12-28-complete-modern-clothing-words/research/text-outcomes.jsonl`.
 - The colour that one drawing or photograph happens to show is no colour of the item.
 
 ### Variants of clothing
@@ -86,9 +88,10 @@ earlier stay where they are until someone reviews them.
   synonym: a barrette is no synonym of hair clip.
 - **Two names for the same thing** are two entries when one of them has a background or a tone of its own:
   another origin, period, country, class, trade or subculture, or a word that calls up another person or time.
-  Examples: 背広 beside スーツ, 前掛け beside waist apron, 人絹 beside レーヨン. The text of each says what its background is
-  and how it differs from the other. Judge the tone as speakers of that language hear it. The difference needs a
-  source like any other statement; without one the text stays unverified and says so.
+  Examples: 背広 beside スーツ, 前掛け beside waist apron, 人絹 beside レーヨン. The historical background of each
+  carries its background and tone; the trait text says only how the look differs, if it does. Judge the tone as
+  speakers of that language hear it. The difference needs a source like any other statement; without one the text
+  stays unverified and says so.
 - A name goes into the synonyms field only when it differs in nothing but
   - spelling, script, abbreviation or word order;
   - region: today's word of another region for the same thing, even with another etymology, when it calls up

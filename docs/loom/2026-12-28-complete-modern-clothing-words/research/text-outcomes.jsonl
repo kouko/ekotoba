@@ -262,7 +262,7 @@
 {"key": "clothing:gathered_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:gathered_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:gel_bracelet", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Wikipedia has one article for gel bracelets and silicone wristbands, so the line between them is loose. The Japanese page covers silicone wristbands in general; no Japanese or Chinese word for gel bracelet was found."}
-{"key": "clothing:gender_neutral_clothing", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The newer tone tied to talk of gender identity is not proven; no page separates its look from unisex (ek-010721). English pages only. No usual items or colours are told."}
+{"key": "clothing:gender_neutral_clothing", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The newer tone tied to talk of gender identity is not proven; no page separates its look from unisex (ek-010721). English pages only. No usual items or colours are told: no page read names any."}
 {"key": "clothing:genderless_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: clothes are often black, white, grey or earth tones (beige, khaki, brown); historical_background: one independent source only; note: The usual clothing colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
 {"key": "clothing:german_trainer", "outcome": "verified", "reason": ""}
 {"key": "clothing:gilet", "outcome": "verified", "reason": ""}
@@ -281,7 +281,7 @@
 {"key": "clothing:gym_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:hair_accessories", "outcome": "verified", "reason": ""}
 {"key": "clothing:half_coat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Japanese sources only; they differ on the hem (waist vs. thigh)."}
-{"key": "clothing:half_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: No non-English page was found. The sources differ in scope: half dress was applied variously over time (Regency women's dress, men's frock, a less common Victorian level), so no particular garments are told."}
+{"key": "clothing:half_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: No non-English page was found. The sources differ in scope: half dress was applied variously over time (Regency women's dress, men's frock, a less common Victorian level), so no particular garments are told. No usual colour is told: no page read names one."}
 {"key": "clothing:half_jacket", "outcome": "unverified", "reason": "visual_traits: AI summary only: length between short jacket and long coat, hem from seat to upper thigh, comparison with blouson and long coat. The book confirms only the wear with jeans.; note: Length range rests on an AI summary; the book prints the name only inside コーデュロイハーフジャケット (p. 63), and no page read uses it."}
 {"key": "clothing:half_moon_bag", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only"}
 {"key": "clothing:half_zip_sweatshirt", "outcome": "verified", "reason": ""}
@@ -326,7 +326,6 @@
 {"key": "clothing:kawajan", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The difference from the held word is not proven by any page, so none is asserted. No page calls the word colloquial. Japanese pages only, the word being Japanese."}
 {"key": "clothing:kegawa", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 「和語の古い言い方」という語感は未確認。第二言語の頁面はない。"}
 {"key": "clothing:kerchief", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The traits rest on English pages only (Wikipedia and Wiktionary); how it differs from a headscarf is stated on no page read."}
-{"key": "clothing:kesho", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up). That 化粧 sounds older or more formal than メイク is not proven by any page. The claim that it is a native word was not used."}
 {"key": "clothing:key_case", "outcome": "verified", "reason": ""}
 {"key": "clothing:key_holder", "outcome": "verified", "reason": ""}
 {"key": "clothing:keyhole_neckline", "outcome": "verified", "reason": ""}
@@ -452,7 +451,7 @@
 {"key": "clothing:nordic_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:nylon", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:odd_jacket", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: The only page on the look says a sport coat is also known as an odd jacket; no difference in tone or period from sport coat is shown beyond what the name itself means (different from the trousers). One source, one language; no further search was possible."}
-{"key": "clothing:old_clothes_remake", "outcome": "verified", "reason": ""}
+{"key": "clothing:old_clothes_remake", "outcome": "verified", "reason": "note: No usual colour is told: no page read names one."}
 {"key": "clothing:ombre_check", "outcome": "verified", "reason": ""}
 {"key": "clothing:one_piece", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
 {"key": "clothing:one_shoulder_bag", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Boundary with ek-000922 is thin: the dictionary says only that a bag hung on one shoulder is so called."}
@@ -545,7 +544,7 @@
 {"key": "clothing:reagan_shoes", "outcome": "unverified", "reason": "historical_background: one independent source only; note: 雷根鞋名稱由來只有一個台灣購物推薦網站（my-best）說明；沒有第二個中文來源。"}
 {"key": "clothing:reindeer_pattern", "outcome": "verified", "reason": ""}
 {"key": "clothing:reiso", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
-{"key": "clothing:remade_vintage_clothing", "outcome": "verified", "reason": ""}
+{"key": "clothing:remade_vintage_clothing", "outcome": "verified", "reason": "note: No usual colour is told: no page read names one."}
 {"key": "clothing:retro_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: the items and colours by decade (1950s swing dresses, cherry red, polka dots; 1970s flares, mustard, brown; 1980s shoulder-pad blazers, neon); note: The items by decade and their colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
 {"key": "clothing:riders_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:riding_breeches", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
@@ -796,7 +795,7 @@
 {"key": "clothing:zip_up_hoodie", "outcome": "verified", "reason": ""}
 {"key": "design:akamoji_kei", "outcome": "verified", "reason": ""}
 {"key": "design:all_black_outfit", "outcome": "verified", "reason": ""}
-{"key": "design:aomoji_kei", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "design:aomoji_kei", "outcome": "unverified", "reason": "historical_background: sources in one language only; note: No usual colour is told: no page read names one."}
 {"key": "design:blokecore", "outcome": "verified", "reason": ""}
 {"key": "design:boyish_style", "outcome": "verified", "reason": ""}
 {"key": "design:business_casual", "outcome": "unverified", "reason": "historical_background: one independent source only"}

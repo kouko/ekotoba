@@ -242,8 +242,6 @@
 {"key": "clothing:kawajan", "language": "zh", "outcome": "empty", "name": null, "reason": "所讀網頁中沒有以中文稱呼此詞（同一背景）的名稱，暫缺。"}
 {"key": "clothing:kegawa", "language": "en", "outcome": "empty", "name": null, "reason": "fur is the neighbour's name"}
 {"key": "clothing:kegawa", "language": "zh", "outcome": "empty", "name": null, "reason": "毛皮 in Chinese is already the held name"}
-{"key": "clothing:kesho", "language": "en", "outcome": "empty", "name": null, "reason": "No page read uses an English word with the same background and tone."}
-{"key": "clothing:kesho", "language": "zh", "outcome": "empty", "name": null, "reason": "No page read uses a Chinese word with the same background; the neighbouring word is not put in."}
 {"key": "clothing:kikuzushi", "language": "en", "outcome": "empty", "name": null, "reason": "no page read uses an English name; the working label dishevelled dressing is not attested"}
 {"key": "clothing:kikuzushi", "language": "zh", "outcome": "empty", "name": null, "reason": "no page read uses a Chinese name for it"}
 {"key": "clothing:knapsack", "language": "ja", "outcome": "empty", "name": null, "reason": "ナップサック in Japanese usually means a small drawstring bag (ja.wikipedia リュックサック), a different thing; ek-014362 holds it."}

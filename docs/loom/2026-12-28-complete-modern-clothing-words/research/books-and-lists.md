@@ -79,7 +79,13 @@ These were found by the last acceptance tests and the word round between them, a
 | ナイロンパンツ | an entry, once a page shows it as a type of its own. The book names it (p. 93); no page read shows that it is the same as wind pants |
 | 3WAYバッグ, convertible backpack | an entry, beside the tote backpack; no usable page was found that uses either name for exactly this type |
 | 薄底鞋, slim-sole sneakers, カーブパンツ, 無痕內衣, ベルクロサンダル, velcro sandals | further names of entries that are found by another name; no usable page was found that uses them for exactly this type |
+| barrel-leg jeans | another name of barrel jeans (ek-015027); not looked for |
 | カーブデニム, シームレスブラ, seamless bra, ドライTシャツ, 毛呢外套, 分趾鞋 | further names of entries that are found by another name; not looked for |
+
+### Two entries that read alike
+
+舊衣改造 (ek-014845) and 改造舊衣/リメイク古着 (ek-014880) read alike. No page read shows a difference; they are kept
+apart by the user's rule of not merging lightly.
 
 ## Files
 
@@ -91,8 +97,10 @@ These were found by the last acceptance tests and the word round between them, a
 - `missing-names.jsonl`: names that a held word lacked before this change, and those that a new word
   lacks, each filled or left empty with a reason.
 - `shared-names.jsonl`: each name of `word-list.jsonl` that stands on two entries or more, and why.
-- `text-outcomes.jsonl`: whether the texts of a word are verified, or the reason why not.
-- `style-notes.jsonl`: one prepared note for each of the 54 styles of the book.
+- `text-outcomes.jsonl`: whether the texts of a word are verified, or the reason why not. A `note` in
+  `reason` may stand on a verified word too, such as that no page read names a usual colour.
+- `style-notes.jsonl`: one prepared note for each of the 54 styles of the book. `en` is the book's own
+  heading and not a checked name; take names from the entry.
 
 `common_because` says why a word is in the list: `book` (it stands in the book), `lists` (it stands
 in at least two of the chosen lists), `web` (the web research gave it), or null (another research

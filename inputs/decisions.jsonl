@@ -3875,7 +3875,6 @@
 {"key": "clothing:kawajan", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:kegawa", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:kerchief", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/headwear", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
-{"key": "clothing:kesho", "domain": "visual-basics", "category": "face", "subcategory": "face/blush-makeup", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:key_case", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:key_holder", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:keyhole_neckline", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
