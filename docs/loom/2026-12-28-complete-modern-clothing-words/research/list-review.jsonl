@@ -272,7 +272,7 @@
 {"list": "fashionpedia", "row": "blazer", "outcome": "held", "key_or_id": "ek-000478", "reason": ""}
 {"list": "fashionpedia", "row": "pea (jacket)", "outcome": "added", "key_or_id": "clothing:pea_coat", "reason": "A short or another written form of a name of the entry."}
 {"list": "fashionpedia", "row": "puffer (jacket)", "outcome": "added", "key_or_id": "clothing:puffer_jacket", "reason": "A quilted, stuffed jacket, with any filling."}
-{"list": "fashionpedia", "row": "biker (jacket)", "outcome": "added", "key_or_id": "clothing:riders_jacket", "reason": "The list's own word for the same thing; no second page was read for it, so it is not given as a name."}
+{"list": "fashionpedia", "row": "biker (jacket)", "outcome": "added", "key_or_id": "clothing:riders_jacket", "reason": "A short or another written form of a name of the entry."}
 {"list": "fashionpedia", "row": "trucker (jacket)", "outcome": "added", "key_or_id": "clothing:trucker_jacket", "reason": "A short jacket with chest pockets and V seams, not only in denim."}
 {"list": "fashionpedia", "row": "bomber (jacket)", "outcome": "held", "key_or_id": "ek-003684", "reason": "A short or another written form of a name of the entry."}
 {"list": "fashionpedia", "row": "anorak", "outcome": "added", "key_or_id": "clothing:anorak", "reason": ""}

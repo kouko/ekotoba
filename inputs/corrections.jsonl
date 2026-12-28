@@ -8,6 +8,8 @@
 {"id": "ek-000128", "field": "names", "language": "zh", "by": "ai", "value": "露腰"}
 {"id": "ek-000143", "field": "names", "language": "ja", "by": "ai", "value": "お腹"}
 {"id": "ek-000178", "field": "names", "language": "ja", "by": "ai", "value": "汗マーク"}
+{"id": "ek-000190", "field": "names", "language": "ja", "by": "ai", "value": "スカーフ"}
+{"id": "ek-000190", "field": "synonyms", "language": "ja", "by": "ai", "add": "マフラー"}
 {"id": "ek-000202", "field": "tag_aliases", "language": null, "by": "ai", "add": "middle_part"}
 {"id": "ek-000206", "field": "names", "language": "ja", "by": "ai", "value": "Oの字口"}
 {"id": "ek-000216", "field": "names", "language": "ja", "by": "ai", "value": "水色瞳"}

@@ -3577,6 +3577,7 @@
 {"id": "ek-014215", "key": "clothing:all_over_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014732", "key": "clothing:alpargatas", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014733", "key": "clothing:amabuta_pocket", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014971", "key": "clothing:amakara", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014216", "key": "clothing:analog_watch", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014734", "key": "clothing:androgynous_fashion", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014217", "key": "clothing:ankle_length", "status": "selected", "reason": null, "core": false}
@@ -3598,6 +3599,7 @@
 {"id": "ek-014225", "key": "clothing:baby_tee", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014226", "key": "clothing:backless_loafers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014741", "key": "clothing:baggy_fit", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014972", "key": "clothing:baguette_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014227", "key": "clothing:baja_hoodie", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014228", "key": "clothing:baker_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014229", "key": "clothing:ballet_flats", "status": "selected", "reason": null, "core": false}
@@ -3737,6 +3739,7 @@
 {"id": "ek-014307", "key": "clothing:chunky_sneakers", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014308", "key": "clothing:cigarette_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014309", "key": "clothing:circle_pin", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014973", "key": "clothing:claw_clip", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014964", "key": "clothing:clean_girl", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014310", "key": "clothing:clear_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014760", "key": "clothing:clear_material", "status": "selected", "reason": null, "core": false}
@@ -3784,6 +3787,7 @@
 {"id": "ek-014068", "key": "clothing:crinoline", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014336", "key": "clothing:crochet_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014337", "key": "clothing:crocodile_embossed_leather", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014974", "key": "clothing:cropped_cardigan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014338", "key": "clothing:cropped_length", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014765", "key": "clothing:cropped_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014766", "key": "clothing:cropped_t_shirt", "status": "selected", "reason": null, "core": false}
@@ -3813,6 +3817,7 @@
 {"id": "ek-014769", "key": "clothing:dog_collar_necklace", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014351", "key": "clothing:dolman_sleeve_blouson", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014352", "key": "clothing:dolman_sleeves", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014975", "key": "clothing:dopamine_dressing", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014353", "key": "clothing:double_breasted_coat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014354", "key": "clothing:double_breasted_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014355", "key": "clothing:double_breasted_waistcoat", "status": "selected", "reason": null, "core": false}
@@ -3863,6 +3868,7 @@
 {"id": "ek-014383", "key": "clothing:flannel_shirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014195", "key": "clothing:flap_pocket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014778", "key": "clothing:flared_cropped_pants", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014976", "key": "clothing:flared_jeans", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014384", "key": "clothing:flared_leggings", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014779", "key": "clothing:flared_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014385", "key": "clothing:flared_skirt", "status": "selected", "reason": null, "core": false}
@@ -4024,8 +4030,10 @@
 {"id": "ek-014450", "key": "clothing:locket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014451", "key": "clothing:logo_print", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014452", "key": "clothing:london_stripe", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014977", "key": "clothing:long_cardigan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014135", "key": "clothing:long_johns", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014453", "key": "clothing:long_length", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014978", "key": "clothing:long_necklace", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014826", "key": "clothing:long_one_piece", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014454", "key": "clothing:long_sleeved_t_shirt", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014455", "key": "clothing:long_vest", "status": "selected", "reason": null, "core": false}
@@ -4149,6 +4157,7 @@
 {"id": "ek-014518", "key": "clothing:peplum_vest", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014089", "key": "clothing:petasos", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014519", "key": "clothing:pharaoh_coat", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014979", "key": "clothing:phone_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014090", "key": "clothing:phrygian_cap", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014204", "key": "clothing:pick_stitching", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014861", "key": "clothing:pierced_earrings", "status": "selected", "reason": null, "core": false}
@@ -4262,6 +4271,7 @@
 {"id": "ek-014898", "key": "clothing:shades", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014116", "key": "clothing:shako", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014191", "key": "clothing:shank_button", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014980", "key": "clothing:shanxi", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014561", "key": "clothing:shawl_collar_cardigan", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014562", "key": "clothing:shearling_coat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014563", "key": "clothing:shearling_jacket", "status": "selected", "reason": null, "core": false}
@@ -4278,6 +4288,8 @@
 {"id": "ek-014572", "key": "clothing:shirt_jacket", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014901", "key": "clothing:shirtwaist_dress", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014902", "key": "clothing:short_boots", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014981", "key": "clothing:short_cardigan", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014982", "key": "clothing:short_coat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014573", "key": "clothing:short_length", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014574", "key": "clothing:short_trench_coat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014903", "key": "clothing:shotsu", "status": "selected", "reason": null, "core": false}
@@ -4351,6 +4363,7 @@
 {"id": "ek-014023", "key": "clothing:stomacher", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014920", "key": "clothing:stone_ring", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014608", "key": "clothing:straight_jeans", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014983", "key": "clothing:straight_leg_pants", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014609", "key": "clothing:strap_pumps", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014610", "key": "clothing:strappy_sandals", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014611", "key": "clothing:summer_knit", "status": "selected", "reason": null, "core": false}
@@ -4429,6 +4442,7 @@
 {"id": "ek-014645", "key": "clothing:tyrolean_hat", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014948", "key": "clothing:u_neck", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014081", "key": "clothing:ulster_coat", "status": "selected", "reason": null, "core": false}
+{"id": "ek-014984", "key": "clothing:underarm_bag", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014949", "key": "clothing:undogutsu", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014646", "key": "clothing:v_cut_vamp", "status": "selected", "reason": null, "core": false}
 {"id": "ek-014647", "key": "clothing:v_neck_cardigan", "status": "selected", "reason": null, "core": false}

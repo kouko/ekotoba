@@ -45,6 +45,18 @@ automated reading were dropped, and so were pages that read as written by AI. On
 queries went to `/w/api.php` of Wikipedia before its `robots.txt` was read; nothing from the replies
 was kept, and the queries were not repeated.
 
+## Names looked for and left out
+
+These Taiwan names were looked for last, as further names of the entries beside them.
+
+| Name | Entry | Why it is left out |
+|---|---|---|
+| 傘兵褲 | parachute pants | found only in product titles of shops, one of them for cargo trousers |
+| 泰迪外套 | none | found only in the title of a sale notice, which does not describe the coat |
+| 機能風 | techwear | wider than the entry: the page uses it for city and for gorpcore clothes, never for techwear |
+| 機車外套 | motorcycle jacket | one seller's title for a jacket with a stand-up collar, without a description |
+| 甜辣風 | 甘辛ミックス | the Taiwan pages use it for a sexy Y2K or gyaru look, not for this mix |
+
 ## Files
 
 - `word-list.jsonl`: every word added (`key`) or already held (`id`), with its names and their addresses.

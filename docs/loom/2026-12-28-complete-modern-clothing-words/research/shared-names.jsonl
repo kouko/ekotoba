@@ -8,6 +8,7 @@
 {"name": "一字夾", "language": "zh", "ids": ["ek-000122", "ek-014747"], "reason": "A hairclip is any small fastener for the hair; a bobby pin is only the flat pin with two springy prongs."}
 {"name": "メッシュ", "language": "ja", "ids": ["ek-000156", "ek-010352"], "reason": "One is a fabric with small holes; the other is hair with streaks of another colour."}
 {"name": "かばん", "language": "ja", "ids": ["ek-000180", "ek-003883", "ek-014814"], "reason": "A bag is any container for carrying and a satchel has a front flap and a strap; 鞄 is the Japanese word for a carrying case of leather or canvas, as in 学生鞄."}
+{"name": "スカーフ", "language": "ja", "ids": ["ek-000190", "ek-000221"], "reason": "A scarf is a cloth of any shape worn round the neck, shoulders or head; a neckerchief is a triangle, or a square folded into one, worn round the neck."}
 {"name": "マフラー", "language": "ja", "ids": ["ek-000190", "ek-014840"], "reason": "A scarf is a cloth worn round the neck in any season; a muffler is only the warm winter kind."}
 {"name": "方巾", "language": "zh", "ids": ["ek-000221", "ek-001165", "ek-014917"], "reason": "A neckerchief is a cloth worn round the neck and a bandana is a kerchief with a paisley pattern; a square scarf is named for its shape, wherever it is worn."}
 {"name": "襯衫領", "language": "zh", "ids": ["ek-000280", "ek-014570"], "reason": "A detached collar is a separate piece without a shirt; a shirt collar is the collar that is part of a shirt."}

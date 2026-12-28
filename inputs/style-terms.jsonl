@@ -1610,6 +1610,7 @@
 {"key": "clothing:all_over_print"}
 {"key": "clothing:alpargatas"}
 {"key": "clothing:amabuta_pocket"}
+{"key": "clothing:amakara"}
 {"key": "clothing:analog_watch"}
 {"key": "clothing:androgynous_fashion"}
 {"key": "clothing:ankle_length"}
@@ -1629,6 +1630,7 @@
 {"key": "clothing:baby_tee"}
 {"key": "clothing:backless_loafers"}
 {"key": "clothing:baggy_fit"}
+{"key": "clothing:baguette_bag"}
 {"key": "clothing:baja_hoodie"}
 {"key": "clothing:baker_pants"}
 {"key": "clothing:ballet_flats"}
@@ -1732,6 +1734,7 @@
 {"key": "clothing:chunky_sneakers"}
 {"key": "clothing:cigarette_pants"}
 {"key": "clothing:circle_pin"}
+{"key": "clothing:claw_clip"}
 {"key": "clothing:clean_girl"}
 {"key": "clothing:clear_bag"}
 {"key": "clothing:clear_material"}
@@ -1767,6 +1770,7 @@
 {"key": "clothing:cricket_sweater"}
 {"key": "clothing:crochet_bag"}
 {"key": "clothing:crocodile_embossed_leather"}
+{"key": "clothing:cropped_cardigan"}
 {"key": "clothing:cropped_length"}
 {"key": "clothing:cropped_pants"}
 {"key": "clothing:cropped_t_shirt"}
@@ -1787,6 +1791,7 @@
 {"key": "clothing:dog_collar_necklace"}
 {"key": "clothing:dolman_sleeve_blouson"}
 {"key": "clothing:dolman_sleeves"}
+{"key": "clothing:dopamine_dressing"}
 {"key": "clothing:double_breasted_coat"}
 {"key": "clothing:double_breasted_jacket"}
 {"key": "clothing:double_breasted_waistcoat"}
@@ -1827,6 +1832,7 @@
 {"key": "clothing:fit_and_flare_coat"}
 {"key": "clothing:flannel_shirt"}
 {"key": "clothing:flared_cropped_pants"}
+{"key": "clothing:flared_jeans"}
 {"key": "clothing:flared_leggings"}
 {"key": "clothing:flared_pants"}
 {"key": "clothing:flared_skirt"}
@@ -1944,7 +1950,9 @@
 {"key": "clothing:locket"}
 {"key": "clothing:logo_print"}
 {"key": "clothing:london_stripe"}
+{"key": "clothing:long_cardigan"}
 {"key": "clothing:long_length"}
+{"key": "clothing:long_necklace"}
 {"key": "clothing:long_one_piece"}
 {"key": "clothing:long_sleeved_t_shirt"}
 {"key": "clothing:long_vest"}
@@ -2046,6 +2054,7 @@
 {"key": "clothing:peplum"}
 {"key": "clothing:peplum_vest"}
 {"key": "clothing:pharaoh_coat"}
+{"key": "clothing:phone_bag"}
 {"key": "clothing:pierced_earrings"}
 {"key": "clothing:pillow_bag"}
 {"key": "clothing:pintuck_blouse"}
@@ -2127,6 +2136,7 @@
 {"key": "clothing:semi_flared_pants"}
 {"key": "clothing:sequins"}
 {"key": "clothing:shades"}
+{"key": "clothing:shanxi"}
 {"key": "clothing:shawl_collar_cardigan"}
 {"key": "clothing:shearling_coat"}
 {"key": "clothing:shearling_jacket"}
@@ -2143,6 +2153,8 @@
 {"key": "clothing:shirt_jacket"}
 {"key": "clothing:shirtwaist_dress"}
 {"key": "clothing:short_boots"}
+{"key": "clothing:short_cardigan"}
+{"key": "clothing:short_coat"}
 {"key": "clothing:short_length"}
 {"key": "clothing:short_trench_coat"}
 {"key": "clothing:shotsu"}
@@ -2198,6 +2210,7 @@
 {"key": "clothing:stockings"}
 {"key": "clothing:stone_ring"}
 {"key": "clothing:straight_jeans"}
+{"key": "clothing:straight_leg_pants"}
 {"key": "clothing:strap_pumps"}
 {"key": "clothing:strappy_sandals"}
 {"key": "clothing:summer_knit"}
@@ -2263,6 +2276,7 @@
 {"key": "clothing:two_piece_set"}
 {"key": "clothing:tyrolean_hat"}
 {"key": "clothing:u_neck"}
+{"key": "clothing:underarm_bag"}
 {"key": "clothing:undogutsu"}
 {"key": "clothing:v_cut_vamp"}
 {"key": "clothing:v_neck_cardigan"}
