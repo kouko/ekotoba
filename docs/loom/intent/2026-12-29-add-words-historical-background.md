@@ -3,7 +3,7 @@ originator: kouko
 kind: engineering
 needs-design: no — internal developer import command and project-local dev skill outside plugin/; no user-facing plugin surface changes.
 status: confirmed 2026-12-29
-intent_confirmed_sha: abbb6f9b729de16114ddbc47b0f0b0b9ee71281d
+intent_confirmed_sha: abbb6f9
 publication: automatic — authorized 2026-12-29 by kouko
 
 ## Problem
