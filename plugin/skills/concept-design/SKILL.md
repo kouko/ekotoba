@@ -94,8 +94,8 @@ whatever its step.
 8. **Fill in** a copy of the template, following its note. Never edit the template itself.
 9. **Check** before you show it:
    - All that the user said is there with its meaning, and every row has its mark and notes.
-     Every detail needing a lookup has the searched result required by "Look words up", not just
-     a result for the row's general noun; that includes every row under 其他物件.
+     Each main and other object has had candidate kinds looked up; every vocabulary result is
+     supported by the calls made, as "Look words up" says.
    - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
    - The picture keeps to "Distance from reality".
    - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
@@ -143,27 +143,27 @@ All lookups go through the `visual-lexicon` skill. Call it by name, or read
 tag from memory. Before the first lookup call, send the user one short line that you are looking
 words up, then:
 
-1. Split every row needing lookup into its individual details, including appearance, material,
-   shape, colour, state, relation, viewpoint and light. Exclude only what `references/fields.md`
-   exempts; a pointer exempts no new detail added beside it. Give each detail to `find`, with a few
-   short phrasings in Chinese, Japanese and English; batch them in one call where possible. For
-   every main and other object, include searches for more exact kinds, such as a named chair
-   design, and take one only if it fits the rules for objects.
-2. Match the returned entries to those individual details. A general noun or a partial match
-   settles only the part it covers; search every remaining part too. Where no word fits, really
-   search again with other phrasings before marking 找不到.
-3. Read with `show` what each entry you will use means and when it is used: a tag for a clear
-   winter theme does not fit every picture set in winter. Run `check` once on all its tags.
-4. Before filling the result cells, compare every detail from step 1 with the calls actually made
-   and their results, including the exact-kind searches. Finish any missing searches. Skipping a
-   detail is not lookup failure and cannot be covered by a general or similar result or 未確認.
+1. Keep the story and what each object does; ask `visual-lexicon` for candidate kinds of every
+   main and other object, starting with the generic thing, not a design name you already chose.
+   Use its relevant subcategory `pool`, or broad `search` with `--all`; for a chair, browse
+   furniture or search 椅. Membership and text matches are candidates, not proof of fit.
+2. Read promising candidates with `show`; choose by place, period, owner, money and purpose.
+   Refine your draft kind and visible form from them, keeping the user's decisions. If none fits,
+   try other phrasings through `find` or `search` before saying 找不到.
+   Do the same for open choices of place, appearance, pose, composition, light and colour:
+   ask for relevant vocabulary, then choose in context, rather than only checking a chosen name.
+3. Read with `show` every entry you will use; run `check` once on all its tags. A winter-theme
+   tag does not fit every winter picture. Recheck dependencies of refined kinds in step 9.
+4. Write results only for vocabulary sought or used, naming the part a word covers. Your own
+   relations, actions and light placement remain scene descriptions, not claims that the library
+   has or lacks a word for every phrase. Check results against the calls made and finish missing
+   object-kind searches; omitting an available lookup is not lookup failure.
 
-A word makes your text more exact; it never replaces what was decided. A kind without a tag stays,
-described by its visible features. For a minor use only entries without a sexual meaning.
+A kind without a tag stays with its visible form. For a minor use only nonsexual entries.
 
-In the last column write the word, its stored tag and one result: 「{詞}：{標籤}（已確認）」. Give each
-detail of a row its own, separated by 「；」. In a table write a `|` inside a tag as `\|`, and tell the
-user that the stored tag has no backslash.
+In the last column write 「{詞}：{stored tag}（{result}）」, separated by 「；」 for several words.
+Use — for authored descriptions without a vocabulary result, as `references/fields.md` says.
+In a table write a `|` inside a tag as `\|`, and tell the user the stored tag has no backslash.
 
 | Result | When |
 |---|---|
