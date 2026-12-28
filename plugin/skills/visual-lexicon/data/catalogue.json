@@ -705,6 +705,49 @@
           ]
         },
         {
+          "file": "visual-basics-overlays.jsonl",
+          "holds": "Flat marks and layers drawn over the picture that are not objects in the scene: manga marks, speech bubbles, text, motion lines and interface frames.",
+          "id": "overlays",
+          "name": {
+            "en": "Overlays and manga marks",
+            "zh": "畫面疊層與漫畫效果"
+          },
+          "serves": {
+            "image-prompt": "which manga marks, text, motion lines and frames are drawn over the picture"
+          },
+          "subcategories": [
+            {
+              "id": "overlays/interface",
+              "name": {
+                "en": "Interface and frames",
+                "zh": "介面與框線"
+              }
+            },
+            {
+              "id": "overlays/manga",
+              "name": {
+                "en": "Manga symbols",
+                "zh": "漫畫符號"
+              }
+            },
+            {
+              "id": "overlays/motion-lines",
+              "name": {
+                "en": "Motion lines",
+                "zh": "動態線"
+              }
+            },
+            {
+              "holds": "speech bubbles, and words written in the picture",
+              "id": "overlays/speech-text",
+              "name": {
+                "en": "Speech bubbles and text",
+                "zh": "對話框與文字"
+              }
+            }
+          ]
+        },
+        {
           "file": "visual-basics-pose.jsonl",
           "holds": "How a body is held and what it does, alone or with others: posture, hands, gaze direction, action, holding.",
           "id": "pose",
@@ -1016,50 +1059,21 @@
         },
         {
           "file": "visual-basics-symbols.jsonl",
-          "holds": "Marks drawn into the picture that are not things in the scene: symbols, manga marks, text, motion lines, interface.",
+          "holds": "Standalone symbolic marks, emblems, crests, geometric shapes and general icons.",
           "id": "symbols",
           "name": {
-            "en": "Symbols and text",
-            "zh": "符號與文字"
+            "en": "Symbols and emblems",
+            "zh": "符號與紋章"
           },
           "serves": {
-            "image-prompt": "which signs and text are drawn into the picture"
+            "image-prompt": "which symbols, emblems or icons appear in the picture"
           },
           "subcategories": [
             {
               "id": "symbols/general",
               "name": {
-                "en": "General symbols",
-                "zh": "一般符號"
-              }
-            },
-            {
-              "id": "symbols/interface",
-              "name": {
-                "en": "Interface and frames",
-                "zh": "介面與框線"
-              }
-            },
-            {
-              "id": "symbols/manga",
-              "name": {
-                "en": "Manga symbols",
-                "zh": "漫畫符號"
-              }
-            },
-            {
-              "id": "symbols/motion-lines",
-              "name": {
-                "en": "Motion lines",
-                "zh": "動態線"
-              }
-            },
-            {
-              "holds": "speech bubbles, and words written in the picture",
-              "id": "symbols/speech-text",
-              "name": {
-                "en": "Speech bubbles and text",
-                "zh": "對話框與文字"
+                "en": "General symbols and emblems",
+                "zh": "一般符號與紋章"
               }
             }
           ]

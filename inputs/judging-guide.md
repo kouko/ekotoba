@@ -142,7 +142,7 @@ Words that combine two parts:
 - A lamp, tool or device made to be worn stays an object, without
   `clothing/wearing-state`. The row for an object worn or carried is for words
   that add to an object how or where it is worn or carried.
-- Words that are written in the picture go to `symbols/speech-text`.
+- Words that are written in the picture go to `overlays/speech-text`.
 - A style named in art history goes to `style/movement`, the style of a time to
   `style/period`. A recognisable overall look that is neither goes to
   `style/look`. A theme, genre, idea or feeling that can be shown in clearly

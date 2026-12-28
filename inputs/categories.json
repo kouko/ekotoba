@@ -199,15 +199,23 @@
         },
         {
           "id": "symbols",
-          "name": {"zh": "符號與文字", "en": "Symbols and text"},
-          "holds": "Marks drawn into the picture that are not things in the scene: symbols, manga marks, text, motion lines, interface.",
-          "serves": {"image-prompt": "which signs and text are drawn into the picture"},
+          "name": {"zh": "符號與紋章", "en": "Symbols and emblems"},
+          "holds": "Standalone symbolic marks, emblems, crests, geometric shapes and general icons.",
+          "serves": {"image-prompt": "which symbols, emblems or icons appear in the picture"},
           "subcategories": [
-            {"id": "symbols/general", "name": {"zh": "一般符號", "en": "General symbols"}},
-            {"id": "symbols/manga", "name": {"zh": "漫畫符號", "en": "Manga symbols"}},
-            {"id": "symbols/speech-text", "name": {"zh": "對話框與文字", "en": "Speech bubbles and text"}, "holds": "speech bubbles, and words written in the picture"},
-            {"id": "symbols/motion-lines", "name": {"zh": "動態線", "en": "Motion lines"}},
-            {"id": "symbols/interface", "name": {"zh": "介面與框線", "en": "Interface and frames"}}
+            {"id": "symbols/general", "name": {"zh": "一般符號與紋章", "en": "General symbols and emblems"}}
+          ]
+        },
+        {
+          "id": "overlays",
+          "name": {"zh": "畫面疊層與漫畫效果", "en": "Overlays and manga marks"},
+          "holds": "Flat marks and layers drawn over the picture that are not objects in the scene: manga marks, speech bubbles, text, motion lines and interface frames.",
+          "serves": {"image-prompt": "which manga marks, text, motion lines and frames are drawn over the picture"},
+          "subcategories": [
+            {"id": "overlays/manga", "name": {"zh": "漫畫符號", "en": "Manga symbols"}},
+            {"id": "overlays/speech-text", "name": {"zh": "對話框與文字", "en": "Speech bubbles and text"}, "holds": "speech bubbles, and words written in the picture"},
+            {"id": "overlays/motion-lines", "name": {"zh": "動態線", "en": "Motion lines"}},
+            {"id": "overlays/interface", "name": {"zh": "介面與框線", "en": "Interface and frames"}}
           ]
         },
         {

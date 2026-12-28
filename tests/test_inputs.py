@@ -25,7 +25,7 @@ from test_selection import (  # noqa: F401 (root is a fixture)
 
 MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
-    "light-colour", "style", "symbols", "design",
+    "light-colour", "style", "symbols", "overlays", "design",
 ]
 CREATOR_FIELDS = [
     "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",
@@ -60,7 +60,7 @@ EXPLICIT = {
 }
 REINCLUDED = {  # the tags that inputs/exclusions.jsonl held until 2026-12-25, and the place each took
     "kodomo_doushi": "subject/relationship",
-    "kono_lolicon_domome": "symbols/speech-text",
+    "kono_lolicon_domome": "overlays/speech-text",
     "loli": "subject/gender-age",
     "mesugaki": "subject/gender-age",
     "onee-loli": "subject/relationship",
