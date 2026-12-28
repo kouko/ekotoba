@@ -64,7 +64,7 @@ The adversarial step was skipped on the user's instruction (plan, Risk 18). Inde
 
 - Lines 1, 2, 3, 4, 5 and 7, and the flows search, show and source question: work. No defect found.
 - Counts: 14,210 active entries on the base, 15,060 now, 850 new, 0 ids lost (two retired ids on both sides are not counted). The tester printed 15,058 because the retired ids were subtracted twice; recounted by the main agent from two plain copies.
-- Marks of the 850: traits and background verified 59; traits verified with no background recorded 339 (ek-014886 among them has an unverified ja text); traits verified with an unverified background 165; traits unverified 287. 179 of the last show no source for the look, because the build publishes only book references of unverified values (existing rule of `pipeline/records.py`).
+- Marks of the 850: traits and background verified 59; traits verified with no background recorded 339; traits verified with an unverified background 165; traits unverified 287. 179 of the last show no source for the look, because the build publishes only book references of unverified values (existing rule of `pipeline/records.py`).
 - Live chat, one question about 量產型 (look, items, colours, source), Claude Code with only this plugin loaded from the clean copy: it announced the lookup, ran `search` and `show ek-014719`, named items and colours, marked the background unverified, and gave the book with pages 256 and 257. 21 s.
 
 ## Re-run on 2026-12-28, at 95b3d6d, after the closing review
@@ -72,4 +72,4 @@ The adversarial step was skipped on the user's instruction (plan, Risk 18). Inde
 - Run by the main agent, not by an independent tester: line 8 (`ekotoba show` on the id of every note: 54 of 54 open), the counts and the complete suite.
 - The other lines were not tried again: this commit changed punctuation in 32 zh texts and one colour, three ja texts, the ids of the notes, the guide, and removed one entry (化粧, make-up, out of scope).
 - Counts: 15,059 active entries, 849 new, 0 ids lost; ek-014818 stays unused.
-- Marks of the 849: 59 / 339 / 165 as above; traits unverified 286, 178 of them show no source.
+- Marks of the 849: 59 / 339 / 165 as above; traits not verified in all three languages 286 (276 in none, 10 in one or two, ek-014886 among them); 178 of the 286 show no source.
