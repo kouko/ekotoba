@@ -1,0 +1,145 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-29-add-words-historical-background",
+  "content_digest": "a882e8f190653eb219d976193907c7a68f95a49f",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "78eb4f1b21823e24009ab876989697d458ddffbe",
+        "ran_at": "2026-12-28T19:06:40.889006+00:00",
+        "content_digest": "a882e8f190653eb219d976193907c7a68f95a49f"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "command": "uv run python -m pytest docs/loom/2026-12-29-add-words-historical-background/evidence/probes/test_visual_traits_unknown_language_refused.py",
+      "artifact": "docs/loom/2026-12-29-add-words-historical-background/evidence/probes/test_visual_traits_unknown_language_refused.py",
+      "result": "pass",
+      "command_digest": "93fac35819c6fe46ce4fdec512caa73412846a81581f9b8a76d111d47976673b"
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "reviewer-code",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "44399f6b9f9379c67af003679a3ea6f5935c454c",
+      "review_target_sha": "ca53f954ca96d39321274ce1568c32840e01f1e0",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS — all changed test files ran green (46 changed-file tests, 1 probe test, 1 README-count test); the lost frontmatter assertions are recorded as the nit finding below, not an unchecked claim.",
+        "refactoring": "PASS — the delta replaces two duplicated research-append blocks with one unified pending loop, a net duplication reduction.",
+        "cross-task-coherence": "PASS — every cross-task surface (SKILL.md schema and modes, code guards, published data) was read against the others; the one wording inconsistency found is recorded as the nit finding below.",
+        "external-surface-grounding": "PASS — the delta makes no call into a surface the author does not own (no HTTP, SDK, MCP or new CLI surface).",
+        "principles-conformance": "PASS — all 88 added research rows carry references and publish marked unverified (source ekotoba-research, origin ai, verified_by null); no forbidden-host URLs in the added rows; offline behaviour intact.",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md exists in the repository, so there is no ratified rules document to conform to.",
+        "deliberate-simplification": "PASS — the known shortcuts (write-then-rebuild fake atomicity left open; AI-unverified background text) are named ceilings with user consequences disclosed in the acceptance report; not re-raised per packet.",
+        "deletion-first": "PASS — the beyond-scope guards were read against the intent's Out of scope and the acceptance report disclosure and are recorded as the nit finding below; every excess claim was independently checked (commit 78eb4f1 diff, intent text, acceptance report text)."
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "pipeline/maintain.py:382",
+          "text": "issue (non-blocking): the change delivers two refusals the confirmed intent does not request — unknown language keys in names/visual_traits (here) and duplicate reference URLs (pipeline/maintain.py:401-404, commit 78eb4f1); the intent's Out of scope reserves this area for user confirmation and the acceptance report itself flags them as not one of the five acceptance lines. Keeping them is safe (they mirror build-side invariants in pipeline/records.py _check_slot and _check_references); what is missing is a recorded user decision, not a defect in the guards.",
+          "fix": "Either revert both guard blocks with their tests, or record the user's confirmation of the two guards in the change's decision record before ship."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "tests/test_add_words.py:258",
+          "text": "nitpick (non-blocking): removing the duplicate test test_skill_and_symlink_integrity dropped two assertions no surviving test pins — that the dev skill text starts with the YAML frontmatter delimiter and contains 'name: enrich-lexicon' — so a broken skill frontmatter is no longer caught by any test.",
+          "fix": "Add assertions to test_enrich_lexicon_dev_skill_and_symlink that the skill text starts with the frontmatter delimiter and contains 'name: enrich-lexicon'."
+        },
+        {
+          "severity": "nit",
+          "dimension": "cross-task-coherence",
+          "anchor": ".agents/skills/enrich-lexicon/SKILL.md:42",
+          "text": "nitpick (non-blocking): the names/visual_traits bullet states only the at-least-one-language rule while the code now also refuses any unknown language key; the historical_background bullet states the equivalent restriction ('with no other language keys'), so the two schema bullets describe language-key policy inconsistently.",
+          "fix": "Extend the line-42 bullet with the same 'no other language keys' wording used by the historical_background bullet."
+        }
+      ],
+      "notes": [
+        "Ran per packet: uv run pytest tests/test_add_words.py tests/test_add_words_adversarial.py plus the probe test and the README-count test — 47 and 1 passed; the full package suite was intentionally not run (finalize-review's job).",
+        "Data invariants verified over the committed delta: 88 added research rows (22 zh visual_traits plus 66 historical_background zh/ja/en), all 22 keys complete in the published records, zero forbidden-host references, zero duplicate URLs, no test-artifact keys leaked into inputs, and the ek-012012 record rewrite lost no pre-existing fields.",
+        "The two beyond-scope guards mirror build-side invariants (pipeline/records.py _check_slot / _check_references), so keeping them is functionally safe; the finding asks for a recorded user decision, not necessarily a revert."
+      ]
+    },
+    {
+      "reviewer": "reviewer-skill",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "44399f6b9f9379c67af003679a3ea6f5935c454c",
+      "review_target_sha": "ca53f954ca96d39321274ce1568c32840e01f1e0",
+      "dimension_scores": {
+        "omission": "PASS — whole SKILL.md read against maintain.py/records.py/cli.py; the one guessed-input gap found is the nit below",
+        "ambiguity": "PASS — no two-live-reading sentence left standing; polarity of changed sentences checked against the base file",
+        "inconsistency": "PASS — SKILL.md rules agree with pipeline/maintain.py _add_words, pipeline/records.py forbidden-host and three-language rules, and the intent's processing table",
+        "incorrect-fact": "PASS_WITH_NOTES — every recomputable claim matched (see notes); citation-content support for the 22 backgrounds not fetched",
+        "missing-population": "PASS — README 13,701 names its population (基礎視覺， 14 類)； evidence counts carry denominators",
+        "user-judgment-leak": "PASS — report questions are consequence-form outcome preferences with revert paths; no technical question answerable from project evidence; no pinned choice re-asked",
+        "deletion-first": "PASS — skill delta serves acceptance 5 directly; one nit below on beyond-acceptance guards"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": ".agents/skills/enrich-lexicon/SKILL.md:52",
+          "text": "nitpick: Mode 1 step 3 judges \"complete `visual_traits`\" without defining complete — all three languages or any non-empty — while the sibling background condition is precisely defined; a candidate with partial traits (zh only) falls between bullet 1 (complete) and bullet 2 (lacks) and the worker must guess, though add-words enriches per missing language",
+          "fix": "Define the term, e.g. \"Exists with all three `visual_traits` languages present -> skip (unless ...)\" and add an explicit case for partial traits (keep, filling the missing languages), matching the per-language enrich behaviour in pipeline/maintain.py `_add_words`"
+        },
+        {
+          "severity": "nit",
+          "dimension": "deletion-first",
+          "anchor": "pipeline/maintain.py:381-404",
+          "text": "thought (non-blocking): the delta adds two batch-refusal rules the confirmed intent's acceptance lines do not request — unknown language keys in names/visual_traits (382-384) and duplicate reference urls (401-404); both are disclosed in the acceptance report's \"I decided for you\" with an undo path, and the language guard cites a concrete documented failure (the committed probe's rebuild-wedge scenario), but the duplicate-url guard cites none",
+          "fix": "Record both guards in the intent's Out of scope list the way the three known gaps were, or cite the concrete failure the duplicate-url rule prevents; the smaller shape drops both refusals and their tests, keeping the failure documentation"
+        }
+      ],
+      "notes": [
+        "incorrect-fact scope: all recomputable claims matched — test counts reproduced exactly (46, 13, 4, 68, 1, 1 passed), 88 added research rows = 22 zh visual_traits + 66 background (zh/ja/en) rows across exactly the 22 keys, per-key citation hosts match the report table, no donmai.us/pixiv.net in added rows, README 13,701 count test green, ek-012012 is the one rewritten records-terms line, the 3 empty-zh-name keys verified (ek-015068/015070/015071); the intent's \"face/eyebrows 32 筆全部無背景\" verified true at its own point in time (c8f7ce6: 32 eyebrows, 0 with background); not checked: whether each cited page supports its background text — the artifact marks it 未查證 with a defined upgrade path and claims only citation existence, which is what acceptance 3 requires",
+        "hand-try transcripts from throwaway copies (rebuild-try, partial-try, partial-try2, /tmp/acc-min) are not reproducible in review; their claims are corroborated by the named tests run green and by reading _add_words (pipeline/maintain.py:337-517)",
+        "SKILL.md verified end-to-end against the CLI: show --json record-null semantics, tag-alias lookup, sources.json registration of book-seiyou-fashion-nenpyo, objects/furniture subcategory, forbidden-host subdomain matching (records.py:908), and the five-file write list"
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "abbb6f9",
+  "tested_commit": "78eb4f1",
+  "reviewed_commit": "34f655a9a51c37f0544f1f374b1db6b65b9f44c7",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}
