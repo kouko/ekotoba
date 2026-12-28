@@ -623,3 +623,40 @@ def test_pool_sample_and_seed(capsys):
     assert code == 2
     assert json.loads(capsys.readouterr().out)["error"] == "usage"
 
+
+def test_search_and_find_sample_and_seed(capsys):
+    from ekotoba.cli import main
+
+    code = main(["search", "chair", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "42", "--json"])
+    assert code == 0
+    s1 = json.loads(capsys.readouterr().out)
+    assert len(s1["results"]) == 5
+
+    code = main(["search", "chair", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "42", "--json"])
+    assert code == 0
+    s1_repeat = json.loads(capsys.readouterr().out)
+    assert [r["id"] for r in s1_repeat["results"]] == [r["id"] for r in s1["results"]]
+
+    code = main(["search", "chair", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "99", "--json"])
+    assert code == 0
+    s2 = json.loads(capsys.readouterr().out)
+    assert [r["id"] for r in s2["results"]] != [r["id"] for r in s1["results"]]
+
+    code = main(["search", "chair", "--sample", "0", "--json"])
+    assert code == 2
+    assert json.loads(capsys.readouterr().out)["error"] == "usage"
+
+    code = main(["find", "椅子|chair", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "42", "--json"])
+    assert code == 0
+    f1 = json.loads(capsys.readouterr().out)
+    assert len(f1["results"][0]["candidates"]) == 5
+
+    code = main(["find", "椅子|chair", "--subcategory", "objects/furniture", "--sample", "5", "--seed", "99", "--json"])
+    assert code == 0
+    f2 = json.loads(capsys.readouterr().out)
+    assert [c["id"] for c in f2["results"][0]["candidates"]] != [c["id"] for c in f1["results"][0]["candidates"]]
+
+    code = main(["find", "椅子|chair", "--sample", "0", "--json"])
+    assert code == 2
+    assert json.loads(capsys.readouterr().out)["error"] == "usage"
+
