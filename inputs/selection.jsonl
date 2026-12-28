@@ -15673,3 +15673,8 @@
 {"id": "ek-015071", "key": "drooping_eyebrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015072", "key": "sword_eyebrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015073", "key": "willow_leaf_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015074", "key": "unibrow", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015075", "key": "bleached_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015076", "key": "sparse_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015077", "key": "white_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015078", "key": "eyebrows_visible_through_hair", "status": "selected", "reason": null, "core": false}
