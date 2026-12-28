@@ -219,7 +219,7 @@ def test_trait_text_is_searched_at_the_level_of_descriptions(search, dataset):
     add_entry(dataset, 11, "乙", description="眼窩")
     add_entry(dataset, 200, "大眼窩")
 
-    code, output = search("眼窩", root=dataset)
+    code, output = search("眼窩", "--sort", "tag", root=dataset)
 
     assert ids(output) == ["ek-000200", "ek-000010", "ek-000011", "ek-000104"]
     assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無動漫標籤\t無使用次數\t已查證"
@@ -232,9 +232,9 @@ def test_original_name_is_searched_like_a_synonym_and_background_like_descriptio
     add_entry(dataset, 200, "대형 가상 필름 카메라")
     add_entry(dataset, 201, "丙", description="緊貼鏡頭")
 
-    names = search("가상 필름 카메라", root=dataset)[1]
+    names = search("가상 필름 카메라", "--sort", "tag", root=dataset)[1]
     assert ids(names) == ["ek-000010", "ek-000011", "ek-000101", "ek-000200"]
-    assert ids(search("緊貼鏡頭", root=dataset)[1]) == ["ek-000012", "ek-000101", "ek-000201"]
+    assert ids(search("緊貼鏡頭", "--sort", "tag", root=dataset)[1]) == ["ek-000012", "ek-000101", "ek-000201"]
 
 
 def test_original_name_of_a_creator_follows_the_rules_on_domains(search, dataset):
@@ -534,3 +534,68 @@ def test_script_runs_through_a_symlink_from_any_directory(tmp_path):
     os.close(reader)  # as `head` does once it has enough
     assert subprocess.run([link, "sources"], stdout=writer, stderr=subprocess.PIPE).stderr == b""
     os.close(writer)
+
+
+def test_word_boundary_ranks_ahead_of_intra_word_substring(capsys):
+    from ekotoba.cli import main
+
+    code = main(["search", "chair", "--json"])
+    assert code == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["schema_version"] == 3
+    tags = [r["anime_tag"] for r in data["results"]]
+    assert "chair" in tags
+    assert "pubic_hair" not in tags
+
+
+def test_sort_modes_and_invalid_sort(capsys):
+    from ekotoba.cli import main
+
+    # --sort record puts entries with research records ahead of unrecorded ones within the same level
+    code = main(["search", "chair", "--sort", "record", "--json"])
+    assert code == 0
+    data = json.loads(capsys.readouterr().out)
+    partial_flags = [r["has_record"] for r in data["results"] if r["anime_tag"] != "chair"]
+    assert partial_flags == sorted(partial_flags, reverse=True)
+
+    # --sort tag preserves usage_count ordering
+    code = main(["search", "chair", "--sort", "tag", "--json"])
+    assert code == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["results"][0]["anime_tag"] == "chair"
+
+    # --sort balanced is default and keeps schema_version 3
+    code = main(["find", "椅子|chair", "--sort", "balanced", "--limit", "10", "--json"])
+    assert code == 0
+    found = json.loads(capsys.readouterr().out)
+    assert found["schema_version"] == 3
+    assert found["results"][0]["total"] > 0
+
+    # invalid --sort exits 2 with invalid_sort error
+    code = main(["search", "chair", "--sort", "bogus", "--json"])
+    assert code == 2
+    err = json.loads(capsys.readouterr().out)
+    assert err["error"] == "invalid_sort"
+
+
+def test_subcategory_filter_on_search_and_find(capsys):
+    from ekotoba.cli import main
+
+    code = main(["search", "chair", "--subcategory", "objects/furniture", "--json"])
+    assert code == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["total"] > 0
+    assert "pubic_hair" not in [r["anime_tag"] for r in data["results"]]
+
+    code = main(["find", "椅子|chair", "--subcategory", "objects/furniture", "--limit", "10", "--json"])
+    assert code == 0
+    found = json.loads(capsys.readouterr().out)
+    assert found["results"][0]["total"] > 0
+    assert "pubic_hair" not in [c["anime_tag"] for c in found["results"][0]["candidates"]]
+
+    # unknown subcategory exits 2
+    code = main(["search", "chair", "--subcategory", "objects/does-not-exist", "--json"])
+    assert code == 2
+    err = json.loads(capsys.readouterr().out)
+    assert err["error"] == "unknown_subcategory"
+
