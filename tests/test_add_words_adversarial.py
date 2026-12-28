@@ -1,4 +1,7 @@
-"""Adversarial boundary and abuse tests for `pipeline.maintain add-words`."""
+"""Adversarial boundary and abuse tests for `pipeline.maintain add-words`.
+
+concern: invalid inputs, duplicate keys, null values, bad urn:isbn/secondary_categories, and symlink integrity.
+"""
 
 import json
 import os
