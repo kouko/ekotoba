@@ -793,7 +793,7 @@
 {"list": "wikipedia-ja", "row": "スリムフィットパンツ", "outcome": "added", "key_or_id": "clothing:slim_pants", "reason": "The list's own word for the same thing; no second page was read for it, so it is not given as a name."}
 {"list": "wikipedia-ja", "row": "スウェットパンツ", "outcome": "held", "key_or_id": "ek-003972", "reason": ""}
 {"list": "wikipedia-ja", "row": "ジャージー", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "wikipedia-ja", "row": "ウインドパンツ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
+{"list": "wikipedia-ja", "row": "ウインドパンツ", "outcome": "added", "key_or_id": "clothing:windbreaker_pants", "reason": ""}
 {"list": "wikipedia-ja", "row": "ヨガパンツ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-ja", "row": "長ズボン", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of pants.", "consists_of": ["ek-000103"]}
 {"list": "wikipedia-ja", "row": "半ズボン", "outcome": "held", "key_or_id": "ek-000095", "reason": "half pants taken as shorts"}

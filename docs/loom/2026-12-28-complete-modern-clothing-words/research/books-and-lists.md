@@ -60,7 +60,7 @@ These Taiwan names were looked for last, as further names of the entries beside 
 
 ### Found by the last acceptance test
 
-These were found by the last acceptance test and the word round after it, and have no entry or name yet.
+These were found by the last acceptance tests and the word round between them, and have no entry or name yet.
 
 | Names | What is missing |
 |---|---|
@@ -71,6 +71,12 @@ These were found by the last acceptance test and the word round after it, and ha
 | 連身褲 | a further name of the jumpsuit |
 | puffer vest, 衝鋒衣, 破壞牛仔褲, 細肩帶洋裝, キャミワンピース, 馬汀鞋, 碎花洋裝, 花柄ワンピース, サイクルパンツ, 都會休閒, コテージコア, 洋蔥式穿搭, レイヤードスタイル | further names; each thing is found by another name |
 | 厚髮箍, padded headband | an entry. It is a thick band, and the wide headband is a broad one |
+| 一片裙, 草編包, カードケース, 空心帽, 脖圍, イヤーマフ, ペアルック, バックレスワンピース, 法式穿搭, 錢包鍊, 太縁メガネ, リムレスメガネ, パールピアス, インナーシャツ, 變形蟲, monochromatic outfit | further names; each thing is found by another name or in another language |
+| western style, ウエスタンファッション | further names of western wear (ek-010759) |
+| salt style | an English name of 鹽系; no page read gives one |
+| 保暖內衣 | a further name of 發熱衣, or an entry; not looked into |
+| トートリュック, 托特後背包, tote backpack | an entry; no page that may be used names it in any language |
+| ナイロンパンツ | an entry, once a page shows it as a type of its own. The book names it (p. 93); no page read shows that it is the same as wind pants |
 
 ## Files
 

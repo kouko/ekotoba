@@ -104,13 +104,24 @@ earlier stay where they are until someone reviews them.
 
 A name that tells a cut, construction or form of its own, such as a collar, neckline, sleeve, closure,
 silhouette or heel, length or filling, is a type and gets an entry: collarless coat, cape blouse, ankle boots,
-down jacket. A word of width, size or rise, such as wide belt, mini tote or high-waisted jeans, is a type and
-gets an entry when it changes how the piece is matched or used. It needs no proof of being classic. Thin sources
-leave its text unverified; they are no reason to leave the word out. A name that only adds a colour, material,
-pattern or decoration to an item, such as white sneakers, is no type, unless a source describes the compound as
-a standard item of its own, as with the denim jacket; a shop that sells or lists it does not show that. A cloth
-word gets an entry only if the garment is a named type of its own, such as satin skirt or leather jacket. When you
-cannot tell whether a name is a type, give it an entry and write down the doubt.
+down jacket. It needs no proof of being classic. Thin sources leave its text unverified; they are no reason to
+leave the word out.
+
+One word of width, size, length, rise, fit or sleeve length on a type that has an entry makes an entry of its
+own, because such pieces are matched and used in other ways: wide belt, mini tote, high-waisted jeans,
+long-sleeved shirt. Never file such a name under the wider word. Two or more of these words, or one of them
+together with a cloth, colour, pattern or trimming, make no entry: high-waisted wide pants, leather mini handbag.
+The review table then gives that reason, and `consists_of` names every entry the name is made of. A phrase that
+only describes a shape, such as "a skirt with volume", is no name of a type and stays with the word it describes.
+On a type already named by its cut, such as the flared or the tight skirt, a word of width, size, length, rise,
+fit or sleeve length makes an entry only when the whole is common as one word, used on several pages or in shops,
+like ロングタイトスカート.
+
+A name that only adds a colour, material, pattern or decoration to an item, such as white sneakers, is no type,
+unless a source describes the compound as a standard item of its own, as with the denim jacket; a shop that sells
+or lists it does not show that. A cloth word gets an entry only if the garment is a named type of its own, such as
+satin skirt or leather jacket. When you cannot tell whether a name is a type, give it an entry and write down the
+doubt.
 
 ### Planning a vocabulary round
 
