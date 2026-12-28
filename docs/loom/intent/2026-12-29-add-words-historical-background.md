@@ -3,7 +3,7 @@ originator: kouko
 kind: engineering
 needs-design: no — internal developer import command and project-local dev skill outside plugin/; no user-facing plugin surface changes.
 status: confirmed 2026-12-29
-intent_confirmed_sha: 4f0af78
+intent_confirmed_sha: abbb6f9
 publication: automatic — authorized 2026-12-29 by kouko
 
 ## Problem
@@ -12,7 +12,7 @@ publication: automatic — authorized 2026-12-29 by kouko
 結果：用 enrich-lexicon 批次補的詞條只能有形狀描述。本分支第一批與第二批共新增 15 筆、補外形 7 筆眉型詞條，全部缺文化背景敘述；整個 `face/eyebrows` 32 筆中沒有任何一筆有背景。若改為手動編輯 `inputs/records/research.jsonl`，就回到 add-words 原本要解決的手工同步與驗證缺口。
 
 ## Proposed outcome
-`add-words` 的每行輸入可選填 `historical_background`（與 `visual_traits` 相同格式：語言代碼 → 非空字串）。處理規則：
+`add-words` 的每行輸入可選填 `historical_background`（與 `visual_traits` 相同格式：語言代碼 → 非空字串；但有填時必須 zh、ja、en 三語皆為非空字串，缺一語即整批拒絕——資料集規則為一有背景即需三語齊全，`pipeline/records.py:496-498`）。處理規則：
 
 | 情境 | 結果 |
 |---|---|
@@ -23,7 +23,7 @@ publication: automatic — authorized 2026-12-29 by kouko
 
 開發用 skill `.agents/skills/enrich-lexicon/SKILL.md` 更新 schema 與兩種模式：說明可選的 `historical_background`，要求 worker 只在有可引用來源時填寫，並重申禁用來源（donmai.us、pixiv.net）。
 
-本分支眉型批次觸及的 22 個 key，以 fresh worker 分批查可靠來源補上背景，經新的 `add-words` 匯入。
+本分支眉型批次觸及的 22 個 key，以 fresh worker 查可靠來源：凡查得到可靠來源的，補上 zh／ja／en 三語齊全的背景（內容可為歷史典故，或該眉型在角色形象上的典型描述），經新的 `add-words` 匯入；查不到可靠來源的留空，並在報告逐筆列出。
 
 預期異動檔案（估計，依 repo 現況）：
 - `pipeline/maintain.py`（add-words 解析與寫入）
@@ -33,9 +33,9 @@ publication: automatic — authorized 2026-12-29 by kouko
 - `docs/loom/intent/2026-12-29-add-words-historical-background.md`、`docs/loom/2026-12-29-add-words-historical-background/*`
 
 ## Acceptance
-1. `add-words` 接受可選 `historical_background`：新 key 的該欄位寫進 `inputs/records/research.jsonl`，重建後在 `records-terms.jsonl` 可見。
+1. `add-words` 接受可選 `historical_background`：新 key 的該欄位寫進 `inputs/records/research.jsonl`，重建後在 `records-terms.jsonl` 可見；有填但非 zh／ja／en 三語齊全時，在寫檔前拒絕整批。 
 2. 對既有、缺該語言背景的 key，只追加缺少的 background 紀錄、不覆蓋既有值；已補齊的 key 計入 skipped；未提供該欄位的批次行為與現在相同。
-3. 本分支眉型批次觸及的 22 個 key 各有至少一個有引用來源的 `historical_background`（zh），來源不含 donmai.us 與 pixiv.net。
+3. 本分支眉型批次觸及的 22 個 key 中，凡查得到可靠來源的，各有一組 zh／ja／en 三語齊全、附引用來源的 `historical_background`（內容可為歷史典故或該眉型的典型角色形象），來源不含 donmai.us 與 pixiv.net；查不到可靠來源的 key 留空，且在驗收報告逐筆列出「有補（來源）／無來源」。
 4. 新增測試與 `uv run pytest` 全數通過，README 計數測試維持綠。
 5. `.agents/skills/enrich-lexicon/SKILL.md` 的 schema 與兩種模式記載可選欄位、來源限制與「缺可靠來源則不寫」規則。
 
