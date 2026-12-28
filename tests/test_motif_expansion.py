@@ -59,4 +59,5 @@ def test_motif_expansion_includes_mandala_and_random_sampling():
     assert "常見" in text and "少見" in text
     assert "--sample" in text
     assert "working notes" in text.lower()
+    assert "詞庫未收；標籤未確認" in text
     assert "動漫標籤" not in text
