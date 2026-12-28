@@ -1741,6 +1741,7 @@
 {"key": "clothing:clear_material"}
 {"key": "clothing:cloche_hat"}
 {"key": "clothing:clogs"}
+{"key": "clothing:cloud_bag"}
 {"key": "clothing:clutch_bag"}
 {"key": "clothing:coach_jacket"}
 {"key": "clothing:coat_with_attached_cape"}
@@ -1781,6 +1782,7 @@
 {"key": "clothing:cupro"}
 {"key": "clothing:cut_and_sewn"}
 {"key": "clothing:cut_off_hem"}
+{"key": "clothing:dad_hat"}
 {"key": "clothing:dad_loafer"}
 {"key": "clothing:deck_pants"}
 {"key": "clothing:denim_shirt"}
@@ -1859,6 +1861,7 @@
 {"key": "clothing:gel_bracelet"}
 {"key": "clothing:gender_neutral_clothing"}
 {"key": "clothing:genderless_fashion"}
+{"key": "clothing:german_trainer"}
 {"key": "clothing:gilet"}
 {"key": "clothing:gingham_shirt"}
 {"key": "clothing:glasses_chain"}
@@ -1876,6 +1879,7 @@
 {"key": "clothing:hair_accessories"}
 {"key": "clothing:half_coat"}
 {"key": "clothing:half_dress"}
+{"key": "clothing:half_jacket"}
 {"key": "clothing:half_moon_bag"}
 {"key": "clothing:half_zip_sweatshirt"}
 {"key": "clothing:halterneck_vest"}
@@ -1892,6 +1896,7 @@
 {"key": "clothing:hickory_stripe"}
 {"key": "clothing:high_neck"}
 {"key": "clothing:high_neck_sweater"}
+{"key": "clothing:high_waist_jeans"}
 {"key": "clothing:hiking_boots"}
 {"key": "clothing:hip_huggers"}
 {"key": "clothing:hobo_bag"}
@@ -1958,9 +1963,13 @@
 {"key": "clothing:long_length"}
 {"key": "clothing:long_necklace"}
 {"key": "clothing:long_one_piece"}
+{"key": "clothing:long_pannier"}
+{"key": "clothing:long_petticoat"}
 {"key": "clothing:long_sleeved_t_shirt"}
 {"key": "clothing:long_tank_top"}
+{"key": "clothing:long_tight_skirt"}
 {"key": "clothing:long_vest"}
+{"key": "clothing:long_wrap_skirt"}
 {"key": "clothing:loop_tie"}
 {"key": "clothing:loose_scarf_ring"}
 {"key": "clothing:low_top_sneakers"}
@@ -1985,6 +1994,7 @@
 {"key": "clothing:metallic_fabric"}
 {"key": "clothing:mid_calf_boots"}
 {"key": "clothing:mid_length"}
+{"key": "clothing:middle_vest"}
 {"key": "clothing:middy_blouse"}
 {"key": "clothing:midi_dress"}
 {"key": "clothing:midi_length"}
@@ -1992,6 +2002,8 @@
 {"key": "clothing:military_watch"}
 {"key": "clothing:mini_bag"}
 {"key": "clothing:mini_length"}
+{"key": "clothing:mini_shoulder_bag"}
+{"key": "clothing:mini_tote_bag"}
 {"key": "clothing:mitsuzoroi"}
 {"key": "clothing:moccasins"}
 {"key": "clothing:mock_neck"}
@@ -2011,6 +2023,7 @@
 {"key": "clothing:multicolor_horizontal_stripes"}
 {"key": "clothing:n_3b_jacket"}
 {"key": "clothing:napoleon_jacket"}
+{"key": "clothing:narrow_necklace"}
 {"key": "clothing:native_american_jewellery"}
 {"key": "clothing:native_american_pattern"}
 {"key": "clothing:navy_blazer"}
@@ -2020,6 +2033,7 @@
 {"key": "clothing:net_bag"}
 {"key": "clothing:newspaper_bag"}
 {"key": "clothing:nijubenkei"}
+{"key": "clothing:no_show_socks"}
 {"key": "clothing:non_prescription_glasses"}
 {"key": "clothing:nordic_sweater"}
 {"key": "clothing:nylon"}
@@ -2042,8 +2056,10 @@
 {"key": "clothing:outdoor_watch"}
 {"key": "clothing:oval_ring_belt"}
 {"key": "clothing:over_knee_boots"}
+{"key": "clothing:over_vest"}
 {"key": "clothing:oversized_coat"}
 {"key": "clothing:oversized_jacket"}
+{"key": "clothing:oversized_knit_jacket"}
 {"key": "clothing:oversized_t_shirt"}
 {"key": "clothing:oxford_cloth"}
 {"key": "clothing:oxford_shirt"}
@@ -2066,6 +2082,7 @@
 {"key": "clothing:phone_bag"}
 {"key": "clothing:pierced_earrings"}
 {"key": "clothing:pillow_bag"}
+{"key": "clothing:pinky_ring"}
 {"key": "clothing:pintuck_blouse"}
 {"key": "clothing:placket"}
 {"key": "clothing:plain_pattern"}
@@ -2134,8 +2151,10 @@
 {"key": "clothing:sagging"}
 {"key": "clothing:sailor_pants"}
 {"key": "clothing:salopette"}
+{"key": "clothing:salt_style"}
 {"key": "clothing:saron"}
 {"key": "clothing:sarouel_pants"}
+{"key": "clothing:satin_skirt"}
 {"key": "clothing:scarf_belt"}
 {"key": "clothing:sciarpina"}
 {"key": "clothing:sebiro"}
@@ -2189,7 +2208,9 @@
 {"key": "clothing:skort"}
 {"key": "clothing:skullcap_beanie"}
 {"key": "clothing:slacks"}
+{"key": "clothing:sleeveless_long_jacket"}
 {"key": "clothing:slicker"}
+{"key": "clothing:slim_jeans"}
 {"key": "clothing:slim_pants"}
 {"key": "clothing:slim_silhouette"}
 {"key": "clothing:sling_bag"}
@@ -2244,11 +2265,14 @@
 {"key": "clothing:tartan"}
 {"key": "clothing:tassel_necklace"}
 {"key": "clothing:tea_dress"}
+{"key": "clothing:teddy_coat"}
 {"key": "clothing:teikiire"}
 {"key": "clothing:tenjiku"}
 {"key": "clothing:tennis_shoes"}
 {"key": "clothing:thai_fisherman_pants"}
+{"key": "clothing:thermal_top"}
 {"key": "clothing:thick_rimmed_glasses"}
+{"key": "clothing:thin_belt"}
 {"key": "clothing:thong_sandals"}
 {"key": "clothing:three_piece_suit"}
 {"key": "clothing:three_quarter_length"}
@@ -2295,6 +2319,7 @@
 {"key": "clothing:vertical_stripes"}
 {"key": "clothing:vest_layered_pullover"}
 {"key": "clothing:viscose"}
+{"key": "clothing:volume_shirt"}
 {"key": "clothing:voluminous_sleeves"}
 {"key": "clothing:wajian"}
 {"key": "clothing:wallabee_shoes"}
@@ -2308,6 +2333,10 @@
 {"key": "clothing:wellington_glasses"}
 {"key": "clothing:western_shirt"}
 {"key": "clothing:whiskering"}
+{"key": "clothing:wide_bangle"}
+{"key": "clothing:wide_belt"}
+{"key": "clothing:wide_cargo_pants"}
+{"key": "clothing:wide_headband"}
 {"key": "clothing:wide_leg_jeans"}
 {"key": "clothing:wide_leg_pants"}
 {"key": "clothing:wide_shorts"}

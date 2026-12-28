@@ -11,6 +11,7 @@
 {"name": "スカーフ", "language": "ja", "ids": ["ek-000190", "ek-000221"], "reason": "A scarf is a cloth of any shape worn round the neck, shoulders or head; a neckerchief is a triangle, or a square folded into one, worn round the neck."}
 {"name": "マフラー", "language": "ja", "ids": ["ek-000190", "ek-014840"], "reason": "A scarf is a cloth worn round the neck in any season; a muffler is only the warm winter kind."}
 {"name": "方巾", "language": "zh", "ids": ["ek-000221", "ek-001165", "ek-014917"], "reason": "A neckerchief is a cloth worn round the neck and a bandana is a kerchief with a paisley pattern; a square scarf is named for its shape, wherever it is worn."}
+{"name": "寬腰帶", "language": "zh", "ids": ["ek-000262", "ek-015023"], "reason": "A sash is a band of cloth wound or tied around the body; a wide belt is a belt with a broad band, often closed with a buckle."}
 {"name": "襯衫領", "language": "zh", "ids": ["ek-000280", "ek-014570"], "reason": "A detached collar is a separate piece without a shirt; a shirt collar is the collar that is part of a shirt."}
 {"name": "ピアス", "language": "ja", "ids": ["ek-000332", "ek-014861"], "reason": "A piercing is the hole or stud through any part of the body; pierced earrings are earrings that need such a hole in the ear."}
 {"name": "旗袍", "language": "zh", "ids": ["ek-000339", "ek-000588"], "reason": "Chinese clothes are Chinese dress in general; the china dress is the one fitted dress with a mandarin collar and side slits."}
@@ -63,6 +64,7 @@
 {"name": "格紋圍巾", "language": "zh", "ids": ["ek-002286", "ek-003005"], "reason": "A plaid scarf has bands of colour that cross both ways; a checkered scarf is named for squares."}
 {"name": "開襟シャツ", "language": "ja", "ids": ["ek-002351", "ek-014502"], "reason": "An open collar is any collar left unbuttoned; a camp shirt is a shirt made to be worn that way."}
 {"name": "機車夾克", "language": "zh", "ids": ["ek-002432", "ek-014547"], "reason": "A leather jacket is named for its material, whatever its cut; a motorcycle jacket is the zipped cut made for riders."}
+{"name": "高腰牛仔褲", "language": "zh", "ids": ["ek-002971", "ek-015001"], "reason": "The one is any trousers with a high waist, whatever the cloth; the other is only the pair made of denim."}
 {"name": "商務包", "language": "zh", "ids": ["ek-002975", "ek-014753"], "reason": "A briefcase is a narrow hard case; a work bag is any bag used for work, backpacks and totes included."}
 {"name": "量產型", "language": "zh", "ids": ["ek-003043", "ek-014719"], "reason": "Jirai kei is dark and based on black; Ryosangata is the pale, sweet look of concert fans."}
 {"name": "喇叭", "language": "zh", "ids": ["ek-003065", "ek-003182", "ek-003931", "ek-009973"], "reason": "The first three are a megaphone, a loudspeaker and a trumpet; the fourth is an outline of clothes that widens to the hem."}

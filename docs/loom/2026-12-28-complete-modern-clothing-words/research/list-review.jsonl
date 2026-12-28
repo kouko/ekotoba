@@ -290,7 +290,7 @@
 {"list": "fashionpedia", "row": "trench (coat)", "outcome": "held", "key_or_id": "ek-002676", "reason": "A short or another written form of a name of the entry."}
 {"list": "fashionpedia", "row": "pea (coat)", "outcome": "added", "key_or_id": "clothing:pea_coat", "reason": "A short or another written form of a name of the entry."}
 {"list": "fashionpedia", "row": "shearling (coat)", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "fashionpedia", "row": "teddy bear (coat)", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
+{"list": "fashionpedia", "row": "teddy bear (coat)", "outcome": "added", "key_or_id": "clothing:teddy_coat", "reason": "The list's label for the coat."}
 {"list": "fashionpedia", "row": "puffer (coat)", "outcome": "added", "key_or_id": "clothing:puffer_jacket", "reason": "Another spelling, number or a joined form of a name of the entry."}
 {"list": "fashionpedia", "row": "duster (coat)", "outcome": "added", "key_or_id": "clothing:duster_coat", "reason": "Another spelling, number or a joined form of a name of the entry."}
 {"list": "fashionpedia", "row": "raincoat", "outcome": "held", "key_or_id": "ek-003312", "reason": ""}
@@ -2196,7 +2196,7 @@
 {"list": "wikipedia-zh", "row": "袖釦", "outcome": "held", "key_or_id": "ek-012698", "reason": ""}
 {"list": "wikipedia-zh", "row": "腰帶", "outcome": "held", "key_or_id": "ek-000120", "reason": ""}
 {"list": "wikipedia-zh", "row": "腹帶", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "wikipedia-zh", "row": "寬腰帶", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
+{"list": "wikipedia-zh", "row": "寬腰帶", "outcome": "added", "key_or_id": "clothing:cummerbund", "reason": "In Chinese Wikipedia this is the title of the article on the cummerbund."}
 {"list": "wikipedia-zh", "row": "靴罩", "outcome": "added", "key_or_id": "clothing:gaiters", "reason": "The list's own word for the same thing; no second page was read for it, so it is not given as a name."}
 {"list": "x-memory", "row": "ニーソックス", "outcome": "held", "key_or_id": "ek-000029", "reason": "doubt: stockings held as thighhighs"}
 {"list": "x-memory", "row": "ネックウォーマー", "outcome": "held", "key_or_id": "ek-013889", "reason": ""}

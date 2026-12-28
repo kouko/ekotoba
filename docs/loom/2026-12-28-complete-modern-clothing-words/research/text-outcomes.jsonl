@@ -137,6 +137,7 @@
 {"key": "clothing:clear_material", "outcome": "verified", "reason": ""}
 {"key": "clothing:cloche_hat", "outcome": "verified", "reason": ""}
 {"key": "clothing:clogs", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:cloud_bag", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: visual_traits rests on two Taiwan pages only (one language)."}
 {"key": "clothing:clutch_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:coach_jacket", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:coat_with_attached_cape", "outcome": "verified", "reason": ""}
@@ -177,6 +178,7 @@
 {"key": "clothing:cupro", "outcome": "verified", "reason": ""}
 {"key": "clothing:cut_and_sewn", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:cut_off_hem", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:dad_hat", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:dad_loafer", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: 名稱只見於書（第194頁）；「dad」帶父親不時髦鞋子玩笑的語感只在球鞋頁面得到支持，故文本未寫。視覺特徵沒有第二個語言的來源。 與厚底樂福鞋（held詞）的區別未獲證明。書第194頁的圖中，其中一隻鞋畫有類似鞋帶的線條，而維基百科的樂福鞋是不繫鞋帶的鞋，故文本不寫有無鞋帶。"}
 {"key": "clothing:deck_pants", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:denim_shirt", "outcome": "verified", "reason": ""}
@@ -255,6 +257,7 @@
 {"key": "clothing:gel_bracelet", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Wikipedia has one article for gel bracelets and silicone wristbands, so the line between them is loose. The Japanese page covers silicone wristbands in general; no Japanese or Chinese word for gel bracelet was found."}
 {"key": "clothing:gender_neutral_clothing", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The newer tone tied to talk of gender identity is not proven; no page separates its look from unisex (ek-010721). English pages only. No usual items or colours are told."}
 {"key": "clothing:genderless_fashion", "outcome": "unverified", "reason": "visual_traits: AI summary only: clothes are often black, white, grey or earth tones (beige, khaki, brown); historical_background: one independent source only; note: The usual clothing colours rest only on an AI summary (Google AI Mode); no readable page gave this."}
+{"key": "clothing:german_trainer", "outcome": "verified", "reason": ""}
 {"key": "clothing:gilet", "outcome": "verified", "reason": ""}
 {"key": "clothing:gingham_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:glasses_chain", "outcome": "verified", "reason": ""}
@@ -272,6 +275,7 @@
 {"key": "clothing:hair_accessories", "outcome": "verified", "reason": ""}
 {"key": "clothing:half_coat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Japanese sources only; they differ on the hem (waist vs. thigh)."}
 {"key": "clothing:half_dress", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: No non-English page was found. The sources differ in scope: half dress was applied variously over time (Regency women's dress, men's frock, a less common Victorian level), so no particular garments are told."}
+{"key": "clothing:half_jacket", "outcome": "unverified", "reason": "visual_traits: AI summary only: length between short jacket and long coat, hem from seat to upper thigh, comparison with blouson and long coat. The book confirms only the wear with jeans.; note: Length range rests on an AI summary; the book prints the name only inside コーデュロイハーフジャケット (p. 63), and no page read uses it."}
 {"key": "clothing:half_moon_bag", "outcome": "unverified", "reason": "visual_traits zh: sources in one language only"}
 {"key": "clothing:half_zip_sweatshirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:halterneck_vest", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -288,6 +292,7 @@
 {"key": "clothing:hickory_stripe", "outcome": "verified", "reason": ""}
 {"key": "clothing:high_neck", "outcome": "verified", "reason": ""}
 {"key": "clothing:high_neck_sweater", "outcome": "unverified", "reason": "visual_traits ja: sources in one language only; visual_traits en: sources in one language only"}
+{"key": "clothing:high_waist_jeans", "outcome": "verified", "reason": ""}
 {"key": "clothing:hiking_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:hip_huggers", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only English pages were used; no second-language page for this word was found. The Wikipedia Low-rise article lists hip-hugger as one name of the low-rise cut."}
 {"key": "clothing:hobo_bag", "outcome": "verified", "reason": ""}
@@ -354,9 +359,13 @@
 {"key": "clothing:long_length", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_necklace", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_one_piece", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The difference from the held word is not proven by any page, so none is asserted. Only ja.wikipedia (ワンピース) sets a length: longer than mid-calf; Japanese pages only."}
+{"key": "clothing:long_pannier", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Only the book names the long form; the history rests on one source."}
+{"key": "clothing:long_petticoat", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: Only the book and Japanese Wikipedia name the long form; the history rests on one source."}
 {"key": "clothing:long_sleeved_t_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:long_tank_top", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese sources describe the item; the hem position rests on the book's outfit drawing."}
+{"key": "clothing:long_tight_skirt", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: Only one page describes the long form; only the book uses the Japanese name."}
 {"key": "clothing:long_vest", "outcome": "verified", "reason": ""}
+{"key": "clothing:long_wrap_skirt", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The long form is put together from the wrap skirt and the long length; only the book uses the Japanese compound."}
 {"key": "clothing:loop_tie", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: The pages give ループタイ, ポーラー・タイ and ボロタイ as names of one kind of tie; no page shows a visible difference. No zh or en name of its own. No page of standing names the material of the cord."}
 {"key": "clothing:loose_scarf_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:low_top_sneakers", "outcome": "verified", "reason": ""}
@@ -381,6 +390,7 @@
 {"key": "clothing:metallic_fabric", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:mid_calf_boots", "outcome": "verified", "reason": ""}
 {"key": "clothing:mid_length", "outcome": "verified", "reason": ""}
+{"key": "clothing:middle_vest", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Both sources are Japanese (one magazine page and the book); no page says where the hem falls."}
 {"key": "clothing:middy_blouse", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: English pages only; no second language found. Pages give no length or cut beyond the sailor collar. ek-014160 sailor blouse is a close neighbour."}
 {"key": "clothing:midi_dress", "outcome": "verified", "reason": ""}
 {"key": "clothing:midi_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
@@ -388,6 +398,8 @@
 {"key": "clothing:military_watch", "outcome": "unverified", "reason": "historical_background: no independent source in the language of origin"}
 {"key": "clothing:mini_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:mini_length", "outcome": "unverified", "reason": "historical_background: sources in one language only"}
+{"key": "clothing:mini_shoulder_bag", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The small size and wearing it from the neck rest on the book and the name."}
+{"key": "clothing:mini_tote_bag", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: the small size rests on the name and the book"}
 {"key": "clothing:mitsuzoroi", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: No page read shows a difference in tone or usage from スリーピース; the dictionary gives them as equals, and the texts assert none. No page in a second language uses the word. The 1666 origin rests on one magazine's report and concerns the three-piece manner of dress, not the word."}
 {"key": "clothing:moccasins", "outcome": "verified", "reason": ""}
 {"key": "clothing:mock_neck", "outcome": "verified", "reason": ""}
@@ -407,6 +419,7 @@
 {"key": "clothing:multicolor_horizontal_stripes", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:n_3b_jacket", "outcome": "verified", "reason": ""}
 {"key": "clothing:napoleon_jacket", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"key": "clothing:narrow_necklace", "outcome": "unverified", "reason": "visual_traits: AI summary only: a narrow chain or pendant, understated; worn alone or layered with other lengths. The answer says so; the elegance at a plain top is in the book, p.168. No cut needed.; note: The narrow chain or pendant and layering rest on a Google AI Mode summary; the name and the styling rest on one book caption (p.168). No other page was found using the name."}
 {"key": "clothing:native_american_jewellery", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:native_american_pattern", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:navy_blazer", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -416,6 +429,7 @@
 {"key": "clothing:net_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:newspaper_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:nijubenkei", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: ガンクラブチェックと同じ柄で、弁慶格子にちなむ和名という違いだけ。和装の趣という語感を直接述べる頁面はない。第二言語の頁面はない。 ガンクラブチェック（held詞）との違いは証明されていない。"}
+{"key": "clothing:no_show_socks", "outcome": "verified", "reason": ""}
 {"key": "clothing:non_prescription_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:nordic_sweater", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
 {"key": "clothing:nylon", "outcome": "unverified", "reason": "historical_background: one independent source only"}
@@ -438,8 +452,10 @@
 {"key": "clothing:outdoor_watch", "outcome": "verified", "reason": ""}
 {"key": "clothing:oval_ring_belt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Thin: the oval form rests on the book name only; other pages describe ring belts in general; Japanese only. (pages in: ja; origin language ja.)"}
 {"key": "clothing:over_knee_boots", "outcome": "verified", "reason": ""}
+{"key": "clothing:over_vest", "outcome": "unverified", "reason": "visual_traits: AI summary only: wider body and shoulders than a plain vest, made for layering, straight outline (the shop page confirms only the wide cut and wear over shirt, plain T-shirt or dress).; note: The statement that it is cut wider in body and shoulders than a plain vest rests on an AI summary; the Japanese name is used only by the book; the Chinese name by one shop."}
 {"key": "clothing:oversized_coat", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Sleeves, length and shoulders rest on the book alone."}
 {"key": "clothing:oversized_jacket", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
+{"key": "clothing:oversized_knit_jacket", "outcome": "unverified", "reason": "visual_traits: AI summary only: knit fabric, roomy body and shoulders, dropped shoulder, boxy outline, collar and pockets, softer than a woven jacket and firmer than a cardigan. The book gives only the name and a drawing.; note: Construction (knit fabric, dropped shoulders, box shape) rests on an AI summary; only the book uses the name, and its drawing looks more like a fleece-lined jacket than a knit."}
 {"key": "clothing:oversized_t_shirt", "outcome": "unverified", "reason": "visual_traits: AI summary only: body and sleeves tend to be long; note: The usual length rests on an AI summary only."}
 {"key": "clothing:oxford_cloth", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:oxford_shirt", "outcome": "verified", "reason": ""}
@@ -462,6 +478,7 @@
 {"key": "clothing:phone_bag", "outcome": "verified", "reason": ""}
 {"key": "clothing:pierced_earrings", "outcome": "verified", "reason": ""}
 {"key": "clothing:pillow_bag", "outcome": "verified", "reason": ""}
+{"key": "clothing:pinky_ring", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:pintuck_blouse", "outcome": "verified", "reason": ""}
 {"key": "clothing:placket", "outcome": "verified", "reason": ""}
 {"key": "clothing:plain_pattern", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin"}
@@ -530,8 +547,10 @@
 {"key": "clothing:sagging", "outcome": "verified", "reason": ""}
 {"key": "clothing:sailor_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:salopette", "outcome": "verified", "reason": ""}
+{"key": "clothing:salt_style", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: All visual_traits and historical_background rows rest on Taiwan pages only (one language); no Japanese origin-language page."}
 {"key": "clothing:saron", "outcome": "unverified", "reason": "historical_background: one independent source only; note: en sarong carries the same Malay background but is held as the main English name of ek-001570; the merger may wish to move it."}
 {"key": "clothing:sarouel_pants", "outcome": "verified", "reason": ""}
+{"key": "clothing:satin_skirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:scarf_belt", "outcome": "verified", "reason": ""}
 {"key": "clothing:sciarpina", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:sebiro", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Only Japanese pages; no page in a second language was fetched (the session web search budget was used up)."}
@@ -585,7 +604,9 @@
 {"key": "clothing:skort", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: one independent source only"}
 {"key": "clothing:skullcap_beanie", "outcome": "unverified", "reason": "visual_traits: one independent source only; historical_background: one independent source only; note: Text rests on one English page only."}
 {"key": "clothing:slacks", "outcome": "verified", "reason": ""}
+{"key": "clothing:sleeveless_long_jacket", "outcome": "unverified", "reason": "visual_traits zh: AI summary only: tailored-jacket build without sleeves, lengthened body, matching belt on some, vertical line; visual_traits ja: AI summary only: tailored-jacket build without sleeves, lengthened, vertical line. The book confirms the look (lapels, belt, pockets) and wear with shirts or dresses.; visual_traits en: AI summary only: tailored-jacket build without sleeves, lengthened, vertical line. The book confirms the look (lapels, belt, pockets) and wear with shirts or dresses.; note: Cut details (tailored build, lapels, length) rest on AI summaries; only the book uses the name. Relation to ロングジレ (ek-014455) is open: AI Mode places it as a longer, outerwear-like gilet."}
 {"key": "clothing:slicker", "outcome": "unverified", "reason": "historical_background: one independent source only"}
+{"key": "clothing:slim_jeans", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: The difference from skinny jeans rests on Japanese Wikipedia alone; English Wikipedia uses the two names for the same thing."}
 {"key": "clothing:slim_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:slim_silhouette", "outcome": "unverified", "reason": "historical_background: one independent source only; visual_traits: sources in one language only"}
 {"key": "clothing:sling_bag", "outcome": "verified", "reason": ""}
@@ -640,11 +661,14 @@
 {"key": "clothing:tartan", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:tassel_necklace", "outcome": "verified", "reason": ""}
 {"key": "clothing:tea_dress", "outcome": "verified", "reason": ""}
+{"key": "clothing:teddy_coat", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:teikiire", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: one independent source only; note: 第二言語の頁面は見つからなかった。weblio は Wikipedia の転載のため別資料に数えない。"}
 {"key": "clothing:tenjiku", "outcome": "unverified", "reason": "visual_traits: sources in one language only; historical_background: sources in one language only; note: Japanese pages only. 天竺 is also the name of a thick plain-weave cotton, and the Felissimo page mixes the woven and knitted senses."}
 {"key": "clothing:tennis_shoes", "outcome": "verified", "reason": ""}
 {"key": "clothing:thai_fisherman_pants", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
+{"key": "clothing:thermal_top", "outcome": "verified", "reason": ""}
 {"key": "clothing:thick_rimmed_glasses", "outcome": "verified", "reason": ""}
+{"key": "clothing:thin_belt", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: The buckle and showing only a little of the belt rest on the book."}
 {"key": "clothing:thong_sandals", "outcome": "verified", "reason": ""}
 {"key": "clothing:three_piece_suit", "outcome": "verified", "reason": ""}
 {"key": "clothing:three_quarter_length", "outcome": "verified", "reason": ""}
@@ -691,6 +715,7 @@
 {"key": "clothing:vertical_stripes", "outcome": "verified", "reason": ""}
 {"key": "clothing:vest_layered_pullover", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"key": "clothing:viscose", "outcome": "unverified", "reason": "visual_traits: one independent source only"}
+{"key": "clothing:volume_shirt", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: All sources are Japanese; they show single outfits and give no construction details."}
 {"key": "clothing:voluminous_sleeves", "outcome": "unverified", "reason": "visual_traits: sources in one language only; note: Only Japanese pages. (pages in: ja; origin language ja.)"}
 {"key": "clothing:wajian", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: The difference from the held word is not proven by any page, so none is asserted. One Taiwan page for the cut-in sense, no second source; bella.tw/articles/Trends/9083 uses 挖肩 for shoulder cutouts, so the word has two senses."}
 {"key": "clothing:wallabee_shoes", "outcome": "verified", "reason": ""}
@@ -704,6 +729,10 @@
 {"key": "clothing:wellington_glasses", "outcome": "verified", "reason": ""}
 {"key": "clothing:western_shirt", "outcome": "verified", "reason": ""}
 {"key": "clothing:whiskering", "outcome": "verified", "reason": ""}
+{"key": "clothing:wide_bangle", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: Wearing one piece instead of stacking and the pairing with bare outfits rest on the book alone."}
+{"key": "clothing:wide_belt", "outcome": "verified", "reason": ""}
+{"key": "clothing:wide_cargo_pants", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: No page read defines the wide form on its own: the pocket and fabric facts are those of cargo pants in general; the wide cut rests on the name and the book drawings. No English name found."}
+{"key": "clothing:wide_headband", "outcome": "unverified", "reason": "visual_traits: no independent source in the language of origin; note: The broad band rests on the name and the book drawing (p. 236); no page read describes the wide type itself."}
 {"key": "clothing:wide_leg_jeans", "outcome": "unverified", "reason": "historical_background: one independent source only"}
 {"key": "clothing:wide_leg_pants", "outcome": "verified", "reason": ""}
 {"key": "clothing:wide_shorts", "outcome": "unverified", "reason": "visual_traits: one independent source only; note: Text rests on the book's drawings and captions alone; no readable page describes the cut."}
@@ -1151,6 +1180,7 @@
 {"id": "ek-010723", "outcome": "unverified", "reason": "visual_traits en: AI summary only: Colours depend on the source material; faded denim blue, earth tones, black and off-white recur; visual_traits ja: AI summary only: 色は素材次第だが、色あせたデニムの青、アースカラー、黒や生成りがよく見られる; visual_traits zh: AI summary only: 顏色隨原料而定，常見褪色丹寧藍、大地色和黑、米白"}
 {"id": "ek-010726", "outcome": "verified", "reason": ""}
 {"id": "ek-010736", "outcome": "verified", "reason": ""}
+{"id": "ek-010759", "outcome": "unverified", "reason": "visual_traits: AI summary only: the main colours are camel, brown, beige and other earth tones, with indigo and black; historical_background: one independent source only"}
 {"id": "ek-010768", "outcome": "verified", "reason": ""}
 {"id": "ek-010779", "outcome": "unverified", "reason": "visual_traits: sources in one language only"}
 {"id": "ek-010781", "outcome": "verified", "reason": ""}

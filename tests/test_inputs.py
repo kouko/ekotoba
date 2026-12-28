@@ -175,6 +175,7 @@ BARRED_FOR_CLOTHING = {
     "textileglossary.com", "mellysews.com", "pastemagazine.com", "puracashmere.com", "strathberry.com",
     "sciencehistory.org", "vitalydesign.com", "degsandsal.com", "menswearhouse.com", "feebee.com.tw", "jckonline.com",
     "inquirer.com", "irishexaminer.com", "ehow.com", "hm.com", "mammut.com",
+    "popbee.com", "mottandbow.com", "rovedesigns.com", "roxy.com",
 }
 VERIFIED_BEFORE_THE_SCAN = {
     "style:super8_home_movie", "style:y2k_digicam", "high-key_lighting", "direct_on_camera_flash",
