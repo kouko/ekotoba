@@ -54,8 +54,8 @@
 {"name": "鉛筆條紋", "language": "zh", "ids": ["ek-001938", "ek-014516"], "reason": "A pinstripe is a very thin line; a pencil stripe is heavier."}
 {"name": "フリンジ", "language": "ja", "ids": ["ek-001980", "ek-011201"], "reason": "One is a trim of hanging threads; the other is hair over the forehead."}
 {"name": "工作服", "language": "zh", "ids": ["ek-001994", "ek-002977", "ek-010781", "ek-014958"], "reason": "A jumpsuit is one piece with legs and an employee uniform is issued by an employer; workwear is a fashion modelled on labourers' clothes, and work clothes are those really worn for work."}
-{"name": "墊肩", "language": "zh", "ids": ["ek-002007", "ek-014575"], "reason": "The Chinese name of the older entry (護肩) means a shoulder guard worn on the outside; shoulder padding is hidden inside a garment."}
-{"name": "肩パッド", "language": "ja", "ids": ["ek-002007", "ek-014575"], "reason": "The Chinese name of the older entry (護肩) means a shoulder guard worn on the outside; shoulder padding is hidden inside a garment."}
+{"name": "墊肩", "language": "zh", "ids": ["ek-002007", "ek-014575"], "reason": "The older entry is wider: it covers padding in a garment lining and also the guards of protective gear; shoulder padding is only the padding hidden inside a garment."}
+{"name": "肩パッド", "language": "ja", "ids": ["ek-002007", "ek-014575"], "reason": "The older entry is wider: it covers padding in a garment lining and also the guards of protective gear; shoulder padding is only the padding hidden inside a garment."}
 {"name": "開衩裙", "language": "zh", "ids": ["ek-002057", "ek-014596"], "reason": "A showgirl skirt is a stage costume; a slit skirt is any skirt with an opening from the hem."}
 {"name": "ボーイッシュ", "language": "ja", "ids": ["ek-002140", "ek-014679"], "reason": "One is a girl of boyish character; the other is a way of dressing that borrows from boys."}
 {"name": "ヒゲ", "language": "ja", "ids": ["ek-002204", "ek-014658"], "reason": "One is the whiskers of an animal; the other is worn lines on the thighs of jeans."}
@@ -67,7 +67,6 @@
 {"name": "喇叭", "language": "zh", "ids": ["ek-003065", "ek-003182", "ek-003931", "ek-009973"], "reason": "The first three are a megaphone, a loudspeaker and a trumpet; the fourth is an outline of clothes that widens to the hem."}
 {"name": "芭蕾平底鞋", "language": "zh", "ids": ["ek-003185", "ek-004807", "ek-014229"], "reason": "Flats are any shoe without a heel and ballet slippers are worn to dance; ballet flats are street shoes that look like them."}
 {"name": "蕾絲裙", "language": "zh", "ids": ["ek-003335", "ek-014441"], "reason": "One is a dress with a lace edge; the other is a skirt made of lace."}
-{"name": "連身短褲", "language": "zh", "ids": ["ek-003345", "ek-014865"], "reason": "The texts tell a playsuit from a long-legged jumpsuit but not from a romper; the two stay apart as two words, not as two forms."}
 {"name": "燕尾服", "language": "ja", "ids": ["ek-003521", "ek-014926"], "reason": "A tailcoat is the coat alone; a tail suit is the whole outfit with trousers, waistcoat and tie."}
 {"name": "燕尾服", "language": "zh", "ids": ["ek-003521", "ek-014926"], "reason": "A tailcoat is the coat alone; a tail suit is the whole outfit with trousers, waistcoat and tie."}
 {"name": "襪帶", "language": "zh", "ids": ["ek-003580", "ek-006706", "ek-006781", "ek-014139", "ek-014784"], "reason": "The first is a garter for legwear, the second the straps of a garter belt, the third the belt at the waist and the fourth a man's strap with a clip below the knee; garters are any band round the leg."}
@@ -79,7 +78,6 @@
 {"name": "落肩夾克", "language": "zh", "ids": ["ek-004778", "ek-014367"], "reason": "An off-shoulder jacket leaves the shoulders bare; a dropped shoulder jacket covers them and has its seam on the upper arm."}
 {"name": "duster", "language": "en", "ids": ["ek-004923", "ek-014371"], "reason": "One is a tool for cleaning; the other is a long light coat."}
 {"name": "綁帶涼鞋", "language": "zh", "ids": ["ek-004981", "ek-014823"], "reason": "Gladiator sandals have a row of straps up the foot or leg; レースアップサンダル is held by laces that are tied."}
-{"name": "緊身洋裝", "language": "zh", "ids": ["ek-005175", "ek-014748"], "reason": "The two texts tell no difference of form; they stay apart as two words, \"bodycon\" being the name of a fashion."}
 {"name": "打褶", "language": "zh", "ids": ["ek-005679", "ek-014637"], "reason": "Gathers are many soft folds drawn up on a thread; a tuck is one flat fold sewn in place."}
 {"name": "軍褲", "language": "zh", "ids": ["ek-005940", "ek-014735"], "reason": "Cargo pants are named for the large pockets on the thighs; アーミーパンツ are named for the army they come from, with or without such pockets."}
 {"name": "canvas", "language": "en", "ids": ["ek-006494", "ek-014274"], "reason": "One is the look of a painting ground in a picture; the other is the cloth for bags, shoes and tents."}

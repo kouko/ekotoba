@@ -45,6 +45,7 @@
 {"key": "clothing:block_check", "language": "zh", "outcome": "empty", "name": null, "reason": "the only Chinese page read gives 棋盤格紋 for 市松 (checkerboard), already held as ek-001316; searches showed no separate Chinese name"}
 {"key": "clothing:boa", "language": "zh", "outcome": "empty", "name": null, "reason": "羽毛圍巾 not seen. Web search budget ran out, so not every word was searched."}
 {"key": "clothing:bodycon_dress", "language": "ja", "outcome": "empty", "name": null, "reason": "Only Wikipedia gives ボディコン・ドレス; no second page with it was found among the pages read."}
+{"key": "clothing:bodycon_dress", "language": "zh", "outcome": "empty", "name": null, "reason": "緊身洋裝 stands on ek-005175, no difference in sense known."}
 {"key": "clothing:bondage_pants", "language": "zh", "outcome": "empty", "name": null, "reason": "searched zh Wikipedia and Taiwan pages; none found naming this garment"}
 {"key": "clothing:bonsac", "language": "zh", "outcome": "empty", "name": null, "reason": "no readable Chinese page uses a name for it"}
 {"key": "clothing:booty_shorts", "language": "ja", "outcome": "empty", "name": null, "reason": "No page read uses a Japanese word with the same background."}
@@ -323,6 +324,7 @@
 {"key": "clothing:plain_toe_shoes", "language": "zh", "outcome": "empty", "name": null, "reason": "讀到的頁面只有「素面」形容詞用法，沒有頁面以固定名稱指稱此鞋款"}
 {"key": "clothing:platform_pumps", "language": "zh", "outcome": "empty", "name": null, "reason": "厚底高跟鞋 is wider (sandals, loafers). Web search budget ran out, so not every word was searched."}
 {"key": "clothing:playsuit", "language": "ja", "outcome": "empty", "name": null, "reason": "未找到以日文稱呼此物的網頁，暫缺。"}
+{"key": "clothing:playsuit", "language": "zh", "outcome": "empty", "name": null, "reason": "連身短褲 stands on ek-003345, no difference in sense known."}
 {"key": "clothing:pleated_blouse", "language": "en", "outcome": "empty", "name": null, "reason": "所讀頁面沒有用於此單品的英文名稱。"}
 {"key": "clothing:pleated_trousers", "language": "zh", "outcome": "empty", "name": null, "reason": "No Taiwan page found using a general name; pages only name narrower items such as 打褶寬褲."}
 {"key": "clothing:pleats_pants", "language": "en", "outcome": "empty", "name": null, "reason": "no opened page names this all-over form in English; \"pleated pants\" on English pages means waist pleats only"}

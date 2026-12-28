@@ -960,6 +960,7 @@ def test_name_of_a_clothing_word_stands_on_two_entries_only_with_a_reason(datase
 
     assert ids and min(ids) > LAST_BEFORE_CLOTHING
     assert [row["name"] for row in rows if not row["reason"].strip()] == []
+    assert [row["name"] for row in rows if re.search(r"\bno difference|\bbut not from\b", row["reason"])] == []
     assert {(row["name"], row["language"]): row["ids"] for row in rows} == shared_names(dataset)
 
 

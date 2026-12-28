@@ -704,7 +704,7 @@
 {"list": "aat", "row": "toreador pants", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "aat", "row": "lederhosen", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "aat", "row": "sweat pants", "outcome": "held", "key_or_id": "ek-003972", "reason": "Another spelling, number or a joined form of a name of the entry."}
-{"list": "aat", "row": "Capri pants", "outcome": "held", "key_or_id": "ek-003246", "reason": "サブリナパンツ is capri"}
+{"list": "aat", "row": "Capri pants", "outcome": "held", "key_or_id": "ek-003246", "reason": ""}
 {"list": "aat", "row": "Bermuda shorts", "outcome": "added", "key_or_id": "clothing:bermuda_shorts", "reason": ""}
 {"list": "aat", "row": "short shorts", "outcome": "held", "key_or_id": "ek-000257", "reason": "ek-006879 micro shorts also carries ホットパンツ"}
 {"list": "aat", "row": "hot pants", "outcome": "added", "key_or_id": "clothing:hot_pants", "reason": "ek-006879 micro shorts also carries ホットパンツ"}
@@ -775,7 +775,7 @@
 {"list": "topism", "row": "ワークパンツ", "outcome": "added", "key_or_id": "clothing:work_pants", "reason": ""}
 {"list": "wikipedia-ja", "row": "ベルボトム", "outcome": "held", "key_or_id": "ek-013364", "reason": ""}
 {"list": "wikipedia-ja", "row": "ボンデージパンツ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "wikipedia-ja", "row": "サブリナパンツ", "outcome": "added", "key_or_id": "clothing:sabrina_pants", "reason": "サブリナパンツ is capri"}
+{"list": "wikipedia-ja", "row": "サブリナパンツ", "outcome": "added", "key_or_id": "clothing:sabrina_pants", "reason": ""}
 {"list": "wikipedia-ja", "row": "カーゴパンツ", "outcome": "held", "key_or_id": "ek-005940", "reason": ""}
 {"list": "wikipedia-ja", "row": "スラックス", "outcome": "added", "key_or_id": "clothing:slacks", "reason": ""}
 {"list": "wikipedia-ja", "row": "ハイウエストパンツ", "outcome": "held", "key_or_id": "ek-002971", "reason": "ek-010084 silhouette entry also fits"}
@@ -801,7 +801,7 @@
 {"list": "wikipedia-ja", "row": "ショートパンツ", "outcome": "held", "key_or_id": "ek-000095", "reason": "half pants taken as shorts"}
 {"list": "wikipedia-ja", "row": "ニッカーボッカーズ", "outcome": "added", "key_or_id": "clothing:knickerbockers", "reason": "A closer description (colour, material, pattern, size or cut) around a name of the entry."}
 {"list": "wikipedia-ja", "row": "ステテコ", "outcome": "left-out", "key_or_id": null, "reason": "Underwear and home wear, no fashion item"}
-{"list": "wikipedia-ja", "row": "スパッツ", "outcome": "held", "key_or_id": "ek-000633", "reason": "スパッツ may also mean leggings"}
+{"list": "wikipedia-ja", "row": "スパッツ", "outcome": "added", "key_or_id": "clothing:spats_leggings", "reason": ""}
 {"list": "wikipedia-ja", "row": "ハーフパンツ", "outcome": "added", "key_or_id": "clothing:knee_length_shorts", "reason": ""}
 {"list": "wikipedia-ja", "row": "クォーターパンツ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-ja", "row": "短パン", "outcome": "added", "key_or_id": "clothing:tanpan", "reason": "half pants taken as shorts"}
@@ -870,10 +870,10 @@
 {"list": "wikipedia-zh", "row": "短褲", "outcome": "held", "key_or_id": "ek-000095", "reason": "half pants taken as shorts"}
 {"list": "wikipedia-zh", "row": "中短褲", "outcome": "added", "key_or_id": "clothing:bermuda_shorts", "reason": "The list's own word for the same thing; no second page was read for it, so it is not given as a name."}
 {"list": "wikipedia-zh", "row": "緊身褲", "outcome": "held", "key_or_id": "ek-001527", "reason": ""}
-{"list": "wikipedia-zh", "row": "卡普里褲", "outcome": "held", "key_or_id": "ek-003246", "reason": "サブリナパンツ is capri"}
+{"list": "wikipedia-zh", "row": "卡普里褲", "outcome": "held", "key_or_id": "ek-003246", "reason": ""}
 {"list": "wikipedia-zh", "row": "工裝褲", "outcome": "held", "key_or_id": "ek-005940", "reason": ""}
 {"list": "wikipedia-zh", "row": "皮套褲", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "wikipedia-zh", "row": "單車短褲", "outcome": "held", "key_or_id": "ek-000633", "reason": "スパッツ may also mean leggings"}
+{"list": "wikipedia-zh", "row": "單車短褲", "outcome": "held", "key_or_id": "ek-000633", "reason": ""}
 {"list": "wikipedia-zh", "row": "正裝長褲", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-zh", "row": "牛仔褲", "outcome": "held", "key_or_id": "ek-000939", "reason": ""}
 {"list": "wikipedia-zh", "row": "衛褲", "outcome": "held", "key_or_id": "ek-003972", "reason": ""}
@@ -904,7 +904,7 @@
 {"list": "x-memory", "row": "ジーンズ", "outcome": "held", "key_or_id": "ek-000939", "reason": ""}
 {"list": "x-memory", "row": "スカート", "outcome": "held", "key_or_id": "ek-000013", "reason": ""}
 {"list": "x-memory", "row": "スキャンティー", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "x-memory", "row": "スパッツ", "outcome": "held", "key_or_id": "ek-000633", "reason": "スパッツ may also mean leggings"}
+{"list": "x-memory", "row": "スパッツ", "outcome": "added", "key_or_id": "clothing:spats_leggings", "reason": ""}
 {"list": "x-memory", "row": "ズボン", "outcome": "held", "key_or_id": "ek-000103", "reason": ""}
 {"list": "x-memory", "row": "ステテコ", "outcome": "left-out", "key_or_id": null, "reason": "Underwear and home wear, no fashion item"}
 {"list": "x-memory", "row": "レギンス", "outcome": "held", "key_or_id": "ek-001527", "reason": ""}

@@ -95,6 +95,8 @@ earlier stay where they are until someone reviews them.
     nothing else, such as braces and suspenders;
   - wording, such as jean shorts and denim shorts.
 - When you cannot tell, keep them apart and write down the doubt.
+- Two entries share a name only when they truly differ in sense, a background of its own included; when no
+  difference is known, the name stays on the older entry and the newer one goes without it.
 - An entry is a duplicate only when the same word stands twice in the same sense. Two entries for スーツ and 背広 are
   no duplicates.
 
