@@ -165,6 +165,14 @@
               }
             },
             {
+              "holds": "school uniforms of all styles and schools, both real and fictional; garment parts and details keep their part subcategory with school-uniform as a secondary category",
+              "id": "clothing/school-uniform",
+              "name": {
+                "en": "School uniforms",
+                "zh": "學校制服"
+              }
+            },
+            {
               "id": "clothing/swimwear",
               "name": {
                 "en": "Swimwear",
@@ -188,7 +196,7 @@
               }
             },
             {
-              "holds": "uniforms of schools, services, teams and jobs; aprons",
+              "holds": "uniforms of services, teams and jobs; aprons; school uniforms belong to school-uniform",
               "id": "clothing/uniforms",
               "name": {
                 "en": "Uniforms and work clothes",
