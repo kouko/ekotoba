@@ -327,7 +327,7 @@
 {"list": "wikipedia-ja", "row": "Pコート", "outcome": "added", "key_or_id": "clothing:pea_coat", "reason": ""}
 {"list": "wikipedia-ja", "row": "パルト", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-ja", "row": "レインコート", "outcome": "held", "key_or_id": "ek-003312", "reason": ""}
-{"list": "wikipedia-ja", "row": "ステンカラーコート", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
+{"list": "wikipedia-ja", "row": "ステンカラーコート", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "wikipedia-ja", "row": "ローブ", "outcome": "held", "key_or_id": "ek-000809", "reason": ""}
 {"list": "wikipedia-ja", "row": "ギャバジン", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-ja", "row": "マント", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
@@ -664,7 +664,7 @@
 {"list": "wikipedia-ja", "row": "キャリーバッグ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
 {"list": "wikipedia-ja", "row": "クラッチバッグ", "outcome": "added", "key_or_id": "clothing:clutch_bag", "reason": ""}
 {"list": "wikipedia-ja", "row": "ケリーバッグ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
-{"list": "wikipedia-ja", "row": "セカンドバッグ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
+{"list": "wikipedia-ja", "row": "セカンドバッグ", "outcome": "added", "key_or_id": "clothing:second_bag", "reason": ""}
 {"list": "wikipedia-ja", "row": "トートバッグ", "outcome": "added", "key_or_id": "clothing:tote_bag", "reason": ""}
 {"list": "wikipedia-ja", "row": "ドラムバッグ", "outcome": "added", "key_or_id": "clothing:barrel_bag", "reason": ""}
 {"list": "wikipedia-ja", "row": "トロリーバッグ", "outcome": "left-out", "key_or_id": null, "reason": "Not common: no second chosen list names it, or it is outside this change"}
@@ -2677,7 +2677,7 @@
 {"list": "styles", "row": "Barbiecore", "outcome": "held", "key_or_id": "ek-009676", "reason": "Barbiecore"}
 {"list": "styles", "row": "Cottagecore", "outcome": "held", "key_or_id": "ek-009844", "reason": "Cottagecore"}
 {"list": "styles", "row": "Campcore", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form"}
-{"list": "styles", "row": "Clean girl", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form"}
+{"list": "styles", "row": "Clean girl", "outcome": "added", "key_or_id": "clothing:clean_girl", "reason": ""}
 {"list": "styles", "row": "Clowncore", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form"}
 {"list": "styles", "row": "Cowboycore", "outcome": "added", "key_or_id": "clothing:cowboycore", "reason": "Lists: aihub-kfashion, vam"}
 {"list": "styles", "row": "Craftcore", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form"}

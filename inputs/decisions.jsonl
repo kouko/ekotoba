@@ -3474,6 +3474,7 @@
 {"key": "clothing:balloon_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:balloon_silhouette", "domain": "visual-basics", "category": "design", "subcategory": "design/form", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:balmacaan_coat", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
+{"key": "clothing:balmacaan_ja", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:balzo", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/headwear", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:banana_cargo_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:band_collar", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -3505,6 +3506,7 @@
 {"key": "clothing:block_check", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:blouson", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:boa", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/neckwear-gloves", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:boa_fleece_fabric", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:board_shorts", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/swimwear", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
 {"key": "clothing:boat_neck", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:boat_shoes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
@@ -3605,6 +3607,7 @@
 {"key": "clothing:chunky_sneakers", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:cigarette_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:circle_pin", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/jewellery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion"]}
+{"key": "clothing:clean_girl", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:clear_bag", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:clear_material", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:cleric_shirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": ["clothing/school-uniform"], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
@@ -3646,6 +3649,7 @@
 {"key": "clothing:crew_neck_pullover", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion"]}
 {"key": "clothing:crew_neck_sweater", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:crew_socks", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": ["clothing/school-uniform"], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
+{"key": "clothing:cricket_sweater", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:crinolette", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:crinoline", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:crochet_bag", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
@@ -3866,6 +3870,7 @@
 {"key": "clothing:knit_fabric", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:knit_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:knit_polo_shirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:knit_sew", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:knit_skirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:knit_top", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:knuckle_ring", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/jewellery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
@@ -3880,6 +3885,7 @@
 {"key": "clothing:layered_accessories", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/wearing-state", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:leather_shoes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
 {"key": "clothing:leg_of_mutton_sleeve", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
+{"key": "clothing:line_socks", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:linen_shirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:lining", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["fashionpedia", "web-page"]}
 {"key": "clothing:lip_ring", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/jewellery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
@@ -4044,6 +4050,7 @@
 {"key": "clothing:pourpoint", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:prairie_skirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:prince_of_wales_check", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:producer_maki", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/wearing-state", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:promise_ring_cord", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/jewellery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:prussian_collar", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:puff_sleeve_blouse", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -4116,6 +4123,7 @@
 {"key": "clothing:scarf_ring", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": ["clothing/school-uniform"], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
 {"key": "clothing:sciarpina", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/neckwear-gloves", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion"]}
 {"key": "clothing:sebiro", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/outfits", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:second_bag", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:second_hand_clothes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/wearing-state", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:see_through_fabric", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:semi_flared_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -4179,6 +4187,7 @@
 {"key": "clothing:slit_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:slit_skirt", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
 {"key": "clothing:slouch_boots", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:smartwatch", "domain": "visual-basics", "category": "objects", "subcategory": "objects/household", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:smoking_jacket", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:snap_button", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": ["clothing/school-uniform"], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seifuku-kouryaku"]}
 {"key": "clothing:snood", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/neckwear-gloves", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
@@ -4216,6 +4225,7 @@
 {"key": "clothing:strappy_sandals", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:summer_knit", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:summer_sweater", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
+{"key": "clothing:sun_protection_jacket", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:sunbonnet", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/headwear", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:surcoat", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/traditional", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:surcote_ouvert", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/traditional", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
@@ -4244,7 +4254,6 @@
 {"key": "clothing:teikiire", "domain": "visual-basics", "category": "objects", "subcategory": "objects/bags", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:tenjiku", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/pattern-fabric", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:tennis_shoes", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
-{"key": "clothing:cricket_sweater", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/tops", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:thai_fisherman_pants", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/bottoms-dresses", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-gendai-fashion", "web-page"]}
 {"key": "clothing:thick_rimmed_glasses", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/glasses-masks", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}
 {"key": "clothing:thong_sandals", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["web-page"]}

@@ -622,7 +622,7 @@
 {"list": "9784046063106", "row": "スポーツウェア", "page": 34, "style": "裏原系", "outcome": "held", "key_or_id": "ek-001085", "reason": ""}
 {"list": "9784046063106", "row": "ニット帽", "page": 34, "style": "裏原系", "outcome": "held", "key_or_id": "ek-013516", "reason": ""}
 {"list": "9784046063106", "row": "パンク", "page": 34, "style": "裏原系", "outcome": "held", "key_or_id": "ek-005861", "reason": "Punk fashion"}
-{"list": "9784046063106", "row": "ボアデニムジャケット", "page": 34, "style": "裏原系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of denim jacket.", "consists_of": ["ek-004934"]}
+{"list": "9784046063106", "row": "ボアデニムジャケット", "page": 34, "style": "裏原系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of denim jacket.", "consists_of": ["ek-004934", "clothing:boa_fleece_fabric"]}
 {"list": "9784046063106", "row": "モード", "page": 34, "style": "裏原系", "outcome": "added", "key_or_id": "design:mode_fashion", "reason": "A short or another written form of a name of the entry."}
 {"list": "9784046063106", "row": "ロック", "page": 34, "style": "裏原系", "outcome": "added", "key_or_id": "design:rock_fashion", "reason": ""}
 {"list": "9784046063106", "row": "ワークブーツ", "page": 34, "style": "裏原系", "outcome": "added", "key_or_id": "clothing:work_boots", "reason": ""}
@@ -1028,7 +1028,7 @@
 {"list": "9784046063106", "row": "カラーソックス", "page": 56, "style": "ボーイッシュ", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of socks.", "consists_of": ["ek-000110"]}
 {"list": "9784046063106", "row": "ジャケット", "page": 56, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000038", "reason": ""}
 {"list": "9784046063106", "row": "ステンカラー", "page": 56, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:prussian_collar", "reason": ""}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 56, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 56, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "ストリートスタイル", "page": 56, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-005159", "reason": "Street fashion"}
 {"list": "9784046063106", "row": "デニムパンツ", "page": 56, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000939", "reason": "デニムパンツ is jeans"}
 {"list": "9784046063106", "row": "ニット帽", "page": 56, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-013516", "reason": ""}
@@ -1086,7 +1086,7 @@
 {"list": "9784046063106", "row": "バケットハット", "page": 58, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-004818", "reason": "Bucket hat."}
 {"list": "9784046063106", "row": "パスケース", "page": 58, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:card_holder", "reason": ""}
 {"list": "9784046063106", "row": "フーディー", "page": 58, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:fudi", "reason": "Hoodie."}
-{"list": "9784046063106", "row": "ロゴラインクルーソックス", "page": 58, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:tube_socks", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ロゴラインクルーソックス", "page": 58, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:line_socks", "reason": "A kind of the entry: crew socks with the lines and a logo."}
 {"list": "9784046063106", "row": "ワイドデニム", "page": 58, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:wide_leg_jeans", "reason": ""}
 {"list": "9784046063106", "row": "アニマル柄", "page": 59, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000537", "reason": "Animal print."}
 {"list": "9784046063106", "row": "エナメルショルダーバッグ", "page": 59, "style": "ボーイッシュ", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000922", "ek-010383"]}
@@ -1119,7 +1119,7 @@
 {"list": "9784046063106", "row": "スポーツMIX", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "design:sporty_style", "reason": ""}
 {"list": "9784046063106", "row": "トラックジャケット", "page": 60, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000777", "reason": "Track jacket."}
 {"list": "9784046063106", "row": "ハーフパンツ", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:knee_length_shorts", "reason": ""}
-{"list": "9784046063106", "row": "ラインソックス", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:tube_socks", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ラインソックス", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:line_socks", "reason": ""}
 {"list": "9784046063106", "row": "ラガーシャツ", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:rugby_shirt", "reason": ""}
 {"list": "9784046063106", "row": "ローカットのスニーカー", "page": 60, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:low_top_sneakers", "reason": "The entry, described by its low cut."}
 {"list": "9784046063106", "row": "Tシャツ", "page": 61, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000509", "reason": ""}
@@ -1134,7 +1134,7 @@
 {"list": "9784046063106", "row": "トラッド", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "design:trad_style", "reason": ""}
 {"list": "9784046063106", "row": "ニット帽", "page": 61, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-013516", "reason": ""}
 {"list": "9784046063106", "row": "バルーンシルエット", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:balloon_silhouette", "reason": ""}
-{"list": "9784046063106", "row": "ラインソックス", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:tube_socks", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ラインソックス", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:line_socks", "reason": ""}
 {"list": "9784046063106", "row": "ローファー", "page": 61, "style": "ボーイッシュ", "outcome": "held", "key_or_id": "ek-000569", "reason": "Exact text match with the entry."}
 {"list": "9784046063106", "row": "ワイドパンツ", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:wide_leg_pants", "reason": ""}
 {"list": "9784046063106", "row": "伊達メガネ", "page": 61, "style": "ボーイッシュ", "outcome": "added", "key_or_id": "clothing:non_prescription_glasses", "reason": ""}
@@ -1515,7 +1515,7 @@
 {"list": "9784046063106", "row": "ボーダー柄", "page": 84, "style": "フレンチカジュアル", "outcome": "added", "key_or_id": "clothing:horizontal_stripes", "reason": ""}
 {"list": "9784046063106", "row": "ボートネック", "page": 84, "style": "フレンチカジュアル", "outcome": "added", "key_or_id": "clothing:boat_neck", "reason": ""}
 {"list": "9784046063106", "row": "白ソックス", "page": 84, "style": "フレンチカジュアル", "outcome": "held", "key_or_id": "ek-000323", "reason": "Exact text match with the entry."}
-{"list": "9784046063106", "row": "肩掛け", "page": 84, "style": "フレンチカジュアル", "outcome": "held", "key_or_id": "ek-001012", "reason": "Japanese name for a shawl, which has an entry; the entry it left is a jacket worn on the shoulders."}
+{"list": "9784046063106", "row": "肩掛け", "page": 84, "style": "フレンチカジュアル", "outcome": "added", "key_or_id": "clothing:producer_maki", "reason": "The page means a garment hung over the shoulders with its sleeves tied; the word alone is wider."}
 {"list": "9784046063106", "row": "Aラインシルエット", "page": 85, "style": "フレンチカジュアル", "outcome": "held", "key_or_id": "ek-009595", "reason": "A-line silhouette; hair entry ek-011188 means something else."}
 {"list": "9784046063106", "row": "オーバーオール", "page": 85, "style": "フレンチカジュアル", "outcome": "held", "key_or_id": "ek-001231", "reason": ""}
 {"list": "9784046063106", "row": "カットソー", "page": 85, "style": "フレンチカジュアル", "outcome": "added", "key_or_id": "clothing:cut_and_sewn", "reason": ""}
@@ -1732,7 +1732,7 @@
 {"list": "9784046063106", "row": "コーデュロイ素材", "page": 94, "style": "シティファッション", "outcome": "held", "key_or_id": "ek-009836", "reason": "Corduroy."}
 {"list": "9784046063106", "row": "サファリジャケット", "page": 94, "style": "シティファッション", "outcome": "added", "key_or_id": "clothing:safari_jacket", "reason": ""}
 {"list": "9784046063106", "row": "スタジャン", "page": 94, "style": "シティファッション", "outcome": "held", "key_or_id": "ek-002937", "reason": "Varsity jacket."}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 94, "style": "シティファッション", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 94, "style": "シティファッション", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "ストリートMIX", "page": 94, "style": "シティファッション", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form", "consists_of": ["ek-005159"]}
 {"list": "9784046063106", "row": "タンブラー", "page": 94, "style": "シティファッション", "outcome": "left-out", "key_or_id": null, "reason": "No held word is in it: a drinking vessel, not clothing", "consists_of": []}
 {"list": "9784046063106", "row": "チェックシャツ", "page": 94, "style": "シティファッション", "outcome": "held", "key_or_id": "ek-002149", "reason": "Check shirt is the plaid shirt."}
@@ -2182,7 +2182,7 @@
 {"list": "9784046063106", "row": "フィッシングジャケット", "page": 122, "style": "トラッド", "outcome": "added", "key_or_id": "clothing:fishing_jacket", "reason": ""}
 {"list": "9784046063106", "row": "ベッコウフレーム", "page": 122, "style": "トラッド", "outcome": "added", "key_or_id": "clothing:tortoiseshell_glasses", "reason": ""}
 {"list": "9784046063106", "row": "マグカップ", "page": 122, "style": "トラッド", "outcome": "held", "key_or_id": "ek-000984", "reason": ""}
-{"list": "9784046063106", "row": "ラインソックス", "page": 122, "style": "トラッド", "outcome": "added", "key_or_id": "clothing:tube_socks", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ラインソックス", "page": 122, "style": "トラッド", "outcome": "added", "key_or_id": "clothing:line_socks", "reason": ""}
 {"list": "9784046063106", "row": "レザーグローブ", "page": 122, "style": "トラッド", "outcome": "held", "key_or_id": "ek-004597", "reason": "Leather gloves."}
 {"list": "9784046063106", "row": "レザーベルト", "page": 122, "style": "トラッド", "outcome": "held", "key_or_id": "ek-004138", "reason": "Leather belt."}
 {"list": "9784046063106", "row": "伊達メガネ", "page": 122, "style": "トラッド", "outcome": "added", "key_or_id": "clothing:non_prescription_glasses", "reason": ""}
@@ -2358,7 +2358,7 @@
 {"list": "9784046063106", "row": "オーバーコート", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-004886", "reason": ""}
 {"list": "9784046063106", "row": "カンカン帽", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-006018", "reason": ""}
 {"list": "9784046063106", "row": "クロシェニット付け襟", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of detached collar + Crochet.", "consists_of": ["ek-000280", "ek-008962"]}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 136, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 136, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "デニム", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-000481", "reason": "Denim."}
 {"list": "9784046063106", "row": "ドロスト", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-001126", "reason": "Drawstring."}
 {"list": "9784046063106", "row": "ドロストシアーブルゾン", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["clothing:blouson", "ek-001126", "ek-006681"]}
@@ -2368,7 +2368,7 @@
 {"list": "9784046063106", "row": "フラワー柄", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-000403", "reason": "Floral print; entry synonyms include small flowers."}
 {"list": "9784046063106", "row": "ヘアゴム", "page": 136, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-001177", "reason": "Elastic hair tie; exact-match hair bobbles are ball ties."}
 {"list": "9784046063106", "row": "ペーパーハット", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-001139", "paper braid"]}
-{"list": "9784046063106", "row": "ボアベスト", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000185", "clothing:sherpa_fleece_jacket"]}
+{"list": "9784046063106", "row": "ボアベスト", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000185", "clothing:boa_fleece_fabric"]}
 {"list": "9784046063106", "row": "ボアベスト付スタンドカラーコート", "page": 136, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:stand_collar_coat", "reason": "A closer description (colour, material, pattern, size or cut) around a name of the entry."}
 {"list": "9784046063106", "row": "ボタニカルスタジャン", "page": 136, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of letterman jacket + botanical print.", "consists_of": ["ek-002937", "clothing:botanical_print"]}
 {"list": "9784046063106", "row": "ボリュームスリーブ", "page": 136, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:voluminous_sleeves", "reason": "Any sleeve with much volume, wider than one puff shape."}
@@ -2410,7 +2410,7 @@
 {"list": "9784046063106", "row": "ブラウス", "page": 138, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-000684", "reason": ""}
 {"list": "9784046063106", "row": "麦わら帽子", "page": 138, "style": "ナチュラル", "outcome": "held", "key_or_id": "ek-001139", "reason": ""}
 {"list": "9784046063106", "row": "オープンカラーシャツ", "page": 139, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:open_collar_shirt", "reason": ""}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 139, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 139, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "スラックス", "page": 139, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:slacks", "reason": "スラックス are dress trousers"}
 {"list": "9784046063106", "row": "セミワイドパンツ", "page": 139, "style": "ナチュラル", "outcome": "added", "key_or_id": "clothing:wide_leg_pants", "reason": "A closer description (colour, material, pattern, size or cut) around a name of the entry."}
 {"list": "9784046063106", "row": "パンツスタイル", "page": 139, "style": "ナチュラル", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form", "consists_of": ["ek-000103"]}
@@ -2507,7 +2507,7 @@
 {"list": "9784046063106", "row": "無地Tシャツ", "page": 144, "style": "シンプル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000509", "plain"]}
 {"list": "9784046063106", "row": "キュロットパンツ", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:divided_skirt", "reason": ""}
 {"list": "9784046063106", "row": "ショート丈", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:short_length", "reason": ""}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "スポーツサンダル", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:sports_sandals", "reason": ""}
 {"list": "9784046063106", "row": "スラックス", "page": 145, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:slacks", "reason": "スラックス are dress trousers"}
 {"list": "9784046063106", "row": "ダウンジャケット", "page": 145, "style": "シンプル", "outcome": "held", "key_or_id": "ek-006303", "reason": ""}
@@ -2554,7 +2554,7 @@
 {"list": "9784046063106", "row": "ロングコート", "page": 146, "style": "シンプル", "outcome": "held", "key_or_id": "ek-002106", "reason": ""}
 {"list": "9784046063106", "row": "ローファー", "page": 146, "style": "シンプル", "outcome": "held", "key_or_id": "ek-000569", "reason": "Exact text match with the entry."}
 {"list": "9784046063106", "row": "Tシャツ", "page": 147, "style": "シンプル", "outcome": "held", "key_or_id": "ek-000509", "reason": ""}
-{"list": "9784046063106", "row": "ステンカラーコート", "page": 147, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ステンカラーコート", "page": 147, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": ""}
 {"list": "9784046063106", "row": "スラックス", "page": 147, "style": "シンプル", "outcome": "added", "key_or_id": "clothing:slacks", "reason": "スラックス are dress trousers"}
 {"list": "9784046063106", "row": "ニットベスト", "page": 147, "style": "シンプル", "outcome": "held", "key_or_id": "ek-000741", "reason": ""}
 {"list": "9784046063106", "row": "ハイウエストのパンツ", "page": 147, "style": "シンプル", "outcome": "held", "key_or_id": "ek-002971", "reason": "high-waist pants"}
@@ -2884,7 +2884,7 @@
 {"list": "9784046063106", "row": "ハイウエストパンツ", "page": 171, "style": "文字系", "outcome": "held", "key_or_id": "ek-002971", "reason": ""}
 {"list": "9784046063106", "row": "バケットハット", "page": 171, "style": "文字系", "outcome": "held", "key_or_id": "ek-004818", "reason": "Bucket hat."}
 {"list": "9784046063106", "row": "フクレティアードスカート", "page": 171, "style": "文字系", "outcome": "added", "key_or_id": "clothing:tiered_skirt", "reason": "A closer description (colour, material, pattern, size or cut) around a name of the entry."}
-{"list": "9784046063106", "row": "フード付きステンカラーコート", "page": 171, "style": "文字系", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "フード付きステンカラーコート", "page": 171, "style": "文字系", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": "A kind of the entry: one with a hood."}
 {"list": "9784046063106", "row": "ミリタリーチャイナジャケット", "page": 171, "style": "文字系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-004040", "ek-002229"]}
 {"list": "9784046063106", "row": "ラウンドウォッチ", "page": 171, "style": "文字系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-001281", "round"]}
 {"list": "9784046063106", "row": "レトロトラックジャケット", "page": 171, "style": "文字系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000777"]}
@@ -3195,7 +3195,7 @@
 {"list": "9784046063106", "row": "レザーウォレット", "page": 192, "style": "クール", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-005765", "ek-001615"]}
 {"list": "9784046063106", "row": "ロングワンピース", "page": 192, "style": "クール", "outcome": "added", "key_or_id": "clothing:long_one_piece", "reason": "long dress under the ワンピース spelling"}
 {"list": "9784046063106", "row": "千鳥柄", "page": 192, "style": "クール", "outcome": "held", "key_or_id": "ek-005734", "reason": "Houndstooth."}
-{"list": "9784046063106", "row": "千鳥柄ボアコート", "page": 192, "style": "クール", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000181", "ek-005734", "clothing:sherpa_fleece_jacket"]}
+{"list": "9784046063106", "row": "千鳥柄ボアコート", "page": 192, "style": "クール", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000181", "ek-005734", "clothing:boa_fleece_fabric"]}
 {"list": "9784046063106", "row": "腕時計", "page": 192, "style": "クール", "outcome": "held", "key_or_id": "ek-001281", "reason": ""}
 {"list": "9784046063106", "row": "イヤーカフ", "page": 193, "style": "クール", "outcome": "added", "key_or_id": "clothing:ear_cuff", "reason": ""}
 {"list": "9784046063106", "row": "スクエアバッグ", "page": 193, "style": "クール", "outcome": "added", "key_or_id": "clothing:square_bag", "reason": ""}
@@ -3236,7 +3236,7 @@
 {"list": "9784046063106", "row": "スラックス", "page": 195, "style": "クール", "outcome": "added", "key_or_id": "clothing:slacks", "reason": "スラックス are dress trousers"}
 {"list": "9784046063106", "row": "タートルネックニット", "page": 195, "style": "クール", "outcome": "held", "key_or_id": "ek-000833", "reason": "Turtleneck knit is the turtleneck sweater."}
 {"list": "9784046063106", "row": "ドロップショルダーコート", "page": 195, "style": "クール", "outcome": "added", "key_or_id": "clothing:drop_shoulder_coat", "reason": ""}
-{"list": "9784046063106", "row": "ニットソー", "page": 195, "style": "クール", "outcome": "added", "key_or_id": "clothing:cut_and_sewn", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "ニットソー", "page": 195, "style": "クール", "outcome": "added", "key_or_id": "clothing:knit_sew", "reason": ""}
 {"list": "9784046063106", "row": "レザーシューズ", "page": 195, "style": "クール", "outcome": "added", "key_or_id": "clothing:leather_shoes", "reason": ""}
 {"list": "9784046063106", "row": "レザーブルゾン", "page": 195, "style": "クール", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, cloth, length, pattern or trimming is added; it consists of blouson + leather.", "consists_of": ["clothing:blouson", "ek-001615"]}
 {"list": "9784046063106", "row": "ちょいワル", "page": 196, "style": "ちょいワル", "outcome": "added", "key_or_id": "design:choi_waru", "reason": ""}
@@ -3267,8 +3267,8 @@
 {"list": "9784046063106", "row": "ストール", "page": 197, "style": "ちょいワル", "outcome": "held", "key_or_id": "ek-004053", "reason": ""}
 {"list": "9784046063106", "row": "スプラッシュTシャツ", "page": 197, "style": "ちょいワル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["clothing:graphic_t_shirt", "paint splash"]}
 {"list": "9784046063106", "row": "スラックス", "page": 197, "style": "ちょいワル", "outcome": "added", "key_or_id": "clothing:slacks", "reason": "スラックス are dress trousers"}
-{"list": "9784046063106", "row": "セカンドバッグ", "page": 197, "style": "ちょいワル", "outcome": "added", "key_or_id": "clothing:clutch_bag", "reason": "The page's own description of a form of this word; it is not a fixed name."}
-{"list": "9784046063106", "row": "チェックステンカラーコート", "page": 197, "style": "ちょいワル", "outcome": "added", "key_or_id": "clothing:balmacaan_coat", "reason": "The page's own description of a form of this word; it is not a fixed name."}
+{"list": "9784046063106", "row": "セカンドバッグ", "page": 197, "style": "ちょいワル", "outcome": "added", "key_or_id": "clothing:second_bag", "reason": ""}
+{"list": "9784046063106", "row": "チェックステンカラーコート", "page": 197, "style": "ちょいワル", "outcome": "added", "key_or_id": "clothing:balmacaan_ja", "reason": "A kind of the entry: one in a checked cloth."}
 {"list": "9784046063106", "row": "ツイルシャツ", "page": 197, "style": "ちょいワル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000010", "twill"]}
 {"list": "9784046063106", "row": "デニムパンツ", "page": 197, "style": "ちょいワル", "outcome": "held", "key_or_id": "ek-000939", "reason": "デニムパンツ is jeans"}
 {"list": "9784046063106", "row": "ニットジャケット", "page": 197, "style": "ちょいワル", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["ek-000038", "ニット"]}
@@ -3884,7 +3884,7 @@
 {"list": "9784046063106", "row": "ニット", "page": 234, "style": "原宿系", "outcome": "held", "key_or_id": "ek-009136", "reason": "Knit as a garment is the knitwear entry."}
 {"list": "9784046063106", "row": "ブルゾン", "page": 234, "style": "原宿系", "outcome": "added", "key_or_id": "clothing:blouson", "reason": ""}
 {"list": "9784046063106", "row": "プリントTシャツ", "page": 234, "style": "原宿系", "outcome": "added", "key_or_id": "clothing:graphic_t_shirt", "reason": ""}
-{"list": "9784046063106", "row": "ボアブルゾン", "page": 234, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["clothing:blouson", "clothing:sherpa_fleece_jacket"]}
+{"list": "9784046063106", "row": "ボアブルゾン", "page": 234, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Only colour, size, length, cloth, pattern, motif or decoration added", "consists_of": ["clothing:blouson", "clothing:boa_fleece_fabric"]}
 {"list": "9784046063106", "row": "ポップで奇抜なファッション", "page": 234, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form", "consists_of": ["ek-010073"]}
 {"list": "9784046063106", "row": "ポップ系", "page": 234, "style": "原宿系", "outcome": "left-out", "key_or_id": null, "reason": "Style or outfit label, not a clothing form", "consists_of": ["ek-010073"]}
 {"list": "9784046063106", "row": "ロリータファッション", "page": 234, "style": "原宿系", "outcome": "held", "key_or_id": "ek-000927", "reason": "Lolita fashion"}

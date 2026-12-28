@@ -1635,6 +1635,7 @@
 {"key": "clothing:balloon_pants"}
 {"key": "clothing:balloon_silhouette"}
 {"key": "clothing:balmacaan_coat"}
+{"key": "clothing:balmacaan_ja"}
 {"key": "clothing:banana_cargo_pants"}
 {"key": "clothing:band_collar"}
 {"key": "clothing:band_collar_shirt"}
@@ -1659,6 +1660,7 @@
 {"key": "clothing:block_check"}
 {"key": "clothing:blouson"}
 {"key": "clothing:boa"}
+{"key": "clothing:boa_fleece_fabric"}
 {"key": "clothing:board_shorts"}
 {"key": "clothing:boat_neck"}
 {"key": "clothing:boat_shoes"}
@@ -1730,6 +1732,7 @@
 {"key": "clothing:chunky_sneakers"}
 {"key": "clothing:cigarette_pants"}
 {"key": "clothing:circle_pin"}
+{"key": "clothing:clean_girl"}
 {"key": "clothing:clear_bag"}
 {"key": "clothing:clear_material"}
 {"key": "clothing:cloche_hat"}
@@ -1919,6 +1922,7 @@
 {"key": "clothing:knit_fabric"}
 {"key": "clothing:knit_pants"}
 {"key": "clothing:knit_polo_shirt"}
+{"key": "clothing:knit_sew"}
 {"key": "clothing:knit_skirt"}
 {"key": "clothing:knit_top"}
 {"key": "clothing:knuckle_ring"}
@@ -1932,6 +1936,7 @@
 {"key": "clothing:lavalier_necklace"}
 {"key": "clothing:layered_accessories"}
 {"key": "clothing:leather_shoes"}
+{"key": "clothing:line_socks"}
 {"key": "clothing:linen_shirt"}
 {"key": "clothing:lining"}
 {"key": "clothing:lip_ring"}
@@ -2065,6 +2070,7 @@
 {"key": "clothing:popover"}
 {"key": "clothing:prairie_skirt"}
 {"key": "clothing:prince_of_wales_check"}
+{"key": "clothing:producer_maki"}
 {"key": "clothing:promise_ring_cord"}
 {"key": "clothing:prussian_collar"}
 {"key": "clothing:puff_sleeve_blouse"}
@@ -2115,6 +2121,7 @@
 {"key": "clothing:scarf_belt"}
 {"key": "clothing:sciarpina"}
 {"key": "clothing:sebiro"}
+{"key": "clothing:second_bag"}
 {"key": "clothing:second_hand_clothes"}
 {"key": "clothing:see_through_fabric"}
 {"key": "clothing:semi_flared_pants"}
@@ -2172,6 +2179,7 @@
 {"key": "clothing:slit_pants"}
 {"key": "clothing:slit_skirt"}
 {"key": "clothing:slouch_boots"}
+{"key": "clothing:smartwatch"}
 {"key": "clothing:snood"}
 {"key": "clothing:snow_boots"}
 {"key": "clothing:spats_leggings"}
@@ -2194,6 +2202,7 @@
 {"key": "clothing:strappy_sandals"}
 {"key": "clothing:summer_knit"}
 {"key": "clothing:summer_sweater"}
+{"key": "clothing:sun_protection_jacket"}
 {"key": "clothing:sunbonnet"}
 {"key": "clothing:surplice_neckline"}
 {"key": "clothing:suspender_pants"}

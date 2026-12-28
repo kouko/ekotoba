@@ -9179,8 +9179,7 @@
 {"id": "ek-000185", "field": "visual_traits", "url": "https://www.felissimo.co.jp/niau/words/17229/", "language": "ja", "quote": null, "reason": "reuse not allowed"}
 {"id": "ek-000185", "field": "visual_traits", "url": "https://zh.wikipedia.org/wiki/%E8%83%8C%E5%BF%83", "language": "zh", "quote": "背心，是對無袖上衣的統稱", "reason": null}
 {"id": "ek-000185", "field": "visual_traits", "url": "urn:isbn:9784046063106#page=106", "language": "ja", "quote": null, "reason": "reuse not allowed"}
-{"id": "ek-000190", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Scarf", "language": "en", "quote": "Winter scarves are used in cold climates; these are often knitted; and commonly made of wool. The winter scarf is sometimes called a muffler, and is usually accompanied by a heavy jacket or coat. The winter scarf can be wrapped around the face and ears for additional protection from cold.[9]", "reason": null}
-{"id": "ek-000190", "field": "visual_traits", "url": "https://oggi.jp/6304959", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-000190", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Scarf", "language": "en", "quote": "The basic scarf shapes are square, triangular, and rectangular.", "reason": null}
 {"id": "ek-000196", "field": "historical_background", "url": "https://en.wikipedia.org/wiki/High-heeled_shoe", "language": "en", "quote": "are a type of shoe with an upward-angled sole. The heel in such shoes is raised above the ball of the foot.", "reason": null}
 {"id": "ek-000196", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/High-heeled_shoe", "language": "en", "quote": "are a type of shoe with an upward-angled sole. The heel in such shoes is raised above the ball of the foot.", "reason": null}
 {"id": "ek-000196", "field": "visual_traits", "url": "https://ja.wikipedia.org/wiki/ハイヒール", "language": "ja", "quote": "踵の高さや太さ・爪先の形状などによっても別称が存在しており", "reason": null}
@@ -11366,3 +11365,31 @@
 {"id": "ek-001359", "field": "visual_traits", "url": "https://www.weblio.jp/content/マリンルック", "language": "ja", "quote": null, "reason": "reuse not allowed"}
 {"id": "ek-001359", "field": "visual_traits", "url": "https://www.bella.tw/articles/news/45432", "language": "zh-TW", "quote": "這款絲巾以鎖鏈的方式勾勒出品牌最具代表性的 monogram，船錨的圖案則成為涼點", "reason": null}
 {"id": "ek-001359", "field": "visual_traits", "url": "urn:isbn:9784046063106#page=184", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014962", "field": "visual_traits", "url": "https://ja.wikipedia.org/wiki/ステンカラーコート", "language": "ja", "quote": "後ろの襟が高く、前が低く折り返す形が特徴。ラグラン袖でゆったりとした着心地である。", "reason": null}
+{"id": "ek-014962", "field": "visual_traits", "url": "https://www.weblio.jp/content/ステンカラー", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014962", "field": "visual_traits", "url": "urn:isbn:9784046063106#page=56", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014962", "field": "historical_background", "url": "https://ja.wikipedia.org/wiki/ステンカラーコート", "language": "ja", "quote": "「ステンカラー」は和製英語とされており、確認されている最古の使用例は、1911年に出版された", "reason": null}
+{"id": "ek-014962", "field": "historical_background", "url": "https://www.weblio.jp/content/ロングコート", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014968", "field": "visual_traits", "url": "https://www.weblio.jp/content/セカンドバッグ", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014968", "field": "visual_traits", "url": "https://mensbag7.net/type/", "language": "ja", "quote": "クラッチバッグが書類を入れるような形状をしているのに対し、セカンドバッグは、もっと小型で立体感があります。", "reason": null}
+{"id": "ek-014968", "field": "historical_background", "url": "https://www.weblio.jp/content/セカンドバッグ", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014968", "field": "historical_background", "url": "https://mensbag7.net/type/", "language": "ja", "quote": "セカンドバッグというと、バブルの頃にオジサマ達が使っていた印象なので", "reason": null}
+{"id": "ek-014967", "field": "visual_traits", "url": "https://ja.wikipedia.org/wiki/プロデューサー巻き", "language": "ja", "quote": "カーディガンを背中に羽織り、両袖の部分を胸の前で結ぶのが基本とされる。", "reason": null}
+{"id": "ek-014967", "field": "visual_traits", "url": "https://www.popdaily.com.tw/style/933224", "language": "zh", "quote": "肩上的毛衣披肩可以幫襯衫增加整體造型", "reason": null}
+{"id": "ek-014967", "field": "visual_traits", "url": "urn:isbn:9784046063106#page=84", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014967", "field": "historical_background", "url": "https://ja.wikipedia.org/wiki/プロデューサー巻き", "language": "ja", "quote": "当時花形職業であったテレビ局のディレクター・プロデューサーが好んで着こなしていたとされ", "reason": null}
+{"id": "ek-014965", "field": "visual_traits", "url": "https://www.weblio.jp/content/ニットソー", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014965", "field": "visual_traits", "url": "https://fashion-guide.jp/parts/knit-tops.html", "language": "ja", "quote": "セーターに使用されるような、糸が太い2枚のニット素材を縫い合わせた感じの簡易商品。", "reason": null}
+{"id": "ek-014966", "field": "visual_traits", "url": "https://histclo.com/style/foot/sock/sock-tube.html", "language": "en", "quote": "this elastic portion had one or more colored rings (stripes), usually not more than 2 colors, but the numbers and widths and patterns of rings varied greatly.", "reason": null}
+{"id": "ek-014966", "field": "visual_traits", "url": "urn:isbn:9784046063106#page=122", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014969", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Smartwatch", "language": "en", "quote": "A smartwatch is a wearable computer that resembles a wristwatch. Most modern smartwatches are operated via a touchscreen", "reason": null}
+{"id": "ek-014969", "field": "visual_traits", "url": "https://ja.wikipedia.org/wiki/スマートウォッチ", "language": "ja", "quote": "形状は腕時計型・リストバンド型で、タッチスクリーン・スピーカー・通話用マイク・通知用バイブレータ・充電池・操作ボタンが搭載されている。", "reason": null}
+{"id": "ek-014970", "field": "visual_traits", "url": "https://www.bella.tw/articles/trends/58227/10-best-summer-tops-for-hot-weather-2026", "language": "zh", "quote": "建議優先考慮具 UPF50+ 防曬功能的外套或上衣。", "reason": null}
+{"id": "ek-014970", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Sun_protective_clothing", "language": "en", "quote": "Long sleeves for both sexes", "reason": null}
+{"id": "ek-014970", "field": "visual_traits", "url": "https://www.uniqlo.com/tw/collection/outerwear/women/", "language": "zh", "quote": "可攜式抗UV外套", "reason": null}
+{"id": "ek-014963", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Sherpa_(fabric)", "language": "en", "quote": "Sherpa is a curly piled fabric structure made of synthetic yarns like acrylic or polyester.", "reason": null}
+{"id": "ek-014963", "field": "visual_traits", "url": "https://sakidori.co/article/54014", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-014964", "field": "visual_traits", "url": "https://en.wikipedia.org/wiki/Clean_girl_aesthetic", "language": "en", "quote": "Clothing within the aesthetic is characterized by outfits with few colors, often whites, blacks, grays, and light neutrals.", "reason": null}
+{"id": "ek-014964", "field": "visual_traits", "url": "https://www.vam.ac.uk/mused/fashion/dress-to-impress-the-fashion-cores-you-need-to-know", "language": "en", "quote": "Think crisp white t-shirts, a simple blue jean and slick back hair.", "reason": null}
+{"id": "ek-014964", "field": "historical_background", "url": "https://en.wikipedia.org/wiki/Clean_girl_aesthetic", "language": "en", "quote": "The clean girl aesthetic first emerged towards the end of 2021", "reason": null}
+{"id": "ek-000190", "field": "visual_traits", "url": "https://ja.wikipedia.org/wiki/スカーフ", "language": "ja", "quote": "特に現代では首や肩、頭部の防寒保護や襟元アクセサリーとして用いられるものをいう", "reason": null}
