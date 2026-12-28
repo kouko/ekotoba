@@ -140,7 +140,14 @@ they give.
 
 All lookups go through the `visual-lexicon` skill. Call it by name, or read
 `../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or write a
-tag from memory. Before the first lookup call, send the user one short line that you are looking
+tag from memory.
+
+When expanding vague objects, spaces, lighting, or colour choices into concrete candidate
+shortlists, delegate to the **`motif-expansion`** skill by name using **Stream B
+(world/setting-first)**; do not cross-read its internal files. Across the whole picture, keep
+only **1–2 focal breaks** and ground the rest with realistic candidates.
+
+Before the first lookup call, send the user one short line that you are looking
 words up, then:
 
 1. Keep the story and what each object does; ask `visual-lexicon` for candidate kinds of every
