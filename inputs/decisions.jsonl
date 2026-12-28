@@ -14151,3 +14151,4 @@
 {"key": "hair:kaiser_mustache", "domain": "visual-basics", "category": "hair", "subcategory": "hair/hairstyle", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "object:cinquedea", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
 {"key": "clothing:fob_seal", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/details", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
+{"key": "design:macaroni", "domain": "visual-basics", "category": "design", "subcategory": "design/fashion-style", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["book-seiyou-fashion-nenpyo"]}
