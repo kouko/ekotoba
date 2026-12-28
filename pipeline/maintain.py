@@ -510,7 +510,9 @@ def _add_words(arguments, places):
     _append(research_path, new_research)
 
     if not arguments.no_rebuild and (added or enriched):
-        _rebuild(arguments, places)
+        code = _rebuild(arguments, places)
+        if code != 0:
+            return code
 
     print(f"add-words 完成：新增 {added} 筆、補外形 {enriched} 筆、跳過 {skipped} 筆")
     return 0
