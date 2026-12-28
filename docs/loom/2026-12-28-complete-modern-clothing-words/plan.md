@@ -63,3 +63,4 @@ rebuilds the plugin data and corrects the counts in README.md.
 16. agent-decided: a Chinese name found only in listings needs two Taiwan users or one authority; else it stays empty.
 17. agent-decided: `clothing:silk_scarf` stays although the pages that showed it as a classic were barred later; its text rests on usable pages.
 18. skipped-by-instruction: adversarial 2026-12-28
+19. user-decided 2026-12-28: words are not merged lightly; one with its own background or tone is an entry (guide.md, "One word or two"). agent-decided: "duplicate" in Acceptance 7 means one word twice in one sense.

@@ -74,6 +74,45 @@ Neither is an object, such as a cassette box, nor one effect, such as film grain
 A word that describes garments, such as a length, fit or waistline, is an entry of its own, as sleeve lengths are.
 Its text says where the hem or line falls on the body and names the items it is common for.
 
+### One word or two
+
+Decided by the user on 2026-12-28, for words and names added from then on, in every category. Names added
+earlier stay where they are until someone reviews them.
+
+- **A different word is a different entry.** Do not merge two words because they are similar, because one page
+  calls them the same, or because their texts read alike. Skinny pants and tight pants are two entries.
+- Apply the tests in this order: look and scope, then background and tone, then the synonyms field.
+- If the look, cut, construction or scope differs, they are two entries. A narrower or wider word is never a
+  synonym: a barrette is no synonym of hair clip.
+- **Two names for the same thing** are two entries when one of them has a background or a tone of its own:
+  another origin, period, country, class, trade or subculture, or a word that calls up another person or time.
+  Examples: 背広 beside スーツ, 前掛け beside waist apron, 人絹 beside レーヨン. The text of each says what its background is
+  and how it differs from the other. Judge the tone as speakers of that language hear it. The difference needs a
+  source like any other statement; without one the text stays unverified and says so.
+- A name goes into the synonyms field only when it differs in nothing but
+  - spelling, script, abbreviation or word order;
+  - region: today's word of another region for the same thing, even with another etymology, when it calls up
+    nothing else, such as braces and suspenders;
+  - wording, such as jean shorts and denim shorts.
+- When you cannot tell, keep them apart and write down the doubt.
+- An entry is a duplicate only when the same word stands twice in the same sense. Two entries for スーツ and 背広 are
+  no duplicates.
+
+### What counts as a type of garment
+
+A name that tells a cut, construction or form of its own, such as a collar, neckline, sleeve, closure,
+silhouette or heel, length or filling, is a type and gets an entry: collarless coat, cape blouse, ankle boots,
+down jacket. It needs no proof of being classic. Thin sources leave its text unverified; they are no reason to
+leave the word out. A name that only adds a colour, material or pattern to an item, such as white sneakers, is
+no type, unless a source describes the compound as a standard item of its own, as with the denim jacket; a shop
+that sells or lists it does not show that. When you cannot tell whether a name is a type, give it an entry and
+write down the doubt.
+
+### Planning a vocabulary round
+
+- Look for existing datasets and word lists that may be used before searching word by word.
+- Set no target number of words. Check whether the common words are covered, and report the counts afterwards.
+
 ### Necessary conditions
 
 A condition is **necessary** when the look is not recognisable without it.
