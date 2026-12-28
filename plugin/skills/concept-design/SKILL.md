@@ -93,8 +93,9 @@ whatever its step.
    entries narrows the idea.
 8. **Fill in** a copy of the template, following its note. Never edit the template itself.
 9. **Check** before you show it:
-   - All that the user said is there with its meaning, and every row has its mark and notes and, if
-     it needs a lookup, its result; that includes every row under 其他物件.
+   - All that the user said is there with its meaning, and every row has its mark and notes.
+     Every detail needing a lookup has the searched result required by "Look words up", not just
+     a result for the row's general noun; that includes every row under 其他物件.
    - Every row fits its definition, and every pointer leads to a row that holds the thing in full.
    - The picture keeps to "Distance from reality".
    - "Checks" in `references/story-and-feeling.md`, "Check" in `references/composition.md` and
@@ -139,16 +140,23 @@ they give.
 
 All lookups go through the `visual-lexicon` skill. Call it by name, or read
 `../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or write a
-tag from memory. Tell the user in one short line that you are looking words up, then:
+tag from memory. Before the first lookup call, send the user one short line that you are looking
+words up, then:
 
-1. Give all details to one `find`, each with a few short phrasings in Chinese, Japanese and
-   English. Split a row into single details first. `references/fields.md` says which rows have no
-   lookup.
-2. For each object, main or other, try more exact kinds too, such as a named chair design. Take one
-   only if it fits the rules for objects.
-3. Read with `show` what an entry means and when it is used, before you call it 已確認: a tag for a
-   clear winter theme does not fit every picture set in winter.
-4. Run `check` once on all tags that you want to use.
+1. Split every row needing lookup into its individual details, including appearance, material,
+   shape, colour, state, relation, viewpoint and light. Exclude only what `references/fields.md`
+   exempts; a pointer exempts no new detail added beside it. Give each detail to `find`, with a few
+   short phrasings in Chinese, Japanese and English; batch them in one call where possible. For
+   every main and other object, include searches for more exact kinds, such as a named chair
+   design, and take one only if it fits the rules for objects.
+2. Match the returned entries to those individual details. A general noun or a partial match
+   settles only the part it covers; search every remaining part too. Where no word fits, really
+   search again with other phrasings before marking 找不到.
+3. Read with `show` what each entry you will use means and when it is used: a tag for a clear
+   winter theme does not fit every picture set in winter. Run `check` once on all its tags.
+4. Before filling the result cells, compare every detail from step 1 with the calls actually made
+   and their results, including the exact-kind searches. Finish any missing searches. Skipping a
+   detail is not lookup failure and cannot be covered by a general or similar result or 未確認.
 
 A word makes your text more exact; it never replaces what was decided. A kind without a tag stays,
 described by its visible features. For a minor use only entries without a sexual meaning.
@@ -162,7 +170,7 @@ user that the stored tag has no backslash.
 | 已確認 | The word means this detail, and `check` gives 確認. For a word without a tag: it is in the dataset and means this detail; write 無標籤 in place of the tag |
 | 只是相近 | The word is only similar, or covers only part of the detail; say which part |
 | 找不到 | No word fits after two searches that were really made, the second with other phrasings. The detail stays in words, without a tag |
-| 未確認 | It could not be looked up, or the user stopped or saved before it was |
+| 未確認 | `visual-lexicon` could not be used for this detail (say why), or the user stopped or saved before its lookup; never merely because you left it unsearched |
 
 The dataset puts its own marks 已確認 and 未確認 on entries. They are about its sources, not about the
 fit; do not copy them.
