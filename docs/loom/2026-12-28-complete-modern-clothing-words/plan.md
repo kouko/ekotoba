@@ -62,3 +62,4 @@ rebuilds the plugin data and corrects the counts in README.md.
 15. Main gained 223 clothing and uniform words on 2026-12-28. agent-decided: sixteen planned words are the same garments and map to those ids; checked texts replace one-book texts field by field, other fields stay.
 16. agent-decided: a Chinese name found only in listings needs two Taiwan users or one authority; else it stays empty.
 17. agent-decided: `clothing:silk_scarf` stays although the pages that showed it as a classic were barred later; its text rests on usable pages.
+18. skipped-by-instruction: adversarial 2026-12-28
