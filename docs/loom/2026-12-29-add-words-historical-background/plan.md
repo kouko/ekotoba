@@ -21,7 +21,7 @@ charter: 1.1
 **W2-01 Backfill backgrounds for the 22 eyebrow keys**  after: W1-01  acceptance: 3, 4
 - Files: inputs/ (all five jsonl via add-words), plugin/skills/visual-lexicon/data/
 - Test: A3 positive: each sourced key has zh/ja/en background rows with allowed-source references (one-off query over inputs/records/research.jsonl, no new permanent test); negative: donmai-or-pixiv-reference-rejected (existing tests/test_records.py forbidden-host cases). A4 positive: full-suite-green-before-PR; negative: readme-count-matches-rebuilt-dataset (existing test_plugin.py::test_readme_counts_are_those_of_the_dataset).
-- Risk: agent-decided — one fresh worker batch, 22 keys (enrich rows reuse canonical keys); text: historical origin or typical character image, source-gated; sourced keys get zh/ja/en, unsourced listed in report. add-words + pytest + one commit; README count via test.
+- Risk: agent-decided — four parallel workers, disjoint key subsets (user request 2026-12-29), rows reuse canonical keys; text: historical origin or typical character image, source-gated; sourced get zh/ja/en, unsourced listed. add-words + pytest + one commit; README count via test.
 
 ## Simplicity check
 - W1-01 and W1-02 merged into one task; skill edit is ~6 lines — taken
@@ -36,6 +36,7 @@ charter: 1.1
 ① — what — 確認範圍限本分支批次觸及的 22 個 key；不覆蓋既有值；黑名單沿用 donmai.us/pixiv.net
 ① — what — 同輪回報的三個 add-words 缺口（假原子性、README 計數、anime_tag 標記）：僅於意圖 Out of scope 記錄，本次不修（使用者已知悉）
 ① — what — 「查得到可靠來源的眉型才補三語背景，查不到就留空並在報告列出 不過我覺得可以敘述一下眉型的典型角色形象」（2026-12-29 改寫驗收 3 並重新確認）
+① — what — 「可以多開幾個 subagent 平行做嗎」（2026-12-29；W2-01 改為 4 個 worker 平行查不同 key）
 
 ## Risks
 1. `rebuild` refusals surface after `add-words` appends (pipeline/maintain.py:506-515); batch 1 hit it via a danbooru URL. Mitigation: W1-01 documents forbidden sources; W2-01 worker pre-filtered; stash recovery proven. Known gap, not fixed here.
