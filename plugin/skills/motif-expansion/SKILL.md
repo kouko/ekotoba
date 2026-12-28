@@ -28,7 +28,10 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 
 ## 2. Information Sources（資料來源優先序）
 
-1. **Primary source — `visual-lexicon`**: Always query `visual-lexicon` first for concrete visual entries (furniture, clothing, hair, lighting, colour, props). When searching via the CLI, use `--subcategory <id>` with `--sort record` (for grounded design entries) and `--sort balanced` (for symbolic Danbooru 標籤 and design entries together).
+1. **Primary source — `visual-lexicon`**: Always query `visual-lexicon` first for concrete visual entries (furniture, clothing, hair, lighting, colour, props). When searching via the CLI, use `--subcategory <id>` with `--sort record` (for grounded design entries) and `--sort balanced` (for symbolic Danbooru 標籤 and design entries together):
+   - Minimal example: `ekotoba find '椅子|chair' --subcategory objects/furniture --sort record --limit 8` (and run `ekotoba show <id>` **one ID at a time** to read full traits).
+   - If you are unsure of a subcategory ID, run `find` or `search` without `--subcategory` first to confirm the category.
+   - Note that `--sort balanced` also matches entries whose *secondary* category fits `--subcategory` (e.g. a pose like `on_chair` under `objects/furniture`); check the entry's primary category before choosing.
 2. **Supplementary sources — user input & web search**: When the brief references real-world specifics not yet in `visual-lexicon`, or when the user supplies references, you may supplement with user input or web search. Always label each candidate's source clearly (`visual-lexicon`, `使用者指定`, or `網路補充`).
 3. Never invent a Danbooru 標籤 from memory. If a candidate has no Danbooru 標籤 in `visual-lexicon`, state that explicitly.
 
@@ -36,7 +39,7 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 
 The same 4 steps apply to both **visual elements**（物件、服裝、髮型、光色等）and **non-visual traits**（個性、行動原理、習慣、口癖等）.
 
-1. **Receive brief & target categories**: Take the compact context brief (era, region, tone, role/purpose, entry stream A or B, and any user-locked constraints) and the list of target categories (e.g. `objects/furniture`, `clothing/outerwear`, `hair`, `personality`).
+1. **Receive brief & target categories**: Take the compact context brief (era, region, tone, role/purpose, entry stream A or B, and any user-locked constraints) and the list of target categories (e.g. `objects/furniture`, `clothing/tops`, `hair`, `personality`).
 2. **Split two axes（雙軸拆詞）**:
    - **Grounding axis（底座軸）**: era, region, climate, social class, function, material.
    - **Break axis（破格軸）**: desired emotional cue（記号化）and one contrasting direction（掛け合わせ／ギャップ）.
@@ -46,7 +49,7 @@ The same 4 steps apply to both **visual elements**（物件、服裝、髮型、
 4. **Assemble the 3-lane shortlist（三方向備選清單）**: For each target category, return 3 concise options:
    - **① Grounded（考據合理款）**: Best matches era, region, and function—anchors *reality*（リアリティ）.
    - **② Symbolic（符號印象款／記号化）**: Maximizes instant readability of mood or role via silhouette, colour, or motif.
-   - **③ Contrast / Mashup（反差混搭款／掛け合わせ・ケレン味）**: Breaks *one* axis for memorability, **paired with a mandatory 1-line reality rationale**（用什麼生活痕跡、磨損、機能或文脈撐住說服力）.
+   - **③ Contrast / Mashup（反差混搭款／掛け合わせ・ケレン味）**: Pick *one* approach as needed—either a controlled mashup/gap（掛け合わせ／ギャップ）or a dramatic exaggeration/lie（ケレン味・嘘）—do not force theatrical exaggeration onto everyday props. Break *one* axis for memorability, **paired with a mandatory 1-line reality rationale**（用什麼生活痕跡、磨損、機能或文脈撐住說服力）.
 
 ## 4. Guardrails & Scaling（防破綻護欄與大規模分流）
 
