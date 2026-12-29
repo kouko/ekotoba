@@ -79,7 +79,7 @@ No source states a rule for choosing among A to D. One stylist rejects colour as
 
 ### D. From a pattern
 
-1. Choose the printed piece. (Imogen Lamport, personal stylist and colour consultant, advice: https://insideoutstyleblog.com/2026/12/style-bright-colours-together.html)
+1. Choose the printed piece. (Natalie Robinson, named in the page metadata, profession not found, advice: https://insideoutstyleblog.com/2026/12/style-bright-colours-together.html)
 2. Pull solid pieces matching two or three of its colours (same page), or one or two of them (Whittle, https://www.nikiwhittle.com/2023/01/how-to-put-an-outfit-together.html).
 3. Place a print colour in bottoms or small items (tia p.53, teaching by an illustrator, shown with men and women) or in any one item (irokyo p.16, teaching).
 
@@ -107,13 +107,13 @@ No source states a rule for choosing among A to D. One stylist rejects colour as
 1. **Start from colour at all?** Kotanyan, personal stylist (own): no. Forcing pieces to match a colour upsets shape and material and leaves clothes unworn; choose the main item, check shape, material and season, and settle colour last. https://note.com/kotanyan/n/nda584b1bc99e . Angie of YouLookFab lists palette as one of four valid entries, but says hues are hard to combine and may exceed the wearer's comfort: https://youlookfab.com/2013/05/06/four-approaches-to-outfit-creation/
 2. **Large or small?** By source: lead on a top to brighten the face (A2); small item if unused to colour or wanting calm (B1; irokyo p.14 suggests trying a new colour on an inner top or small item).
 3. **What comes second:** a supporting colour (A1), the neutral base (B1), the second shade (C1), the print's other colours (D).
-4. **Repeat or not:** repeat the colour (A2; Lamport asks two or three repeats of an accent) against one accent item only (B1).
+4. **Repeat or not:** repeat the colour (A2; Robinson asks two or three repeats of an accent) against one accent item only (B1).
 5. **Flat result (all one colour):** material (C2, B1b), lightness steps (C1), black or one other accent (E2, C1), pattern.
 6. **Childish or toy-like result** (teaching, めめんち『考えて上手くなる キャラクターの作り方と描き方』):
    - make a calm colour the main one and put the bright colour in points (p.38);
    - muted shades weaken a colour's loud character and blend more easily (p.39);
    - many colours, especially a colourful mix, read childish and cluttered; few read adult (p.40).
-7. **Percentages** (rough guides, no research cited anywhere read): about 70 / 20-30 / 10 (irokyo p.14); 70:25:5 (irojiten pp.91, 172; idea p.24; memenchi p.42, which calls such rules merely safe); 60/30/10 (Lamport; Nora Bellamy, contributor, Obvious Magazine https://www.obviousmag.com/the-3-color-rule-in-clothing-how-to-use-color-daily/); 7-8 / 2-3 / 1-2 counting chromatic colour only (『ダテ式おえかき塾』 p.172). They disagree on what is counted.
+7. **Percentages** (rough guides, no research cited anywhere read): about 70 / 20-30 / 10 (irokyo p.14); 70:25:5 (irojiten pp.91, 172; idea p.24; memenchi p.42, which calls such rules merely safe); 60/30/10 (Robinson; Nora Bellamy, contributor, Obvious Magazine https://www.obviousmag.com/the-3-color-rule-in-clothing-how-to-use-color-daily/); 7-8 / 2-3 / 1-2 counting chromatic colour only (『ダテ式おえかき塾』 p.172). They disagree on what is counted.
 8. **Teaching role split** (『デジタルツールで描く! 魅力を引き出す女の子の服の描き方』 p.16): either choose main, sub and accent, three colours in all; or choose by the colour's image, keep one tone, add a near or contrasting accent. It is a fallback for when a drawing does not sit right.
 
 ## 4. Men, women, androgynous
