@@ -102,6 +102,8 @@ SNAPSHOT_FIELDS = (
 )
 # The highest id before each of these word lists was added; ids are given in order.
 LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR, LAST_BEFORE_CLOTHING = "ek-010997", "ek-011187", "ek-014212"
+LAST_BEFORE_MAKEUP = "ek-015171"
+MAKEUP_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-30-expand-makeup-words" / "research"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -117,6 +119,8 @@ NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older w
 HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word outside hair that means something else
     "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
+}
+MAKEUP_NAMES_WITH_TWO_SENSES = {  # main name of a make-up word -> the older word that means something else
 }
 CLOTHING_LISTS = {
     "aat", "fashionpedia", "kfashion-aihub", "styles", "topism", "wikipedia-ja", "wikipedia-ko", "wikipedia-zh", "x-memory",
@@ -789,7 +793,10 @@ def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
     (CLOTHING_RESEARCH, {"9784046063106"}, {
         ("9784046063106", 3, "アメカジ", "ek-009616"), ("9784046063106", 4, "きれいめ", "design:kireime_style"),
     }, CLOTHING_LISTS),
-], ids=["hair", "clothing"])
+    (MAKEUP_RESEARCH, {"9784768313145"}, {
+        ("9784768313145", 36, "たまご型", "faceshape:oval"), ("9784768313145", 18, "涙袋", "ek-004131"),
+    }, {"web"}),
+], ids=["hair", "clothing", "makeup"])
 def test_every_word_of_the_books_and_lists_has_an_outcome(dataset, research, isbns, in_books, list_names):
     books, lists = read_rows(research / "book-review.jsonl"), read_rows(research / "list-review.jsonl")
     reasons = {row["key"]: row["common_because"] for row in read_rows(research / "word-list.jsonl") if "key" in row}
@@ -804,13 +811,16 @@ def test_every_word_of_the_books_and_lists_has_an_outcome(dataset, research, isb
     assert {key: reasons[key] for key in reasons.keys() - named if reasons[key] != "web"} == {}
 
 
-def test_added_word_that_the_dataset_lacks_is_named(dataset):
-    rows = [row for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["row"] == "きれいめ"]
-    word = selected_ids().get("design:kireime_style")
-    without = replace(dataset, entries={key: entry for key, entry in dataset.entries.items() if key != word})
+@pytest.mark.parametrize(("research", "term", "key"), [
+    (CLOTHING_RESEARCH, "きれいめ", "design:kireime_style"), (MAKEUP_RESEARCH, "オフィスメイク", "makeup:office"),
+], ids=["clothing", "makeup"])
+def test_added_word_that_the_dataset_lacks_is_named(dataset, research, term, key):
+    rows = [row for row in read_rows(research / "book-review.jsonl") if row["row"] == term]
+    word = selected_ids().get(key)
+    without = replace(dataset, entries={entry_id: entry for entry_id, entry in dataset.entries.items() if entry_id != word})
 
     assert unsettled(rows, dataset) == []
-    assert set(unsettled(rows, without)) == {"きれいめ"}
+    assert set(unsettled(rows, without)) == {term}
 
 
 def test_every_style_of_the_book_has_an_entry(dataset):
@@ -857,7 +867,10 @@ def test_no_outcome_contradicts_a_name_or_another_list(dataset):
     assert contradicting([*rows, {**rows[0], "row": "telephoto lens"}]) == {"color print film", "telephoto lens"}
 
 
-@pytest.mark.parametrize("research", [CAMERA_RESEARCH, HAIR_RESEARCH, CLOTHING_RESEARCH], ids=["camera", "hair", "clothing"])
+@pytest.mark.parametrize(
+    "research", [CAMERA_RESEARCH, HAIR_RESEARCH, CLOTHING_RESEARCH, MAKEUP_RESEARCH],
+    ids=["camera", "hair", "clothing", "makeup"],
+)
 def test_every_name_of_the_word_list_is_held(dataset, research):
     missing = {}
     for row, entry in camera_words(dataset, research):
@@ -879,6 +892,15 @@ def test_name_that_a_page_uses_is_the_main_name_of_a_new_word(dataset, research)
                 listed[row["key"], language] = shown and shown["value"]
 
     assert listed == {}
+
+
+def test_word_without_a_language_is_found_by_another(dataset, lookup):
+    row, entry = next((row, entry) for row, entry in camera_words(dataset, MAKEUP_RESEARCH) if "zh" not in row["names"])
+
+    found = lookup("search", row["names"]["ja"]["value"], "--all")[1]["results"]
+
+    assert entry["names"]["zh"] is None
+    assert entry["id"] in [result["id"] for result in found]
 
 
 # Stays: the snapshot fails too when a word changes its place, but it does not say which place is right.
@@ -936,7 +958,8 @@ def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
 @pytest.mark.parametrize(("last_before", "research", "two_senses"), [
     (LAST_BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
     (LAST_BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
-], ids=["camera", "hair"])
+    (LAST_BEFORE_MAKEUP, MAKEUP_RESEARCH, MAKEUP_NAMES_WITH_TWO_SENSES),
+], ids=["camera", "hair", "makeup"])
 def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses):
     before = {key for key in dataset.entries if key <= last_before}
     owners = {}
