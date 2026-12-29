@@ -1,6 +1,7 @@
 # Stock characters group — spec
 intent: 2026-12-30-stock-characters-group@785e834
 pre-build-review: required — the dataset format and the lookup command are contracts that the skills and later data rounds build on
+confirmed-behavior: 2026-12-30 @7e175b8
 
 ## Requirements
 REQ-1 — A group of its own
