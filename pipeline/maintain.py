@@ -30,6 +30,12 @@
                Without --apply, only show what would disappear.
                The rows of inputs/records/ stay and the build ignores what rests
                on the source; inputs/stylebook.jsonl goes with its own source.
+    add-words FILE [--no-rebuild]
+               Validate every row of FILE, drop the words the dataset already
+               holds, append the rest to inputs/, and fill a missing name, trait
+               or background language of an entry already held. One bad row
+               refuses the whole FILE. Rebuilds the dataset unless --no-rebuild,
+               then prints how many words were added, filled and skipped.
 
 --by of `correct` says who decided the change. What the AI corrected still needs
 a confirmation. The AI cannot replace or withdraw a correction of the user, nor
@@ -160,7 +166,8 @@ USAGE = f"""\
           [--hash <雜湊> | --value <內容>]
       {COMMAND} confirm --usage-counts --by ai|user [--hash <雜湊>]
       {COMMAND} confirm --file <檔案> --by ai|user
-      {COMMAND} remove-source <來源編號> [--apply]"""
+      {COMMAND} remove-source <來源編號> [--apply]
+      {COMMAND} add-words <檔案> [--no-rebuild]"""
 
 SCHEMA_VERSION = 1
 OWN_SOURCE = "ekotoba"
