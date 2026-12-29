@@ -5,7 +5,7 @@ needs-design: yes — 對話中的大形狀和服裝設計步驟、詳細做法�
 evidence: [docs/loom/2026-12-28-style-and-coordinate-outfits/research/01-outfit-design-process.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/02-starting-points-and-gender.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/03-what-the-books-say.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/04-check-of-the-pasted-report.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/05-steps-of-each-method.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/06-one-line-through-the-character.md, docs/loom/2026-12-28-complete-modern-clothing-words/research/style-notes.jsonl, docs/loom/research/2026-12-27-outfit-and-colour-sources.md]
 status: confirmed 2026-12-29
 publication: automatic — authorized 2026-12-29 by kouko
-intent_confirmed_sha: 5e039977deb8af0a021da6e81ba5740f530b1dec
+intent_confirmed_sha: 22871d10320f19a9c5905987622765636198015d
 
 ## Problem
 現在設計角色時，AI 會從身分選一套基本衣服，再替其中一處加上設計重點。它沒有先決定整套衣服是哪一種穿搭風格，也沒有方法判斷上衣、下身、鞋子、包包和配件放在一起是否協調。kouko 只能自己指定風格，或看到結果後再指出哪幾件不搭。詞彙庫剛補齊現代穿搭風格和單品，但設計角色時還不會用風格來決定整套衣服。
@@ -71,7 +71,7 @@ flowchart TD
 | 和其他角色對比 | 列出其他人的穿著 → 找還沒人用的方向 → 決定相同處和不同處 → 放在一起比較 | 可以抽選；有其他角色可以比較 |
 | 分部位組合 | 決定形象、外形和統一的元素 → 各大部位想幾個選擇 → 選出最顯眼的部位 → 刪減 | 可以抽選；裝飾多或要高辨識度的服裝 |
 | 指定顏色 | 確認顏色 → 決定它的作用 → 決定由哪件承擔 → 去掉顏色後確認單品仍合適 → 配其他顏色；若只當小面積點綴，整套底子改用另一種方法 | 只有使用者已指定顏色 |
-| 參考穿搭 | 描述看到的內容 → 找出造成效果的地方 → 決定保留、改變或去掉什麼 → 確認像這個角色 | 只有使用者提供參考；不照抄現有角色或有獨特設計的作品 |
+| 參考穿搭 | 描述看到的內容 → 找出造成效果的地方 → 決定保留、改變或去掉什麼 → 確認像這個角色 | 只有使用者提供參考 |
 | 招牌武器或道具 | 先決定物品 → 使用時需要什麼 → 不用時放在哪裡、怎麼固定 → 衣服配合或刻意相反 | 只有物品由使用者指定，或角色因它而被認得 |
 
 - 不適合的方法不抽：沒有其他角色就不抽「對比」，沒有明確限制就不抽「活動和場合」，普通日常服裝不抽「輪廓」和「分部位組合」。
@@ -126,7 +126,7 @@ flowchart TD
 11. 有武器或道具時，設定寫得出怎麼拿和放在哪裡，衣服不會妨礙使用。
 12. 整套服裝符合已經決定的大形狀。
 13. 完成時會用一行說明整套為什麼協調；故意不協調時，會說明角色上的理由。
-14. 使用者已決定的內容不會因線條、風格或搭配檢查而改變；有問題時，會說明並提出建議。
+14. 使用者決定的內容，只有使用者能改；AI 有意見時會說明並提出建議，不會自己改。
 15. 男性、女性和中性角色都能用同一套流程完成，不會只因性別就限定線條、風格、輪廓或顏色。
 16. 新增另一套服裝或重新設計整套時，會使用同樣的做法並保留認得出角色的特徵；沒有要求時，以前存好的檔案不變。
 17. 主要線條和每項搭配方法都附有書名和頁碼或網址，並標明是研究、專業人士的做法或慣例；沒有來源的標明是自訂的建議。
