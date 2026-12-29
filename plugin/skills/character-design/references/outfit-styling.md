@@ -35,7 +35,7 @@ All of this section is `[own suggestion]`.
 | Reference outfit | The user gave an outfit to refer to | No |
 | Carried object | The user fixed a weapon, tool or other object, or the character is known by it | No |
 
-**Something is fixed**, by the user or as a signature of the character: keep it and start from it.
+**Something is fixed** only if the user or an existing work settled it, also in a saved file, or if an earlier step made it the thing that the character is known by: keep it and start from it. What you choose yourself for this outfit, or what merely follows from the role, such as a student's uniform, is not fixed: go on with "Nothing is fixed", and it is a limit or the base within the method.
 
 - One garment or accessory: Lead item. A whole set, such as a uniform: Ready outfit. A colour, a reference or a carried object: the method of that name.
 - Several of these: start from the one that affects the most garments. The others are conditions that the outfit must also meet.
@@ -51,7 +51,7 @@ All of this section is `[own suggestion]`.
   Use the result. Never draw again because it is unwelcome, and never "draw" in your head. If no command can run, choose one yourself and say so.
 - **The detailed way**: offer two or three outfit directions, numbered, each by a different method that fits. Say for each, in a few sentences: the method, the style if there is one, how simple or ornate it is, the most visible item, and what the outfit says of the person. Ask the user to choose, mix them or say 「你決定」; then draw one of those shown.
 
-**Three candidates.** Where the method leaves the most visible item open, name three candidates for it in your notes. They differ in kind: not three versions of one garment, not all on the same part of the body, and no small accessory. Each has its own reason in this person's life. Draw one with the command above, once; in the detailed way give each direction a different one instead. Draw nothing where the item is already settled: something fixed, a carried object that leads, a set that is kept as it is, or the fuller half in Silhouette.
+**Three candidates.** Where the method leaves the most visible item open, name three candidates for it in your notes. They differ in kind: not three versions of one garment, not all on the same part of the body, and no small accessory. Each has its own reason in this person's life. Draw one with the command above, once; in the detailed way give each direction a different one instead. Draw no item where it is already settled: by something fixed in the sense above, by a carried object that leads, by a method that keeps a whole set as it is, or by the fuller half in Silhouette.
 
 If the user switches to another large shape, keep the method and the item unless they no longer fit.
 
