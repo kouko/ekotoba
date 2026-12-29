@@ -1,6 +1,6 @@
 # Expand makeup, eyebrow, eye and face-shape vocabulary — plan
-intent: 2026-12-30-expand-makeup-words@7e859fb
-spec: docs/loom/2026-12-30-expand-makeup-words/spec.md@54d673e
+intent: 2026-12-30-expand-makeup-words@26db468
+spec: docs/loom/2026-12-30-expand-makeup-words/spec.md@9fd2e41
 charter: 1.1
 
 ## Task DAG

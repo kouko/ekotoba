@@ -1,5 +1,5 @@
 # Expand makeup, eyebrow, eye and face-shape vocabulary from a makeup drawing book and the web — spec
-intent: 2026-12-30-expand-makeup-words@7e859fb
+intent: 2026-12-30-expand-makeup-words@26db468
 confirmed-behavior: 2026-12-30 @47833c3
 pre-build-review: not-required — words and texts are added with the existing record shapes and commands; two subcategories are added; no format, contract or existing user data changes
 
