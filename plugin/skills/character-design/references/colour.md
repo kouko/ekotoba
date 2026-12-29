@@ -58,13 +58,13 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 
 ## Place of the colours
 
-Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. `[own suggestion]` The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
+Decide this for each outfit, once its garments and the carried objects are settled. A place that "Fixed colour" in `outfit-styling.md` decided stays. `[own suggestion]` The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
 
 | The character | Place | Role in this outfit |
 |---|---|---|
 | Wants the special colour to be seen | A conspicuous part | 重點色, so choose a pattern that has this role; also if the user gave the colour a large area |
 | Hides the special colour | An inconspicuous part: inside or under something, or small and turned away | None, and no share. It stands only in the row of its garment or accessory; 重點色 is another colour, away from the hiding place, or absent |
-| Does not care, or has no special colour | First decide what should be noticed, usually the standout part of the outfit. Put an accent there only if it needs one | 重點色 if there is an accent |
+| Does not care, or has no special colour | First decide what should be noticed, usually the most visible item of the outfit. Put an accent there only if it needs one | 重點色 if there is an accent |
 
 Write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
 

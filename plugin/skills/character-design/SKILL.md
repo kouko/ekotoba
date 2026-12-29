@@ -58,15 +58,16 @@ When every part has been covered, finish with "Make the settings" from step 8.
 
 Do steps 1 to 7 in your own words, from the user's idea and the methods. Their order is a default
 `[own suggestion]`: a part that is already decided stays, whatever its step. Do not open the word
-dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea.
+dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea. The only
+exceptions are the fashion style and what `motif-expansion` looks up for its proposals.
 
-If the user starts from the look, keep it and derive the core and the 背景 from it. If they want no
+If the user starts from the look, derive the core and the 背景 from it. If they want no
 background, leave that section out, but not the core, and put no past event or life story in
 another section; features may still come from work and daily life.
 
 A **plain character** is someone in the background of a picture, 「畫面裡的路人」, or one whom the user
 wants plain, 「要很普通」. It has no core and simple clothes without 設計重點: skip steps 1 and 2
-and all five checks of step 10, and add no feature for the sake of recognition. If the user asks
+and all six checks of step 10, and add no feature for the sake of recognition. If the user asks
 for richer clothes, design and check that outfit like any other. If 「普通」 describes the
 person's life, role or clothes, or it is unclear what it describes, the character is not plain, unless already
 settled as plain.
@@ -80,12 +81,16 @@ settled as plain.
    - The detailed way: tell all three in words, numbered, and ask the user to choose, mix them or say
      「你決定」.
 
+   Settle the **leading line** with the shape, as in "Shape language" in `references/body.md`. Ask no
+   separate question about it: each direction names its line, and without directions you decide it.
+
    From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
 3. **背景, if wanted, and the impressions; then a special colour**, as in "A special colour": only with a concrete reason in
    this person; for a plain character, only if the user gave colour and reason.
 4. **Body, face and hair.**
-5. **Clothes**, as in "From base garment to design".
-6. **Carried objects, then the place of the colours**, as in "Place of the colours".
+5. **Clothes.** Settle first what the character carries. Then follow `references/outfit-styling.md`, which
+   sends you on to `references/costume.md`; for a plain character only "Start from identity" in the latter.
+6. **The rows of the carried objects, then the place of the colours**, as in "Place of the colours".
 7. **Stance and habits**, last, so that they fit the clothes and objects.
 8. **Look up each detail** as in "Look words up", and say so briefly.
 9. **Fill in** a copy of `templates/character-file.md`, following the notes in it. Never edit
@@ -99,14 +104,15 @@ settled as plain.
       outfit with what is carried. Each hand does one thing at a time, or the row says when. No
       garment hides what must be seen, such as an identifying colour, or its row says which is on
       top, or the outfit says why it is hidden.
-    - The five checks are met: the three **recognition checks** of "Is the character recognised?",
-      small, same white shirt and face alone; and for each outfit made or redesigned now
+    - The six checks are met: the three **recognition checks** of "Is the character recognised?",
+      small, same white shirt and face alone; if there is a leading line, **the line check** in
+      `references/body.md`; and for each outfit made or redesigned now
       **the outfit check** in `references/costume.md` and, if it has 重點色, **the accent check** in `references/colour.md`.
       If one is not, revise only what you added, look up what changed, and check
       all of step 10 again, at most two rounds. If it still fails, or only a change to something the
       user decided could meet it, change nothing more; "Show and save" says what to tell. If you change
       the large shape, the other directions must still differ from it. Leave out a check while the
-      rows that would carry it are 還沒決定, and all five after 「先這樣」.
+      rows that would carry it are 還沒決定, and all six after 「先這樣」.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
@@ -114,9 +120,11 @@ Anywhere else, write a *pointer*: a short name that is clear by itself and where
 section, write 見「平常的習慣」的「表情」.
 
 **Who decided.** What the user said, or agreed to when asked about that very point, is 你決定的 and keeps
-its meaning. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
+its meaning. Only the user changes it: if you see a reason to, say so and suggest a change, but do not
+make it yourself. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
 A yes to a whole character or outfit changes no mark. In a direction that the user chose or mixed, the
-shape as you stated it to them is 你決定的; how you join a mix, and all else you add to it, is AI 補的.
+shape and line as you stated them are 你決定的, and in an outfit direction the style, density and most visible
+item; how you join a mix, and all else you add to it, is AI 補的.
 
 - A feature or garment keeps one row, also for details that its definition does not name. The mark
   is that of the thing itself, and a note marks each point that the other side decided:
@@ -149,7 +157,8 @@ Read each at its part; in the quick way, only if you decide that part yourself.
 | Build, proportions, outline | `references/body.md` |
 | Face, eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
 | Hair, eye and skin colour | `references/colour.md` |
-| Clothes, density first; carried objects; another outfit | `references/costume.md` |
+| Unless plain: life and occasion, carried objects, style and outfit method | `references/outfit-styling.md` |
+| Clothes: density, cut, details and wear; another outfit | `references/costume.md` |
 | 常用色, the colours of each outfit and their places | `references/colour.md` |
 | Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
 | The recognition checks, in step 10 and not as a question | `references/concept.md` |
@@ -167,7 +176,8 @@ principles, habits)—delegate to the **`motif-expansion`** skill by name using 
 (character/performance-first)**; do not cross-read its internal files. For large character
 builds (3+ categories), dispatch parallel `motif-expansion` lookups with a compact context
 brief so raw lookup output stays out of the main conversation. After assembling selections,
-apply **subtraction**（引き算）to keep the silhouette and 3-colour balance clean.
+apply **subtraction**（引き算）to keep the silhouette and the colours clear.
+If `motif-expansion` cannot be used, propose the options yourself and say so in the reply.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
   English. Split a look into single details first, such as one hair length.
@@ -176,8 +186,8 @@ apply **subtraction**（引き算）to keep the silhouette and 3-colour balance 
   when unsure what a word means.
 - `check` tells whether tags are in the dataset. Run it once on all tags before you use them.
 
-Make your text more specific with the more exact word and its description. A word is a proposal:
-it never replaces what the user decided. Many entries hold only names and a tag; then add the
+Make your text more specific with the more exact word and its description. A word is a proposal.
+Many entries hold only names and a tag; then add the
 detail yourself. An entry for a drawing style, such as `1920s_(style)`, does not confirm an era.
 For a minor use only entries without a sexual meaning, such as `child`.
 
@@ -193,7 +203,7 @@ tag as `\|`, and tell the user that the stored tag has no backslash.
 | 未確認 | It could not be looked up, or the user stopped or saved before it was |
 
 Look up every decided row, age, gender, 剪影 and 整套輪廓 included, except 名字, 個性, 顏色的由來,
-角色標示色, 設計重點, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
+角色標示色, 主要線條, 設計重點 without a fashion style, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
 可以改和不能改的; these, and a row that is 還沒決定, have —. Do not copy the dataset's own marks 已確認 and 未確認 on an entry: they are
 about its sources, not the word's fit.
 
@@ -204,14 +214,21 @@ lookup 未確認, give no tags, and say why.
 
 1. Show the complete settings of a new character in the conversation first. Below them, in this order:
    - For a plain character, one short line that says you kept it plain and added nothing for recognition.
-   - One short line for each check that was made. A recognition check: the feature that carries it and
-     how it differs from others of the same kind. The outfit check: the standout part and what in the
-     character it comes from. The accent check: where the accent is seen and why the face still leads.
+   - Unless the character is plain, one short line for the leading line: which, why and in which parts,
+     or why there is none. It is also the line of the line check.
+   - For each outfit made or redesigned now, except the simple clothes of a plain character, one short line
+     for the outfit method: which, and whether it was drawn, with the methods in the draw, given by what
+     the outfit starts from, or chosen because no draw could run; also whether the most visible item was
+     drawn. If only the style was fixed, say that too. In the detailed way: the direction that was chosen.
+   - One short line for each other check that was made. A recognition check: the feature that carries it and
+     how it differs from others of the same kind. The outfit check: why the outfit works together, from its
+     most visible item and what in the character that comes from; or the deliberate mismatch and its
+     reason; and, if an outfit of a modern character has no fashion style, why, such as a uniform. The accent check: where the accent is seen and why the face still leads.
      If one is not met: say so, why, and a change you suggest. Say once that you judged
      this from the text, so it does not promise that a picture will show it.
    - Where a hidden special colour is, in one line.
    - If you picked the direction in the quick way, the two others in one sentence each: the large
-     shape and how it feels. Number them 2 and 3; the shown one is 1. A switch
+     shape, its line and how it feels. Number them 2 and 3; the shown one is 1. A switch
      changes no number.
    - What was left out and why.
    - An invitation to change it and the question 「要存成檔案嗎？」, or 「要改選、修改，還是存成檔案？」 if
@@ -223,8 +240,8 @@ lookup 未確認, give no tags, and say why.
    and write each later answer at once, as in "Change a saved character"; once every part is
    covered, look up what is still 未確認, do step 10 of "Make the settings", and show the lines of
    the checks.
-3. The file holds only the chosen direction. The other directions and the lines of the checks stay in
-   the conversation.
+3. The file holds only the chosen direction. The other directions, the outfit method and the lines of the checks
+   stay in the conversation.
 
 - Never overwrite a file that is not this character's own, whatever it holds: say that the name
   is taken and ask for another. This holds for sheets and pictures too.
@@ -235,8 +252,8 @@ lookup 未確認, give no tags, and say why.
   that they decided except a direction they now give up, the special colour with its reason, and what
   you added that the new shape does not contradict, such as name, 背景 and face. If it is unclear
   whether a decided shape came from that direction, as in a saved file, keep it or ask; never drop it
-  silently. Do "Make the settings" again from step 4, decide the colour places anew, except
-  those that the user decided, and show the character as in 1, with the directions not used now. If
+  silently. Do "Make the settings" again from step 4, decide the colour places anew,
+  and show the character as in 1, with the directions not used now. If
   the others are no longer in the conversation, offer new ones as in step 2 of "Make the settings", which
   differ from the present shape too, and let the user choose.
 - While the character is not saved, make changes in the conversation, by the rules below, and
@@ -259,7 +276,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   the 背景, the look stays.
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
-- A file may have no 人物核心, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
+- A file may have no 人物核心, 主要線條, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
   unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. If there is
   no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
   辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
@@ -267,25 +284,28 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   An earlier row 想要的東西或缺點 stays under 背景; if the user changes what the character wants, change
   that row.
 - If the change makes something else impossible, such as short hair and the ribbon of a
-  ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定, and
-  ask about it in the same reply.
+  ponytail, do not invent a replacement. Keep what is still true of it with its mark, note only the
+  open point as 還沒決定, and ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay. The outfit and accent checks may revise an
-  outfit made or redesigned now; otherwise the five checks change nothing here unless the user asks; if the change itself breaks one, say so.
+  outfit made or redesigned now; otherwise the six checks change nothing here unless the user asks; if the change itself breaks one, say so.
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
-  of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
-  Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
+  of one garment or one colour is not, and uses no outfit method. Do steps 5 and 6 of "Make the settings"
+  again on that outfit.
+  Keep the large shape: 整套輪廓 or, if missing, the outline of the present
   garments. Take a density that the user names: 簡潔, 適中, 繁複 or words such as 「很簡單」. Otherwise go
   one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
-  present one; without 設計重點, judge it from the garments. At the last step it stays: make the standout part clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
-  outfit checks. Update 整套輪廓 and 設計重點 only if they exist; without 設計重點, name density and standout
-  part in the reply. For a plain character follow "Start from identity" in `references/costume.md`
+  present one; without 設計重點, judge it from the garments. At the last step it stays: make the
+  most visible item clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
+  outfit checks. If 主要線條 points to a garment that is replaced, update that place or take it out. Update
+  整套輪廓 and 設計重點 only if they exist; without 設計重點, name style, density and
+  most visible item in the reply. For a plain character follow "Start from identity" in `references/costume.md`
   instead. Show and write a redesign like another outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
   整套輪廓 and 版型.
-- Another outfit is shown first, whole, with its name, both tables and the lines of its checks.
+- Another outfit is shown first, whole, with its name, both tables and the lines for its method and checks.
   Invite changes and ask whether to write it to the file, or to save the whole character if it has none.
   Write only after the user agrees, or at once if they said to skip the look, as in 「直接加進檔案」.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
@@ -320,7 +340,7 @@ your current tools for one that makes images.
    what build, hair and garments give if a row is missing; only the view, such as front and full
    body, may stand before it. Then the details. Name each garment
    with its colour, without percentages.
-   Describe only what can be seen, never 角色標示色, 顏色的由來, 設計重點, 人物核心 or
+   Describe only what can be seen, never 角色標示色, 顏色的由來, 主要線條, 設計重點, 人物核心 or
    the story under 背景. Leave out what is
    還沒決定, and say so.
    A style that the user names is for this picture only.
@@ -354,4 +374,15 @@ The method files give each method's page or URL and mark the plugin's own advice
 | めめんち | めめんち『考えて上手くなる キャラクターの作り方と描き方』, 秀和システム, 2025, ISBN 978-4-7980-7140-4 |
 | 松岡 | 松岡伸治『イラスト、漫画のための配色教室』, エムディエヌコーポレーション, 2018, ISBN 978-4-8443-6826-7 |
 | 配色アイデア帳 | 都外川八恵 監修『マンガキャラ＆世界観が引き立つ！配色アイデア帳』, 西東社, 2020, ISBN 978-4-7916-2851-3 |
+| いずっち | いずっち『ストーリーを伝えるためのキャラクターデザイン』, ホビージャパン, 2023, ISBN 978-4-7986-3084-7 |
+| 香川・馬越 | 香川久・馬越嘉彦『香川久×馬越嘉彦 バトルヒロイン作画＆デザインテクニック』, 玄光社, 2017, ISBN 978-4-7683-0856-1 |
 | 鷹氏シミ | 鷹氏シミ『［イラストレーションの授業］強いキャラクターデザイン』, ビー・エヌ・エヌ, 2024, ISBN 978-4-8025-1273-2 |
+| くるみつ | くるみつ『「キャラクター」のデザイン＆描き方 カラフルポップで魅せるイラスト技巧』, ホビージャパン, 2021, ISBN 978-4-7986-2594-2 |
+| もくり | もくり『ファンタジー衣装の描き方』, 玄光社, 2017 |
+| 佐倉おりこ | 佐倉おりこ『メルヘンでかわいい女の子の衣装デザインカタログ』, 玄光社, 2019 |
+| 紅木春 | 紅木春『アジアンファンタジーな女の子のキャラクターデザインブック』, 玄光社, 2019, ISBN 978-4-7683-1178-3 |
+| えびも | えびも『愛され男子の描き方』, エムディエヌコーポレーション, 2019, ISBN 978-4-8443-6841-0 |
+| tia | tia『好き！を着こなすファッションイラストブック』, ボーンデジタル, 2025, ISBN 978-4-86246-632-7 |
+| miya | miya『FASHION GIRLS miya ファッションイラストブック』, 2016 |
+| 現代ファッション | ともわか 絵, よしかわかなめ 監修『イラストレーターのための現代ファッション大図鑑』, KADOKAWA, 2023 |
+| メンズ萌え | カネダ工房・角丸つぶら『メンズ萌えキャラクターの描き方 顔・からだ編』, ホビージャパン, 2012, ISBN 978-4-7986-0375-9 |
