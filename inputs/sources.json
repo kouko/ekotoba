@@ -159,6 +159,14 @@
       "retrieved": "2026-12-27",
       "derived_from": []
     },
+    "book-onnanoko-no-make": {
+      "name": "メイクで女の子キャラを描き分けるテクニック",
+      "url": "urn:isbn:9784768313145",
+      "licence": "no reuse licence; all rights reserved; only names, facts and page numbers used",
+      "version": "玄光社, 2020",
+      "retrieved": "2026-12-30",
+      "derived_from": []
+    },
     "web-page": {
       "name": "網頁",
       "url": null,
@@ -195,12 +203,13 @@
     "9784839959654": "ja",
     "9784798637921": "ja",
     "9784837309093": "ja",
-    "9784046063106": "ja"
+    "9784046063106": "ja",
+    "9784768313145": "ja"
   },
   "priority": {
     "names.zh": ["wikidata", "web-page", "wangjue520", "amenorira", "getty-aat", "naer-terms", "jta-glossary"],
     "names.ja": [
-      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "book-seifuku-kouryaku", "book-gendai-fashion", "web-page",
+      "wikidata", "book-onnanoko-no-kamigata", "book-mangachara-no-kamigata", "book-paryi-kami", "book-digital-kami", "book-seiyou-fashion-nenpyo", "book-uruwashi-no-dress-zukan", "book-seifuku-kouryaku", "book-gendai-fashion", "book-onnanoko-no-make", "web-page",
       "boorutan", "tagdb-updater", "getty-aat", "jta-glossary"
     ],
     "names.en": [

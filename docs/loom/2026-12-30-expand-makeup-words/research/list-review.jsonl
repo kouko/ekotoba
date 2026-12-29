@@ -1,0 +1,384 @@
+{"list": "web", "row": "白湯メイク", "outcome": "added", "key_or_id": "makeup:baikaishui", "reason": "zh-TW x2 + ja x2"}
+{"list": "web", "row": "純欲メイク", "outcome": "added", "key_or_id": "makeup:chunyu", "reason": "zh-TW + ja"}
+{"list": "web", "row": "清冷系", "outcome": "added", "key_or_id": "makeup:qingleng", "reason": "only one source"}
+{"list": "web", "row": "厭世妝", "outcome": "added", "key_or_id": "makeup:yanshi", "reason": "only one source; other searches gave no description"}
+{"list": "web", "row": "清楚系メイク", "outcome": "added", "key_or_id": "makeup:seiso", "reason": "only Japanese; no second-language page"}
+{"list": "web", "row": "地雷系メイク", "outcome": "added", "key_or_id": "makeup:jirai-makeup", "reason": "ja x2 + zh x2; separate word from the outfit style ek-003043"}
+{"list": "web", "row": "量産型メイク", "outcome": "added", "key_or_id": "makeup:ryousangata", "reason": "ja + zh"}
+{"list": "web", "row": "ギャルメイク", "outcome": "added", "key_or_id": "makeup:gyaru-makeup", "reason": "ja + en"}
+{"list": "web", "row": "ヤマンバ", "outcome": "added", "key_or_id": "makeup:yamanba", "reason": "ja x2 + en"}
+{"list": "web", "row": "マンバ", "outcome": "added", "key_or_id": "makeup:manba", "reason": "ja x2 + en"}
+{"list": "web", "row": "黒ギャル", "outcome": "added", "key_or_id": "makeup:kurogyaru", "reason": "only Japanese"}
+{"list": "web", "row": "白ギャル", "outcome": "added", "key_or_id": "makeup:shirogyaru", "reason": "ja + en"}
+{"list": "web", "row": "姫ギャル", "outcome": "added", "key_or_id": "makeup:himegyaru", "reason": "ja + en; eye detail rests on ja Wikipedia alone"}
+{"list": "web", "row": "age嬢", "outcome": "added", "key_or_id": "makeup:agejo", "reason": "ja + en; detail split between pages"}
+{"list": "web", "row": "イガリメイク", "outcome": "added", "key_or_id": "makeup:igari", "reason": "ja + ko (no en name: no usable English page opened)"}
+{"list": "web", "row": "昭和アイドルメイク", "outcome": "added", "key_or_id": "makeup:showa-idol", "reason": "only one source"}
+{"list": "web", "row": "バブルメイク", "outcome": "added", "key_or_id": "makeup:bubble", "reason": "ja + en; en page calls it bubble-era makeup"}
+{"list": "web", "row": "ゆるふわメイク", "outcome": "added", "key_or_id": "makeup:yurufuwa", "reason": "only one source"}
+{"list": "web", "row": "Y2Kメイク", "outcome": "added", "key_or_id": "makeup:y2k", "reason": "only one source"}
+{"list": "web", "row": "多幸感メイク", "outcome": "added", "key_or_id": "makeup:takoukan", "reason": "only one source"}
+{"list": "web", "row": "チャイボーグメイク", "outcome": "added", "key_or_id": "makeup:chiborg", "reason": "only Japanese; origin is a Chinese-style look"}
+{"list": "web", "row": "中国メイク", "outcome": "added", "key_or_id": "makeup:chuugoku", "reason": "only Japanese; kept apart from チャイボーグメイク (different word)"}
+{"list": "web", "row": "Douyin makeup", "outcome": "added", "key_or_id": "makeup:douyin", "reason": "two English sources only; no usable Chinese page"}
+{"list": "web", "row": "韓系妝容", "outcome": "added", "key_or_id": "makeup:hanxi", "reason": "only one source"}
+{"list": "web", "row": "日系妝容", "outcome": "added", "key_or_id": "makeup:rixi", "reason": "only one source"}
+{"list": "web", "row": "中式妝容", "outcome": "added", "key_or_id": "makeup:zhongshi", "reason": "only one source"}
+{"list": "web", "row": "庫洛米妝", "outcome": "added", "key_or_id": "makeup:kuromi", "reason": "only one source"}
+{"list": "web", "row": "鈍感妝", "outcome": "added", "key_or_id": "makeup:dungan", "reason": "only one source"}
+{"list": "web", "row": "輕泰妝", "outcome": "added", "key_or_id": "makeup:light-thai", "reason": "Same word as 輕泰妝 of makeup:light-thai, from the same page."}
+{"list": "web", "row": "復古玫瑰妝", "outcome": "added", "key_or_id": "makeup:fugu-meigui", "reason": "only one source"}
+{"list": "web", "row": "復古女伶妝", "outcome": "added", "key_or_id": "makeup:fugu-nvling", "reason": "only one source"}
+{"list": "web", "row": "ガングロ", "outcome": "held", "key_or_id": "ek-010009", "reason": "held; already has names and description"}
+{"list": "web", "row": "お姉ギャル", "outcome": "held", "key_or_id": "ek-013932", "reason": "held (persona tag); make-up detail not added"}
+{"list": "web", "row": "숙취 메이크업", "outcome": "left-out", "key_or_id": null, "reason": "Korean alias treated as the same look as イガリメイク (lady.khan.co.kr)"}
+{"list": "web", "row": "令和ギャル", "outcome": "left-out", "key_or_id": null, "reason": "page gives only survey impressions of a gyaru type, no make-up description or look name"}
+{"list": "web", "row": "데일리 갸루 메이크업", "outcome": "left-out", "key_or_id": null, "reason": "everyday-modifier variant of gyaru make-up, no zh/ja/en name"}
+{"list": "web", "row": "과즙상 메이크업", "outcome": "left-out", "key_or_id": null, "reason": "Korean sources only and no page-used zh/ja/en name (rows cannot carry ko)"}
+{"list": "web", "row": "뮤트 메이크업", "outcome": "left-out", "key_or_id": null, "reason": "no page-used zh/ja/en name verified for this look (English page refused with 403)"}
+{"list": "web", "row": "코 끝 블러셔", "outcome": "left-out", "key_or_id": null, "reason": "blush placement technique, not a look"}
+{"list": "web", "row": "舞妓の化粧", "outcome": "left-out", "key_or_id": null, "reason": "traditional, outside modern looks"}
+{"list": "web", "row": "白妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "紅妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "血暈妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "淚妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "三白妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "珍珠妝", "outcome": "left-out", "key_or_id": null, "reason": "ancient Chinese, outside modern looks"}
+{"list": "web", "row": "goth makeup", "outcome": "added", "key_or_id": "makeup:goth", "reason": "verified: two independent pages, two hosts, two languages incl. origin"}
+{"list": "web", "row": "soft goth makeup", "outcome": "added", "key_or_id": "makeup:soft-goth", "reason": "verified: two independent pages, two hosts, two languages incl. origin; new lead found while checking goth"}
+{"list": "web", "row": "romantic goth makeup", "outcome": "added", "key_or_id": "makeup:romantic-goth", "reason": "single source page"}
+{"list": "web", "row": "pastel goth makeup", "outcome": "added", "key_or_id": "makeup:pastel-goth", "reason": "single source page"}
+{"list": "web", "row": "trad goth makeup", "outcome": "added", "key_or_id": "makeup:trad-goth", "reason": "single source page"}
+{"list": "web", "row": "pink goth makeup", "outcome": "added", "key_or_id": "makeup:pink-goth", "reason": "single source page; new lead on the same page"}
+{"list": "web", "row": "cyber goth makeup", "outcome": "added", "key_or_id": "makeup:cyber-goth", "reason": "single source page"}
+{"list": "web", "row": "vampire goth makeup", "outcome": "added", "key_or_id": "makeup:vampire-goth", "reason": "single source page"}
+{"list": "web", "row": "Victorian goth makeup", "outcome": "added", "key_or_id": "makeup:victorian-goth", "reason": "single source page"}
+{"list": "web", "row": "corporate goth makeup", "outcome": "added", "key_or_id": "makeup:corporate-goth", "reason": "single source page"}
+{"list": "web", "row": "mall goth makeup", "outcome": "added", "key_or_id": "makeup:mall-goth", "reason": "single source page"}
+{"list": "web", "row": "e-girl makeup", "outcome": "added", "key_or_id": "makeup:e-girl", "reason": "pages in one language only (en); zh-TW page found by search returned 404; held ek-009916 is the fashion style, a different scope"}
+{"list": "web", "row": "punk makeup", "outcome": "added", "key_or_id": "makeup:punk", "reason": "verified: two independent pages, two hosts, two languages incl. origin"}
+{"list": "web", "row": "grunge makeup", "outcome": "added", "key_or_id": "makeup:grunge", "reason": "verified: two independent pages, two hosts, two languages incl. origin"}
+{"list": "web", "row": "indie sleaze makeup", "outcome": "added", "key_or_id": "makeup:indie-sleaze", "reason": "single source page; held ek-010113 is the fashion style, a different scope"}
+{"list": "web", "row": "latte makeup", "outcome": "added", "key_or_id": "makeup:latte", "reason": "verified: two independent pages, two hosts, two languages incl. origin"}
+{"list": "web", "row": "mocha makeup", "outcome": "added", "key_or_id": "makeup:mocha", "reason": "single source page"}
+{"list": "web", "row": "strawberry girl makeup", "outcome": "added", "key_or_id": "makeup:strawberry-girl", "reason": "verified: two independent pages, two hosts, two languages incl. origin"}
+{"list": "web", "row": "clean girl makeup", "outcome": "added", "key_or_id": "makeup:clean-girl", "reason": "verified: two independent pages, two hosts, two languages incl. origin; held ek-014964 is the fashion style, a different scope"}
+{"list": "web", "row": "soft glam makeup", "outcome": "added", "key_or_id": "makeup:soft-glam", "reason": "verified: two independent pages, two hosts, two languages incl. origin; new lead"}
+{"list": "web", "row": "泰式妝容", "outcome": "added", "key_or_id": "makeup:thai", "reason": "no page in the origin language (Thai) describing this look; thansettakij result is about a differently named trend; zh synonym on page: 泰式妝容"}
+{"list": "web", "row": "輕泰妝", "outcome": "added", "key_or_id": "makeup:light-thai", "reason": "single source page; Taiwanese coinage"}
+{"list": "web", "row": "chola makeup (1960s-1990s)", "outcome": "added", "key_or_id": "makeup:chola", "reason": "pages in one language only (en)"}
+{"list": "web", "row": "Arabic makeup", "outcome": "added", "key_or_id": "makeup:arabic", "reason": "single source page; Arabic pages read are about Gulf makeup, a narrower word"}
+{"list": "web", "row": "مكياج خليجي", "outcome": "added", "key_or_id": "makeup:khaleeji", "reason": "verified: two independent pages, two hosts, two languages incl. origin (Arabic origin pages on one host plus one en page); the en page also describes an understated older form"}
+{"list": "web", "row": "Bengali bridal makeup", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"list": "web", "row": "Maharashtrian bridal makeup", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"list": "web", "row": "Punjabi bridal makeup", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"list": "web", "row": "South Indian bridal makeup", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"list": "web", "row": "pachuca makeup", "outcome": "left-out", "key_or_id": null, "reason": "1940s-50s historical look; belongs to the historical group"}
+{"list": "web", "row": "chola makeup 1960s / 1970s / 1980s-90s", "outcome": "added", "key_or_id": "makeup:chola", "reason": "decade variants of one word; merged into makeup:chola"}
+{"list": "web", "row": "latte makeup (second lead)", "outcome": "added", "key_or_id": "makeup:latte", "reason": "duplicate lead of latte makeup"}
+{"list": "web", "row": "泰式妝容 (beauty321 style test)", "outcome": "added", "key_or_id": "makeup:thai", "reason": "same look as 泰妝"}
+{"list": "web", "row": "單眼皮", "outcome": "added", "key_or_id": "monolid", "reason": ""}
+{"list": "web", "row": "雙眼皮", "outcome": "added", "key_or_id": "double_eyelid", "reason": ""}
+{"list": "web", "row": "內雙", "outcome": "added", "key_or_id": "inner_double_eyelid", "reason": ""}
+{"list": "web", "row": "平行二重", "outcome": "added", "key_or_id": "parallel_double_eyelid", "reason": "只有日文來源"}
+{"list": "web", "row": "末広二重", "outcome": "added", "key_or_id": "tapered_double_eyelid", "reason": "只有日文來源"}
+{"list": "web", "row": "杏眼", "outcome": "added", "key_or_id": "almond_eyes", "reason": ""}
+{"list": "web", "row": "瑞鳳眼", "outcome": "added", "key_or_id": "ruifeng_eyes", "reason": "只有一個中文來源（beauty321 為同文轉載）"}
+{"list": "web", "row": "桃花眼", "outcome": "added", "key_or_id": "peach_blossom_eyes", "reason": "只有一個中文來源"}
+{"list": "web", "row": "柳葉眼", "outcome": "added", "key_or_id": "willow_leaf_eyes", "reason": "只有一個中文來源"}
+{"list": "web", "row": "彎月眼", "outcome": "added", "key_or_id": "crescent_smiling_eyes", "reason": "只有一個中文來源"}
+{"list": "web", "row": "眯縫眼", "outcome": "added", "key_or_id": "narrow_small_eyes", "reason": "只有一個中文來源"}
+{"list": "web", "row": "round eyes", "outcome": "added", "key_or_id": "round_eyes", "reason": ""}
+{"list": "web", "row": "切れ長の目", "outcome": "added", "key_or_id": "kirenaga_eyes", "reason": "只有日文來源"}
+{"list": "web", "row": "糸目", "outcome": "added", "key_or_id": "thread_eyes", "reason": "只有一個來源"}
+{"list": "web", "row": "下三白眼", "outcome": "added", "key_or_id": "lower_sanpaku", "reason": ""}
+{"list": "web", "row": "上三白眼", "outcome": "added", "key_or_id": "upper_sanpaku", "reason": ""}
+{"list": "web", "row": "hooded eyes", "outcome": "added", "key_or_id": "hooded_eyes", "reason": "只有英文來源"}
+{"list": "web", "row": "deep-set eyes", "outcome": "added", "key_or_id": "deep_set_eyes", "reason": ""}
+{"list": "web", "row": "丹鳳眼/鳳眼/上斜眼", "outcome": "held", "key_or_id": "ek-000746", "reason": ""}
+{"list": "web", "row": "下垂眼/狗狗眼", "outcome": "held", "key_or_id": "ek-000814", "reason": ""}
+{"list": "web", "row": "三白眼", "outcome": "held", "key_or_id": "ek-001799", "reason": ""}
+{"list": "web", "row": "臥蠶", "outcome": "held", "key_or_id": "ek-004131", "reason": ""}
+{"list": "web", "row": "眼球凸出", "outcome": "held", "key_or_id": "ek-012761", "reason": "只有一個來源"}
+{"list": "web", "row": "眼線", "outcome": "held", "key_or_id": "ek-001054", "reason": ""}
+{"list": "web", "row": "眼影", "outcome": "held", "key_or_id": "ek-000667", "reason": ""}
+{"list": "web", "row": "睫毛", "outcome": "held", "key_or_id": "ek-000223", "reason": "特徵文僅有日文來源"}
+{"list": "web", "row": "winged eyeliner", "outcome": "added", "key_or_id": "winged_eyeliner", "reason": ""}
+{"list": "web", "row": "puppy eyeliner", "outcome": "added", "key_or_id": "puppy_eyeliner", "reason": ""}
+{"list": "web", "row": "平拉眼線", "outcome": "added", "key_or_id": "straight_extended_eyeliner", "reason": "中文來源只提到名稱，形狀只由日文來源說明"}
+{"list": "web", "row": "目尻止めライン", "outcome": "added", "key_or_id": "outer_stop_eyeliner", "reason": "只有一個來源"}
+{"list": "web", "row": "目尻囲みライン", "outcome": "added", "key_or_id": "outer_kakomi_eyeliner", "reason": "只有一個來源"}
+{"list": "web", "row": "目頭囲みライン", "outcome": "added", "key_or_id": "inner_kakomi_eyeliner", "reason": "只有一個來源"}
+{"list": "web", "row": "囲み目", "outcome": "added", "key_or_id": "kakomi_eye_makeup", "reason": "只有日文來源"}
+{"list": "web", "row": "內眼線", "outcome": "added", "key_or_id": "tightlining", "reason": ""}
+{"list": "web", "row": "貓眼妝", "outcome": "added", "key_or_id": "cat_eye_makeup", "reason": ""}
+{"list": "web", "row": "カラーアイライン", "outcome": "added", "key_or_id": "colored_eyeliner", "reason": ""}
+{"list": "web", "row": "smudged eyeliner", "outcome": "added", "key_or_id": "smudged_eyeliner", "reason": "只有一個來源"}
+{"list": "web", "row": "reverse cat eye", "outcome": "added", "key_or_id": "reverse_cat_eye", "reason": "只有一個來源"}
+{"list": "web", "row": "glitter liner", "outcome": "added", "key_or_id": "glitter_liner", "reason": "只有一個來源"}
+{"list": "web", "row": "煙燻妝", "outcome": "added", "key_or_id": "smoky_eye", "reason": ""}
+{"list": "web", "row": "截斷式眼妝", "outcome": "added", "key_or_id": "cut_crease", "reason": ""}
+{"list": "web", "row": "halo eye", "outcome": "added", "key_or_id": "halo_eye", "reason": "只有英文來源"}
+{"list": "web", "row": "三段式眼妝", "outcome": "added", "key_or_id": "three_section_eyeshadow", "reason": "只有一個來源"}
+{"list": "web", "row": "倒鉤型眼妝", "outcome": "added", "key_or_id": "hook_shaped_eyeshadow", "reason": "只有一個來源"}
+{"list": "web", "row": "doe eyes", "outcome": "added", "key_or_id": "doe_eye_makeup", "reason": "只有英文來源"}
+{"list": "web", "row": "glossy eyes", "outcome": "added", "key_or_id": "glossy_eyes", "reason": "只有一個來源"}
+{"list": "web", "row": "狐系眼妝", "outcome": "added", "key_or_id": "fox_eye_makeup", "reason": ""}
+{"list": "web", "row": "犬系眼妝", "outcome": "added", "key_or_id": "dog_eye_makeup", "reason": "只有一個來源"}
+{"list": "web", "row": "鹿系眼妝", "outcome": "added", "key_or_id": "deer_eye_makeup", "reason": "只有一個來源"}
+{"list": "web", "row": "靈蛇眼妝", "outcome": "added", "key_or_id": "snake_eye_makeup", "reason": "只有一個來源"}
+{"list": "web", "row": "假睫毛", "outcome": "added", "key_or_id": "false_eyelashes", "reason": ""}
+{"list": "web", "row": "ネコ目風まつげ", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: ja name only in the book and en name only on a shop page (Shopee blog, not a source); no name has support"}
+{"list": "web", "row": "doll-eye lashes", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: en name only on a shop page (Shopee blog, not a source); no other page writes a name"}
+{"list": "web", "row": "squirrel-eye lashes", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: rests only on a shop page (Shopee blog, not a source)"}
+{"list": "web", "row": "fox-eye lashes", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: rests only on a shop page (Shopee blog, not a source)"}
+{"list": "web", "row": "ゴージャス", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: ゴージャス is a book category label; the other page uses it only as an adjective, not as a lash name"}
+{"list": "web", "row": "太陽花睫毛", "outcome": "added", "key_or_id": "sunflower_lashes", "reason": "只有一個來源"}
+{"list": "web", "row": "manga-style lashes", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: the name manga-style lashes is not written on the page (it says \"manga-style look\")"}
+{"list": "web", "row": "ジト目", "outcome": "held", "key_or_id": "ek-000852", "reason": "已收錄；本組未取得新來源"}
+{"list": "web", "row": "黑眼圈", "outcome": "held", "key_or_id": "ek-001021", "reason": "已收錄；本組未取得新來源"}
+{"list": "web", "row": "貓眼（豎瞳）", "outcome": "held", "key_or_id": "ek-005774", "reason": "既有詞指豎瞳，與貓眼妝不同"}
+{"list": "web", "row": "黒目がち/杏仁形眼睛", "outcome": "held", "key_or_id": "ek-005797", "reason": "既有詞含同義詞杏仁眼；杏眼另立，需合併者確認"}
+{"list": "web", "row": "睫毛膏", "outcome": "held", "key_or_id": "ek-003119", "reason": "未取得新來源"}
+{"list": "web", "row": "長睫毛/濃密睫毛/僅下睫毛", "outcome": "held", "key_or_id": "ek-002294", "reason": "未補特徵文"}
+{"list": "web", "row": "大眼/小眼", "outcome": "left-out", "key_or_id": null, "reason": "一般形容，非獨立詞"}
+{"list": "web", "row": "floating crease", "outcome": "left-out", "key_or_id": null, "reason": "未讀到描述段落"}
+{"list": "web", "row": "60s mod eyeliner", "outcome": "left-out", "key_or_id": null, "reason": "未讀到描述段落"}
+{"list": "web", "row": "siren eyes", "outcome": "left-out", "key_or_id": null, "reason": "僅作為對照被提及"}
+{"list": "web", "row": "四白眼", "outcome": "held", "key_or_id": "ek-001799", "reason": "為既有詞的同義詞"}
+{"list": "web", "row": "인라인/아웃라인 雙眼皮", "outcome": "left-out", "key_or_id": null, "reason": "僅韓文名稱，無 zh/ja/en 名稱"}
+{"list": "web", "row": "兩段式/前移式/輕歐美眼妝", "outcome": "left-out", "key_or_id": null, "reason": "單一來源的教學分類名"}
+{"list": "web", "row": "一字眉/平行眉", "outcome": "held", "key_or_id": "ek-015064", "reason": "已收平眉"}
+{"list": "web", "row": "彎月眉", "outcome": "held", "key_or_id": "ek-015067", "reason": "已收"}
+{"list": "web", "row": "round/圓弧眉", "outcome": "held", "key_or_id": "ek-015066", "reason": "已收"}
+{"list": "web", "row": "八字眉", "outcome": "added", "key_or_id": "eyebrow:ba_zi_mei", "reason": "只有中文來源"}
+{"list": "web", "row": "困り眉", "outcome": "added", "key_or_id": "eyebrow:komari_mayu", "reason": "只有日文來源"}
+{"list": "web", "row": "落尾眉", "outcome": "added", "key_or_id": "eyebrow:luo_wei_mei", "reason": "只開到一個簡中來源"}
+{"list": "web", "row": "歐美眉", "outcome": "added", "key_or_id": "eyebrow:european", "reason": "同一網站的兩頁"}
+{"list": "web", "row": "歐美挑眉", "outcome": "added", "key_or_id": "eyebrow:european_high", "reason": "只有中文來源"}
+{"list": "web", "row": "標準眉", "outcome": "added", "key_or_id": "eyebrow:standard", "reason": "同一網站的兩頁"}
+{"list": "web", "row": "雲霧眉", "outcome": "added", "key_or_id": "eyebrow:cloud_mist", "reason": "只有中文來源"}
+{"list": "web", "row": "野生眉", "outcome": "added", "key_or_id": "eyebrow:wild", "reason": "只有中文來源"}
+{"list": "web", "row": "高挑眉", "outcome": "added", "key_or_id": "eyebrow:high_raised", "reason": "只有中文來源"}
+{"list": "web", "row": "新月眉", "outcome": "added", "key_or_id": "eyebrow:new_moon", "reason": "只有中文來源"}
+{"list": "web", "row": "山形眉", "outcome": "added", "key_or_id": "eyebrow:yamagata", "reason": "只有日文來源"}
+{"list": "web", "row": "への字眉", "outcome": "added", "key_or_id": "eyebrow:he_no_ji", "reason": "只有日文來源"}
+{"list": "web", "row": "かもめ眉", "outcome": "added", "key_or_id": "eyebrow:kamome", "reason": "只有日文來源；韓文 갈매기형 指另一種形狀敘述，未併"}
+{"list": "web", "row": "ナチュ眉", "outcome": "added", "key_or_id": "eyebrow:nachu", "reason": "只有日文來源"}
+{"list": "web", "row": "細長劍眉", "outcome": "left-out", "key_or_id": null, "reason": "劍眉加寬度與長度的組合詞"}
+{"list": "web", "row": "粗短劍眉", "outcome": "left-out", "key_or_id": null, "reason": "劍眉加寬度與長度的組合詞"}
+{"list": "web", "row": "小歐美眉", "outcome": "left-out", "key_or_id": null, "reason": "只有一頁使用的歐美眉細分"}
+{"list": "web", "row": "細挑眉", "outcome": "left-out", "key_or_id": null, "reason": "寬度加挑眉的組合詞"}
+{"list": "web", "row": "細柳眉", "outcome": "left-out", "key_or_id": null, "reason": "柳葉眉加寬度的組合詞"}
+{"list": "web", "row": "倒八字眉", "outcome": "left-out", "key_or_id": null, "reason": "來源內部描述互相矛盾"}
+{"list": "web", "row": "갈매기형 눈썹", "outcome": "left-out", "key_or_id": null, "reason": "只有韓文名，沒有中日英名稱"}
+{"list": "web", "row": "아래로 뻗은 눈썹", "outcome": "left-out", "key_or_id": null, "reason": "韓文描述語，非固定名稱"}
+{"list": "web", "row": "사선 눈썹 / diagonal", "outcome": "left-out", "key_or_id": null, "reason": "描述語，形狀定義不一致"}
+{"list": "web", "row": "highly arched / full / thin brows (en)", "outcome": "left-out", "key_or_id": null, "reason": "高挑眉、濃眉、細眉的描述語"}
+{"list": "web", "row": "圓臉/丸顔", "outcome": "added", "key_or_id": "faceshape:round", "reason": ""}
+{"list": "web", "row": "心形臉", "outcome": "added", "key_or_id": "faceshape:heart", "reason": ""}
+{"list": "web", "row": "菱形臉", "outcome": "added", "key_or_id": "faceshape:diamond", "reason": ""}
+{"list": "web", "row": "三角形臉", "outcome": "added", "key_or_id": "faceshape:triangle", "reason": ""}
+{"list": "web", "row": "逆三角形", "outcome": "added", "key_or_id": "faceshape:gyaku_sankaku", "reason": ""}
+{"list": "web", "row": "國字臉", "outcome": "added", "key_or_id": "faceshape:kokuji", "reason": "只有中文來源"}
+{"list": "web", "row": "瓜子臉", "outcome": "added", "key_or_id": "faceshape:guazi", "reason": "只有中文來源"}
+{"list": "web", "row": "長方形臉", "outcome": "added", "key_or_id": "faceshape:rectangle", "reason": "只有中文來源"}
+{"list": "web", "row": "瓜実顔", "outcome": "added", "key_or_id": "faceshape:urizane", "reason": "只有日文來源"}
+{"list": "web", "row": "しもぶくれ顔", "outcome": "left-out", "key_or_id": null, "reason": "Removed by the check: 引用頁面只有名稱與「家庭的」，沒有任何頁面描述臉的形狀；補上形狀來源前不收"}
+{"list": "web", "row": "猫顔", "outcome": "added", "key_or_id": "facetype:neko", "reason": "只有日文來源"}
+{"list": "web", "row": "犬顔", "outcome": "added", "key_or_id": "facetype:inu", "reason": "只有日文來源"}
+{"list": "web", "row": "ソース顔", "outcome": "added", "key_or_id": "facetype:sauce", "reason": "只有日文來源"}
+{"list": "web", "row": "しょうゆ顔", "outcome": "added", "key_or_id": "facetype:shoyu", "reason": "只有日文來源"}
+{"list": "web", "row": "塩顔", "outcome": "added", "key_or_id": "facetype:shio", "reason": "只有日文來源"}
+{"list": "web", "row": "高級臉", "outcome": "added", "key_or_id": "facetype:gaoji", "reason": "只有中文來源"}
+{"list": "web", "row": "고양이상", "outcome": "left-out", "key_or_id": null, "reason": "只有韓文名，沒有中日英名稱；不併入猫顔（文化不同）"}
+{"list": "web", "row": "강아지상", "outcome": "left-out", "key_or_id": null, "reason": "只有韓文名，沒有中日英名稱；不併入犬顔（文化不同）"}
+{"list": "web", "row": "厭世臉", "outcome": "left-out", "key_or_id": null, "reason": "唯一的說明頁回應403，只看過搜尋摘要"}
+{"list": "web", "row": "八の字眉（動漫標籤）", "outcome": "held", "key_or_id": "ek-011711", "reason": "已收的表情標籤，與中文八字眉分開"}
+{"list": "web", "row": "曬傷妝腮紅", "outcome": "added", "key_or_id": "makeup:sunburn_blush", "reason": "中英來源一致；起源語言 en。中文兩頁分別稱「曬傷感腮紅」「曬傷妝腮紅」"}
+{"list": "web", "row": "斜めチーク", "outcome": "added", "key_or_id": "makeup:diagonal_blush", "reason": "日中來源一致；起源語言 ja"}
+{"list": "web", "row": "蘋果肌腮紅", "outcome": "added", "key_or_id": "makeup:apple_blush", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "八字腮紅", "outcome": "added", "key_or_id": "makeup:figure_eight_blush", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "こめかみチーク", "outcome": "added", "key_or_id": "makeup:temple_blush", "reason": "只有日文來源，缺第二語言；與書中きつねチーク（只見於書）不併"}
+{"list": "web", "row": "鼻まわりチーク", "outcome": "added", "key_or_id": "makeup:nose_area_blush", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "眉下チーク", "outcome": "added", "key_or_id": "makeup:underbrow_blush", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "ハート形チーク", "outcome": "added", "key_or_id": "makeup:heart_blush", "reason": "只有日文來源，缺第二語言；頁面寫作「ハート形」的腮紅形狀"}
+{"list": "web", "row": "V字チーク", "outcome": "added", "key_or_id": "makeup:v_blush", "reason": "只有日文來源，缺第二語言；頁面寫作「V字」チーク"}
+{"list": "web", "row": "blush draping", "outcome": "added", "key_or_id": "makeup:blush_draping", "reason": "只有英文來源，缺第二語言"}
+{"list": "web", "row": "咬唇妝", "outcome": "added", "key_or_id": "makeup:bitten_lips", "reason": "只有一個中文頁面描述，缺第二語言；與漸層唇分開（起源應為韓國，未讀到韓文頁）"}
+{"list": "web", "row": "cherry cola lips", "outcome": "added", "key_or_id": "makeup:cherry_cola_lips", "reason": "英韓一致；起源語言 en。色彩是辨識特徵"}
+{"list": "web", "row": "千金微笑唇", "outcome": "added", "key_or_id": "makeup:millionaire_smile_lips", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "韓系嘟嘟唇", "outcome": "added", "key_or_id": "makeup:korean_pouty_lips", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "美式辣妹唇", "outcome": "added", "key_or_id": "makeup:american_hot_girl_lips", "reason": "只有一個中文頁面描述，缺第二語言；與オーバーリップ不併"}
+{"list": "web", "row": "ツヤ肌", "outcome": "added", "key_or_id": "makeup:dewy_base", "reason": "日中一致；起源語言 ja"}
+{"list": "web", "row": "マット肌", "outcome": "added", "key_or_id": "makeup:matte_base", "reason": "日中一致；起源語言 ja"}
+{"list": "web", "row": "glass skin", "outcome": "added", "key_or_id": "makeup:glass_skin", "reason": "只有英文來源，缺第二語言；起源為韓國，未讀到韓文頁"}
+{"list": "web", "row": "陶器肌", "outcome": "added", "key_or_id": "makeup:porcelain_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "マシュマロ肌", "outcome": "added", "key_or_id": "makeup:marshmallow_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "赤ちゃん肌", "outcome": "added", "key_or_id": "makeup:baby_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "タマゴ肌", "outcome": "added", "key_or_id": "makeup:egg_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "透明感肌", "outcome": "added", "key_or_id": "makeup:translucent_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "電球肌", "outcome": "added", "key_or_id": "makeup:light_bulb_skin", "reason": "只有日文來源，缺第二語言"}
+{"list": "web", "row": "シェーディング", "outcome": "added", "key_or_id": "makeup:contouring", "reason": "日英一致；起源語言取 en"}
+{"list": "web", "row": "ハイライト", "outcome": "added", "key_or_id": "makeup:highlighting", "reason": "日英中一致。ハイライト與 ek-011293（頭髮挑染）同名不同義"}
+{"list": "web", "row": "ノーズシャドウ", "outcome": "added", "key_or_id": "makeup:nose_contour", "reason": "日英中一致"}
+{"list": "web", "row": "strobing", "outcome": "added", "key_or_id": "makeup:strobing", "reason": "只有英文來源，缺第二語言"}
+{"list": "web", "row": "baking", "outcome": "added", "key_or_id": "makeup:baking", "reason": "只有英文來源，缺第二語言；韓文頁（경향）未重讀"}
+{"list": "web", "row": "皮相打亮", "outcome": "added", "key_or_id": "makeup:surface_highlight", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "骨相打亮", "outcome": "added", "key_or_id": "makeup:bone_highlight", "reason": "只有一個中文頁面描述，缺第二語言"}
+{"list": "web", "row": "楕円状チーク", "outcome": "left-out", "key_or_id": null, "reason": "描述性形狀，非固定名稱"}
+{"list": "web", "row": "丸みチーク", "outcome": "left-out", "key_or_id": null, "reason": "單一頁面的類型描述（美的），非固定名稱"}
+{"list": "web", "row": "「こ」の字チーク", "outcome": "left-out", "key_or_id": null, "reason": "單一專家的一次性畫法"}
+{"list": "web", "row": "smudged lip (스머지 립)", "outcome": "left-out", "key_or_id": null, "reason": "只有韓文名，不自行翻譯"}
+{"list": "web", "row": "tanghulu lip (탕후루 립)", "outcome": "left-out", "key_or_id": null, "reason": "只有韓文名，不自行翻譯"}
+{"list": "web", "row": "花瓣唇", "outcome": "left-out", "key_or_id": null, "reason": "唇形而非技法，應由臉型／唇形組處理"}
+{"list": "web", "row": "M型唇", "outcome": "left-out", "key_or_id": null, "reason": "唇形而非技法，應由臉型／唇形組處理"}
+{"list": "web", "row": "NT型妝：無眼影紅唇", "outcome": "left-out", "key_or_id": null, "reason": "一次性組合（性格測驗搭配）"}
+{"list": "web", "row": "NF型妝：根根分明睫毛蜜桃腮紅", "outcome": "left-out", "key_or_id": null, "reason": "一次性組合（性格測驗搭配）"}
+{"list": "web", "row": "煙燻妝＋霧面正紅唇", "outcome": "left-out", "key_or_id": null, "reason": "一次性組合（性格測驗搭配）"}
+{"list": "web", "row": "鷹鉤鼻 / わし鼻 / aquiline nose", "outcome": "held", "key_or_id": "ek-013316", "reason": "ew(en)+b36(zh): prominent bridge, hooked tip; personality from quiz/fortune pages only"}
+{"list": "web", "row": "朝天鼻", "outcome": "added", "key_or_id": "nose:upturned", "reason": "zh, ja, en agree on upturned tip / visible nostrils"}
+{"list": "web", "row": "上向き鼻 / upturned nose", "outcome": "added", "key_or_id": "nose:upturned", "reason": "zh, ja, en agree on upturned tip / visible nostrils"}
+{"list": "web", "row": "希臘鼻 / Greek nose", "outcome": "added", "key_or_id": "nose:greek", "reason": "zh+en on straight shape; personality single page"}
+{"list": "web", "row": "歪鼻 / crooked nose", "outcome": "added", "key_or_id": "nose:crooked", "reason": "b31+nb; b36 defines 歪鼻 differently (bumpy bridge), so its statement and personality left out"}
+{"list": "web", "row": "団子鼻", "outcome": "added", "key_or_id": "nose:dango", "reason": "ja+en on rounded full tip"}
+{"list": "web", "row": "bulbous-tipped nose", "outcome": "added", "key_or_id": "nose:dango", "reason": "ja+en on rounded full tip"}
+{"list": "web", "row": "蒜頭鼻", "outcome": "added", "key_or_id": "nose:garlic", "reason": "only one page with a description (udn names it without shape); kept apart from 団子鼻 and 獅子鼻"}
+{"list": "web", "row": "獅子鼻", "outcome": "added", "key_or_id": "nose:shishi", "reason": "two dictionaries on one host, ja only; no zh page found, so no zh name"}
+{"list": "web", "row": "あぐら鼻", "outcome": "added", "key_or_id": "nose:agura", "reason": "single source"}
+{"list": "web", "row": "塌鼻", "outcome": "added", "key_or_id": "nose:flat", "reason": "single source"}
+{"list": "web", "row": "直鼻", "outcome": "added", "key_or_id": "nose:straight-zh", "reason": "single source; group remark on the page left out"}
+{"list": "web", "row": "弓鼻", "outcome": "added", "key_or_id": "nose:bow", "reason": "single source"}
+{"list": "web", "row": "Roman nose", "outcome": "added", "key_or_id": "nose:roman", "reason": "single source; Wikipedia calls aquiline 'also Roman', kept apart"}
+{"list": "web", "row": "hooked nose", "outcome": "added", "key_or_id": "nose:hooked", "reason": "single source"}
+{"list": "web", "row": "snub nose", "outcome": "added", "key_or_id": "nose:snub", "reason": "single source"}
+{"list": "web", "row": "button nose", "outcome": "added", "key_or_id": "nose:button", "reason": "single source"}
+{"list": "web", "row": "bifid nose", "outcome": "added", "key_or_id": "nose:bifid", "reason": "single source"}
+{"list": "web", "row": "fleshy nose", "outcome": "added", "key_or_id": "nose:fleshy", "reason": "single source"}
+{"list": "web", "row": "短い鼻", "outcome": "added", "key_or_id": "nose:short-ja", "reason": "single source"}
+{"list": "web", "row": "つん鼻", "outcome": "added", "key_or_id": "nose:tsun", "reason": "single source"}
+{"list": "web", "row": "ちゅん鼻", "outcome": "added", "key_or_id": "nose:chun", "reason": "single source; magazine coinage"}
+{"list": "web", "row": "忘れ鼻", "outcome": "added", "key_or_id": "nose:wasure", "reason": "single source"}
+{"list": "web", "row": "薄唇 / thin lips", "outcome": "added", "key_or_id": "lip:thin", "reason": "look supported zh+en; user decision (relayed by coordinator): keep the drawing-guide masculine reading as a drawing convention; it rests on one source (c99), so the word stays unverified; '常' from the suggested wording omitted because no page states frequency"}
+{"list": "web", "row": "厚唇 / full lips", "outcome": "held", "key_or_id": "ek-004622", "reason": "look supported zh+en; user decision (relayed by coordinator): keep the drawing-guide feminine reading as a drawing convention; one source (c99), so the word stays unverified; '常' omitted (no page states frequency)"}
+{"list": "web", "row": "上唇厚め", "outcome": "added", "key_or_id": "lip:upper-heavy", "reason": "ja+en; personality single page"}
+{"list": "web", "row": "下唇厚め", "outcome": "added", "key_or_id": "lip:lower-heavy", "reason": "ja+en; personality single page"}
+{"list": "web", "row": "口角下がり", "outcome": "added", "key_or_id": "lip:downturned", "reason": "ja+en; personality single page"}
+{"list": "web", "row": "口角上がり", "outcome": "added", "key_or_id": "lip:corners-up", "reason": "single source; kept apart from 微笑唇"}
+{"list": "web", "row": "微笑唇", "outcome": "added", "key_or_id": "lip:smile", "reason": "single source"}
+{"list": "web", "row": "M型唇", "outcome": "added", "key_or_id": "lip:m-shape", "reason": "zh only, one host"}
+{"list": "web", "row": "花瓣唇", "outcome": "added", "key_or_id": "lip:petal", "reason": "single source"}
+{"list": "web", "row": "葉型唇", "outcome": "added", "key_or_id": "lip:leaf", "reason": "single source"}
+{"list": "web", "row": "嘟嘟唇", "outcome": "added", "key_or_id": "lip:pout-dudu", "reason": "single source; no page with a fuller shape description"}
+{"list": "web", "row": "櫻桃小嘴", "outcome": "added", "key_or_id": "lip:cherry", "reason": "only the MOE dictionary gives the look; 中日辞典 gives おちょぼ口 as translation but is kept apart"}
+{"list": "web", "row": "round lips", "outcome": "added", "key_or_id": "lip:round", "reason": "single source"}
+{"list": "web", "row": "bow-shaped lips", "outcome": "added", "key_or_id": "lip:bow", "reason": "single source"}
+{"list": "web", "row": "heart-shaped lips", "outcome": "added", "key_or_id": "lip:heart", "reason": "single source"}
+{"list": "web", "row": "wide lips", "outcome": "added", "key_or_id": "lip:wide", "reason": "single source; kept apart from 大きい口 (mouth size)"}
+{"list": "web", "row": "大きい口", "outcome": "added", "key_or_id": "lip:big-mouth", "reason": "one language only"}
+{"list": "web", "row": "小さい口", "outcome": "added", "key_or_id": "lip:small-mouth", "reason": "one language only"}
+{"list": "web", "row": "おちょぼ口", "outcome": "held", "key_or_id": "ek-003613", "reason": "held under ja name おちょぼ口; two pages of one host"}
+{"list": "web", "row": "への字口", "outcome": "held", "key_or_id": "ek-000745", "reason": "single source"}
+{"list": "web", "row": "尖らせ口", "outcome": "held", "key_or_id": "ek-013564", "reason": "single source"}
+{"list": "web", "row": "アヒル口", "outcome": "added", "key_or_id": "lip:ahiru", "reason": "one language only (the CLIP STUDIO Korean page is a translation)"}
+{"list": "web", "row": "受け口", "outcome": "added", "key_or_id": "lip:underbite", "reason": "ja+en on lower teeth forward; lower-lip position from the ja page only"}
+{"list": "web", "row": "Nubian nose / 努比亞鼻", "outcome": "left-out", "key_or_id": null, "reason": "group-linked nose name and description"}
+{"list": "web", "row": "駝峰鼻", "outcome": "held", "key_or_id": "ek-013316", "reason": "already a zh synonym of aquiline nose; nothing added"}
+{"list": "web", "row": "長鼻 / long, straight nose", "outcome": "held", "key_or_id": "ek-005654", "reason": "long nose held (ek-005654); 'long, straight' is a descriptive phrase"}
+{"list": "web", "row": "low bridge", "outcome": "left-out", "key_or_id": null, "reason": "descriptive phrase, not a type name"}
+{"list": "web", "row": "broad base / wider nostrils", "outcome": "left-out", "key_or_id": null, "reason": "descriptive phrase, not a type name"}
+{"list": "web", "row": "Nixon nose", "outcome": "left-out", "key_or_id": null, "reason": "named after a real person"}
+{"list": "web", "row": "覆舟嘴", "outcome": "left-out", "key_or_id": null, "reason": "no usable page found that uses and describes the name"}
+{"list": "web", "row": "앵두 입술", "outcome": "left-out", "key_or_id": null, "reason": "Korean word of its own; rows accept zh/ja/en only and no zh/ja/en name is used for it; Elle Korea describes cherry-tinted, glossy, plump lips"}
+{"list": "web", "row": "花鈿", "outcome": "added", "key_or_id": "makeup:huadian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "面靨", "outcome": "added", "key_or_id": "makeup:mianye", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "斜紅", "outcome": "added", "key_or_id": "makeup:xiehong", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "額黃", "outcome": "added", "key_or_id": "makeup:ehuang", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "花黃", "outcome": "added", "key_or_id": "makeup:huahuang", "reason": "只有中文來源"}
+{"list": "web", "row": "翠鈿", "outcome": "added", "key_or_id": "makeup:cuidian", "reason": "只有中文來源"}
+{"list": "web", "row": "面花", "outcome": "added", "key_or_id": "makeup:mianhua", "reason": "只有一個來源"}
+{"list": "web", "row": "梅花妝", "outcome": "added", "key_or_id": "makeup:meihuazhuang", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "珍珠妝", "outcome": "added", "key_or_id": "makeup:zhenzhuzhuang", "reason": "只有中文來源"}
+{"list": "web", "row": "三白妝", "outcome": "added", "key_or_id": "makeup:sanbaizhuang", "reason": "只有一個來源"}
+{"list": "web", "row": "淚妝", "outcome": "added", "key_or_id": "makeup:leizhuang", "reason": "只有中文來源；兩頁說法不同"}
+{"list": "web", "row": "桃花妝", "outcome": "added", "key_or_id": "makeup:taohuazhuang", "reason": "只有一個來源"}
+{"list": "web", "row": "酒暈妝", "outcome": "added", "key_or_id": "makeup:jiuyunzhuang", "reason": "只有一個來源"}
+{"list": "web", "row": "啼妝", "outcome": "added", "key_or_id": "makeup:tizhuang", "reason": "只有一個來源"}
+{"list": "web", "row": "時世妝", "outcome": "added", "key_or_id": "makeup:shishizhuang", "reason": "只有中文來源"}
+{"list": "web", "row": "血暈妝", "outcome": "added", "key_or_id": "makeup:xueyunzhuang", "reason": "只有中文來源"}
+{"list": "web", "row": "北苑妝", "outcome": "added", "key_or_id": "makeup:beiyuanzhuang", "reason": "只有一個來源"}
+{"list": "web", "row": "八字眉", "outcome": "added", "key_or_id": "eyebrow:ba_zi_mei", "reason": "The drawn brow of Tang make-up; merged into the eyebrow word. The expression tag ek-011711 is another sense and is unchanged."}
+{"list": "web", "row": "整臉", "outcome": "added", "key_or_id": "makeup:zhenglian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "三塊瓦臉", "outcome": "added", "key_or_id": "makeup:sankuaiwa", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "花三塊瓦臉", "outcome": "added", "key_or_id": "makeup:huasankuaiwa", "reason": "只有中文來源"}
+{"list": "web", "row": "十字門臉", "outcome": "added", "key_or_id": "makeup:shizimen", "reason": "只有中文來源"}
+{"list": "web", "row": "碎臉", "outcome": "added", "key_or_id": "makeup:suilian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "破臉", "outcome": "added", "key_or_id": "makeup:polian", "reason": "只有中文來源"}
+{"list": "web", "row": "象形臉", "outcome": "added", "key_or_id": "makeup:xiangxinglian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "紅臉", "outcome": "added", "key_or_id": "makeup:honglian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "黑臉", "outcome": "added", "key_or_id": "makeup:heilian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "白臉", "outcome": "added", "key_or_id": "makeup:bailian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "丑角臉譜", "outcome": "added", "key_or_id": "makeup:xiaohualian", "reason": "zh + en，兩個網站以上"}
+{"list": "web", "row": "白粉", "outcome": "added", "key_or_id": "makeup:oshiroi", "reason": "ja + en"}
+{"list": "web", "row": "お歯黒", "outcome": "added", "key_or_id": "makeup:ohaguro", "reason": "ja + en"}
+{"list": "web", "row": "引眉", "outcome": "held", "key_or_id": "ek-003789", "reason": "補 ja/en 描述；ja + en"}
+{"list": "web", "row": "殿上眉", "outcome": "added", "key_or_id": "makeup:tenjomayu", "reason": "只有一個來源（日文）"}
+{"list": "web", "row": "笹色紅", "outcome": "added", "key_or_id": "makeup:sasairobeni", "reason": "只有日文來源"}
+{"list": "web", "row": "目弾き", "outcome": "added", "key_or_id": "makeup:mehajiki", "reason": "只有一個來源（日文）"}
+{"list": "web", "row": "舞妓", "outcome": "added", "key_or_id": "makeup:maiko", "reason": "ja + en"}
+{"list": "web", "row": "芸妓", "outcome": "added", "key_or_id": "makeup:geisha", "reason": "ja + en"}
+{"list": "web", "row": "むきみ隈", "outcome": "added", "key_or_id": "makeup:mukimiguma", "reason": "ja + en"}
+{"list": "web", "row": "筋隈", "outcome": "added", "key_or_id": "makeup:sujiguma", "reason": "ja + en"}
+{"list": "web", "row": "猿隈", "outcome": "added", "key_or_id": "makeup:saruguma", "reason": "ja + en"}
+{"list": "web", "row": "一本隈", "outcome": "added", "key_or_id": "makeup:ipponguma", "reason": "只有日文來源"}
+{"list": "web", "row": "二本隈", "outcome": "added", "key_or_id": "makeup:nihonguma", "reason": "en 維基該段無註腳，實為單一語言支持"}
+{"list": "web", "row": "景清の隈", "outcome": "added", "key_or_id": "makeup:kagekiyoguma", "reason": "只有日文來源"}
+{"list": "web", "row": "公家荒れ", "outcome": "added", "key_or_id": "makeup:kugeare", "reason": "只有日文來源（en 維基該段無註腳）"}
+{"list": "web", "row": "赤っ面", "outcome": "added", "key_or_id": "makeup:akattsura", "reason": "只有日文來源"}
+{"list": "web", "row": "茶隈", "outcome": "added", "key_or_id": "makeup:chaguma", "reason": "en 維基該段無註腳，實為單一語言支持"}
+{"list": "web", "row": "鯰隈", "outcome": "added", "key_or_id": "makeup:namazuguma", "reason": "只有日文來源"}
+{"list": "web", "row": "연지", "outcome": "added", "key_or_id": "makeup:yeonji", "reason": "ko + en"}
+{"list": "web", "row": "곤지", "outcome": "added", "key_or_id": "makeup:gonji", "reason": "ko + en"}
+{"list": "web", "row": "담장", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁沒有 zh/ja/en 名稱（僅韓文與漢字表記），不自行翻譯"}
+{"list": "web", "row": "농장", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁沒有 zh/ja/en 名稱（僅韓文與漢字表記），不自行翻譯"}
+{"list": "web", "row": "염장", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁沒有 zh/ja/en 名稱（僅韓文與漢字表記），不自行翻譯"}
+{"list": "web", "row": "응장", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁沒有 zh/ja/en 名稱（僅韓文與漢字表記），不自行翻譯"}
+{"list": "web", "row": "분대화장", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁沒有 zh/ja/en 名稱（僅韓文與漢字表記），不自行翻譯"}
+{"list": "web", "row": "點唇", "outcome": "left-out", "key_or_id": null, "reason": "所讀網頁只描述點唇珠，沒有用「點唇」作為名稱"}
+{"list": "web", "row": "kohl", "outcome": "added", "key_or_id": "makeup:kohl", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "kajal", "outcome": "added", "key_or_id": "makeup:kajal", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "green malachite eye paint", "outcome": "left-out", "key_or_id": null, "reason": "a material/colour description, not a name; covered in the kohl text"}
+{"list": "web", "row": "1920s / flapper makeup", "outcome": "added", "key_or_id": "makeup:1920s", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "Cupid's bow lips", "outcome": "left-out", "key_or_id": null, "reason": "lip line of the 1920s look (told there); natural bow-shaped lips are the lip group's lip:bow"}
+{"list": "web", "row": "1930s makeup", "outcome": "added", "key_or_id": "makeup:1930s", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "1950s makeup", "outcome": "added", "key_or_id": "makeup:1950s", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "mod makeup (1960s)", "outcome": "added", "key_or_id": "makeup:mod", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "1980s makeup", "outcome": "added", "key_or_id": "makeup:1980s", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "glam rock makeup", "outcome": "left-out", "key_or_id": null, "reason": "pages read only say glam performers wore makeup and glitter; none names or describes one look (style word ek-010024 is held)"}
+{"list": "web", "row": "goth makeup", "outcome": "added", "key_or_id": "makeup:goth", "reason": "added by group g2"}
+{"list": "web", "row": "corpse paint", "outcome": "added", "key_or_id": "makeup:corpse-paint", "reason": "both pages are Wikipedia (one host)"}
+{"list": "web", "row": "bindi", "outcome": "held", "key_or_id": "ek-006388", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "sindoor", "outcome": "added", "key_or_id": "makeup:sindoor", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "urdhva pundra", "outcome": "added", "key_or_id": "makeup:urdhva-pundra", "reason": "Wikipedia only"}
+{"list": "web", "row": "tripundra", "outcome": "added", "key_or_id": "makeup:tripundra", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "thanaka", "outcome": "added", "key_or_id": "makeup:thanaka", "reason": "no page in Burmese"}
+{"list": "web", "row": "Venetian ceruse", "outcome": "added", "key_or_id": "makeup:venetian-ceruse", "reason": "no page in Italian"}
+{"list": "web", "row": "white lead (ancient Greek)", "outcome": "left-out", "key_or_id": null, "reason": "a material, not a face word"}
+{"list": "web", "row": "rouge (Roman)", "outcome": "left-out", "key_or_id": null, "reason": "generic blush word, no distinct technique"}
+{"list": "web", "row": "mouche / beauty patch", "outcome": "held", "key_or_id": "ek-014104", "reason": "already held with names and traits; nothing missing"}
+{"list": "web", "row": "mehndi", "outcome": "held", "key_or_id": "ek-009088", "reason": "already held (body art on hands and feet, not face make-up)"}
+{"list": "web", "row": "moko kauae", "outcome": "left-out", "key_or_id": null, "reason": "permanent tattoo, not make-up"}
+{"list": "web", "row": "Pachcha", "outcome": "added", "key_or_id": "makeup:kathakali-pachcha", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "Kathi", "outcome": "added", "key_or_id": "makeup:kathakali-kathi", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "Kari", "outcome": "added", "key_or_id": "makeup:kathakali-kari", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "Minukku", "outcome": "added", "key_or_id": "makeup:kathakali-minukku", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "white clown", "outcome": "added", "key_or_id": "makeup:whiteface-clown", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "Auguste", "outcome": "added", "key_or_id": "makeup:auguste-clown", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "tramp clown", "outcome": "added", "key_or_id": "makeup:tramp-clown", "reason": "single page"}
+{"list": "web", "row": "Pierrot", "outcome": "held", "key_or_id": "ek-015148", "reason": "held as stock character with whole-white face described"}
+{"list": "web", "row": "mime whiteface", "outcome": "left-out", "key_or_id": null, "reason": "page only says mimes wear white facial makeup; no name for a distinct look"}
+{"list": "web", "row": "skull face paint / Catrina", "outcome": "added", "key_or_id": "makeup:catrina", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "straight makeup", "outcome": "added", "key_or_id": "makeup:straight", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "prosthetic makeup", "outcome": "added", "key_or_id": "makeup:prosthetic", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
+{"list": "web", "row": "pachuca makeup", "outcome": "added", "key_or_id": "makeup:pachuca", "reason": "single language (no origin/second-language page found)"}
+{"list": "web", "row": "宿醉妝", "outcome": "added", "key_or_id": "makeup:shukuzui", "reason": "Split from makeup:igari by the check as a different word."}

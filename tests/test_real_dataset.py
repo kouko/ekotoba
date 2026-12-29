@@ -121,6 +121,7 @@ HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word out
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
 }
 MAKEUP_NAMES_WITH_TWO_SENSES = {  # main name of a make-up word -> the older word that means something else
+    "ハイライト": "ek-011293", "baking": "ek-013222",  # streaked hair; cooking
 }
 CLOTHING_LISTS = {
     "aat", "fashionpedia", "kfashion-aihub", "styles", "topism", "wikipedia-ja", "wikipedia-ko", "wikipedia-zh", "x-memory",
