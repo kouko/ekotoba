@@ -313,9 +313,6 @@ The research notes found that pixiv, nicovideo and metmuseum.org refused automat
 reading [N]. If a site refuses, do not work around it and do not try again; take
 another page.
 
-Before you use a page for a new row, read the `robots.txt` of its host. If its rules keep
-Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take another page.
-
 ### Books
 
 - Cite a printed book in `references` with the title of the book and the address

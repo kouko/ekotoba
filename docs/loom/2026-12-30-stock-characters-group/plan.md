@@ -71,3 +71,5 @@ Wave 2 — the first batch.
 1. The options changed after the trial were not tried again; W2-02 compares two independent labellings of its own types and reports options they disagree on.
 2. Pages may forbid automated reading; those are not worked around, and another source is used or the text stays unverified.
 3. Data files are shared by both batch tasks, so agents write batch files and one importer applies them in sequence.
+- user-decided — the robots.txt rule for sources is removed (2026-12-30); pages already cited stay.
+- skipped-by-instruction: adversarial 2026-12-30
