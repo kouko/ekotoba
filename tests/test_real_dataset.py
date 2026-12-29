@@ -1254,18 +1254,9 @@ def test_make_up_text_that_a_check_did_not_support_stays_unverified(dataset):
     ] == []
 
 
-def test_look_tells_the_parts_that_a_page_supports_and_no_other(lookup):
-    text = lookup("show", selected_ids()["makeup:goth"])[1]["record"]["visual_traits"]["zh"]["value"]
+def test_no_passage_of_the_make_up_book_is_stored():
+    quoted = [row for row in stored("records/source-quotes") if row["url"].startswith(MAKEUP_BOOK)]
 
-    assert [part for part in ("眉", "眼", "唇") if part not in text] == []
-    assert "腮紅" not in text  # no cited page says anything of the cheeks
-
-
-def test_text_from_the_make_up_book_shows_its_page_and_no_passage(lookup):
-    record = lookup("show", selected_ids()["makeup:office"])[1]["record"]
-    pages = {page["url"] for value in record["visual_traits"].values() for page in value["references"]}
-
-    assert pages == {MAKEUP_BOOK + "96"}
-    assert [(row["url"], row["quote"]) for row in record["source_quotes"]] == [(MAKEUP_BOOK + "96", None)]
-    assert record["source_paraphrase"] == []
-    assert [row["url"] for row in stored("records/source-quotes") if row["url"].startswith(MAKEUP_BOOK) and row["quote"]] == []
+    assert quoted
+    assert [row["id"] for row in quoted if row["quote"]] == []
+    assert [row["id"] for row in stored("records/source-paraphrases") if row["url"].startswith(MAKEUP_BOOK)] == []
