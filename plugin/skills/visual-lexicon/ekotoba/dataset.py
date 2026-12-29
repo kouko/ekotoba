@@ -45,8 +45,12 @@ An entry has these fields, all present:
                                   domain, or subcategories of "stock-characters": the
                                   origins of a type. An entry with an origin is a member
                                   of that domain too, without a line in its references
-    names, descriptions           {"zh", "ja", "en"}: value or null; one name at least
-    synonyms                      {"zh", "ja", "en"}: list of values
+    names                         {"zh", "ja", "en"}: value or null, and a key for each
+                                  other language of NAME_LANGUAGES only when it has a
+                                  name; one name at least
+    synonyms                      {"zh", "ja", "en"}: list of values, and a key for each
+                                  other language only when its list is not empty
+    descriptions                  {"zh", "ja", "en"}: value or null
     danbooru_tag, usage_count        value or null; the count is an integer
     tag_aliases                   list of values
     search_forms                  list of strings
@@ -169,7 +173,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-LANGUAGES = ("zh", "ja", "en")
+LANGUAGES = ("zh", "ja", "en")  # of the long texts; every entry has these keys in its names too
+NAME_LANGUAGES = (*LANGUAGES, "ko")  # of names and synonyms, in the order of display
 CREATOR_DOMAIN = "visual-creators"
 TYPE_DOMAIN = "stock-characters"
 STYLE_CATEGORY = "style"
@@ -230,6 +235,11 @@ def entry_groups(entry, groups):
     """Return the set of groups `entry` is in; `groups` is that of its Dataset."""
     places = [entry["subcategory"], *entry["secondary_categories"]]
     return {groups[place["value"]] for place in places if place["value"] in groups}
+
+
+def name_languages(keyed):
+    """Return the name languages that are keys of `keyed`, the names or synonyms of an entry, in list order."""
+    return [language for language in NAME_LANGUAGES if language in keyed]
 
 
 def may_lack_traits(roles, created):
@@ -427,11 +437,18 @@ def _check_origin(value, sources):
 def _check_entry(entry, domain, category, category_ids, sources):
     entry_id = entry["id"]
     _check(entry["domain"] == domain, f"{entry_id} is in the folder of another domain")
-    names = [entry["names"][language] for language in LANGUAGES]
+    for field, empty in (("names", None), ("synonyms", [])):
+        unlisted = entry[field].keys() - set(NAME_LANGUAGES)
+        _check(not unlisted, f"{entry_id} has {field} in the unlisted languages {sorted(unlisted)}")
+        blank = [key for key, content in entry[field].items() if key not in LANGUAGES and content == empty]
+        _check(not blank, f"{entry_id} has empty {field} keys {blank}")
+    other = [language for language in name_languages(entry["names"]) if language not in LANGUAGES]
+    names = [entry["names"][language] for language in (*LANGUAGES, *other)]
     _check(any(names), f"{entry_id} has no name in any language")
 
     optional = names + [entry["descriptions"][language] for language in LANGUAGES] + [entry["danbooru_tag"]]
-    lists = [entry["synonyms"][language] for language in LANGUAGES]
+    other = [language for language in name_languages(entry["synonyms"]) if language not in LANGUAGES]
+    lists = [entry["synonyms"][language] for language in (*LANGUAGES, *other)]
     lists += [entry["tag_aliases"], entry["secondary_categories"]]
     for items in [*lists, entry["search_forms"]]:
         _check(type(items) is list, f"{entry_id}: {items!r} is not a list")
