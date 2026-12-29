@@ -35,8 +35,6 @@ All of this section is `[own suggestion]`.
 
 **What stays?** All that the user, or the work that the character belongs to, decided for this outfit or for the character in general, and the features that identify the character. No step of any method exchanges it or takes it away. What was decided only for another outfit does not count.
 
-**Outfits of others.** Never bring in, on your own, the outfit of somebody else's character or a distinctive designer piece. What stays is kept as described, also a uniform from that work or a designer piece that the user names. One exception: if the user asks to copy the whole distinctive outfit of somebody else's character, keep its kinds of garment, change the distinctive parts, and tell the user what you changed and why. The user's own characters are not somebody else's.
-
 **What does the outfit start from?** Only from something that stays because the user or that work decided it, or because a saved file has it as an identifying feature. If it was not decided for this very outfit, this occasion must also call for it.
 
 - A garment: Lead item. A whole set, such as a uniform: Ready outfit. A reference or a carried object: the method of that name.
@@ -174,7 +172,7 @@ Hands over: the most visible item; for an accent only, what the other method han
    - **Its structure**: keep the kinds of garment and their proportions, and choose each garment anew. `[own suggestion]`
    - **One element**, such as a way of tying or layering: https://www.nikiwhittle.com/2020/05/8-tips-to-help-you-build-more-outfits-with-the-clothes-you-have.html.
    - **Several references**: take only the pieces that fit the character (a costume designer: https://interviewmagazine.com/fashion/natasha-newman-thomas-on-vintage-prada-bloody-feet-and-styling-the-idol).
-4. For each part, keep it, change it or drop it: https://youlookfab.com/2013/11/21/copycat-outfit-creation/. "Outfits of others" says what may stay of somebody else's character or a designer piece. Otherwise take only single elements and change them on purpose: 双木樹, column 4 after p.101.
+4. For each part, keep it, change it or drop it: https://youlookfab.com/2013/11/21/copycat-outfit-creation/.
 5. Decide whether the result is still this character. If it would suit the person in the reference better, change more. `[own suggestion]`
 
 Hands over: the most visible item; if it stays close to the whole, the whole set.

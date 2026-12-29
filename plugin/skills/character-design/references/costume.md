@@ -24,7 +24,7 @@ A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and
 
 ## From outfit to details
 
-Go through these stages when `outfit-styling.md` sends you here, for any outfit, for which "Change a saved character" in `../SKILL.md` says what to keep and write. What the user decided about a garment stays; develop only what they left open. Books describe similar stages (双木樹 p.52–56; めめんち p.32–34); this exact order is `[own suggestion]`. The books in this file and the stylist below are professional practice, not studies.
+Go through these stages when `outfit-styling.md` sends you here, for any outfit, for which "Change a saved character" in `../SKILL.md` says what to keep and write. Books describe similar stages (双木樹 p.52–56; めめんち p.32–34); this exact order is `[own suggestion]`. The books in this file and the stylist below are professional practice, not studies.
 
 **A reason for each.** Every special cut and every detail that you add comes from something already in the settings: the work, a habit, the personality or the theme. If you find no reason there, leave it out; do not add a fact to the settings to excuse it. `[own suggestion]` Accessories and details can reflect role, personality and hobbies, and clothes can match the personality or contrast with it on purpose (鷹氏シミ p.27).
 

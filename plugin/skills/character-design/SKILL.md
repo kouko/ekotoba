@@ -61,7 +61,7 @@ Do steps 1 to 7 in your own words, from the user's idea and the methods. Their o
 dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea. The only
 exceptions are the fashion style and what `motif-expansion` looks up for its proposals.
 
-If the user starts from the look, keep it and derive the core and the 背景 from it. If they want no
+If the user starts from the look, derive the core and the 背景 from it. If they want no
 background, leave that section out, but not the core, and put no past event or life story in
 another section; features may still come from work and daily life.
 
@@ -120,7 +120,8 @@ Anywhere else, write a *pointer*: a short name that is clear by itself and where
 section, write 見「平常的習慣」的「表情」.
 
 **Who decided.** What the user said, or agreed to when asked about that very point, is 你決定的 and keeps
-its meaning. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
+its meaning. Only the user changes it: if you see a reason to, say so and suggest a change, but do not
+make it yourself. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
 A yes to a whole character or outfit changes no mark. In a direction that the user chose or mixed, the
 shape and line as you stated them are 你決定的, and in an outfit direction the style, density and most visible
 item; how you join a mix, and all else you add to it, is AI 補的.
@@ -185,8 +186,8 @@ If `motif-expansion` cannot be used, propose the options yourself and say so in 
   when unsure what a word means.
 - `check` tells whether tags are in the dataset. Run it once on all tags before you use them.
 
-Make your text more specific with the more exact word and its description. A word is a proposal:
-it never replaces what the user decided. Many entries hold only names and a tag; then add the
+Make your text more specific with the more exact word and its description. A word is a proposal.
+Many entries hold only names and a tag; then add the
 detail yourself. An entry for a drawing style, such as `1920s_(style)`, does not confirm an era.
 For a minor use only entries without a sexual meaning, such as `child`.
 
@@ -251,8 +252,8 @@ lookup 未確認, give no tags, and say why.
   that they decided except a direction they now give up, the special colour with its reason, and what
   you added that the new shape does not contradict, such as name, 背景 and face. If it is unclear
   whether a decided shape came from that direction, as in a saved file, keep it or ask; never drop it
-  silently. Do "Make the settings" again from step 4, decide the colour places anew, except
-  those that the user decided, and show the character as in 1, with the directions not used now. If
+  silently. Do "Make the settings" again from step 4, decide the colour places anew,
+  and show the character as in 1, with the directions not used now. If
   the others are no longer in the conversation, offer new ones as in step 2 of "Make the settings", which
   differ from the present shape too, and let the user choose.
 - While the character is not saved, make changes in the conversation, by the rules below, and
@@ -283,15 +284,15 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   An earlier row 想要的東西或缺點 stays under 背景; if the user changes what the character wants, change
   that row.
 - If the change makes something else impossible, such as short hair and the ribbon of a
-  ponytail, do not invent a replacement. Keep what is still true of it, mark it 還沒決定, and
-  ask about it in the same reply.
+  ponytail, do not invent a replacement. Keep what is still true of it with its mark, note only the
+  open point as 還沒決定, and ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay. The outfit and accent checks may revise an
   outfit made or redesigned now; otherwise the six checks change nothing here unless the user asks; if the change itself breaks one, say so.
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
   of one garment or one colour is not, and uses no outfit method. Do steps 5 and 6 of "Make the settings"
   again on that outfit.
-  Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
+  Keep the large shape: 整套輪廓 or, if missing, the outline of the present
   garments. Take a density that the user names: 簡潔, 適中, 繁複 or words such as 「很簡單」. Otherwise go
   one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
   present one; without 設計重點, judge it from the garments. At the last step it stays: make the
