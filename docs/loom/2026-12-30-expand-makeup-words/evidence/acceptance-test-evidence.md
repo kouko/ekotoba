@@ -105,3 +105,20 @@ Tests (selected, not the full suite):
 - Flow B: carried over — no program changed.
 - Nits left as they are: ek-015488 甜妹妝 brow and eye line (the builder records that the source sentence is about one actress, 赵露思; the page was not re-read in this run); how-to questions not triggering the lookup.
 
+## Re-run on 2026-12-30, at 5444c41
+
+Range `b5a022d..5444c41`: `tests/test_real_dataset.py`, eight name citations in the data and research inputs, manifest. Setup: `git worktree add --detach <scratch>/accept-5444c41 5444c41`; `claude plugin validate plugin` -> "Validation passed with warnings"; lookup run from the copy.
+
+Tests (selected, not the full suite):
+`uv run pytest tests/test_real_dataset.py -q -n auto -k "book or outcome or added or name or make or minors or old or snapshot or held or look"` -> `90 passed, 1 skipped`.
+
+- 1: carried over — the diff does not touch `book-review.jsonl`.
+- 2: re-tested — `search` for each re-cited name finds its entry and `show` prints the new URL: yamanba, manba (news.qoo-app.com), double eyelid (webmd.com), 假睫毛 (beauty321.com/post/40464), matte lips (elle.in), huadian (theworldofchinese.com), タナカ (serai.jp), Auguste clown (famousclowns.org). The new pages were not opened in this run. The other misses listed at 3384ab1 were not re-run; no name was added.
+- 3: re-tested — the same eight entries print traits marked 已查證 or 未查證; script comparing b5a022d and 5444c41 rows: no field outside `names`/`synonyms` changed. Selected tests passed.
+- 4: carried over — no text changed. The fix removes `test_look_tells_the_parts_that_a_page_supports_and_no_other`; no test now checks which parts a look states.
+- 5: re-tested — `test_no_passage_of_the_make_up_book_is_stored` replaces the earlier office-look test and passed. By hand: `show ek-015204` prints the book, p. 96, ISBN 9784768313145 and 不收錄書籍原文.
+- 6: re-tested — script over `git show` of 8a7bec4, b5a022d and 5444c41: 15167 -> 15486, 0 ids lost, 319 added (0 since b5a022d), 0 names or synonyms lost against either.
+- Flow A, Flow B: carried over — no skill file, text or program changed.
+- Older defect: `show ek-004131` prints 日文名稱 エギョサル (tagdb-updater) and 日文同義詞 涙袋.
+- Unchecked name citations (as reported by the station, not re-checked here): six maquia pages block automated reading; five book citations.
+
