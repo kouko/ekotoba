@@ -3941,7 +3941,7 @@
 {"key": "makeup:ulzzang", "names": {"ja": {"value": "オルチャンメイク", "source": "web-page", "url": "https://aumo.jp/articles/1150394"}, "en": {"value": "ulzzang makeup", "source": "web-page", "url": "https://www.lorealparisusa.com/beauty-magazine/makeup/makeup-looks/ulzzang-makeup-for-beginners"}}}
 {"key": "makeup:nude-look", "names": {"zh": {"value": "裸妝", "source": "web-page", "url": "https://www.beauty321.com/post/44790"}}}
 {"key": "makeup:no-makeup", "names": {"en": {"value": "no-makeup makeup", "source": "web-page", "url": "https://www.womanandhome.com/makeup/natural-makeup-look/"}}, "synonyms": {"en": [{"value": "no make-up make-up look", "source": "web-page", "url": "https://www.marksandspencer.com/content/get-the-no-makeup-makeup-look"}]}}
-{"key": "makeup:suppin", "names": {"ja": {"value": "すっぴん風メイク", "source": "web-page", "url": "https://www.biteki.com/226413/"}, "zh": {"value": "偽素顏妝", "source": "web-page", "url": "https://www.beauty321.com/post/49941"}}, "synonyms": {"ja": [{"value": "すっぴんメイク", "source": "web-page", "url": "https://lamire.jp/132210"}]}}
+{"key": "makeup:suppin", "names": {"ja": {"value": "すっぴん風メイク", "source": "web-page", "url": "https://www.biteki.com/226413/"}}, "synonyms": {"ja": [{"value": "すっぴんメイク", "source": "web-page", "url": "https://lamire.jp/132210"}]}}
 {"key": "makeup:nudy", "names": {"ja": {"value": "ヌーディーメイク", "source": "web-page", "url": "https://oggi.jp/6242803"}}, "synonyms": {"ja": [{"value": "ヌーディメイク", "source": "web-page", "url": "https://www.biteki.com/420378/"}]}}
 {"key": "makeup:mens", "names": {"ja": {"value": "メンズメイク", "source": "web-page", "url": "https://corp.shiseido.com/bsp/journal/mens-make/"}}}
 {"key": "makeup:theatrical", "names": {"en": {"value": "theatrical makeup", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatrical_makeup"}, "ja": {"value": "舞台メイク", "source": "web-page", "url": "https://www.biteki.com/232978/"}}, "synonyms": {"en": [{"value": "stage makeup", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatrical_makeup"}]}}
@@ -3956,3 +3956,4 @@
 {"key": "makeup:yujie", "names": {"zh": {"value": "御姐妝", "source": "web-page", "url": "https://www.maogp.com/news_nr/index/730/37942.html"}}}
 {"key": "makeup:sweet-girl", "names": {"zh": {"value": "甜妹妝", "source": "web-page", "url": "https://www.ellechina.com/beauty/mingxingbangyang/a46894555/makeup-saihong/"}}}
 {"key": "makeup:kesshoku", "names": {"ja": {"value": "血色メイク", "source": "web-page", "url": "https://www.biteki.com/240187/"}}}
+{"key": "makeup:wei-suyan", "names": {"zh": {"value": "偽素顏妝", "source": "web-page", "url": "https://www.beauty321.com/post/49941"}}}

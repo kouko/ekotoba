@@ -413,19 +413,19 @@
 {"list": "web", "row": "halloween makeup", "outcome": "left-out", "key_or_id": null, "reason": "costume make-up for one holiday covering many unlike looks; the search found shop and safety pages only, none describing one appearance"}
 {"list": "web", "row": "clown makeup", "outcome": "left-out", "key_or_id": null, "reason": "covered by separate clown make-up words (whiteface, Auguste, tramp); no generic page opened"}
 {"list": "web", "row": "病みメイク", "outcome": "left-out", "key_or_id": null, "reason": "search results tie it to 地雷メイク; no page opened states the equivalence"}
-{"list": "web", "row": "港風妝", "outcome": "added", "key_or_id": "makeup:hk-style", "reason": "name stated by the cited page"}
+{"list": "web", "row": "港風妝", "outcome": "added", "key_or_id": "makeup:hk-style", "reason": "name stated by the cited page; brows added from the page's how-to steps (curved, filled); the same page also says 野生眉 and 濃眉, which conflict with 彎彎細眉, so thickness is not stated"}
 {"list": "web", "row": "復古妝", "outcome": "added", "key_or_id": "makeup:retro", "reason": "name stated by the cited page"}
 {"list": "web", "row": "蜜桃妝", "outcome": "added", "key_or_id": "makeup:peach", "reason": "name stated by the cited page"}
 {"list": "web", "row": "霧面妝", "outcome": "left-out", "key_or_id": null, "reason": "searched 霧面妝 and 霧面妝容: pages use 霧面 for a base, eye shadow or lip finish, none opened describes 霧面妝 as one look"}
 {"list": "web", "row": "御姐妝", "outcome": "added", "key_or_id": "makeup:yujie", "reason": "name stated by the cited page"}
-{"list": "web", "row": "甜妹妝", "outcome": "added", "key_or_id": "makeup:sweet-girl", "reason": "name stated by the cited page"}
+{"list": "web", "row": "甜妹妝", "outcome": "added", "key_or_id": "makeup:sweet-girl", "reason": "name stated by the cited page; brow and eye line not added: the page states it of 赵露思's make-up, not of the look"}
 {"list": "web", "row": "約會妝", "outcome": "added", "key_or_id": "makeup:date", "reason": "name stated by the cited page"}
 {"list": "web", "row": "上班妝", "outcome": "added", "key_or_id": "makeup:office", "reason": "the cited page writes 上班妝容, now the zh name; no opened page writes 上班妝 alone"}
 {"list": "web", "row": "派對妝", "outcome": "added", "key_or_id": "makeup:party", "reason": "name stated by the cited page"}
 {"list": "web", "row": "血色メイク", "outcome": "added", "key_or_id": "makeup:kesshoku", "reason": "name stated by the cited page"}
 {"list": "web", "row": "ヌードメイク", "outcome": "added", "key_or_id": "makeup:nude-one-tone", "reason": "name stated by the cited page; the page defines it as a one-tone look, not restrained colour, so it is kept apart from ヌーディーメイク"}
 {"list": "web", "row": "drag queen makeup", "outcome": "left-out", "key_or_id": null, "reason": "narrower than drag makeup (Her Campus names drag kings and queens), so not a synonym"}
-{"list": "web", "row": "偽素顏妝", "outcome": "added", "key_or_id": "makeup:suppin", "reason": "name stated by the cited page; it describes the same look (seems bare, evened tone), but no page read equates it with すっぴん風メイク; doubt noted"}
+{"list": "web", "row": "偽素顏妝", "outcome": "added", "key_or_id": "makeup:wei-suyan", "reason": "own entry with texts from the cited page; no page read equates it with すっぴん風メイク, so it is not merged"}
 {"list": "web", "row": "すっぴんメイク", "outcome": "added", "key_or_id": "makeup:suppin", "reason": "name stated by the cited page; it uses the word for すっぴん風メイク"}
 {"list": "web", "row": "素顏妝", "outcome": "left-out", "key_or_id": null, "reason": "no opened page uses 素顏妝 by itself; the bare-face look is reachable as 偽素顏妝"}
 {"list": "web", "row": "水蜜桃妝", "outcome": "left-out", "key_or_id": null, "reason": "the page read uses it for one singer's look, after her nickname, with pastel eye colours; not the peach-coloured look ek-015471"}
