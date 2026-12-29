@@ -16,7 +16,7 @@ TEMPLATE = SKILL / "templates" / "character-file.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
 MARKS = {"你決定的", "AI 補的", "還沒決定"}
 RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
-SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理|めめんち|松岡|配色アイデア帳|鷹氏シミ|いずっち|香川・馬越) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
+SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理|めめんち|松岡|配色アイデア帳|鷹氏シミ|いずっち|香川・馬越|くるみつ|もくり|佐倉おりこ|紅木春|えびも|tia|miya|現代ファッション|メンズ萌え) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
 
 
 def sections(text):
@@ -142,7 +142,7 @@ def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
 
 
 @pytest.mark.parametrize("name", [
-    "concept.md", "body.md", "face-and-hair.md", "costume.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
+    "concept.md", "body.md", "face-and-hair.md", "outfit-styling.md", "costume.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
 ])
 def test_every_section_of_a_method_file_has_a_source(name):
     path = SKILL / "references" / name
