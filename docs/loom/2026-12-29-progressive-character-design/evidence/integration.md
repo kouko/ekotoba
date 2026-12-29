@@ -80,3 +80,30 @@ optional snapshot-dependent case executed.
 Model profiles inherited the host; exact model identifiers, token counts and
 comparable timing are unavailable. No outside-provider review was selected.
 Textual process checks do not establish image recognition or aesthetic gains.
+
+## Final upstream integration and acceptance target
+
+Before formal review, a later fetch found upstream `fa0e6af`, the squash of
+body-mark work already inherited by this branch. Sync first blocked on
+uncommitted direct evidence, then correctly refused overlapping merge conflicts.
+After committing evidence, an implementer resolved the two conflicts in the
+character entry and the earlier change's plan, preserving upstream records and
+the current four-stage source. The resulting merge is
+`8ca9d2b78c693184c1a22ac7481b50c6d108d63f`.
+
+`git diff 1664964..8ca9d2b -- plugin/skills/character-design
+plugin/skills/motif-expansion tests/test_character_design.py
+tests/test_motif_expansion.py` is empty. The only merge additions are the
+previous change's acceptance records and its own package-test exception. That
+exception is not an instruction to skip this change's tests. Focused tests on
+the resolved content passed 42 cases; the complete checker command then passed
+again at 8ca9d2b, recording digest
+`a91e3825649637f8a2f90f4526d86728496f9af7`.
+
+The final sync check returned up to date with upstream fa0e6af and added no
+commit. Both acceptance testers checked out 8ca9d2b in their clean clones,
+repeated setup/CLI smoke and independently confirmed source identity before
+carrying over unaffected dialogue evidence. No adversarial program exists to
+rerun, and no source scope widened, so the six unchanged-source attacks were
+retained rather than redispatched. All seven Acceptance rows work; one of 18
+UI rows remains not verified for actual autonomous two-round repair counting.

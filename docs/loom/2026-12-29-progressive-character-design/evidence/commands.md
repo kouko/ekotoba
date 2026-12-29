@@ -1,0 +1,18 @@
+# Setup and command evidence
+
+Date: 2026-12-29. All clone and fixture artifacts are under /private/tmp/ekotoba-progressive-eval/acceptance-a/.
+
+1. `git clone --no-hardlinks . /private/tmp/ekotoba-progressive-eval/acceptance-a/clone` from the supplied repository: exit 0, `Cloning into ... done.`
+2. In the clone: `git checkout --detach 1664964e69a6fa4871f0564d471ed3c1cf036496`: exit 0, `HEAD is now at 1664964 Merge origin/main into feat/2026-12-29-progressive-character-design`.
+3. Read README installation/use instructions. Chose its directly supported local CLI path, not plugin-cache installation. Loaded character-design main entry, all four stage modules, fields/template and relevant method sources from this clone into this tester's context. README's Claude marketplace installation/restart was not performed: cache installation was excluded by the assignment. This establishes local CLI usability and direct-source load only, not installed-host discovery or activation.
+4. `plugin/skills/visual-lexicon/bin/ekotoba search ジト目`: exit 0, `ek-000852 死魚眼（鄙夷眼神） ジト目 jitome 使用 34273 次 未確認`.
+5. Read existing tests/test_character_design.py and relevant tests/test_plugin.py coverage before choosing manual trials. Those tests exercise template, source, legacy and path contracts; they do not execute the multi-turn conversation flow. Tester B owns their focused pytest execution; tester A ran no pytest, full suite, or package finalization.
+6. Scoped hair edit: `plugin/skills/visual-lexicon/bin/ekotoba find '短髮|ショートヘア|short hair' 'ボブ|bob cut|鮑伯' --limit 3`: exit 0. First group returned ek-000008 短髮 short_hair; second returned ek-000387 波波頭 bob_cut, ek-001185 外翻髮尾 flipped_hair and ek-002939 前長後短波波頭 inverted_bob. Ignored unrelated matches such as facial_hair.
+7. `plugin/skills/visual-lexicon/bin/ekotoba show 'bob_cut'`: exit 0. It records level ends around the head, ordinarily near jaw height, with length range noted. The entry-level source mark is 未確認; visual traits are 已查證. These are not confused with whether the tag matches the requested bob.
+8. `plugin/skills/visual-lexicon/bin/ekotoba check 'bob_cut' 'short_hair'`: exit 0, two inputs and two outputs: `確認 bob_cut bob_cut`; `確認 short_hair short_hair`.
+9. Applied only two edits to the synthetic fixture with apply_patch: `Hair | Long straight low ponytail` became `Hair | Chin-length straight bob; level ends around the jaw` with confirmed bob/short tags. `Ribbon | Red ribbon tied around ponytail` became `Ribbon | Red ribbon; how it is worn is undecided`. Age, role, personality, hair color and both garment rows stayed byte-for-byte as created. The original fixture text is captured by the creation tool call; this was a new untracked file, not a preexisting user file.
+10. `git diff --no-index /dev/null characters/synthetic-hair.md`: exit 1 (normal: a new file differs), displayed only the 27-line synthetic fixture. `git status --short`: exit 0, `?? characters/`. `git rev-parse HEAD`: exit 0, exact expected SHA.
+
+11. Explicit partial-save branch: applied a new characters/synthetic-partial.md fixture after the literal user input in boundaries.md, then ran `cat characters/synthetic-partial.md`: exit 0. Readback retained age 32, woman, radio repairer, selected core, outward chin-length hair and open outline; unknown face, palette, materials and other values were 還沒決定, with 未確認 on decided values not looked up. The file contained no unused alternatives or stage logs. No subsequent lookup command ran in this branch.
+
+No uv command was necessary. No dependency installation, network service, plugin cache, real saved character, image or audio was touched. Full suite remains the station's separate responsibility.
