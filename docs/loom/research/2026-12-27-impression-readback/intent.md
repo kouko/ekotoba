@@ -1,0 +1,17 @@
+# Image impression readback pilot
+
+New three-proposal experiment authorized by the user asking to try a target-unaware agent and make differences visible. Not a rendering of the previous 32 candidates, not a probability-method comparison, and not an adopted character. All added themes, appearance and target impressions are assistant proposals. No production skill changes.
+
+Shared core remains the 16-year-old contemporary Japanese schoolgirl from a repair-shop family, preserving consenting classmates' library-card notes while respecting privacy and learning to ask for help. Proposals use plausible after-school/library-work outfits rather than verified school uniform regulations.
+
+Targets are written BEFORE generation and before the reviewer sees anything. Concrete motifs and intended impressions:
+
+- A: ring-bound book plus repair-shop workwear. Target: dependable, durable, approachable; avoid looking neglected, impoverished or intimidating. Large squared short jacket, one whole replacement sleeve, repeated parallel joins, broad frame, thin closed ring folio. Predicted visual reading: coherent repaired structure may imply continued use and practical care; square mass and broad shoulders may also read heavy, stern or adult. These are predictions, not observed audience reactions.
+- B: envelope plus rainwear. Target: careful, protective, clear boundaries; avoid reading as cold, secretive or refusing contact. Diagonal overlapping cape-jacket, opaque pocket/envelope, narrow frame and long flat ponytail. Predicted reading: overlapping closed surfaces may suggest protection; closed hands and narrow eyes may instead suggest withdrawal. Do not claim viewers must infer consent or privacy ethics from clothing.
+- C: accordion file plus folding umbrella construction. Target: adaptable, light, willing to cooperate; avoid looking childish, scattered or merely fashionable. Short jacket with broad expandable side folds, compact ribbed card case, short wavy hair, one blank card offered forward. Predicted reading: expandable repeated folds and a passing gesture may suggest mobility/sharing; visual complexity or a one-off gesture may fail as stable identity.
+
+The author explains the expected feelings here; these target words, motifs, story and justifications are NOT sent to the impression reviewer. The image prompt describes visible forms only. Rendering style, view, background, finish and scale are shared. Colors, faces, body shapes and poses vary as parts of each complete proposal, so this cannot isolate which single visual element causes a feeling.
+
+Reviewer receives only a neutrally labelled image and reports first impressions, visible supporting evidence, alternative readings and uncertainty. It must not infer exact biography or confirm intended goals it has not seen. No beauty ranking, made-up confidence percentages or claims to represent human viewers. A same-model fresh context reduces direct target anchoring but is not an independent human perception study. Image rendering fidelity is checked by the host separately from target alignment.
+
+Minimum check: inspect actual image for the three designs, all feet, head studies, objects and key construction differences; retain deviations. Compare reviewer observations to the preregistered targets, distinguishing direct matches, partial matches, conflicts and unmentioned goals. A non-mention is not proof an impression is absent. No automatic skill edits based on one image and one reader.

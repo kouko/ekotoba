@@ -1,0 +1,1 @@
+Generate exactly eight complete visual concepts. Include both typical and less typical plausible designs, without equating unusualness with quality. Leave each probability field null. Do not choose a winner.

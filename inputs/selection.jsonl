@@ -15663,3 +15663,18 @@
 {"id": null, "key": "zun_(style)", "status": "rejected", "reason": "特定作者的畫風名稱", "core": false, "origin": "ai"}
 {"id": "ek-001901", "key": "zzz", "status": "selected", "reason": null, "core": false}
 {"id": "ek-001211", "key": "|_|", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015064", "key": "straight_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015065", "key": "arched_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015066", "key": "rounded_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015067", "key": "crescent_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015068", "key": "soft_arched_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015069", "key": "thin_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015070", "key": "upturned_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015071", "key": "drooping_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015072", "key": "sword_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015073", "key": "willow_leaf_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015074", "key": "unibrow", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015075", "key": "bleached_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015076", "key": "sparse_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015077", "key": "white_eyebrows", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015078", "key": "eyebrows_visible_through_hair", "status": "selected", "reason": null, "core": false}

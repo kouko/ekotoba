@@ -1,0 +1,24 @@
+{
+  "shared_input": "common.md",
+  "conditions": [
+    "no-probability.md",
+    "with-probability.md"
+  ],
+  "input_sha256": {
+    "common.md": "3a1d74b404215357795c4a3efe8afdd3451b5a11f8cbdba7768936d1938169dd",
+    "no-probability.md": "cc1d0be2121439656395ae13dd686917815503d2a25714f4f8c083a2e45e6bb5",
+    "with-probability.md": "3c003d4f36dda2b2673f4aa7e90231f0ed8eaa190d48a11e5a2c2293c11e30e6"
+  },
+  "planned_runs": 4,
+  "candidates_per_run": 8,
+  "model": "inherited; exact revision unavailable",
+  "effort": "inherited; no override",
+  "timing_and_tokens": "unavailable; no speed or cost comparison",
+  "status": "text-pilot-complete-human-preference-pending",
+  "observed_runs": 4,
+  "observed_candidates": 32,
+  "reviewer": "fresh-context inherited-model agent; method labels and probabilities removed; no human preference yet",
+  "content_review_ids_verified": 32,
+  "production_skill_modified": false,
+  "images_generated_this_round": false
+}

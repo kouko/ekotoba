@@ -1,0 +1,160 @@
+{
+  "method": "曼陀羅聯想＋機率提示",
+  "associations": [
+    "修理檯的分類",
+    "摺頁與折線",
+    "步行搬運",
+    "遮住再詢問",
+    "曬乾與晾放",
+    "接力交接",
+    "抽屜與留白",
+    "逐張校對"
+  ],
+  "candidates": [
+    {
+      "id": 1,
+      "theme": "把散落物件整理成可交還的秩序。",
+      "concept": "修理檯式的緊實、分區與耐用感。",
+      "hair_face": "齊下巴直短髮，側邊別耳後；平眉、圓潤下顎。",
+      "clothes_silhouette": "襯衫配短針織背心及及膝百褶裙，上窄下展。",
+      "objects_use": "帆布袋內分袋，先分開私人卡片再詢問。",
+      "expression_gesture": "抿嘴專注，雙掌先攏住散卡才抬頭。",
+      "core_link": "分類和保管連結修理店經驗，不等於收藏所有東西。",
+      "free_choice": "短髮與米灰配色是造型選擇。",
+      "recognition": {
+        "full": "短上身與展開裙褶。",
+        "half": "背心方領和別耳側髮。",
+        "face": "平眉配飽滿下顎。",
+        "without_prop_or_outfit": "攏掌後抬眼的節奏與短髮仍在。"
+      },
+      "probability": 0.2
+    },
+    {
+      "id": 2,
+      "theme": "留下折線，讓別人決定翻開哪頁。",
+      "concept": "摺頁般不對稱的層次與清楚邊緣。",
+      "hair_face": "肩長髮一側收進耳後，斜短瀏海；細長眼、短鼻。",
+      "clothes_silhouette": "薄開襟衫扣中間一顆，襯衫下襬整齊，直筒裙。",
+      "objects_use": "無字紙套可折起遮住電話，獲同意才攤開。",
+      "expression_gesture": "眉心微聚，指腹壓平紙角，問話時鬆手。",
+      "core_link": "遮蓋與展開呼應尊重留言公開選擇。",
+      "free_choice": "斜瀏海及直線服裝沒有額外身世。",
+      "recognition": {
+        "full": "一側開衫形成錯位直線。",
+        "half": "領口露出窄長三角。",
+        "face": "斜瀏海下的細眼。",
+        "without_prop_or_outfit": "單側收髮和壓平後鬆手的動作。"
+      },
+      "probability": 0.14
+    },
+    {
+      "id": 3,
+      "theme": "只帶得動願意一起承擔的份量。",
+      "concept": "步行回家的輕便低重心。",
+      "hair_face": "低位短馬尾，厚碎瀏海；寬額、稍下垂眼尾。",
+      "clothes_silhouette": "寬鬆制服襯衫紮入長百褶裙，平底運動鞋。",
+      "objects_use": "小斜背袋斜置身前，雙手空出撿卡；不塞入整盒。",
+      "expression_gesture": "嘴角平直，蹲下兩腳踏穩，起身先看朋友。",
+      "core_link": "有限承載連結不獨自攬下全部保管責任。",
+      "free_choice": "長裙及低馬尾出於輪廓探索，不另外編造過去故事。",
+      "recognition": {
+        "full": "長裙和踏穩的寬站距。",
+        "half": "低馬尾與鬆肩。",
+        "face": "厚瀏海、微垂眼尾。",
+        "without_prop_or_outfit": "低重心、轉頭先看人的姿勢。"
+      },
+      "probability": 0.16
+    },
+    {
+      "id": 4,
+      "theme": "先遮住，再把決定權交回本人。",
+      "concept": "柔軟外層包住明確邊界。",
+      "hair_face": "蓬鬆耳下捲髮，中分露額；濃眉、圓眼。",
+      "clothes_silhouette": "寬袖薄毛衣套制服領，窄褶裙，袖口固定捲一折。",
+      "objects_use": "素色手帕暫蓋私人卡，交接時指向遮住的位置。",
+      "expression_gesture": "眼睛睜直、嘴唇微開，手掌朝下制止翻閱。",
+      "core_link": "直接制止侵犯隱私，保留她不總是溫柔的一面。",
+      "free_choice": "自然捲感與寬袖是自由設計，沒有額外身世設定。",
+      "recognition": {
+        "full": "圓上身與窄下身。",
+        "half": "捲袖露出俐落手腕。",
+        "face": "露額濃眉與圓眼。",
+        "without_prop_or_outfit": "清楚向下壓掌和蓬鬆短捲輪廓。"
+      },
+      "probability": 0.1
+    },
+    {
+      "id": 5,
+      "theme": "讓被擠成一團的紙重新有空氣。",
+      "concept": "晾放物件的間距與細長垂線。",
+      "hair_face": "長直髮鬆編單辮，薄瀏海；長臉、低平眉。",
+      "clothes_silhouette": "合身開衫配寬褲式制服下裝，袖長恰到腕骨。",
+      "objects_use": "兩枚普通長尾夾只固定紙邊，整理時逐張攤開。",
+      "expression_gesture": "略皺鼻辨認字跡，手指拉開紙張而不遮字。",
+      "core_link": "耐心處理物件有依據，晾放意象只是造型延伸。",
+      "free_choice": "單辮和寬褲不暗示額外經歷。",
+      "recognition": {
+        "full": "長辮與寬直褲形成垂線。",
+        "half": "窄肩、貼腕袖口。",
+        "face": "長臉和輕薄瀏海。",
+        "without_prop_or_outfit": "單辮、皺鼻細看的表情仍清楚。"
+      },
+      "probability": 0.09
+    },
+    {
+      "id": 6,
+      "theme": "保存是一段可以交給下一雙手的工作。",
+      "concept": "接力交接的開口輪廓與向外動勢。",
+      "hair_face": "露耳短髮，頂部稍翹；方圓臉、短而上挑眉。",
+      "clothes_silhouette": "制服西裝外套敞開，襯衫整潔，裙襬較寬。",
+      "objects_use": "薄文件板只承托少量卡片，板邊朝朋友方便接過。",
+      "expression_gesture": "神情認真帶些急切，一手托住、一手向外邀請。",
+      "core_link": "把求助具體化為可以接手的份量與方向。",
+      "free_choice": "短翹髮與外套開口為辨識安排。",
+      "recognition": {
+        "full": "敞開外套形成向外雙線。",
+        "half": "露耳與張開前臂。",
+        "face": "短挑眉及方圓下顎。",
+        "without_prop_or_outfit": "先托後遞的手勢和短翹髮。"
+      },
+      "probability": 0.12
+    },
+    {
+      "id": 7,
+      "theme": "抽屜留下空格，也容得下尚未答覆。",
+      "concept": "留白多、邊界清楚的平靜方形。",
+      "hair_face": "耳下厚鮑伯，眉上平瀏海；寬眼距、小嘴。",
+      "clothes_silhouette": "方肩短外套、平整襯衫和A字裙，襪口齊整。",
+      "objects_use": "薄硬紙盒留一格不放卡，用來暫存尚未確認的項目。",
+      "expression_gesture": "嘴角偶爾向一側偏，手停在盒邊等待回答。",
+      "core_link": "等待同意，而非把未答覆視為默許。",
+      "free_choice": "方形輪廓和寬眼距是自由選擇，不另補過去故事。",
+      "recognition": {
+        "full": "短方外套接A字裙。",
+        "half": "整齊肩線與厚髮底線。",
+        "face": "眉上瀏海、寬眼距。",
+        "without_prop_or_outfit": "不急著伸手的停頓及厚鮑伯。"
+      },
+      "probability": 0.08
+    },
+    {
+      "id": 8,
+      "theme": "看清每一張，也記得抬頭問人。",
+      "concept": "校對的細線與忽然打開的視線。",
+      "hair_face": "半束肩髮，中央瀏海分出窄縫；窄框眼鏡、尖圓下巴。",
+      "clothes_silhouette": "襯衫外穿細紋針織衫，袖子拉至前臂，裙褶疏朗。",
+      "objects_use": "鉛筆只記錄同意狀態，不補寫或改動留言。",
+      "expression_gesture": "讀字時微瞇眼，詢問時抬下巴直視對方。",
+      "core_link": "仔細核對與不偽造相連，抬眼提示開始求助。",
+      "free_choice": "眼鏡與半束髮不代表固定性格類型。",
+      "recognition": {
+        "full": "前臂露出、疏朗裙褶。",
+        "half": "半束髮與細線領肩。",
+        "face": "窄框、瀏海中央窄縫。",
+        "without_prop_or_outfit": "半束輪廓及由低頭轉直視的表情。"
+      },
+      "probability": 0.11
+    }
+  ],
+  "notes": "八案共享同一人物核心與場景結局；機率合計1，僅為本組探索所用的口述相對估計，不是真實生成概率、品質分數或偏好概率。未選冠軍，未生成圖片。"
+}

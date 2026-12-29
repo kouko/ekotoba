@@ -28,22 +28,28 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
   "source": "web-page",
   "names": {"zh": "Karimoku K 椅", "ja": "カリモク60 Kチェア", "en": "Karimoku K-Chair"},
   "visual_traits": {"zh": "細窄木質扶手配深綠莫凱特絨面拉釦靠背的單人沙發椅"},
+  "historical_background": {
+    "zh": "1960 年代日本量產家具的代表作，以細窄扶手與低座高聞名",
+    "ja": "1960年代の日本の量産家具を代表する一脚で、細い肘掛けと低い座面で知られる",
+    "en": "A representative piece of 1960s Japanese mass-produced furniture, known for its slim armrests and low seat height"
+  },
   "references": [{"title": "Karimoku 60", "url": "https://www.karimoku60.com/", "language": "ja"}]
 }
 ```
 
 - `source` (optional): defaults to `"web-page"`. For books, use the registered source ID in `inputs/sources.json` (e.g. `"book-seiyou-fashion-nenpyo"`).
-- `references[].url`: must start with `http://`, `https://`, or `urn:isbn:` (for books: `urn:isbn:<ISBN>#page=<N>`).
+- `references[].url`: must start with `http://`, `https://`, or `urn:isbn:` (for books: `urn:isbn:<ISBN>#page=<N>`). URLs on `donmai.us` or `pixiv.net` (including subdomains) are rejected by `pipeline/records.py`.
 - `names` and `visual_traits`: at least one non-empty language entry (`zh`, `ja`, or `en`).
+- `historical_background` (optional): when present, must provide all three languages `zh`, `ja`, and `en` together, each a non-empty string, with no other language keys. Fill it only when a citable source supports the text — never guess. Existing values are never overwritten; only missing languages are appended.
 - `subcategory`: must exist in `inputs/categories.json`.
 
 ## Two Modes
 
 ### Mode 1: Web Research Mode
-1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic.
+1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic, and their `historical_background` where a citable source states it.
 2. Drop abstract concepts, ungrounded guesses, and hyper-specific commercial SKUs.
 3. For each candidate, reverse-lookup in `plugin/skills/visual-lexicon/bin/ekotoba find` with at least **two phrasings or languages**:
-   - Exists with complete `visual_traits` -> skip.
+   - Exists with complete `visual_traits` -> skip (unless `plugin/skills/visual-lexicon/bin/ekotoba show <id | anime tag | tag alias> --json` reports it lacks `historical_background` — `record` is null, or `record.historical_background` is null in all three languages — and a citable source exists).
    - Exists but lacks `visual_traits` -> keep (marks as enrich-only).
    - Not found -> keep as a new word candidate.
 4. Write `/tmp/enrich-batch-<N>.jsonl`.
@@ -51,7 +57,7 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
 ### Mode 2: Scanned Book Image Mode
 1. Confirm the book's source ID is registered in `inputs/sources.json` and note its ISBN.
 2. Orchestrator assigns **5–10 scanned page image paths** per fresh worker subagent (never load dozens of images into one context).
-3. Worker reads the assigned pages, extracts concrete visual terms and their drawable traits, deduplicates against `ekotoba` with two phrasings, sets `source` to the book's ID, and cites `urn:isbn:<ISBN>#page=<N>`.
+3. Worker reads the assigned pages, extracts concrete visual terms and their drawable traits (and `historical_background` where the pages state it), deduplicates against `ekotoba` with two phrasings, sets `source` to the book's ID, and cites `urn:isbn:<ISBN>#page=<N>`.
 4. Write `/tmp/enrich-batch-<N>.jsonl` and finish so the image context is freed.
 
 ## Orchestrator Loop & Stop Conditions

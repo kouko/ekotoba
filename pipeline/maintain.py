@@ -364,6 +364,7 @@ def _add_words(arguments, places):
         subcat = row.get("subcategory")
         names = row.get("names")
         traits = row.get("visual_traits")
+        background = row.get("historical_background")
         refs = row.get("references")
         if not isinstance(key, str) or not key.strip():
             raise Refused(f"第 {idx} 行缺少合法的 key")
@@ -377,6 +378,17 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
         if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
             raise Refused(f"第 {idx} 行缺少 visual_traits（至少需一種語言）")
+        for field, values in (("names", names), ("visual_traits", traits)):
+            unknown = sorted(set(values) - set(LANGUAGES))
+            if unknown:
+                raise Refused(f"第 {idx} 行 {field} 語言代碼不合法：{'、'.join(unknown)}")
+        if "historical_background" in row:
+            if (
+                not isinstance(background, dict)
+                or set(background) != set(LANGUAGES)
+                or not all(isinstance(background[lang], str) and background[lang].strip() for lang in LANGUAGES)
+            ):
+                raise Refused(f"第 {idx} 行 historical_background 需 zh、ja、en 三種語言皆為非空字串")
         if not isinstance(refs, list) or not refs:
             raise Refused(f"第 {idx} 行缺少 references")
         for ref in refs:
@@ -386,6 +398,10 @@ def _add_words(arguments, places):
                 or (url.startswith("urn:isbn:") and re.fullmatch(r"urn:isbn:[0-9Xx-]+(?:#page=\d+)?", url))
             ):
                 raise Refused(f"第 {idx} 行 reference url 格式不合法：{url}")
+        urls = [ref["url"] for ref in refs]
+        duplicated = sorted({url for url in urls if urls.count(url) > 1})
+        if duplicated:
+            raise Refused(f"第 {idx} 行 references 有重複的 url：{'、'.join(duplicated)}")
         rows.append(row)
 
     selection_path = inputs / "selection.jsonl"
@@ -401,10 +417,10 @@ def _add_words(arguments, places):
         (int(m.group(1)) for r in selection_rows if (m := re.fullmatch(r"ek-(\d+)", r.get("id") or ""))),
         default=0,
     )
-    existing_traits = {
-        (r["id"], r["language"])
+    existing_values = {
+        (r["id"], r["field"], r["language"])
         for r in research_rows
-        if r.get("field") == "visual_traits" and r.get("value")
+        if r.get("field") in ("visual_traits", "historical_background") and r.get("value")
     }
 
     today = datetime.date.today().isoformat()
@@ -427,74 +443,69 @@ def _add_words(arguments, places):
         ]
         first_url = refs[0]["url"]
 
+        row_texts = [
+            (field, lang, val.strip())
+            for field in ("visual_traits", "historical_background")
+            for lang, val in (row.get(field) or {}).items()
+            if isinstance(val, str) and val.strip()
+        ]
+
         if key in existing_ids:
             entry_id = existing_ids[key]
-            missing_langs = [
-                (lang, val.strip())
-                for lang, val in row["visual_traits"].items()
-                if isinstance(val, str) and val.strip() and (entry_id, lang) not in existing_traits
+            pending = [
+                (field, lang, val)
+                for field, lang, val in row_texts
+                if (entry_id, field, lang) not in existing_values
             ]
-            if not missing_langs:
+            if not pending:
                 skipped += 1
                 continue
-            for lang, val in missing_langs:
-                new_research.append({
-                    "id": entry_id,
-                    "field": "visual_traits",
-                    "language": lang,
-                    "value": val,
-                    "derived_from": [source] if source != "web-page" else [],
-                    "origin_language": lang,
-                    "references": refs,
-                    "origin_language_note": None,
-                })
-                existing_traits.add((entry_id, lang))
             enriched += 1
-            continue
+        else:
+            max_num += 1
+            entry_id = f"ek-{max_num:06d}"
+            existing_ids[key] = entry_id
+            new_style_terms.append({"key": key})
+            new_design_words.append({
+                "key": key,
+                "names": {
+                    lang: {"value": val.strip(), "source": source, "url": first_url}
+                    for lang, val in row["names"].items()
+                    if isinstance(val, str) and val.strip()
+                },
+            })
+            new_selection.append({
+                "id": entry_id,
+                "key": key,
+                "status": "selected",
+                "reason": None,
+                "core": False,
+            })
+            new_decisions.append({
+                "key": key,
+                "domain": domain_id,
+                "category": cat_id,
+                "subcategory": subcat,
+                "secondary_categories": row.get("secondary_categories") or [],
+                "source": "ekotoba",
+                "origin": "ai",
+                "derived_from": [source] if source != "web-page" else [],
+            })
+            pending = row_texts
+            added += 1
 
-        max_num += 1
-        entry_id = f"ek-{max_num:06d}"
-        existing_ids[key] = entry_id
-        new_style_terms.append({"key": key})
-        new_design_words.append({
-            "key": key,
-            "names": {
-                lang: {"value": val.strip(), "source": source, "url": first_url}
-                for lang, val in row["names"].items()
-                if isinstance(val, str) and val.strip()
-            },
-        })
-        new_selection.append({
-            "id": entry_id,
-            "key": key,
-            "status": "selected",
-            "reason": None,
-            "core": False,
-        })
-        new_decisions.append({
-            "key": key,
-            "domain": domain_id,
-            "category": cat_id,
-            "subcategory": subcat,
-            "secondary_categories": row.get("secondary_categories") or [],
-            "source": "ekotoba",
-            "origin": "ai",
-            "derived_from": [source] if source != "web-page" else [],
-        })
-        for lang, val in row["visual_traits"].items():
-            if isinstance(val, str) and val.strip():
-                new_research.append({
-                    "id": entry_id,
-                    "field": "visual_traits",
-                    "language": lang,
-                    "value": val.strip(),
-                    "derived_from": [source] if source != "web-page" else [],
-                    "origin_language": lang,
-                    "references": refs,
-                    "origin_language_note": None,
-                })
-                existing_traits.add((entry_id, lang))
-        added += 1
+        for field, lang, val in pending:
+            new_research.append({
+                "id": entry_id,
+                "field": field,
+                "language": lang,
+                "value": val,
+                "derived_from": [source] if source != "web-page" else [],
+                "origin_language": lang,
+                "references": refs,
+                "origin_language_note": None,
+            })
+            existing_values.add((entry_id, field, lang))
 
     def _append(path, items):
         if not items:

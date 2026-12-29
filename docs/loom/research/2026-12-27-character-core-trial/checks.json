@@ -1,0 +1,20 @@
+[
+  {
+    "source": "mandala-output.json",
+    "count": 8,
+    "probability_sum": null,
+    "sha256": "a43cb6a8793fa82643eb15ccb2bc438281088c45b9de0eceb60efca349d84c65"
+  },
+  {
+    "source": "direct-output.json",
+    "count": 8,
+    "probability_sum": null,
+    "sha256": "6669bdd9e9ec6513b42a6c82ad5f3e00ea4ea1a0e1c785ea3941751b19ec9564"
+  },
+  {
+    "source": "mandala-vs-output.json",
+    "count": 8,
+    "probability_sum": 1.0,
+    "sha256": "b23c567cb0781f4a290a1a56a661b332d1291cd472dc7c6f7c9b1e9d40e9784a"
+  }
+]

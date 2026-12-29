@@ -1,0 +1,26 @@
+{
+  "P1": {
+    "version": "v2",
+    "original_label": "A"
+  },
+  "P2": {
+    "version": "v1",
+    "original_label": "A"
+  },
+  "P3": {
+    "version": "v1",
+    "original_label": "C"
+  },
+  "P4": {
+    "version": "v2",
+    "original_label": "C"
+  },
+  "P5": {
+    "version": "v1",
+    "original_label": "B"
+  },
+  "P6": {
+    "version": "v2",
+    "original_label": "B"
+  }
+}

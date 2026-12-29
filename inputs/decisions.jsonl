@@ -15057,3 +15057,18 @@
 {"key": "zouri", "domain": "visual-basics", "category": "clothing", "subcategory": "clothing/footwear-hosiery", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["amenorira", "danbooru-wiki", "wangjue520"]}
 {"key": "zzz", "domain": "visual-basics", "category": "overlays", "subcategory": "overlays/manga", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": ["amenorira", "danbooru-wiki", "wangjue520"]}
 {"key": "|_|", "domain": "visual-basics", "category": "face", "subcategory": "face/eye-shape", "secondary_categories": ["face/expression"], "source": "ekotoba", "origin": "ai", "derived_from": ["amenorira", "danbooru-wiki", "wangjue520"]}
+{"key": "straight_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "arched_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "rounded_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "crescent_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "soft_arched_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "thin_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "upturned_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "drooping_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "sword_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "willow_leaf_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "unibrow", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "bleached_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "sparse_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "white_eyebrows", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "eyebrows_visible_through_hair", "domain": "visual-basics", "category": "face", "subcategory": "face/eyebrows", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}

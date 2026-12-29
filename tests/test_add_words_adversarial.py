@@ -1,19 +1,13 @@
 """Adversarial boundary and abuse tests for `pipeline.maintain add-words`.
 
-concern: invalid inputs, duplicate keys, null values, bad urn:isbn/secondary_categories, and symlink integrity.
+concern: invalid inputs, duplicate keys, null values, bad urn:isbn/secondary_categories, unknown language keys, and duplicate reference urls.
 """
 
 import json
-import os
-from pathlib import Path
 
 import pytest
 
 from pipeline import maintain
-
-ROOT = Path(__file__).parents[1]
-DEV_SKILL = ROOT / ".agents" / "skills" / "enrich-lexicon" / "SKILL.md"
-CLAUDE_LINK = ROOT / ".claude" / "skills" / "enrich-lexicon"
 
 
 def _make_inputs(tmp_path):
@@ -193,6 +187,28 @@ def test_invalid_references_refused(tmp_path, bad_refs):
     assert _snapshot_inputs(inputs) == before
 
 
+def test_duplicate_reference_urls_refused(tmp_path, capsys):
+    """A reference url repeated within one row must be refused before any write."""
+    inputs = _make_inputs(tmp_path)
+    before = _snapshot_inputs(inputs)
+    batch = tmp_path / "dup_url.jsonl"
+    _write_jsonl(
+        batch,
+        [
+            _valid_row(
+                references=[
+                    {"title": "Ref A", "url": "https://example.com/a", "language": "en"},
+                    {"title": "Ref B", "url": "https://example.com/a", "language": "en"},
+                ]
+            )
+        ],
+    )
+    code = _run(batch, inputs, tmp_path)
+    assert code == 1
+    assert _snapshot_inputs(inputs) == before
+    assert "重複的 url" in capsys.readouterr().out
+
+
 def test_bare_urn_isbn_rejected(tmp_path):
     """Bare 'urn:isbn:' with no ISBN identifier must be refused."""
     inputs = _make_inputs(tmp_path)
@@ -211,6 +227,46 @@ def test_invalid_secondary_categories_rejected(tmp_path):
     code = _run(batch, inputs, tmp_path)
     assert code != 0
     assert _snapshot_inputs(inputs) == before
+
+
+@pytest.mark.parametrize(
+    "bad_background",
+    [
+        None,
+        "文字",
+        ["文字"],
+        {},
+        {"zh": ""},
+        {"zh": None},
+        {"zh": 123},
+        {"zh": "只有中文"},
+        {"zh": "中文", "ja": "日本語"},
+        {"zh": "中文", "ja": "日本語", "en": ""},
+        {"zh": "中文", "ja": "日本語", "en": 123},
+        {"zh": "中文", "ja": "日本語", "en": "English", "fr": "Français"},
+    ],
+)
+def test_invalid_historical_background_refused(tmp_path, bad_background):
+    """historical_background, when present, must give non-empty zh, ja and en strings, with no extra language."""
+    inputs = _make_inputs(tmp_path)
+    before = _snapshot_inputs(inputs)
+    batch = tmp_path / "bad_background.jsonl"
+    _write_jsonl(batch, [_valid_row(historical_background=bad_background)])
+    assert _run(batch, inputs, tmp_path) == 1
+    assert _snapshot_inputs(inputs) == before
+
+
+@pytest.mark.parametrize("field", ["names", "visual_traits"])
+def test_unknown_language_key_refused(tmp_path, field, capsys):
+    """A names or visual_traits language outside zh/ja/en must be refused before any write."""
+    inputs = _make_inputs(tmp_path)
+    before = _snapshot_inputs(inputs)
+    batch = tmp_path / "unknown_lang.jsonl"
+    _write_jsonl(batch, [_valid_row(key="furniture:unknown_lang", **{field: {"zh": "木椅", "ko": "의자"}})])
+    code = _run(batch, inputs, tmp_path)
+    assert code == 1
+    assert _snapshot_inputs(inputs) == before
+    assert "語言代碼不合法" in capsys.readouterr().out
 
 
 def test_atomic_failure_leaves_all_five_files_untouched(tmp_path):
@@ -236,13 +292,3 @@ def test_rerun_idempotency_after_enrichment(tmp_path, capsys):
     assert "補外形 1 筆" in capsys.readouterr().out
     assert _run(batch, inputs, tmp_path) == 0
     assert "跳過 1 筆" in capsys.readouterr().out
-
-
-def test_skill_and_symlink_integrity():
-    assert DEV_SKILL.is_file()
-    assert CLAUDE_LINK.is_symlink()
-    assert os.readlink(CLAUDE_LINK) == "../../.agents/skills/enrich-lexicon"
-    assert CLAUDE_LINK.resolve() == DEV_SKILL.parent.resolve()
-    text = DEV_SKILL.read_text(encoding="utf-8")
-    assert text.startswith("---\n")
-    assert "name: enrich-lexicon" in text

@@ -1,0 +1,73 @@
+{
+  "input_mode": "text_only",
+  "images_viewed": false,
+  "readings": [
+    {
+      "label": "P1",
+      "impressions": [
+        {"feeling": "厚實穩當", "evidence": "肩較寬，身形平直結實"},
+        {"feeling": "樸實耐用", "evidence": "赭黃色棉斜紋短工作外套"},
+        {"feeling": "沉靜而放鬆", "evidence": "手指鬆開，手臂不夾緊軀幹"}
+      ],
+      "alternative_reading": "「嘴角平」也可能帶來拘謹或缺乏反應的觀感；放鬆的手臂不保證她願意交談。",
+      "stable_vs_momentary": "寬肩、短髮與下顎輪廓屬較穩定外貌；工作外套是可更換穿著；站直、閉口與鬆手屬當下姿態，即使文字稱為通常也非固定性格。",
+      "not_established": "不能確定職業、勞動經驗、待人態度、實際力量或卡冊用途。"
+    },
+    {
+      "label": "P2",
+      "impressions": [
+        {"feeling": "方正硬朗", "evidence": "粗平眉"},
+        {"feeling": "俐落務實", "evidence": "上身呈方形，兩個大長方貼袋"},
+        {"feeling": "收斂端整", "evidence": "一手托底，一手平放封面"}
+      ],
+      "alternative_reading": "雙手拿冊也可讀作單純方便攜帶；「閉口，嘴角平」可能是中性休息表情，未必嚴厲。",
+      "stable_vs_momentary": "體格、眉眼形與嘴形較穩定；拼色外套及卡冊屬造型物件；雙手位置、站姿與平嘴角屬可變動的呈現。",
+      "not_established": "不能確定她是否守規矩、擅長修理、難接近，或正在保護卡冊內容。"
+    },
+    {
+      "label": "P3",
+      "impressions": [
+        {"feeling": "圓潤活潑", "evidence": "圓橢圓臉，臉頰較寬"},
+        {"feeling": "有俏皮感", "evidence": "閉口小嘴一邊嘴角略抬"},
+        {"feeling": "帶有互動邀請感", "evidence": "另一手在腰前略向外遞一張空白卡"}
+      ],
+      "alternative_reading": "單側嘴角略抬也可讀成揶揄或有所保留；遞卡可能只是完成動作，不代表熱情。",
+      "stable_vs_momentary": "緊湊體格、臉頰與圓眼較穩定；波髮及摺片衣裝是造型；抬嘴角與遞卡屬表情和姿態。",
+      "not_established": "不能確定幽默感、卡片內容、遞卡目的、對象或真實情緒。"
+    },
+    {
+      "label": "P4",
+      "impressions": [
+        {"feeling": "柔和親近", "evidence": "中等粗弧眉，圓眼"},
+        {"feeling": "自然輕鬆", "evidence": "小嘴自然微分"},
+        {"feeling": "有接觸對方的動勢", "evidence": "另一手在腰前略向外遞一張空白卡"}
+      ],
+      "alternative_reading": "微分的嘴也可能讓人想到遲疑、出神或正要說話；圓眼並不足以判定親切。",
+      "stable_vs_momentary": "圓橢圓臉、較寬臉頰與眼形屬較穩定外貌；衣裝和髮型可更換；唇間細縫、等高嘴角及遞卡動作屬當下表情姿態。",
+      "not_established": "不能確定是否正在說話、感到驚訝、樂於分享，或卡片具有何種意義。"
+    },
+    {
+      "label": "P5",
+      "impressions": [
+        {"feeling": "修長端整", "evidence": "窄肩，頸長，長橢圓臉"},
+        {"feeling": "含蓄而有封閉感", "evidence": "扣件大多藏在覆面下"},
+        {"feeling": "正式疏淡", "evidence": "雙手在下腹前拿一個小米白文件信封"}
+      ],
+      "alternative_reading": "覆面與閉合信封也可能只是防雨或日常服裝設計；「閉口不笑」可讀作平靜，未必冷漠。",
+      "stable_vs_momentary": "高身材、長頸與狹長眼形較穩定；低馬尾和披衣是可更換造型；雙手持信封、正直站立與不笑屬姿態表情。",
+      "not_established": "不能確定是否隱瞞事情、重視隱私、具有權威，或信封內容與重要程度。"
+    },
+    {
+      "label": "P6",
+      "impressions": [
+        {"feeling": "清整修長", "evidence": "束成一條平整低馬尾"},
+        {"feeling": "明快有層次", "evidence": "領口至胸前露出一整塊白襯衫面"},
+        {"feeling": "有示意或邀請感", "evidence": "另一手在腰側攤開，掌心斜向上"}
+      ],
+      "alternative_reading": "攤掌也可能是詢問、說明或困惑；「閉口不笑」仍可能使整體顯得克制。",
+      "stable_vs_momentary": "高窄體格、長臉與眉眼結構較穩定；白襯衫露出比例及圓扣是穿著設計；持信封、攤掌及肘部空隙屬姿態。",
+      "not_established": "不能確定是在歡迎、索取、解釋或拒絕，也不能從服裝判定社會地位或人格。"
+    }
+  ],
+  "limitations": "僅依六段文字各自形成第一印象，未觀看圖片。文字無法驗證實際比例、色彩、線條強度、視角、材質呈現或觀者間的一致性；印象詞描述外觀帶來的感受，不是人物道德、心理或行為事實。"
+}
