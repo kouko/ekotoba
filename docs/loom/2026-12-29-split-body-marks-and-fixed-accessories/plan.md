@@ -21,3 +21,4 @@ One coherent wave updates the character-design template, definitions, method gui
 ## Risks
 1. Splitting sections changes template headings tested by `tests/test_character_design.py`; keep `fields.md` section order synchronized 1-to-1 with `templates/character-file.md` (agent-decided).
 2. Adding method guidance without `[own suggestion]` or book/URL citations breaks `test_every_section_of_a_method_file_has_a_source`; cite every new or edited method section (agent-decided).
+3. skipped-by-instruction: package-tests 2026-12-29
