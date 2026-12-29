@@ -3658,7 +3658,7 @@
 {"key": "makeup:takoukan", "names": {"ja": {"value": "多幸感メイク", "source": "web-page", "url": "https://www.fun-japan.jp/jp/articles/14491"}}}
 {"key": "makeup:chiborg", "names": {"ja": {"value": "チャイボーグメイク", "source": "web-page", "url": "https://www.biteki.com/603350/"}}}
 {"key": "makeup:chuugoku", "names": {"ja": {"value": "中国メイク", "source": "web-page", "url": "https://gendai.media/articles/-/75134"}}}
-{"key": "makeup:douyin", "names": {"en": {"value": "Douyin makeup", "source": "web-page", "url": "https://fashionjournal.com.au/beauty/douyin-makeup/"}}}
+{"key": "makeup:douyin", "names": {"en": {"value": "Douyin makeup", "source": "web-page", "url": "https://fashionjournal.com.au/beauty/douyin-makeup/"}, "zh": {"value": "抖音妝", "source": "web-page", "url": "https://news.qq.com/rain/a/20230706A01CT900"}}}
 {"key": "makeup:hanxi", "names": {"zh": {"value": "韓系妝容", "source": "web-page", "url": "https://www.beauty321.com/post/53645"}, "ja": {"value": "韓国メイク", "source": "web-page", "url": "https://oggi.jp/6038191"}, "en": {"value": "Korean makeup", "source": "web-page", "url": "https://www.lorealparisusa.com/beauty-magazine/makeup/makeup-trends/korean-makeup"}}}
 {"key": "makeup:rixi", "names": {"zh": {"value": "日系妝容", "source": "web-page", "url": "https://www.beauty321.com/post/53645"}}}
 {"key": "makeup:zhongshi", "names": {"zh": {"value": "中式妝容", "source": "web-page", "url": "https://www.beauty321.com/post/53645"}}}
@@ -3667,7 +3667,7 @@
 {"key": "makeup:fugu-meigui", "names": {"zh": {"value": "復古玫瑰妝", "source": "web-page", "url": "https://today.line.me/tw/v3/article/GgYw9oQ"}}}
 {"key": "makeup:fugu-nvling", "names": {"zh": {"value": "復古女伶妝", "source": "web-page", "url": "https://www.marieclaire.com.tw/beauty/make-up/77647"}}}
 {"key": "makeup:natural-ja", "names": {"ja": {"value": "ナチュラルメイク", "source": "web-page", "url": "https://www.biteki.com/246052/"}}}
-{"key": "makeup:office", "names": {"ja": {"value": "オフィスメイク", "source": "book-onnanoko-no-make", "url": "urn:isbn:9784768313145#page=96"}}}
+{"key": "makeup:office", "names": {"ja": {"value": "オフィスメイク", "source": "book-onnanoko-no-make", "url": "urn:isbn:9784768313145#page=96"}, "zh": {"value": "上班妝容", "source": "web-page", "url": "https://www.beauty321.com/post/27669"}}}
 {"key": "makeup:ofero", "names": {"ja": {"value": "おフェロメイク", "source": "book-onnanoko-no-make", "url": "urn:isbn:9784768313145#page=118"}}}
 {"key": "makeup:nekogao", "names": {"ja": {"value": "猫顔メイク", "source": "book-onnanoko-no-make", "url": "urn:isbn:9784768313145#page=142"}}}
 {"key": "makeup:inugao", "names": {"ja": {"value": "いぬ顔メイク", "source": "book-onnanoko-no-make", "url": "urn:isbn:9784768313145#page=143"}}}
@@ -3779,7 +3779,7 @@
 {"key": "facetype:shoyu", "names": {"ja": {"value": "しょうゆ顔", "source": "web-page", "url": "https://oggi.jp/6525676"}}}
 {"key": "facetype:shio", "names": {"ja": {"value": "塩顔", "source": "web-page", "url": "https://oggi.jp/6525676"}}}
 {"key": "facetype:gaoji", "names": {"zh": {"value": "高級臉", "source": "web-page", "url": "https://www.beauty321.com/post/31941"}}}
-{"key": "makeup:sunburn_blush", "names": {"zh": {"value": "曬傷感腮紅", "source": "web-page", "url": "https://www.beauty321.com/post/73130"}, "en": {"value": "sunburn blush", "source": "web-page", "url": "https://www.ipsy.com/blog/sunburn-blush-trend"}}}
+{"key": "makeup:sunburn_blush", "names": {"zh": {"value": "曬傷感腮紅", "source": "web-page", "url": "https://www.beauty321.com/post/73130"}, "en": {"value": "sunburn blush", "source": "web-page", "url": "https://www.ipsy.com/blog/sunburn-blush-trend"}}, "synonyms": {"zh": [{"value": "曬傷妝", "source": "web-page", "url": "https://www.marieclaire.com.tw/beauty/make-up/94786"}]}}
 {"key": "makeup:under_eye_blush", "names": {"zh": {"value": "眼下腮紅", "source": "web-page", "url": "https://www.bella.tw/articles/makeup/28116"}, "ja": {"value": "目の下チーク", "source": "web-page", "url": "https://maquia.hpplus.jp/makeup/matome/103669/"}}}
 {"key": "makeup:round_blush", "names": {"ja": {"value": "丸チーク", "source": "web-page", "url": "https://www.biteki.com/2006047/"}}}
 {"key": "makeup:horizontal_blush", "names": {"zh": {"value": "橫向腮紅", "source": "web-page", "url": "https://www.beauty321.com/post/73130"}, "ja": {"value": "横長チーク", "source": "web-page", "url": "https://maquia.hpplus.jp/makeup/news/41804/"}}}
@@ -3937,14 +3937,22 @@
 {"key": "makeup:mode", "names": {"ja": {"value": "モードメイク", "source": "web-page", "url": "https://maquia.hpplus.jp/column/itochiaki/19555/"}}}
 {"key": "makeup:usagi", "names": {"ja": {"value": "うさぎメイク", "source": "web-page", "url": "https://www.biteki.com/233726/"}}}
 {"key": "makeup:toumeikan", "names": {"ja": {"value": "透明感メイク", "source": "web-page", "url": "https://kinarino.jp/cat5/25164"}, "zh": {"value": "透明感妝容", "source": "web-page", "url": "https://www.bella.tw/articles/makeup/28882"}}}
-{"key": "makeup:peach", "names": {"ja": {"value": "ピーチカラーメイク", "source": "web-page", "url": "https://maquia.hpplus.jp/makeup/news/24384/"}, "en": {"value": "peach makeup", "source": "web-page", "url": "https://thelist.com/1087449/how-to-pull-off-peach-makeup-for-the-perfect-soft-look"}}}
+{"key": "makeup:peach", "names": {"ja": {"value": "ピーチカラーメイク", "source": "web-page", "url": "https://maquia.hpplus.jp/makeup/news/24384/"}, "en": {"value": "peach makeup", "source": "web-page", "url": "https://thelist.com/1087449/how-to-pull-off-peach-makeup-for-the-perfect-soft-look"}, "zh": {"value": "蜜桃妝", "source": "web-page", "url": "https://www.jessicahk.com/beauty-wellness/peachglow-%E8%9C%9C%E6%A1%83%E5%85%89-%E5%A5%BD%E6%B0%A3%E8%89%B2"}}}
 {"key": "makeup:ulzzang", "names": {"ja": {"value": "オルチャンメイク", "source": "web-page", "url": "https://aumo.jp/articles/1150394"}, "en": {"value": "ulzzang makeup", "source": "web-page", "url": "https://www.lorealparisusa.com/beauty-magazine/makeup/makeup-looks/ulzzang-makeup-for-beginners"}}}
 {"key": "makeup:nude-look", "names": {"zh": {"value": "裸妝", "source": "web-page", "url": "https://www.beauty321.com/post/44790"}}}
 {"key": "makeup:no-makeup", "names": {"en": {"value": "no-makeup makeup", "source": "web-page", "url": "https://www.womanandhome.com/makeup/natural-makeup-look/"}}, "synonyms": {"en": [{"value": "no make-up make-up look", "source": "web-page", "url": "https://www.marksandspencer.com/content/get-the-no-makeup-makeup-look"}]}}
-{"key": "makeup:suppin", "names": {"ja": {"value": "すっぴん風メイク", "source": "web-page", "url": "https://www.biteki.com/226413/"}}}
+{"key": "makeup:suppin", "names": {"ja": {"value": "すっぴん風メイク", "source": "web-page", "url": "https://www.biteki.com/226413/"}, "zh": {"value": "偽素顏妝", "source": "web-page", "url": "https://www.beauty321.com/post/49941"}}, "synonyms": {"ja": [{"value": "すっぴんメイク", "source": "web-page", "url": "https://lamire.jp/132210"}]}}
 {"key": "makeup:nudy", "names": {"ja": {"value": "ヌーディーメイク", "source": "web-page", "url": "https://oggi.jp/6242803"}}, "synonyms": {"ja": [{"value": "ヌーディメイク", "source": "web-page", "url": "https://www.biteki.com/420378/"}]}}
 {"key": "makeup:mens", "names": {"ja": {"value": "メンズメイク", "source": "web-page", "url": "https://corp.shiseido.com/bsp/journal/mens-make/"}}}
 {"key": "makeup:theatrical", "names": {"en": {"value": "theatrical makeup", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatrical_makeup"}, "ja": {"value": "舞台メイク", "source": "web-page", "url": "https://www.biteki.com/232978/"}}, "synonyms": {"en": [{"value": "stage makeup", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatrical_makeup"}]}}
 {"key": "makeup:bridal", "names": {"zh": {"value": "新娘妝", "source": "web-page", "url": "https://www.pro360.com.tw/guide/bridal_makeup"}, "ja": {"value": "ブライダルメイク", "source": "web-page", "url": "https://zexy.net/article/app001912041/"}, "en": {"value": "bridal makeup", "source": "web-page", "url": "https://www.lorealparisusa.com/beauty-magazine/makeup/makeup-looks/bridal-makeup-looks"}}}
 {"key": "makeup:drag", "names": {"en": {"value": "drag makeup", "source": "web-page", "url": "https://www.ipsy.com/blog/drag-queen-makeup-tutorial"}}}
 {"key": "makeup:western-zh", "names": {"zh": {"value": "歐美妝", "source": "web-page", "url": "https://www.bella.tw/articles/Makeup/11604"}}}
+{"key": "makeup:hk-style", "names": {"zh": {"value": "港風妝", "source": "web-page", "url": "https://ibeautyreport.com/posts/202008231200-001-13566"}}}
+{"key": "makeup:retro", "names": {"zh": {"value": "復古妝", "source": "web-page", "url": "https://www.epochtimes.com/b5/22/1/11/n13496369.htm"}}}
+{"key": "makeup:nude-one-tone", "names": {"ja": {"value": "ヌードメイク", "source": "web-page", "url": "https://gendai.media/articles/-/61803"}}}
+{"key": "makeup:date", "names": {"zh": {"value": "約會妝", "source": "web-page", "url": "https://www.marieclaire.com.tw/beauty/make-up/22910"}, "ja": {"value": "デートメイク", "source": "web-page", "url": "https://www.biteki.com/250778/"}}}
+{"key": "makeup:party", "names": {"zh": {"value": "派對妝", "source": "web-page", "url": "https://www.marieclaire.com.tw/beauty/make-up/46724"}}}
+{"key": "makeup:yujie", "names": {"zh": {"value": "御姐妝", "source": "web-page", "url": "https://www.maogp.com/news_nr/index/730/37942.html"}}}
+{"key": "makeup:sweet-girl", "names": {"zh": {"value": "甜妹妝", "source": "web-page", "url": "https://www.ellechina.com/beauty/mingxingbangyang/a46894555/makeup-saihong/"}}}
+{"key": "makeup:kesshoku", "names": {"ja": {"value": "血色メイク", "source": "web-page", "url": "https://www.biteki.com/240187/"}}}
