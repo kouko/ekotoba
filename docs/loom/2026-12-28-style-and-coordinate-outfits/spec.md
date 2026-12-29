@@ -1,6 +1,6 @@
 # Leading line and outfit methods — spec
-intent: 2026-12-28-style-and-coordinate-outfits@41faa4f
-confirmed-behavior: 2026-12-29 @ffac752
+intent: 2026-12-28-style-and-coordinate-outfits@2e9f497
+confirmed-behavior: 2026-12-29 @c1e9e7e
 pre-build-review: not-required — instructions, one template row and field definitions of one skill change; saved files stay readable, no dataset, command or public contract changes
 
 ## Requirements
@@ -55,7 +55,7 @@ REQ-18 — Compared before and after
 - `motif-expansion` proposes styles and lead items inside the style that the user fixed, and never replaces a fixed one.
 - Sourced numbers such as 7:3 or three colours are not used as pass or fail. The remark "3-colour balance" in `SKILL.md` is corrected.
 - A reference outfit counts only when the user supplies it, and is then treated like anything else that the user decided. There is no separate rule about the outfits of other characters or designer pieces (user-decided 2026-12-29: the user deleted the rule against copying them).
-- What the user decided, only the user changes; the AI says what it thinks. This is stated once in `SKILL.md` and not repeated elsewhere (user-decided 2026-12-29). No rule is added for two decisions of the user that conflict, or for which garments a redesign may replace: neither has been seen in a trial.
+- What the user decided, only the user changes; the AI says what it thinks. `SKILL.md` states the general rule; another place repeats it only where its own steps could be read against it (user-decided 2026-12-29). No rule is added for two decisions of the user that conflict, or for which garments a redesign may replace: each was tried once and the general rule handled it.
 - Meanings of shapes are worded as tendencies: sources disagree and experimental support is limited.
 - PRINCIPLES non-negotiables 1 and 2 pin REQ-17: every web claim is opened at its original page before it enters the skill.
 - The outfit check gains coordination, line, shoes and carrying. It keeps the limit of two rounds.
