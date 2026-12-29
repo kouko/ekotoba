@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 妝容風格的說明要寫出哪些部位與用色，現有文件沒有定義
 status: confirmed 2026-12-30
-intent_confirmed_sha: c68cfbac556f8cab6c84f476e0d8b6e90707c7d6
+intent_confirmed_sha: da6a3444098c93b4e16d9824617746c81b28646b
 publication: automatic — authorized 2026-12-30 by kouko
 
 ## Problem
@@ -48,6 +48,7 @@ flowchart TD
 ## Constraints
 - user-decided — 眉型、眼形與眼皮、臉型分類本次一起收。
 - user-decided — 上網延伸查更多類型與變體（含各地現代妝、歷史與舞台妝、畫法變體）。
+- user-decided — 天生的唇形與鼻型也收。
 - user-decided — 分兩步：這次詞條寫印象與場合，下一次才讓角色設計 skill 依個性與背景選妝。
 - user-decided — 詞本身不同就當不同的詞，不輕易合併。
 - user-decided — 沒有適當譯名時留空，不自行翻譯。
