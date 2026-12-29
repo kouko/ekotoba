@@ -165,6 +165,8 @@ Hands over: the most visible item; for an accent only, what the other method han
 
 ## Reference outfit
 
+Change only what the user left open. `[own suggestion]`
+
 1. Describe in words what can be seen, item by item. If you cannot see it, say so and use what the user says about it. `[own suggestion]`
 2. Find what makes its effect; split it into colours, silhouette and mood: 双木樹, column 4 after p.101.
 3. Decide what it is used for: `[own suggestion]`
