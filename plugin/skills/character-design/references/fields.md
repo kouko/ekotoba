@@ -87,7 +87,7 @@ What people recognise this character by, among others of the same kind. At least
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 體型 | Keeps height and mass the same from picture to picture, and decides how clothes hang and how tall the character stands beside others | Height, frame, mass, limbs, and how work or habit has shaped them | The overall outline → 剪影. Head size against height → 頭身比例. The face → 臉型. How the body is held → 站姿. A scar → 痣、傷疤與固定配件 | Only the points that matter for this character; without a number, compare the height with people or things. For a minor only height, shoulders and limbs, in neutral words |
+| 體型 | Keeps height and mass the same from picture to picture, and decides how clothes hang and how tall the character stands beside others | Height, frame, mass, limbs, and how work or habit has shaped them | The overall outline → 剪影. Head size against height → 頭身比例. The face → 臉型. How the body is held → 站姿. A scar → 身體印記 | Only the points that matter for this character; without a number, compare the height with people or things. For a minor only height, shoulders and limbs, in neutral words |
 | 頭身比例（可省略） | Keeps a child-like or a long figure from drifting to ordinary proportions when the drawing style changes. For a picture, write what it looks like, not only the number | The total height counted in heads | A miniature version for one picture → stays out | 「約 {N} 頭身」 and what that looks like. Leave out unless the character is meant to have it in every picture |
 | 剪影 | Tells the figure apart when it is small, dark or seen from behind, where face and colours are lost; also a check that a new outfit does not hide that shape | Only the outline of body and hair, as if filled in black | Single measures of the body → 體型. The shape that clothes make → 整套輪廓. How the body is held → 站姿. A fixed accessory → 固定配件 | Say where it is wide, where it is narrow, and what shape the hair makes; vague words alone do not do. Details of build and hair as pointers. For a minor, as in 體型 |
 
@@ -95,7 +95,7 @@ What people recognise this character by, among others of the same kind. At least
 
 Write a colour as a hue plus how light, dark or muted it is. If one item has two colours, write both and where each is.
 
-A beard or lasting wrinkles get a row of their own here, 鬍子 or 皺紋; ears or a nose only when they are distinctive, 耳朵 or 鼻子.
+A beard or lasting wrinkles get a row of their own here, 鬍子 or 皺紋; ears, a nose or congenital horns only when they are distinctive, 耳朵, 鼻子 or 角.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
@@ -105,29 +105,45 @@ A beard or lasting wrinkles get a row of their own here, 鬍子 or 皺紋; ears 
 | 髮型 | Fixes the outline of the head and what falls over the face, from every side | Length, texture, fringe, parting, how it is tied; unless the character is plain, one irregular detail | Colour → 髮色. An ornament that is always worn → 固定配件. Another hairstyle for one outfit → 這套的髮型、妝容與固定配件 | From the overall shape to the detail; the side of a parting is the character's own |
 | 髮色 | Keeps a large area next to the face the same, and is a fixed point for the colours of clothes | The colour of the hair, with lighter or dyed parts | Its shape → 髮型. The colour of an ornament → the ornament's row | As above |
 | 瞳色 | Keeps the irises the same in close views | The colour of the irises | The same colour repeated on the clothes → the row of the garment or accessory. Shape → 眼型. Pupils and highlights in an emotion → 表情 | As above; if the eyes differ, each with its side |
-| 膚色 | Keeps the skin from turning lighter or darker between pictures, and shows which colours will stand out beside it | The colour of the skin | A blush → 表情, or 妝容 if it is make-up. Birthmarks, freckles, a lasting tan line and scars → 痣、傷疤與固定配件 | As above |
+| 膚色 | Keeps the skin from turning lighter or darker between pictures, and shows which colours will stand out beside it | The colour of the skin | A blush → 表情, or 妝容 if it is make-up. Birthmarks, freckles, a lasting tan line and scars → 身體印記 | As above |
 | 妝容（可省略） | Separates lasting colour on the face from a blush or tiredness, so that it is neither lost nor added at random | The make-up usually worn in every outfit | Make-up of one outfit → 這套的髮型、妝容與固定配件. Make-up for one picture → stays out | Item, colour, place and strength. If the bare face matters, write that there is none; otherwise leave the row out |
-| 耳朵 | Keeps an unusual ear from being drawn as an ordinary one | Ears of a distinctive form, also a notched one from birth | A notch from an injury → 傷疤. An earring → 固定配件, 配件 | Size, form and angle; the side if they differ |
-| 鼻子 | Keeps the profile the same | A nose of a distinctive form | A scar on it → 傷疤 | Length, bridge and tip |
+| 耳朵 | Keeps an unusual ear from being drawn as an ordinary one | Ears of a distinctive form, also a notched one from birth | A notch from an injury → 身體印記. An earring → 固定配件, 配件 | Size, form and angle; the side if they differ |
+| 鼻子 | Keeps the profile the same | A nose of a distinctive form | A scar on it → 身體印記 | Length, bridge and tip |
 | 鬍子 | Keeps it from coming and going or changing length | A beard that is always there | Hair of the head → 髮型 | Shape, length, how it is kept, and its colour if it is not that of the hair |
 | 皺紋 | Keeps age or strain in a calm face from being smoothed out | Lines that stay when the face is at rest | Lines that only an emotion makes → 表情 | Where they are and how deep |
+| 角 | Keeps congenital horns consistent from picture to picture | Horns that grow naturally on the head | Worn horn accessories → 固定配件 or outfit 配件 | Shape, length, curve, material look and colour; the side if they differ |
 
-## 痣、傷疤與固定配件
+## 身體印記
 
-Marks of the body, and things worn or carried in every outfit. One row for each; a similar feature, such as freckles, a lasting tan line, a tattoo or horns, has a row under its own name. If there is none of a kind, keep its row, write 沒有 under 看得見的特徵 and — in the four columns after it.
+Permanent or lasting marks on the skin or body, congenital and acquired in one table. When there is none, keep the single neutral row `身體印記`, write `沒有` under `看得見的特徵` and `—` in the four columns after it. When marks exist, replace that neutral row with one row per mark under its own specific name (such as `痣`, `雀斑`, `胎記`, `曬痕`, `刺青`, `傷疤`).
+
+Record visible appearance first: colour, edge, and surface difference from surrounding skin. When origin is known, optionally note congenital form or acquired age, healing or fading; when origin is unspecified, do not guess congenital versus acquired. Only AI-added acquired marks must trace to `現在的生活`, `一件往事` or `身分`; user-specified and pre-existing marks are exempt and never force backstory.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 痣 | A small sign of this person in a close view; exact, so that it is not taken for dirt or drawn as several | A mole | A dot of make-up → 妝容 | Size, shape and colour; moles in different places have a row each |
-| 傷疤 | Keeps an old mark from growing, healing or looking like a fresh wound | A scar that stays, also a notch that an injury left, such as in an ear | A form from birth → its part, such as 耳朵. How it happened → 一件往事. A fresh wound of one picture → stays out | Shape, length and direction |
-| 固定配件 | Carries over into every new outfit, and tells which hand, ear or part of the body is already taken | A thing that is worn or carried in every outfit | A thing of one outfit → 配件. What one outfit takes off, hides or changes → 這套的髮型、妝容與固定配件 | Kind, shape, colour and material |
+| 身體印記 | Default neutral row when the character has no body marks; makes "confirmed none" explicit without pre-populating blank `痣` or `傷疤` rows | `沒有` when absent; replaced by specific mark rows (`痣`, `雀斑`, `胎記`, `曬痕`, `刺青`, `傷疤`) when present | Worn or carried objects → 固定配件. Congenital horns → 角 under 臉與頭髮. How an event happened → 一件往事. A fresh wound of one picture → stays out | When none: `沒有` under `看得見的特徵` and `—` in the four columns after it. When present: size, shape, length, direction and colour, one row per mark |
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 位置 | Keeps the mark or accessory from moving to another spot between pictures | The part of the body, close enough to find it again | The side → 左右 | The body part, and near which edge or point of it |
+| 位置 | Keeps the mark from moving to another spot between pictures | The part of the body, close enough to find it again | The side → 左右 | The body part, and near which edge or point of it |
 | 左右 | Keeps it from changing sides when the view turns or a picture is mirrored | The side, from the character's own view | The side as the viewer sees it | 左, 右, 兩側 or 中央 |
 | 數量 | Keeps a single one from being doubled, or a pair from losing one | How many there are at this place | Size → 看得見的特徵 | A number; for what nobody counts, such as freckles, an amount such as 稀疏 |
-| 目前狀態 | Decides surface and colour in a close view: an old scar and a new one, or a worn and a new ring, are drawn differently | How it is now. A mark: how old it is, how its colour, edge and surface differ from the skin around it, and whether it moves with the skin or pulls. An accessory: its wear, and how it sits | Its cause → 一件往事. Its basic shape → 看得見的特徵 | Its age, then the difference that can be seen |
+| 目前狀態 | Decides surface and colour in a close view: an old scar and a new one, or a faint and a dark mark, are drawn differently | Visible appearance first: colour, edge, and surface difference from surrounding skin (and whether it moves with the skin or pulls). When origin is known, optionally note congenital form or acquired age/healing/fading; when origin is unspecified, do not guess. Only AI-added acquired marks must trace to `現在的生活`, `一件往事` or `身分`; user-specified and pre-existing marks are exempt | Its cause → 一件往事. Its basic shape → 看得見的特徵 | Colour, edge and surface difference from surrounding skin; optional age/origin when known |
+
+## 固定配件
+
+Things worn or carried in every outfit, including worn horn accessories (or under outfit `配件` if tied to one outfit). One row for each; when there are multiple, name them `固定配件（名稱）`. If there is none, keep the row `固定配件`, write `沒有` under `看得見的特徵` and `—` in the four columns after it.
+
+| 項目 | What it is for | Holds | Does not hold | How to write |
+|---|---|---|---|---|
+| 固定配件 | Carries over into every new outfit, and tells which hand, ear or part of the body is already taken | A thing that is worn or carried in every outfit, including worn horn accessories | A thing of one outfit → 配件. What one outfit takes off, hides or changes → 這套的髮型、妝容與固定配件. Marks on the body → 身體印記 | Kind, shape, colour and material; `沒有` when absent |
+
+| 欄 | What it is for | Holds | Does not hold | How to write |
+|---|---|---|---|---|
+| 位置 | Keeps the accessory from moving to another spot between pictures | The part of the body, close enough to find it again | The side → 左右 | The body part, and near which edge or point of it |
+| 左右 | Keeps it from changing sides when the view turns or a picture is mirrored | The side, from the character's own view | The side as the viewer sees it | 左, 右, 兩側 or 中央 |
+| 數量 | Keeps a single one from being doubled, or a pair from losing one | How many there are at this place | Size → 看得見的特徵 | A number |
+| 目前狀態 | Decides surface and fit in a close view: a worn and a new ring are drawn differently | Wear and how it sits | Its cause → 一件往事. Its basic shape → 看得見的特徵 | Wear, then how it sits |
 
 ## 平常的習慣
 
@@ -190,7 +206,7 @@ The table of garments. After 設計重點, name the kind of garment first in eac
 | 鞋子 | Completes a full-body picture, and fits ground, work and height of the figure; left out, any shoe may appear | The footwear | Socks and stockings that show → 配件 | Kind, then height, sole, fastening and colour; if the character is barefoot, say so |
 | 配件（可省略） | Shows what this outfit is for, and what hands, belt or shoulders carry; without its side it wanders between pictures | A thing worn or carried with this outfit, such as a hat, bag, belt, apron or tool | A thing of every outfit → 固定配件 | One row for each: kind, colour, place and the character's own side. Leave out if there is none |
 | 平常的穿法（可省略） | Shows how this person treats clothes, and tells the same garments apart on two characters | How these garments are usually worn: open or closed, rolled up, new, faded or patched, and where | The garments themselves → their rows. A state in one picture, such as wet → stays out | What is seen, and on which garment. Leave out if nothing is special |
-| 這套的髮型、妝容與固定配件（可省略） | Lets this outfit break a fixed feature on purpose, without changing it for the other outfits | Only what differs in this outfit from 臉與頭髮 and 痣、傷疤與固定配件, also a fixed accessory that a garment hides | What stays the same → those sections | The difference in full. Leave out if nothing differs |
+| 這套的髮型、妝容與固定配件（可省略） | Lets this outfit break a fixed feature on purpose, without changing it for the other outfits | Only what differs in this outfit from 臉與頭髮, 身體印記 and 固定配件, also a fixed accessory that a garment hides | What stays the same → those sections | The difference in full. Leave out if nothing differs |
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|

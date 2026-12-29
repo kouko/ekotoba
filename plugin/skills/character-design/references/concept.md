@@ -108,11 +108,11 @@ Compare with several imagined others of the same age, role and world. For each c
 |---|---|---|---|
 | Small | The full body so small that face and small things are lost | 特徵 1: the outline, or another large shape or area of colour that lasts | Looking at the silhouette while designing: 双木樹 p.55. Still knowing who it is when redrawn three heads tall: https://youngjump.jp/comic_award/interview/2025/07/ |
 | Same white shirt | Everyone in the same white shirt | Hair and features of the face, not clothes. If the user decided an ordinary face, hair alone can carry it, and the face check is told as not met | The author compared their own characters in this way, found some hard to tell apart, and has since valued hair and face that do not depend on clothes: 双木樹 p.138 |
-| Face alone | Only the face, at rest | At least one feature of the face itself, not an expression | `[own suggestion]` |
+| Face alone | Only the face, at rest | At least one feature of the face itself, not an expression; glasses or other removable fixed accessories do not independently satisfy this check (supporting only) | `[own suggestion]` |
 
 For a face, give a form that can be drawn clearly, not "slightly upturned". A manga artist whose story is set in the present tells characters apart by hair, build, fringe and eyes instead of odd outlines, and makes lids and lashes plain in shape: https://rookie.shonenjump.com/info/entry/202310_blog. Brows can be treated in the same way. `[own suggestion]`
 
-To repair a check, first make the form of an existing feature clearer; only then add one, derived like the features of an impression. Write it in its own section. Every feature that carries a check, also one that was there before, has a pointer under 辨識特徵. Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
+To repair a check, first make the form of an existing feature clearer; do not add a scar solely to pass recognition. Only then add a new feature, derived like the features of an impression. Write it in its own section. Every feature that carries a check, also one that was there before, has a pointer under 辨識特徵. Keep to a few features, one or two of them the strongest: these are easier to remember than many small ones. `[own suggestion]`
 
 ## Several characters together
 

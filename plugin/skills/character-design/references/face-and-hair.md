@@ -106,7 +106,7 @@ Optional. Add it when the character usually wears it, or when the user asks. `[o
 | Glasses | Thin frame: intellectual. Large frame: timid | `[own suggestion]` |
 | Beard | Groomed: stylish. Rough: rugged | `[own suggestion]` |
 | Mole | Under an eye or beside the mouth: draws the look to that place | `[own suggestion]` |
-| Scar | Shape and length; hints at a past event | `[own suggestion]` |
-| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species | 双木樹 p.33 |
+| Scar | Shape and length; hints at a past event. Do not add a scar solely for recognition — prefer a distinctive form of an existing facial feature unless the user specifies a scar or established circumstances justify it | `[own suggestion]` |
+| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species. Congenital horns go under 臉與頭髮; worn horn ornaments go under 固定配件 or outfit 配件 | 双木樹 p.33 |
 
 `fields.md` says in which section each stands, and how its place, side, count and present state are written. `[own suggestion]`

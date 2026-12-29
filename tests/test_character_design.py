@@ -60,7 +60,8 @@ def template():
     ("辨識特徵", ["特徵 1", "主要線條"]),
     ("身體", ["體型", "頭身比例", "剪影"]),
     ("臉與頭髮", ["臉型", "眼型", "平常的眉型", "髮型", "髮色", "瞳色", "膚色"]),
-    ("痣、傷疤與固定配件", ["痣", "傷疤", "固定配件"]),
+    ("身體印記", ["身體印記"]),
+    ("固定配件", ["固定配件"]),
     ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
     ("表情", ["混合表情"]),
     ("配色", ["常用色", "顏色的由來", "角色標示色"]),
@@ -81,8 +82,72 @@ def test_what_the_character_wants_stands_only_in_the_core(template):
 
 
 def test_template_asks_for_the_details_of_a_mark_or_fixed_accessory(template):
-    for row in tables(sections(template)["痣、傷疤與固定配件"]):
-        assert {"位置", "左右", "數量", "目前狀態"} <= row.keys(), row
+    held = sections(template)
+    for section in ("身體印記", "固定配件"):
+        for row in tables(held[section]):
+            assert {"位置", "左右", "數量", "目前狀態"} <= row.keys(), row
+
+
+def test_no_prepopulated_scar_or_mole_rows(template):
+    held = sections(template)
+    assert "痣、傷疤與固定配件" not in held
+    for section in ("身體印記", "固定配件"):
+        rows = tables(held[section])
+        assert [row["項目"] for row in rows] == [section]
+        assert rows[0]["看得見的特徵"] == "沒有"
+        for col in ("位置", "左右", "數量", "目前狀態"):
+            assert rows[0][col] == "—"
+
+
+def test_horns_under_face_and_hair():
+    defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
+    face_rows = {row["項目"]: row for row in tables(defs["臉與頭髮"])}
+    assert "角" in face_rows
+    assert "固定配件" in face_rows["角"]["Does not hold"]
+    face_guide = (SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8")
+    assert "臉與頭髮" in face_guide
+    assert "固定配件" in face_guide
+
+
+def test_body_marks_origin_and_trace_rules():
+    defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
+    body_marks_text = defs["身體印記"]
+    assert "colour" in body_marks_text and "edge" in body_marks_text and "surface" in body_marks_text
+    assert "現在的生活" in body_marks_text and "一件往事" in body_marks_text and "身分" in body_marks_text
+    assert "do not guess" in body_marks_text.lower() or "unspecified" in body_marks_text.lower()
+
+
+def _norm(text):
+    """Collapse whitespace and lowercase for phrase assertions."""
+    return re.sub(r"\s+", " ", text).lower()
+
+
+def test_user_specified_mark_exempt_from_backstory():
+    defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
+    body_marks_text = _norm(defs["身體印記"])
+    assert "only ai-added acquired marks must trace to `現在的生活`, `一件往事` or `身分`" in body_marks_text
+    assert "user-specified and pre-existing marks are exempt" in body_marks_text
+    assert not re.search(r"\bnot exempt\b|\ball marks must trace\b", body_marks_text)
+
+
+def test_anti_scar_and_face_only_rules():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    concept_text = _norm((SKILL / "references" / "concept.md").read_text(encoding="utf-8"))
+    face_guide = _norm((SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8"))
+    assert "do not add a scar solely to make a character recognisable; prefer a distinctive form of an existing facial feature" in skill_text
+    assert "glasses or other removable fixed accessories do not independently satisfy this check" in concept_text
+    assert "do not add a scar solely to pass recognition" in concept_text
+    assert "do not add a scar solely for recognition" in face_guide
+    for text in (skill_text, concept_text, face_guide):
+        assert not re.search(r"\b(?:always|must) add a scar\b", text)
+    assert not re.search(r"glasses[^.]*\bindependently satisfy\b(?!.*not)", concept_text)
+
+
+def test_legacy_combined_section_preserved():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "痣、傷疤與固定配件" in skill_text
+    assert "preserve it when reading or editing without converting its format unless the user asks" in skill_text
+    assert not re.search(r"\b(?:always convert|do not preserve)\b", skill_text)
 
 
 def test_only_an_outfit_gives_colours_a_share(template):
