@@ -8,6 +8,7 @@
     review [--kind KIND] [--json]
                List what needs a decision. It needs no dataset.
     correct <id | Danbooru tag> <field> [--language zh | ja | en] <change> --by ai | user
+               Names and synonyms also take any other language of NAME_LANGUAGES, such as ko.
                Store a correction. A change is --set TEXT, --empty, --add ITEM,
                --remove ITEM, or --undo, which withdraws the stored corrections
                of that field, also for an entry that no longer exists.
@@ -168,10 +169,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "plugin" / "skills" / "visual-lexicon"
 sys.path.insert(0, str(SKILL))  # `python -m` finds only the packages in the repository root
 
-from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, _check_type_links, load, normalise
+import ekotoba.dataset as lexicon
+from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, _check_type_links, load, name_languages, normalise
 from pipeline.build import (
     CATEGORY_FIELDS, CHANGES, DROP_FIELDS, LIST_FIELDS, TAG_FIELDS, TEXT_FIELDS, BuildError, build, claim_id,
-    dropped_id, value_hash,
+    dropped_id, text_languages, value_hash,
 )
 from pipeline.files import read_rows
 from pipeline.records import (
@@ -196,7 +198,7 @@ USAGE = f"""\
       {COMMAND} rebuild
       {COMMAND} review [--kind core|record|category|correction|dropped|quote|paraphrase|held|candidate]
           [--json]
-      {COMMAND} correct <編號或 Danbooru 標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
+      {COMMAND} correct <編號或 Danbooru 標籤> <欄位> [--language zh|ja|en，名稱與同義詞另可用 ko 等，original_name 用原文的語言代碼]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
       {COMMAND} drop --file <檔案> [--undo]
@@ -210,8 +212,6 @@ USAGE = f"""\
 SCHEMA_VERSION = 1
 OWN_SOURCE = "ekotoba"
 OPTIONAL_FILES = ("corrections.jsonl", "confirmations.jsonl", "references.jsonl", "dropped-claims.jsonl")
-SLOTS = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
-SLOTS += [(field, language) for field in TEXT_FIELDS for language in LANGUAGES]
 RECORD_CORRECTIONS = "records/corrections.jsonl"
 RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
 RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created", "regional_form_of")
@@ -322,7 +322,7 @@ def _parse(argv):
     confirm = add_command("confirm", _confirm, f"未接受這項確認：{unchanged}")
     confirm.add_argument("name", nargs="?")
     confirm.add_argument("field", nargs="?")
-    confirm.add_argument("--language", choices=LANGUAGES)
+    confirm.add_argument("--language", choices=lexicon.NAME_LANGUAGES)
     confirm.add_argument("--by", choices=CONFIRMERS, required=True)
     confirm.add_argument("--usage-counts", action="store_true")
     confirm.add_argument("--file")
@@ -350,7 +350,7 @@ def _parse(argv):
         one_value = arguments.field is not None
         if (arguments.file is None) != one_value or (not one_value and (arguments.name or arguments.language)):
             parser.error("which value to correct is unclear")
-        if arguments.language not in (None, *LANGUAGES) and arguments.field != "original_name":
+        if arguments.language not in (None, *text_languages(arguments.field)) and arguments.field != "original_name":
             parser.error("unknown language")
     if arguments.command == "confirm":
         subjects = [arguments.name is not None, arguments.usage_counts, arguments.file is not None]
@@ -431,8 +431,8 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少 names（至少需一種語言）")
         if not isinstance(traits, dict) or not any(isinstance(v, str) and v.strip() for v in traits.values()):
             raise Refused(f"第 {idx} 行缺少 visual_traits（至少需一種語言）")
-        for field, values in (("names", names), ("visual_traits", traits)):
-            unknown = sorted(set(values) - set(LANGUAGES))
+        for field, values, allowed in (("names", names, lexicon.NAME_LANGUAGES), ("visual_traits", traits, LANGUAGES)):
+            unknown = sorted(set(values) - set(allowed))
             if unknown:
                 raise Refused(f"第 {idx} 行 {field} 語言代碼不合法：{'、'.join(unknown)}")
         if "historical_background" in row:
@@ -653,12 +653,13 @@ def _check_type_word(row, origins, register):
         _require(type(listed) is list, f"synonyms 的 {language} 必須是清單")
     words = _words(row)
     for field, language, word in words:
-        _require(language in LANGUAGES, f"{field} 語言代碼不合法：{language}")
+        _require(language in lexicon.NAME_LANGUAGES, f"{field} 語言代碼不合法：{language}")
         check_text(word)
     source = row.get("source", PAGE_SOURCE)
     _require(type(source) is str and source in register["sources"], f"source 沒有登記在 sources.json：{source}")
     for language in {language for _, language, _ in words}:
-        is_ranked = source in register["priority"].get(f"names.{language}", [])
+        priority = register["priority"].get(f"names.{language}")
+        is_ranked = source in (priority or []) or (priority is None and language not in LANGUAGES)
         _require(is_ranked, f"source {source} 在 sources.json 沒有 {language} 名稱的優先順序")
     check_pages(row.get("references", []))
     _require(row.get("references") or not words, "有 names 或 synonyms，但缺少 references")
@@ -799,8 +800,8 @@ def _add_names(row, entry_id, key, stored, present):
             _require(dataset, f"沒有能讀取的資料集，不知道 {entry_id} 已有哪些名稱；請先執行 {COMMAND} rebuild")
             if entry_id in dataset.entries:  # a word imported with --no-rebuild is not there yet
                 entry = dataset.entries[entry_id]
-                name = entry["names"][language] or name
-                known += [name, *entry["synonyms"][language]]
+                name = entry["names"].get(language) or name
+                known += [name, *entry["synonyms"].get(language, [])]
         if _is_among(text, known):
             continue
         if field == "names" and name:
@@ -1046,7 +1047,7 @@ def _check_confirmed_stay(before, after, by):
         return {
             (entry["id"], field, language, _json(value))
             for entry in result.entries
-            for field, language in SLOTS
+            for field, language in _slots()
             for value in _values(entry, field, language)
             if value["confirmed_by"] == "user"
         }
@@ -1333,10 +1334,16 @@ def _slot(row):
     return row["field"], row.get("language")
 
 
+def _slots():
+    """Return every (field, language) of an entry that can be corrected."""
+    plain = [(field, None) for field in CATEGORY_FIELDS + TAG_FIELDS]
+    return plain + [(field, language) for field in TEXT_FIELDS for language in text_languages(field)]
+
+
 def _check_slot(field, language):
-    if (field, language) in SLOTS:
+    if (field, language) in _slots():
         return
-    fields = list(dict.fromkeys(name for name, _ in SLOTS))
+    fields = list(dict.fromkeys(name for name, _ in _slots()))
     if field not in fields:
         raise Refused(
             f"沒有這個欄位：{field}。可用的欄位：{'、'.join(fields)}；"
@@ -1380,8 +1387,8 @@ def _items(value):
 
 def _values(entry, field, language):
     """Return the values of a field as a list, whether it holds one or several."""
-    content = entry[field][language] if language else entry[field]
-    return content if field in LIST_FIELDS else [content] if content else []
+    content = entry[field].get(language) if language else entry[field]
+    return (content or []) if field in LIST_FIELDS else [content] if content else []
 
 
 def _find(entries, name, required=True):
@@ -1518,7 +1525,7 @@ def _targets_of_file(file, entries):
     present = {
         (entry["id"], field, language, value_hash(value))
         for entry in entries
-        for field, language in SLOTS
+        for field, language in _slots()
         for value in _values(entry, field, language)
     }
     targets = [(row["id"], *_slot(row), row["hash"]) for row in read_rows(Path(file))]
@@ -1550,7 +1557,7 @@ def _target_value(arguments, entry):
 def _target_entry(arguments, entry):
     pending = [
         (entry["id"], field, language, value)
-        for field, language in SLOTS
+        for field, language in _slots()
         for value in _values(entry, field, language)
         if value["confirmed_by"] is None or (value["confirmed_by"], arguments.by) == ("ai", "user")
     ]
@@ -1629,7 +1636,7 @@ def _contents(entries):
     return {
         (entry["id"], "names" if field == "synonyms" else field, language, normalise(str(value["value"])))
         for entry in entries
-        for field, language in SLOTS
+        for field, language in _slots()
         for value in _values(entry, field, language)
     }
 
@@ -1712,7 +1719,7 @@ def _step(name):
 
 
 def _name(entry):
-    return next(entry["names"][language]["value"] for language in LANGUAGES if entry["names"][language])
+    return next(entry["names"][language]["value"] for language in name_languages(entry["names"]) if entry["names"][language])
 
 
 def _title(entry):

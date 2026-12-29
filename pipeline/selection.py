@@ -115,7 +115,7 @@ def list_candidates(inputs, cache):
     for key, term in terms.items():
         candidate = facts.setdefault(key, _candidate(term["key"]))
         for language, name in term.get("names", {}).items():
-            candidate["names"][language].append({"value": name, "source": OWN_SOURCE})
+            candidate["names"].setdefault(language, []).append({"value": name, "source": OWN_SOURCE})
     for row in read_wiki(inputs, cache):
         if normalise(row["tag"]) in chosen:
             facts[normalise(row["tag"])]["descriptions"]["en"].append({"value": row["value"], "source": row["source"]})
@@ -212,7 +212,7 @@ def _facts(claims):
         elif field == "tag_aliases":
             candidate["aliases"].append(content)
         else:
-            candidate[field][claim["language"]].append({"value": content, "source": claim["source"]})
+            candidate[field].setdefault(claim["language"], []).append({"value": content, "source": claim["source"]})
     return facts
 
 

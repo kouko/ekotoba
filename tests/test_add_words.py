@@ -8,6 +8,7 @@ import pytest
 
 from ekotoba.dataset import load
 from pipeline import maintain
+from pipeline.selection import list_candidates
 from test_build import contents
 from test_build_changes import edit_json
 from test_records import page
@@ -489,3 +490,69 @@ def test_key_that_differs_only_in_its_spelling_is_refused(add, inputs, has_type)
 
     assert code == 1 and "Cat_Ears" in text
     assert contents(inputs) == before
+
+
+KOREAN_PAGE = {"title": "Sample page", "url": "https://ko.example/hanbok", "language": "ko", "retrieved": "2026-12-30"}
+
+
+def plain_row(key, names, **changes):
+    row = {
+        "key": key, "subcategory": "any/first", "names": names,
+        "visual_traits": {"zh": "短上衣配高腰長裙"}, "references": [KOREAN_PAGE],
+    }
+    return {**row, **changes}
+
+
+def test_add_korean_only_word(add, inputs, cache, tmp_path):  # noqa: F811
+    out = tmp_path / "built" / "data"
+    typed = typed_row(
+        "type:dokkaebi", names={"ko": "도깨비"}, synonyms={"ko": ["도채비"]}, references=[KOREAN_PAGE],
+        name_evidence=[{"language": "ko", "value": "도깨비", "verdict": "supported", "references": [KOREAN_PAGE]}],
+    )
+
+    code, text = add(plain_row("clothing:hanbok", {"ko": "한복"}), typed)
+
+    assert code == 0 and "新增 2 筆" in text
+    entries = load(out).entries
+    assert entries["ek-000003"]["names"]["ko"]["value"] == "한복"
+    assert entries["ek-000003"]["names"]["zh"] is None and "ko" not in entries["ek-000003"]["synonyms"]
+    assert entries["ek-000004"]["names"]["ko"]["confirmed_by"] == "ai"
+    assert [value["value"] for value in entries["ek-000004"]["synonyms"]["ko"]] == ["도채비"]
+    assert "ko" not in entries[CAT]["names"]
+    # The word can then be listed, corrected and confirmed like any other.
+    assert list_candidates(inputs, cache)
+    places = {"inputs": inputs, "cache": cache, "out": out, "local_wiki": tmp_path / "wiki.jsonl"}
+    change = ["correct", "ek-000003", "synonyms", "--language", "ko", "--add", "조선옷", "--by", "user"]
+    assert maintain.main(change, **places) == 0
+    assert maintain.main(["confirm", "ek-000003", "names", "--language", "ko", "--value", "한복", "--by", "user"], **places) == 0
+    assert maintain.main(["rebuild"], **places) == 0
+    entry = load(out).entries["ek-000003"]
+    assert entry["names"]["ko"]["confirmed_by"] == "user"
+    assert [value["value"] for value in entry["synonyms"]["ko"]] == ["조선옷"]
+
+
+def test_korean_long_text_is_rejected_and_nothing_is_written(add, inputs):  # noqa: F811
+    stored = contents(inputs)
+
+    code, text = add(plain_row("clothing:hanbok", {"ko": "한복"}, visual_traits={"ko": "짧은 저고리"}))
+
+    assert code != 0 and "visual_traits 語言代碼不合法：ko" in text
+    assert contents(inputs) == stored
+
+
+def test_language_added_to_the_list_is_imported(add, tmp_path, monkeypatch):
+    monkeypatch.setattr("ekotoba.dataset.NAME_LANGUAGES", ("zh", "ja", "en", "ko", "fr"))
+
+    code, _ = add(plain_row("clothing:beret", {"fr": "béret"}))
+
+    assert code == 0
+    assert load(tmp_path / "built" / "data").entries["ek-000003"]["names"]["fr"]["value"] == "béret"
+
+
+def test_unlisted_language_is_rejected_and_nothing_is_written(add, inputs):  # noqa: F811
+    stored = contents(inputs)
+
+    code, text = add(plain_row("clothing:beret", {"fr": "béret"}))
+
+    assert code != 0 and "names 語言代碼不合法：fr" in text
+    assert contents(inputs) == stored

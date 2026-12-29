@@ -191,6 +191,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import ekotoba.dataset as lexicon
 from ekotoba.dataset import (
     BOOK_ADDRESS, CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY,
     TYPE_DOMAIN, entry_groups, may_lack_traits, normalise,
@@ -740,7 +741,7 @@ class _Files:
         check_fields(row, "id", "language", "value", "verdict", "references")
         self._check_entry(row["id"])
         is_tag = row["language"] is None
-        _check(is_tag or row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
+        _check(is_tag or row["language"] in lexicon.NAME_LANGUAGES, f"unknown language {row['language']!r}")
         check_text(row["value"])
         _check(row["verdict"] in ("supported", "refuted", "unsettled"), f"unknown verdict {row['verdict']!r}")
         _check(not is_tag or row["verdict"] == "unsettled", "the verdict on an anime tag can only be unsettled")

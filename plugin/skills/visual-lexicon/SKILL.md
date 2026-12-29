@@ -42,7 +42,7 @@ whatever the exit code.
 Say briefly that you are searching the dataset.
 
 **The user gives a name or a tag.** Search it. If nothing matches, search other
-spellings and the name in the other two languages.
+spellings and the name in Chinese, Japanese, English and Korean.
 
 **The user describes how something looks.** The command matches text, not
 meaning, so one search is not enough:
