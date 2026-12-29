@@ -1,5 +1,5 @@
 # Leading line and outfit methods — spec
-intent: 2026-12-28-style-and-coordinate-outfits@aff781e
+intent: 2026-12-28-style-and-coordinate-outfits@41faa4f
 confirmed-behavior: 2026-12-29 @a662b95
 pre-build-review: not-required — instructions, one template row and field definitions of one skill change; saved files stay readable, no dataset, command or public contract changes
 
@@ -33,7 +33,7 @@ REQ-12 — Large shape is kept
 REQ-13 — Why it works together
   WHEN the skill has made an outfit for a character that is not plain, it shall say below the settings in one line why the outfit works together, or, IF one part is deliberately out of place, which part and the reason in the character → Acceptance #13
 REQ-14 — User's decisions stay
-  IF a check of line, style or coordination can only be met by changing something that the user decided, THEN the skill shall leave it, say which check is not met and suggest a change → Acceptance #14
+  IF the skill has a reason, such as an unmet check of line, style or coordination, to change something that the user decided, THEN the skill shall leave it, say what the reason is and suggest a change → Acceptance #14
 REQ-15 — One flow for everyone
   The skill shall use the same steps for male, female and neutral characters and rule out no line, style, silhouette or colour because of gender alone → Acceptance #15
 REQ-16 — Another outfit, and earlier files
@@ -54,7 +54,8 @@ REQ-18 — Compared before and after
 - A second draw settles the most visible item among three candidates, because in trial round 1 the same jacket came back under three methods (agent-decided).
 - `motif-expansion` proposes styles and lead items inside the style that the user fixed, and never replaces a fixed one.
 - Sourced numbers such as 7:3 or three colours are not used as pass or fail. The remark "3-colour balance" in `SKILL.md` is corrected.
-- A reference outfit counts only when the user supplies it. The AI brings in no outfit of somebody else's character and no distinctive designer piece on its own; what the user or the character's own work decided stays. A request to copy such a whole outfit keeps the kinds of garment and changes the distinctive parts.
+- A reference outfit counts only when the user supplies it, and is then treated like anything else that the user decided. There is no separate rule about the outfits of other characters or designer pieces (user-decided 2026-12-29: the user deleted the rule against copying them).
+- What the user decided, only the user changes; the AI says what it thinks. This is stated once in `SKILL.md` and not repeated elsewhere (user-decided 2026-12-29). No rule is added for two decisions of the user that conflict, or for which garments a redesign may replace: neither has been seen in a trial.
 - Meanings of shapes are worded as tendencies: sources disagree and experimental support is limited.
 - PRINCIPLES non-negotiables 1 and 2 pin REQ-17: every web claim is opened at its original page before it enters the skill.
 - The outfit check gains coordination, line, shoes and carrying. It keeps the limit of two rounds.

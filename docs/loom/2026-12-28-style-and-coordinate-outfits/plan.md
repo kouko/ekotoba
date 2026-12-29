@@ -1,5 +1,5 @@
 # Leading line and outfit methods — plan
-intent: 2026-12-28-style-and-coordinate-outfits@aff781e
+intent: 2026-12-28-style-and-coordinate-outfits@41faa4f
 spec: docs/loom/2026-12-28-style-and-coordinate-outfits/spec.md@d6f88ef
 charter: 1.1
 
@@ -41,6 +41,7 @@ charter: 1.1
 ① — what — 要把主要線條和先前的穿搭方向，一起寫進這次的需求草案嗎？
 ① — what — 這是你要的範圍嗎？
 ② — behaviour — 這樣呈現對嗎？
+① — what — 刪掉「不照抄」，只留「你決定的，只有你能改；AI 有意見就說出來」和決定者的標記，照這個縮小版做，可以嗎？
 
 ## Risks
 1. The AI judges its own text, so a check can pass although a picture would not show it; the skill says so and the acceptance report repeats it.
