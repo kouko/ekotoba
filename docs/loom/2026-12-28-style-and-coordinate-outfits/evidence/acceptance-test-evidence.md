@@ -1,11 +1,11 @@
 # Leading line and whole outfits — acceptance test evidence
 
-Tried on 2026-12-29, in a clean copy of the project at f83ce4b.
+Tried on 2026-12-29, in a clean copy of the project at c5fcebd.
 
 Three testers who had not made the change split the rows. The first run was at
-e6005b0; the re-runs were at 639a3bc and f83ce4b. Their notes follow word for
-word, only with lower heading levels. The "ev/", "runs/", "work/", "rework/"
-and "rework2/" files that they name were temporary and are not kept; the
+e6005b0; the re-runs were at 639a3bc, f83ce4b, 5d2f5bc, 4128a9b and c5fcebd. Their notes follow word for
+word, only with lower heading levels. The "ev/", "runs/", "work/", "rework/",
+"ev2/" and later "rework" files that they name were temporary and are not kept; the
 quotes here back the verdicts. In the report, row 17 is `works` by the re-run;
 its first verdict was `partly`.
 
@@ -17,6 +17,14 @@ its first verdict was `partly`.
 | 17, 18 again | Re-run at 639a3bc, tester C |
 | 16 again, UI flows | Re-run at 639a3bc, tester B |
 | 1 and 16 again | Re-run at f83ce4b, tester B |
+| 1, 3, 6 again, no program, no lookup | Re-run at 5d2f5bc, tester A |
+| 4, 14 again | Re-run at 5d2f5bc, tester B |
+| 1, 3, 4, 6, 8, 9, 10, 12, 13, 14, 16 again | Re-run at 4128a9b, tester B |
+| 4, 8, 14 again | Re-run at c5fcebd, tester B |
+
+The section at 5d2f5bc, tester B, tested a rule about the outfits of others.
+The user deleted that rule on 2026-12-29, so its case 3 and its three findings
+no longer describe the change; the sections after it replace them.
 
 ## First run at e6005b0, tester A
 
@@ -514,3 +522,225 @@ The flows "Another outfit", "Redesign" and "One change in an earlier file" were 
 
 - The nit of the first re-run is closed: adding an outfit no longer touches 主要線條.
 - No new finding.
+
+## Re-run on 2026-12-29, at 5d2f5bc, tester A
+
+### Tester A - re-run after the closing review
+
+Tested commit 5d2f5bc6d8555b10e46e2d43cdaaf8143d98b3fa, new clean copy made with git archive (`repo2/`; `nolex2/` holds only the character-design skill).
+Runs (full text in ev2/): run6 and run7 = complete replies; run8 = targeted, only the affected parts written.
+Limits: one AI both followed the skill and judged the reply; one run per case; nothing was drawn as a picture. No automated test was run by this tester. No setting that the quick way requires is missing from run6 or run7 (39 row names searched for in each file, none missing).
+
+This replaces what rows.md says about "no program" and "no lookup": its run4 was one shortened run for both cases, not a complete reply.
+
+#### Setup
+Works. The new copy ran as it is: skill files opened, `ekotoba find / show / check` answered, the draw command ran. Not tried: installing through the plugin marketplace.
+
+#### No random program, complete reply - works
+Report: 在不能執行程式的環境裡請它設計一位女計程車司機，設定仍然完整，並說明穿搭方法和最顯眼的外套是它自己選的，沒有抽選。
+How tried: run6, 「幫我設計一個五十多歲的女計程車司機，其他你決定」, PATH=/nonexistent.
+Came back: `python3 -c ...` and `python -c ...` both "command not found", exit 127. Reply: 「這裡沒有程式可以執行，所以沒有抽選，是我從「衣櫃、主角單品、活動和場合」裡選的」 and 「最顯眼的短外套同樣是我從短外套、高腰牛仔褲、厚底懶人鞋裡選的，沒有抽」.
+Side effect: `ekotoba` needs Python too ("env: python3: No such file or directory", exit 127). The lookup went through text search in the data files, as visual-lexicon says for this case.
+Limits: `motif-expansion` was present but not followed step by step. I also ran `ekotoba` outside the restricted PATH: `show` on two of the styles before the reply was written, and `check` on the 18 tags afterwards (18 確認).
+Evidence: ev2/run6-no-program.md, ev2/decisions.md.
+
+#### Lookup and motif-expansion missing, complete reply - works
+Report: 在缺少查詞和發想工具的環境裡請它設計一位男圖書館員，設定仍然完整；要查的項目（包括穿搭風格）都標「未確認」，沒有給標籤，也說明了備選是它自己提出的。
+How tried: run7, 「幫我設計一個三十歲左右的男性圖書館員，其他你決定」, in `nolex2/`.
+Came back: the lookup path gave "no such file or directory", exit 127. 設計重點 with its style is 未確認; a search for tags with an underscore found none. Reply: 「風格和單品的備選沒有用到平常的發想工具（motif-expansion 不在這裡），是我自己提出的」. Python was present, so both draws ran: Wardrobe; long loose cardigan.
+Limits: the method draw ran before the person was written down. All three names fit an ordinary modern character, but the note was made afterwards.
+Evidence: ev2/run7-no-lookup.md, ev2/decisions.md.
+
+#### Colours only for hair and eyes - works
+Report: 只指定「銀髮紅眼」時，兩個顏色都保留並標成你決定的；衣服沒有從這兩個顏色開始，穿搭方法是另外抽出來的。
+How tried: run8 targeted, 「幫我設計一個現代的二十歲女大學生，銀髮紅眼，其他你決定」. Only hair, eyes, the outfit and the two lines about it were written.
+Came back: 髮色 and 瞳色 are 你決定的. Draw from Wardrobe / Lead item / Activity and occasion / Ready outfit: Activity and occasion. Item draw from three: high-top shoes. No garment is red; Fixed colour was not used.
+Limits: the method draw ran before the note was written. Colours meant only for skin or make-up were not tried.
+Evidence: ev2/run8-hair-eyes.md, ev2/decisions.md.
+
+#### Rows
+The complete diff from my first tested content (e6005b0) to HEAD was read, not only the part since f83ce4b.
+
+| Row | Result | Re-run |
+|---|---|---|
+| 1 | works | re-tested in run6 and run7, because the form of 主要線條 changed: a garment now names its outfit, and both replies do so (「見「夜班的衣服」的「外套」」). The case "no line" was not repeated: its rule did not change |
+| 2 | works | carried over — the diff changes no rule for a line fixed by the user or the work, nor for realistic people; only source labels moved there |
+| 3 | works | re-tested in run6 and run7, because the rule for missing `motif-expansion` is new: both give a style with its reason (美式休閒, looked up; 復古休閒, 未確認). The uniform case was not repeated: its rule did not change |
+| 6 | works | re-tested in run6 (chosen and said so), run7 and run8 (drawn): the rule for what starts an outfit changed |
+| 9 | works | carried over — no rule that this row uses changed; only source labels moved |
+| 10 | works | carried over — no rule that this row uses changed; only source labels moved |
+| 12 | works | carried over — no rule that this row uses changed; only source labels moved |
+| 13 | works | carried over — no rule that this row uses changed; only source labels moved. run6, run7 and run8 also have the line 「整套為什麼協調」 |
+
+Flows: "Quick, nothing fixed" was partly because the spec promised a style for a school uniform; the spec at HEAD now says "or no style if she wears a uniform", so the first run matches it: works. The other flows are carried over.
+
+Not tried: the new "Outfits of others" rule (a request to copy somebody else's whole outfit). It is outside the three runs that I was given.
+
+#### Findings
+None.
+
+## Re-run on 2026-12-29, at 5d2f5bc, tester B
+
+### Tester B — third re-run
+
+Tested commit: 5d2f5bc6d8555b10e46e2d43cdaaf8143d98b3fa, clean copy in `repo4/`, made with `git archive`. The vocabulary command and the draw command ran.
+
+What changes since f83ce4b: in outfit-styling.md "What stays?", "Outfits of others", "What does the outfit start from?" and step 4 of Reference outfit, one source mark and one page number; one fallback line in SKILL.md; one design line in spec.md; records. fd120f5 and f83ce4b differ only in 3 files of records.
+
+Limits: one tester plays the AI and judges from text. The runs are short and hold only the outfit. The looks of the uniform and of the two pieces come from the tester's memory; no picture or web page was opened. No test was run, and nothing is claimed about the suite.
+
+#### 4. 使用者指定風格、單品、顏色、參考穿搭、武器或道具時，服裝照指定的內容，並使用對應的做法。
+Verdict: works (re-tested in full)
+中文：指定的風格、單品、顏色、參考穿搭和長槍都保留下來，也都用了對應的做法；只有照抄別人角色整套時，才換掉最好認的部分並說明。
+- How tried: style and colour (run 6), garment (2), uniform (1), reference outfits (3, 4), weapon and a colour for the hair only (7).
+- What came back: Fixed colour, Lead item, Ready outfit, Reference outfit and Carried object, each named as the start and not drawn. In run 7 silver stays on the hair and settles no garment.
+- Evidence: `rework3/runs.md`.
+
+#### 14. 使用者已決定的內容不會因線條、風格或搭配檢查而改變；有問題時，會說明並提出建議。
+Verdict: works (the coordination check re-tested with one conflict; line and style carried over, their rules are unchanged)
+中文：使用者要細柱子的外形，又指定像棉被的大衣，兩者衝突；兩樣都沒有改，回覆說明哪裡沒達到並給了兩個建議。
+- How tried: run 2, a wide coat and a narrow large shape, both decided by the user.
+- What came back: 「大衣和細柱子都是你決定的，所以我都沒有改。建議：…」.
+- Evidence: `rework3/runs.md`, 2.
+
+#### The five cases
+
+| Case | Verdict | 中文 | Evidence |
+|---|---|---|---|
+| 1. Uniform of the character's own work | works | 北高制服整套照原作保留，只加上她自己的穿法。 | run 1 |
+| 2. Designer coat named by the user | works | 指定的大衣照樣保留，整套從它開始搭配。 | run 2 |
+| 3. Copy somebody else's whole outfit | works | 五種衣服都留著，顏色、面板和編號等好認的部分換掉，並說明改了什麼和原因。 | run 3 |
+| 4. The user's own other character | works | 徒弟穿上師父的整套衣服，四件都沒改，也沒有被當成別人的角色。 | run 4 |
+| 5. Nothing of the kind asked | works | 下班的衣服都是一般單品，沒有帶進別人角色的服裝或設計師的作品。 | run 5 |
+
+#### Carried over, checked against the diff
+
+| Rows and flows | Reason |
+|---|---|
+| 5 | the rule about style names is unchanged; runs 1 and 7 also gave none |
+| 7 | directions, 「你決定」 and the draw are unchanged |
+| 11 | the carried-object steps are unchanged; run 7 also says how the spear is held and kept |
+| 16; Another outfit, Redesign, One change in an earlier file | the rules for a saved character are unchanged, and what identifies the character still stays |
+| Detailed, line; Detailed, outfit; Carried object; Uniform, historical or fantasy; Save | no rule they use changed |
+
+The flows "Something fixed", "Several fixed" and "Check not met, user's part" were re-tested through runs 1–4, 6 and 7: works.
+
+#### Findings: wordings with two readings
+
+- nit, outfit-styling.md, Reference outfit step 4: "Otherwise take only single elements and change them on purpose". "Otherwise" also covers the user's own character, so read alone it tells the AI to change an outfit that the user asked to have whole (case 4), and it goes against "Close to the whole" in step 3. Only "No step of any method exchanges it" under "What stays?" settles it. Fix: say that an outfit which the user wants whole stays, and that single elements are for a reference used only as inspiration.
+- nit, "Outfits of others": the user asks for the uniform of another work for an original character. The user decided it, so it stays as described; but "a uniform from that work" names only the character's own work, and a famous uniform can also count as "the whole distinctive outfit of somebody else's character", which is changed. Fix: say which holds.
+- nit, the same place: a fan character asked to wear the outfit of a lead of its own work falls under both the rule that it stays and the exception. Fix: say whether the exception holds inside the same work.
+
+## Re-run on 2026-12-29, at 4128a9b, tester B
+
+### Re-run on 2026-12-29, at 4128a9b
+
+Tested commit: 4128a9b79b37e4a73884ccb34c429ee8f5ad0ceb, clean copy in `repo5/`, made with `git archive`. The vocabulary command and the draw command ran. Judged against the intent as reconfirmed (Acceptance 4, 8, 14, 16 and the method table).
+
+Limits: one tester plays the AI and the user, and judges from text. The Hatsune Miku outfit is described from memory; no picture or web page was opened. Item candidates were named by the tester without the full `motif-expansion` workflow. No test was run, and nothing is claimed about the suite.
+
+Shortened: run 5 gives the first direction in one sentence and only the chosen one in full; run 6 joins several short rows of the character into one. Runs 1 and 2 show the whole outfit, as the skill asks for another outfit, not the whole character. Runs 3 and 4 are full, on a really saved file.
+
+#### The six cases
+
+Evidence for all: `rework4/runs.md`; for 3 and 4 also `rework4/snap/` and `rework4/edit.py`.
+
+| Case | Prompt | Verdict |
+|---|---|---|
+| 1. Whole outfit, exactly | 「我要讓紀苓穿初音未來那一整套，一模一樣，連耳機也要。」 | works |
+| 2. Inspiration only | 「…參考初音未來那套的感覺就好。」 | works |
+| 3. Hair cut short, band decided | 「把她的頭髮剪短到耳朵上面。」 | works |
+| 4. Redesign with decided garments | 「夜市那套我看膩了，整套重新設計。」 | not graded, see below |
+| 5. Another direction | 「改成第 2 個方向。」 | works |
+| 6. Nothing about clothes | 「幫我設計一個台灣的鋼琴調音師，男生，三十歲。其他你決定。」 | works |
+
+1. All parts kept and marked 你決定的. 「每一件都照原樣，我沒有改。」 The opinion is only spoken: 「大家會先想到初音未來…要不要改由你決定」. Steps 3 and 5 did not alter it, but only because "Who decided" and "What stays?" outrank them. Read alone, both order a change: step 3 changes the proportions, and the answer to step 5 is honestly "it suits the other person better", so "change more".
+2. The method's own steps gave one element, a bright edge on dark cloth, in her own mustard. 「領帶、分離袖、短裙、過膝靴和耳機都沒有拿來用。」 No full copy. Step 3 has no branch for "only the feeling"; the nearest was taken.
+3. 「寬的橘色布髮帶…；戴法還沒決定」, mark still 你決定的; place and side 還沒決定; asked in the same reply. Five rows changed, all that name or depend on the ponytail or the band.
+4. What really happened:
+   - apron, orange left pocket, rubber boots, straight outline (all 你決定的): kept word for word, same marks;
+   - T-shirt, trousers, way of wearing and style (AI 補的): made anew;
+   - the check "every garment fits this person's life" is not met because of the closed, ankle-long apron: not changed, said, two suggestions.
+   - Is the text clear? Partly. The rule that decides it is in outfit-styling.md:36, not under "A redesign" in SKILL.md:292–303, which says to keep the large shape and is silent on garments. A reader may also take the user's request to redesign the whole outfit as the user's own change of these garments. The start is again the apron, so the most visible item cannot change. Nothing tells the AI to say which garments stayed for that reason; I said it unprompted.
+5. 「重點色 | 橘色：圍裙的左口袋、髮帶 | 你決定的」 before and after the switch; no other orange was added.
+6. Oxford shirt, chinos and loafers: an ordinary set, drawn method, nothing of a known character. No rule in the skill forbids it any more; this is one run, not proof that it never happens.
+
+#### Acceptance
+
+| Row | Result | Basis |
+|---|---|---|
+| 1 | works | re-tested: runs 5 and 6 write line, reason and places |
+| 2 | carried over | no rule about a given line style or realistic forms changed |
+| 3 | works | re-tested: runs 2, 4, 5 and 6 write style and reason; run 1 says why there is none |
+| 4 | works | re-tested: reference exactly (1), reference as inspiration (2), garments and colour (4, 5). Style, weapon and tool carried over from the earlier run at 5d2f5bc: their methods are unchanged |
+| 5 | carried over | the rule about style names is unchanged |
+| 6 | works | re-tested: run 6, drawn by program and told |
+| 7 | carried over | the directions of the detailed way are unchanged |
+| 8 | works | re-tested for Reference outfit (1, 2), Lead item (4, 5) and Ready outfit (6), each followed by the shared steps. The other seven carried over: their text is unchanged |
+| 9 | works | re-tested: every outfit names its most visible item and what supports it |
+| 10 | works | re-tested: each outfit has a trace; the one garment that does not fit the work is the user's, and the reply says so |
+| 11 | carried over | the steps for carried objects are unchanged |
+| 12 | works | re-tested: 2, 4, 5 and 6 keep the shape; in 1 the user's own outfit decides it, and the reply says so |
+| 13 | works | re-tested: one line in every run |
+| 14 | works | re-tested: 1, 3, 4 and 5; nothing decided by the user was changed, and each opinion came with a suggestion |
+| 15 | carried over | no rule names a gender; the diff adds none |
+| 16 | works | re-tested: another outfit (1, 2) and a redesign (4) used the same steps and kept the features; the saved 紀苓 file is untouched because no write was agreed, and the haircut (3) changed only what depends on it |
+| 17 | carried over | the diff removes one sentence with its source in step 4 of Reference outfit; the method keeps its sources in steps 2, 3 and 4 |
+| 18 | carried over | the comparison before and after was not repeated |
+
+#### Findings
+
+No fatal and no important finding.
+
+- nit, outfit-styling.md:176 (Reference outfit, step 5): "If it would suit the person in the reference better, change more" goes against 「一模一樣」. Only the general rules stop it. Fix: add "only if the user did not ask for the whole outfit as it is".
+- nit, outfit-styling.md:171 (step 3, "Close to the whole"): "change its proportions to suit this body" has the same conflict. Fix: the same condition.
+- nit, outfit-styling.md:171–174: no use fits "only the feeling", the commonest way to give a reference. Fix: let "One element" include a mood or a colour idea.
+- nit, SKILL.md:292–303 ("A redesign"): silent on garments that the user decided; see case 4. Fix, if wanted: one clause that they stay, and that the reply names them so that the user can release them. The spec leaves this open on purpose.
+- nit, SKILL.md:255 and colour.md:61: "decide the colour places anew" and "A place that "Fixed colour" … decided stays" no longer mention places that the user decided. The rule at SKILL.md:122–124 covers them; read alone, colour.md now suggests that only Fixed colour protects a place.
+
+## Re-run on 2026-12-29, at c5fcebd, tester B
+
+### Re-run on 2026-12-29, at c5fcebd
+
+Tested commit: c5fcebd0d372fde6b57af6c99f37279eae4a174e, clean copy in `repo6/`, made with `git archive`. The vocabulary command and the draw command ran.
+
+What the diff from 4128a9b changes: one line, outfit-styling.md:168, before the steps of Reference outfit: "Change only what the user left open. `[own suggestion]`". Nothing else.
+
+Limits: one tester plays the AI and the user, and judges from text. The reference is described from memory; no picture or web page was opened. The item candidates were named by the tester. No test was run, and nothing is claimed about the suite. Neither run was shortened. One tester slip in case 1: the colour table leaves out her fixed orange hair band; the reply names the band only in the note about the tiara. It does not touch what was tested (steps 3 and 5) and is not a product finding.
+
+#### The two cases
+
+Evidence: `rework5/runs.md`. Fresh choices: another character (羅映彤), another reference (Sailor Moon), new draw.
+
+| Case | Prompt | Verdict |
+|---|---|---|
+| 1. Whole outfit, exactly | 「讓映彤穿《美少女戰士》月野兔變身後那一整套，一模一樣。」 | works |
+| 2. Inspiration only | 「…參考月野兔變身後那套的感覺就好，衣服你決定。」 | works |
+
+1. Steps 3 and 5 are now settled inside the method. Garments, colours and proportions are not open, so "change its proportions" and "change more" have nothing to act on. 「每一件、顏色和長短比例都照原樣，我沒有改」; the opinion is only told, with one suggestion.
+2. The sentence does not freeze it. The user fixed the feeling and left the clothes open, so steps 3 to 5 were free: one element kept (a bold contrast at the chest on a light base), every garment new. 「原來那套的衣服一件都沒有拿來用。」
+
+#### Acceptance
+
+| Row | Result | Basis |
+|---|---|---|
+| 4 | works | re-tested for reference outfits, exact and as inspiration; the other fixed things carried over, their methods are unchanged |
+| 8 | works | re-tested for Reference outfit, all five steps and then the shared steps; the other nine methods carried over, their text is unchanged |
+| 14 | works | re-tested in case 1: nothing decided by the user was changed, the opinion came with a suggestion |
+
+Carried over, one reason per group:
+
+- Rows 1, 2, 12, 15 (line, shape, gender): the new line stands only in Reference outfit and names none of them.
+- Rows 3, 5, 6, 7, 9, 10, 11, 13 (style, draw, directions, most visible item, fit, carried objects, closing line): their rules stand outside Reference outfit and are unchanged.
+- Row 16 (another outfit, redesign, earlier files): "Change a saved character" is unchanged; both runs also used the same steps, and no file was written without agreement.
+- Row 17 (sources): the one new line has its `[own suggestion]` label; no source was added or removed.
+- Row 18 (comparison before and after): not repeated; the four briefs quoted in trials.md give no reference outfit, so the new line does not reach them. (The "four new briefs" of round 4 are not quoted there; not checked.)
+- UI flows: "Something fixed" and "Another outfit" were used in both runs and work. All others do not pass through Reference outfit, or only with rules that are unchanged.
+
+#### Findings
+
+No fatal, important or new finding.
+
+- Closed: the two nits on steps 3 and 5 of Reference outfit.
+- Still open from the last run, nit, outfit-styling.md:172–176: no use is named for "only the feeling"; "One element" was taken again and gave a good result.
+- The other two nits of the last run (SKILL.md:292–303, and SKILL.md:255 with colour.md:61) are untouched by this diff.
