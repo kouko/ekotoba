@@ -3,7 +3,7 @@ originator: kouko
 kind: product
 needs-design: yes — 妝容風格的說明要寫出哪些部位與用色，現有文件沒有定義
 status: confirmed 2026-12-30
-intent_confirmed_sha: 621d5fe451635874326bfb76f8a42de71583a077
+intent_confirmed_sha: 981c056f04d59b80f93b0dd3c4ac58310e476e79
 publication: automatic — authorized 2026-12-30 by kouko
 
 ## Problem
@@ -40,13 +40,14 @@ flowchart TD
 ## Acceptance
 1. 書中有名稱的化妝畫法、妝容風格、眉型、眼形與眼皮、臉型分類逐一檢查過：已收錄的對應到原詞條，符合條件的新增，其餘記下原因。
 2. 用中文、日文或英文能查到書裡沒有的常見妝容與畫法（例如韓系妝）。
-3. 新增與書裡對應到的詞條可以查看外觀特徵，並知道是否查證過；無法查證的標明原因。
+3. 新增與書裡對應到的詞條可以查看外觀特徵，並知道是否查證過；無法查證的標明原因。妝容詞有來源支持時，說明也寫出給人的印象與常見場合。
 4. 查一種妝容風格時，說明寫出眉、眼、腮紅、唇與常用色中有來源支持的部分。
 5. 出自本書的說明顯示書名與頁碼，不含書中原文段落或圖片。
 6. 原有詞彙仍可查到、編號不變，已收錄的詞不會重複成兩筆。
 
 ## Constraints
 - user-decided — 眉型、眼形與眼皮、臉型分類本次一起收。
+- user-decided — 分兩步：這次詞條寫印象與場合，下一次才讓角色設計 skill 依個性與背景選妝。
 - user-decided — 詞本身不同就當不同的詞，不輕易合併。
 - user-decided — 沒有適當譯名時留空，不自行翻譯。
 - user-decided — 不設數量目標，做完後如實報告數量。
