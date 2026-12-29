@@ -33,8 +33,10 @@
                on the source; inputs/stylebook.jsonl goes with its own source.
     add-words FILE [--no-rebuild]
                Validate every row of FILE, drop the words the dataset already
-               holds, append the rest to inputs/, and fill a missing name, trait
-               or background language of an entry already held. One bad row
+               holds, and append the rest to inputs/. For an entry already held,
+               a row fills only the missing trait and background languages; only
+               a row with "type" also adds missing names. Use `correct` for other
+               names and for the synonyms of a word without "type". One bad row
                refuses the whole FILE. Rebuilds the dataset unless --no-rebuild,
                and stores nothing if the build refuses the new rows. Then prints
                how many words were added, filled and skipped. A row can also

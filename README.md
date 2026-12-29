@@ -262,7 +262,8 @@ uv run python -m pipeline.maintain add-words words.jsonl --no-rebuild
 至少一種語言的 `names` 與 `visual_traits`，以及 `references`（網址是 http、https 或
 `urn:isbn:<ISBN>#page=<頁碼>`，同一列不重覆）。`historical_background` 有填就要 zh、ja、en
 三語皆非空。名稱與同義詞除了 zh、ja、en 也可用 ko（韓文），只有韓文名稱的詞也能收錄；
-敘述文字維持 zh、ja、en。任何一列不合格式就整份拒絕、`inputs/` 不變。沒有 `type` 的列遇到資料集已有的詞，
+敘述文字維持 zh、ja、en。只有帶 `type` 的列收 `synonyms`；沒有 `type` 的詞，同義詞要在之後用
+`uv run python -m pipeline.maintain correct <編號> synonyms --language <語言代碼> --add <詞> --by ai|user` 加上。任何一列不合格式就整份拒絕、`inputs/` 不變。沒有 `type` 的列遇到資料集已有的詞，
 只補缺少語言的外形與背景，列中的名稱不會寫入（沒有可補的就跳過）；有 `type` 的列才會一併補缺少的名稱。
 要為既有詞設定某個語言的名稱，用
 `uv run python -m pipeline.maintain correct <編號或 Danbooru 標籤> names --language <語言代碼> --set <名稱> --by user`，重建後生效。
