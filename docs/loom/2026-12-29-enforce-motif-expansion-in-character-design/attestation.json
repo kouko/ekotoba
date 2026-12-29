@@ -1,0 +1,93 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-29-enforce-motif-expansion-in-character-design",
+  "content_digest": "3ffd1ec23b80667a27aa588b6eee19300ee644ae",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "a56a02e1464a8b8a638ecc28d09661385430c393",
+        "ran_at": "2026-12-29T20:54:48.254623+00:00",
+        "content_digest": "3ffd1ec23b80667a27aa588b6eee19300ee644ae"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "No defects found in the read-only adversarial audit of 906ee1f..HEAD."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "gemini-skill",
+      "vendor": "gemini",
+      "model": "host-default/unverified",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "f6566f436c7648c0c64f39a9db7656e9ad85979b",
+      "review_target_sha": "c99246a135f7ae7122dfff0d5e6aa945e3c4d877",
+      "dimension_scores": {
+        "omission": "PASS — trigger, exemptions, fallback, and sampling instructions are complete across character-design, stage-02, stage-03, and motif-expansion",
+        "ambiguity": "PASS — trigger scope, plain/fixed/local-edit exemptions, and unavailable-lexicon fallback each have a single live reading",
+        "inconsistency": "PASS — polarity shifts vs base match REQ-1/REQ-2; preserved guardrails (no cross-reading, no chimera assembly, optional contrast, no fabricated tags) agree across all changed files",
+        "incorrect-fact": "PASS — --sort record and --sample flags match existing motif-expansion CLI examples; changed test files ran and passed (51 passed in 0.84s)",
+        "missing-population": "N/A — no measured numbers introduced in the delta",
+        "user-judgment-leak": "PASS — no technical questions or review judgments delegated to the user",
+        "deletion-first": "PASS — minimal surgical edits to existing skill files and tests with no new abstractions or extra machinery"
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "gemini-spec",
+      "vendor": "gemini",
+      "model": "host-default/unverified",
+      "lens": "spec",
+      "verdict": "PASS",
+      "reviewed_sha": "f6566f436c7648c0c64f39a9db7656e9ad85979b",
+      "review_target_sha": "c99246a135f7ae7122dfff0d5e6aa945e3c4d877",
+      "dimension_scores": {
+        "omission": "PASS — all five requirements and fallback/exemption branches are specified in both skills and covered by tests",
+        "ambiguity": "PASS — trigger conditions, exemptions, and fallback wording have a single live reading",
+        "inconsistency": "PASS — character-design SKILL.md, stage-02/stage-03 references, motif-expansion SKILL.md, spec, plan, and intent agree; intentional waiver removal in motif-expansion aligns with REQ-2",
+        "incorrect-fact": "PASS — verified changed paths, CLI flags (--sort record, --sample), and test run (51 passed in 0.85s)",
+        "missing-population": "PASS — no unpopulated metrics or bare percentages introduced",
+        "deletion-first": "PASS — surgical edits limited to the four skill files and two test files with no excess abstractions or out-of-scope additions",
+        "spec-conformance": "PASS — REQ-1 through REQ-5 are satisfied and out-of-scope items remain untouched",
+        "design-conformance": "N/A — no DESIGN.md in repository",
+        "principles-conformance": "PASS — aligns with PRINCIPLES.md (correctness, provenance, offline local lexicon use with fallback, and deferred exhaustive verification for speed)",
+        "user-judgment-leak": "PASS — questions recorded in plan.md only cover intent confirmation, visible behavior confirmation, and the archetype-variation outcome preference"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "6c6bc7704d88c4cac58e0836790c623fa3422e82",
+  "tested_commit": "a56a02e",
+  "reviewed_commit": "c99246a135f7ae7122dfff0d5e6aa945e3c4d877",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}

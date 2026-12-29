@@ -66,17 +66,28 @@ proposal**; do not assign these qualities to separate alternatives. Preserve
 fixed choices and leave later-stage choices open. If all relevant choices are
 fixed, describe what remains to explore rather than inventing alternatives.
 
+For open visual exploration in `whole-character` scope, do **not** ban
+recognizable era/role anchors outright, and do **not** let the proposal set
+collapse into a single default stock cliché template. Treat recognizable
+era/role anchors as grounded bases to vary from, spanning grounded variations
+through bolder departures in coherent integrated proposals. Avoid disconnected
+part-by-part chimera assembly.
+
 Use combination, optional contrast, amplification (keren-mi) and subtraction
 where they serve that goal; related cues may reinforce one another without
 being contrasting. Do not force a contrast or a numerical dosage. Choose the
-entry stream and order of exploration to fit the question. For early rough
-proposals, retrieve vocabulary only when useful to that decision; do not
-expand every visible part into a lookup. The source rules above apply to
-every lookup and vocabulary claim in either mode. Clearly distinguish design
-proposals from verified terms; when lookup is unavailable, say it did not run
-and leave terms/tags unconfirmed rather than calling them absent from the
-library. Return proposals to the caller without choosing a direction or
-advancing its stage unless explicitly delegated.
+entry stream and order of exploration to fit the question. During open visual
+exploration, run targeted local `visual-lexicon` record lookup
+(`--sort record`) and random sampling (`--sample`) to surface real garment,
+hair, and accessory vocabulary, while keeping exhaustive per-row tag
+verification deferred until refinement or final assembly. The source rules
+above apply to every lookup and vocabulary claim in either mode. Clearly
+distinguish design proposals from verified terms and never fabricate or invent
+Danbooru 標籤. When local `visual-lexicon` cannot be queried or is unavailable,
+still produce archetype-varied candidate proposals, state plainly that lookup
+and sampling did not run, and leave terms/tags unconfirmed rather than calling
+them absent from the library. Return proposals to the caller without choosing a
+direction or advancing its stage unless explicitly delegated.
 
 ### Default category workflow
 

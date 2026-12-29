@@ -20,8 +20,10 @@ and motif relationships open. `[own suggestion]`
 Keep all user-fixed form. Colour, broad material behavior or a structural detail
 may be a cue when it affects this whole-form or motif decision, not a finished
 specification. Defer exact seams, material finishes, decoration and complete field tables.
-Use the main entry's motif caller when useful for whole alternatives. If the
-whole form is already settled, summarize it instead of manufacturing shapes.
+For open non-plain visual exploration — even with a specific era/role brief —
+invoke the main entry's `motif-expansion` caller (`scope: whole-character`) to
+vary from stock templates with real lexicon vocabulary. If the whole form is
+already settled, summarize it instead of manufacturing shapes.
 
 ## Progression and return
 
