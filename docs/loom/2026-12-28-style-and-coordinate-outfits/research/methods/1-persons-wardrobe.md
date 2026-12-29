@@ -112,8 +112,8 @@ Jo](https://cupofjo.com/2019/06/fleabag-costume-designer-jumpsuit/)): nothing ou
 script, scene and surroundings; another character's clothes come from second-hand and vintage shops.
 
 **P7b, who buys where.** 伊賀大介, stylist ([Real Sound](https://realsound.jp/movie/2016/11/post-3153_3.html)): a
-different source per person (used clothes for worn-in students; cheap supermarket separates; a station-mall outfit of
-about 18,000 yen; one man loyal to one brand). Contrast between roles is always considered.
+different source per person (used clothes for worn-in students; cheap supermarket separates; one man loyal to one
+brand; and, in the earlier film バクマン。, a station-mall outfit of about 18,000 yen). Contrast between roles is always considered.
 
 **P7c, how did they get it.** 大九明子, film director
 ([FASHIONSNAP](https://www.fashionsnap.com/article/2026-02-17/senken-akiko-ooku/)): picked up in a shop, ordered
