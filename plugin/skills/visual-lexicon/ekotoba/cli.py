@@ -5,6 +5,8 @@
     ekotoba show <id | Danbooru tag | tag alias> [--json]
     ekotoba styles [family] [--group GROUP] [--all] [--json]
     ekotoba design [place] [--all] [--json]
+    ekotoba types [--origin ORIGIN] [--role ROLE] [--genre GENRE] [--unmarked]
+                  [--sample N] [--json]
     ekotoba sources [--json]
     ekotoba check <tag...> [--json]
 
@@ -177,6 +179,29 @@ and its id is that of the subcategory without "design/". It holds the words with
 this main or secondary subcategory, so a picture style can be in it too. The exit
 code is 1 when there is nothing to list even with --all.
 
+types, without an option:
+
+    {"schema_version": 3,
+     "origins", "roles", "genres": [{"id", "name",   in Chinese
+                                     "total"}],      number of its types
+     "total": number of all types,
+     "unmarked_total": number of types with neither role nor genre}
+
+A type with several origins, roles or genres counts under each of them.
+
+types, with conditions, each given by its Chinese name or its id:
+
+    {"schema_version": 3,
+     "total": number of types that meet all of them, also when fewer are listed,
+     "results": [{"id", "names",                as in a search result
+                  "origins", "roles", "genres", ids, the main origin first
+                  "verified_by"}]}              of the type record
+
+`results` is sorted by id or, with --sample, holds that many random picks at most.
+--unmarked asks for the types with neither role nor genre. The exit code is 1 when no
+type meets all conditions. Each option is given once at most; --unmarked excludes
+--role and --genre, and --sample needs a condition.
+
 sources:
 
     {"schema_version": 3,
@@ -220,6 +245,9 @@ When the command could not be carried out (exit code 2):
                                 dataset has none
     error "unknown_group"       adds "groups": [{"id", "name"}]
     error "unknown_place"       adds "places": [{"id", "name"}]
+    error "unknown_origin"      adds "origins": [{"id", "name"}]
+    error "unknown_role"        adds "roles": [{"id", "name"}]
+    error "unknown_genre"       adds "genres": [{"id", "name"}]
     error "dataset_unusable"    adds "file" and
                                 "recovery": "rebuild" | "reinstall_or_update",
                                 or "fetch" for the local wiki file
@@ -265,11 +293,13 @@ USAGE = """\
       ekotoba show <編號、Danbooru 標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
+      ekotoba types [--origin <文化來源>] [--role <故事作用>] [--genre <常見題材>] [--unmarked] [--sample <筆數>] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
 每個想法都用單引號括住，同一個想法的幾種說法用 | 隔開，例如 ekotoba find '留聲機' '空椅子|椅子|chair'
 每個標籤都用單引號括住，例如 'cat ears' '>:)'；標籤中的每個單引號寫成 '\\''，例如 'valentine'\\''s_day'
-以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面"""
+以 -- 開頭的標籤放在單獨的 -- 之後，--json 放在它前面
+types 的每個選項最多用一次；--unmarked 不能和 --role 或 --genre 一起用；--sample 至少為 1，並要搭配其他條件"""
 NO_DATA = "（無資料）"
 LOCAL_ONLY = "僅存本機，不屬於資料集"
 
@@ -345,6 +375,15 @@ class _Parser(argparse.ArgumentParser):
         raise CommandError("usage", USAGE)
 
 
+class _Once(argparse.Action):
+    """Store the value, or True for an option without one, and refuse the option when it is given again."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"{option_string} is given twice")
+        setattr(namespace, self.dest, True if self.nargs == 0 else values)
+
+
 def _parse(argv):
     parser = _Parser(add_help=False, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -384,6 +423,11 @@ def _parse(argv):
     design = add_command("design", _design)
     design.add_argument("place", nargs="*")
     design.add_argument("--all", action="store_true")
+    types = add_command("types", _types)
+    for option in ("--origin", "--role", "--genre"):
+        types.add_argument(option, type=_tag, action=_Once)
+    types.add_argument("--unmarked", nargs=0, action=_Once)
+    types.add_argument("--sample", type=int, action=_Once)
     add_command("sources", _sources)
     add_command("check", _check).add_argument("tags", nargs="+", type=_tag)
     if argv[:1] in (["styles"], ["design"]):
@@ -1018,6 +1062,75 @@ def _design(arguments, dataset):
         raise CommandError("unknown_place", message, places=_named_ids(DESIGN_PLACES))
     code, listing, lines = _listing(*_words_in(place, dataset), arguments.all, "個", "這個設計分類還沒有詞")
     return code, {"place": place, **listing}, "\n".join(lines)
+
+
+def _types(arguments, dataset):
+    marks = {  # field of a listed type -> (option, its Chinese name, {id: Chinese name})
+        "origins": ("origin", "文化來源", _origin_names(dataset.catalogue)),
+        "roles": ("role", "故事作用", TYPE_ROLES),
+        "genres": ("genre", "常見題材", TYPE_GENRES),
+    }
+    wanted = {}  # field -> the id that a listed type must have
+    for field, (option, label, names) in marks.items():
+        query = getattr(arguments, option)
+        if query is not None:
+            wanted[field] = _id_named(normalise(query), names)
+            if wanted[field] is None:
+                message = f"沒有這個{label}：{query}\n可用的{label}：{'、'.join(names.values())}"
+                raise CommandError(f"unknown_{option}", message, **{field: _named_ids(names)})
+    is_filtered = wanted or arguments.unmarked
+    if arguments.unmarked and not wanted.keys() <= {"origins"}:
+        raise CommandError("usage", USAGE)
+    if arguments.sample is not None and (arguments.sample < 1 or not is_filtered):
+        raise CommandError("usage", USAGE)
+
+    listed = [
+        {
+            "id": entry_id, "names": _names(dataset.entries[entry_id]), "origins": _origins(dataset.entries[entry_id]),
+            **{field: [mark["value"] for mark in record[field]] for field in ("roles", "genres")},
+            "verified_by": _type_verifier(record),
+        }
+        for entry_id, record in sorted(_linked_types(dataset).items())
+    ]
+    unmarked = [item for item in listed if not item["roles"] and not item["genres"]]
+    if not is_filtered:
+        return _types_overview(listed, len(unmarked), marks)
+
+    matches = [
+        item for item in (unmarked if arguments.unmarked else listed)
+        if all(mark in item[field] for field, mark in wanted.items())
+    ]
+    total = len(matches)
+    if not total:
+        return 1, {"total": 0, "results": []}, "沒有符合全部條件的典型，請減少一個條件"
+    results = matches if arguments.sample is None else random.sample(matches, min(arguments.sample, total))
+    lines = [f"{total} 筆相符" + (f"，隨機顯示 {len(results)} 筆" if len(results) < total else "")]
+    for item in results:
+        names = [item["names"][language] or NO_DATA for language in LANGUAGES]
+        labels = ["、".join(known[mark] for mark in item[field]) or NO_DATA for field, (_, _, known) in marks.items()]
+        lines.append("\t".join([item["id"], *names, *labels, _verification_mark(item)]))
+    return 0, {"total": total, "results": results}, "\n".join(lines)
+
+
+def _types_overview(listed, unmarked_total, marks):
+    """Return the exit code, report and text of `types` without an option; `marks` is that of `_types`."""
+    report, lines = {}, []
+    for field, (_, label, names) in marks.items():
+        report[field] = [
+            {**named, "total": sum(named["id"] in item[field] for item in listed)} for named in _named_ids(names)
+        ]
+        lines += [label, *(f"  {item['name']}\t{item['id']}\t{item['total']} 個" for item in report[field])]
+    lines.append(f"沒有故事作用也沒有常見題材\t{unmarked_total} 個")
+    return 0, {**report, "total": len(listed), "unmarked_total": unmarked_total}, "\n".join(lines)
+
+
+def _origin_names(catalogue):
+    """Return {id without the prefix: Chinese name} of the origins, in catalogue order."""
+    return {
+        place.removeprefix(ORIGIN_PREFIX): name
+        for domain in catalogue["domains"] if domain["id"] == TYPE_DOMAIN
+        for place, name in _category_names(domain).items() if place.startswith(ORIGIN_PREFIX)
+    }
 
 
 def _listing(verified, unverified, with_unverified, counter, empty):

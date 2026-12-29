@@ -151,3 +151,96 @@ def test_type_is_found_by_its_texts_after_names(run, typed_dataset, query, field
     assert (found["id"], found["matched_field"]) == ("ek-000201", field)
     code, output = run("find", query, root=typed_dataset)
     assert code == 0 and output.endswith("\t只在說明文字中提到\n")
+
+
+# The types command
+
+EVERY_ROLE = {"lead": "主角", "ally": "夥伴與導師", "opponent": "對手", "love": "戀愛對象", "comic": "搞笑", "bystander": "旁人"}
+MASTER_LINE = "ek-000201\t武術宗師\t（無資料）\t（無資料）\t跨文化或來源不明\t夥伴與導師\t江湖武俠\t未查證"
+HERMIT_LINE = "ek-000202\t世外高人\t（無資料）\t（無資料）\t跨文化或來源不明\t夥伴與導師、對手\t（無資料）\t未查證"
+NO_MATCH = (1, "沒有符合全部條件的典型，請減少一個條件\n")
+
+
+@pytest.fixture
+def types(run, typed_dataset):  # noqa: F811
+    """Run the types command on the dataset with a second type that has roles: ek-000202."""
+    edit_record(typed_dataset, TYPES, "ek-000202", ["roles"], [type_value("ally"), type_value("opponent")])
+    return lambda *argv: run("types", *argv, root=typed_dataset)
+
+
+def test_types_overview(types):
+    code, output = types()
+    assert code == 0
+    assert output == "\n".join([
+        "文化來源", "  歐美現代作品與大眾文化\twest-modern\t1 個", "  跨文化或來源不明\tgeneral\t2 個",
+        "故事作用", "  主角\tlead\t0 個", "  夥伴與導師\tally\t2 個", "  對手\topponent\t1 個", "  戀愛對象\tlove\t0 個",
+        "  搞笑\tcomic\t0 個", "  旁人\tbystander\t0 個",
+        "常見題材", "  校園\tschool\t0 個", "  家庭與職場\teveryday\t0 個", "  犯罪\tcrime\t0 個", "  江湖武俠\twuxia\t1 個",
+        "  宮廷權貴\tcourt\t0 個", "  奇幻神怪\tfantasy\t0 個", "  科幻與超級英雄\tscifi\t0 個", "  歷史與戰爭\thistory\t0 個",
+        "沒有故事作用也沒有常見題材\t1 個", "",
+    ])
+    overview = json.loads(types("--json")[1])
+    assert list(overview) == ["schema_version", "origins", "roles", "genres", "total", "unmarked_total"]
+    assert overview["origins"][1] == {"id": "general", "name": "跨文化或來源不明", "total": 2}
+    assert (overview["total"], overview["unmarked_total"]) == (3, 1)
+
+
+def test_types_combined_filter_lists_exact_matches(types):
+    assert types("--role", "夥伴與導師") == (0, f"2 筆相符\n{MASTER_LINE}\n{HERMIT_LINE}\n")
+    combined = types("--origin", "跨文化或來源不明", "--role", "夥伴與導師", "--genre", "江湖武俠")
+    assert combined == (0, f"1 筆相符\n{MASTER_LINE}\n")
+    assert types("--genre", "wuxia", "--role=ally", "--origin", "general") == combined
+    assert types("--origin", "west-modern", "--role", "ally") == NO_MATCH
+
+    assert json.loads(types("--genre", "wuxia", "--json")[1]) == {
+        "schema_version": 3, "total": 1,
+        "results": [{"id": "ek-000201", "names": {"zh": "武術宗師", "ja": None, "en": None}, "origins": ["general"],
+                     "roles": ["ally"], "genres": ["wuxia"], "verified_by": None}],
+    }
+
+
+def test_types_second_origin_and_mark(types, typed_dataset):
+    file = "stock-characters-stock-character.jsonl"
+    second = {"value": "stock-character/west-modern", "source": "ekotoba", "origin": "ai", "confirmed_by": None}
+    edit_record(typed_dataset, file, "ek-000201", ["secondary_categories"], [second])
+    verify_all(typed_dataset)
+
+    line = MASTER_LINE.replace("來源不明", "來源不明、歐美現代作品與大眾文化").replace("未查證", "已查證")
+    assert types("--origin", "west-modern", "--genre", "wuxia") == (0, f"1 筆相符\n{line}\n")
+    assert types()[1].splitlines()[1:3] == ["  歐美現代作品與大眾文化\twest-modern\t2 個", "  跨文化或來源不明\tgeneral\t2 個"]
+
+
+def test_types_without_marks_and_random_picks(types):
+    unmarked = types("--unmarked")
+    assert unmarked[0] == 0 and unmarked[1].startswith("1 筆相符\nek-000104\t頂光\tトップライト\ttop light\t")
+    assert types("--unmarked", "--origin", "west-modern") == unmarked
+    assert types("--unmarked", "--origin", "general") == NO_MATCH
+
+    code, output = types("--role", "ally", "--sample", "1")
+    first, line = output.splitlines()
+    assert (code, first) == (0, "2 筆相符，隨機顯示 1 筆") and line in (MASTER_LINE, HERMIT_LINE)
+    assert sorted(types("--role", "ally", "--sample", "5")[1].splitlines()) == ["2 筆相符", MASTER_LINE, HERMIT_LINE]
+
+
+def test_types_unknown_option_exits_2(types):
+    names = [{"id": key, "name": name} for key, name in EVERY_ROLE.items()]
+    message = f"沒有這個故事作用：反派\n可用的故事作用：{'、'.join(EVERY_ROLE.values())}"
+    assert types("--role", "反派") == (2, message + "\n")
+    assert json.loads(types("--role", "反派", "--json")[1]) == {
+        "schema_version": 3, "error": "unknown_role", "message": message, "roles": names,
+    }
+    assert types("--origin", "火星") == (2, "沒有這個文化來源：火星\n可用的文化來源：歐美現代作品與大眾文化、跨文化或來源不明\n")
+    assert types("--genre", "料理")[1].startswith("沒有這個常見題材：料理\n可用的常見題材：校園、")
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ("--unmarked", "--role", "ally"), ("--unmarked", "--genre", "wuxia"), ("--role", "ally", "--role", "opponent"),
+        ("--origin=general", "--origin", "general"), ("--unmarked", "--unmarked"), ("--role", "ally", "--sample", "0"),
+        ("--role", "ally", "--sample", "1", "--sample", "2"), ("--sample", "1"), ("--role", " "), ("對手",),
+    ],
+)
+def test_types_conflicting_options_exit_2(types, argv):
+    code, output = types(*argv)
+    assert code == 2 and output.startswith("用法：") and "ekotoba types [--origin" in output
