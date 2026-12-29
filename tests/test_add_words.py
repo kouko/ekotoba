@@ -4,7 +4,15 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
+from ekotoba.dataset import load
 from pipeline import maintain
+from test_build import contents
+from test_build_changes import edit_json
+from test_records import page
+from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
+from test_type_records import STOCK, only_chinese, part
 
 ROOT = Path(__file__).parents[1]
 DEV_SKILL = ROOT / ".agents" / "skills" / "enrich-lexicon" / "SKILL.md"
@@ -264,3 +272,177 @@ def test_enrich_lexicon_dev_skill_and_symlink():
     assert "pixiv.net" in text
     assert "Mode 1" in text
     assert "Mode 2" in text
+
+
+# Types. All words, texts and pages here are invented.
+
+CAT = "ek-000001"  # a word of another domain, whose Chinese and English names come from tag lists
+
+
+def checked(value, *independent, **changes):
+    """A part that a second AI compared with its pages; the importer adds the hash."""
+    return part(value, check={"result": "supported", "independent": list(independent), "reason": None}, **changes)
+
+
+def typed_row(key, type_changes=None, **changes):
+    """A row with an origin and a type that has one text."""
+    nothing = only_chinese(None)
+    content = {
+        "roles": [], "genres": [], "personality": only_chinese(part("沉著。")), "looks": [], "variations": nothing,
+        "expectation": nothing, "broader": [], "similar": [], **(type_changes or {}),
+    }
+    row = {"key": key, "names": {"zh": key}, "references": [page("ja")], "origins": ["general"], "type": content}
+    return {**row, **changes}
+
+
+@pytest.fixture
+def add(inputs, cache, tmp_path, capsys):  # noqa: F811
+    """Import rows into inputs that have the domain of the types, and return the code and output."""
+    edit_json(inputs / "categories.json", lambda content: content["domains"].append(STOCK))
+    more = [{"id": f"any/{name}", "name": {}} for name in ("first", "second")]
+    edit_json(inputs / "categories.json", lambda content: content["domains"][0]["categories"][0]["subcategories"].extend(more))
+    edit_rows(inputs / "decisions.jsonl", "key", "cat_ears", secondary_categories=["any/first", "any/second"])
+    places = {"inputs": inputs, "cache": cache, "out": tmp_path / "built" / "data", "local_wiki": tmp_path / "wiki.jsonl"}
+    assert maintain.main(["rebuild"], **places) == 0
+
+    def add(*rows, options=()):
+        write(tmp_path / "batch.jsonl", *rows)
+        capsys.readouterr()
+        code = maintain.main(["add-words", str(tmp_path / "batch.jsonl"), *options], **places)
+        return code, capsys.readouterr().out
+
+    return add
+
+
+def test_type_on_an_existing_word_keeps_its_id_names_and_home(add, inputs, tmp_path):  # noqa: F811
+    out = tmp_path / "built" / "data"
+    before = load(out).entries
+    row = typed_row(
+        "type:cat", id=CAT, origins=["wuxia-stage", "general"],
+        names={"zh": "另一個名稱", "en": "Cat Ears"}, synonyms={"zh": ["貓耳人", before[CAT]["names"]["zh"]["value"]]},
+    )
+
+    code, text = add(row)
+
+    assert code == 0 and "補角色典型 1 筆" in text
+    assert "另一個名稱" in text  # the word has a Chinese name, so this one is only reported
+    dataset = load(out)
+    entry = dataset.entries[CAT]
+    assert dataset.entries.keys() == before.keys() and dataset.types.keys() == {CAT}
+    changed = {"secondary_categories", "synonyms", "search_forms"}
+    assert {name: entry[name] for name in entry.keys() - changed} == {
+        name: before[CAT][name] for name in entry.keys() - changed
+    }
+    added = [value["value"] for value in entry["synonyms"]["zh"] if value not in before[CAT]["synonyms"]["zh"]]
+    assert added == ["貓耳人"]
+    assert [value["value"] for value in entry["secondary_categories"]] == [
+        "any/first", "any/second", "stock-character/general", "stock-character/wuxia-stage",
+    ]
+
+    stored = contents(inputs)
+    code, text = add(row)
+    assert code == 0 and "跳過 1 筆" in text
+    assert contents(inputs) == stored
+
+
+def test_new_types_keep_the_pages_and_check_of_each_value(add, inputs, tmp_path):  # noqa: F811
+    ja, en = page("ja"), page("en")
+    urls = ja["url"], en["url"]
+    name = {"language": "zh", "value": "隱士", "verdict": "supported", "references": [ja, en]}
+    look = {**checked("白眉。", *urls), "period": "1970 年代功夫片"}
+    hermit = typed_row(
+        "type:hermit", {
+            "roles": [checked("ally", *urls)], "personality": only_chinese(part("寡言。", references=[en])),
+            "looks": [only_chinese(look)], "broader": [checked("type:master", *urls)], "similar": [part(CAT)],
+        },
+        names={"zh": "隱士", "en": "hermit"}, references=[ja, en], origins=["wuxia-stage", "general"],
+        name_evidence=[name],
+    )
+
+    code, text = add(hermit, typed_row("type:master"), typed_row("type:cat", id=CAT, names={}, references=[]))
+
+    assert code == 0 and "新增 2 筆" in text and "補角色典型 1 筆" in text
+    dataset = load(tmp_path / "built" / "data")
+    entry, record = dataset.entries["ek-000003"], dataset.types["ek-000003"]
+    assert entry["subcategory"]["value"] == "stock-character/wuxia-stage"
+    assert [value["value"] for value in entry["secondary_categories"]] == ["stock-character/general"]
+    assert entry["names"]["zh"]["confirmed_by"] == "ai" and entry["names"]["en"]["confirmed_by"] is None
+    assert entry["names"]["en"]["article_url"] == en["url"]  # the page in the language of the name
+
+    def shown(value):
+        return value["value"], value["verified_by"], value["references"]
+
+    assert shown(record["roles"][0]) == ("ally", "ai", [ja, en])
+    assert shown(record["personality"]["zh"]) == ("寡言。", None, [en])
+    assert shown(record["looks"][0]["text"]["zh"]) == ("白眉。", "ai", [ja, en])
+    assert record["looks"][0]["period"]["zh"] == "1970 年代功夫片"
+    assert shown(record["broader"][0]) == ("ek-000004", "ai", [ja, en])
+    assert shown(record["similar"][0]) == (CAT, None, [ja, en])
+
+    stored = contents(inputs)
+    code, text = add(typed_row("type:master", {"personality": only_chinese(part("暴躁。"))}), hermit)
+    assert code == 0 and "跳過 2 筆" in text and "ek-000004" in text  # the changed text is reported, not stored
+    assert contents(inputs) == stored
+
+
+@pytest.mark.parametrize(
+    ("changes", "reason"),
+    [
+        ({"origins": ["ja-stage"]}, "ja-stage"),
+        ({"origins": []}, "origins"),
+        ({"origins": ["general", "general"]}, "origins"),
+        ({"type": None}, "type"),
+        ({"id": "ek-999999"}, "ek-999999"),
+        ({"names": {}}, "names"),
+        ({"references": []}, "references"),
+        ({"references": [{**page("ja"), "url": "https://dic.pixiv.net/a/x"}]}, "pixiv.net"),
+        ({"visual_traits": {"zh": "白眉。"}}, "visual_traits"),
+        ({"type_changes": {"roles": [part("villain")]}}, "villain"),
+        ({"type_changes": {"genres": [part("western")]}}, "western"),
+        ({"type_changes": {"personality": only_chinese(part("沉著。", references=[]))}}, "personality"),
+        ({"type_changes": {"personality": {"zh": None, "ja": part("静か。"), "en": None}}}, "personality"),
+        ({"type_changes": {"looks": [only_chinese(part("白眉。"))]}}, "period"),
+        ({"type_changes": {"variations": only_chinese(
+            part("年齡。", references=[{**page("ja"), "url": "https://danbooru.donmai.us/x"}]))}}, "donmai.us"),
+        ({"type_changes": {"similar": [part("type:absent")]}}, "type:absent"),
+        ({"type_changes": {"similar": [part(CAT)]}}, CAT),
+        ({"type_changes": {"broader": [part("type:bad")]}}, "type:bad"),
+        ({"type_changes": {"broader": [part("type:good")], "similar": [part("type:good")]}}, "type:good"),
+        ({"type_changes": {"similar": [part("type:linked")]}}, "type:linked"),
+    ],
+    ids=["unknown-origin", "no-origin", "origin-twice", "no-type", "unknown-id", "no-name", "name-without-page",
+         "forbidden-name-page", "plain-field", "unknown-role", "unknown-genre", "text-without-page", "no-chinese",
+         "look-without-period", "forbidden-text-page", "unresolved-link", "link-to-no-type", "link-to-itself",
+         "two-relations", "pair-given-from-both-sides"],
+)
+def test_wrong_type_row_is_named_and_nothing_is_written(add, inputs, changes, reason):  # noqa: F811
+    before = contents(inputs)
+    linked = typed_row("type:linked", {"similar": [part("type:bad")]})
+
+    code, text = add(typed_row("type:good"), linked, typed_row("type:bad", **changes), options=["--no-rebuild"])
+
+    assert code == 1 and "（type:bad）" in text and reason in text
+    assert contents(inputs) == before
+
+
+def test_origin_needs_a_type(add, inputs):  # noqa: F811
+    before = contents(inputs)
+    plain = {
+        "key": "hermit", "subcategory": "stock-character/general", "names": {"zh": "隱士"},
+        "visual_traits": {"zh": "白眉。"}, "references": [page("ja")],
+    }
+
+    code, text = add(plain)
+
+    assert code == 1 and "origins" in text
+    assert contents(inputs) == before
+
+
+def test_rows_that_the_build_refuses_are_not_stored(add, inputs, tmp_path):  # noqa: F811
+    before = contents(inputs), contents(tmp_path / "built")
+    circle = [typed_row(f"type:{name}", {"broader": [part(f"type:{other}")]}) for name, other in ("ab", "bc", "ca")]
+
+    code, text = add(*circle)
+
+    assert code == 1 and "沒有儲存任何變更" in text
+    assert (contents(inputs), contents(tmp_path / "built")) == before

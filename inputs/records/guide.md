@@ -732,6 +732,11 @@ anime tag of the entry instead, when the tag names only a part of what the word 
 {"id": "ek-999001", "language": "zh", "value": "範例底片", "verdict": "supported", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}]}
 ```
 
+### `types.jsonl`, by the import of stock characters
+
+One row for each stock character. The start of `pipeline/type_records.py` describes the
+fields, with an example. Never write a row by hand: `pipeline.maintain add-words` makes it.
+
 ### `source-quotes.jsonl`, by whoever collects the quotes
 
 One row for each page and field; `url` must be among the references of that field. Exactly

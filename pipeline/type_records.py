@@ -105,7 +105,7 @@ def read_types(inputs, entries, removed):
     books = json.loads((inputs / "sources.json").read_text(encoding="utf-8")).get("books", {})
 
     def key_of(row):
-        _check_row(row, known, books)
+        check_type_row(row, known, books)
         return row["id"]
 
     rows = read_checked(inputs, FILE, key_of)
@@ -164,7 +164,8 @@ def _check(condition, reason):
         raise ValueError(reason)
 
 
-def _check_row(row, known, books):
+def check_type_row(row, known, books):
+    """Check one row of the file; `known` holds every id ever given, and `books` is that of sources.json."""
     check_fields(row, "id", *MARKS, *TYPE_TEXTS, "looks", *LINKS)
     _check(row["id"] in known, f"unknown id {row['id']!r}")
     for field in (*MARKS, "looks", *LINKS):
