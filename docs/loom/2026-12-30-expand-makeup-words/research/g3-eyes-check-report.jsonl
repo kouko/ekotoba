@@ -1,0 +1,58 @@
+{"key": "monolid", "verdict": "fixed", "reason": "Removed padding and statements no cited page says (cool/reserved is zh only; ja page says gloomy or sleepy)"}
+{"key": "double_eyelid", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "inner_double_eyelid", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; note: zh.wikipedia only names it, so the second language rests on a thin mention"}
+{"key": "parallel_double_eyelid", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; only i-voce supports it (ja.wikipedia says nothing, dropped), Japanese only: unverified"}
+{"key": "tapered_double_eyelid", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; only i-voce supports it (ja.wikipedia says nothing, dropped), Japanese only: unverified"}
+{"key": "almond_eyes", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; the sweet/lively impression on LINE belongs to 圓杏眼=杏仁眼 (held synonym), removed; ja name written as ja.wikipedia writes it"}
+{"key": "ruifeng_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified"}
+{"key": "peach_blossom_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified; flirtatious impression is said of make-up, removed"}
+{"key": "willow_leaf_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified"}
+{"key": "crescent_smiling_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified"}
+{"key": "narrow_small_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified; low opening/squinted not on page"}
+{"key": "round_eyes", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "kirenaga_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; book p.18 is about eyeshadow (dropped); all remaining sources Japanese: unverified"}
+{"key": "thread_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one source, one language: unverified; hidden irises not on page"}
+{"key": "lower_sanpaku", "verdict": "fixed", "reason": "Removed padding and statements no cited page says (manga-danger statement is about sanpaku generally)"}
+{"key": "upper_sanpaku", "verdict": "fixed", "reason": "Removed padding and statements no cited page says (manga-danger statement is about sanpaku generally)"}
+{"key": "hooded_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; English sources only: unverified"}
+{"key": "deep_set_eyes", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "tsurime", "verdict": "fixed", "reason": "Removed padding and statements no cited page says (cat-eye comparison and angle strength not on cited pages); en name (and for tsurime zh 吊梢眼) not on any cited page, removed"}
+{"key": "tareme", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; en name (and for tsurime zh 吊梢眼) not on any cited page, removed"}
+{"key": "sanpaku", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "aegyo_sal", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "bulging_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one English source; zh/ja names not on any cited page, removed: unverified"}
+{"key": "eyeliner", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; added the already-read maquia page so アイライン is not supported by the book alone"}
+{"key": "eyeshadow", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "eyelashes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; Japanese sources only; en name not on a cited page, removed: unverified"}
+{"key": "winged_eyeliner", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "puppy_eyeliner", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "straight_extended_eyeliner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; zh page only names 平拉眼線 and nothing shows it is the same thing as 切れ長ライン, zh name and ref removed; one Japanese source left: unverified"}
+{"key": "outer_stop_eyeliner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Japanese source: unverified"}
+{"key": "outer_kakomi_eyeliner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Japanese source; the 黒目 emphasis claim belongs to another line on the page: unverified"}
+{"key": "inner_kakomi_eyeliner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Japanese source: unverified"}
+{"key": "kakomi_eye_makeup", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; Japanese sources only: unverified"}
+{"key": "tightlining", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; added the already-read biteki page so インライン is not supported by the book alone"}
+{"key": "cat_eye_makeup", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; ja name キャットライン appears only in the book, removed"}
+{"key": "colored_eyeliner", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; ja name カラーアイライン appears only in the book, replaced by the en name on the Loreal page"}
+{"key": "smudged_eyeliner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one English source: unverified"}
+{"key": "reverse_cat_eye", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one English source: unverified"}
+{"key": "glitter_liner", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one English source: unverified"}
+{"key": "smoky_eye", "verdict": "fixed", "reason": "Removed padding and statements no cited page says"}
+{"key": "cut_crease", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; shop page (Rakuten) dropped; ja name was only on the shop page, removed"}
+{"key": "halo_eye", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; English sources only: unverified"}
+{"key": "three_section_eyeshadow", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source: unverified"}
+{"key": "hook_shaped_eyeshadow", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source: unverified"}
+{"key": "doe_eye_makeup", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; English sources only: unverified"}
+{"key": "glossy_eyes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one English source: unverified"}
+{"key": "fox_eye_makeup", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; en name written as the page writes it"}
+{"key": "dog_eye_makeup", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source: unverified"}
+{"key": "deer_eye_makeup", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source: unverified"}
+{"key": "snake_eye_makeup", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source: unverified"}
+{"key": "false_eyelashes", "verdict": "fixed", "reason": "Removed padding and statements no cited page says; shop page (Shopee blog) dropped, so en name has no page and is removed; note: the zh page only mentions 假睫毛"}
+{"key": "cat_eye_lashes", "verdict": "removed", "reason": "ja name only in the book and en name only on a shop page (Shopee blog, not a source); no name has support"}
+{"key": "doll_eye_lashes", "verdict": "removed", "reason": "en name only on a shop page (Shopee blog, not a source); no other page writes a name"}
+{"key": "squirrel_eye_lashes", "verdict": "removed", "reason": "rests only on a shop page (Shopee blog, not a source)"}
+{"key": "fox_eye_lashes", "verdict": "removed", "reason": "rests only on a shop page (Shopee blog, not a source)"}
+{"key": "gorgeous_lashes", "verdict": "removed", "reason": "ゴージャス is a book category label; the other page uses it only as an adjective, not as a lash name"}
+{"key": "sunflower_lashes", "verdict": "downgraded", "reason": "Removed padding and statements no cited page says; one Chinese source; radiating-like-petals wording trimmed: unverified"}
+{"key": "manga_lashes", "verdict": "removed", "reason": "the name manga-style lashes is not written on the page (it says \"manga-style look\")"}

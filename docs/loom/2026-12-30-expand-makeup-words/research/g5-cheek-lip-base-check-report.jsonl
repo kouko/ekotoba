@@ -1,0 +1,40 @@
+{"key": "makeup:sunburn_blush", "verdict": "fixed", "reason": "移除 bella（其「曬傷妝腮紅」畫法是眼角到眼下的三角形，與本詞不同）及該名稱；zh 名改用 beauty321 的曬傷感腮紅；刪「可愛」（無頁面）"}
+{"key": "makeup:under_eye_blush", "verdict": "ok", "reason": null}
+{"key": "makeup:round_blush", "verdict": "fixed", "reason": "移除 Oggi（頁面沒有丸チーク的描述）；美的 2006047 只支持名稱；未驗證：只有日文來源（書與日文網頁），缺第二語言"}
+{"key": "makeup:horizontal_blush", "verdict": "fixed", "reason": "刪「從臉中央向外」方向（beauty321 寫由外向內，來源矛盾）"}
+{"key": "makeup:diagonal_blush", "verdict": "ok", "reason": null}
+{"key": "makeup:apple_blush", "verdict": "fixed", "reason": "頁面沒有「圓形色塊」「日常簡單」；改寫為頁面所述的均勻、飽滿；未驗證：只有一個來源"}
+{"key": "makeup:figure_eight_blush", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:temple_blush", "verdict": "fixed", "reason": "移除 maquia（其こめかみチーク是在太陽穴凹處上下分塗，畫法不同）；改引美的 2006047；印象改為頁面的拉提與華やかさ；未驗證：兩頁同為日文、同一主機"}
+{"key": "makeup:nose_area_blush", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:underbrow_blush", "verdict": "fixed", "reason": "「少量點上」改為頁面的輕帶；未驗證：只有一個來源"}
+{"key": "makeup:heart_blush", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:v_blush", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:blush_draping", "verdict": "ok", "reason": "未驗證：只有英文來源"}
+{"key": "makeup:gradient_lips", "verdict": "fixed", "reason": "補入韓文起源語言頁（唇內側上色後向外推開），維持 verified；韓文寫作 그러데이션 립"}
+{"key": "makeup:bitten_lips", "verdict": "fixed", "reason": "刪「外圍很淡」與「儚さ」（頁面只說集中內唇、病懨懨）；未驗證：只有一個來源"}
+{"key": "makeup:overlining", "verdict": "ok", "reason": null}
+{"key": "makeup:straight_lip_line", "verdict": "ok", "reason": "未驗證：只有日文來源（書與日文網頁），缺第二語言"}
+{"key": "makeup:incurve_lip_line", "verdict": "fixed", "reason": "刪「優雅／上品」（無頁面），改用ハノネ的可憐・優しい；未驗證：只有日文來源（書與日文網頁），缺第二語言"}
+{"key": "makeup:glossy_lips", "verdict": "fixed", "reason": "zh 刪「可愛」；mdpr 禁止轉載，僅保留連結、不存引文"}
+{"key": "makeup:matte_lips", "verdict": "fixed", "reason": "印象改為頁面的洗練・大膽・モード；mdpr 禁止轉載，僅保留連結、不存引文"}
+{"key": "makeup:cherry_cola_lips", "verdict": "fixed", "reason": "「精緻／polished」改為頁面的 rich, bold"}
+{"key": "makeup:millionaire_smile_lips", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:korean_pouty_lips", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:american_hot_girl_lips", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:dewy_base", "verdict": "fixed", "reason": "刪同義詞水光底妝（頁面無此字串）；刪「年輕、透亮」"}
+{"key": "makeup:matte_base", "verdict": "ok", "reason": null}
+{"key": "makeup:glass_skin", "verdict": "fixed", "reason": "刪「毛孔不顯」（頁面未寫）；未驗證：只有一個來源"}
+{"key": "makeup:porcelain_skin", "verdict": "fixed", "reason": "「完全霧面」改「霧面」；未驗證：只有一個來源"}
+{"key": "makeup:marshmallow_skin", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:baby_skin", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:egg_skin", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:translucent_skin", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:light_bulb_skin", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:contouring", "verdict": "ok", "reason": null}
+{"key": "makeup:highlighting", "verdict": "ok", "reason": null}
+{"key": "makeup:nose_contour", "verdict": "ok", "reason": null}
+{"key": "makeup:strobing", "verdict": "fixed", "reason": "「不打陰影」改為「不強調陰影」；未驗證：只有一個來源"}
+{"key": "makeup:baking", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:surface_highlight", "verdict": "ok", "reason": "未驗證：只有一個來源"}
+{"key": "makeup:bone_highlight", "verdict": "fixed", "reason": "「五官更立體」改為頁面的輪廓鮮明；未驗證：只有一個來源"}

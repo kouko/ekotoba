@@ -305,8 +305,8 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
 
 
 # Stays: what the check above reads holds no such wording, so only this shows that it would find it in these words.
-@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako"])
-def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(dataset, key):
+@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako", "faceshape:oval"])
+def test_wording_that_sexualises_minors_is_caught_in_a_camera_hair_or_make_up_word(dataset, key):
     # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
     forbidden = "ショタ"
     word = selected_ids()[key]
@@ -1210,3 +1210,61 @@ def test_table_of_candidates_keeps_every_row():
 
     # The table is closed, so its size is fixed. The user asked that no candidate is ever left out.
     assert [row["n"] for row in rows] == list(range(1, 20_549))
+
+
+# Acceptance 3, 4 and 5 of the make-up words
+
+MAKEUP_BOOK = "urn:isbn:9784768313145#page="
+
+
+def makeup_ids(dataset):
+    """Return the ids of the words that the make-up change added or that its book maps to."""
+    ids = selected_ids()
+    mapped = {
+        ids.get(row["key_or_id"], row["key_or_id"])
+        for row in read_rows(MAKEUP_RESEARCH / "book-review.jsonl") if row["outcome"] in ("added", "held")
+    }
+    return mapped | {entry["id"] for _, entry in camera_words(dataset, MAKEUP_RESEARCH) if entry}
+
+
+def traits_of(dataset, key):
+    return [value for value in dataset.records.get(key, {}).get("visual_traits", {}).values() if value]
+
+
+def test_every_make_up_word_is_verified_or_explained(dataset):
+    reasons = {row["id"]: row["reason"] for row in read_rows(MAKEUP_RESEARCH / "text-outcomes.jsonl") if not row["verified"]}
+    words = makeup_ids(dataset)
+    verified = {key for key in words if traits_of(dataset, key) and all(value["verified_by"] for value in traits_of(dataset, key))}
+
+    assert verified
+    assert sorted(key for key in words - verified if not reasons.get(key, "").strip()) == []
+
+
+def test_make_up_text_that_a_check_did_not_support_stays_unverified(dataset):
+    words = makeup_ids(dataset)
+    refused = [
+        (row["id"], row["language"]) for row in stored("records/checks")
+        if row["id"] in words and row["field"] == "visual_traits" and row["result"] != "supported"
+    ]
+
+    assert refused
+    assert [
+        (key, language) for key, language in refused
+        if (dataset.records[key]["visual_traits"][language] or {}).get("verified_by")
+    ] == []
+
+
+def test_look_tells_the_parts_that_a_page_supports_and_no_other(lookup):
+    text = lookup("show", selected_ids()["makeup:goth"])[1]["record"]["visual_traits"]["zh"]["value"]
+
+    assert [part for part in ("眉", "眼", "唇") if part not in text] == []
+    assert "腮紅" not in text  # no cited page says anything of the cheeks
+
+
+def test_text_from_the_make_up_book_shows_its_page_and_no_passage(lookup):
+    record = lookup("show", selected_ids()["makeup:office"])[1]["record"]
+    pages = {page["url"] for value in record["visual_traits"].values() for page in value["references"]}
+
+    assert pages == {MAKEUP_BOOK + "96"}
+    assert record["source_quotes"] == record["source_paraphrase"] == []
+    assert [row["url"] for row in stored("records/source-quotes") if row["url"].startswith(MAKEUP_BOOK) and row["quote"]] == []
