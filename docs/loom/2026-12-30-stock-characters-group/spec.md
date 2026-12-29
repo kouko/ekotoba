@@ -32,10 +32,10 @@ REQ-9 — Browsing by origin, role and genre
 
 ## Design decision
 - user-decided: the group stands on its own; subcategories are cultural origins; story role and common genre are multi-valued marks that may be empty.
-- agent-decided: the group is a domain, because the two existing top-level groups are domains. Domain `stock-characters`, one category `stock-character` (典型), subcategories `stock-character/<origin id>`; the origin, role and genre ids are listed under UI flows.
+- agent-decided: the group is a domain, because the two existing top-level groups are domains. Domain `stock-characters`, one category `stock-character` (角色典型), subcategories `stock-character/<origin id>`; the origin, role and genre ids are listed under UI flows.
 - agent-decided: a type's texts, marks and links live in one new kind of record, `types`, joined by entry id and allowed beside the record an entry already has. 女僕, 偵探 and 太妹 keep their names, tag and home category; they gain a type record and an origin as a secondary category.
 - agent-decided: a new type gets no `terms` record unless it has a value of that record. For an entry whose home is this domain, `has_record` and `verified_by` come from the type record. For an entry whose home is another domain, `has_record`, `verified_by`, `confirmed` and the sort order stay as they are without the type record and its origin.
-- agent-decided: a type is verified only when every filled text, look, role, genre, origin and link of it is verified; its `verified_by` is then that of the first text, otherwise null.
+- agent-decided: a type is verified only when every filled text, look, role, genre and link of it is verified; its `verified_by` is then that of the first text, otherwise null. The origin is a classification without a check of its own, so it does not count.
 - agent-decided: origin is stored as the subcategory. A second origin, and the origin of an entry whose home is another domain, are stored in `secondary_categories`. The check that a secondary category belongs to the home domain is relaxed for this domain only, so `pool --subcategory` works for both sides without a second mechanism. Such an entry is also a member of this domain for `search --domain stock-characters`.
 - agent-decided: `schema_version` stays 3. `record_files.types` may be absent, which means no types, so existing version 3 folders still load. The data and the command ship together, so no older command reads the new data.
 - agent-decided: JSON. `show` gains `type`: null, or the type record with `names` for each link and a computed `narrower`. Results of `find`, `search` and `pool` gain `stock_character`: null, or {"origins", "verified_by"}. `types` without a filter gives "origins", "roles", "genres", each a list of {"id", "name", "total"}, then "total" and "unmarked_total"; with a filter, "total" and "results", a list of {"id", "names", "origins", "roles", "genres", "verified_by"}. Existing fields keep their meaning.
@@ -107,7 +107,7 @@ Each option takes the Chinese name or the id and is given at most once. A type m
 
 | case | what the user does | what they see |
 |---|---|---|
-| one or more conditions | `ekotoba types --origin 歐美現代作品與大眾文化 --role 對手 --genre 犯罪` | the number of matches, then one line for each type: id, names, origins, roles, genres, and 已查證 only when every part of the type was checked, else 未查證; exit 0 |
+| one or more conditions | `ekotoba types --origin 歐美現代作品與大眾文化 --role 對手 --genre 犯罪` | the number of matches, then one line for each type: id, names, origins, roles, genres, and 已查證 only when every part of the type except its origin was checked, else 未查證; exit 0 |
 | random picks | the same with `--sample 5` | up to five of the matches |
 | no marks | `ekotoba types --unmarked`, also with `--origin` | the types with neither role nor genre |
 | nothing matches | a combination without a type | 沒有符合全部條件的典型，請減少一個條件; exit 1 |
@@ -120,7 +120,7 @@ Each option takes the Chinese name or the id and is given at most once. A type m
 - `ekotoba find スケバン` → 太妹 (ek-013748), which this spelling does not find today; exit 0.
 - `ekotoba find <words that occur only in the texts of a type>` → the type, after the matches by name, marked 只在說明文字中提到 as other texts are; `search` finds it too; exit 0.
 - `ekotoba find <a word that is absent>` → 找不到對應的詞, as today; exit 1.
-- `ekotoba pool --subcategory subject/occupation` → lists 女僕 as today; `ekotoba pool --subcategory stock-character/west-modern` lists the same id.
+- `ekotoba pool --subcategory subject/occupation` → lists 女僕 as today; `ekotoba pool --subcategory stock-character/<its origin id>` lists the same id.
 
 **Reading a type**
 - `ekotoba show <id>` → after the usual entry fields, a part 角色典型 with 故事作用, 常見題材, 個性與行為, 常見樣子 (one line for each look, with its period or kind of work), 可以改的部分, 故事作用與觀眾預期, 上層典型, 下層典型 and 相近典型, then the pages. A field without content shows 無資料; an unchecked one shows 未查證 and still shows its pages; exit 0.
