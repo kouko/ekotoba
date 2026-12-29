@@ -30,13 +30,14 @@ import re
 import shutil
 from dataclasses import replace
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
 import ekotoba.dataset
 from ekotoba import cli
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
-from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, TYPE_DOMAIN, entry_groups, load, normalise
 from pipeline import maintain
 from pipeline.records import LAST_ID_BEFORE_DESIGN
 from test_build import contents
@@ -267,13 +268,13 @@ def re_included_entries(dataset):
 
 
 def ids_with_wording_that_sexualises_minors(dataset):
-    """Return the ids of such records, and of such entries among those added since before the design words."""
+    """Return the ids of such records, those of types included, and of such entries among those added since before the design words."""
     is_forbidden = finder_of_wording_that_sexualises_minors()
     added = {entry_id for entry_id in dataset.entries if entry_id > LAST_ID_BEFORE_DESIGN}
     assert dataset.records and len(added) > 1150
     records = [
         entry_id
-        for entry_id, record in dataset.records.items()
+        for entry_id, record in [*dataset.records.items(), *dataset.types.items()]
         if is_forbidden(json.dumps(record, ensure_ascii=False))
     ]
     # The 17 tags that came back on 2026-12-25 are named after minors, which is what they mean.
@@ -314,6 +315,25 @@ def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(datas
     )
 
     assert ids_with_wording_that_sexualises_minors(planted) == ([word], [word])
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+@pytest.mark.parametrize("place", ["personality", "look", "period", "variations", "expectation"])
+def test_wording_that_sexualises_minors_is_caught_in_every_text_of_a_type(dataset, typed_dataset, place, language):
+    made_up = "ek-000201"  # of the small dataset; every text of it is invented
+    record = load(typed_dataset).types[made_up]
+
+    def found_with(text):
+        value = {**record["personality"]["zh"], "value": text}
+        [look, *others] = record["looks"]
+        planted = {
+            "look": {"looks": [{**look, "text": {**look["text"], language: value}}, *others]},
+            "period": {"looks": [{**look, "period": {**look["period"], language: text}}, *others]},
+        }.get(place) or {place: {**record[place], language: value}}
+        return ids_with_wording_that_sexualises_minors(replace(dataset, types={made_up: {**record, **planted}}))
+
+    assert found_with("ショタ") == ([made_up], [])
+    assert found_with("planted") == ([], [])
 
 
 def test_hair_texts_describe_nobody_as_an_object_of_desire(dataset):
@@ -396,7 +416,7 @@ def not_matched_exactly(dataset):
     """
     missed = []
     for entry_id, entry in dataset.entries.items():
-        searched = cli._searched_texts(entry, dataset.records.get(entry_id))
+        searched = cli._searched_texts(entry, dataset.records.get(entry_id), dataset.types.get(entry_id))
         for text in spellings(entry):
             match = cli._match(searched, cli._search_form(text).split())
             if match is None or match[0] > cli.EXACT_SYNONYM:
@@ -508,10 +528,17 @@ def changed(before, dataset):
     return sorted(key for key in before.keys() | now.keys() if before.get(key) != now.get(key))
 
 
+def losses(before, dataset):
+    """Return the ids of the entries that lack a text, place or count of `before`; one that only gained some is no loss."""
+    now = snapshot_rows(dataset)
+    return sorted(key for key in before if set(before[key]) - set(now.get(key, [])))
+
+
 def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     missing_ids = sorted(snapshot.keys() - dataset.entries.keys())
     assert missing_ids == []
+    assert losses(snapshot, dataset) == []
 
 
 def test_each_kind_of_loss_or_change_is_named(dataset):
@@ -680,7 +707,7 @@ def test_old_domain_name_is_unknown(lookup):
     code, report = lookup("search", "新海誠", "--domain", "visual-authors")
 
     assert (code, report["error"]) == (2, "unknown_domain")
-    assert report["domains"] == ["visual-basics", "visual-creators"]
+    assert report["domains"] == ["stock-characters", "visual-basics", "visual-creators"]
 
 
 # Stays: the snapshot would fail too, but made again without the text it would pass; this holds that the text is back.
@@ -1087,3 +1114,75 @@ def test_tag_narrower_than_its_word_is_unconfirmed(lookup, key, tag):
     entry = lookup("show", selected_ids()[key])[1]["entry"]
 
     assert (entry["danbooru_tag"]["value"], entry["danbooru_tag"]["confirmed_by"]) == (tag, None)
+
+
+# Stock characters
+
+
+def test_type_of_another_home_is_listed_under_its_home_and_its_origins_with_one_id(dataset, lookup):
+    shared = [dataset.entries[key] for key in dataset.types if dataset.entries[key]["domain"] != TYPE_DOMAIN]
+    places = {
+        entry["id"]: {entry["subcategory"]["value"], *(place["value"] for place in entry["secondary_categories"])}
+        for entry in shared
+    }
+    listed = {
+        place: [found["id"] for found in lookup("pool", "--subcategory", place)[1]["entries"]]
+        for place in set().union(*places.values())
+    }
+
+    assert shared
+    for entry_id, expected in places.items():
+        assert any(place.startswith("stock-character/") for place in expected), entry_id
+        assert {place: listed[place].count(entry_id) for place in expected} == dict.fromkeys(expected, 1), entry_id
+
+
+def type_values(record):
+    """Yield every value of a type record that rests on pages: its texts, marks and links."""
+    for field in ("roles", "genres", "broader", "similar"):
+        yield from record[field]
+    looks = [look["text"] for look in record["looks"]]
+    for text in (record["personality"], record["variations"], record["expectation"], *looks):
+        yield from filter(None, text.values())
+
+
+def test_every_origin_has_a_type(lookup):
+    origins = lookup("types")[1]["origins"]
+
+    assert len(origins) == 11
+    assert [origin["id"] for origin in origins if not origin["total"]] == []
+
+
+def test_every_value_of_a_type_has_pages_and_is_verified_only_by_two_sites_in_two_languages(dataset):
+    def site(url):
+        host = urlsplit(url).hostname
+        return "wikipedia.org" if host.endswith(".wikipedia.org") else host  # all editions are one site
+
+    def is_supported(value):
+        sites = {site(page["url"]) for page in value["references"]}
+        languages = {page["language"].split("-")[0] for page in value["references"]}
+        return len(sites) > 1 and len(languages) > 1 if value["verified_by"] else bool(sites)
+
+    values = [(key, value) for key, record in dataset.types.items() for value in type_values(record)]
+
+    assert any(value["verified_by"] for _, value in values)
+    assert [(key, value["value"]) for key, value in values if not is_supported(value)] == []
+
+
+def test_entry_has_an_origin_exactly_when_it_has_a_type_record(dataset):
+    def places(entry):
+        return [place["value"] for place in (entry["subcategory"], *entry["secondary_categories"]) if place]
+
+    with_origin = {
+        key for key, entry in dataset.entries.items()
+        if any(place.startswith("stock-character/") for place in places(entry))
+    }
+
+    assert with_origin == dataset.types.keys()
+
+
+def test_table_of_candidates_keeps_every_row():
+    table = INPUTS.parent / "docs/loom/research/2026-12-29-start-from-base-image/type-candidates.jsonl"
+    rows = [json.loads(line) for line in table.read_text(encoding="utf-8").splitlines()]
+
+    # The table is closed, so its size is fixed. The user asked that no candidate is ever left out.
+    assert [row["n"] for row in rows] == list(range(1, 20_549))

@@ -31,6 +31,10 @@ CREATOR_FIELDS = [
     "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",
     "interior", "product", "fashion",
 ]
+TYPE_ORIGINS = [
+    "ja-stage", "ja-acg", "ja-popular", "zh-stage", "zh-modern", "ko-stage", "ko-modern", "west-stage", "west-modern",
+    "folklore", "general",
+]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -140,47 +144,6 @@ BANNED_SITES = {
     "www.theartstory.org", "www.bfi.org.uk", "www.4gamer.net", "www.ghibli-museum.jp", "fstoppers.com", "personal.canon.jp",
     "global.canon",
 }
-# The scan of 2026-12-27 found these; the entries below cite them since before it.
-BARRED_LATER = {
-    "dazeddigital.com", "20min.ch", "hairromance.com", "sohu.com", "elleuk.com", "mymodernmet.com", "npr.org",
-}
-CITED_BEFORE_THE_LATER_SCAN = {
-    "dunhuang_style", "gongbi", "lianhuanhua", "chinese_paper_cut_animation", "korean_realistic_online_game",
-    "radial_composition", "s_curve_composition", "design:coromandel_screen", "author:k_hole", "author:vetements",
-    "author:wan_guchan",
-}
-# They forbid automated reading. The entries were verified before the scan of 2026-12-26 found that.
-BARRED_SITES = BARRED_LATER | {
-    "fashionsnap.com", "slrlounge.com", "photographylife.com", "analoguewonderland.co.uk", "royaltalens.com", "order.capture.com",
-    "hackaday.com", "digitalcameraworld.com", "treccani.it", "popsci.com", "astronomy.com", "tate.org.uk", "studiobinder.com",
-    "nationalgeographic.com", "fashionunited.com", "richardphotolab.com", "cinestillfilm.com", "minnacamera.com",
-    "dictionnaire-academie.fr", "skylum.com", "color-meanings.com", "glass.photo",
-}
-# The scan of 2026-12-28 added these. They hold for the clothing words added then; older entries may cite them.
-BARRED_FOR_CLOTHING = {
-    "bustle.com", "elitedaily.com", "encyclopedia.com", "homesandgardens.com", "inverse.com", "livingetc.com",
-    "marieclaire.co.uk", "marieclaire.com", "nylon.com", "romper.com", "smartlog.jp", "thezoereport.com",
-    "wallpaper.com", "whowhatwear.com", "wmagazine.com", "womanandhome.com", "analogshift.com", "asos.com",
-    "baila.hpplus.jp", "blacklapel.com", "brahmin.com", "brooksbrothers.com", "cabourn.com", "camolots.com",
-    "dictionary.com", "eleminist.com", "gearpatrol.com", "hbx.com", "herinterest.com", "hespokestyle.com",
-    "highsnobiety.com", "history.com", "ironheart.co.uk", "mentalfloss.com", "midnightvelvet.com", "outfittrends.com",
-    "papermag.com", "popovleather.com", "primermagazine.com", "propercloth.com", "rothco.com", "scmp.com",
-    "ssense.com", "standardandstrange.com", "stylerave.com", "thehouseoffoxy.com", "thesource.com", "vice.com",
-    "view.asiae.co.kr", "whowhatwear.co.uk", "wwd.com", "hypebeast.com", "britannica.com", "today.line.me",
-    "sewguide.com", "luxe.digital", "nooteboomtextiles.com", "taylorstitch.com", "kamakurashirts.com",
-    "irishtimes.com", "pierstbarth.com", "barocco.com", "loopedinlooks.com", "tokyolife.co.jp", "sothebys.com",
-    "theweek.com", "connerhats.com", "bestreviews.com", "themodestman.com", "japan-avenue.com", "woolmark.com",
-    "woolmark.jp", "substack.com", "manofmany.com", "fatherly.com", "schottnyc.com", "thefield.co.uk",
-    "countrylife.co.uk", "ourlette.com", "rakuten.co.jp", "rakuten.ne.jp", "elle.com", "thecreativecurator.com",
-    "textileglossary.com", "mellysews.com", "pastemagazine.com", "puracashmere.com", "strathberry.com",
-    "sciencehistory.org", "vitalydesign.com", "degsandsal.com", "menswearhouse.com", "feebee.com.tw", "jckonline.com",
-    "inquirer.com", "irishexaminer.com", "ehow.com", "hm.com", "mammut.com",
-    "popbee.com", "mottandbow.com", "rovedesigns.com", "roxy.com",
-    "arneclo.com", "hpplus.jp", "alphaindustries.com", "brilliantearth.com",
-}
-VERIFIED_BEFORE_THE_SCAN = {
-    "style:super8_home_movie", "style:y2k_digicam", "high-key_lighting", "direct_on_camera_flash",
-}
 NO_AI_SITE = "animationobsessive.substack.com"  # it also forbids the use by AI, so nobody paraphrased it
 TRACED = {  # key -> host of the page that retold foreign material, host of a source that replaces it
     "synthwave": ("zh.moegirl.org.cn", "en.wikipedia.org"),
@@ -245,8 +208,10 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator"]
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator", "stock-character"]
     assert [name for name in ids if name.startswith("creator/")] == [f"creator/{field}" for field in CREATOR_FIELDS]
+    origins = [name.removeprefix("stock-character/") for name in ids if name.startswith("stock-character/")]
+    assert origins == TYPE_ORIGINS
     assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():
@@ -1199,55 +1164,6 @@ def test_clothing_text_that_rests_on_the_book_names_its_page_and_shows_no_passag
             and after == "（無原句：不收錄書籍原文）"
         }
         assert shown == pages, word
-
-
-def barred_pages(sites, *contents):
-    """Return the addresses in `contents` on these `sites`; the data files of moedict.tw are barred, its pages are not."""
-    urls = set(re.findall(r'https?://[^\s"]+', json.dumps(contents, ensure_ascii=False)))
-    hosts = {url: f".{urlsplit(url).hostname}" for url in urls}
-    return {
-        url for url, host in hosts.items()
-        if any(host.endswith(f".{site}") for site in sites)
-        or host.endswith(".moedict.tw") and urlsplit(url).path.endswith(".json")
-    }
-
-
-def test_no_word_of_the_newer_lists_rests_on_a_site_that_forbids_automated_reading():
-    ids = {row["key"]: row["id"] for row in stored("selection")}
-    listed = read_rows(CAMERA_RESEARCH / "word-list.jsonl")
-    older = {ids[key] for key in VERIFIED_BEFORE_THE_SCAN | CITED_BEFORE_THE_LATER_SCAN}
-    of_list = {row.get("id") or ids[row["key"]] for row in listed} - older
-    files = ("research", "source-quotes", "source-paraphrases")
-    hair_ids = set(described_hair_words().values())
-    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in of_list | hair_ids]
-    names = [row["name"] for row in read_rows(HAIR_RESEARCH / "missing-names.jsonl")]
-    hair = [(row["names"], row["synonyms"]) for row in read_rows(HAIR_RESEARCH / "word-list.jsonl")] + names
-
-    assert len(rows) > 1000 and hair and len(hair_ids & {row["id"] for row in rows}) > 400
-    assert barred_pages(BARRED_SITES, rows, listed, hair) == set()
-
-
-def test_no_new_clothing_word_rests_on_a_site_that_forbids_automated_reading():
-    ids = {row["key"]: row["id"] for row in stored("selection")}
-    tables = [read_rows(CLOTHING_RESEARCH / f"{name}.jsonl") for name in ("word-list", "missing-names")]
-    new = {ids[row["key"]] for row in tables[0] if "key" in row}
-    files = ("research", "checks", "source-quotes", "source-paraphrases", "synonym-evidence")
-    rows = [row for name in files for row in stored(f"records/{name}") if row["id"] in new]
-
-    assert len(new) > 500
-    assert barred_pages(BARRED_SITES | BARRED_FOR_CLOTHING, tables, rows) == set()
-    assert barred_pages(BARRED_FOR_CLOTHING, "https://www.bustle.com/style") == {"https://www.bustle.com/style"}
-
-
-def test_sites_barred_later_are_cited_only_by_the_named_older_entries():
-    keys = {row["id"]: row["key"] for row in stored("selection")}
-    files = ("research", "checks", "source-quotes", "source-paraphrases", "synonym-evidence")
-    rows = [*stored("design-words"), *(row for name in files for row in stored(f"records/{name}"))]
-    citing = {row.get("key") or keys[row["id"]] for row in rows if barred_pages(BARRED_LATER, row)}
-
-    assert citing == CITED_BEFORE_THE_LATER_SCAN
-    data = "https://www.moedict.tw/a/%E9%AB%AE.json"
-    assert barred_pages(BARRED_LATER, data, "https://www.moedict.tw/%E9%AB%AE", "https://notsohu.com/a") == {data}
 
 
 LOLITA_CHECKED = {f"design:{name}_lolita" for name in ("punk", "hime", "qi", "military", "kuro", "shiro", "casual")}

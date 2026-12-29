@@ -65,7 +65,11 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
 records/          optional, with stylebook.jsonl: the records of styles, terms and
-                  creators. `pipeline.records` describes the files
+                  creators. `pipeline.records` describes the files, and
+                  `pipeline.type_records` types.jsonl, the types of the domain
+                  "stock-characters". An entry of another domain that is a type
+                  has its origin, a subcategory of that domain, as a secondary
+                  category
 mappings.jsonl    optional, as `pipeline.sources` describes it. The key of a row
                   with "danbooru_tag" or "same_tags" must be selected or retired,
                   and no tag of "same_tags" may be a selected key
@@ -120,7 +124,8 @@ style records, is core only as a common style or as a technique that one names,
 whatever its core flag. Every link of a common style must be verified, so in a
 published dataset each such technique is a verified one. A name, synonym or anime
 tag that the same file calls unsettled stays unconfirmed, whatever the AI
-confirmed, and does not hold back the dataset.
+confirmed, and does not hold back the dataset. Neither does an origin of a type among
+the secondary categories, which may stay unconfirmed.
 
 To remove a source, move its id from "sources" and "priority" to "removed" and
 pass the claims of every source, those of the removed one included. Its claims
@@ -146,9 +151,10 @@ from pathlib import Path
 
 from opencc import OpenCC
 
-from ekotoba.dataset import LANGUAGES, load, normalise
+from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, load, normalise
 from pipeline.files import read_rows
 from pipeline.records import FAMILIES, BuildError, read_records
+from pipeline.type_records import read_types
 
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
@@ -165,7 +171,7 @@ STYLE_CATEGORY = ("visual-basics", "style")
 # the hundreds of unverified styles that came later.
 LAST_ID_BEFORE_RECORDS = "ek-007517"
 SCHEMA_VERSION = 3
-RECORD_FILES = {kind: f"records-{kind}.jsonl" for kind in ("styles", "terms", "creators")}
+RECORD_FILES = {kind: f"records-{kind}.jsonl" for kind in ("styles", "terms", "creators", "types")}
 
 # Script and character variants only; the "p" configurations also replace words.
 # Configurations: https://github.com/BYVoid/OpenCC
@@ -267,6 +273,7 @@ def build(inputs, claims, out):
     uncategorised = [entry["id"] for entry in entries if not (entry["category"] and entry["subcategory"])]
     flagged = {row["id"] for row in selection if row.get("core")}
     records = read_records(inputs, categorised, removed)
+    types = read_types(inputs, entries, removed)
     in_style = {
         entry["id"] for entry in categorised if (entry["domain"], entry["category"]["value"]) == STYLE_CATEGORY
     }
@@ -294,7 +301,8 @@ def build(inputs, claims, out):
     files.update(description_files)
     files.update(_category_files(stored_entries, catalogue))
     files.update(_reference_files(references, categorised, catalogue))
-    files.update((path, _lines(records.by_kind[kind])) for kind, path in RECORD_FILES.items())
+    by_kind = {**records.by_kind, "types": types}
+    files.update((path, _lines(by_kind[kind])) for kind, path in RECORD_FILES.items())
     files["catalogue.json"] = _document({
         **catalogue,
         "description_files": sorted(description_files),
@@ -302,7 +310,7 @@ def build(inputs, claims, out):
         "families": FAMILIES,
     })
 
-    unconfirmed = _unconfirmed(entries, core, records.verdicts)
+    unconfirmed = _unconfirmed(entries, core, records.verdicts, _origins(catalogue))
     _replace(Path(out), files, only_check=bool(unconfirmed or records.unverified or uncategorised))
     existing = {entry["id"] for entry in entries}
     orphans = [
@@ -735,7 +743,19 @@ def _confirm(entries, confirmations, core, verdicts):
                     value["confirmed_by"] = by
 
 
-def _unconfirmed(entries, core, verdicts):
+def _origins(catalogue):
+    """Return the ids of the cultural origins of types."""
+    return {
+        subcategory["id"]
+        for domain in catalogue["domains"]
+        if domain["id"] == TYPE_DOMAIN
+        for category in domain["categories"]
+        for subcategory in category["subcategories"]
+    }
+
+
+def _unconfirmed(entries, core, verdicts, origins):
+    """Return the fields of core entries that need a confirmation; an origin as a secondary category needs none."""
     return [
         {"id": entry["id"], "field": field, "language": language}
         for entry in entries
@@ -743,6 +763,7 @@ def _unconfirmed(entries, core, verdicts):
         for field, language, values in _values(entry)
         if not all(
             value["confirmed_by"] or _verdict(entry, field, language, value, verdicts) == "unsettled"
+            or (field == "secondary_categories" and value["value"] in origins)
             for value in values
         )
     ]

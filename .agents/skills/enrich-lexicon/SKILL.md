@@ -41,11 +41,45 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
 - `references[].url`: must start with `http://`, `https://`, or `urn:isbn:` (for books: `urn:isbn:<ISBN>#page=<N>`). URLs on `donmai.us` or `pixiv.net` (including subdomains) are rejected by `pipeline/records.py`.
 - `names` and `visual_traits`: at least one non-empty language entry (`zh`, `ja`, or `en`).
 - `historical_background` (optional): when present, must provide all three languages `zh`, `ja`, and `en` together, each a non-empty string, with no other language keys. Fill it only when a citable source supports the text — never guess. Existing values are never overwritten; only missing languages are appended.
-- `subcategory`: must exist in `inputs/categories.json`.
+- `subcategory`: must exist in `inputs/categories.json`. A new word cannot take one of the domain `stock-characters` here; see the next part.
+
+### Stock characters
+
+A row with `origins` and `type` makes a word a stock character. It has none of `subcategory`, `secondary_categories`, `visual_traits` and `historical_background`:
+
+```json
+{
+  "key": "type:sample_hermit",
+  "origins": ["zh-stage"],
+  "names": {"zh": "隱士"},
+  "references": [{"title": "Sample page", "url": "https://zh.example/hermit", "language": "zh", "retrieved": "2026-12-30"}],
+  "type": {
+    "roles": [], "genres": [],
+    "personality": {
+      "zh": {
+        "value": "寡言。",
+        "origin_language": "zh",
+        "references": [{"title": "Sample page", "url": "https://zh.example/hermit", "language": "zh", "retrieved": "2026-12-30"}],
+        "origin_language_note": null,
+        "check": {"result": "supported", "independent": [], "reason": null}
+      },
+      "ja": null, "en": null
+    },
+    "looks": [],
+    "variations": {"zh": null, "ja": null, "en": null},
+    "expectation": {"zh": null, "ja": null, "en": null},
+    "broader": [], "similar": []
+  }
+}
+```
+
+The docstring of `pipeline/maintain.py` says what each field means, how a row adds a type to a word that has an id, and how rows link to each other. The section "Stock characters" of `inputs/records/guide.md` says what to write in the texts.
 
 ## Two Modes
 
 ### Mode 1: Web Research Mode
+For stock characters, the admission rule in the section "Stock characters" of `inputs/judging-guide.md` replaces steps 1 and 2. In step 3, skip an existing word only when `show --json` gives a `type` that is not null; else return a row with its `id`, `origins` and `type`.
+
 1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic, and their `historical_background` where a citable source states it.
 2. Drop abstract concepts, ungrounded guesses, and hyper-specific commercial SKUs.
 3. For each candidate, reverse-lookup in `plugin/skills/visual-lexicon/bin/ekotoba find` with at least **two phrasings or languages**:
@@ -69,7 +103,7 @@ Each line of `/tmp/enrich-batch-<N>.jsonl` must be a valid JSON object:
      ```sh
      uv run python -m pipeline.maintain add-words /tmp/enrich-batch-<N>.jsonl
      ```
-     This validates all rows upfront, deduplicates, writes `inputs/style-terms.jsonl`, `inputs/design-words.jsonl`, `inputs/selection.jsonl`, `inputs/decisions.jsonl`, and `inputs/records/research.jsonl`, runs `rebuild`, and prints `added / enriched / skipped`.
+     This validates all rows upfront, deduplicates, writes `inputs/style-terms.jsonl`, `inputs/design-words.jsonl`, `inputs/selection.jsonl`, `inputs/decisions.jsonl`, and `inputs/records/research.jsonl` (for stock characters `types.jsonl` and `synonym-evidence.jsonl` of `inputs/records/`), runs `rebuild`, and prints `added / enriched / skipped`.
    - Run `uv run pytest` to verify dataset integrity.
    - Create a checkpoint commit with the batch counts.
 3. **Stop conditions** (halt the loop immediately when any triggers):

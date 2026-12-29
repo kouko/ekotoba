@@ -21,6 +21,7 @@ from test_cli_creators import linked, show
 from test_cli_design import design  # noqa: F401 (a fixture)
 from test_cli_entry import run  # noqa: F401 (a fixture)
 from test_dataset import TERMS, dataset, edit_record  # noqa: F401 (dataset is a fixture)
+from test_real_dataset import type_values
 from test_sources import rows_in
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,7 +55,7 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "find", "pool", "show", "styles", "design", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {"search", "find", "pool", "show", "styles", "design", "types", "check", "sources"}
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_SKILL_DIR}", str(SKILL.parent))) == SKILL.parent / "bin" / "ekotoba"
         assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
@@ -294,6 +295,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
     }
     assert len(found) == creators
     verified["creators"] = sum(verifier is not None for verifier in found.values())
+    checked = [value["verified_by"] is not None for record in dataset.types.values() for value in type_values(record)]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert common == sum(all(
@@ -305,8 +307,41 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
         f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
         f"其中 {common} 種常用畫風", f"還有 {verified['styles'] - common} 種畫風只查證了特徵",
         f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
+        f"共 {len(dataset.types)} 筆典型", f"{len(checked)} 項內容中有 {sum(checked)} 項已查證",
     ):
         assert text in readme, text
+
+
+# Acceptance 6 of the stock characters
+
+
+NEGATION = re.compile(r"\b(not?|never|none|nothing|cannot|without|nor)\b|n't\b", re.IGNORECASE)
+
+
+def affirms(text, verb, literal):
+    """Whether a sentence of `text` has `verb` before `literal` and no negation."""
+    sentences = re.split(r"(?<=[.;])\s+", " ".join(text.split()))
+    return any(re.search(rf"\b{verb}\b.*{re.escape(literal)}", sentence) and not NEGATION.search(sentence) for sentence in sentences)
+
+
+def test_affirms_accepts_a_plain_sentence_and_rejects_a_negated_one():
+    assert affirms("Read this. The group admits\nred words.", "admits", "red words")
+    assert not affirms("The group never admits red words.", "admits", "red words")
+
+
+@pytest.mark.parametrize(("verb", "literal"), [
+    ("is", "a stock character when the word itself carries a fixed audience expectation"),
+    ("is", "optional: a type with several usual looks"),
+    ("are", "an exception to this item"),
+], ids=["expectation", "look-optional", "exception-to-step-2"])
+def test_judging_guide_states_the_admission_rule(verb, literal):
+    assert affirms((ROOT / "inputs" / "judging-guide.md").read_text(encoding="utf-8"), verb, literal)
+
+
+def test_judging_guide_excludes_plain_occupations_and_kinship():
+    guide = (ROOT / "inputs" / "judging-guide.md").read_text(encoding="utf-8")
+
+    assert affirms(guide, "leaves out", "plain occupations and kinship terms")
 
 
 # Acceptance 12

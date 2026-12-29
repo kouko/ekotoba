@@ -17,6 +17,8 @@ WIKIPEDIA = "descriptions-wikipedia.jsonl"
 STYLES = "records-styles.jsonl"
 TERMS = "records-terms.jsonl"
 CREATORS = "records-creators.jsonl"
+TYPES = "records-types.jsonl"
+TYPE_ENTRIES = "stock-characters-stock-character.jsonl"
 
 LINK = {"value": "sculptor", "source": "ekotoba", "origin": "ai", "verified_by": None, "references": [],
         "origin_language_note": None}
@@ -325,6 +327,95 @@ def test_style_record_without_a_field_is_named(dataset, field):
     with pytest.raises(DatasetError) as caught:
         load(dataset)
     assert caught.value.file == STYLES
+
+
+def test_load_type_with_links(typed_dataset):
+    data = load(typed_dataset)
+    master = data.types["ek-000201"]
+
+    assert set(data.types) == {"ek-000104", "ek-000201", "ek-000202"}
+    assert [value["value"] for value in master["roles"] + master["genres"]] == ["ally", "wuxia"]
+    assert [look["period"]["zh"] for look in master["looks"]] == ["1970 年代功夫片", "現代動作片"]
+    assert master["looks"][0]["text"]["en"]["value"] == "White brows, long beard."
+    assert [link["value"] for link in master["broader"] + master["similar"]] == ["ek-000202", "ek-000104"]
+    # A word of another domain keeps its own record and is a member of both domains.
+    assert "regional_form_of" in data.records["ek-000104"]
+    assert "ek-000104" in data.domain_entries["visual-basics"]
+    assert data.domain_entries["stock-characters"] == {"ek-000104", "ek-000201", "ek-000202"}
+
+
+def test_load_version_3_without_types():
+    assert load(FIXTURE).types == {}
+
+
+TYPE_LINK = {**LINK, "value": "ek-000201"}
+LOOK = {"period": {"zh": "現代", "ja": None, "en": None},
+        "text": {"zh": {**LINK, "value": "素色便服。"}, "ja": None, "en": None}}
+
+
+@pytest.mark.parametrize(
+    ("entry_id", "path", "content", "reason"),
+    [
+        pytest.param("ek-000202", ["id"], "ek-000201", "two type records", id="second-type-record"),
+        pytest.param("ek-000202", ["id"], "ek-000099", "ek-000099", id="type-record-of-unknown-entry"),
+        pytest.param("ek-000202", ["id"], "ek-000001", "no origin", id="type-without-origin"),
+        pytest.param("ek-000201", ["roles", 0, "value"], "villain", "unknown value 'villain'", id="unknown-role"),
+        pytest.param("ek-000201", ["genres", 0, "value"], "sport", "unknown value 'sport'", id="unknown-genre"),
+        pytest.param("ek-000202", ["roles"], [{**LINK, "value": "lead"}] * 2, "twice", id="role-given-twice"),
+        pytest.param("ek-000202", ["genres"], None, "not of type list", id="genres-not-a-list"),
+        pytest.param("ek-000201", ["personality", "zh"], None, "no Chinese text", id="text-without-chinese"),
+        pytest.param("ek-000201", ["personality"], {"zh": None, "en": None}, "KeyError: 'ja'", id="text-without-japanese-field"),
+        pytest.param("ek-000201", ["variations", "zh", "references"], [], "without references", id="ai-text-without-page"),
+        pytest.param("ek-000202", ["looks"], [{"text": LOOK["text"]}], "KeyError: 'period'", id="look-without-period"),
+        pytest.param("ek-000202", ["looks"], [{**LOOK, "period": {"zh": " ", "ja": None, "en": None}}], "blank",
+                     id="look-with-blank-period"),
+        pytest.param("ek-000202", ["looks"], [{**LOOK, "period": {"zh": "現代", "ja": "現代", "en": None}}],
+                     "period and text", id="period-without-text-in-one-language"),
+        pytest.param("ek-000202", ["looks"], [{"period": LOOK["period"], "text": dict.fromkeys(("zh", "ja", "en"))}],
+                     "no Chinese text", id="look-without-text"),
+        pytest.param("ek-000202", ["broader"], [{**LINK, "value": "ek-000001"}], "no type record", id="link-to-no-type"),
+        pytest.param("ek-000202", ["similar"], [{**LINK, "value": "ek-000202"}], "itself", id="link-to-itself"),
+        pytest.param("ek-000202", ["similar"], [TYPE_LINK], "two relations", id="broader-and-similar"),
+        pytest.param("ek-000104", ["similar"], [TYPE_LINK], "two relations", id="similar-stored-on-both-sides"),
+    ],
+)
+def test_damaged_type_is_named(typed_dataset, entry_id, path, content, reason):
+    edit_record(typed_dataset, TYPES, entry_id, path, content)
+
+    with pytest.raises(DatasetError, match=reason) as caught:
+        load(typed_dataset)
+
+    assert caught.value.file == TYPES
+
+
+def test_broader_links_that_form_a_cycle_are_named(typed_dataset):
+    edit_record(typed_dataset, TYPES, "ek-000201", ["similar"], [])
+    edit_record(typed_dataset, TYPES, "ek-000202", ["broader"], [{**LINK, "value": "ek-000104"}])
+    load(typed_dataset)
+    edit_record(typed_dataset, TYPES, "ek-000104", ["broader"], [TYPE_LINK])
+
+    with pytest.raises(DatasetError, match="cycle") as caught:
+        load(typed_dataset)
+
+    assert caught.value.file == TYPES
+
+
+@pytest.mark.parametrize(
+    ("file", "entry_id", "place"),
+    [
+        pytest.param(TYPE_ENTRIES, "ek-000201", "face/look", id="place-of-another-domain-on-a-type"),
+        pytest.param(FACE, "ek-000001", "creator/animation", id="place-of-a-third-domain"),
+        pytest.param(FACE, "ek-000001", "stock-character", id="stock-characters-without-an-origin"),
+    ],
+)
+def test_foreign_secondary_category_other_than_an_origin_is_named(typed_dataset, file, entry_id, place):
+    value = {"value": place, "source": "ekotoba", "origin": "ai", "confirmed_by": None}
+    edit_record(typed_dataset, file, entry_id, ["secondary_categories"], [value])
+
+    with pytest.raises(DatasetError, match="unknown secondary category") as caught:
+        load(typed_dataset)
+
+    assert caught.value.file == file
 
 
 def test_local_wiki_fills_only_empty_english_descriptions(tmp_path):
