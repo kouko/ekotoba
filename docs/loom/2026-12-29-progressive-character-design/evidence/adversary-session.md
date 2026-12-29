@@ -6,7 +6,7 @@ Consultation completed: adversary contract, shared adversarial protocol, skill/g
 
 ## Method and scope
 
-The attacker selected six synthetic inputs before observing responses. A separate native fresh-context runner loaded the changed public character-design entry and applicable stage/method references, then produced actual next-turn responses for each independent fixture. Dispatch-profile resolver returned `dispatch`, `inherited`, null overrides. No model override, external service, vocabulary execution, image/audio generation, source edit, real-character edit, commit or full package suite was used. The transcript includes verbatim input and actual output at `responses.md` beside this report.
+The attacker selected six synthetic inputs before observing responses. A separate native fresh-context runner loaded the changed public character-design entry and applicable stage/method references, then produced actual next-turn responses for each independent fixture. Dispatch-profile resolver returned `dispatch`, `inherited`, null overrides. No model override, external service, vocabulary execution, image/audio generation, source edit, real-character edit, commit or full package suite was used. The transcript includes verbatim input and actual output in [adversary-responses.md](adversary-responses.md) beside this report.
 
 These are bounded synthetic response samples, not a claim of general reliability, installed-plugin dogfood, aesthetic quality, rendered recognition or a full multi-turn endurance test.
 

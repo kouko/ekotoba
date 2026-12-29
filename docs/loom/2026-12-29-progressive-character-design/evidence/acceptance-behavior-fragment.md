@@ -47,4 +47,4 @@
 
 使用者沒有要求略過驗證；完整測試套件與 tester B 的 focused pytest 由其他工作分擔，本 tester 未重跑。兩次失敗後的反應以已達狀態測試，但跨真實自主修復的計數未實試。沒有圖片品質結論。
 
-完整命令、輸出與測試界線見 acceptance-a/commands.md；逐字回覆在 acceptance-a/dialogue.md、acceptance-a/boundaries.md、acceptance-a/motif.md。本片段不寫 canonical 驗收報告或 evidence；由 root 彙整。
+完整命令、輸出與測試界線見 [commands.md](commands.md)；逐字回覆在 [dialogue.md](dialogue.md)、[boundaries.md](boundaries.md)、[motif.md](motif.md)。此處已按保留位置更新參照；原始臨時副本命令路徑維持原文。本片段不寫 canonical 驗收報告或 evidence；由 root 彙整。
