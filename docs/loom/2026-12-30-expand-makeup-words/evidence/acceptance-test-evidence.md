@@ -55,3 +55,19 @@ Tests run (selected, not the full suite):
 - `search 不存在的妝xyz` -> 找不到相符的詞 and the advice line, exit 1.
 - On a separate copy of the plugin with one broken line appended to `visual-basics-face.jsonl`: `資料集檔案遺失或損壞：visual-basics-face.jsonl / 請重新安裝或更新 plugin`, exit 2.
 - `time search 煙燻妝`: 1.18 s.
+
+## Re-run on 2026-12-30, at ef16995
+
+Fix range `0d75808..ef16995`: data, research notes, README counts, the skill description and the test snapshot; no program changed. Setup: `git worktree add --detach <scratch>/accept-ef16995 ef16995`; `claude plugin validate plugin` -> "Validation passed with warnings"; lookup run from the copy.
+
+Tests (selected, not the full suite):
+`uv run pytest tests/test_real_dataset.py -q -n auto -k "book or outcome or added or name or make or minors or old or snapshot or held or look"` -> `91 passed, 1 skipped`.
+
+- 1: re-tested — `book-review.jsonl`: 211 rows, 48 added, 20 held, 143 left out; the listed-outcome and held tests passed. The shared 64-row reason is gone (largest group now 18, "only the book uses the name or a one-off combination"). モードメイク -> added (ek-015468), `search` finds it. ハイライト型, 下まぶたハイライト, うさぎ目メイク now each have their own left-out reason (うさぎメイク added as ek-015469). Web spot checks: `サブカルメイク 特徴 やり方` and `森ガールメイク やり方` returned no page describing either look (森ガール風 appears only in passing), consistent with the reasons. アーモンドアイ is held (ek-015238); the left-out アーモンド型 row is a p. 62 label. The other reasons were not re-searched.
+- 2: re-tested — `search` hits: 韓系妝, 韓国メイク, Korean makeup (ek-015196); オルチャンメイク, ulzzang makeup (ek-015472); 裸妝 (ek-015473); ヌーディーメイク; no-makeup makeup; すっぴん風メイク; 歐美妝; drag makeup; 新娘妝; 舞台メイク; 特殊メイク; 煙燻妝. Misses (找不到相符的詞): ヌードメイク, 素顏妝, 抖音妝, K-beauty, レトロメイク, 曬傷妝, 復古妝, 港風妝, 蜜桃妝, 約會妝, 上班妝, 派對妝, 甜妹妝, 御姐妝. `list-review.jsonl` records 港風妝, 復古妝, 蜜桃妝, 御姐妝, 甜妹妝, 約會妝, 上班妝, 派對妝 as "not researched in this pass". `search Douyin` -> ek-015195 (no Chinese name); ek-015471 peach makeup has no Chinese name.
+- 3: re-tested — script over `show --json` for all 336 ids in `text-outcomes.jsonl`: 0 without trait text; 98 verified, 238 not. `show` of ek-015196, 015466, 015472, 015479 printed traits with the mark. Trait, explanation and minors tests passed.
+- 4: re-tested — ek-015472 against its two pages (WebFetch): aumo.jp/articles/1150394 gives dewy skin, level brows, moist eyes with stressed aegyo sal, plump glossy nude lips; lorealparisusa.com ulzzang page gives dewy base, soft lash line, liquid blush on the apples blended upward, gradient lips. The entry states base, brows, eyes and lips and says nothing of cheeks. The stored quote supports "large, rounder-looking eyes". ek-015479 bridal states base and finish only. The goth parts test passed. A sample, not every look.
+- 5: carried over — the fix diff adds no `urn:isbn` line to `records-terms.jsonl` (count 0) and no binary file.
+- 6: re-tested — script reading `git show` of 8a7bec4, 0d75808 and ef16995 (all data JSONL rows with `names`): 0 ids lost, 0 names, synonyms or tags lost against either; 310 entries added since 8a7bec4 (16 since 0d75808). Snapshot and held-word tests passed.
+- Flow A: re-tested — `claude -p "<question>" --setting-sources project,local --plugin-dir <copy>/plugin --model sonnet --output-format stream-json --verbose`, lookup allowed, none told to use the dataset. 韓系妝長什麼樣子 (3 times), 適合知性、內向角色的妝有哪些, 狐狸腮紅是什麼, 有哪些眉型, 裸妝長什麼樣子: all 7 called `ekotoba:visual-lexicon` and ran the lookup. Answers carried 未查證 / 已查證; 6 listed source pages or provenance, the eyebrow list offered them on request. 狐狸腮紅 was reported as not held and near words named as different. The eyebrow answer's "all other descriptions unverified" matches `pool --subcategory face/eyebrows` (no 已查證).
+- Flow B: carried over — no program changed in the fix (diff stat); `search`, `show` and `pool` ran throughout this re-run.
