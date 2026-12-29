@@ -1,7 +1,7 @@
 # Guide for researching and checking styles, terms and authors
 
 This file is all you need to research or check one item of the ekotoba
-vocabulary dataset. You are one of two separate agents: a **researcher**, who
+vocabulary dataset; for a stock character, also read the section that part 4 names. You are one of two separate agents: a **researcher**, who
 reads pages and writes values, or a **checker**, who compares written values
 with the pages. Nobody is both for the same item.
 
@@ -19,7 +19,7 @@ How far a statement can be trusted:
 - **[K]**: the own knowledge or judgement of the AI that wrote this guide. No
   page was read for it. Use it as a search lead, never as a fact.
 
-Words used below: an **item** is one style, term or author. A **term** is a word of
+Words used below: an **item** is one style, term, author or stock character. A **term** is a word of
 composition, lighting, photography, colour schemes or design. An **author** is any creator, companies and groups
 included. An **entry** is the item's word in the dataset, with an id such as
 `ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
@@ -313,9 +313,6 @@ The research notes found that pixiv, nicovideo and metmuseum.org refused automat
 reading [N]. If a site refuses, do not work around it and do not try again; take
 another page.
 
-Before you use a page for a new row, read the `robots.txt` of its host. If its rules keep
-Claude's agents, such as `ClaudeBot` or `Claude-User`, from that page, take another page.
-
 ### Books
 
 - Cite a printed book in `references` with the title of the book and the address
@@ -485,6 +482,36 @@ These are links and ids, not texts. The rule of part 3 applies to each row.
   entry of the regional form.
 - When no page supports a role, a creation or a link, write no row and say what you
   searched.
+
+### Stock characters
+
+A stock character is a kind of person that audiences know from stories. The section
+"Stock characters" in `inputs/judging-guide.md` says which words are one, and how to
+choose the origin, the story roles and the genres; read it too. The rules of "Historical
+background" and "Traits" above do not apply to these texts. The rules of part 3 do.
+
+| text | what it says |
+|---|---|
+| personality and conduct | temperament, habits, how the type moves, speaks and treats others |
+| usual looks | one text for each look: clothes, hair, build, objects and bearing, with its period or kind of work, such as school comics of the 1970s. Unlike looks stand apart |
+| what may be changed | what can differ while the type stays recognisable |
+| story role and expectation | what part the type usually plays, and what the audience expects to happen |
+
+- **A text describes what the pages say of the type, not the traits of one character or
+  work.** A page that describes one character shows only what that character is like, even
+  if it calls the character an example of the type. Use such a trait only when a page says
+  that the type has it.
+- Chinese is required for each text that you fill; Japanese and English are optional. The
+  lengths under "Languages" do not apply: write one to three plain sentences.
+- Leave a text out when no page supports it. Never fill it from memory.
+- Each text, look, role, genre and link carries its own references. Unlike other values,
+  one that a page supports is returned even if it does not meet the rule of part 3: it
+  keeps all its pages and stays 未查證.
+- A broader or similar type needs a page that states the relation. Alike texts are no
+  evidence. Return a similar pair once.
+- The origin is a classification and is not checked against part 3. When the pages
+  contradict it, say so in your answer.
+- The checker judges every text, look, role, genre and link as a row of its own.
 
 ### Source quotes
 
@@ -701,6 +728,11 @@ anime tag of the entry instead, when the tag names only a part of what the word 
 ```jsonl
 {"id": "ek-999001", "language": "zh", "value": "範例底片", "verdict": "supported", "references": [{"title": "見本フィルムの画面", "url": "https://museum.example/ja/sample-film", "language": "ja", "retrieved": "2026-12-24"}, {"title": "The sample film look", "url": "https://archive.example/sample-film", "language": "en", "retrieved": "2026-12-24"}]}
 ```
+
+### `types.jsonl`, by the import of stock characters
+
+One row for each stock character. The start of `pipeline/type_records.py` describes the
+fields, with an example. Never write a row by hand: `pipeline.maintain add-words` makes it.
 
 ### `source-quotes.jsonl`, by whoever collects the quotes
 

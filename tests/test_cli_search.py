@@ -129,6 +129,7 @@ def test_json_reports_the_stored_text_that_matched(search):
                 "confirmed": False,
                 "has_record": False,
                 "verified_by": None,
+                "stock_character": None,
                 "matched_field": "synonyms.zh",
                 "matched_text": "輕蔑的眼神",
             }

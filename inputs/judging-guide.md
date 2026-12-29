@@ -70,7 +70,8 @@ Take the first step that applies.
   as a medium. 3D, also as a property of the program, and imitated paint are
   looks. Animation alone is not;
 - a comparison with the original work;
-- a situation, story fact or habit without a fixed visible form;
+- a situation, story fact or habit without a fixed visible form. Stock characters
+  are an exception to this item: judge them by the section "Stock characters";
 - an attack, move or skill of one work, if no text says what it looks like;
 - the name of an artist, character, work, faction or organisation.
 
@@ -189,9 +190,84 @@ text defines it as sexual. Ordinary touching stays where it is.
 | restraint or gag as an object | `objects/household` | none |
 | suggestive look | `face/expression` | none |
 
-**Secondary categories.** Use one only if a row above names it, or if the word
-itself states a second part, such as a season. What is often drawn together with
-it is no reason. Use subcategory ids. More than two need an `exception_reason`.
+**Secondary categories.** Use one only if a row above names it, if the word
+itself states a second part, such as a season, or if it is the origin of a stock
+character (next section). What is often drawn together with it is no reason. Use
+subcategory ids. More than two need an `exception_reason`.
+
+## Stock characters
+
+A stock character (角色典型) is a kind of person that audiences know from stories,
+such as the femme fatale or the martial-arts master.
+
+**Which words.** A word is a stock character when the word itself carries a fixed
+audience expectation: hearing only the word, the audience expects a certain
+personality, conduct or part in the story. The expectation must show in the plain
+meaning of the word or in a text of the candidate. What a text says of one
+character or one work is no expectation of the word. What it says of the works of
+one country, such as "in Japanese comics the maid is devoted", is still about the
+type and counts.
+
+- A fixed look is optional: a type with several usual looks, or with a look that
+  differs from work to work, is selected too.
+- The group leaves out plain occupations and kinship terms. They name a job or a
+  relation and nothing more, such as nurse or aunt. That a job is common in
+  stories does not make it a type. Judge such a word by steps 2 to 4, as any other.
+- A word that adds the expectation to a job or relation is a type: stepmother is a
+  kinship term, wicked stepmother is a stock character.
+- The other items of step 2 still apply: the name of one character is rejected.
+
+**Place.** The subcategories of `stock-character` are origins, such as
+`stock-character/west-modern`. For a word that is only a type, the origin id goes
+into `subcategory`, with `stock-character` as `category`. For a word that keeps
+another home, the origin id goes into `secondary_categories`.
+
+| the word is | main | secondary |
+|---|---|---|
+| only a type, such as the femme fatale, or a compound such as 惡毒繼母 (wicked stepmother) | its origin | a second origin, if there is one |
+| a type, and also an occupation or another word with a place in step 4, such as maid | the place of step 4 | that of step 4, and its origin |
+| an occupation or kinship term only, such as nurse or aunt | as before this section: judge it by steps 2 to 4 | as step 4 says, no origin |
+
+**Origin.** Choose the place where the type took shape, not the nationality of the
+characters or of the text.
+
+- A role of a stage tradition that is also known from folklore takes the origin of
+  the stage. `stock-character/folklore` is for types that took shape in myths and
+  folk tales.
+- Add a second origin only if a text shows that the type has a clearly different look
+  or conduct there. Being known there too is not enough.
+- A text that places the type in the works of one culture, and names no other place,
+  counts as saying where it took shape: "in Chinese films, the blind old fortune
+  teller" gives `stock-character/zh-modern`.
+- `stock-character/general` is for a type that took shape in several cultures at
+  once, or when the texts name no place at all. In the second case do not guess, and
+  say in `reason` that the origin is open.
+
+**Story role and genre.** These two marks are no part of your verdict. Whoever writes
+the texts of the type chooses them by this table, from the pages about the type.
+Each mark may have several values. Choose a value only if the pages show it as usual
+for the type, not for one character or work. Leave a mark empty when the type has no
+usual value; never fill it to avoid a gap.
+
+| role | the type is usually |
+|---|---|
+| `lead` | the person whom the story follows |
+| `ally` | a companion, helper or teacher of the lead |
+| `opponent` | the one who works against the lead |
+| `love` | the one whom another character loves or desires |
+| `comic` | there to make the audience laugh |
+| `bystander` | at the edge of the story, such as a witness or a neighbour |
+
+| genre | the type is at home in stories |
+|---|---|
+| `school` | set at a school |
+| `everyday` | whose setting is the home or the workplace itself; having a family or a job is not enough |
+| `crime` | about crimes, criminals or their investigation |
+| `wuxia` | about martial artists and their world (江湖) |
+| `court` | set at a court or among the powerful and noble |
+| `fantasy` | with magic, spirits or monsters |
+| `scifi` | of science fiction or superheroes |
+| `history` | set in a past period or a war that matters to the plot |
 
 ## Notes on texts to correct
 

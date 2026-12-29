@@ -97,6 +97,7 @@ def test_show_json(run, dataset):
             "usage_count": value(20000, "tagcomplete"),
         },
         "record": None,
+        "type": None,
         "used_by": [],
         "originators": [],
         "regional_forms": [],
@@ -170,7 +171,8 @@ def test_show_nothing(run, query, status, reason, text):
     code, output = run("show", query, "--json")
     assert code == 1
     assert json.loads(output) == {
-        "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "used_by": None,
+        "schema_version": 3, "status": status, "reason": reason, "entry": None, "record": None, "type": None,
+        "used_by": None,
         "originators": [], "regional_forms": [], "regional_form_of": [], "merged_into": None}
 
 

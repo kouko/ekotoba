@@ -8,7 +8,8 @@ manifest.json     {"schema_version": 3, "files": {path: sha256 hex}}, covering
                   every other file of the dataset. Version 1 is also read: it
                   has no records, "record_files" or "families"
 catalogue.json    {"domains": [domain], "description_files": [path],
-                  "record_files": {"styles": path, "terms": path, "creators": path},
+                  "record_files": {"styles": path, "terms": path, "creators": path
+                  and optionally "types": path},
                   "families": [{"id", "name": {"zh", "en"}}]}
     domain        {"id", "name": {"zh", "en"}, "categories": [category]}
     category      {"id", "name", "holds", "serves", "file",
@@ -30,7 +31,8 @@ sources.json      {source id: {"name", "url", "licence", "derived_from": [source
                   that entry's home domain; present for every domain
 descriptions-<source>.jsonl {"id", "language", **value}: a description kept
                   apart for its licence; the entry's own field is null
-records-<kind>.jsonl        one record per line, sorted by id
+records-<kind>.jsonl        one record per line, sorted by id; records-types.jsonl
+                  holds type records, described at the end
 excluded.jsonl    {"tag", "reason"}
 held.jsonl        {"tag"}: awaiting exclusion review
 retired.jsonl     {"id", "merged_into"}: the id of the entry that replaced it, or
@@ -39,7 +41,10 @@ retired.jsonl     {"id", "merged_into"}: the id of the entry that replaced it, o
 An entry has these fields, all present:
     id, domain                    strings
     category, subcategory         value holding a catalogue id
-    secondary_categories          list of values holding catalogue ids
+    secondary_categories          list of values holding catalogue ids of the home
+                                  domain, or subcategories of "stock-characters": the
+                                  origins of a type. An entry with an origin is a member
+                                  of that domain too, without a line in its references
     names, descriptions           {"zh", "ja", "en"}: value or null; one name at least
     synonyms                      {"zh", "ja", "en"}: list of values
     danbooru_tag, usage_count        value or null; the count is an integer
@@ -122,11 +127,40 @@ place of origin was usable. A reference is {"title", "url", "language",
 printed book has the form of BOOK_ADDRESS, and its "title" is that of the book. The
 references of an unverified value name only the books that it rests on.
 
+A type record holds what makes an entry a stock character. It is no record in the
+sense above: it is kept apart, and may stand beside the record that the entry has.
+Its entry has an origin, a subcategory of the domain "stock-characters", as its own
+subcategory or as a secondary one. All fields are present, and any may be empty:
+    id                            string, the id of the entry
+    roles                         list of record values, each holding an id of TYPE_ROLES
+    genres                        list of record values, each holding an id of TYPE_GENRES
+    personality                   {"zh", "ja", "en"}: record value or null, holding the
+                                  personality and conduct. As in every text of a type,
+                                  the Chinese one is there when another one is
+    looks                         list of usual looks, each {"period", "text"}:
+                                  "period" is {"zh", "ja", "en"}: the period or kind of
+                                  work, a plain text or null; "text" is {"zh", "ja",
+                                  "en"}: record value or null. Both have the same
+                                  languages, Chinese always among them. The check of
+                                  the text covers its period
+    variations                    {"zh", "ja", "en"}: record value or null, holding what
+                                  may be changed
+    expectation                   {"zh", "ja", "en"}: record value or null, holding the
+                                  story role and what an audience expects
+    broader                       list of record values, each holding the id of a broader
+                                  type. They form no cycle. The other direction is not
+                                  stored
+    similar                       list of record values, each holding the id of a similar
+                                  type. The link is stored on one of the two only
+Every linked entry has a type record, and two types have one relation at most. An
+unverified value of a type record names all its references, not only books.
+
 The local Danbooru wiki file is not part of the folder. Its rows are
 {"tag", **value} with an English description. A value joined from it is not part
 of the dataset: it is unconfirmed and carries "local_only": true.
 """
 
+import graphlib
 import hashlib
 import json
 import re
@@ -137,6 +171,7 @@ from pathlib import Path
 
 LANGUAGES = ("zh", "ja", "en")
 CREATOR_DOMAIN = "visual-creators"
+TYPE_DOMAIN = "stock-characters"
 STYLE_CATEGORY = "style"
 GROUPS = ("technique", "style", "concept")
 ROLES = {  # id -> its Chinese label
@@ -147,6 +182,14 @@ ROLES = {  # id -> its Chinese label
 MAKER_ROLES = {  # those whose holders make pictures or objects
     "artist", "architect", "interior-designer", "product-designer", "fashion-designer", "studio", "group",
 }
+TYPE_ROLES = {  # id -> its Chinese label, in the order of display
+    "lead": "主角", "ally": "夥伴與導師", "opponent": "對手", "love": "戀愛對象", "comic": "搞笑", "bystander": "旁人",
+}
+TYPE_GENRES = {
+    "school": "校園", "everyday": "家庭與職場", "crime": "犯罪", "wuxia": "江湖武俠", "court": "宮廷權貴",
+    "fantasy": "奇幻神怪", "scifi": "科幻與超級英雄", "history": "歷史與戰爭",
+}
+TYPE_TEXTS = ("personality", "variations", "expectation")
 QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
 QUOTE_LIMIT = 300  # characters, also of a paraphrase
 # A page of a printed book: its ISBN-13 and the printed page number.
@@ -165,7 +208,7 @@ class DatasetError(Exception):
 @dataclass(frozen=True)
 class Dataset:
     entries: dict  # id -> entry, descriptions joined
-    domain_entries: dict  # domain id -> ids of its own and its referenced entries
+    domain_entries: dict  # domain id -> ids of its own and its referenced entries, and of those with an origin in it
     catalogue: dict
     sources: dict
     excluded: dict  # normalised tag -> reason
@@ -175,6 +218,7 @@ class Dataset:
     records: dict  # entry id -> its record; an entry without one is absent
     families: dict  # family id -> its name, in catalogue order
     groups: dict  # id of each subcategory of a category "style" -> its group; empty when the dataset has none
+    types: dict  # entry id -> its type record; an entry that is no type is absent
 
 
 def normalise(text):
@@ -216,13 +260,22 @@ def load(root, local_wiki=None):
             for domain in catalogue["domains"]
         }
         description_files = {path: files[path] for path in catalogue["description_files"]}
-        category_ids = {domain["id"]: _category_ids(domain) for domain in catalogue["domains"]}
+        origins = {
+            subcategory["id"]
+            for domain in catalogue["domains"]
+            if domain["id"] == TYPE_DOMAIN
+            for category in domain["categories"]
+            for subcategory in category["subcategories"]
+        }
+        category_ids = {domain["id"]: _category_ids(domain) | origins for domain in catalogue["domains"]}
         groups = _groups(catalogue)
-        record_files, families = {}, {}
+        record_files, families, types_file = {}, {}, None
         if version > 1:
             record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "creators")}
             record_texts = {kind: files[path] for kind, path in record_files.items()}
             families = {family["id"]: family["name"] for family in catalogue["families"]}
+            types_file = catalogue["record_files"].get("types")
+            types_text = files[types_file] if types_file else ""
 
     entries = {}
     domain_entries = {domain: set() for domain in reference_files}
@@ -233,6 +286,8 @@ def load(root, local_wiki=None):
                 _check(entry["id"] not in entries, f"{entry['id']} occurs twice")
                 entries[entry["id"]] = entry
                 domain_entries[domain].add(entry["id"])
+                if _has_origin(entry, origins):
+                    domain_entries[TYPE_DOMAIN].add(entry["id"])
 
     for domain, text in reference_files.items():
         with _blaming(f"{domain}-references.jsonl"):
@@ -260,6 +315,16 @@ def load(root, local_wiki=None):
             if kind == "terms":
                 _check_regional_forms(records)
 
+    types = {}
+    if types_file:
+        with _blaming(types_file):
+            for record in _rows(types_text):
+                _check(record["id"] not in types, f"{record['id']} has two type records")
+                _check(_has_origin(entries[record["id"]], origins), f"{record['id']} is a type with no origin")
+                _check_type(record, sources)
+                types[record["id"]] = record
+            _check_type_links(types)
+
     if local_wiki is not None and Path(local_wiki).exists():
         _join_local_wiki(Path(local_wiki), entries, sources)
 
@@ -274,7 +339,8 @@ def load(root, local_wiki=None):
         for entry_id, successor in successors.items():
             _check(successor in entries, f"{entry_id} was merged into {successor}, which is no entry")
     return Dataset(
-        entries, domain_entries, catalogue, sources, excluded, held, retired, successors, records, families, groups
+        entries, domain_entries, catalogue, sources, excluded, held, retired, successors, records, families, groups,
+        types,
     )
 
 
@@ -462,6 +528,60 @@ def _check_regional_forms(records):
             generic = records.get(link["value"], {})
             _check("regional_form_of" in generic, f"{link['value']} has no record of the kind terms")
             _check(not generic["regional_form_of"], f"{link['value']} is itself a regional form")
+
+
+def _has_origin(entry, origins):
+    return any(place["value"] in origins for place in (entry["subcategory"], *entry["secondary_categories"]))
+
+
+def _check_type(record, sources):
+    record_id = record["id"]
+    for field, known in (("roles", TYPE_ROLES), ("genres", TYPE_GENRES)):
+        _check_content(record[field], list)
+        for mark in record[field]:
+            _check_record_value(mark, sources)
+            _check(mark["value"] in known, f"{record_id} has in {field} the unknown value {mark['value']!r}")
+        given = [mark["value"] for mark in record[field]]
+        _check(len(given) == len(set(given)), f"{record_id} has a value twice in {field}")
+    for field in TYPE_TEXTS:
+        _check_type_text(record[field], f"{field} of {record_id}", sources)
+    _check_content(record["looks"], list)
+    for look in record["looks"]:
+        period, text = look["period"], look["text"]
+        _check_type_text(text, f"look of {record_id}", sources)
+        _check(text["zh"], f"look of {record_id} has no Chinese text")
+        for language in LANGUAGES:
+            is_paired = (period[language] is None) == (text[language] is None)
+            _check(is_paired, f"look of {record_id} needs both period and text in {language}")
+            if period[language] is not None:
+                _check_content(period[language])
+    for field in ("broader", "similar"):
+        _check_content(record[field], list)
+        for link in record[field]:
+            _check_record_value(link, sources)
+
+
+def _check_type_text(text, place, sources):
+    values = [text[language] for language in LANGUAGES]
+    _check(text["zh"] or not any(values), f"{place} has no Chinese text")
+    for value in values:
+        if value is not None:
+            _check_record_value(value, sources)
+
+
+def _check_type_links(types):
+    """Check that links join two types, a pair once at most, and that no type is broader than itself."""
+    pairs = set()
+    for record_id, record in types.items():
+        for link in [*record["broader"], *record["similar"]]:
+            linked = link["value"]
+            _check(linked in types, f"{record_id} is linked to {linked}, which has no type record")
+            _check(linked != record_id, f"{record_id} is linked to itself")
+            pair = frozenset((record_id, linked))
+            _check(pair not in pairs, f"{record_id} and {linked} have two relations")
+            pairs.add(pair)
+    broader = {record_id: [link["value"] for link in record["broader"]] for record_id, record in types.items()}
+    graphlib.TopologicalSorter(broader).prepare()  # CycleError, a ValueError, names the types of a cycle
 
 
 def _check_source_quote(item, record):

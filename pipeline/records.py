@@ -148,6 +148,8 @@ A new word, one with an id above LAST_ID_BEFORE_DESIGN that is neither a
 style nor a creator, always gets a record of the kind "terms", also without any
 value, which marks it as unverified. It needs a trait text only beside a background.
 The same holds for both words of a link in "regional_form_of", whatever their ids.
+Another word whose home is the domain "stock-characters" gets one only when it has a
+value of it: what makes it a type is in types.jsonl, which `pipeline.type_records` describes.
 
 A link in "regional_form_of" enters the record only when it is verified; another one
 is left out, which does not fail the build. A regional form of a word that is itself a
@@ -191,7 +193,7 @@ from urllib.parse import unquote, urlsplit
 
 from ekotoba.dataset import (
     BOOK_ADDRESS, CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY,
-    entry_groups, may_lack_traits, normalise,
+    TYPE_DOMAIN, entry_groups, may_lack_traits, normalise,
 )
 from pipeline.files import read_rows
 
@@ -204,6 +206,7 @@ LAST_ID_BEFORE_DESIGN = "ek-009593"
 # No text may rest on these: their hosts, subdomains included, and the repository of 《画风图鉴》.
 FORBIDDEN_HOSTS = ("pixiv.net", "donmai.us")
 FORBIDDEN_PROJECT = "visual-style-compendium"
+CHECK_FIELDS = ("hash", "result", "independent", "reason")  # of a check, beside what it is about
 FAMILIES = [
     {"id": "photography", "name": {"zh": "攝影", "en": "Photography"}},
     {"id": "film-tv", "name": {"zh": "影視", "en": "Film and television"}},
@@ -284,6 +287,7 @@ def read_records(inputs, entries, removed):
     new_words = {
         entry_id for entry_id, entry in rows.entries.items()
         if entry_id > LAST_ID_BEFORE_DESIGN and entry["domain"] != CREATOR_DOMAIN and entry_id not in styles
+        and (entry["domain"] != TYPE_DOMAIN or entry_id in values)
     }
     always_recorded = new_words | _regional_words(values, styles)
 
@@ -371,7 +375,7 @@ def _values(rows, removed):
         if removed.intersection([RESEARCH_SOURCE, *row["derived_from"]]):
             shortened.add(entry_id)
             continue
-        value = _researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
+        value = researched(row, rows.checks.get((entry_id, row["field"], row["language"], research_hash(row))))
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
         if "credit_note" in row:
@@ -423,15 +427,20 @@ def _in_order(families):
     return sorted(families, key=FAMILY_IDS.index)
 
 
-def _researched(row, check):
+def researched(row, check, keeps_pages=False):
+    """Return the record value of a row of research.jsonl, or of one with the same fields.
+
+    `check` is the check of the row as it is now, or None. An unverified value
+    names only the books among its references, or all of them if it `keeps_pages`.
+    """
     content = _in_order(row["value"]) if row["field"] == "families" else row["value"]
     origin = _main_language(row["origin_language"])
     references = sorted(
         row["references"], key=lambda page: (_main_language(page["language"]) != origin, page["language"], page["url"])
     )
     if not _is_verified(row, check):
-        books = [page for page in references if _is_book(page["url"])]
-        return _value(content, RESEARCH_SOURCE, "ai", references=books)
+        kept = [page for page in references if keeps_pages or _is_book(page["url"])]
+        return _value(content, RESEARCH_SOURCE, "ai", references=kept)
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
 
 
@@ -593,7 +602,7 @@ def _add_paraphrases(records, rows):
 # Reading and checking the files
 
 
-def _read(inputs, name, key_of):
+def read_checked(inputs, name, key_of):
     """Return {key: row} of an optional file. `key_of` checks a row and returns its key."""
     path, rows = inputs / name, {}
     if not path.exists():
@@ -624,33 +633,33 @@ class _Files:
         self._books = register.get("books", {})
         self._ids = {row["id"] for row in read_rows(inputs / "selection.jsonl") if row["id"]}
         self._decided = set()
-        self.stylebook = _read(inputs, "stylebook.jsonl", self._stylebook_key)
-        self.decisions = _read(inputs, "records/stylebook-decisions.jsonl", self._decision_key).values()
-        self.research = _read(inputs, "records/research.jsonl", self._research_key).values()
-        self.checks = _read(inputs, "records/checks.jsonl", self._check_key)
-        self.corrections = _read(inputs, "records/corrections.jsonl", self._correction_key).values()
-        self.required = _read(inputs, "records/required.jsonl", self._required_key).values()
-        self.evidence = _read(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
-        quotes = _read(inputs, "records/source-quotes.jsonl", self._quote_key)
+        self.stylebook = read_checked(inputs, "stylebook.jsonl", self._stylebook_key)
+        self.decisions = read_checked(inputs, "records/stylebook-decisions.jsonl", self._decision_key).values()
+        self.research = read_checked(inputs, "records/research.jsonl", self._research_key).values()
+        self.checks = read_checked(inputs, "records/checks.jsonl", self._check_key)
+        self.corrections = read_checked(inputs, "records/corrections.jsonl", self._correction_key).values()
+        self.required = read_checked(inputs, "records/required.jsonl", self._required_key).values()
+        self.evidence = read_checked(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
+        quotes = read_checked(inputs, "records/source-quotes.jsonl", self._quote_key)
         self.quotes = quotes.values()
         _check_bans(self.quotes)
         self._cited = {(row["id"], row["field"], page["url"]) for row in self.research for page in row["references"]}
         self._banned = {(*place, row["language"]) for place, row in quotes.items() if row["reason"] == REUSE_BANNED}
-        self.paraphrases = _read(inputs, "records/source-paraphrases.jsonl", self._paraphrase_key).values()
+        self.paraphrases = read_checked(inputs, "records/source-paraphrases.jsonl", self._paraphrase_key).values()
 
     def _stylebook_key(self, row):
         _check(row["kind"] in ("style", "author"), f"unknown kind {row['kind']!r}")
         if row["traits"] is not None:
-            _check_text(row["traits"])
+            check_text(row["traits"])
         return row["key"]
 
     def _decision_key(self, row):
         key, is_omitted = row["key"], "omitted" in row
         if is_omitted:
-            _check_fields(row, "key", "omitted")
-            _check_text(row["omitted"])
+            check_fields(row, "key", "omitted")
+            check_text(row["omitted"])
         else:
-            _check_fields(row, "key", "id", "families", "conditions", "derived_from", optional=("techniques",))
+            check_fields(row, "key", "id", "families", "conditions", "derived_from", optional=("techniques",))
             self._check_origins(row, STYLEBOOK_SOURCE)
             _check(row["id"] not in self._decided, f"{row['id']} is already the entry of another item")
             self._decided.add(row["id"])
@@ -681,17 +690,17 @@ class _Files:
         for technique in techniques:
             self._check_item("techniques", row["id"], technique)
         if row["conditions"] is not None:
-            _check_fields(row["conditions"], *LANGUAGES)
+            check_fields(row["conditions"], *LANGUAGES)
             for texts in row["conditions"].values():
                 _check_value("conditions", texts)
 
     def _research_key(self, row):
-        _check_fields(
+        check_fields(
             row, "id", "field", "language", "value", "derived_from", "origin_language", "references",
             "origin_language_note", optional=("credit_note",) if row.get("field") == "created" else (),
         )
         if "credit_note" in row:
-            _check_text(row["credit_note"])
+            check_text(row["credit_note"])
         self._check_slot(row)
         is_item = slot_of(row["field"], row["language"]) in LISTS
         if is_item:
@@ -699,13 +708,7 @@ class _Files:
         else:
             _check_value(row["field"], row["value"])
         self._check_origins(row, RESEARCH_SOURCE)
-        _check_language(row["origin_language"])
-        self._check_references(row["references"])
-        if row["origin_language_note"] is not None:
-            _check_text(row["origin_language_note"])
-            languages = {_main_language(reference["language"]) for reference in row["references"]}
-            has_origin = _main_language(row["origin_language"]) in languages
-            _check(not has_origin, "origin_language_note stands beside a page in the origin language")
+        check_basis(row, self._books)
         slot = slot_of(row["field"], row["language"])
         if slot == ORIGINAL_NAME:
             is_same = _main_language(row["origin_language"]) == _main_language(row["language"])
@@ -713,15 +716,13 @@ class _Files:
         return row["id"], *slot, row["value"] if is_item else None
 
     def _check_key(self, row):
-        _check_fields(row, "id", "field", "language", "hash", "result", "independent", "reason")
+        check_fields(row, "id", "field", "language", *CHECK_FIELDS)
         self._check_slot(row)
-        _check(row["result"] in ("supported", "unsupported", "unreadable"), f"unknown result {row['result']!r}")
-        _check_texts(row["independent"])
-        _check_outcome(row)
+        check_result(row)
         return row["id"], row["field"], row["language"], row["hash"]
 
     def _correction_key(self, row):
-        _check_fields(row, "id", "field", "language", "value")
+        check_fields(row, "id", "field", "language", "value")
         self._check_slot(row)
         _check_value(row["field"], row["value"])
         if slot_of(row["field"], row["language"]) in LISTS:
@@ -730,42 +731,42 @@ class _Files:
         return row["id"], *slot_of(row["field"], row["language"])
 
     def _required_key(self, row):
-        _check_fields(row, "id", "kind")
+        check_fields(row, "id", "kind")
         _check(row["kind"] in ("style", "term"), f"unknown kind {row['kind']!r}")
         self._check_entry(row["id"], is_creator=False)
         return row["id"]
 
     def _evidence_key(self, row):
-        _check_fields(row, "id", "language", "value", "verdict", "references")
+        check_fields(row, "id", "language", "value", "verdict", "references")
         self._check_entry(row["id"])
         is_tag = row["language"] is None
         _check(is_tag or row["language"] in LANGUAGES, f"unknown language {row['language']!r}")
-        _check_text(row["value"])
+        check_text(row["value"])
         _check(row["verdict"] in ("supported", "refuted", "unsettled"), f"unknown verdict {row['verdict']!r}")
         _check(not is_tag or row["verdict"] == "unsettled", "the verdict on an anime tag can only be unsettled")
-        self._check_references(row["references"])
+        _check_references(row["references"], self._books)
         _check(row["references"] or row["verdict"] == "unsettled", f"{row['verdict']} without references")
         return row["id"], row["language"], normalise(row["value"])
 
     def _quote_key(self, row):
-        _check_fields(row, "id", "field", "url", "language", "quote", "reason")
+        check_fields(row, "id", "field", "url", "language", "quote", "reason")
         quote, reason = row["quote"], row["reason"]
         self._check_place(row, "quote")
         _check((quote is None) != (reason is None), "a row needs either a quote or a reason")
         if quote is None:
-            _check_text(reason)
+            check_text(reason)
         else:
             _check_passage(quote, "quote")
         _check(not _is_book(row["url"]) or reason == REUSE_BANNED, f"a book page needs the reason {REUSE_BANNED!r}")
         return row["id"], row["field"], row["url"]
 
     def _paraphrase_key(self, row):
-        _check_fields(row, "id", "field", "url", "language", "text", "check")
+        check_fields(row, "id", "field", "url", "language", "text", "check")
         self._check_place(row, "paraphrase")
         _check_passage(row["text"], "paraphrase")
         check, place = row["check"], (row["id"], row["field"], row["url"])
         if check is not None:
-            _check_fields(check, "hash", "result", "reason", "date")
+            check_fields(check, "hash", "result", "reason", "date")
             _check(check["result"] in ("supported", "unsupported"), f"unknown result {check['result']!r}")
             _check_outcome(check)
             _check_date(check["date"])
@@ -779,27 +780,7 @@ class _Files:
         field = row["field"]
         _check(field in QUOTED_FIELDS, f"a {what} for the field {field!r}")
         self._check_entry(row["id"], is_creator=False if field == "conditions" else None)
-        self._check_page(row)
-
-    def _check_page(self, page):
-        """Check the address and language of a page; those of a book must be registered in sources.json."""
-        _check_address(page["url"])
-        _check_language(page["language"])
-        if _is_book(page["url"]):
-            isbn = _page(page["url"])[0]
-            _check(isbn in self._books, f"sources.json has no book with the ISBN {isbn}")
-            language = self._books[isbn]
-            _check(page["language"] == language, f"the book {isbn} is in {language!r}, not {page['language']!r}")
-
-    def _check_references(self, references):
-        _check(type(references) is list, "references is no list")
-        for reference in references:
-            _check_fields(reference, "title", "url", "language", "retrieved")
-            _check_text(reference["title"])
-            self._check_page(reference)
-            _check_date(reference["retrieved"])
-        urls = [reference["url"] for reference in references]
-        _check(len(set(urls)) == len(urls), "a page occurs twice in references")
+        _check_page(row, self._books)
 
     def _check_slot(self, row):
         slot = slot_of(row["field"], row["language"])
@@ -850,13 +831,13 @@ def _groups(inputs):
     }
 
 
-def _check_fields(row, *names, optional=()):
+def check_fields(row, *names, optional=()):
     absent, unknown = sorted(set(names) - row.keys()), sorted(row.keys() - {*names, *optional})
     _check(not absent, f"no {', '.join(absent)}")
     _check(not unknown, f"unknown field {', '.join(unknown)}")
 
 
-def _check_text(content):
+def check_text(content):
     _check(type(content) is str, f"{content!r} is no text")
     _check(content.strip(), "a text is blank")
 
@@ -864,13 +845,13 @@ def _check_text(content):
 def _check_texts(content):
     _check(type(content) is list, f"{content!r} is no list")
     for text in content:
-        _check_text(text)
+        check_text(text)
     _check(len(set(content)) == len(content), "a text occurs twice in a list")
 
 
 def _check_value(field, content):
     if field in ("visual_traits", "historical_background", "original_name"):
-        _check_text(content)
+        check_text(content)
     else:
         _check_texts(content)
     if field == "families":
@@ -920,8 +901,40 @@ def _page(url):
     return address.hostname.rstrip(".").removeprefix("www."), unquote(address.path).rstrip("/"), unquote(address.query)
 
 
+def _check_page(page, books):
+    """Check the address and language of a page; that of a book must be in `books`, the "books" of sources.json."""
+    _check_address(page["url"])
+    _check_language(page["language"])
+    if _is_book(page["url"]):
+        isbn = _page(page["url"])[0]
+        _check(isbn in books, f"sources.json has no book with the ISBN {isbn}")
+        _check(page["language"] == books[isbn], f"the book {isbn} is in {books[isbn]!r}, not {page['language']!r}")
+
+
+def _check_references(references, books):
+    _check(type(references) is list, "references is no list")
+    for reference in references:
+        check_fields(reference, "title", "url", "language", "retrieved")
+        check_text(reference["title"])
+        _check_page(reference, books)
+        _check_date(reference["retrieved"])
+    urls = [reference["url"] for reference in references]
+    _check(len(set(urls)) == len(urls), "a page occurs twice in references")
+
+
+def check_basis(row, books):
+    """Check the pages that a researched value rests on, its origin language and the note about it."""
+    _check_language(row["origin_language"])
+    _check_references(row["references"], books)
+    if row["origin_language_note"] is not None:
+        check_text(row["origin_language_note"])
+        languages = {_main_language(reference["language"]) for reference in row["references"]}
+        has_origin = _main_language(row["origin_language"]) in languages
+        _check(not has_origin, "origin_language_note stands beside a page in the origin language")
+
+
 def _check_passage(text, what):
-    _check_text(text)
+    check_text(text)
     _check(len(text) <= QUOTE_LIMIT, f"the {what} is over {QUOTE_LIMIT} characters")
     _check(len(text.splitlines()) == 1, f"the {what} has a line break")
 
@@ -935,13 +948,20 @@ def _check_bans(quotes):
             raise BuildError(f"records/source-quotes.jsonl: {reason}")
 
 
+def check_result(check):
+    """Check the CHECK_FIELDS of the check of a researched value."""
+    _check(check["result"] in ("supported", "unsupported", "unreadable"), f"unknown result {check['result']!r}")
+    _check_texts(check["independent"])
+    _check_outcome(check)
+
+
 def _check_outcome(check):
     """Check the hash of a check, and that it has a reason exactly when it does not support the value."""
     _check(re.fullmatch("[0-9a-f]{64}", check["hash"]), "hash is no SHA-256 in hex")
     is_supported = check["result"] == "supported"
     _check((check["reason"] is None) == is_supported, "reason is for a value that is not supported")
     if not is_supported:
-        _check_text(check["reason"])
+        check_text(check["reason"])
 
 
 def _check_date(content):
