@@ -38,4 +38,5 @@ Every task that changes `inputs/` rebuilds the plugin data and corrects the coun
 2. user-decided 2026-12-30: impression and personality lead (「先以印象 個性 為主」); occasions are recorded only in passing.
 3. The unmerged Korean-names branch edits `pipeline/` and README.md; whichever merges later resolves and rebuilds. Korean names are stored only if it has merged at import.
 4. A page image can be misread; a second agent compares every book-based statement with the page.
+6. user-decided 2026-12-30: research more types and variants on the web (「可以延伸搜尋網路資料尋找更多的類型或是變體」). agent-decided: regional, historical and stage make-up count; the user was told and may drop them.
 5. agent-decided: no new test for a single word; a source that blocks programs or asks for a human check is left.
