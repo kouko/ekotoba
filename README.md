@@ -237,6 +237,20 @@ uv run python -m pipeline.maintain remove-source boorutan --apply
 移除其中一份後，次數取自剩下的清單。但移除 `tagcomplete` 之後，不能再收錄新詞彙或用 `record` 記錄判斷；
 沒有分類的詞彙要用 `correct` 指定分類。
 
+### 新增詞彙
+
+```sh
+uv run python -m pipeline.maintain add-words words.jsonl
+uv run python -m pipeline.maintain add-words words.jsonl --no-rebuild
+```
+
+`words.jsonl` 每列一個詞，要有 `key`、存在於 `inputs/categories.json` 的 `subcategory`、
+至少一種語言的 `names` 與 `visual_traits`，以及 `references`（網址是 http、https 或
+`urn:isbn:<ISBN>#page=<頁碼>`，同一列不重覆）。`historical_background` 有填就要 zh、ja、en
+三語皆非空。任何一列不合格式就整份拒絕、`inputs/` 不變；資料集已有的詞跳過，既有詞少了
+某個語言的名稱、外形或背景時只補那些語言。第二行只寫入 `inputs/`，不自動重建。
+完整欄位與網路、掃描書頁兩種來源模式見 [`.agents/skills/enrich-lexicon/SKILL.md`](_.agents/skills/enrich-lexicon/SKILL.md)。
+
 ### 測試
 
 ```sh
