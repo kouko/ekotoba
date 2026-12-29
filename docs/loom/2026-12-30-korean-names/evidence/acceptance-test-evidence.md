@@ -82,3 +82,26 @@ Tried on 2026-12-30, in a clean copy of the project at 81a37f2.
 - How I tried it: at the base f6566f4, `add-words oldsyn.jsonl --no-rebuild` with a plain row carrying `synonyms.en`.
 - What came back: `新增 1 筆`; the synonym is in no file under `inputs/`. Same at 81a37f2 with `synonyms.ko`.
 - Evidence: captured output.
+
+## Re-run on 2026-12-30, at 11c53fd
+
+Reason: the branch was rebased onto trunk 8a7bec4 (range f6566f4..8a7bec4: character-design and motif-expansion skills and their tests).
+
+- Setup: fresh `git clone` checked out at 11c53fd, git-ignored `.cache` copied in, `uv sync`; `uv run python -m pipeline.maintain rebuild` gave 15167 entries, 0 added / changed / removed; `git status --short` empty.
+- Usable: `plugin/skills/visual-lexicon/bin/ekotoba search jitome` returned ek-000852 (exit 0); `show jitome` printed the entry page.
+- Same change: the diff of the branch before the sync (f6566f4..81a37f2) and after it (8a7bec4..11c53fd, without the acceptance report and evidence) is identical apart from blob index lines.
+- Complete suite: not run here; the station reports it passed on this HEAD.
+- Lookup comparison of section 4: not repeated; no data or visual-lexicon code differs from what it was run on.
+- 1: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 2: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 3: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 4: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 5: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 6: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 7: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 8: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 9: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 10: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 11: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 12: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
+- 13: carried over — the trunk commit changes no data, pipeline or visual-lexicon file, and the branch patch is unchanged.
