@@ -51,7 +51,9 @@ style-terms.jsonl     optional: {"key"} and, if the term has an anime tag,
 
 categories.json may give a subcategory its own "holds", and a main category
 "serves": {skill: use}. The id of a main category occurs in one domain only, so
-the category of a verdict also says in which domain the entry is.
+the category of a verdict also says in which domain the entry is. Its secondary
+categories are of that domain, or subcategories of "stock-characters": the origins
+of a word that is also a type.
 
 Rows of exclusions.jsonl, and rejected or review rows of selection.jsonl, also
 have "origin": "rule" or "ai". What a rule decided is decided again on every run.
@@ -69,7 +71,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from ekotoba.dataset import LANGUAGES, normalise
+from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, normalise
 from pipeline.files import read_rows
 from pipeline.rules import finder, read_rules
 from pipeline.sources import COUNT_SOURCE, META, THRESHOLD, locked, read_claims, read_register, read_wiki
@@ -324,7 +326,8 @@ def _check_place(outcome, places):
     _check(subcategory in subcategories, f"{key}: {category!r} has no subcategory {subcategory!r}")
     in_domain = {name: inside for name, (home, inside) in places.items() if home == domain}
     secondary = outcome.get("secondary_categories", [])
-    unknown = set(secondary) - in_domain.keys() - set().union(*in_domain.values())
+    origins = set().union(*(inside for home, inside in places.values() if home == TYPE_DOMAIN))
+    unknown = set(secondary) - in_domain.keys() - set().union(*in_domain.values()) - origins
     _check(not unknown, f"{key} has the unknown secondary category {', '.join(sorted(unknown))}")
     _check(len({category, subcategory, *secondary}) == len(secondary) + 2, f"{key} names a category twice")
     _check(len(secondary) <= 2 or outcome.get("exception_reason"), f"{key} has over two secondary categories, no reason")

@@ -680,7 +680,7 @@ def test_old_domain_name_is_unknown(lookup):
     code, report = lookup("search", "新海誠", "--domain", "visual-authors")
 
     assert (code, report["error"]) == (2, "unknown_domain")
-    assert report["domains"] == ["visual-basics", "visual-creators"]
+    assert report["domains"] == ["stock-characters", "visual-basics", "visual-creators"]
 
 
 # Stays: the snapshot would fail too, but made again without the text it would pass; this holds that the text is back.

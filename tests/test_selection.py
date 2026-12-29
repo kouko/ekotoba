@@ -497,7 +497,7 @@ def test_recorded_output_builds_and_loads(root):
     catalogue = json.loads((INPUTS / "categories.json").read_text(encoding="utf-8"))
     expected = [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
-        for domain in catalogue["domains"]
+        for domain in sorted(catalogue["domains"], key=lambda domain: domain["id"])
     ]
     assert [
         (len(domain["categories"]), sum(len(category["subcategories"]) for category in domain["categories"]))
@@ -525,7 +525,11 @@ def test_creator_is_selected_into_the_domain_of_its_category(root):
     ren = select("author:ren_sample", "creator/film", derived_from=["comfyui-stylebook"])
     with pytest.raises(SelectionError, match="face/look"):
         save(root, {**ren, "secondary_categories": ["face/look"]}, partial=True)  # of the other domain
-    save(root, ren, select("grape"), partial=True)
+    origin = "stock-character/general"  # the only domain whose subcategories a word of another one may have
+    save(root, ren, select("grape", secondary_categories=[origin]), partial=True)
+    assert {row["key"]: row["secondary_categories"] for row in read_rows(inputs / "decisions.jsonl")}["grape"] == [origin]
+    with pytest.raises(SelectionError, match="stock-character"):
+        save(root, select("grape", secondary_categories=["stock-character"]), partial=True)  # no origin
     build(inputs, read_claims(inputs, root / "cache"), root / "data")
 
     entries = load(root / "data").entries.values()

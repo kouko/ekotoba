@@ -8,6 +8,108 @@
     {
       "categories": [
         {
+          "file": "stock-characters-stock-character.jsonl",
+          "holds": "Types of characters whose word itself carries a fixed audience expectation, by the culture in which the type was formed, not by the nationality of the character. A fixed look is not needed.",
+          "id": "stock-character",
+          "name": {
+            "en": "Stock characters",
+            "zh": "角色典型"
+          },
+          "serves": {
+            "image-prompt": "what kind of character the picture shows"
+          },
+          "subcategories": [
+            {
+              "holds": "types formed in myth and folk tales; one that is also a stage role takes the stage origin",
+              "id": "stock-character/folklore",
+              "name": {
+                "en": "Myth and folklore",
+                "zh": "神話與民間傳說"
+              }
+            },
+            {
+              "holds": "types for which no place of origin can be sourced",
+              "id": "stock-character/general",
+              "name": {
+                "en": "Across cultures or of unknown origin",
+                "zh": "跨文化或來源不明"
+              }
+            },
+            {
+              "id": "stock-character/ja-acg",
+              "name": {
+                "en": "Japanese animation, comics and games",
+                "zh": "日本動畫漫畫遊戲"
+              }
+            },
+            {
+              "id": "stock-character/ja-popular",
+              "name": {
+                "en": "Japanese film, television and popular culture",
+                "zh": "日本影視與流行文化"
+              }
+            },
+            {
+              "id": "stock-character/ja-stage",
+              "name": {
+                "en": "Traditional Japanese theatre and performance",
+                "zh": "日本傳統戲劇與表演"
+              }
+            },
+            {
+              "id": "stock-character/ko-modern",
+              "name": {
+                "en": "Modern Korean works and popular culture",
+                "zh": "韓國現代作品與大眾文化"
+              }
+            },
+            {
+              "id": "stock-character/ko-stage",
+              "name": {
+                "en": "Traditional Korean theatre and performance",
+                "zh": "韓國傳統戲劇與表演"
+              }
+            },
+            {
+              "id": "stock-character/west-modern",
+              "name": {
+                "en": "Modern Western works and popular culture",
+                "zh": "歐美現代作品與大眾文化"
+              }
+            },
+            {
+              "id": "stock-character/west-stage",
+              "name": {
+                "en": "Traditional Western theatre",
+                "zh": "歐美傳統戲劇"
+              }
+            },
+            {
+              "id": "stock-character/zh-modern",
+              "name": {
+                "en": "Modern Chinese-language works and popular culture",
+                "zh": "華語現代作品與大眾文化"
+              }
+            },
+            {
+              "id": "stock-character/zh-stage",
+              "name": {
+                "en": "Traditional Chinese theatre and performance",
+                "zh": "華語傳統戲劇與表演"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "stock-characters",
+      "name": {
+        "en": "Stock characters",
+        "zh": "角色典型"
+      }
+    },
+    {
+      "categories": [
+        {
           "file": "visual-basics-body.jsonl",
           "holds": "The body itself: build, skin, body parts, marks, and features people do not have. Hair and face have their own categories.",
           "id": "body",
@@ -1246,6 +1348,7 @@
   "record_files": {
     "creators": "records-creators.jsonl",
     "styles": "records-styles.jsonl",
-    "terms": "records-terms.jsonl"
+    "terms": "records-terms.jsonl",
+    "types": "records-types.jsonl"
   }
 }

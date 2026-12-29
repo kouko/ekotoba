@@ -31,6 +31,10 @@ CREATOR_FIELDS = [
     "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",
     "interior", "product", "fashion",
 ]
+TYPE_ORIGINS = [
+    "ja-stage", "ja-acg", "ja-popular", "zh-stage", "zh-modern", "ko-stage", "ko-modern", "west-stage", "west-modern",
+    "folklore", "general",
+]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
     "grey_shirt": "clothing/tops",
@@ -245,8 +249,10 @@ def tag(name):
 def test_categories_are_the_agreed_ones_with_unique_qualified_ids():
     ids = [subcategory["id"] for category in categories() for subcategory in category["subcategories"]]
 
-    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator"]
+    assert [category["id"] for category in categories()] == [*MAIN_CATEGORIES, "creator", "stock-character"]
     assert [name for name in ids if name.startswith("creator/")] == [f"creator/{field}" for field in CREATOR_FIELDS]
+    origins = [name.removeprefix("stock-character/") for name in ids if name.startswith("stock-character/")]
+    assert origins == TYPE_ORIGINS
     assert {"style/look", *FORMER_LAYOUT.values()} <= set(ids)
     assert len(ids) == len(set(ids))
     for category in categories():

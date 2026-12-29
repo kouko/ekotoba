@@ -259,6 +259,31 @@
           ]
         }
       ]
+    },
+    {
+      "id": "stock-characters",
+      "name": {"zh": "角色典型", "en": "Stock characters"},
+      "categories": [
+        {
+          "id": "stock-character",
+          "name": {"zh": "角色典型", "en": "Stock characters"},
+          "holds": "Types of characters whose word itself carries a fixed audience expectation, by the culture in which the type was formed, not by the nationality of the character. A fixed look is not needed.",
+          "serves": {"image-prompt": "what kind of character the picture shows"},
+          "subcategories": [
+            {"id": "stock-character/ja-stage", "name": {"zh": "日本傳統戲劇與表演", "en": "Traditional Japanese theatre and performance"}},
+            {"id": "stock-character/ja-acg", "name": {"zh": "日本動畫漫畫遊戲", "en": "Japanese animation, comics and games"}},
+            {"id": "stock-character/ja-popular", "name": {"zh": "日本影視與流行文化", "en": "Japanese film, television and popular culture"}},
+            {"id": "stock-character/zh-stage", "name": {"zh": "華語傳統戲劇與表演", "en": "Traditional Chinese theatre and performance"}},
+            {"id": "stock-character/zh-modern", "name": {"zh": "華語現代作品與大眾文化", "en": "Modern Chinese-language works and popular culture"}},
+            {"id": "stock-character/ko-stage", "name": {"zh": "韓國傳統戲劇與表演", "en": "Traditional Korean theatre and performance"}},
+            {"id": "stock-character/ko-modern", "name": {"zh": "韓國現代作品與大眾文化", "en": "Modern Korean works and popular culture"}},
+            {"id": "stock-character/west-stage", "name": {"zh": "歐美傳統戲劇", "en": "Traditional Western theatre"}},
+            {"id": "stock-character/west-modern", "name": {"zh": "歐美現代作品與大眾文化", "en": "Modern Western works and popular culture"}},
+            {"id": "stock-character/folklore", "name": {"zh": "神話與民間傳說", "en": "Myth and folklore"}, "holds": "types formed in myth and folk tales; one that is also a stage role takes the stage origin"},
+            {"id": "stock-character/general", "name": {"zh": "跨文化或來源不明", "en": "Across cultures or of unknown origin"}, "holds": "types for which no place of origin can be sourced"}
+          ]
+        }
+      ]
     }
   ]
 }

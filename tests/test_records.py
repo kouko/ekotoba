@@ -213,6 +213,7 @@ def test_checked_common_style_is_published_as_verified(stored, out):  # noqa: F8
     catalogue = json.loads((out / "catalogue.json").read_text(encoding="utf-8"))
     assert catalogue["record_files"] == {
         "styles": "records-styles.jsonl", "terms": "records-terms.jsonl", "creators": "records-creators.jsonl",
+        "types": "records-types.jsonl",
     }
     assert [family["name"]["zh"] for family in catalogue["families"]] == [
         "攝影", "影視", "動畫", "手繪與繪畫", "印刷與平面", "3D 與遊戲",
