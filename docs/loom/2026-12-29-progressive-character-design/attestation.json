@@ -1,0 +1,127 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-29-progressive-character-design",
+  "content_digest": "2429cb40679d3d32f44eb0b7736843ee62c7ec81",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "b3f9433624c77309f8c6c5fea4fefbe98fdc2517",
+        "ran_at": "2026-12-29T06:53:36.680692+00:00",
+        "content_digest": "2429cb40679d3d32f44eb0b7736843ee62c7ec81"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Six synthetic behavioral probes found no product defect; no failing behavior earned a permanent case, and prose-pin tests would not verify the dialogue."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "claude-skill",
+      "vendor": "anthropic",
+      "model": "inherited",
+      "reviewed_sha": "fa0e6af8b26a71a1833f8dcbd137f91a7f44b6e7",
+      "review_target_sha": "df2ed36b575f780b418a3fa04f196de378d04622",
+      "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS — another outfit now has one stated sequence: packages, wait, whole outfit, ask, write, with named exceptions",
+        "inconsistency": "PASS — one nit, introduced by the fix",
+        "incorrect-fact": "PASS_WITH_NOTES — the book page citations and the user quotations in the intent were not checked against their originals; no wrong fact was found in what was checked",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS — each added rule closes a named finding or restores skip handling that the base had"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "plugin/skills/character-design/references/stage-04-refinement.md:20-22",
+          "text": "nitpick (non-blocking): The new paragraph says a name, 印象 and wanted 背景 'still open' are filled as AI 補的 when they are not a meaningful choice. The new shared rule in SKILL.md says a decision the user skipped is marked 還沒決定 and not chosen. If the user skipped one of these three, the text does not say which rule wins. The shared rule governs every stage, and any filled value is marked and shown for change, so the effect is small.",
+          "fix": "Add an exception to the Stage 4 sentence: 'otherwise fill them consistently with the settled person as AI 補的, except one that the user skipped, which stays 還沒決定.'"
+        }
+      ],
+      "notes": [
+        "Previous findings. Fixed: the important another-outfit ambiguity, the 'ask one at a time' wording in colour.md and expression-and-pose.md, the leading-colour timing, the partial-output lookup clause, and the missing owner for name, 印象 and 背景. Dismissed: the motif-expansion description nit, because the character caller invokes it by name with an explicit scope and the change deliberately avoids altering description triggers.",
+        "The functional delta is limited to four character-design files; no test file changed, so none was run. The re-test evidence covers the outfit request, 「你決定」, 「直接加進檔案」 and a skipped decision, but one tester wrote both sides of the dialogue, so it is not blind evidence.",
+        "Still unverified, as disclosed: consecutive autonomous repair counting, installed-host activation, and aesthetics or image recognition."
+      ]
+    },
+    {
+      "reviewer": "claude-spec",
+      "vendor": "anthropic",
+      "model": "inherited",
+      "reviewed_sha": "fa0e6af8b26a71a1833f8dcbd137f91a7f44b6e7",
+      "review_target_sha": "df2ed36b575f780b418a3fa04f196de378d04622",
+      "lens": "spec+adversarial",
+      "verdict": "PASS",
+      "dimension_scores": {
+        "omission": "PASS — both round-2 gaps are closed: a skipped decision now has a rule, and Stage 4 owns an open name, 印象 and wanted 背景",
+        "ambiguity": "PASS — a request for another outfit now has one reading: packages and a wait, with four named exceptions to the wait, and file writes still governed separately",
+        "inconsistency": "PASS — both leftover 'Ask one at a time' lines now match the package-first rule. One nit remains, on the language of internal records",
+        "incorrect-fact": "PASS — the functional diff touches four character-design files, as the re-test report says. Plugin, tests and README are unchanged from b3f9433 to df2ed36",
+        "missing-population": "PASS — the report still gives the eight process checks behind the old/new comparison and says it was not repeated",
+        "deletion-first": "PASS — the added sentences restore dropped rules or resolve the two readings of an outfit request. No new mechanism",
+        "spec-conformance": "PASS — the outfit rule meets REQ-3 (packages, wait, delegation) and REQ-5 (only this outfit's development and refinement decisions). Delegation or a quick request skips the package wait but not the write confirmation. The skip rule and Stage 4 paragraph fit REQ-2 and REQ-3",
+        "design-conformance": "N/A — the repository has no DESIGN.md",
+        "principles-conformance": "PASS — the fix changes no tag, source-label or offline-lookup rule. Design proposals remain separate from verified vocabulary",
+        "user-judgment-leak": "PASS — the added wait asks which outfit the user wants, a visible outcome choice. The report discloses this default and how to reverse it"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "docs/loom/2026-12-29-progressive-character-design/research/01-motif-methodology-revalidation.md:12-24",
+          "text": "nitpick (non-blocking): Unfixed, left open by the coordinator. This internal research record is in Chinese although internal artifacts should be in English. The same applies to the tester prose in evidence/acceptance-current-target.md and evidence/acceptance-structure-fragment.md.",
+          "fix": "Translate the prose of these records into English, keeping quoted user text, source titles and captured output in their original language."
+        }
+      ],
+      "notes": [
+        "Previous findings: fixed — the skipped-decision rule, Stage 4 ownership of name, 印象 and 背景, and the 'Ask one at a time' lines in colour.md and expression-and-pose.md. Unfixed — the Chinese internal records. None dismissed.",
+        "I ran tests/test_character_design.py and tests/test_motif_expansion.py at df2ed36: 42 passed. They do not test dialogue. The outfit, skip and refinement trials are in the evidence, but one tester wrote both sides, so they are not blind runs. The report discloses this.",
+        "Still unverified, as disclosed: counting two consecutive autonomous repairs, installed-host use, image recognition and aesthetics."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "8f10eacc49af4f7f9cb5a8cb84c99ae35640da4f",
+  "tested_commit": "b3f9433",
+  "reviewed_commit": "df2ed36b575f780b418a3fa04f196de378d04622",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    }
+  ]
+}

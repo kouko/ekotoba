@@ -24,7 +24,12 @@ A *plain character*, as `../SKILL.md` defines it, gets a simple base garment and
 
 ## From outfit to details
 
-Go through these stages when `outfit-styling.md` sends you here, for any outfit, for which "Change a saved character" in `../SKILL.md` says what to keep and write. Books describe similar stages (双木樹 p.52–56; めめんち p.32–34); this exact order is `[own suggestion]`. The books in this file and the stylist below are professional practice, not studies.
+Use the needed techniques when `outfit-styling.md` sends you here; the current
+character stage decides how much detail to resolve now. "Change a saved character"
+in `../SKILL.md` says what to keep and write for existing outfits. Books describe
+similar development (双木樹 p.52–56; めめんち p.32–34); this technique order is
+`[own suggestion]`, not a second conversation workflow. The books in this file
+and the stylist below are professional practice, not studies.
 
 **A reason for each.** Every special cut and every detail that you add comes from something already in the settings: the work, a habit, the personality or the theme. If you find no reason there, leave it out; do not add a fact to the settings to excuse it. `[own suggestion]` Accessories and details can reflect role, personality and hobbies, and clothes can match the personality or contrast with it on purpose (鷹氏シミ p.27).
 
@@ -36,7 +41,7 @@ Go through these stages when `outfit-styling.md` sends you here, for any outfit,
 **The outfit check.** It is met if all of this is true from the text alone: `[own suggestion]`
 
 - one item is the most visible, you can name what makes it so, and the other parts are simpler;
-- the outline is still the large shape already decided;
+- the outline retains user-fixed form and the accepted direction; any revision of AI-provisional form follows the main entry's relevant return rules;
 - you can say why the outfit works together, or it has one deliberate mismatch with its reason in the character;
 - every garment fits this person's life, occasion and means, and one trace of the person shows;
 - the outfit has what its density asks for, and every special cut and detail that you added has its reason in the settings;
@@ -70,7 +75,7 @@ The order of work follows 双木樹 p.137; the methods in 5 are `[own suggestion
 1. Choose the kind of outfit, such as Japanese or Western style.
 2. List what must stay from the character: the features that identify them, 双木樹 p.136–137.
 3. List what the new kind of garment needs in order to be recognised.
-4. Describe the basic outline of the new outfit, under 整套輪廓. This is the large shape that it keeps.
+4. Develop the basic outline of the new outfit within the current-stage packages, then write the settled outline under 整套輪廓. Apply the main entry's ownership rules to later revisions.
 5. Work it out as in `outfit-styling.md`, with a method, density and most visible item of its own, and bring the character's motifs into it. Clothes that the character already owns may return. For a plain character follow "Start from identity" instead.
 6. Settle its colours. The page advises a colour balance close to the original outfit. Its own pattern and shares, as "Shares of the area" in `colour.md` says, may differ on purpose, and its colour places are decided anew, as "Place of the colours" says; both are `[own suggestion]`.
 
@@ -82,10 +87,11 @@ In the character file: `[own suggestion]`
 
 ## Questions for the user
 
-Ask one at a time, only for what is still open. `[own suggestion]`
+Use these to build integrated current-stage packages. Ask a separate question
+only when a missing fact blocks that decision. `[own suggestion]`
 
 - What does the character do all day, and what must the clothes allow?
 - Which one item would the character never leave at home?
-- Not for a plain character: the outfit directions of "Choose a method" in `outfit-styling.md`. Only if no method is left to choose, ask instead how simple or ornate the clothes should be, and explain the choices: 簡潔, few clothes, mostly plain, with one thing to notice; 適中, one clear highlight with layers or a special cut, the rest quiet; 繁複, many rich parts and ornaments. For 「你決定」 take 適中.
+- Not for a plain character: the outfit directions of "Choose a method" in `outfit-styling.md`, including suitable density: 簡潔, few clothes, mostly plain, with one thing to notice; 適中, one clear highlight with layers or a special cut, the rest quiet; 繁複, many rich parts and ornaments. Without a density request use the default in "Density"; delegation follows the main entry's scope.
 - Is the clothing neat, or worn and repaired?
 - Which parts may change in another outfit, and which must stay?

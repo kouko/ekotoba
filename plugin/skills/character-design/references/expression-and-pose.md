@@ -70,7 +70,8 @@ Opposite parts can be combined on purpose to show a mixed emotion (カリマリ�
 
 ## Questions for the user
 
-Ask one at a time, and only about what is still open.
+Use these to build integrated current-stage packages. Ask a separate question
+only when a missing fact blocks that decision. `[own suggestion]`
 
 | Question | Helps to decide | Source |
 |---|---|---|

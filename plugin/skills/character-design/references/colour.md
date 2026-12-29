@@ -4,7 +4,7 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Choose the character's leading colour early, once motifs and personality are known (双木樹 p.48). It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
+1. Note a leading colour early, once motifs and personality are known (双木樹 p.48), as a provisional cue when it affects the whole form; settle it in the refinement package. It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
 2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## A special colour
@@ -94,7 +94,8 @@ Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
 
 ## Questions for the user
 
-Ask one at a time, only for what is still open. `[own suggestion]`
+Use these to build integrated current-stage packages. Ask a separate question
+only when a missing fact blocks that decision. `[own suggestion]`
 
 - Not for a plain character: is there a colour that means something special to this character, and why? For 「你決定」, look for one as "A special colour" says; there may be none.
 - Should people recognise this character by a colour, or by something else, such as hair shape, an accessory or build?
