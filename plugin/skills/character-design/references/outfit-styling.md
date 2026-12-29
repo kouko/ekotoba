@@ -51,7 +51,9 @@ All of this section is `[own suggestion]`.
   Use the result. Never draw again because it is unwelcome, and never "draw" in your head. If no command can run, choose one yourself and say so.
 - **The detailed way**: offer two or three outfit directions, numbered, each by a different method that fits. Say for each, in a few sentences: the method, the style if there is one, how simple or ornate it is, the most visible item, and what the outfit says of the person. Ask the user to choose, mix them or say 「你決定」; then draw one of those shown.
 
-If the user switches to another large shape, keep the method unless it no longer fits.
+**Three candidates.** Where the method leaves the most visible item open, name three candidates for it in your notes. They differ in kind: not three versions of one garment, not all on the same part of the body, and no small accessory. Each has its own reason in this person's life. Draw one with the command above, once; in the detailed way give each direction a different one instead. Draw nothing where the item is already settled: something fixed, a carried object that leads, a set that is kept as it is, or the fuller half in Silhouette.
+
+If the user switches to another large shape, keep the method and the item unless they no longer fit.
 
 ## Wardrobe
 
@@ -59,7 +61,7 @@ If the user switches to another large shape, keep the method unless it no longer
 2. Name where they spend most of their time and which activities matter most: https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/fcs2820.pdf.
 3. List in your notes the clothes that they own, before you decide what is worn (a film director: https://soen.tokyo/interview/materialists-cs20260528/). A short list is enough. `[own suggestion]`
 4. Take a usual day of theirs: first its weather, then its plan (an image consultant: https://insideoutstyleblog.com/2018/02/step-by-step-guide-to-putting-outfits-together.html).
-5. Pick from the list the one item that this person would want to wear on that day (same page).
+5. Take the three candidates from the list: items that this person would want to wear on that day (same page).
 
 - **A uniform or set work clothing**: it is the base, and the list holds only what is worn with it. `[own suggestion]`
 - **Clothes beyond their means**: only if the user or the work wants it. Two stylists did this for one drama, since some fantasy suited it: https://magazine.mercari.com/podcast/podcast-article/iga_sugimoto2.
@@ -68,7 +70,7 @@ Hands over: the most visible item; with a uniform, the whole set.
 
 ## Lead item
 
-1. Name one item and why this person has it. A manga artist fixes one or two items and builds the outfit around them: https://rookie.shonenjump.com/info/entry/202604_blog. An item that the setting requires is drawn first, so that the design does not drift: もくり p.74.
+1. Take the fixed item, or one of the three candidates, and keep why this person has it. A manga artist fixes one or two items and builds the outfit around them: https://rookie.shonenjump.com/info/entry/202604_blog. An item that the setting requires is drawn first, so that the design does not drift: もくり p.74.
 2. Decide what makes it lead, such as its shape, size, pattern or material, and design that part first: めめんち p.33.
 3. Decide what the other clothes do: blend with the lead, or make it stand out (a stylist: https://allabout.co.jp/gm/gc/484928/). Beside a patterned lead, plain clothes without another accent work: miya p.23.
 4. Choose the item next to it.
@@ -87,7 +89,7 @@ Hands over: the most visible item.
 5. Imagine the figure filled in black. If it is unclear, or heavy in the wrong place, adjust it: くるみつ p.76–77.
 
 - **One half is clearly fuller**: the garment that makes it is the most visible item. `[own suggestion]`
-- **The outline is even**: choose the most visible item for another reason, such as its material or its meaning to the person. `[own suggestion]`
+- **The outline is even**: the item is open, and the three candidates have other reasons, such as material or meaning to the person. `[own suggestion]`
 
 Hands over: the most visible item.
 
@@ -108,11 +110,11 @@ Hands over: the most visible item, which need not be the part fixed first; with 
 ## Ready outfit
 
 1. Name the base: a finished outfit that suits the person's character and taste (現代ファッション p.6), or a known combination of garments (a stylist: https://youlookfab.com/2013/05/06/four-approaches-to-outfit-creation/).
-2. Ask whether this person cares about clothes. `[own suggestion]`
+2. Decide whether this person cares about clothes. `[own suggestion]`
    - **No, or a rule fixes the set**: keep every item. Someone without strong views who does not want to stand out wears a uniform as it is: いずっち p.91. Show the person by fit and condition. `[own suggestion]`
    - **Yes**: go on with 3.
 3. Change how it is worn. One uniform shows different people when it is worn as issued, with favourite things, lighter for movement, or covered up: いずっち p.90–91.
-4. If the rules of the set allow it, exchange one item: https://www.primermagazine.com/2019/spend/fashion-tip-swap-trick.
+4. If the rules of the set allow it, exchange one item: https://www.primermagazine.com/2019/spend/fashion-tip-swap-trick. The new item is the most visible one, from the three candidates. `[own suggestion]`
 5. Compare with the base. If the exchanged item suits the person less, put the first one back. `[own suggestion]`
 
 Hands over: the whole set.
@@ -139,7 +141,7 @@ Hands over: the most visible item; in a team with a shared garment, the whole se
 4. Compare combinations, not single parts. `[own suggestion]`
    - **Two are equally good**: take the one with the clearer outline. `[own suggestion]`
    - **No combination holds together**: go back to the uniting element. `[own suggestion]`
-5. Choose the part that leads and delete options that compete with it. `[own suggestion]`
+5. Take the part that leads from the three candidates and delete options that compete with it. `[own suggestion]`
 
 Hands over: the whole set.
 
@@ -151,7 +153,7 @@ Hands over: the whole set.
    - **The only colour**: vary its depth and the materials (a stylist, on grey: https://oggi.jp/7384571).
    - **One colour of a pattern**: take plain colours for the other garments from the same pattern: https://insideoutstyleblog.com/2026/12/style-bright-colours-together.html.
    - **Accent only**: put it on one small item over a neutral base: https://allabout.co.jp/gm/gc/520621/. Find the base with another method, drawn or chosen as above. `[own suggestion]`
-3. Choose the item that carries it. `[own suggestion]`
+3. Take the item that carries it from three candidates that all suit this job. `[own suggestion]`
 4. Imagine that item without the colour: are its shape, material and season still right? One stylist settles these first and the colour last: https://note.com/kotanyan/n/nda584b1bc99e.
 5. Choose its partners. Soft neutrals suit a bright colour: https://tennenseikatsu.jp/_ct/17739938. Exact places and shares follow in `colour.md`.
 
@@ -167,7 +169,7 @@ Hands over: the most visible item; for an accent only, what the other method han
    - **One element**, such as a way of tying or layering: https://www.nikiwhittle.com/2020/05/8-tips-to-help-you-build-more-outfits-with-the-clothes-you-have.html.
    - **Several references**: take only the pieces that fit the character (a costume designer: https://interviewmagazine.com/fashion/natasha-newman-thomas-on-vintage-prada-bloody-feet-and-styling-the-idol).
 4. For each part, keep it, change it or drop it: https://youlookfab.com/2013/11/21/copycat-outfit-creation/. From an existing character or a designer piece, take single elements and change them on purpose: 双木樹, column 4 after p.101.
-5. Ask whether the result is still this character. If it would suit the person in the reference better, change more. `[own suggestion]`
+5. Decide whether the result is still this character. If it would suit the person in the reference better, change more. `[own suggestion]`
 
 Hands over: the most visible item; if it stays close to the whole, the whole set.
 
@@ -177,7 +179,7 @@ Hands over: the most visible item; if it stays close to the whole, the whole set
 2. Do "Carried objects" of the shared steps now, before any garment. `[own suggestion]`
 3. Decide which leads. `[own suggestion]`
    - **The object**: keep the clothes simpler. One game did so to let the weapons dominate: https://wiki.leagueoflegends.com/en-us/Aphelios/Development.
-   - **The clothes**: choose a garment that holds the object, or that its use requires. `[own suggestion]`
+   - **The clothes**: the three candidates are garments that hold the object or that its use requires. `[own suggestion]`
 4. Decide how they relate:
    - **They match**: repeat the object's material or colour in the clothes. In one game the weapon usually came first and its material returned in the armour: https://dengekionline.com/elem/000/001/685/1685989/.
    - **They clash on purpose**: a prop that does not match suggests a story: めめんち p.53.
@@ -189,8 +191,8 @@ Hands over: the most visible item, the object or a garment.
 Do these after every method.
 
 1. **Take what the method hands over.**
-   - The most visible item: build outward from it, neighbour by neighbour, small things last (現代ファッション p.6). Keep the rest plain: miya p.23.
-   - A whole set: mark the item that says most about the person as the most visible one. Do not rebuild the set around it. `[own suggestion]`
+   - The most visible item, by "Three candidates" if it is still open: build outward from it, neighbour by neighbour, small things last (現代ファッション p.6). Keep the rest plain: miya p.23.
+   - A whole set: unless the method settled the most visible item, mark the one that says most about the person. Do not rebuild the set around it. `[own suggestion]`
 2. **Layers.** Decide whether the outer or the inner layer leads. Both may lead if they point the same way: 佐倉おりこ p.120.
 3. **Carried objects**, for every method. Settle how each is held, and where it stays and what holds it when it is not in use; a large blade needs a harness on the back: 紅木春 p.83. Change sleeves, straps and hems that would catch; string players choose fitted or short sleeves: https://www.hebeos.com/dressing-for-the-stage-a-style-and-gear-guide-for-string-players-who-perform-live.html. Look at the outline with and without the object. Write how it is held and where it stays in its own row, or under 平常的穿法. `[own suggestion]`
 4. **Adjust only if something is off.** Change one thing and compare, instead of starting again: https://autumlove.squarespace.com/blog/how-to-style-an-outfit. You can:

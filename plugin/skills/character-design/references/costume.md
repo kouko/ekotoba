@@ -6,7 +6,7 @@ Turn who the character is into garments that can be seen, item by item. Colours 
 
 Clothes tell the viewer who someone is and what part they play (https://cinapse.co/how-costume-design-shapes-the-way-we-see-characters-in-film/).
 
-Take the job, era, place and habits already known, and give each important one a visible garment or detail. Ask what this person's days need from the garment and what they have done to it. Example, for one person only: a piano tuner's waistcoat has one deep pocket, pulled long by the tuning lever. `[own suggestion]`
+Take the job, era, place and habits already known, and give each important one a visible garment or detail. Decide what this person's days need from the garment and what they have done to it. Example, for one person only: a piano tuner's waistcoat has one deep pocket, pulled long by the tuning lever. `[own suggestion]`
 
 For a minor, choose ordinary clothes that suit the age and never sexualise them. `[own suggestion]`
 

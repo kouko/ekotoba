@@ -216,11 +216,12 @@ lookup 未確認, give no tags, and say why.
      or why there is none. It is also the line of the line check.
    - For each outfit made or redesigned now, unless the character is plain, one short line for the outfit
      method: which, and whether it was drawn, started from what was fixed, or was chosen because no draw
-     could run. If only the style was fixed, say that too. In the detailed way: the direction that was chosen.
+     could run; also whether the most visible item was drawn. If only the style was fixed, say that too. In
+     the detailed way: the direction that was chosen.
    - One short line for each other check that was made. A recognition check: the feature that carries it and
      how it differs from others of the same kind. The outfit check: why the outfit works together, from its
      most visible item and what in the character that comes from; or the deliberate mismatch and its
-     reason. The accent check: where the accent is seen and why the face still leads.
+     reason; and, if an outfit of a modern character has no fashion style, why, such as a uniform. The accent check: where the accent is seen and why the face still leads.
      If one is not met: say so, why, and a change you suggest. Say once that you judged
      this from the text, so it does not promise that a picture will show it.
    - Where a hidden special colour is, in one line.

@@ -27,7 +27,7 @@ The manga artist 田中一行 imagines a look only once he knows the character's
 2. **堅持什麼**: what do they still do, or refuse, when it costs them something?
 3. **遇到衝突怎麼做**: when someone stands between them and the first, or asks them to give up the second, what do they do that a bystander would see?
 4. Read the three together. They must belong to one person. If they would fit most people of the same age and role, make them more specific.
-5. Then ask of the look: what would this person choose, how would they wear it, what would they keep at hand, and how would they stand? Clothes, expression, movement, scars and objects can show a character's story: 双木樹 p.42.
+5. Then settle for the look: what would this person choose, how would they wear it, what would they keep at hand, and how would they stand? Clothes, expression, movement, scars and objects can show a character's story: 双木樹 p.42.
 
 ## Ways to start an idea
 
@@ -62,8 +62,8 @@ Then:
 
 Put every impression into visible terms: 双木樹 p.101. An impression with nothing beside it is unfinished. Derive its features from this person: `[own suggestion]`
 
-1. Ask what in their work, day, past or theme makes them seem so.
-2. Ask what trace that leaves on face, hair, body, posture or habits, and write the trace in the section of that part. 印象 only points to it, as "Written once" in `../SKILL.md` says.
+1. Find what in their work, day, past or theme makes them seem so.
+2. Find what trace that leaves on face, hair, body, posture or habits, and write the trace in the section of that part. 印象 only points to it, as "Written once" in `../SKILL.md` says.
 3. If the same features would come to mind for anyone with this impression, go back to 1, unless the character is plain.
 
 Example, for one person only: a retired tram conductor seems reliable because she stands with her feet apart and knees loose, as if the floor could move, and her right thumb has a hard ridge from the ticket punch.
@@ -72,12 +72,12 @@ Example, for one person only: a retired tram conductor seems reliable because sh
 
 A short background gives the details of the look a reason. `[own suggestion]` A manga course links looks and inner self with surroundings such as family, friends and money: https://www.clipstudio.net/oekaki/archives/152182. A game character course takes looks, personality and surroundings together at the sketch stage: https://oic.ac.jp/syllabus/2025/pdf/D0350C2B.pdf.
 
-1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Ask how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
+1. **Present life: habits, not a CV.** Age, job and divorce are only settings; a small concrete detail or habit shows the person: https://koubo.jp/article/25648. Settle how they live with the money, home and people they have, and what they do that others in the same job do not. `[own suggestion]`
 2. **One past event, with the reaction.** The same event leaves different people different, so the reaction says more than the event. `[own suggestion]`
 3. **What these leave on the look.** Take both through the steps of "From impression to visible feature"; 在外觀上留下什麼 points to the results. One small thing is enough: for a television drama, a birth anecdote became a single accessory: https://www.daily.co.jp/gossip/2026/01/08/0019890192.shtml. It need not be a scar. `[own suggestion]`
 4. **A flaw**, only if it adds something that the rest does not say. What the character wants stands in the core. `[own suggestion]`
 
-Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer calls this unusual, since the settings normally come first, but says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, ask what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
+Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer calls this unusual, since the settings normally come first, but says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, find what in this person's life or past could have left its most unusual features, and write that. Do not change the look to fit the story. `[own suggestion]`
 
 ## Three directions by large shape
 
@@ -87,6 +87,7 @@ Settle the basic shape before the details: 双木樹 p.52. The shape of clothes 
 2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
 3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
 4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
+5. Give each direction a different leading line; having none counts as one. Take each reason from a different side of this person: what they do, want, love or hide. If the user, the work or the faction fixed a line, all three keep it.
 
 Say for each direction: `[own suggestion]`
 
@@ -94,10 +95,10 @@ Say for each direction: `[own suggestion]`
 |---|---|
 | What stays | The points that the user has already decided |
 | Large shape | Where it is wide and where narrow, the shape and mass of the hair, the shape that the clothes make. For a minor, the body only as 剪影 in `fields.md` allows |
-| Leading line | Which line and in which parts, or none, as in "Shape language" in `body.md` |
+| Leading line | Which line, why and in which parts, or none, as in "Shape language" in `body.md` |
 | How it feels | One short phrase, tied to that shape |
 
-If the choice is yours, take the one from whose outline alone a viewer could guess most of the core. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down. `[own suggestion]`
+If the choice is yours, take the one from whose outline alone a viewer could guess most of the core. The leading line does not decide it. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down. `[own suggestion]`
 
 ## Is the character recognised?
 
