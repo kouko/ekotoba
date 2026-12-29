@@ -7,7 +7,7 @@
     rebuild    Build the dataset and compare it with the previous one.
     review [--kind KIND] [--json]
                List what needs a decision. It needs no dataset.
-    correct <id | anime tag> <field> [--language zh | ja | en] <change> --by ai | user
+    correct <id | Danbooru tag> <field> [--language zh | ja | en] <change> --by ai | user
                Store a correction. A change is --set TEXT, --empty, --add ITEM,
                --remove ITEM, or --undo, which withdraws the stored corrections
                of that field, also for an entry that no longer exists.
@@ -21,7 +21,7 @@
                Store the corrections of FILE.
     drop --file FILE [--undo]
                Ignore the source texts that FILE names, or use them again.
-    confirm <id | anime tag> [<field> [--language ...]] --by ai | user
+    confirm <id | Danbooru tag> [<field> [--language ...]] --by ai | user
     confirm --usage-counts --by ai | user
     confirm --file FILE --by ai | user
                Confirm one value, all of an entry, every usage count that
@@ -152,11 +152,11 @@ USAGE = f"""\
       {COMMAND} rebuild
       {COMMAND} review [--kind core|record|category|correction|dropped|quote|paraphrase|held|candidate]
           [--json]
-      {COMMAND} correct <編號或動漫標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
+      {COMMAND} correct <編號或 Danbooru 標籤> <欄位> [--language zh|ja|en，original_name 用原文的語言代碼]
           (--set <內容> | --empty | --add <項目> | --remove <項目> | --undo) --by ai|user
       {COMMAND} correct --file <檔案> --by ai|user
       {COMMAND} drop --file <檔案> [--undo]
-      {COMMAND} confirm <編號或動漫標籤> [<欄位> [--language zh|ja|en]] --by ai|user
+      {COMMAND} confirm <編號或 Danbooru 標籤> [<欄位> [--language zh|ja|en]] --by ai|user
           [--hash <雜湊> | --value <內容>]
       {COMMAND} confirm --usage-counts --by ai|user [--hash <雜湊>]
       {COMMAND} confirm --file <檔案> --by ai|user
@@ -1075,13 +1075,13 @@ def _values(entry, field, language):
 
 
 def _find(entries, name, required=True):
-    """Return the entry with this id or exact anime tag."""
+    """Return the entry with this id or exact Danbooru tag."""
     for entry in entries:
-        tag = entry["anime_tag"]
+        tag = entry["danbooru_tag"]
         if entry["id"] == name or (tag and normalise(tag["value"]) == normalise(name)):
             return entry
     if required:
-        raise Refused(f"找不到這筆詞彙：{name}（只接受編號或動漫標籤）")
+        raise Refused(f"找不到這筆詞彙：{name}（只接受編號或 Danbooru 標籤）")
     return None
 
 

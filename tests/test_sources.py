@@ -132,21 +132,21 @@ def claims_of(source, inputs, cache):
 
 READ = {
     "tagcomplete": [
-        ("cat_ears", "anime_tag", None, "cat_ears", {}),
+        ("cat_ears", "danbooru_tag", None, "cat_ears", {}),
         ("cat_ears", "names", "en", "cat_ears", {}),
         ("cat_ears", "usage_count", None, 1200, {}),
         ("cat_ears", "tag_aliases", None, "nekomimi", {}),
         ("cat_ears", "tag_aliases", None, "/ce", {}),
-        ("animal_ears", "anime_tag", None, "animal_ears", {}),
+        ("animal_ears", "danbooru_tag", None, "animal_ears", {}),
         ("animal_ears", "names", "en", "animal_ears", {}),
         ("animal_ears", "usage_count", None, 900, {}),
         ("animal_ears", "tag_aliases", None, "beast_ears", {}),
-        ("watercolor_(medium)", "anime_tag", None, "watercolor_(medium)", {}),
+        ("watercolor_(medium)", "danbooru_tag", None, "watercolor_(medium)", {}),
         ("watercolor_(medium)", "names", "en", "watercolor_(medium)", {}),
         ("watercolor_(medium)", "usage_count", None, 700, {}),
         ("watercolor_(medium)", "tag_aliases", None, "watercolor", {}),
         ("watercolor_(medium)", "tag_aliases", None, "watercolour", {}),
-        ("^_^", "anime_tag", None, "^_^", {}),
+        ("^_^", "danbooru_tag", None, "^_^", {}),
         ("^_^", "names", "en", "^_^", {}),
         ("^_^", "usage_count", None, 600, {}),
     ],
@@ -247,7 +247,7 @@ def map_tags(inputs, *rows):
         new = [{"key": key, **({"id": id} if name == "selection" else {}), **further} for id, key in words.items()]
         write(path, *rows_in(path), *new)
     path = inputs / "mappings.jsonl"
-    write(path, *rows_in(path), *({"key": key, "anime_tag": tag} for key, tag in rows))
+    write(path, *rows_in(path), *({"key": key, "danbooru_tag": tag} for key, tag in rows))
 
 
 @pytest.mark.parametrize(("tag", "source", "shown", "aliases", "count"), [
@@ -262,7 +262,7 @@ def test_word_with_its_own_key_gets_the_mapped_tag_only(tag, source, shown, alia
     build(inputs, read_claims(inputs, cache), tmp_path / "data")
 
     entry = load(tmp_path / "data").entries["ek-000003"]
-    tags = [entry["anime_tag"], *entry["tag_aliases"], *filter(None, [entry["usage_count"]])]
+    tags = [entry["danbooru_tag"], *entry["tag_aliases"], *filter(None, [entry["usage_count"]])]
     assert [value["value"] for value in tags] == [shown, *aliases, *([] if count is None else [count])]
     assert {(value["source"], value["origin"]) for value in tags} == {(source, "source")}
     names = {language: value and value["value"] for language, value in entry["names"].items()}
@@ -302,7 +302,7 @@ def test_mapped_tag_does_not_stop_the_build_after_a_removal(inputs, cache, tmp_p
 
     entries = load(tmp_path / "data").entries
     assert entries.keys() == {"ek-000001", "ek-000002", "ek-000003"}
-    assert entries["ek-000003"]["anime_tag"] is None
+    assert entries["ek-000003"]["danbooru_tag"] is None
 
 
 def join_tags(inputs, key, *tags):
@@ -357,19 +357,19 @@ def test_renamed_tag_fills_only_an_empty_language(key, names, synonyms, descript
     assert {language: shown(value) for language, value in entry["names"].items()} == names
     assert {language: [value["value"] for value in of] for language, of in entry["synonyms"].items()} == synonyms
     assert shown(entry["descriptions"]["zh"]) == description
-    assert (entry["anime_tag"], entry["usage_count"]) == (None, None)
+    assert (entry["danbooru_tag"], entry["usage_count"]) == (None, None)
 
 
 def test_tag_added_to_a_word_without_one_brings_its_names_and_highest_count(inputs, cache, tmp_path):
     map_tags(inputs)
     write(inputs / "mappings.jsonl", {
-        "key": "design:round_table", "anime_tag": "animal_ears", "same_tags": ["animal_ears", "box_braids"],
+        "key": "design:round_table", "danbooru_tag": "animal_ears", "same_tags": ["animal_ears", "box_braids"],
     })
 
     build(inputs, read_claims(inputs, cache), tmp_path / "data")
 
     entry = load(tmp_path / "data").entries["ek-000003"]
-    assert (shown(entry["anime_tag"]), shown(entry["usage_count"])) == (
+    assert (shown(entry["danbooru_tag"]), shown(entry["usage_count"])) == (
         ("animal_ears", "tagdb-updater"), (950, "tagdb-updater"),  # the first list counts 900
     )
     assert [value["value"] for value in entry["tag_aliases"]] == ["beast_ears", "box_braids"]

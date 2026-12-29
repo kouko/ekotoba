@@ -169,8 +169,8 @@ def test_highest_count_of_the_lists_admits_a_general_tag(root):
 
 
 def test_chosen_term_keeps_its_low_count_and_its_aliases(root):
-    write_rows(root / "inputs" / "style-terms.jsonl", {"key": "impasto", "anime_tag": "impasto"})
-    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "anime_tag": "rare_thing"})
+    write_rows(root / "inputs" / "style-terms.jsonl", {"key": "impasto", "danbooru_tag": "impasto"})
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "danbooru_tag": "rare_thing"})
     before = counts(root)
     write_sources(root, TAGS, ELSEWHERE)
 
@@ -208,9 +208,9 @@ def test_entry_shows_the_highest_count_and_its_list(root):
     build(root / "inputs", read_claims(root / "inputs", root / "cache"), root / "data")
 
     shown = {
-        entry["anime_tag"]["value"]: [
+        entry["danbooru_tag"]["value"]: [
             (value["value"], value["source"])
-            for value in (entry["anime_tag"], entry["usage_count"], entry["names"]["en"])
+            for value in (entry["danbooru_tag"], entry["usage_count"], entry["names"]["en"])
         ]
         for entry in load(root / "data").entries.values()
     }
@@ -269,7 +269,7 @@ def test_work_specific_clothing_kept(root):
 def test_low_count_style_term_selected(root):
     write_rows(
         root / "inputs" / "style-terms.jsonl",
-        {"key": "impasto", "anime_tag": "impasto"},
+        {"key": "impasto", "danbooru_tag": "impasto"},
         {"key": "wet-on-wet", "names": {"en": "wet-on-wet", "zh": "濕畫法"}},
     )
 
@@ -287,7 +287,7 @@ def test_low_count_style_term_selected(root):
 
 def test_style_term_with_a_mapped_tag_keeps_its_own_key(root):
     write_rows(root / "inputs" / "style-terms.jsonl", {"key": "hair:rare", "names": {"en": "rare hair"}})
-    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "anime_tag": "rare_thing"})
+    write_rows(root / "inputs" / "mappings.jsonl", {"key": "hair:rare", "danbooru_tag": "rare_thing"})
 
     candidates = listed(root)
 
@@ -299,8 +299,8 @@ def test_style_term_with_a_mapped_tag_keeps_its_own_key(root):
 
 @pytest.mark.parametrize(("term", "reason"), [
     ({"key": "impasto"}, "is an anime tag"),
-    ({"key": "typo", "anime_tag": "typo"}, "no list that counts tags has such a common tag"),
-    ({"key": "x", "anime_tag": "impasto"}, "must have its anime tag impasto as key"),
+    ({"key": "typo", "danbooru_tag": "typo"}, "no list that counts tags has such a common tag"),
+    ({"key": "x", "danbooru_tag": "impasto"}, "must have its anime tag impasto as key"),
 ])
 def test_style_term_must_say_whether_it_is_a_tag(root, term, reason):
     write_rows(root / "inputs" / "style-terms.jsonl", term)

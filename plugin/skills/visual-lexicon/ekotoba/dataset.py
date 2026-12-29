@@ -42,7 +42,7 @@ An entry has these fields, all present:
     secondary_categories          list of values holding catalogue ids
     names, descriptions           {"zh", "ja", "en"}: value or null; one name at least
     synonyms                      {"zh", "ja", "en"}: list of values
-    anime_tag, usage_count        value or null; the count is an integer
+    danbooru_tag, usage_count        value or null; the count is an integer
     tag_aliases                   list of values
     search_forms                  list of strings
 
@@ -364,7 +364,7 @@ def _check_entry(entry, domain, category, category_ids, sources):
     names = [entry["names"][language] for language in LANGUAGES]
     _check(any(names), f"{entry_id} has no name in any language")
 
-    optional = names + [entry["descriptions"][language] for language in LANGUAGES] + [entry["anime_tag"]]
+    optional = names + [entry["descriptions"][language] for language in LANGUAGES] + [entry["danbooru_tag"]]
     lists = [entry["synonyms"][language] for language in LANGUAGES]
     lists += [entry["tag_aliases"], entry["secondary_categories"]]
     for items in [*lists, entry["search_forms"]]:
@@ -508,9 +508,9 @@ def _check_record_value(value, sources, kind=str):
 
 def _join_local_wiki(path, entries, sources):
     by_tag = {
-        normalise(entry["anime_tag"]["value"]): entry
+        normalise(entry["danbooru_tag"]["value"]): entry
         for entry in entries.values()
-        if entry["anime_tag"]
+        if entry["danbooru_tag"]
     }
     with _blaming(str(path)):
         for row in _rows(path.read_text(encoding="utf-8")):

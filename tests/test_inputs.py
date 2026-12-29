@@ -387,7 +387,7 @@ def copy_style_inputs(root):  # noqa: F811
 def test_style_terms_are_candidates(root):  # noqa: F811
     terms = read_rows(INPUTS / "style-terms.jsonl")
     copy_style_inputs(root)
-    write_sources(root, [(row["key"], 0, THRESHOLD - 1, "", "", "", "") for row in terms if "anime_tag" in row])
+    write_sources(root, [(row["key"], 0, THRESHOLD - 1, "", "", "", "") for row in terms if "danbooru_tag" in row])
 
     candidates = listed(root)
 
@@ -404,7 +404,7 @@ def test_mappings_belong_to_style_terms_or_known_tags():
     keys = [row["key"] for row in rows]
     joining = {  # an entry that takes in a renamed tag, or its first tag with the names of that tag
         row["key"] for row in rows
-        if row.keys() == {"key", "same_tags"} or row.keys() == {"key", "anime_tag", "same_tags"} and row["anime_tag"] in row["same_tags"]
+        if row.keys() == {"key", "same_tags"} or row.keys() == {"key", "danbooru_tag", "same_tags"} and row["danbooru_tag"] in row["same_tags"]
     }
 
     assert len(keys) == len(set(keys))
@@ -475,9 +475,9 @@ def test_arrangement_and_work_form_are_apart():
 
 def test_every_published_id_keeps_its_word():
     selected = {row["id"]: normalise(row["key"]) for row in stored("selection") if row["status"] == "selected"}
-    mapped = {normalise(row["key"]): normalise(row["anime_tag"]) for row in stored("mappings") if "anime_tag" in row}
+    mapped = {normalise(row["key"]): normalise(row["danbooru_tag"]) for row in stored("mappings") if "danbooru_tag" in row}
     published = cli.load(INPUTS.parent / "plugin" / "skills" / "visual-lexicon" / "data").entries.values()
-    tags = {entry["id"]: normalise(entry["anime_tag"]["value"]) for entry in published if entry["anime_tag"]}
+    tags = {entry["id"]: normalise(entry["danbooru_tag"]["value"]) for entry in published if entry["danbooru_tag"]}
 
     assert {entry["id"] for entry in published} - selected.keys() == set()
     assert {entry_id: mapped.get(selected[entry_id], selected[entry_id]) for entry_id in tags} == tags
@@ -609,7 +609,7 @@ def test_every_filled_core_field_is_confirmed(built):
 
     assert result.unconfirmed_core == []
     [watercolor] = [
-        entry for entry in result.entries if (entry["anime_tag"] or {}).get("value") == "watercolor_(medium)"
+        entry for entry in result.entries if (entry["danbooru_tag"] or {}).get("value") == "watercolor_(medium)"
     ]
     assert {value["confirmed_by"] for value in watercolor["names"].values()} == {"ai"}
 

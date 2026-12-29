@@ -26,7 +26,7 @@ PHOTO = {
 PHOTO_CLAIMS = [
     claim("lens glare", "names", "glare", "tagcomplete", "en"),
     claim("lens glare", "names", "鄙視眼", "wangjue520", "zh"),
-    claim("lens glare", "anime_tag", "lens_glare", "tagcomplete"),
+    claim("lens glare", "danbooru_tag", "lens_glare", "tagcomplete"),
     claim("lens glare", "usage_count", 900000, "tagcomplete"),
 ]
 
@@ -86,10 +86,10 @@ def test_old_domain_results_unchanged(inputs, out, capsys):
 
 def test_tag_form_still_finds_a_name_shown_as_words(out, capsys):
     tag = "hard_glare_(style)"
-    claims = [claim("glare", "anime_tag", tag, "tagcomplete"), claim("glare", "names", tag, "tagcomplete", "en")]
+    claims = [claim("glare", "danbooru_tag", tag, "tagcomplete"), claim("glare", "names", tag, "tagcomplete", "en")]
     build(INPUTS, [row for row in CLAIMS if row["key"] != "glare"] + claims, out)
 
-    assert load(out).entries["ek-000007"]["anime_tag"]["value"] == tag
+    assert load(out).entries["ek-000007"]["danbooru_tag"]["value"] == tag
     assert ids(search(capsys, out, tag)) == ids(search(capsys, out, "hard glare")) == ["ek-000007"]
 
 
@@ -140,7 +140,7 @@ def test_removed_source_has_no_values(inputs, out):
     data = load(out)
     jitome = data.entries["ek-000001"]
     assert jitome["descriptions"]["zh"] == value("不屑的眼神。", "wangjue520")
-    assert jitome["anime_tag"] is None and jitome["usage_count"] is None
+    assert jitome["danbooru_tag"] is None and jitome["usage_count"] is None
     assert jitome["search_forms"] == ["鄙視眼", "鄙视眼", "三白眼"]
     # ek-000007 had its only name from tagcomplete.
     assert list(data.entries) == ["ek-000001", "ek-000002"]

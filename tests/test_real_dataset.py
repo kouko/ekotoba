@@ -96,7 +96,7 @@ STILL_HELD = {
 }
 SNAPSHOT = Path(__file__).parent / "fixtures" / "snapshot.json"
 SNAPSHOT_FIELDS = (
-    "category", "subcategory", "secondary_categories", "anime_tag", "tag_aliases", "names", "synonyms", "search_forms",
+    "category", "subcategory", "secondary_categories", "danbooru_tag", "tag_aliases", "names", "synonyms", "search_forms",
     "descriptions", "usage_count",
 )
 # The highest id before each of these word lists was added; ids are given in order.
@@ -220,7 +220,7 @@ def test_check_offers_near_spellings_but_no_unrelated_word(lookup):
     code, report = lookup("check", "dappled_sunlight", "neon_light", "looking_at_the_viewer", "masterpiece", "xqzzy")
 
     assert code == 1
-    assert [(result["status"], [found["anime_tag"] for found in result["candidates"]]) for result in report["results"]] == [
+    assert [(result["status"], [found["danbooru_tag"] for found in result["candidates"]]) for result in report["results"]] == [
         ("confirmed", []), ("candidate", ["neon_lights"]), ("candidate", ["looking_at_viewer"]),
         ("not_found", []), ("not_found", []),  # masterpiece is spelled much like mantelpiece
     ]
@@ -262,7 +262,7 @@ def re_included_entries(dataset):
     return {
         entry_id
         for entry_id, entry in dataset.entries.items()
-        if tags & {spelling(text) for text in texts(entry, "anime_tag", "tag_aliases")}
+        if tags & {spelling(text) for text in texts(entry, "danbooru_tag", "tag_aliases")}
     }
 
 
@@ -488,7 +488,7 @@ def short_hash(text):
 
 
 def spellings(entry):
-    return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "anime_tag")}
+    return {*entry["search_forms"], *texts(entry, "names", "synonyms", "tag_aliases", "danbooru_tag")}
 
 
 def snapshot_rows(dataset):
@@ -517,7 +517,7 @@ def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
 def test_each_kind_of_loss_or_change_is_named(dataset):
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     whole = "ek-000161"  # has a tag, a count, and a name and a description in each language
-    untagged = next(key for key, entry in dataset.entries.items() if not entry["anime_tag"])
+    untagged = next(key for key, entry in dataset.entries.items() if not entry["danbooru_tag"])
     two = {key: dataset.entries[key] for key in (whole, untagged)}  # hashing all entries for each defect is slow
     before = {key: snapshot[key] for key in two}
     entry = two[whole]
@@ -525,9 +525,9 @@ def test_each_kind_of_loss_or_change_is_named(dataset):
     synonyms, described = entry["synonyms"], entry["descriptions"]["zh"]
     assert "original" in described
     defects = {
-        "tag changed": (whole, {"anime_tag": other}),
-        "tag removed": (whole, {"anime_tag": None}),
-        "tag gained": (untagged, {"anime_tag": other}),
+        "tag changed": (whole, {"danbooru_tag": other}),
+        "tag removed": (whole, {"danbooru_tag": None}),
+        "tag gained": (untagged, {"danbooru_tag": other}),
         "alias gained": (untagged, {"tag_aliases": [other]}),
         # The Chinese synonyms hold the same spelling, so only the language tells that it is gone.
         "synonym lost": (whole, {"synonyms": {**synonyms, "en": synonyms["en"][1:]}}),
@@ -880,7 +880,7 @@ def common_tags(cache):
 
 def without_an_outcome(common, dataset):
     """Return the tags of `common` that no entry holds and that have no reason of their own."""
-    held = {normalise(text) for entry in dataset.entries.values() for text in texts(entry, "anime_tag", "tag_aliases")}
+    held = {normalise(text) for entry in dataset.entries.values() for text in texts(entry, "danbooru_tag", "tag_aliases")}
     explained = {
         normalise(row["key"]) for row in stored("selection") if row["status"] in ("rejected", "review") and row["reason"].strip()
     }
@@ -1067,7 +1067,7 @@ def test_hair_word_shows_its_tag_and_the_list_that_has_it(lookup, key, tag, sour
 
     assert (result["status"], result["entry_id"]) == ("confirmed", selected_ids()[key])
     entry = lookup("show", result["entry_id"])[1]["entry"]
-    assert {(value["source"], value["confirmed_by"]) for value in (entry["anime_tag"], entry["usage_count"])} == {(source, "ai")}
+    assert {(value["source"], value["confirmed_by"]) for value in (entry["danbooru_tag"], entry["usage_count"])} == {(source, "ai")}
 
 
 # Stays: a record may cite any page, so only this tells that the two looks do not share theirs.
@@ -1086,4 +1086,4 @@ def test_open_hair_rings_and_folded_twintails_rest_on_different_pages(dataset):
 def test_tag_narrower_than_its_word_is_unconfirmed(lookup, key, tag):
     entry = lookup("show", selected_ids()[key])[1]["entry"]
 
-    assert (entry["anime_tag"]["value"], entry["anime_tag"]["confirmed_by"]) == (tag, None)
+    assert (entry["danbooru_tag"]["value"], entry["danbooru_tag"]["confirmed_by"]) == (tag, None)

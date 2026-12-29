@@ -58,7 +58,7 @@ def test_load_entry_without_tag():
     entry = load(FIXTURE).entries["ek-000006"]
 
     assert entry["names"]["zh"]["value"] == "濕畫法"
-    assert entry["anime_tag"] is None
+    assert entry["danbooru_tag"] is None
     assert entry["usage_count"] is None
 
 

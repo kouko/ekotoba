@@ -28,8 +28,8 @@ def test_motif_expansion_covers_sources_visual_non_visual_and_guardrails():
     assert "--sort record" in text
     assert "--sort balanced" in text
     assert "non-visual" in text.lower()
-    assert "Danbooru 標籤" in text
     assert "動漫標籤" not in text
+    assert "Danbooru 標籤" in text
     assert "Single-axis break" in text
     assert "No forced anti-stereotype" in text
 

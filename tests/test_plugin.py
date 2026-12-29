@@ -72,7 +72,7 @@ def test_pool_and_find_limit(capsys, tmp_path):
     assert main(["pool", "--subcategory", "clothing/school-uniform", "--with-tag", "--limit", "3", "--json"], local_wiki=wiki) == 0
     tagged = json.loads(capsys.readouterr().out)
     assert len(tagged["entries"]) == 3
-    assert all(entry["anime_tag"] for entry in tagged["entries"])
+    assert all(entry["danbooru_tag"] for entry in tagged["entries"])
 
     assert main(["find", "水手服", "--limit", "8", "--json"], local_wiki=wiki) == 0
     found = json.loads(capsys.readouterr().out)
@@ -98,7 +98,7 @@ def test_copied_folder_runs_every_command(tmp_path):
     copy = shutil.copytree(SKILL.parent, tmp_path / "visual-lexicon")
 
     for arguments, expected in (
-        (["search", "ジト目"], "jitome"), (["show", "jitome"], "動漫標籤：jitome"), (["styles", "攝影"], "ek-"),
+        (["search", "ジト目"], "jitome"), (["show", "jitome"], "Danbooru 標籤：jitome"), (["styles", "攝影"], "ek-"),
         (["design", "建築風格"], "ek-"), (["check", "jitome", "film grain"], "確認\tfilm grain\tfilm_grain"), (["sources"], "tagcomplete"),
         (["find", "空椅子|椅子|chair", "留聲機"], "物品／家具\t由「椅子」找到"),
     ):
@@ -140,7 +140,7 @@ def test_fallback_reads_files_without_scripts(capsys, tmp_path, text):
     main(["search", text, "--json"], local_wiki=tmp_path / "absent.jsonl")
     [found] = json.loads(capsys.readouterr().out)["results"]
 
-    assert found["anime_tag"] == "jitome"
+    assert found["danbooru_tag"] == "jitome"
     assert found["id"] in read_as_the_skill_says(text)
 
 

@@ -11,11 +11,11 @@
     "retired.jsonl": "d77914487f5a671b7c4848c499fab4e411496b3ded7307be9f1985c32c0c5e27",
     "sources.json": "94ce0ac5e06f1908eb621df70e8bed6dc0f2d80f486037d3c9e3c99f20a916e3",
     "storyboard-references.jsonl": "ad00a29262a2d28d2af1c2efdbae11a7abc6987c9db065281b2d4ae232b4b6b2",
-    "visual-basics-face.jsonl": "ca850b30d7d271fb6ac403b0487607ff3e338ccd1616035f3cf5720154dd7695",
-    "visual-basics-light-colour.jsonl": "f6e036f4c218856508360ad82fd060ea6931646c1670445caa88a492c25bf5da",
+    "visual-basics-face.jsonl": "c9d5f75f1ed98d6b583af509b19cb840b2e8f26056f649b79986f3a99abaae5c",
+    "visual-basics-light-colour.jsonl": "0a8c3a54557c556fca22b29fe876f192f18da3b245ba6c19d3c4194dd2be4acb",
     "visual-basics-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "visual-basics-style.jsonl": "717320f5dbfc2bb93ec2838fedc86abc6fee34f3809f8d31dc5e83ca8bbb84a7",
-    "visual-creators-creator.jsonl": "b4c25a25ee00f61782d4bfcba80a4b5b21ea84317746b983c029863bae8289b6",
+    "visual-basics-style.jsonl": "6676eab0bc4f40702e3c1f3a468417fca9db7a1ed1e188b525ef2af672d051b7",
+    "visual-creators-creator.jsonl": "245f46868b3ecd2bd334ec6fc8b791ea14e6c4db38c931f700a9afb4325500b1",
     "visual-creators-references.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 }

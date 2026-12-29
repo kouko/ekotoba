@@ -39,7 +39,7 @@ def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases
         "names": {"zh": optional(zh), "ja": None, "en": optional(en)},
         "synonyms": {"zh": [value(text, confirmed_by) for text in synonyms], "ja": [], "en": []},
         "descriptions": {"zh": optional(description), "ja": None, "en": None},
-        "anime_tag": optional(tag),
+        "danbooru_tag": optional(tag),
         "tag_aliases": [value(text, confirmed_by) for text in aliases],
         "usage_count": optional(count),
         "search_forms": list(forms),
@@ -124,7 +124,7 @@ def test_json_reports_the_stored_text_that_matched(search):
             {
                 "id": "ek-000001",
                 "names": {"zh": "鄙視眼", "ja": "ジト目", "en": "jitome"},
-                "anime_tag": "jitome",
+                "danbooru_tag": "jitome",
                 "usage_count": 20000,
                 "confirmed": False,
                 "has_record": False,
@@ -189,7 +189,7 @@ def test_domain_filters_results(search):
 
 # Acceptance 9 of the styles change
 
-SHINKAI = "ek-000105\t新海誠\t新海誠\t無動漫標籤\t無使用次數\t已查證\n"
+SHINKAI = "ek-000105\t新海誠\t新海誠\t無 Danbooru 標籤\t無使用次數\t已查證\n"
 CREATOR_LEFT = "另有 1 位創作者相符；加上 --domain visual-creators 可查看\n"
 
 
@@ -209,7 +209,7 @@ def test_general_search_counts_creators_and_lists_none(search, dataset):
     assert (code, json.loads(output)) == (0, {"schema_version": 3, "total": 0, "creator_total": 1, "results": []})
 
     add_entry(dataset, 10, "天空", confirmed_by="ai")
-    sky = "ek-000010\t天空\t（無資料）\t無動漫標籤\t無使用次數\t已確認\n"
+    sky = "ek-000010\t天空\t（無資料）\t無 Danbooru 標籤\t無使用次數\t已確認\n"
     assert search("天空", root=dataset) == (0, sky + CREATOR_LEFT)
     assert search("天空", "--domain", "visual-basics", root=dataset) == (0, sky)
 
@@ -222,7 +222,7 @@ def test_trait_text_is_searched_at_the_level_of_descriptions(search, dataset):
     code, output = search("眼窩", "--sort", "tag", root=dataset)
 
     assert ids(output) == ["ek-000200", "ek-000010", "ek-000011", "ek-000104"]
-    assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無動漫標籤\t無使用次數\t已查證"
+    assert output.splitlines()[-1] == "ek-000104\t頂光\tトップライト\t無 Danbooru 標籤\t無使用次數\t已查證"
 
 
 def test_original_name_is_searched_like_a_synonym_and_background_like_descriptions(search, dataset):
@@ -272,10 +272,10 @@ def output_message(output):
 
 def test_count_shown_and_no_tag_stated(search):
     assert search("水彩") == (0, "ek-000003\t水彩\t水彩\twatercolor_(medium)\t使用 22913 次\t未確認\n")
-    assert search("濕畫法") == (0, "ek-000006\t濕畫法\t（無資料）\t無動漫標籤\t無使用次數\t未確認\n")
+    assert search("濕畫法") == (0, "ek-000006\t濕畫法\t（無資料）\t無 Danbooru 標籤\t無使用次數\t未確認\n")
 
     result = json.loads(search("濕畫法", "--json")[1])["results"][0]
-    assert result["anime_tag"] is None
+    assert result["danbooru_tag"] is None
     assert result["usage_count"] is None
 
 
@@ -295,7 +295,7 @@ def test_confirmed_only_when_every_filled_field_is(search, dataset, tmp_path):
 def test_english_name_shown_when_it_is_the_only_name(search, dataset):
     add_entry(dataset, 10, None, en="side glance")
 
-    assert search("side glance", root=dataset) == (0, "ek-000010\tside glance\t（無資料）\t無動漫標籤\t無使用次數\t未確認\n")
+    assert search("side glance", root=dataset) == (0, "ek-000010\tside glance\t（無資料）\t無 Danbooru 標籤\t無使用次數\t未確認\n")
 
 
 def test_order_is_match_kind_then_count_then_id(search, dataset):
@@ -371,7 +371,7 @@ def found_by(output):
 
 
 def test_find_shows_each_idea_in_the_given_order(find):
-    wash = "濕畫法\t1 筆相符\n  ek-000006\t濕畫法\t（無資料）\t無動漫標籤\t無使用次數\t未確認\t畫風與質感／媒材\t由「濕畫法」找到\n"
+    wash = "濕畫法\t1 筆相符\n  ek-000006\t濕畫法\t（無資料）\t無 Danbooru 標籤\t無使用次數\t未確認\t畫風與質感／媒材\t由「濕畫法」找到\n"
     jitome = "沒有這種詞| |jitome\t1 筆相符\n  " + JITOME_LINE.replace("\n", "\t臉部與表情／眼神\t由「jitome」找到\n")
 
     assert find("濕畫法", "沒有這種詞| |jitome", "濕畫法") == (0, wash + jitome + wash)
@@ -543,7 +543,7 @@ def test_word_boundary_ranks_ahead_of_intra_word_substring(capsys):
     assert code == 0
     data = json.loads(capsys.readouterr().out)
     assert data["schema_version"] == 3
-    tags = [r["anime_tag"] for r in data["results"]]
+    tags = [r["danbooru_tag"] for r in data["results"]]
     assert "chair" in tags
     assert "pubic_hair" not in tags
 
@@ -555,14 +555,14 @@ def test_sort_modes_and_invalid_sort(capsys):
     code = main(["search", "chair", "--sort", "record", "--json"])
     assert code == 0
     data = json.loads(capsys.readouterr().out)
-    partial_flags = [r["has_record"] for r in data["results"] if r["anime_tag"] != "chair"]
+    partial_flags = [r["has_record"] for r in data["results"] if r["danbooru_tag"] != "chair"]
     assert partial_flags == sorted(partial_flags, reverse=True)
 
     # --sort tag preserves usage_count ordering
     code = main(["search", "chair", "--sort", "tag", "--json"])
     assert code == 0
     data = json.loads(capsys.readouterr().out)
-    assert data["results"][0]["anime_tag"] == "chair"
+    assert data["results"][0]["danbooru_tag"] == "chair"
 
     # --sort balanced is default and keeps schema_version 3
     code = main(["find", "椅子|chair", "--sort", "balanced", "--limit", "10", "--json"])
@@ -585,13 +585,13 @@ def test_subcategory_filter_on_search_and_find(capsys):
     assert code == 0
     data = json.loads(capsys.readouterr().out)
     assert data["total"] > 0
-    assert "pubic_hair" not in [r["anime_tag"] for r in data["results"]]
+    assert "pubic_hair" not in [r["danbooru_tag"] for r in data["results"]]
 
     code = main(["find", "椅子|chair", "--subcategory", "objects/furniture", "--limit", "10", "--json"])
     assert code == 0
     found = json.loads(capsys.readouterr().out)
     assert found["results"][0]["total"] > 0
-    assert "pubic_hair" not in [c["anime_tag"] for c in found["results"][0]["candidates"]]
+    assert "pubic_hair" not in [c["danbooru_tag"] for c in found["results"][0]["candidates"]]
 
     # unknown subcategory exits 2
     code = main(["search", "chair", "--subcategory", "objects/does-not-exist", "--json"])

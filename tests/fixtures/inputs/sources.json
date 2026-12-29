@@ -16,7 +16,7 @@
     "descriptions.zh": ["amenorira", "wangjue520", "wikipedia"],
     "descriptions.ja": ["wikipedia"],
     "descriptions.en": ["wikipedia"],
-    "anime_tag": ["tagcomplete"],
+    "danbooru_tag": ["tagcomplete"],
     "tag_aliases": ["tagcomplete"],
     "usage_count": ["tagcomplete"]
   }

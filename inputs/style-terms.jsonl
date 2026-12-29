@@ -1,25 +1,25 @@
 {"key": "16mm_film"}
-{"key": "1920s_(style)", "anime_tag": "1920s_(style)"}
-{"key": "1930s_(style)", "anime_tag": "1930s_(style)"}
-{"key": "1950s_(style)", "anime_tag": "1950s_(style)"}
-{"key": "1960s_(style)", "anime_tag": "1960s_(style)"}
+{"key": "1920s_(style)", "danbooru_tag": "1920s_(style)"}
+{"key": "1930s_(style)", "danbooru_tag": "1930s_(style)"}
+{"key": "1950s_(style)", "danbooru_tag": "1950s_(style)"}
+{"key": "1960s_(style)", "danbooru_tag": "1960s_(style)"}
 {"key": "1960s_black_and_white_tv_anime"}
-{"key": "1970s_(style)", "anime_tag": "1970s_(style)"}
+{"key": "1970s_(style)", "danbooru_tag": "1970s_(style)"}
 {"key": "1970s_shojo_manga"}
 {"key": "1980s_90s_hong_kong_neon_cinema"}
 {"key": "2d_effects_overlay"}
 {"key": "45_degree_lighting"}
 {"key": "abstract_expressionism"}
 {"key": "action_painting"}
-{"key": "afro_puffs", "anime_tag": "afro_puffs"}
+{"key": "afro_puffs", "danbooru_tag": "afro_puffs"}
 {"key": "airy_japanese_photography"}
 {"key": "ambient_occlusion"}
-{"key": "anaglyph", "anime_tag": "anaglyph"}
+{"key": "anaglyph", "danbooru_tag": "anaglyph"}
 {"key": "ancient_egyptian_art"}
 {"key": "anime_style_real_time_3d_game"}
 {"key": "are_bure_boke_provoke"}
-{"key": "art_deco", "anime_tag": "art_deco"}
-{"key": "ascii_art", "anime_tag": "ascii_art"}
+{"key": "art_deco", "danbooru_tag": "art_deco"}
+{"key": "ascii_art", "danbooru_tag": "ascii_art"}
 {"key": "attribute_clash"}
 {"key": "author:a_da"}
 {"key": "author:aaron_douglas"}
@@ -1395,12 +1395,12 @@
 {"key": "author:zinaida_serebriakova"}
 {"key": "author:zurbaran"}
 {"key": "baimiao"}
-{"key": "balding", "anime_tag": "balding"}
+{"key": "balding", "danbooru_tag": "balding"}
 {"key": "bamboo_pen_drawing"}
-{"key": "bangs_blown_up", "anime_tag": "bangs_blown_up"}
+{"key": "bangs_blown_up", "danbooru_tag": "bangs_blown_up"}
 {"key": "baroque"}
-{"key": "beard_over_mouth", "anime_tag": "beard_over_mouth"}
-{"key": "ben-day_dots", "anime_tag": "ben-day_dots"}
+{"key": "beard_over_mouth", "danbooru_tag": "beard_over_mouth"}
+{"key": "ben-day_dots", "danbooru_tag": "ben-day_dots"}
 {"key": "bevel_and_emboss"}
 {"key": "bird-and-flower_painting"}
 {"key": "bishojo_game_cg_colouring"}
@@ -1409,24 +1409,24 @@
 {"key": "blown_pigment"}
 {"key": "blue-green_landscape"}
 {"key": "blue_hour"}
-{"key": "blueprint_(medium)", "anime_tag": "blueprint_(medium)"}
-{"key": "blunt_sidelocks", "anime_tag": "blunt_sidelocks"}
+{"key": "blueprint_(medium)", "danbooru_tag": "blueprint_(medium)"}
+{"key": "blunt_sidelocks", "danbooru_tag": "blunt_sidelocks"}
 {"key": "bokashi_(printing)"}
 {"key": "boneless_painting"}
-{"key": "braided_base", "anime_tag": "braided_base"}
-{"key": "braided_beard", "anime_tag": "braided_beard"}
-{"key": "braided_mustache", "anime_tag": "braided_mustache"}
+{"key": "braided_base", "danbooru_tag": "braided_base"}
+{"key": "braided_beard", "danbooru_tag": "braided_beard"}
+{"key": "braided_mustache", "danbooru_tag": "braided_mustache"}
 {"key": "broken_colour"}
 {"key": "brush_inking"}
-{"key": "brush_stroke", "anime_tag": "brush_stroke"}
-{"key": "bun_with_untied_hair", "anime_tag": "bun_with_untied_hair"}
-{"key": "burnt_hair", "anime_tag": "burnt_hair"}
+{"key": "brush_stroke", "danbooru_tag": "brush_stroke"}
+{"key": "bun_with_untied_hair", "danbooru_tag": "bun_with_untied_hair"}
+{"key": "burnt_hair", "danbooru_tag": "burnt_hair"}
 {"key": "butterfly_lighting", "names": {"zh": "蝴蝶光", "ja": "バタフライライティング", "en": "butterfly lighting"}}
 {"key": "byzantine_art"}
-{"key": "cable_hair", "anime_tag": "cable_hair"}
+{"key": "cable_hair", "danbooru_tag": "cable_hair"}
 {"key": "calendar_poster"}
 {"key": "calligraphic_brushwork"}
-{"key": "calligraphy", "anime_tag": "calligraphy"}
+{"key": "calligraphy", "danbooru_tag": "calligraphy"}
 {"key": "camera:110_film"}
 {"key": "camera:abstract_photography"}
 {"key": "camera:action_camera"}
@@ -1584,16 +1584,16 @@
 {"key": "camera:woodburytype"}
 {"key": "camera:worms_eye_view"}
 {"key": "camera:zoom_burst"}
-{"key": "canvas_texture", "anime_tag": "canvas_texture"}
-{"key": "cave_paintings", "anime_tag": "cave_paintings"}
+{"key": "canvas_texture", "danbooru_tag": "canvas_texture"}
+{"key": "cave_paintings", "danbooru_tag": "cave_paintings"}
 {"key": "cel_animation"}
 {"key": "cel_painting"}
 {"key": "cel_shading"}
 {"key": "centred_composition"}
-{"key": "chiaroscuro", "anime_tag": "chiaroscuro"}
+{"key": "chiaroscuro", "danbooru_tag": "chiaroscuro"}
 {"key": "chinese_3d_animation_guoman"}
 {"key": "chinese_painting"}
-{"key": "chinese_paper-cut", "anime_tag": "chinese_paper-cut"}
+{"key": "chinese_paper-cut", "danbooru_tag": "chinese_paper-cut"}
 {"key": "chinese_paper_cut_animation"}
 {"key": "chinese_propaganda_poster"}
 {"key": "chinoiserie"}
@@ -2397,30 +2397,30 @@
 {"key": "clothing:zip_off_pants"}
 {"key": "clothing:zip_up"}
 {"key": "clothing:zip_up_hoodie"}
-{"key": "cloud_hair", "anime_tag": "cloud_hair"}
-{"key": "color_banding", "anime_tag": "color_banding"}
+{"key": "cloud_hair", "danbooru_tag": "cloud_hair"}
+{"key": "color_banding", "danbooru_tag": "color_banding"}
 {"key": "color_grading"}
-{"key": "color_halftone", "anime_tag": "color_halftone"}
-{"key": "colored_lineart", "anime_tag": "colored_lineart"}
-{"key": "colored_sidelocks", "anime_tag": "colored_sidelocks"}
+{"key": "color_halftone", "danbooru_tag": "color_halftone"}
+{"key": "colored_lineart", "danbooru_tag": "colored_lineart"}
+{"key": "colored_sidelocks", "danbooru_tag": "colored_sidelocks"}
 {"key": "colour_cycling"}
 {"key": "colour_negative_film"}
 {"key": "colour_reversal_slide_film"}
-{"key": "complementary_colors", "anime_tag": "complementary_colors"}
+{"key": "complementary_colors", "danbooru_tag": "complementary_colors"}
 {"key": "compression_artefacts"}
-{"key": "concept_art", "anime_tag": "concept_art"}
+{"key": "concept_art", "danbooru_tag": "concept_art"}
 {"key": "constructivism"}
 {"key": "contour_drawing"}
 {"key": "corporate_memphis"}
 {"key": "craquelure"}
-{"key": "crested_hair", "anime_tag": "crested_hair"}
-{"key": "crosshatching", "anime_tag": "crosshatching"}
-{"key": "cubism", "anime_tag": "cubism"}
-{"key": "curly_bangs", "anime_tag": "curly_bangs"}
-{"key": "curly_sidelocks", "anime_tag": "curly_sidelocks"}
+{"key": "crested_hair", "danbooru_tag": "crested_hair"}
+{"key": "crosshatching", "danbooru_tag": "crosshatching"}
+{"key": "cubism", "danbooru_tag": "cubism"}
+{"key": "curly_bangs", "danbooru_tag": "curly_bangs"}
+{"key": "curly_sidelocks", "danbooru_tag": "curly_sidelocks"}
 {"key": "cutout_animation"}
 {"key": "cyanotype"}
-{"key": "danyaji", "anime_tag": "danyaji"}
+{"key": "danyaji", "danbooru_tag": "danyaji"}
 {"key": "design:1006_navy_chair"}
 {"key": "design:a_line"}
 {"key": "design:acanthus_motif"}
@@ -3705,31 +3705,31 @@
 {"key": "design:zoot_suit_style"}
 {"key": "design:zushidana"}
 {"key": "diagonal_composition"}
-{"key": "dieselpunk", "anime_tag": "dieselpunk"}
+{"key": "dieselpunk", "danbooru_tag": "dieselpunk"}
 {"key": "digital_colouring"}
 {"key": "digital_compositing"}
 {"key": "digital_film_emulation"}
 {"key": "digital_painting"}
 {"key": "direct_on_camera_flash"}
 {"key": "dot_painting"}
-{"key": "double_exposure", "anime_tag": "double_exposure"}
-{"key": "double_luo_ji", "anime_tag": "double_luo_ji"}
+{"key": "double_exposure", "danbooru_tag": "double_exposure"}
+{"key": "double_luo_ji", "danbooru_tag": "double_luo_ji"}
 {"key": "double_outline"}
 {"key": "drip_painting"}
 {"key": "drybrush"}
-{"key": "dunhuang_style", "anime_tag": "dunhuang_style"}
+{"key": "dunhuang_style", "danbooru_tag": "dunhuang_style"}
 {"key": "duotone"}
-{"key": "dyed_ahoge", "anime_tag": "dyed_ahoge"}
+{"key": "dyed_ahoge", "danbooru_tag": "dyed_ahoge"}
 {"key": "earth_tone"}
 {"key": "eggshell_inlay"}
 {"key": "emakimono"}
-{"key": "energy_hair", "anime_tag": "energy_hair"}
+{"key": "energy_hair", "danbooru_tag": "energy_hair"}
 {"key": "engraving"}
 {"key": "etching"}
 {"key": "expressionism"}
 {"key": "faded_social_media_filter"}
-{"key": "fake_scan", "anime_tag": "fake_scan"}
-{"key": "fanged_bangs", "anime_tag": "fanged_bangs"}
+{"key": "fake_scan", "danbooru_tag": "fake_scan"}
+{"key": "fanged_bangs", "danbooru_tag": "fanged_bangs"}
 {"key": "fauvism"}
 {"key": "feathering"}
 {"key": "feature_phone_photo"}
@@ -3739,23 +3739,23 @@
 {"key": "fine_linework"}
 {"key": "finger_dotting"}
 {"key": "flat_design"}
-{"key": "flipped_bangs", "anime_tag": "flipped_bangs"}
-{"key": "flipped_sidelocks", "anime_tag": "flipped_sidelocks"}
+{"key": "flipped_bangs", "danbooru_tag": "flipped_bangs"}
+{"key": "flipped_sidelocks", "danbooru_tag": "flipped_sidelocks"}
 {"key": "flocking"}
-{"key": "flower-shaped_hair", "anime_tag": "flower-shaped_hair"}
-{"key": "flower_in_braid", "anime_tag": "flower_in_braid"}
+{"key": "flower-shaped_hair", "danbooru_tag": "flower-shaped_hair"}
+{"key": "flower_in_braid", "danbooru_tag": "flower_in_braid"}
 {"key": "fluorescent_ink"}
 {"key": "flying_white"}
-{"key": "folded_twintails", "anime_tag": "folded_twintails"}
-{"key": "food-themed_hair", "anime_tag": "food-themed_hair"}
+{"key": "folded_twintails", "danbooru_tag": "folded_twintails"}
+{"key": "food-themed_hair", "danbooru_tag": "food-themed_hair"}
 {"key": "foreground_middle_ground_and_background_layering"}
-{"key": "forked_hair", "anime_tag": "forked_hair"}
+{"key": "forked_hair", "danbooru_tag": "forked_hair"}
 {"key": "four_colour_printing"}
 {"key": "frame_within_a_frame"}
 {"key": "fresco"}
-{"key": "front_braid", "anime_tag": "front_braid"}
+{"key": "front_braid", "danbooru_tag": "front_braid"}
 {"key": "front_lighting"}
-{"key": "frutiger_aero", "anime_tag": "frutiger_aero"}
+{"key": "frutiger_aero", "danbooru_tag": "frutiger_aero"}
 {"key": "futurism"}
 {"key": "gaussian_blur"}
 {"key": "gekiga"}
@@ -3769,7 +3769,7 @@
 {"key": "gold_leaf"}
 {"key": "gold_outline"}
 {"key": "gold_punchwork"}
-{"key": "golden_hour", "anime_tag": "golden_hour"}
+{"key": "golden_hour", "danbooru_tag": "golden_hour"}
 {"key": "golden_ratio_composition"}
 {"key": "gongbi"}
 {"key": "gothic_art"}
@@ -4196,24 +4196,24 @@
 {"key": "hair:zappa"}
 {"key": "hair:zigzag_cornrows"}
 {"key": "hair:zongjiao"}
-{"key": "hair_around_ear", "anime_tag": "hair_around_ear"}
-{"key": "hair_around_horn", "anime_tag": "hair_around_horn"}
-{"key": "hair_between_horns", "anime_tag": "hair_between_horns"}
-{"key": "hair_cape", "anime_tag": "hair_cape"}
-{"key": "hair_edges", "anime_tag": "hair_edges"}
-{"key": "hair_floating_upwards", "anime_tag": "hair_floating_upwards"}
-{"key": "hair_half_undone", "anime_tag": "hair_half_undone"}
-{"key": "hair_knot", "anime_tag": "hair_knot"}
-{"key": "hair_over_face", "anime_tag": "hair_over_face"}
-{"key": "hair_over_mouth", "anime_tag": "hair_over_mouth"}
-{"key": "hair_scarf", "anime_tag": "hair_scarf"}
-{"key": "hair_tattoo", "anime_tag": "hair_tattoo"}
-{"key": "hair_weapon", "anime_tag": "hair_weapon"}
-{"key": "hair_wings", "anime_tag": "hair_wings"}
-{"key": "hairline", "anime_tag": "hairline"}
+{"key": "hair_around_ear", "danbooru_tag": "hair_around_ear"}
+{"key": "hair_around_horn", "danbooru_tag": "hair_around_horn"}
+{"key": "hair_between_horns", "danbooru_tag": "hair_between_horns"}
+{"key": "hair_cape", "danbooru_tag": "hair_cape"}
+{"key": "hair_edges", "danbooru_tag": "hair_edges"}
+{"key": "hair_floating_upwards", "danbooru_tag": "hair_floating_upwards"}
+{"key": "hair_half_undone", "danbooru_tag": "hair_half_undone"}
+{"key": "hair_knot", "danbooru_tag": "hair_knot"}
+{"key": "hair_over_face", "danbooru_tag": "hair_over_face"}
+{"key": "hair_over_mouth", "danbooru_tag": "hair_over_mouth"}
+{"key": "hair_scarf", "danbooru_tag": "hair_scarf"}
+{"key": "hair_tattoo", "danbooru_tag": "hair_tattoo"}
+{"key": "hair_weapon", "danbooru_tag": "hair_weapon"}
+{"key": "hair_wings", "danbooru_tag": "hair_wings"}
+{"key": "hairline", "danbooru_tag": "hairline"}
 {"key": "halation"}
-{"key": "half_up_folded_hair", "anime_tag": "half_up_folded_hair"}
-{"key": "halo_ahoge", "anime_tag": "halo_ahoge"}
+{"key": "half_up_folded_hair", "danbooru_tag": "half_up_folded_hair"}
+{"key": "halo_ahoge", "danbooru_tag": "halo_ahoge"}
 {"key": "hand-coloured_photograph"}
 {"key": "hand_block_printed_textile"}
 {"key": "hand_coloured_print"}
@@ -4227,34 +4227,34 @@
 {"key": "hard_light"}
 {"key": "hd_2d"}
 {"key": "hdr_tone_mapping"}
-{"key": "heart-shaped_hair", "anime_tag": "heart-shaped_hair"}
-{"key": "heart_hair_bun", "anime_tag": "heart_hair_bun"}
-{"key": "high-ended_braid", "anime_tag": "high-ended_braid"}
+{"key": "heart-shaped_hair", "danbooru_tag": "heart-shaped_hair"}
+{"key": "heart_hair_bun", "danbooru_tag": "heart_hair_bun"}
+{"key": "high-ended_braid", "danbooru_tag": "high-ended_braid"}
 {"key": "high-key_lighting"}
 {"key": "highlight_lines"}
 {"key": "holographic_foil"}
-{"key": "ice_hair", "anime_tag": "ice_hair"}
+{"key": "ice_hair", "danbooru_tag": "ice_hair"}
 {"key": "illuminated_manuscript"}
 {"key": "image_noise"}
-{"key": "impasto", "anime_tag": "impasto"}
-{"key": "impressionism", "anime_tag": "impressionism"}
+{"key": "impasto", "danbooru_tag": "impasto"}
+{"key": "impressionism", "danbooru_tag": "impressionism"}
 {"key": "incised_line"}
 {"key": "infrared_photography"}
 {"key": "ink_and_colour_on_silk"}
-{"key": "ink_splatter", "anime_tag": "ink_splatter"}
+{"key": "ink_splatter", "danbooru_tag": "ink_splatter"}
 {"key": "ink_wash_animation"}
-{"key": "ink_wash_painting", "anime_tag": "ink_wash_painting"}
+{"key": "ink_wash_painting", "danbooru_tag": "ink_wash_painting"}
 {"key": "inking"}
 {"key": "instant_film"}
 {"key": "interlacing_artefacts"}
-{"key": "intestine_hair", "anime_tag": "intestine_hair"}
-{"key": "inverted_colors", "anime_tag": "inverted_colors"}
-{"key": "iridescent", "anime_tag": "iridescent"}
-{"key": "iridescent_hair", "anime_tag": "iridescent_hair"}
-{"key": "jellyfish_cut", "anime_tag": "jellyfish_cut"}
+{"key": "intestine_hair", "danbooru_tag": "intestine_hair"}
+{"key": "inverted_colors", "danbooru_tag": "inverted_colors"}
+{"key": "iridescent", "danbooru_tag": "iridescent"}
+{"key": "iridescent_hair", "danbooru_tag": "iridescent_hair"}
+{"key": "jellyfish_cut", "danbooru_tag": "jellyfish_cut"}
 {"key": "jump_cut"}
 {"key": "kano_school"}
-{"key": "kintsugi", "anime_tag": "kintsugi"}
+{"key": "kintsugi", "danbooru_tag": "kintsugi"}
 {"key": "korean_four_cut_photo_booth"}
 {"key": "korean_realistic_online_game"}
 {"key": "lacquer_ground"}
@@ -4263,43 +4263,43 @@
 {"key": "lianhuanhua"}
 {"key": "light_leak"}
 {"key": "light_novel_illustration"}
-{"key": "lightning_ahoge", "anime_tag": "lightning_ahoge"}
-{"key": "lightning_hair", "anime_tag": "lightning_hair"}
-{"key": "ligne_claire", "anime_tag": "ligne_claire"}
+{"key": "lightning_ahoge", "danbooru_tag": "lightning_ahoge"}
+{"key": "lightning_hair", "danbooru_tag": "lightning_hair"}
+{"key": "ligne_claire", "danbooru_tag": "ligne_claire"}
 {"key": "limited_animation"}
 {"key": "linocut"}
 {"key": "literati_painting"}
 {"key": "lithography"}
 {"key": "long_exposure"}
 {"key": "loop_lighting"}
-{"key": "loosely_tucked_bangs", "anime_tag": "loosely_tucked_bangs"}
+{"key": "loosely_tucked_bangs", "danbooru_tag": "loosely_tucked_bangs"}
 {"key": "low-key_lighting"}
-{"key": "low-tied_hair_rings", "anime_tag": "low-tied_hair_rings"}
+{"key": "low-tied_hair_rings", "danbooru_tag": "low-tied_hair_rings"}
 {"key": "low_contrast"}
-{"key": "low_drills", "anime_tag": "low_drills"}
-{"key": "low_poly", "anime_tag": "low_poly"}
-{"key": "low_side_ponytail", "anime_tag": "low_side_ponytail"}
+{"key": "low_drills", "danbooru_tag": "low_drills"}
+{"key": "low_poly", "danbooru_tag": "low_poly"}
+{"key": "low_side_ponytail", "danbooru_tag": "low_side_ponytail"}
 {"key": "maki-e"}
 {"key": "matte_finish"}
-{"key": "mechanical_hair", "anime_tag": "mechanical_hair"}
+{"key": "mechanical_hair", "danbooru_tag": "mechanical_hair"}
 {"key": "mineral_pigment"}
 {"key": "minidv_camcorder_video"}
-{"key": "minimalism", "anime_tag": "minimalism"}
+{"key": "minimalism", "danbooru_tag": "minimalism"}
 {"key": "mirror_inlay"}
-{"key": "mismatched_facial_hair", "anime_tag": "mismatched_facial_hair"}
+{"key": "mismatched_facial_hair", "danbooru_tag": "mismatched_facial_hair"}
 {"key": "modern_korean_tv_drama"}
 {"key": "moire_pattern"}
-{"key": "mosaic_art", "anime_tag": "mosaic_art"}
+{"key": "mosaic_art", "danbooru_tag": "mosaic_art"}
 {"key": "multiplane_camera_effect"}
-{"key": "mural", "anime_tag": "mural"}
+{"key": "mural", "danbooru_tag": "mural"}
 {"key": "muted_streaming_drama"}
 {"key": "nanga"}
-{"key": "nape_braid", "anime_tag": "nape_braid"}
+{"key": "nape_braid", "danbooru_tag": "nape_braid"}
 {"key": "natural_dyeing"}
-{"key": "naturally_detached_hair", "anime_tag": "naturally_detached_hair"}
-{"key": "negative", "anime_tag": "negative"}
+{"key": "naturally_detached_hair", "danbooru_tag": "naturally_detached_hair"}
+{"key": "negative", "danbooru_tag": "negative"}
 {"key": "neoclassicism"}
-{"key": "neon_palette", "anime_tag": "neon_palette"}
+{"key": "neon_palette", "danbooru_tag": "neon_palette"}
 {"key": "new_color_photography"}
 {"key": "new_year_picture"}
 {"key": "noise_reduction_smoothing"}
@@ -4307,37 +4307,37 @@
 {"key": "op_art"}
 {"key": "orthochromatic_film"}
 {"key": "over_sharpening"}
-{"key": "overexposure", "anime_tag": "overexposure"}
+{"key": "overexposure", "danbooru_tag": "overexposure"}
 {"key": "paint_masking"}
 {"key": "paint_pouring"}
 {"key": "painted_shadows"}
 {"key": "painterly_rendering"}
 {"key": "panel_lining"}
 {"key": "paper_marbling"}
-{"key": "paper_texture", "anime_tag": "paper_texture"}
+{"key": "paper_texture", "danbooru_tag": "paper_texture"}
 {"key": "patina"}
 {"key": "pattern_infill"}
-{"key": "patterned_hair", "anime_tag": "patterned_hair"}
-{"key": "peacock_hair", "anime_tag": "peacock_hair"}
+{"key": "patterned_hair", "danbooru_tag": "patterned_hair"}
+{"key": "peacock_hair", "danbooru_tag": "peacock_hair"}
 {"key": "pearlescent"}
 {"key": "photo_tracing"}
 {"key": "photographic_retouching"}
 {"key": "photomontage"}
 {"key": "pictorialism"}
-{"key": "plant_hair", "anime_tag": "plant_hair"}
+{"key": "plant_hair", "danbooru_tag": "plant_hair"}
 {"key": "plasma_effect"}
-{"key": "pointed_bangs", "anime_tag": "pointed_bangs"}
-{"key": "pointillism", "anime_tag": "pointillism"}
-{"key": "pop_art", "anime_tag": "pop_art"}
+{"key": "pointed_bangs", "danbooru_tag": "pointed_bangs"}
+{"key": "pointillism", "danbooru_tag": "pointillism"}
+{"key": "pop_art", "danbooru_tag": "pop_art"}
 {"key": "post-impressionism"}
 {"key": "poster_colour"}
 {"key": "pre-raphaelite"}
-{"key": "psychedelic", "anime_tag": "psychedelic"}
+{"key": "psychedelic", "danbooru_tag": "psychedelic"}
 {"key": "puppet_stop_motion_animation"}
 {"key": "puppetry"}
 {"key": "purikura_photo"}
-{"key": "question_mark_ahoge", "anime_tag": "question_mark_ahoge"}
-{"key": "raccoon_tails_(hairstyle)", "anime_tag": "raccoon_tails_(hairstyle)"}
+{"key": "question_mark_ahoge", "danbooru_tag": "question_mark_ahoge"}
+{"key": "raccoon_tails_(hairstyle)", "danbooru_tag": "raccoon_tails_(hairstyle)"}
 {"key": "radial_composition"}
 {"key": "raised_gesso"}
 {"key": "readymade"}
@@ -4351,21 +4351,21 @@
 {"key": "regional:screen_furniture"}
 {"key": "rembrandt_lighting"}
 {"key": "renaissance_art"}
-{"key": "retrofuturism", "anime_tag": "retrofuturism"}
-{"key": "ribbon_hair", "anime_tag": "ribbon_hair"}
+{"key": "retrofuturism", "danbooru_tag": "retrofuturism"}
+{"key": "ribbon_hair", "danbooru_tag": "ribbon_hair"}
 {"key": "rice_paste_painting"}
 {"key": "rim_lighting"}
 {"key": "rinpa_school"}
 {"key": "rococo"}
 {"key": "romanticism"}
 {"key": "rubbed_charcoal"}
-{"key": "rubber_hose_(style)", "anime_tag": "rubber_hose_(style)"}
+{"key": "rubber_hose_(style)", "danbooru_tag": "rubber_hose_(style)"}
 {"key": "rule_of_thirds"}
 {"key": "ruled-line_painting"}
 {"key": "s_curve_composition"}
 {"key": "sanding_back"}
-{"key": "scanlines", "anime_tag": "scanlines"}
-{"key": "scene_cut", "anime_tag": "scene_cut"}
+{"key": "scanlines", "danbooru_tag": "scanlines"}
+{"key": "scene_cut", "danbooru_tag": "scene_cut"}
 {"key": "scheme:accent_colour"}
 {"key": "scheme:accented_analogous"}
 {"key": "scheme:camaieu"}
@@ -4400,31 +4400,31 @@
 {"key": "scheme:warm_cool_contrast"}
 {"key": "scheme:warm_tone"}
 {"key": "scratchboard"}
-{"key": "scratched_paint", "anime_tag": "scratched_paint"}
+{"key": "scratched_paint", "danbooru_tag": "scratched_paint"}
 {"key": "screen_printing"}
-{"key": "see-through_hair", "anime_tag": "see-through_hair"}
+{"key": "see-through_hair", "danbooru_tag": "see-through_hair"}
 {"key": "sfumato"}
 {"key": "shan_shui"}
 {"key": "shaw_brothers_wuxia_film"}
 {"key": "shin-hanga"}
 {"key": "showa_retro_advertising_print"}
 {"key": "showa_tokusatsu"}
-{"key": "shuangyaji", "anime_tag": "shuangyaji"}
-{"key": "side_up_ring", "anime_tag": "side_up_ring"}
-{"key": "sideless_bangs", "anime_tag": "sideless_bangs"}
+{"key": "shuangyaji", "danbooru_tag": "shuangyaji"}
+{"key": "side_up_ring", "danbooru_tag": "side_up_ring"}
+{"key": "sideless_bangs", "danbooru_tag": "sideless_bangs"}
 {"key": "silver_leaf"}
-{"key": "single_bang", "anime_tag": "single_bang"}
-{"key": "single_hair_streak", "anime_tag": "single_hair_streak"}
+{"key": "single_bang", "danbooru_tag": "single_bang"}
+{"key": "single_hair_streak", "danbooru_tag": "single_hair_streak"}
 {"key": "single_stroke_brushwork"}
 {"key": "sixth_generation_console_3d"}
 {"key": "sketchy_linework"}
-{"key": "slime_hair", "anime_tag": "slime_hair"}
+{"key": "slime_hair", "danbooru_tag": "slime_hair"}
 {"key": "slip_painting"}
-{"key": "smear_frame", "anime_tag": "smear_frame"}
+{"key": "smear_frame", "danbooru_tag": "smear_frame"}
 {"key": "smooth_blending"}
 {"key": "soak_stain_painting"}
 {"key": "socialist_realism"}
-{"key": "soft_focus", "anime_tag": "soft_focus"}
+{"key": "soft_focus", "danbooru_tag": "soft_focus"}
 {"key": "soft_light"}
 {"key": "soft_shading"}
 {"key": "solarization"}
@@ -4434,16 +4434,16 @@
 {"key": "split_lighting"}
 {"key": "sponging"}
 {"key": "spot_blacks"}
-{"key": "spotted_hair", "anime_tag": "spotted_hair"}
-{"key": "sprite_art", "anime_tag": "sprite_art"}
+{"key": "spotted_hair", "danbooru_tag": "spotted_hair"}
+{"key": "sprite_art", "danbooru_tag": "sprite_art"}
 {"key": "squash_and_stretch"}
-{"key": "star-shaped_hair", "anime_tag": "star-shaped_hair"}
-{"key": "star_ahoge", "anime_tag": "star_ahoge"}
-{"key": "star_hair_bun", "anime_tag": "star_hair_bun"}
+{"key": "star-shaped_hair", "danbooru_tag": "star-shaped_hair"}
+{"key": "star_ahoge", "danbooru_tag": "star_ahoge"}
+{"key": "star_hair_bun", "danbooru_tag": "star_hair_bun"}
 {"key": "step_printing"}
-{"key": "stippling_(texture)", "anime_tag": "stippling_(texture)"}
+{"key": "stippling_(texture)", "danbooru_tag": "stippling_(texture)"}
 {"key": "stonecut"}
-{"key": "striped_hair", "anime_tag": "striped_hair"}
+{"key": "striped_hair", "danbooru_tag": "striped_hair"}
 {"key": "style:16bit_pixel"}
 {"key": "style:35mm_slide_mount"}
 {"key": "style:3d_matte_painting"}
@@ -5142,64 +5142,64 @@
 {"key": "style:zoetrope_strip"}
 {"key": "style:zx_attribute_clash"}
 {"key": "subdivision_surface"}
-{"key": "subsurface_scattering", "anime_tag": "subsurface_scattering"}
+{"key": "subsurface_scattering", "danbooru_tag": "subsurface_scattering"}
 {"key": "superflat"}
 {"key": "surrealism"}
 {"key": "symbolism_(art_movement)"}
-{"key": "synthwave", "anime_tag": "synthwave"}
-{"key": "tail-shaped_hair", "anime_tag": "tail-shaped_hair"}
+{"key": "synthwave", "danbooru_tag": "synthwave"}
+{"key": "tail-shaped_hair", "danbooru_tag": "tail-shaped_hair"}
 {"key": "taisho_roman"}
 {"key": "taiwan_new_cinema"}
 {"key": "taiwanese_hand_painted_film_billboard"}
 {"key": "taiwanese_televised_glove_puppetry"}
-{"key": "tall_hair", "anime_tag": "tall_hair"}
+{"key": "tall_hair", "danbooru_tag": "tall_hair"}
 {"key": "tarashikomi"}
 {"key": "tempera"}
-{"key": "temporal_hairline", "anime_tag": "temporal_hairline"}
-{"key": "tenebrism", "anime_tag": "tenebrism"}
+{"key": "temporal_hairline", "danbooru_tag": "temporal_hairline"}
+{"key": "tenebrism", "danbooru_tag": "tenebrism"}
 {"key": "texture_strokes"}
 {"key": "thangka"}
-{"key": "thick_outlines", "anime_tag": "thick_outlines"}
+{"key": "thick_outlines", "danbooru_tag": "thick_outlines"}
 {"key": "three-point_lighting"}
-{"key": "tied_beard", "anime_tag": "tied_beard"}
+{"key": "tied_beard", "danbooru_tag": "tied_beard"}
 {"key": "tilt-shift_photography"}
 {"key": "tinted_silent_film"}
 {"key": "top_lighting"}
-{"key": "triangle_hair_bun_with_corners_toward_head", "anime_tag": "triangle_hair_bun_with_corners_toward_head"}
+{"key": "triangle_hair_bun_with_corners_toward_head", "danbooru_tag": "triangle_hair_bun_with_corners_toward_head"}
 {"key": "triangular_composition"}
-{"key": "trompe_l'oeil", "anime_tag": "trompe_l'oeil"}
-{"key": "twintails_with_hair_base", "anime_tag": "twintails_with_hair_base"}
+{"key": "trompe_l'oeil", "danbooru_tag": "trompe_l'oeil"}
+{"key": "twintails_with_hair_base", "danbooru_tag": "twintails_with_hair_base"}
 {"key": "typewriting"}
-{"key": "ukiyo-e", "anime_tag": "ukiyo-e"}
+{"key": "ukiyo-e", "danbooru_tag": "ukiyo-e"}
 {"key": "undercranking"}
-{"key": "underlighting", "anime_tag": "underlighting"}
+{"key": "underlighting", "danbooru_tag": "underlighting"}
 {"key": "uniform_line_weight"}
-{"key": "v-bangs", "anime_tag": "v-bangs"}
-{"key": "vaporwave", "anime_tag": "vaporwave"}
+{"key": "v-bangs", "danbooru_tag": "v-bangs"}
+{"key": "vaporwave", "danbooru_tag": "vaporwave"}
 {"key": "varnish"}
-{"key": "vector_art", "anime_tag": "vector_art"}
-{"key": "very_low_bun", "anime_tag": "very_low_bun"}
-{"key": "vhs_artifacts", "anime_tag": "vhs_artifacts"}
+{"key": "vector_art", "danbooru_tag": "vector_art"}
+{"key": "very_low_bun", "danbooru_tag": "very_low_bun"}
+{"key": "vhs_artifacts", "danbooru_tag": "vhs_artifacts"}
 {"key": "vhs_video"}
 {"key": "visible_gouge_marks"}
 {"key": "volumetric_lighting"}
 {"key": "wash_painting"}
 {"key": "washi"}
-{"key": "watercolor_effect", "anime_tag": "watercolor_effect"}
-{"key": "wavy_sidelocks", "anime_tag": "wavy_sidelocks"}
+{"key": "watercolor_effect", "danbooru_tag": "watercolor_effect"}
+{"key": "wavy_sidelocks", "danbooru_tag": "wavy_sidelocks"}
 {"key": "wet-on-wet"}
 {"key": "whip_shading"}
-{"key": "wilted_ahoge", "anime_tag": "wilted_ahoge"}
+{"key": "wilted_ahoge", "danbooru_tag": "wilted_ahoge"}
 {"key": "wood_grain"}
 {"key": "woodblock_printing"}
 {"key": "woodcut"}
-{"key": "wrapped_hair", "anime_tag": "wrapped_hair"}
+{"key": "wrapped_hair", "danbooru_tag": "wrapped_hair"}
 {"key": "x_ray_style"}
 {"key": "xieyi"}
 {"key": "y2k_aesthetic"}
 {"key": "yamato-e"}
 {"key": "yokohama_photography_hand_coloured"}
-{"key": "zig-zag_part", "anime_tag": "zig-zag_part"}
+{"key": "zig-zag_part", "danbooru_tag": "zig-zag_part"}
 {"key": "straight_eyebrows"}
 {"key": "arched_eyebrows"}
 {"key": "rounded_eyebrows"}
@@ -5210,7 +5210,7 @@
 {"key": "drooping_eyebrows"}
 {"key": "sword_eyebrows"}
 {"key": "willow_leaf_eyebrows"}
-{"key": "unibrow", "anime_tag": "unibrow"}
+{"key": "unibrow", "danbooru_tag": "unibrow"}
 {"key": "bleached_eyebrows"}
 {"key": "sparse_eyebrows"}
 {"key": "white_eyebrows"}
