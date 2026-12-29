@@ -6,9 +6,11 @@
 
 內容是一個 Claude Code plugin，包含：
 
-- **資料集**：每個欄位都標明來源，分成兩個領域：
+- **資料集**：每個欄位都標明來源，分成三個領域：
   - 「基礎視覺」共 13,701 筆詞彙，分成 14 類，包含畫風、構圖、打光、設計、服裝和髮型。
   - 「視覺創作者」共 1,373 位創作者，說明作品看得見的特徵。
+  - 「角色典型」是觀眾熟悉的人物類型，例如蛇蠍美人，依文化來源分類，記錄個性與行為、常見樣子、可以改的部分，
+    以及故事作用與觀眾預期。女僕這類既是職業又是典型的詞，兩邊都查得到，是同一筆。
 - **查詢指令** `ekotoba`：只需要 Python 3.9 或更新版本，不需要網路。
 - **`visual-lexicon` skill**：讓 agent 用上面兩者回答問題。兩者都在它的資料夾 `plugin/skills/visual-lexicon/` 中，
   只複製這個資料夾也能查詢。
@@ -69,6 +71,7 @@ claude plugin update ekotoba@ekotoba
 - 「三角配色是什麼？」
 - 「咖啡店有哪些相關的詞？」
 - 「咖啡店有哪些變種？」
+- 「有哪些歐美犯罪片裡的反派典型？」
 - 「幫我替這些畫面找詞：留聲機、空椅子、起霧的玻璃」
 - 「幫我設計一個 30 歲左右的現代女偵探，個性很冷淡」
 - 「幫她加一套冬天的衣服」
@@ -86,6 +89,8 @@ plugin/skills/visual-lexicon/bin/ekotoba styles 攝影        # 列出一個大�
 plugin/skills/visual-lexicon/bin/ekotoba styles --group 技法    # 列出技法；也可以用「風格」或「概念」
 plugin/skills/visual-lexicon/bin/ekotoba design             # 七個設計分類各有多少已查證和未查證的詞
 plugin/skills/visual-lexicon/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
+plugin/skills/visual-lexicon/bin/ekotoba types              # 角色典型的文化來源、故事作用和常見題材，各有多少筆
+plugin/skills/visual-lexicon/bin/ekotoba types --origin 歐美現代作品與大眾文化 --role 對手 --genre 犯罪   # 列出符合全部條件的典型
 plugin/skills/visual-lexicon/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
 plugin/skills/visual-lexicon/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
 plugin/skills/visual-lexicon/bin/ekotoba check 'jitome' 'cat ears' '>:)'   # 檢查一個或多個標籤是否在資料集中
@@ -95,6 +100,9 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 建築構件、室內元素、家具、燈具、布料和花紋不在 `design` 的清單中，用 `search` 查詢。
 鏡頭、攝影技法與配色詞彙沒有專用的清單，也用 `search` 查詢。
 `show` 會列出詞彙的發明者或設計者、地區版本和通用詞，以及創作者的角色和作品；沒有記錄的就不列出。
+
+`types` 的條件可以用中文名稱或代號，每種最多給一次；加上 `--sample 5` 隨機挑選最多 5 筆。
+`types --unmarked` 列出故事作用和常見題材都沒有標記的典型。沒有典型符合全部條件時，結束代碼是 1；條件不存在或用法錯誤時是 2。
 
 `find` 給每個想法各自的結果，最多列出 5 個詞和它們的分類；沒有相符的詞時寫明「找不到對應的詞」。
 每個想法都要用單引號括住。
@@ -131,6 +139,9 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 - **未查證**：沒有比對其他來源，或找到的獨立來源都是同一種語言，可能有錯。畫風和創作者的特徵大多取自 comfyui-stylebook，角色大多由 AI 判斷；
   許多設計、攝影、配色與頭髮詞彙只有名稱，還沒有外觀說明。
 
+角色典型也用「已查證」和「未查證」。清單中的「已查證」表示文化來源以外的每一項都查證過；`show` 則逐項標示。
+未查證的項目仍會列出網頁，但內容可能有錯。文化來源只是分類，沒有另外查證。
+
 設計者或發明者有爭議，或由多人共同完成時，`show` 會附上「歸屬說明」。
 
 `show` 會逐欄顯示來源和狀態。查證用的網頁旁附上「來源原句」；網頁明文禁止轉載時，
@@ -143,6 +154,7 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 - 一般標籤的使用次數取四份標籤清單中的最高值；媒材標籤和另外挑選的詞彙不看使用次數。
   較新收錄的一般標籤顯示最高的次數和它的來源清單，先前收錄的詞彙保留原本顯示的次數。
 - 不收錄品質詞（例如 `masterpiece`）、網站或檔案資訊，以及畫師、角色和作品的標籤。
+- 角色典型只收詞本身就帶有觀眾固定預期的人物類型，不要求有固定外形。單純的職業和親屬稱謂不算典型，留在原有分類。
 - 創作者另外存放，只記錄角色、作品和作品看得見的特徵，不收錄私人經歷。一般搜尋只顯示有幾位創作者相符。
 - 收錄成人詞彙，也會出現在一般搜尋結果中。
 
