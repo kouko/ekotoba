@@ -1824,3 +1824,5 @@
 {"id": "ek-013177", "language": "zh", "value": "圓點蝴蝶結", "verdict": "unsettled", "references": []}
 {"id": "ek-013484", "language": "zh", "value": "一分錢樂福鞋", "verdict": "unsettled", "references": []}
 {"id": "ek-013484", "language": "zh", "value": "帶裝飾條樂福鞋", "verdict": "unsettled", "references": []}
+{"id": "ek-013748", "language": "ja", "value": "スケバン", "verdict": "supported", "references": [{"title": "スケバン - Wikipedia", "url": "https://ja.wikipedia.org/wiki/スケバン", "language": "ja", "retrieved": "2026-12-30"}]}
+{"id": "ek-015081", "language": "en", "value": "vamp", "verdict": "supported", "references": [{"title": "Femme fatale - Wikipedia", "url": "https://en.wikipedia.org/wiki/Femme_fatale", "language": "en", "retrieved": "2026-12-30"}]}

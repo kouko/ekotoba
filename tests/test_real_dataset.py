@@ -36,7 +36,7 @@ import pytest
 import ekotoba.dataset
 from ekotoba import cli
 from ekotoba.cli import DATA, NO_QUOTE_REASONS, main
-from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, entry_groups, load, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, LANGUAGES, TYPE_DOMAIN, entry_groups, load, normalise
 from pipeline import maintain
 from pipeline.records import LAST_ID_BEFORE_DESIGN
 from test_build import contents
@@ -267,13 +267,13 @@ def re_included_entries(dataset):
 
 
 def ids_with_wording_that_sexualises_minors(dataset):
-    """Return the ids of such records, and of such entries among those added since before the design words."""
+    """Return the ids of such records, those of types included, and of such entries among those added since before the design words."""
     is_forbidden = finder_of_wording_that_sexualises_minors()
     added = {entry_id for entry_id in dataset.entries if entry_id > LAST_ID_BEFORE_DESIGN}
     assert dataset.records and len(added) > 1150
     records = [
         entry_id
-        for entry_id, record in dataset.records.items()
+        for entry_id, record in [*dataset.records.items(), *dataset.types.items()]
         if is_forbidden(json.dumps(record, ensure_ascii=False))
     ]
     # The 17 tags that came back on 2026-12-25 are named after minors, which is what they mean.
@@ -314,6 +314,25 @@ def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(datas
     )
 
     assert ids_with_wording_that_sexualises_minors(planted) == ([word], [word])
+
+
+@pytest.mark.parametrize("language", LANGUAGES)
+@pytest.mark.parametrize("place", ["personality", "look", "period", "variations", "expectation"])
+def test_wording_that_sexualises_minors_is_caught_in_every_text_of_a_type(dataset, typed_dataset, place, language):
+    made_up = "ek-000201"  # of the small dataset; every text of it is invented
+    record = load(typed_dataset).types[made_up]
+
+    def found_with(text):
+        value = {**record["personality"]["zh"], "value": text}
+        [look, *others] = record["looks"]
+        planted = {
+            "look": {"looks": [{**look, "text": {**look["text"], language: value}}, *others]},
+            "period": {"looks": [{**look, "period": {**look["period"], language: text}}, *others]},
+        }.get(place) or {place: {**record[place], language: value}}
+        return ids_with_wording_that_sexualises_minors(replace(dataset, types={made_up: {**record, **planted}}))
+
+    assert found_with("ショタ") == ([made_up], [])
+    assert found_with("planted") == ([], [])
 
 
 def test_hair_texts_describe_nobody_as_an_object_of_desire(dataset):
@@ -1087,3 +1106,23 @@ def test_tag_narrower_than_its_word_is_unconfirmed(lookup, key, tag):
     entry = lookup("show", selected_ids()[key])[1]["entry"]
 
     assert (entry["danbooru_tag"]["value"], entry["danbooru_tag"]["confirmed_by"]) == (tag, None)
+
+
+# Stock characters
+
+
+def test_type_of_another_home_is_listed_under_its_home_and_its_origins_with_one_id(dataset, lookup):
+    shared = [dataset.entries[key] for key in dataset.types if dataset.entries[key]["domain"] != TYPE_DOMAIN]
+    places = {
+        entry["id"]: {entry["subcategory"]["value"], *(place["value"] for place in entry["secondary_categories"])}
+        for entry in shared
+    }
+    listed = {
+        place: [found["id"] for found in lookup("pool", "--subcategory", place)[1]["entries"]]
+        for place in set().union(*places.values())
+    }
+
+    assert shared
+    for entry_id, expected in places.items():
+        assert any(place.startswith("stock-character/") for place in expected), entry_id
+        assert {place: listed[place].count(entry_id) for place in expected} == dict.fromkeys(expected, 1), entry_id

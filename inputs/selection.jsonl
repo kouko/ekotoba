@@ -15678,3 +15678,6 @@
 {"id": "ek-015076", "key": "sparse_eyebrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015077", "key": "white_eyebrows", "status": "selected", "reason": null, "core": false}
 {"id": "ek-015078", "key": "eyebrows_visible_through_hair", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015079", "key": "type:martial_arts_grandmaster", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015080", "key": "type:femme_fatale", "status": "selected", "reason": null, "core": false}
+{"id": "ek-015081", "key": "type:vamp", "status": "selected", "reason": null, "core": false}
