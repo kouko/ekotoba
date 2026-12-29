@@ -6,7 +6,7 @@ Read "What to settle first" and "Choose a method", then the section of the chose
 
 A source without a label is professional practice: what an illustrator, designer, stylist or other professional does or teaches. `[convention]` marks commonly taught advice. None is a study. The order of the steps within a method, the drawing and the choice between methods are `[own suggestion]`.
 
-Every step is the same for male, female and neutral characters. Rule out no line, style, silhouette, garment or colour because of gender alone. Never reproduce the outfit of an existing character or a distinctive designer piece, whatever the method.
+Every step is the same for male, female and neutral characters. Rule out no line, style, silhouette, garment or colour because of gender alone.
 
 ## What to settle first
 
@@ -33,14 +33,16 @@ All of this section is `[own suggestion]`.
 | Options per part | A richly decorated or very recognisable costume; not ordinary daily clothes | Yes |
 | Fixed colour, Reference outfit, Carried object | Only when the outfit starts from it, see below | No |
 
-**What stays?** All that the user or an existing work decided for this outfit or for the character in general, and the features that identify the character. No step of any method exchanges it or takes it away. What was decided only for another outfit does not count.
+**What stays?** All that the user, or the work that the character belongs to, decided for this outfit or for the character in general, and the features that identify the character. No step of any method exchanges it or takes it away. What was decided only for another outfit does not count.
 
-**What does the outfit start from?** Only from something that stays because the user or an existing work decided it, or because a saved file has it as an identifying feature. If it was not decided for this very outfit, this occasion must also call for it.
+**Outfits of others.** Never bring in, on your own, the outfit of somebody else's character or a distinctive designer piece. What stays is kept as described, also a uniform from that work or a designer piece that the user names. One exception: if the user asks to copy the whole distinctive outfit of somebody else's character, keep its kinds of garment, change the distinctive parts, and tell the user what you changed and why. The user's own characters are not somebody else's.
+
+**What does the outfit start from?** Only from something that stays because the user or that work decided it, or because a saved file has it as an identifying feature. If it was not decided for this very outfit, this occasion must also call for it.
 
 - A garment: Lead item. A whole set, such as a uniform: Ready outfit. A reference or a carried object: the method of that name.
-- A colour that shows: Fixed colour.
-- A small accessory: Lead item, but only if the user wants it to stand out, or the user or a work says that the character is known by it.
-- Any other small accessory, a colour that the character hides, or a style: it only stays.
+- A colour that shows, unless it is meant only for hair, eyes, skin or make-up: Fixed colour.
+- A small accessory: Lead item, but only if the user wants it to stand out, or the user or that work says that the character is known by it.
+- Any other small accessory, a colour meant only for hair, eyes, skin or make-up, a colour that the character hides, or a style: it only stays.
 - Several of these: start from the one that affects the most garments. The others stay.
 - The user only wants the present outfit simpler or more ornate: Ready outfit, only its step 1. The most visible item stays too, and the shared steps change the density.
 
@@ -172,7 +174,7 @@ Hands over: the most visible item; for an accent only, what the other method han
    - **Its structure**: keep the kinds of garment and their proportions, and choose each garment anew. `[own suggestion]`
    - **One element**, such as a way of tying or layering: https://www.nikiwhittle.com/2020/05/8-tips-to-help-you-build-more-outfits-with-the-clothes-you-have.html.
    - **Several references**: take only the pieces that fit the character (a costume designer: https://interviewmagazine.com/fashion/natasha-newman-thomas-on-vintage-prada-bloody-feet-and-styling-the-idol).
-4. For each part, keep it, change it or drop it: https://youlookfab.com/2013/11/21/copycat-outfit-creation/. From an existing character or a designer piece, take single elements and change them on purpose: 双木樹, column 4 after p.101.
+4. For each part, keep it, change it or drop it: https://youlookfab.com/2013/11/21/copycat-outfit-creation/. "Outfits of others" says what may stay of somebody else's character or a designer piece. Otherwise take only single elements and change them on purpose: 双木樹, column 4 after p.101.
 5. Decide whether the result is still this character. If it would suit the person in the reference better, change more. `[own suggestion]`
 
 Hands over: the most visible item; if it stays close to the whole, the whole set.
@@ -201,13 +203,13 @@ Do these after every method.
 3. **Carried objects**, for every method. Settle how each is held, and where it stays and what holds it when it is not in use; a large blade needs a harness on the back: 紅木春 p.83. Change sleeves, straps and hems that would catch; string players choose fitted or short sleeves: https://www.hebeos.com/dressing-for-the-stage-a-style-and-gear-guide-for-string-players-who-perform-live.html `[convention]`. Look at the outline with and without the object. Write how it is held and where it stays in its own row, or under 平常的穿法. `[own suggestion]`
 4. **Adjust only if something is off.** Change one thing and compare, instead of starting again: https://autumlove.squarespace.com/blog/how-to-style-an-outfit. You can:
    - change a width (現代ファッション p.7), a length, a colour (佐倉おりこ p.15) or a material (https://oggi.jp/6518956 `[convention]`);
-   - repeat one colour of a pattern in another item: tia p.53;
+   - repeat one colour of a pattern in another item: tia p.53 `[convention]`;
    - put one motif on several items, the largest where the eye should go: いずっち p.113;
    - let the shoes repeat the colour of the top: miya p.79;
    - choose shoes that are wrong for the outfit on purpose: https://www.whowhatwear.com/wrong-shoe-theory.
 5. **At most one deliberate contrast** in the whole outfit, a wrong shoe or a clashing object included, and only with a reason in the character. `[own suggestion]`
 6. **Cut, details and wear**: "From outfit to details" in `costume.md`.
-7. **Take away the surplus**: what competes with the most visible item, and what nobody would miss. Enlarge what matters and simplify the rest: いずっち p.111. Small accessories are optional. `[own suggestion]`
+7. **Take away the surplus**: what competes with the most visible item, and what nobody would miss. Enlarge what matters and simplify the rest: いずっち p.110. Small accessories are optional. `[own suggestion]`
 8. **The outfit check** in `costume.md`.
 
 Numbers such as 7:3 or "three colours at most" never decide whether an outfit passes. `[own suggestion]`

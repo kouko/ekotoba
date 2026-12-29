@@ -176,6 +176,7 @@ principles, habits)—delegate to the **`motif-expansion`** skill by name using 
 builds (3+ categories), dispatch parallel `motif-expansion` lookups with a compact context
 brief so raw lookup output stays out of the main conversation. After assembling selections,
 apply **subtraction**（引き算）to keep the silhouette and the colours clear.
+If `motif-expansion` cannot be used, propose the options yourself and say so in the reply.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
   English. Split a look into single details first, such as one hair length.
