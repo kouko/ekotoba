@@ -396,7 +396,7 @@ def not_matched_exactly(dataset):
     """
     missed = []
     for entry_id, entry in dataset.entries.items():
-        searched = cli._searched_texts(entry, dataset.records.get(entry_id))
+        searched = cli._searched_texts(entry, dataset.records.get(entry_id), dataset.types.get(entry_id))
         for text in spellings(entry):
             match = cli._match(searched, cli._search_form(text).split())
             if match is None or match[0] > cli.EXACT_SYNONYM:
