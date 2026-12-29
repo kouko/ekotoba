@@ -89,7 +89,8 @@ later row with the same key and without these two, whose category then has no ef
     "references"  the pages that use the names, as in research.jsonl; needed with a name
                   or synonym. Each gets the address of the first page in its language,
                   or else of the first page
-    "source"      optional: the source id of the names, "web-page" when absent
+    "source"      optional: the source id of the names, "web-page" when absent. sources.json
+                  has it, also in the priority for names of each language given
     "name_evidence"   optional: [row of synonym-evidence.jsonl without "id"], about names
                   and synonyms of this row, each "supported" or "unsettled"
     "type"        a row of types.jsonl without "id", with every other field present, as
@@ -152,6 +153,7 @@ dropped claims may be absent, which means that there are none yet.
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -166,7 +168,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "plugin" / "skills" / "visual-lexicon"
 sys.path.insert(0, str(SKILL))  # `python -m` finds only the packages in the repository root
 
-from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, load, normalise
+from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, _check_type_links, load, normalise
 from pipeline.build import (
     CATEGORY_FIELDS, CHANGES, DROP_FIELDS, LIST_FIELDS, TAG_FIELDS, TEXT_FIELDS, BuildError, build, claim_id,
     dropped_id, value_hash,
@@ -380,7 +382,6 @@ def _fetch(arguments, places):
 def _add_words(arguments, places):
     """Validate, deduplicate, and append web or scanned-book word entries into inputs/."""
     import datetime
-    import re
 
     batch_path = Path(arguments.file)
     if not batch_path.is_file():
@@ -417,7 +418,7 @@ def _add_words(arguments, places):
             raise Refused(f"第 {idx} 行缺少合法的 key")
         if "origins" in row or "type" in row:
             with _naming_row(idx, key):
-                _check_type_word(row, origins, _read_books(inputs))
+                _check_type_word(row, origins, _read_json(inputs / "sources.json"))
             rows.append(row)
             continue
         if subcat not in subcat_meta:
@@ -475,6 +476,12 @@ def _add_words(arguments, places):
         if r.get("field") in ("visual_traits", "historical_background") and r.get("value")
     }
 
+    # The build compares keys in this form, and refuses a word whose key is an excluded or held tag.
+    taken = {normalise(r["key"]) for r in selection_rows if r["status"] != "retired"}
+    taken |= {normalise(r["key"]) for r in tables["decisions.jsonl"]}
+    for name in ("exclusions.jsonl", "held.jsonl"):
+        taken |= {normalise(r["tag"]) for r in read_rows(inputs / name, optional=True)}
+
     today = datetime.date.today().isoformat()
     added = enriched = skipped = 0
     typed = []  # (number of the row, row, id of its word, whether the word is new)
@@ -482,6 +489,9 @@ def _add_words(arguments, places):
     def create(key, names, subcat, secondary, source):
         """Add the rows of a new word and return its id."""
         nonlocal max_num
+        if normalise(key) in taken:
+            raise Refused(f"key「{key}」和已有的 key 或排除的標籤只差在寫法，請換一個")
+        taken.add(normalise(key))
         max_num += 1
         entry_id = existing_ids[key] = f"ek-{max_num:06d}"
         domain_id, cat_id = subcat_meta[subcat]
@@ -616,18 +626,17 @@ def _require(condition, reason):
         raise ValueError(reason)
 
 
-def _read_books(inputs):
-    return _read_json(inputs / "sources.json").get("books", {})
-
-
 def _words(row):
     """Return (field, language, word) for each name and synonym of a row with a type."""
     names = [("names", language, word) for language, word in row.get("names", {}).items()]
     return names + [("synonyms", language, word) for language, words in row.get("synonyms", {}).items() for word in words]
 
 
-def _check_type_word(row, origins, books):
-    """Check a row with a type, except what needs the ids of the words: its links and its row of types.jsonl."""
+def _check_type_word(row, origins, register):
+    """Check a row with a type, except what needs the ids of the words: its links and its row of types.jsonl.
+
+    `register` is the content of sources.json.
+    """
     optional = ("id", "names", "synonyms", "references", "source", "name_evidence")
     check_fields(row, "key", "origins", "type", optional=optional)
     given = row["origins"]
@@ -637,12 +646,20 @@ def _check_type_word(row, origins, books):
     _require(type(row["type"]) is dict, "type 必須是 JSON 物件")
 
     def check_pages(references):
-        check_basis({"origin_language": "en", "references": references, "origin_language_note": None}, books)
+        basis = {"origin_language": "en", "references": references, "origin_language_note": None}
+        check_basis(basis, register.get("books", {}))
 
+    for language, listed in row.get("synonyms", {}).items():
+        _require(type(listed) is list, f"synonyms 的 {language} 必須是清單")
     words = _words(row)
     for field, language, word in words:
         _require(language in LANGUAGES, f"{field} 語言代碼不合法：{language}")
         check_text(word)
+    source = row.get("source", PAGE_SOURCE)
+    _require(type(source) is str and source in register["sources"], f"source 沒有登記在 sources.json：{source}")
+    for language in {language for _, language, _ in words}:
+        is_ranked = source in register["priority"].get(f"names.{language}", [])
+        _require(is_ranked, f"source {source} 在 sources.json 沒有 {language} 名稱的優先順序")
     check_pages(row.get("references", []))
     _require(row.get("references") or not words, "有 names 或 synonyms，但缺少 references")
     given_words = {(language, word) for _, language, word in words}
@@ -653,6 +670,8 @@ def _check_type_word(row, origins, books):
         _require(verdict in ("supported", "unsettled"), f"name_evidence 的 verdict 不合法：{verdict}")
         check_pages(evidence["references"])
         _require(evidence["references"] or verdict == "unsettled", "name_evidence 缺少 references")
+    judged = [(evidence["language"], normalise(evidence["value"])) for evidence in row.get("name_evidence", [])]
+    _require(len(set(judged)) == len(judged), "name_evidence 對同一個名稱有兩項")
 
 
 def _add_types(typed, tables, ids, origins, places):
@@ -661,11 +680,12 @@ def _add_types(typed, tables, ids, origins, places):
     `ids` is {key: id} of every word and row; a new word has its rows already, but no
     names. Return whether each row changed anything, and what to tell the user.
     """
-    books = _read_books(places.inputs)
+    books = _read_json(places.inputs / "sources.json").get("books", {})
     selection = {row["id"]: row for row in tables["selection.jsonl"] if row["id"]}
     decisions = {row["key"]: row for row in tables["decisions.jsonl"]}
     types = {row["id"]: row for row in tables[TYPES]}
-    with_type = types.keys() | {entry_id for _, _, entry_id, _ in typed}
+    with_type = {entry_id for entry_id in types if selection.get(entry_id, {}).get("status") == "selected"}
+    with_type |= {entry_id for _, _, entry_id, _ in typed}
     present = cached(lambda: _previous_dataset(places.out)[0])
 
     def successor(entry_id):
@@ -677,10 +697,11 @@ def _add_types(typed, tables, ids, origins, places):
         _require(entry_id in with_type, f"連結的 {name} 沒有角色典型紀錄")
         return entry_id
 
-    pairs = {
-        frozenset((entry_id, successor(link["value"])))
-        for entry_id, row in types.items() for field in LINKS for link in row[field]
-    }
+    def links(entry_id, field):
+        ids = [successor(link["value"]) for link in types.get(entry_id, {}).get(field, [])]
+        return [{"value": linked} for linked in ids if linked in with_type]
+
+    linked_types = {entry_id: {field: links(entry_id, field) for field in LINKS} for entry_id in with_type}
     changes, notes = [], []
     for number, row, entry_id, is_new in typed:
         with _naming_row(number, row["key"]):
@@ -690,11 +711,8 @@ def _add_types(typed, tables, ids, origins, places):
             check_type_row(content, selection.keys(), books)
             is_changed = entry_id not in types
             if is_changed:
-                for other in (link["value"] for field in LINKS for link in content[field]):
-                    _require(other != entry_id, f"{entry_id} 連結到自己")
-                    pair = frozenset((entry_id, other))
-                    _require(pair not in pairs, f"和 {selection[other]['key']}（{other}）有兩個關係，一對只能寫一次")
-                    pairs.add(pair)
+                linked_types[entry_id] = content
+                _check_links(linked_types, selection)
                 types[entry_id] = content
                 tables[TYPES].append(content)
             elif types[entry_id] != content:
@@ -709,6 +727,15 @@ def _add_types(typed, tables, ids, origins, places):
     return changes, notes
 
 
+def _check_links(linked_types, selection):
+    """Check the links as the loaded dataset does, and name the words by their keys."""
+    try:
+        _check_type_links(linked_types)
+    except ValueError as error:
+        reason = re.sub(r"ek-\d+", lambda match: f"{selection[match[0]]['key']}（{match[0]}）", str(error))
+        raise ValueError(f"連結不合法：{reason}") from error
+
+
 def _type_row(entry_id, content, resolve):
     """Return the row of types.jsonl, with the ids of the linked types and the hashes of the checks."""
 
@@ -719,6 +746,8 @@ def _type_row(entry_id, content, resolve):
         return {language: given and part(field, given, language) for language, given in parts.items()}
 
     check_fields(content, *MARKS, *TYPE_TEXTS, "looks", *LINKS)
+    for field in (*MARKS, "looks", *LINKS):
+        _require(type(content[field]) is list, f"{field} 必須是清單")
     return {
         "id": entry_id,
         **{field: [part(field, given) for given in content[field]] for field in MARKS},
@@ -827,7 +856,8 @@ def _rebuild(arguments, places):
         print(problem)
     entry_changes = _changes_text(previous.entries if previous else {}, present.entries)
     record_changes = _changes_text(previous.records if previous else {}, present.records)
-    print(f"資料集已重建，共 {len(present.entries)} 筆：{entry_changes}；紀錄{record_changes}")
+    type_changes = _changes_text(previous.types if previous else {}, present.types)
+    print(f"資料集已重建，共 {len(present.entries)} 筆：{entry_changes}；紀錄{record_changes}；角色典型{type_changes}")
     print(f"需要你決定：{waiting} 項" + (f"，查看：{COMMAND} review" if waiting else ""))
     return 0
 

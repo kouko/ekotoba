@@ -277,6 +277,7 @@ def test_enrich_lexicon_dev_skill_and_symlink():
 # Types. All words, texts and pages here are invented.
 
 CAT = "ek-000001"  # a word of another domain, whose Chinese and English names come from tag lists
+EVIDENCE = {"language": "zh", "value": "type:bad", "verdict": "unsettled", "references": []}
 
 
 def checked(value, *independent, **changes):
@@ -362,6 +363,7 @@ def test_new_types_keep_the_pages_and_check_of_each_value(add, inputs, tmp_path)
     code, text = add(hermit, typed_row("type:master"), typed_row("type:cat", id=CAT, names={}, references=[]))
 
     assert code == 0 and "新增 2 筆" in text and "補角色典型 1 筆" in text
+    assert "角色典型新增 3 筆、變更 0 筆、移除 0 筆" in text
     dataset = load(tmp_path / "built" / "data")
     entry, record = dataset.entries["ek-000003"], dataset.types["ek-000003"]
     assert entry["subcategory"]["value"] == "stock-character/wuxia-stage"
@@ -409,11 +411,20 @@ def test_new_types_keep_the_pages_and_check_of_each_value(add, inputs, tmp_path)
         ({"type_changes": {"broader": [part("type:bad")]}}, "type:bad"),
         ({"type_changes": {"broader": [part("type:good")], "similar": [part("type:good")]}}, "type:good"),
         ({"type_changes": {"similar": [part("type:linked")]}}, "type:linked"),
+        ({"synonyms": {"zh": "蛇蠍女"}}, "synonyms"),
+        ({"type_changes": {"looks": {}}}, "looks"),
+        ({"type_changes": {"roles": [part("ally"), part("ally")]}}, "roles"),
+        ({"type_changes": {"genres": [part("wuxia"), part("wuxia")]}}, "genres"),
+        ({"source": "unknown-site"}, "source"),
+        ({"source": ["web-page"]}, "source"),
+        ({"source": "ekotoba"}, "source"),  # a source of the register, but not one of Chinese names
+        ({"name_evidence": [EVIDENCE, {**EVIDENCE, "references": [page("ja")], "verdict": "supported"}]}, "name_evidence"),
     ],
     ids=["unknown-origin", "no-origin", "origin-twice", "no-type", "unknown-id", "no-name", "name-without-page",
          "forbidden-name-page", "plain-field", "unknown-role", "unknown-genre", "text-without-page", "no-chinese",
          "look-without-period", "forbidden-text-page", "unresolved-link", "link-to-no-type", "link-to-itself",
-         "two-relations", "pair-given-from-both-sides"],
+         "two-relations", "pair-given-from-both-sides", "synonyms-no-list", "looks-no-list", "role-twice", "genre-twice",
+         "unknown-source", "source-no-text", "source-without-such-names", "two-verdicts-on-a-name"],
 )
 def test_wrong_type_row_is_named_and_nothing_is_written(add, inputs, changes, reason):  # noqa: F811
     before = contents(inputs)
@@ -438,11 +449,43 @@ def test_origin_needs_a_type(add, inputs):  # noqa: F811
     assert contents(inputs) == before
 
 
-def test_rows_that_the_build_refuses_are_not_stored(add, inputs, tmp_path):  # noqa: F811
+@pytest.mark.parametrize("options", [(), ("--no-rebuild",)])
+def test_rows_that_the_build_refuses_are_not_stored(add, inputs, tmp_path, options):  # noqa: F811
     before = contents(inputs), contents(tmp_path / "built")
     circle = [typed_row(f"type:{name}", {"broader": [part(f"type:{other}")]}) for name, other in ("ab", "bc", "ca")]
 
-    code, text = add(*circle)
+    code, text = add(*circle, options=options)
 
-    assert code == 1 and "沒有儲存任何變更" in text
+    assert code == 1 and "沒有儲存任何變更" in text and "type:a" in text
     assert (contents(inputs), contents(tmp_path / "built")) == before
+
+
+@pytest.mark.parametrize(
+    ("merged_into", "links"),
+    [(CAT, {"broader": [part("type:c")]}), (None, {"similar": [part("type:a")]})],
+    ids=["circle-by-a-merger", "link-to-a-retired-type"],
+)
+def test_links_are_checked_against_the_retired_types(add, inputs, merged_into, links):  # noqa: F811
+    chain = [typed_row("type:b", {"broader": [part("type:a")]}), typed_row("type:c", {"broader": [part("type:b")]})]
+    assert add(typed_row("type:a"), *chain, options=["--no-rebuild"])[0] == 0
+    edit_rows(inputs / "selection.jsonl", "key", "type:a", status="retired", merged_into=merged_into)
+    before = contents(inputs)
+
+    code, text = add(typed_row("type:cat", links, id=CAT, names={}), options=["--no-rebuild"])
+
+    assert code == 1 and "（type:cat）" in text and "type:" in text.partition("（type:cat）")[2]
+    assert contents(inputs) == before
+
+
+@pytest.mark.parametrize("has_type", [True, False])
+def test_key_that_differs_only_in_its_spelling_is_refused(add, inputs, has_type):  # noqa: F811
+    before = contents(inputs)
+    plain = {
+        "key": "Cat_Ears", "subcategory": "any/first", "names": {"zh": "貓耳"}, "visual_traits": {"zh": "貓耳。"},
+        "references": [page("ja")],
+    }
+
+    code, text = add(typed_row("Cat_Ears") if has_type else plain, options=["--no-rebuild"])
+
+    assert code == 1 and "Cat_Ears" in text
+    assert contents(inputs) == before

@@ -70,8 +70,8 @@ A link to a merged id becomes one to its successor, and keeps its check. A link 
 an entry that lost its category is left out, as the build reports that entry.
 `ekotoba.dataset.load`, which checks every built dataset, refuses the rest: a link to
 an entry without a type record, retired or not, to the type itself, two links between
-one pair, a cycle of broader types, a value twice in a list, and a type without an
-origin. Removing the source "ekotoba-research" removes all types.
+one pair, a cycle of broader types, and a type without an origin. Removing the source
+"ekotoba-research" removes all types.
 """
 
 import json
@@ -176,6 +176,7 @@ def check_type_row(row, known, books):
     for field, known_values in MARKS.items():
         for part in row[field]:
             _check(part["value"] in known_values, f"{field} has the unknown value {part['value']!r}")
+        _check(len({part["value"] for part in row[field]}) == len(row[field]), f"{field} has a value twice")
     for field in TYPE_TEXTS:
         _check_text_parts(row[field], field, books)
     for look in row["looks"]:
