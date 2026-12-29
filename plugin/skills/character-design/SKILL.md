@@ -183,16 +183,22 @@ All lookups go through the `visual-lexicon` skill. Call it by name, or read
 `../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or
 write a tag from memory.
 
-When an open or vague brief needs motif proposals, call `motif-expansion` by name
-using Stream A (character/performance-first); do not cross-read its internal files.
-For integrated alternatives request `scope: whole-character`, passing the current
+Whenever a non-plain character enters visual form exploration with open
+appearance choices — even when the brief already names a specific era, role, or
+premise — invoke `motif-expansion` by name (`scope: whole-character`, Stream A,
+character/performance-first) to vary from stock templates using real local
+lexicon vocabulary; do not cross-read its internal files. Pass the current
 stage, user-fixed and open choices, goal and roughness. For a local question,
-request only that scope and include the retained whole-character context. Do not
-assemble a whole character by independently picking one unusual item per category.
-Combination, optional contrast and amplification serve the person's intent,
-recognition and coherence; no proposal must use contrast. Keep raw lookup output
-out of the conversation. After integration, remove surplus cues that compete.
-If `motif-expansion` cannot be used, propose the options yourself and say so in the reply.
+request only that scope and include the retained whole-character context. Plain
+characters, already fully-fixed looks, and local edits to saved characters do
+not trigger whole-character motif expansion or sampling. Do not assemble a whole
+character by independently picking one unusual item per category. Combination,
+optional contrast and amplification serve the person's intent, recognition and
+coherence; no proposal must use contrast. Keep raw lookup output out of the
+conversation. After integration, remove surplus cues that compete. If
+`motif-expansion` or `visual-lexicon` cannot be used, still propose
+archetype-varied options yourself, state plainly that lexicon lookup and
+sampling did not run, and leave terms/tags unconfirmed without fabricating tags.
 
 Design proposals are not verified vocabulary. Early lookup is allowed only when
 it helps the current choice, such as understanding a fashion style; defer
