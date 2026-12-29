@@ -51,9 +51,10 @@ REQ-18 — Compared before and after
 - The method and how it was chosen stay in the conversation, like the lines of the checks: a later reader needs the outcome, not the route (agent-decided).
 - Drawing uses any random command that the host has. Order among fixed parts, drawing itself and the shared order after a method have no source and are marked `[own suggestion]`.
 - A signature or user-fixed large object is known before the large shape is settled; every other object is a condition for the outfit. Step 6 keeps the wording of objects and the places of colours.
+- A second draw settles the most visible item among three candidates, because in trial round 1 the same jacket came back under three methods (agent-decided).
 - `motif-expansion` proposes styles and lead items inside the style that the user fixed, and never replaces a fixed one.
 - Sourced numbers such as 7:3 or three colours are not used as pass or fail. The remark "3-colour balance" in `SKILL.md` is corrected.
-- A reference outfit counts only when the user supplies it. Existing characters and distinctive designer pieces are not reproduced.
+- A reference outfit counts only when the user supplies it. The AI brings in no outfit of somebody else's character and no distinctive designer piece on its own; what the user or the character's own work decided stays. A request to copy such a whole outfit keeps the kinds of garment and changes the distinctive parts.
 - Meanings of shapes are worded as tendencies: sources disagree and experimental support is limited.
 - PRINCIPLES non-negotiables 1 and 2 pin REQ-17: every web claim is opened at its original page before it enters the skill.
 - The outfit check gains coordination, line, shoes and carrying. It keeps the limit of two rounds.

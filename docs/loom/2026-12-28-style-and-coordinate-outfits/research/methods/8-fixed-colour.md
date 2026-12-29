@@ -49,7 +49,7 @@ No source states a rule for choosing among A to D. One stylist rejects colour as
 
 ### B. Accent only
 
-**B1. Neutral first, colour last** (advice, unsigned on the page read) https://allabout.co.jp/gm/gc/520621/
+**B1. Neutral first, colour last** (Matsumoto Hanae 松本英恵, colour coordinator, guide of the site; advice) https://allabout.co.jp/gm/gc/520621/
 1. Build a calm base (navy, beige, grey, black or white).
 2. Add one accent on a small item: bag, sandals, cap, shoulder-draped cardigan.
 3. Match its warmth or coolness to the base; a deep version of the colour looks more adult.
