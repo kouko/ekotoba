@@ -1,6 +1,6 @@
 # 角色設計：主要線條與整套穿搭 — 我試了什麼、結果如何
 
-Tried on 2026-12-29, in a clean copy of the project at fd120f5. 每一項怎麼試、得到什麼：`docs/loom/2026-12-28-style-and-coordinate-outfits/evidence/acceptance-test-evidence.md`。
+Tried on 2026-12-29, in a clean copy of the project at f83ce4b. 每一項怎麼試、得到什麼：`docs/loom/2026-12-28-style-and-coordinate-outfits/evidence/acceptance-test-evidence.md`。
 
 試做由三個沒有參與製作的 AI 進行：它們照新的做法設計角色，再對照條件判斷。**全部只看文字，沒有畫成圖片**，所以好不好看仍要由你判斷。
 

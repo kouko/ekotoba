@@ -1,9 +1,9 @@
 # Leading line and whole outfits — acceptance test evidence
 
-Tried on 2026-12-29, in a clean copy of the project at fd120f5.
+Tried on 2026-12-29, in a clean copy of the project at f83ce4b.
 
 Three testers who had not made the change split the rows. The first run was at
-e99c6a4; the re-runs were at 9c764cb and fd120f5. Their notes follow word for
+e6005b0; the re-runs were at 639a3bc and f83ce4b. Their notes follow word for
 word, only with lower heading levels. The "ev/", "runs/", "work/", "rework/"
 and "rework2/" files that they name were temporary and are not kept; the
 quotes here back the verdicts. In the report, row 17 is `works` by the re-run;
@@ -14,15 +14,15 @@ its first verdict was `partly`.
 | 1, 2, 3, 6, 9, 10, 12, 13 | First run, tester A |
 | 4, 5, 7, 11, 14, 16 | First run, tester B |
 | 8, 15, 17, 18 | First run, tester C |
-| 17, 18 again | Re-run at 9c764cb, tester C |
-| 16 again, UI flows | Re-run at 9c764cb, tester B |
-| 1 and 16 again | Re-run at fd120f5, tester B |
+| 17, 18 again | Re-run at 639a3bc, tester C |
+| 16 again, UI flows | Re-run at 639a3bc, tester B |
+| 1 and 16 again | Re-run at f83ce4b, tester B |
 
-## First run at e99c6a4, tester A
+## First run at e6005b0, tester A
 
 ### Tester A - rows
 
-Tested commit e99c6a4800cc25f76efe78c776e1a3a515988129, clean copy made with git archive.
+Tested commit e6005b04d3d2ec184f90744efc16ddd3ddd675b8, clean copy made with git archive.
 Runs (full text in ev/): run1 school girl, run2 florist, run3 passer-by = complete replies; run4 no program and no lookup, run5 faction line and mismatch = short targeted runs, only the affected parts written.
 Limits for every row: one AI both followed the skill and judged the reply; five characters are a small sample; nothing was drawn as a picture. In run2 and run5 the `motif-expansion` proposals were made in a short form (style and garment lookup, no random sample and no mandala grid). No automated test was run by this tester.
 
@@ -116,11 +116,11 @@ Came back: no row 主要線條 or 設計重點; below the settings only 「這�
 #### Findings
 - nit, spec UI flows, "Quick, nothing fixed": the example brief is a school girl and promises a style with its reason, while REQ-5 and the skill give a uniform none. Fix: use a brief without a uniform, or add "or, for a uniform, why there is none".
 
-## First run at e99c6a4, tester B
+## First run at e6005b0, tester B
 
 ### Tester B — rows 4, 5, 7, 11, 14, 16 and eleven UI flows
 
-Tested commit: e99c6a4800cc25f76efe78c776e1a3a515988129, clean copy made with `git archive`.
+Tested commit: e6005b04d3d2ec184f90744efc16ddd3ddd675b8, clean copy made with `git archive`.
 Setup: the skill needs no install. The vocabulary command (`find`, `show`, `design`, `check`) and the draw command ran in the clean copy.
 
 How every row was tried: one tester acted as the AI that follows the skill, played the user where needed, and then judged the replies. No picture was made. The tests of the skill only check its texts (fields, sources, file names), so no existing test covers these rows, and none was run. The complete suite was still running elsewhere; nothing is claimed about it.
@@ -215,11 +215,11 @@ Verdict: works
 
 Slip of the tester, not of the skill: in run C the first version only suggested a change to the tester's own orange waistcoat, although the rules say to revise it. It was then revised, and the run records both.
 
-## First run at e99c6a4, tester C
+## First run at e6005b0, tester C
 
 ### Rows of tester C: 8, 15, 17, 18
 
-Tested commit: e99c6a4800cc25f76efe78c776e1a3a515988129, in a clean `git archive` copy.
+Tested commit: e6005b04d3d2ec184f90744efc16ddd3ddd675b8, in a clean `git archive` copy.
 Setup: the skill files load and the lexicon command runs in the copy. No test suite was run; no suite result is claimed.
 No row was settled by automated tests.
 
@@ -352,11 +352,11 @@ Read `trials.md` and recomputed its claims from the saved replies: before (6), r
 - 最後定稿的版本只重試了女高中生（一次）、樂手和獵人；沒有重試男性編輯，也沒有讓同一個角色重複三次。
 - 抽選過程是執行的 AI 自己回報的，沒有紀錄可以查。
 
-## Re-run on 2026-12-29, at 9c764cb, tester C
+## Re-run on 2026-12-29, at 639a3bc, tester C
 
 ### Re-run of tester C: rows 8, 15, 17, 18
 
-Tested commit: 9c764cb788a9d21b1e2b143487a8618b9a250b59 (fix range e99c6a4..9c764cb), in a fresh `git archive` copy.
+Tested commit: 639a3bc2927e9af12e14e04781c913bb8d7c0e10 (fix range e6005b0..639a3bc), in a fresh `git archive` copy.
 Setup: the skill files are readable and the lexicon command runs in the copy (`check necktie` confirmed). No test suite was run; no suite result is claimed.
 
 #### For the report's table
@@ -420,11 +420,11 @@ None. The limits listed in `rows.md` remain; no trial was rerun on this commit.
 
 The fix changes source labels, a sentence on sources in `costume.md`, one wording in the spec, and two notes on keeping 主要線條 correct when a garment is replaced or a character has several outfits. None of these touches a method's steps, the choice of method or a rule on gender.
 
-## Re-run on 2026-12-29, at 9c764cb, tester B
+## Re-run on 2026-12-29, at 639a3bc, tester B
 
 ### Tester B — re-run after the fix
 
-Tested commit: 9c764cb788a9d21b1e2b143487a8618b9a250b59 (range e99c6a4..9c764cb), clean copy in `repo2/`, made with `git archive`. The vocabulary command ran there; the draw command ran as before.
+Tested commit: 639a3bc2927e9af12e14e04781c913bb8d7c0e10 (range e6005b0..639a3bc), clean copy in `repo2/`, made with `git archive`. The vocabulary command ran there; the draw command ran as before.
 
 What the diff changes: one sentence in the redesign rule of SKILL.md, one sentence for 主要線條 in fields.md, labels for the kind of source in body.md, costume.md and outfit-styling.md, one flow in spec.md, and trials.md (not read). No step, method, branch or check changes.
 
@@ -450,7 +450,7 @@ Verdict: works (re-tested)
 | One change in an earlier file | works | 只改鞋子和它的顏色，沒有補上新欄位。 | `rework/snap/old0.md` to `rework/characters/舊檔.md` |
 | Quick, nothing fixed (changed text) | works | 女高中生的設定完整；她穿制服，所以沒有風格名稱並說明了原因，其他說明也都有。 | tester A's `a/ev/run1-schoolgirl.md` |
 
-The last one is judged from tester A's reply made at e99c6a4, not run again; the fix changes no rule that it depends on. It has 主要線條 with reason and places; 設計重點 with density, the cardigan as most visible item and its support, and no style; the line for the line; 「用程式從…四種抽出」; why the outfit works together, with 「這套是制服，所以沒有現代穿搭風格的名稱」; the check lines and the question about saving. The new text of the flow allows exactly this.
+The last one is judged from tester A's reply made at e6005b0, not run again; the fix changes no rule that it depends on. It has 主要線條 with reason and places; 設計重點 with density, the cardigan as most visible item and its support, and no style; the line for the line; 「用程式從…四種抽出」; why the outfit works together, with 「這套是制服，所以沒有現代穿搭風格的名稱」; the check lines and the question about saving. The new text of the flow allows exactly this.
 
 #### Carried over
 
@@ -472,11 +472,11 @@ The last one is judged from tester A's reply made at e99c6a4, not run again; the
 - The two earlier nits are closed.
 - nit, SKILL.md, "Change a saved character": it says that all else stays word for word, and that the words of a pointer change only if its short name no longer fits. The new sentence in fields.md wants the outfit's name once there are two outfits, so adding a second outfit has to touch the saved 主要線條 row. SKILL.md does not say so, and another AI may leave the row as it was. The row would still lead to a real garment, only without saying of which outfit. Fix: say in the rule for another outfit that 主要線條 gets the name of the first outfit.
 
-## Re-run on 2026-12-29, at fd120f5, tester B
+## Re-run on 2026-12-29, at f83ce4b, tester B
 
 ### Tester B — second re-run
 
-Tested commit: fd120f52430ae56166a05aec3bfd2fb798d72e8d (range 9c764cb..fd120f5), clean copy in `repo3/`, made with `git archive`. The vocabulary command and the draw command ran.
+Tested commit: f83ce4b7caf862e07b16488a3fecd8867b1489ee (range 639a3bc..f83ce4b), clean copy in `repo3/`, made with `git archive`. The vocabulary command and the draw command ran.
 
 What the diff changes: the form of 主要線條 in fields.md (a garment always names its outfit), one `[convention]` label in outfit-styling.md, and one research note under docs. SKILL.md, spec.md and the tests are unchanged.
 

@@ -9,10 +9,10 @@ followed a fix of ten defects that an adversarial reading of the text had found.
 | Round | Skill at | Briefs |
 |---|---|---|
 | Before | 44399f6 | all six |
-| 1 | 8d73d79 | all six |
-| 2 | bf828d4 | all six |
-| 3 | 972f02d | the student, three times |
-| 4 | 6d1474d | the student once, the musician, the hunter, and four new briefs |
+| 1 | ae12c9e | all six |
+| 2 | 8d3004b | all six |
+| 3 | 79316a5 | the student, three times |
+| 4 | 5f55022 | the student once, the musician, the hunter, and four new briefs |
 
 Briefs, quoted in full:
 
@@ -81,12 +81,12 @@ result were checked only by reading the text.
 
 1. Round 1: three methods still led to the same jacket, all six leading lines
    were straight, and two uniforms had no style without saying why. Fixed in
-   bf828d4: three candidates of different kinds and a draw for the most visible
+   8d3004b: three candidates of different kinds and a draw for the most visible
    item, a different line for each direction, and a reason when no style is named.
 2. Round 2: one student got no draw, because the agent took the uniform that it
-   had chosen itself for something fixed. Fixed in 972f02d.
+   had chosen itself for something fixed. Fixed in 79316a5.
 
-The ten defects of the adversarial reading are fixed in 6d1474d.
+The ten defects of the adversarial reading are fixed in 5f55022.
 
 ## What remains
 

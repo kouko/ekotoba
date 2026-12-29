@@ -1,5 +1,5 @@
 # Leading line and outfit methods — spec
-intent: 2026-12-28-style-and-coordinate-outfits@c0e1141
+intent: 2026-12-28-style-and-coordinate-outfits@aff781e
 confirmed-behavior: 2026-12-29 @a662b95
 pre-build-review: not-required — instructions, one template row and field definitions of one skill change; saved files stay readable, no dataset, command or public contract changes
 
