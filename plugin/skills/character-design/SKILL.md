@@ -87,7 +87,7 @@ settled as plain.
    From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
 3. **背景, if wanted, and the impressions; then a special colour**, as in "A special colour": only with a concrete reason in
    this person; for a plain character, only if the user gave colour and reason.
-4. **Body, face and hair.**
+4. **Body, face and hair.** Do not add a scar solely to make a character recognisable; prefer a distinctive form of an existing facial feature. Add a scar only when the user specifies it or the character's established circumstances give a concrete reason.
 5. **Clothes.** Settle first what the character carries. Then follow `references/outfit-styling.md`, which
    sends you on to `references/costume.md`; for a plain character only "Start from identity" in the latter.
 6. **The rows of the carried objects, then the place of the colours**, as in "Place of the colours".
@@ -277,7 +277,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
 - A file may have no 人物核心, 主要線條, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
-  unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. If there is
+  unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. An earlier file may also still use the combined `痣、傷疤與固定配件` section; preserve it when reading or editing without converting its format unless the user asks. If there is
   no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
   辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
   outfit. Directions for a file without a core start from 個性 and 背景.
