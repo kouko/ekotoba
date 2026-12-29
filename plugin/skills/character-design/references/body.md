@@ -4,7 +4,9 @@ Use this file to describe the body in words that can be seen. Usual posture and 
 
 ## Shape language
 
-Lines and shapes tend to give the impressions below: https://www.21-draw.com/shape-language-for-strong-character-design/. These are tendencies, not fixed meanings; a round figure can be the villain: https://www.waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf. The features in the last column are `[own suggestion]`.
+A source without a label in this section is professional practice: what a character designer, animator or game studio does or teaches. `[convention]` marks commonly taught advice. None is a study.
+
+Lines and shapes tend to give the impressions below: https://www.21-draw.com/shape-language-for-strong-character-design/ `[convention]`. These are tendencies, not fixed meanings; a round figure can be the villain: https://www.waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf `[convention]`. The features in the last column are `[own suggestion]`.
 
 | Line (shape) | Tends to feel | Features that can carry it |
 |---|---|---|
@@ -12,7 +14,7 @@ Lines and shapes tend to give the impressions below: https://www.21-draw.com/sha
 | Straight (square) | Stable, sturdy, reliable | Broad straight shoulders, square jaw, blunt hair ends, straight-cut garments |
 | Pointed (triangle) | Quick, sharp, dangerous | Pointed chin, narrow waist under wide shoulders, spiky hair ends, pointed collar or shoe toe |
 
-A **leading line** is one of these lines, or a mix of them, that several parts of one character share. The same line in hair, clothes, shoes and a carried item gives unity: いずっち p.83. This and the pages below are professional practice and teaching, not research. A leading line is optional, and a plain character has none. The order of the steps is `[own suggestion]`.
+A **leading line** is one of these lines, or a mix of them, that several parts of one character share. The same line in hair, clothes, shoes and a carried item gives unity: いずっち p.83. A leading line is optional, and a plain character has none. The order of the steps is `[own suggestion]`.
 
 1. **Choose it.** If the user, the work or the character's faction already has a line style, follow it; one game studio sets the lines for each faction: https://www.warframe.com/en/steamworkshop/content-creator-art-style-guide. Otherwise take it from the personality and the story: いずっち p.106, 130. The reason is something this person does, wants, loves or hides, not one trait word. Without directions to compare, look for reasons for two different lines before you decide. If nothing gives a reason for a line, or the user wants none, choose none. `[own suggestion]`
 2. **Give it to a few parts** that really have a choice, such as hair, brows, collar, cut, shoes, an accessory or a weapon, and leave the others ordinary. For a realistic modern person use only forms that such people really wear, and no odd outline. `[own suggestion]`

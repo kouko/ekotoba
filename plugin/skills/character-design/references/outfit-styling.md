@@ -4,7 +4,7 @@ Use this file to work out a whole outfit: a first one, another one, or a redesig
 
 Read "What to settle first" and "Choose a method", then the section of the chosen method, then "Shared steps". Do not read the other methods, except to prepare directions.
 
-The books and pages cited here are professional practice or convention; none is research. The order of the steps within a method, the drawing and the choice between methods are `[own suggestion]`.
+A source without a label is professional practice: what an illustrator, designer, stylist or other professional does or teaches. `[convention]` marks commonly taught advice. None is a study. The order of the steps within a method, the drawing and the choice between methods are `[own suggestion]`.
 
 Every step is the same for male, female and neutral characters. Rule out no line, style, silhouette, garment or colour because of gender alone. Never reproduce the outfit of an existing character or a distinctive designer piece, whatever the method.
 
@@ -62,7 +62,7 @@ If the user switches to another large shape, keep the method and the item unless
 ## Wardrobe
 
 1. Settle how this person gets clothes: new or second-hand, within which price range (a costume designer: https://cupofjo.com/2019/06/fleabag-costume-designer-jumpsuit/); bought, made or given, or chosen by someone else (a film director: https://www.fashionsnap.com/article/2026-02-17/senken-akiko-ooku/).
-2. Name where they spend most of their time and which activities matter most: https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/fcs2820.pdf.
+2. Name where they spend most of their time and which activities matter most: https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/fcs2820.pdf `[convention]`.
 3. List in your notes the clothes that they own, before you decide what is worn (a film director: https://soen.tokyo/interview/materialists-cs20260528/). A short list is enough. `[own suggestion]`
 4. Take a usual day of theirs: first its weather, then its plan (an image consultant: https://insideoutstyleblog.com/2018/02/step-by-step-guide-to-putting-outfits-together.html).
 5. Take the three candidates from the list: items that this person would want to wear on that day (same page).
@@ -132,7 +132,7 @@ Hands over: the whole set.
    - **Three or more**: give this one a palette or kind of fabric of its own (a costume designer: https://www.highsnobiety.com/p/friends-outfits-debra-mcguire-interview/).
    - **A team**: share one garment and vary the others (stage costumes: https://www.fashionsnap.com/article/kawaii-idol-costume-osarecompany/), or share one accent colour in different amounts: えびも p.75.
 3. Choose a direction that nobody in the list has and that suits this person. `[own suggestion]`
-4. Write in your notes what is shared and what differs: メンズ萌え p.171. Keep at least one shared point. `[own suggestion]`
+4. Write in your notes what is shared and what differs: メンズ萌え p.171 `[convention]`. Keep at least one shared point. `[own suggestion]`
 5. Compare all of them side by side (a costume designer: https://heywhatevernevermind.substack.com/p/will-trent-costume-designer-interview).
 
 Hands over: the most visible item; in a team with a shared garment, the whole set.
@@ -141,7 +141,7 @@ Hands over: the most visible item; in a team with a shared garment, the whole se
 
 1. Fix the image of the person and the rough shape before any detail: 佐倉おりこ p.14–15. Choose one element that unites the parts, such as a motif or a form. `[own suggestion]`
 2. List the parts of the body and drop those that need nothing: 双木樹 p.140.
-3. Think of at least three options per part, so that they can be exchanged: https://medibangpaint.com/use/2021/07/easy-way-for-anyone-to-design-a-costume/. Do so only for the large parts. `[own suggestion]`
+3. Think of at least three options per part, so that they can be exchanged: https://medibangpaint.com/use/2021/07/easy-way-for-anyone-to-design-a-costume/ `[convention]`. Do so only for the large parts. `[own suggestion]`
 4. Compare combinations, not single parts. `[own suggestion]`
    - **Two are equally good**: take the one with the clearer outline. `[own suggestion]`
    - **No combination holds together**: go back to the uniting element. `[own suggestion]`
@@ -198,9 +198,9 @@ Do these after every method.
    - The most visible item, by "Three candidates" if it is still open: build outward from it, neighbour by neighbour, small things last (現代ファッション p.6). Keep the rest plain: miya p.23.
    - A whole set: unless the method settled the most visible item, mark the one that says most about the person. Do not rebuild the set around it. `[own suggestion]`
 2. **Layers.** Decide whether the outer or the inner layer leads. Both may lead if they point the same way: 佐倉おりこ p.120.
-3. **Carried objects**, for every method. Settle how each is held, and where it stays and what holds it when it is not in use; a large blade needs a harness on the back: 紅木春 p.83. Change sleeves, straps and hems that would catch; string players choose fitted or short sleeves: https://www.hebeos.com/dressing-for-the-stage-a-style-and-gear-guide-for-string-players-who-perform-live.html. Look at the outline with and without the object. Write how it is held and where it stays in its own row, or under 平常的穿法. `[own suggestion]`
+3. **Carried objects**, for every method. Settle how each is held, and where it stays and what holds it when it is not in use; a large blade needs a harness on the back: 紅木春 p.83. Change sleeves, straps and hems that would catch; string players choose fitted or short sleeves: https://www.hebeos.com/dressing-for-the-stage-a-style-and-gear-guide-for-string-players-who-perform-live.html `[convention]`. Look at the outline with and without the object. Write how it is held and where it stays in its own row, or under 平常的穿法. `[own suggestion]`
 4. **Adjust only if something is off.** Change one thing and compare, instead of starting again: https://autumlove.squarespace.com/blog/how-to-style-an-outfit. You can:
-   - change a width (現代ファッション p.7), a length, a colour (佐倉おりこ p.15) or a material (https://oggi.jp/6518956);
+   - change a width (現代ファッション p.7), a length, a colour (佐倉おりこ p.15) or a material (https://oggi.jp/6518956 `[convention]`);
    - repeat one colour of a pattern in another item: tia p.53;
    - put one motif on several items, the largest where the eye should go: いずっち p.113;
    - let the shoes repeat the colour of the top: miya p.79;

@@ -31,9 +31,9 @@ The students are from round 3, the others from round 2.
 | Leading line with reason and places | 0 | 6 |
 | Outfit method and how it was chosen are told | 0 | 6 |
 | Fashion style named, or the reason for none given | 0 | 6: City Boy, 復古, 戶外風; three uniforms without a style |
-| Most visible item named with what supports it | standout part in the file for 6; what supports it only in some replies | 6, in the file |
+| Most visible item named with what supports it | 6: the standout part in the file, what supports it only in the reply | 6, in the file |
 | Trace of wear or a personal way of wearing | 6 | 6 |
-| Red of the musician kept | small areas: the instrument and socks | the largest garment |
+| Red of the musician kept | about 30%: the accordion and the socks | the largest garment |
 | Long blade of the hunter | carried on the back, padded shoulder | the same, with a slit scabbard so that it can be drawn |
 
 What each new outfit came from:

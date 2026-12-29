@@ -76,7 +76,7 @@ REQ-18 — Compared before and after
 ## UI flows
 | Case | What the user does | What they see |
 |---|---|---|
-| Quick, nothing fixed | says 「幫我設計一個女高中生，其他你決定」 | the complete settings with 主要線條 and, under 設計重點, the style, its reason and the most visible item; below them one line each for the line, the method and how it was chosen, and why the outfit works together; then the check lines and the question about saving, as today |
+| Quick, nothing fixed | says 「幫我設計一個女高中生，其他你決定」 | the complete settings with 主要線條 and, under 設計重點, the style and its reason, or no style if she wears a uniform (REQ-5), and the most visible item; below them one line each for the line, the method and how it was chosen, and why the outfit works together; then the check lines and the question about saving, as today |
 | No leading line | same, and none suits the character | no row 主要線條; one line below says why |
 | No random program | same, where no command can run | the same settings; the method line says that the AI chose it and did not draw |
 | Detailed, line | says 「我想慢慢討論」 | the three large-shape directions as today, each now also naming its line; no separate question about the line |

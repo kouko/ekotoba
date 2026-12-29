@@ -295,7 +295,8 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
   present one; without 設計重點, judge it from the garments. At the last step it stays: make the
   most visible item clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
-  outfit checks. Update 整套輪廓 and 設計重點 only if they exist; without 設計重點, name style, density and
+  outfit checks. If 主要線條 points to a garment that is replaced, update that place or take it out. Update
+  整套輪廓 and 設計重點 only if they exist; without 設計重點, name style, density and
   most visible item in the reply. For a plain character follow "Start from identity" in `references/costume.md`
   instead. Show and write a redesign like another outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
