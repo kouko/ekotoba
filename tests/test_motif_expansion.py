@@ -61,3 +61,40 @@ def test_motif_expansion_includes_mandala_and_random_sampling():
     assert "working notes" in text.lower()
     assert "詞庫未收；標籤未確認" in text
     assert "動漫標籤" not in text
+
+
+def _whole_character_section(text: str) -> str:
+    start = text.index("### Integrated whole-character proposals")
+    end = text.index("### Default category workflow")
+    return text[start:end]
+
+
+def test_whole_character_requires_sampling_and_archetype_variation():
+    section = _whole_character_section(MOTIF.read_text(encoding="utf-8"))
+    assert "--sort record" in section
+    assert "--sample" in section
+    assert "open visual exploration" in section.lower()
+    assert "archetype" in section.lower() or "era/role" in section.lower()
+    assert "retrieve vocabulary only when useful" not in section.lower()
+    assert "deferred" in section.lower() or "defer" in section.lower()
+
+
+def test_whole_character_keeps_contrast_optional():
+    section = _whole_character_section(MOTIF.read_text(encoding="utf-8"))
+    assert "optional contrast" in section.lower()
+    assert "do not force a contrast" in section.lower()
+    assert "chimera" in section.lower() or "part-by-part" in section.lower()
+
+
+def test_whole_character_unavailable_fallback():
+    section = _whole_character_section(MOTIF.read_text(encoding="utf-8"))
+    assert "unavailable" in section.lower()
+    assert "did not run" in section.lower()
+    assert "unconfirmed" in section.lower()
+    assert "archetype-varied" in section.lower() or "vary from" in section.lower()
+
+
+def test_no_fabricated_tags():
+    section = _whole_character_section(MOTIF.read_text(encoding="utf-8"))
+    assert "distinct" in section.lower() or "separate" in section.lower() or "distinguish" in section.lower()
+    assert "fabricat" in section.lower() or "invent" in section.lower()
