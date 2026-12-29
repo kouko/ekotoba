@@ -487,7 +487,7 @@ def test_tag_falls_back_to_the_highest_count_that_is_left(run, inputs, cache, ou
     assert "消失的詞彙：0 筆" in run("remove-source", "amenorira", "--apply")[1]
 
     after = load(out).entries["ek-000005"]
-    values = [(entry["names"]["en"], entry["anime_tag"], entry["usage_count"]) for entry in (before, after)]
+    values = [(entry["names"]["en"], entry["danbooru_tag"], entry["usage_count"]) for entry in (before, after)]
     assert [[(value["value"], value["source"]) for value in row] for row in values] == [
         [("two people", "amenorira"), ("two_people", "amenorira"), (2000, "amenorira")],
         [("two people", "tagdb-updater"), ("two_people", "tagdb-updater"), (1500, "tagdb-updater")],

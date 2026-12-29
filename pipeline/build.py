@@ -7,7 +7,7 @@ environment, and the order of claims, rows and lists never changes the output.
 A claim is one fact read from a source, a dict of
     key           the anime tag, or an authored key for a term without one
     field         "names", "synonyms" or "descriptions", each with a language;
-                  "anime_tag", "tag_aliases" or "usage_count"
+                  "danbooru_tag", "tag_aliases" or "usage_count"
     language      "zh", "ja" or "en"; absent or null for the last three fields
     value         the source's own text, or an integer for "usage_count"
     source        source id
@@ -31,7 +31,7 @@ sources.json      {"sources": {source id: source}, "priority": {field: [source i
                   "separate_descriptions": true to keep its descriptions in
                   descriptions-<source id>.jsonl
     priority      first source wins; fields are "names.zh", "descriptions.zh",
-                  "anime_tag" and so on. "names.*" also ranks synonyms. A claim
+                  "danbooru_tag" and so on. "names.*" also ranks synonyms. A claim
                   whose source is not listed for its field fails the build
 categories.json   {"domains": [domain]} of the output format, without "file". Each
                   subcategory of a category "style" names its "group"
@@ -67,7 +67,7 @@ confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "
 records/          optional, with stylebook.jsonl: the records of styles, terms and
                   creators. `pipeline.records` describes the files
 mappings.jsonl    optional, as `pipeline.sources` describes it. The key of a row
-                  with "anime_tag" or "same_tags" must be selected or retired,
+                  with "danbooru_tag" or "same_tags" must be selected or retired,
                   and no tag of "same_tags" may be a selected key
 references.jsonl  {"domain", "id"}: `domain` also shows the entry `id`, whose home
                   is another domain
@@ -152,7 +152,7 @@ from pipeline.records import FAMILIES, BuildError, read_records
 
 STATUSES = ("selected", "rejected", "review", "retired")
 TEXT_FIELDS = ("names", "synonyms", "descriptions")
-TAG_FIELDS = ("anime_tag", "tag_aliases", "usage_count")
+TAG_FIELDS = ("danbooru_tag", "tag_aliases", "usage_count")
 CATEGORY_FIELDS = ("category", "subcategory", "secondary_categories")
 LIST_FIELDS = ("synonyms", "tag_aliases", "secondary_categories")
 CHANGES = ("value", "add", "remove")
@@ -377,7 +377,7 @@ def _check_tag_mappings(path, selection):
     selected = {normalise(row["key"]) for row in selection if row["status"] == "selected"}
     for row in read_rows(path, optional=True):
         same_tags = row.get("same_tags", [])
-        for tag in filter(None, [row.get("anime_tag"), *same_tags]):
+        for tag in filter(None, [row.get("danbooru_tag"), *same_tags]):
             what = f"{row['key']} is mapped to the anime tag {tag!r}"
             _check(normalise(row["key"]) in known, f"{what}, but there is no such word")
         for tag in same_tags:
@@ -549,7 +549,7 @@ def _group_claims(claims, register, selected, blocked, dropped):
             continue
         if key not in grouped:
             continue
-        if field == "anime_tag":
+        if field == "danbooru_tag":
             tag = claim["value"]
             _check(normalise(tag) not in blocked, f"{key!r} is selected, but its tag {tag!r} is excluded or held")
         if field in ("names", "synonyms", "tag_aliases") and normalise(claim["value"]) in blocked:
@@ -594,7 +594,7 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
     withdrawn = decision["withdrawn"]
     secondary = [] if withdrawn else sorted(decision.get("secondary_categories", []))
 
-    tags = [normalise(claim["value"]) for claim in fields.get(("anime_tag", None), [])]
+    tags = [normalise(claim["value"]) for claim in fields.get(("danbooru_tag", None), [])]
     _check(len(set(tags)) <= 1, f"{key} has more than one anime tag: {', '.join(tags)}")
     names = {language: first("names", language) for language in LANGUAGES}
     synonyms = {}
@@ -602,7 +602,7 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
         others = fields.get(("names", language), [])[1:] + fields.get(("synonyms", language), [])
         others.sort(key=lambda claim: claim.get("joined", False))
         synonyms[language] = _distinct([_value(claim, convert, language) for claim in others], names[language])
-    anime_tag = first("anime_tag")
+    danbooru_tag = first("danbooru_tag")
     entry = {
         "id": entry_id,
         "domain": decision["domain"],
@@ -612,9 +612,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
         "names": names,
         "synonyms": synonyms,
         "descriptions": {language: first("descriptions", language) for language in LANGUAGES},
-        "anime_tag": anime_tag,
+        "danbooru_tag": danbooru_tag,
         "tag_aliases": _distinct(
-            [_value(claim, convert) for claim in fields.get(("tag_aliases", None), [])], anime_tag
+            [_value(claim, convert) for claim in fields.get(("tag_aliases", None), [])], danbooru_tag
         ),
         "usage_count": first("usage_count"),
     }
@@ -628,7 +628,7 @@ def _correct(entry, corrections, blocked):
     """Apply the corrections of one entry, {(field, language): rows}."""
 
     def corrected(content, by):
-        is_tag_or_name = field in ("names", "synonyms", "anime_tag", "tag_aliases")
+        is_tag_or_name = field in ("names", "synonyms", "danbooru_tag", "tag_aliases")
         _check(
             not is_tag_or_name or normalise(content) not in blocked,
             f"the correction of {entry['id']} brings in {content!r}, which is excluded or held",
@@ -651,7 +651,7 @@ def _correct(entry, corrections, blocked):
     # A corrected name or tag may repeat one of the synonyms or aliases.
     for language in LANGUAGES:
         entry["synonyms"][language] = _distinct(entry["synonyms"][language], entry["names"][language])
-    entry["tag_aliases"] = _distinct(entry["tag_aliases"], entry["anime_tag"])
+    entry["tag_aliases"] = _distinct(entry["tag_aliases"], entry["danbooru_tag"])
 
 
 def _value(claim, convert, language=None):
@@ -687,7 +687,7 @@ def _search_forms(value):
 def _check_tags_unique(entries):
     owners = {}
     for entry in entries:
-        for value in filter(None, [entry["anime_tag"], *entry["tag_aliases"]]):
+        for value in filter(None, [entry["danbooru_tag"], *entry["tag_aliases"]]):
             owner = owners.setdefault(normalise(value["value"]), entry["id"])
             _check(owner == entry["id"], f"anime tag {value['value']!r} belongs to both {owner} and {entry['id']}")
 
@@ -705,7 +705,7 @@ def _values(entry):
 
 def _verdict(entry, field, language, value, verdicts):
     """Return the verdict on a name, synonym or anime tag, or None if there is none."""
-    has_verdict = field in ("names", "synonyms", "anime_tag")
+    has_verdict = field in ("names", "synonyms", "danbooru_tag")
     return verdicts.get((entry["id"], language, normalise(value["value"]))) if has_verdict else None
 
 

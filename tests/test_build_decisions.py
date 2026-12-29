@@ -28,7 +28,7 @@ JITOME_VALUES = [
     ("synonyms", "zh", "三白眼", None),
     ("synonyms", "ja", "半目", None),
     ("descriptions", "zh", "半閉著眼。", "半闭着眼。"),
-    ("anime_tag", None, "jitome", None),
+    ("danbooru_tag", None, "jitome", None),
     ("tag_aliases", None, "scornful_eyes", None),
     ("usage_count", None, 20000, None),
 ]
@@ -116,7 +116,7 @@ def test_core_confirmed(inputs, out):
     assert build(inputs, CLAIMS, out).unconfirmed_core == []
 
     jitome = load(out).entries["ek-000001"]
-    single = [jitome[name] for name in ("category", "subcategory", "anime_tag", "usage_count")]
+    single = [jitome[name] for name in ("category", "subcategory", "danbooru_tag", "usage_count")]
     single += [jitome["descriptions"]["zh"], *jitome["names"].values()]
     listed = jitome["secondary_categories"] + jitome["tag_aliases"] + jitome["synonyms"]["zh"] + jitome["synonyms"]["ja"]
     assert [item["confirmed_by"] for item in single + listed] == ["ai"] * 13
@@ -198,7 +198,7 @@ def test_unsettled_tag_is_kept_unconfirmed(inputs, out):
 
     assert build(inputs, CLAIMS, out).unconfirmed_core == []
     entry = load(out).entries["ek-000001"]
-    assert (entry["anime_tag"]["value"], entry["anime_tag"]["confirmed_by"]) == ("jitome", None)
+    assert (entry["danbooru_tag"]["value"], entry["danbooru_tag"]["confirmed_by"]) == ("jitome", None)
     assert entry["usage_count"]["confirmed_by"] == "ai"
 
 
@@ -215,7 +215,7 @@ def test_supported_verdict_confirms_that_name_outside_the_core(inputs, out):
 
     entry = load(out).entries["ek-000001"]
     assert entry["names"]["zh"]["confirmed_by"] == "ai"
-    others = [entry["names"]["ja"], *entry["synonyms"]["zh"], entry["category"], entry["anime_tag"]]
+    others = [entry["names"]["ja"], *entry["synonyms"]["zh"], entry["category"], entry["danbooru_tag"]]
     assert len(others) > 3 and {item["confirmed_by"] for item in others} == {None}
 
 

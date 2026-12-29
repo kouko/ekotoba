@@ -115,7 +115,7 @@ def test_style_shown_with_its_record_and_sources(run):  # noqa: F811
     code, output = run("show", "ek-000101")
 
     assert code == 0
-    assert output.startswith("ek-000101\t無動漫標籤\t未確認\n")
+    assert output.startswith("ek-000101\t無 Danbooru 標籤\t未確認\n")
     assert "中文名稱：即可拍［來源：wikidata；未確認］\n" in output
     assert record_lines(output) == CAMERA_RECORD
 

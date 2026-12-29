@@ -1680,7 +1680,7 @@
 {"key": "style:silver_age", "wikidata": "Q430544"}
 {"key": "style:silverpoint", "wikidata": "Q111772909"}
 {"key": "style:slit_scan", "wikidata": "Q119725"}
-{"key": "style:snow_globe", "wikidata": "Q262046", "anime_tag": "snow_globe", "same_tags": ["snow_globe"]}
+{"key": "style:snow_globe", "wikidata": "Q262046", "danbooru_tag": "snow_globe", "same_tags": ["snow_globe"]}
 {"key": "style:soap_carving", "wikidata": "Q126263929"}
 {"key": "style:social_realism", "wikidata": "Q837024"}
 {"key": "style:soft_body_dynamics", "wikidata": "Q7553953"}
@@ -1788,88 +1788,88 @@
 {"key": "xieyi", "wikidata": "Q10894988", "wikipedia": {"zh": "写意画", "en": "Freehand brush work"}}
 {"key": "y2k_aesthetic", "wikidata": "Q130484971", "wikipedia": {"zh": "Y2K美学", "ja": "Y2K (美学)", "en": "Y2K aesthetic"}}
 {"key": "yamato-e", "wikidata": "Q597365", "wikipedia": {"zh": "大和繪", "ja": "大和絵", "en": "Yamato-e"}}
-{"key": "braided_base", "anime_tag": "braided_base"}
-{"key": "braided_mustache", "anime_tag": "braided_mustache"}
-{"key": "bun_with_untied_hair", "anime_tag": "bun_with_untied_hair"}
-{"key": "colored_sidelocks", "anime_tag": "colored_sidelocks"}
-{"key": "curly_bangs", "anime_tag": "curly_bangs"}
-{"key": "danyaji", "anime_tag": "danyaji"}
-{"key": "design:ganguro", "anime_tag": "ganguro"}
-{"key": "double_luo_ji", "anime_tag": "double_luo_ji"}
-{"key": "flipped_sidelocks", "anime_tag": "flipped_sidelocks"}
-{"key": "flower_in_braid", "anime_tag": "flower_in_braid"}
-{"key": "forked_hair", "anime_tag": "forked_hair"}
-{"key": "hair:a_line_silhouette", "anime_tag": "triangle-shaped_hair"}
-{"key": "hair:bantu_knots", "anime_tag": "bantu_knots"}
-{"key": "hair:beehive", "anime_tag": "beehive_hairdo"}
-{"key": "hair:box_braids", "anime_tag": "box_braids"}
-{"key": "hair:chasen_mage", "anime_tag": "chasenmage"}
-{"key": "hair:chinstrap_beard", "anime_tag": "chinstrap_beard"}
-{"key": "hair:chonmage", "anime_tag": "chonmage"}
-{"key": "hair:comb_over", "anime_tag": "comb_over"}
-{"key": "hair:cornrows", "anime_tag": "cornrows"}
-{"key": "hair:crew_cut", "anime_tag": "crew_cut"}
-{"key": "hair:curled_ends", "anime_tag": "curled_ends"}
-{"key": "hair:dutch_braid", "anime_tag": "dutch_braided_ponytail"}
-{"key": "hair:fade", "anime_tag": "fade_(haircut)"}
-{"key": "hair:feathered_hair", "anime_tag": "feathered_hair"}
-{"key": "hair:flattop", "anime_tag": "flattop"}
-{"key": "hair:french_braid", "anime_tag": "french_braided_ponytail"}
-{"key": "hair:fu_manchu_moustache", "anime_tag": "fu_manchu_(mustache)"}
-{"key": "hair:hair_art", "anime_tag": "shaved_mark"}
-{"key": "hair:hollow_ring_updo", "anime_tag": "feixianji_(hairstyle)"}
-{"key": "hair:inward_ends", "anime_tag": "inward_flipped_hair"}
-{"key": "hair:kaiser_moustache", "anime_tag": "handlebar_mustache"}
-{"key": "hair:katsuyama_mage", "anime_tag": "katsuyamamage"}
-{"key": "hair:kinky_hair", "anime_tag": "kinky_hair"}
-{"key": "hair:layered_hair", "anime_tag": "layered_hair"}
-{"key": "hair:liangbatou", "anime_tag": "liangbatou"}
-{"key": "hair:many_fine_ringlets", "anime_tag": "multiple_drills"}
-{"key": "hair:marumage", "anime_tag": "marumage"}
-{"key": "hair:mizura", "anime_tag": "mizura"}
-{"key": "hair:mullet", "anime_tag": "mullet"}
-{"key": "hair:mutton_chops", "anime_tag": "mutton_chops"}
-{"key": "hair:neckbeard", "anime_tag": "neckbeard"}
-{"key": "hair:nihongami", "anime_tag": "nihongami"}
-{"key": "hair:pegasus_mori", "anime_tag": "shouten_pegasus_mix_mori"}
-{"key": "hair:pencil_moustache", "anime_tag": "pencil_mustache"}
-{"key": "hair:pixie_cut", "anime_tag": "pixie_cut"}
-{"key": "hair:quiff", "anime_tag": "quiff"}
-{"key": "hair:rattail", "anime_tag": "rattail"}
-{"key": "hair:receding_hairline", "anime_tag": "receding_hairline"}
-{"key": "hair:rope_braid", "anime_tag": "rope_braid"}
-{"key": "hair:side_part", "anime_tag": "side_part"}
-{"key": "hair:soul_patch", "anime_tag": "soul_patch"}
-{"key": "hair:tabakan", "anime_tag": "piecey"}
-{"key": "hair:tonsure", "anime_tag": "tonsure"}
-{"key": "hair:toothbrush_moustache", "anime_tag": "toothbrush_mustache"}
-{"key": "hair:victory_rolls", "anime_tag": "victory_rolls"}
-{"key": "hair:widows_peak", "anime_tag": "widow's_peak"}
-{"key": "hair_around_horn", "anime_tag": "hair_around_horn"}
-{"key": "hair_cape", "anime_tag": "hair_cape"}
-{"key": "hair_edges", "anime_tag": "hair_edges"}
-{"key": "hairline", "anime_tag": "hairline"}
-{"key": "half_up_folded_hair", "anime_tag": "half_up_folded_hair"}
-{"key": "halo_ahoge", "anime_tag": "halo_ahoge"}
-{"key": "high-ended_braid", "anime_tag": "high-ended_braid"}
-{"key": "iridescent_hair", "anime_tag": "iridescent_hair"}
-{"key": "jellyfish_cut", "anime_tag": "jellyfish_cut"}
-{"key": "low-tied_hair_rings", "anime_tag": "low-tied_hair_rings"}
-{"key": "mismatched_facial_hair", "anime_tag": "mismatched_facial_hair"}
-{"key": "naturally_detached_hair", "anime_tag": "naturally_detached_hair"}
-{"key": "peacock_hair", "anime_tag": "peacock_hair"}
-{"key": "scene_cut", "anime_tag": "scene_cut"}
-{"key": "see-through_hair", "anime_tag": "see-through_hair"}
-{"key": "side_up_ring", "anime_tag": "side_up_ring"}
-{"key": "slime_hair", "anime_tag": "slime_hair"}
-{"key": "star-shaped_hair", "anime_tag": "star-shaped_hair"}
-{"key": "star_ahoge", "anime_tag": "star_ahoge"}
-{"key": "star_hair_bun", "anime_tag": "star_hair_bun"}
-{"key": "tail-shaped_hair", "anime_tag": "tail-shaped_hair"}
-{"key": "temporal_hairline", "anime_tag": "temporal_hairline"}
-{"key": "triangle_hair_bun_with_corners_toward_head", "anime_tag": "triangle_hair_bun_with_corners_toward_head"}
-{"key": "wrapped_hair", "anime_tag": "wrapped_hair"}
-{"key": "zig-zag_part", "anime_tag": "zig-zag_part"}
+{"key": "braided_base", "danbooru_tag": "braided_base"}
+{"key": "braided_mustache", "danbooru_tag": "braided_mustache"}
+{"key": "bun_with_untied_hair", "danbooru_tag": "bun_with_untied_hair"}
+{"key": "colored_sidelocks", "danbooru_tag": "colored_sidelocks"}
+{"key": "curly_bangs", "danbooru_tag": "curly_bangs"}
+{"key": "danyaji", "danbooru_tag": "danyaji"}
+{"key": "design:ganguro", "danbooru_tag": "ganguro"}
+{"key": "double_luo_ji", "danbooru_tag": "double_luo_ji"}
+{"key": "flipped_sidelocks", "danbooru_tag": "flipped_sidelocks"}
+{"key": "flower_in_braid", "danbooru_tag": "flower_in_braid"}
+{"key": "forked_hair", "danbooru_tag": "forked_hair"}
+{"key": "hair:a_line_silhouette", "danbooru_tag": "triangle-shaped_hair"}
+{"key": "hair:bantu_knots", "danbooru_tag": "bantu_knots"}
+{"key": "hair:beehive", "danbooru_tag": "beehive_hairdo"}
+{"key": "hair:box_braids", "danbooru_tag": "box_braids"}
+{"key": "hair:chasen_mage", "danbooru_tag": "chasenmage"}
+{"key": "hair:chinstrap_beard", "danbooru_tag": "chinstrap_beard"}
+{"key": "hair:chonmage", "danbooru_tag": "chonmage"}
+{"key": "hair:comb_over", "danbooru_tag": "comb_over"}
+{"key": "hair:cornrows", "danbooru_tag": "cornrows"}
+{"key": "hair:crew_cut", "danbooru_tag": "crew_cut"}
+{"key": "hair:curled_ends", "danbooru_tag": "curled_ends"}
+{"key": "hair:dutch_braid", "danbooru_tag": "dutch_braided_ponytail"}
+{"key": "hair:fade", "danbooru_tag": "fade_(haircut)"}
+{"key": "hair:feathered_hair", "danbooru_tag": "feathered_hair"}
+{"key": "hair:flattop", "danbooru_tag": "flattop"}
+{"key": "hair:french_braid", "danbooru_tag": "french_braided_ponytail"}
+{"key": "hair:fu_manchu_moustache", "danbooru_tag": "fu_manchu_(mustache)"}
+{"key": "hair:hair_art", "danbooru_tag": "shaved_mark"}
+{"key": "hair:hollow_ring_updo", "danbooru_tag": "feixianji_(hairstyle)"}
+{"key": "hair:inward_ends", "danbooru_tag": "inward_flipped_hair"}
+{"key": "hair:kaiser_moustache", "danbooru_tag": "handlebar_mustache"}
+{"key": "hair:katsuyama_mage", "danbooru_tag": "katsuyamamage"}
+{"key": "hair:kinky_hair", "danbooru_tag": "kinky_hair"}
+{"key": "hair:layered_hair", "danbooru_tag": "layered_hair"}
+{"key": "hair:liangbatou", "danbooru_tag": "liangbatou"}
+{"key": "hair:many_fine_ringlets", "danbooru_tag": "multiple_drills"}
+{"key": "hair:marumage", "danbooru_tag": "marumage"}
+{"key": "hair:mizura", "danbooru_tag": "mizura"}
+{"key": "hair:mullet", "danbooru_tag": "mullet"}
+{"key": "hair:mutton_chops", "danbooru_tag": "mutton_chops"}
+{"key": "hair:neckbeard", "danbooru_tag": "neckbeard"}
+{"key": "hair:nihongami", "danbooru_tag": "nihongami"}
+{"key": "hair:pegasus_mori", "danbooru_tag": "shouten_pegasus_mix_mori"}
+{"key": "hair:pencil_moustache", "danbooru_tag": "pencil_mustache"}
+{"key": "hair:pixie_cut", "danbooru_tag": "pixie_cut"}
+{"key": "hair:quiff", "danbooru_tag": "quiff"}
+{"key": "hair:rattail", "danbooru_tag": "rattail"}
+{"key": "hair:receding_hairline", "danbooru_tag": "receding_hairline"}
+{"key": "hair:rope_braid", "danbooru_tag": "rope_braid"}
+{"key": "hair:side_part", "danbooru_tag": "side_part"}
+{"key": "hair:soul_patch", "danbooru_tag": "soul_patch"}
+{"key": "hair:tabakan", "danbooru_tag": "piecey"}
+{"key": "hair:tonsure", "danbooru_tag": "tonsure"}
+{"key": "hair:toothbrush_moustache", "danbooru_tag": "toothbrush_mustache"}
+{"key": "hair:victory_rolls", "danbooru_tag": "victory_rolls"}
+{"key": "hair:widows_peak", "danbooru_tag": "widow's_peak"}
+{"key": "hair_around_horn", "danbooru_tag": "hair_around_horn"}
+{"key": "hair_cape", "danbooru_tag": "hair_cape"}
+{"key": "hair_edges", "danbooru_tag": "hair_edges"}
+{"key": "hairline", "danbooru_tag": "hairline"}
+{"key": "half_up_folded_hair", "danbooru_tag": "half_up_folded_hair"}
+{"key": "halo_ahoge", "danbooru_tag": "halo_ahoge"}
+{"key": "high-ended_braid", "danbooru_tag": "high-ended_braid"}
+{"key": "iridescent_hair", "danbooru_tag": "iridescent_hair"}
+{"key": "jellyfish_cut", "danbooru_tag": "jellyfish_cut"}
+{"key": "low-tied_hair_rings", "danbooru_tag": "low-tied_hair_rings"}
+{"key": "mismatched_facial_hair", "danbooru_tag": "mismatched_facial_hair"}
+{"key": "naturally_detached_hair", "danbooru_tag": "naturally_detached_hair"}
+{"key": "peacock_hair", "danbooru_tag": "peacock_hair"}
+{"key": "scene_cut", "danbooru_tag": "scene_cut"}
+{"key": "see-through_hair", "danbooru_tag": "see-through_hair"}
+{"key": "side_up_ring", "danbooru_tag": "side_up_ring"}
+{"key": "slime_hair", "danbooru_tag": "slime_hair"}
+{"key": "star-shaped_hair", "danbooru_tag": "star-shaped_hair"}
+{"key": "star_ahoge", "danbooru_tag": "star_ahoge"}
+{"key": "star_hair_bun", "danbooru_tag": "star_hair_bun"}
+{"key": "tail-shaped_hair", "danbooru_tag": "tail-shaped_hair"}
+{"key": "temporal_hairline", "danbooru_tag": "temporal_hairline"}
+{"key": "triangle_hair_bun_with_corners_toward_head", "danbooru_tag": "triangle_hair_bun_with_corners_toward_head"}
+{"key": "wrapped_hair", "danbooru_tag": "wrapped_hair"}
+{"key": "zig-zag_part", "danbooru_tag": "zig-zag_part"}
 {"key": "4-finger_heart_hands", "same_tags": ["four-finger_heart_hands"]}
 {"key": ":x", "same_tags": ["x_mouth"]}
 {"key": "affectionate", "same_tags": ["platonic_affection"]}
@@ -1886,8 +1886,8 @@
 {"key": "breast_curtain", "same_tags": ["single_breast_curtain"]}
 {"key": "bridal_garter", "same_tags": ["frilled_thigh_strap"]}
 {"key": "cabbie_hat", "same_tags": ["newsboy_cap"]}
-{"key": "camera:mirror_selfie", "anime_tag": "mirror_selfie", "same_tags": ["mirror_selfie"]}
-{"key": "camera:mugshot", "anime_tag": "mugshot", "same_tags": ["mugshot"]}
+{"key": "camera:mirror_selfie", "danbooru_tag": "mirror_selfie", "same_tags": ["mirror_selfie"]}
+{"key": "camera:mugshot", "danbooru_tag": "mugshot", "same_tags": ["mugshot"]}
 {"key": "champion_uniform", "same_tags": ["champion_uniform_(pokemon)"]}
 {"key": "clitoris_piercing", "same_tags": ["clitoral_piercing"]}
 {"key": "clock-shaped_pupils", "same_tags": ["clock_eyes"]}
@@ -1895,24 +1895,24 @@
 {"key": "cum_pool", "same_tags": ["cum_puddle"]}
 {"key": "cup_ramen", "same_tags": ["instant_cup_noodles"]}
 {"key": "dark_halo", "same_tags": ["corrupted_halo"]}
-{"key": "design:awning", "anime_tag": "awning", "same_tags": ["awning"]}
-{"key": "design:candelabrum", "anime_tag": "candelabra", "same_tags": ["candelabra"]}
-{"key": "design:classic_lolita", "anime_tag": "classic_lolita", "same_tags": ["classic_lolita"]}
-{"key": "design:cobblestone", "anime_tag": "cobblestone", "same_tags": ["cobblestone"]}
-{"key": "design:decora", "anime_tag": "decora", "same_tags": ["decora"]}
-{"key": "design:emo_fashion", "anime_tag": "emo_fashion", "same_tags": ["emo_fashion"]}
-{"key": "design:fairy_kei", "anime_tag": "fairy_kei", "same_tags": ["fairy_kei"]}
-{"key": "design:fleur_de_lis", "anime_tag": "fleur-de-lis", "same_tags": ["fleur-de-lis"]}
-{"key": "design:fusuma", "anime_tag": "fusuma", "same_tags": ["fusuma"]}
-{"key": "design:living_room", "anime_tag": "living_room", "same_tags": ["living_room"]}
-{"key": "design:mansion", "anime_tag": "mansion", "same_tags": ["mansion"]}
-{"key": "design:nightstand", "anime_tag": "nightstand", "same_tags": ["nightstand"]}
-{"key": "design:pyramid", "anime_tag": "pyramid_(structure)", "same_tags": ["pyramid_(structure)"]}
-{"key": "design:rust", "anime_tag": "rust", "same_tags": ["rust"]}
-{"key": "design:snakeskin_print", "anime_tag": "snake_print", "same_tags": ["snake_print"]}
-{"key": "design:wall_lamp", "anime_tag": "wall_lamp", "same_tags": ["wall_lamp"]}
-{"key": "design:yami_kawaii", "anime_tag": "yami_kawaii", "same_tags": ["yami_kawaii"]}
-{"key": "design:zebra_print", "anime_tag": "zebra_print", "same_tags": ["zebra_print"]}
+{"key": "design:awning", "danbooru_tag": "awning", "same_tags": ["awning"]}
+{"key": "design:candelabrum", "danbooru_tag": "candelabra", "same_tags": ["candelabra"]}
+{"key": "design:classic_lolita", "danbooru_tag": "classic_lolita", "same_tags": ["classic_lolita"]}
+{"key": "design:cobblestone", "danbooru_tag": "cobblestone", "same_tags": ["cobblestone"]}
+{"key": "design:decora", "danbooru_tag": "decora", "same_tags": ["decora"]}
+{"key": "design:emo_fashion", "danbooru_tag": "emo_fashion", "same_tags": ["emo_fashion"]}
+{"key": "design:fairy_kei", "danbooru_tag": "fairy_kei", "same_tags": ["fairy_kei"]}
+{"key": "design:fleur_de_lis", "danbooru_tag": "fleur-de-lis", "same_tags": ["fleur-de-lis"]}
+{"key": "design:fusuma", "danbooru_tag": "fusuma", "same_tags": ["fusuma"]}
+{"key": "design:living_room", "danbooru_tag": "living_room", "same_tags": ["living_room"]}
+{"key": "design:mansion", "danbooru_tag": "mansion", "same_tags": ["mansion"]}
+{"key": "design:nightstand", "danbooru_tag": "nightstand", "same_tags": ["nightstand"]}
+{"key": "design:pyramid", "danbooru_tag": "pyramid_(structure)", "same_tags": ["pyramid_(structure)"]}
+{"key": "design:rust", "danbooru_tag": "rust", "same_tags": ["rust"]}
+{"key": "design:snakeskin_print", "danbooru_tag": "snake_print", "same_tags": ["snake_print"]}
+{"key": "design:wall_lamp", "danbooru_tag": "wall_lamp", "same_tags": ["wall_lamp"]}
+{"key": "design:yami_kawaii", "danbooru_tag": "yami_kawaii", "same_tags": ["yami_kawaii"]}
+{"key": "design:zebra_print", "danbooru_tag": "zebra_print", "same_tags": ["zebra_print"]}
 {"key": "dress_pants", "same_tags": ["suit_pants"]}
 {"key": "floating_earring", "same_tags": ["floating_earrings"]}
 {"key": "flower_(symbol)", "same_tags": ["flower_symbol"]}

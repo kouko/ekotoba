@@ -44,7 +44,7 @@ exclusion-rules.json  {"rules": [rule], "harmless": [term], "reviewed": [review]
     review        {"key", "reason"}: this tag was looked at, so an "exclude"
                   rule does not settle it and the judge decides
 style-terms.jsonl     optional: {"key"} and, if the term has an anime tag,
-                  "anime_tag", the same as the key (another tag belongs in
+                  "danbooru_tag", the same as the key (another tag belongs in
                   mappings.jsonl); optionally "names":
                   {language: text}, shown to the judge only. The build takes its
                   names from claims and corrections
@@ -203,7 +203,7 @@ def _facts(claims):
     for claim in claims:
         candidate = facts.setdefault(normalise(claim["key"]), _candidate(claim["key"]))
         field, content = claim["field"], claim["value"]
-        if field == "anime_tag":
+        if field == "danbooru_tag":
             candidate["key"], candidate["tag"] = claim["key"], content
         elif field == "usage_count":
             candidate["count"] = content
@@ -218,7 +218,7 @@ def _read_style_terms(inputs, facts):
     """Return {normalised key: row}."""
     terms = {}
     for row in read_rows(inputs / "style-terms.jsonl", optional=True):
-        key, tag = normalise(row["key"]), row.get("anime_tag")
+        key, tag = normalise(row["key"]), row.get("danbooru_tag")
         _check(key not in terms, f"style term {row['key']} occurs twice")
         # The build joins claims by key; mappings.jsonl holds a tag under another key.
         _check(tag is None or normalise(tag) == key, f"style term {row['key']} must have its anime tag {tag} as key")

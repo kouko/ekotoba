@@ -71,7 +71,7 @@ Exit code 1 means only that some tag is not 確認. Give every tag its own resul
   alias is the tag it stands for. This does not say that the entry is 已確認.
 - **候選** (`candidate`): the tag is not in the dataset. The words listed are only
   similar in form or name. Never present one as confirmed or put it in place of the
-  tag without saying so; one without an anime tag is no tag at all.
+  tag without saying so; one without an Danbooru tag is no tag at all.
 - **找不到** (`not_found`): absent from this dataset, and nothing similar is in it. The tag
   may still exist on Danbooru. Give the reason if the tag is excluded or awaits review.
 
@@ -181,14 +181,14 @@ them. Give them when you describe about five entries or fewer, or tell more than
 of an entry.
 
 **Words for a theme, its variants or several ideas** are a selection, not a full list. Give
-each word its name and its stored tag or 無動漫標籤, and offer the sources. State once the
+each word its name and its stored tag or 無 Danbooru 標籤, and offer the sources. State once the
 mark that most of the words have in the output of `find`, and mark only the others.
 
 **An answer that explains a word or creator, or finds the word for one description:** always
 give the sources. For a description, name up to 10 entries, best first. Run `show` for
 those you recommend. For each:
 
-- the anime tag exactly as stored, or that it has none;
+- the Danbooru tag exactly as stored, or that it has none;
 - the Chinese and Japanese names, and the meaning in one line;
 - for a description: the recorded text that supports the match;
 - usage count, if there is one;
@@ -243,11 +243,11 @@ searches; the category files are too large to read whole.
    treat hyphens and underscores as spaces:
    - The whole tag is in `data/excluded.jsonl` or `data/held.jsonl`: **找不到**, with the
      reason, or awaiting exclusion review. List no similar words.
-   - It equals a whole `anime_tag` or one of the `tag_aliases` in a category file:
-     **確認**, with the `anime_tag` of that entry.
+   - It equals a whole `danbooru_tag` or one of the `tag_aliases` in a category file:
+     **確認**, with the `danbooru_tag` of that entry.
    - A category file has an entry with this very name or synonym, then one spelled almost
      the same (search a part of the tag, its singular and its plural), then one whose name
-     has all its words: **候選**. List at most 5, nearest first, each with its `anime_tag`
+     has all its words: **候選**. List at most 5, nearest first, each with its `danbooru_tag`
      or that it has none, as unconfirmed and only similar in form or name.
    - Otherwise: **找不到**, absent from this dataset; it may exist elsewhere.
 6. For several ideas, a theme or its variants, search each phrasing as in step 2. The Chinese

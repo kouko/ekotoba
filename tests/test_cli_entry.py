@@ -32,7 +32,7 @@ def value(content, source, origin="source", confirmed_by=None, **more):
 
 
 JITOME = """\
-ek-000001\t有動漫標籤\t未確認
+ek-000001\t有 Danbooru 標籤\t未確認
 領域：基礎視覺
 分類：臉部與表情［來源：ekotoba；AI 產生；未確認］
 子分類：眼神［來源：ekotoba；AI 產生；未確認］
@@ -46,7 +46,7 @@ ek-000001\t有動漫標籤\t未確認
 中文來源說明：半閉著眼、帶有不屑或懷疑的眼神。［來源：wangjue520；未確認；由簡體轉換，原文：半闭着眼、带有不屑或怀疑的眼神。］
 日文來源說明：（無資料）
 英文來源說明：（無資料）
-動漫標籤：jitome［來源：tagcomplete；未確認］
+Danbooru 標籤：jitome［來源：tagcomplete；未確認］
 標籤別名：scornful_eyes［來源：tagcomplete；未確認］
 使用次數：20000［來源：tagcomplete；未確認］
 慣用此技法的風格：（無資料）
@@ -92,7 +92,7 @@ def test_show_json(run, dataset):
                 "ja": None,
                 "en": None,
             },
-            "anime_tag": value("jitome", "tagcomplete"),
+            "danbooru_tag": value("jitome", "tagcomplete"),
             "tag_aliases": [value("scornful_eyes", "tagcomplete")],
             "usage_count": value(20000, "tagcomplete"),
         },
@@ -110,10 +110,10 @@ def test_empty_field_shown(run):
 
     assert code == 0
     lines = output.splitlines()
-    assert lines[0] == "ek-000006\t無動漫標籤\t未確認"
+    assert lines[0] == "ek-000006\t無 Danbooru 標籤\t未確認"
     empty = [line.removesuffix("：（無資料）") for line in lines if line.endswith("：（無資料）")]
     assert empty == ["次要分類", "日文名稱", "中文同義詞", "日文同義詞", "英文同義詞",
-                     "中文來源說明", "日文來源說明", "英文來源說明", "動漫標籤", "標籤別名", "使用次數", "慣用此技法的風格"]
+                     "中文來源說明", "日文來源說明", "英文來源說明", "Danbooru 標籤", "標籤別名", "使用次數", "慣用此技法的風格"]
 
 
 def test_revision_shown(run):
@@ -215,10 +215,10 @@ def test_sources_json(run):
 NOT_COLLECTED = "這只代表資料集中沒有，不代表標籤不存在"
 SIMILAR = "未獲確認，只是寫法或名稱相近"
 JITOME_NAMES = {"zh": "鄙視眼", "ja": "ジト目", "en": "jitome"}
-JITOME_CANDIDATE = {"id": "ek-000001", "names": JITOME_NAMES, "anime_tag": "jitome"}
+JITOME_CANDIDATE = {"id": "ek-000001", "names": JITOME_NAMES, "danbooru_tag": "jitome"}
 WATERCOLOR_NAMES = {"zh": "水彩", "ja": "水彩", "en": "watercolor"}
-UNTAGGED_CANDIDATE = {"id": "ek-000006", "names": {"zh": "濕畫法", "ja": None, "en": "wet-on-wet"}, "anime_tag": None}
-UNTAGGED_LINE = "  沒有對應的動漫標籤\t濕畫法（ek-000006）"
+UNTAGGED_CANDIDATE = {"id": "ek-000006", "names": {"zh": "濕畫法", "ja": None, "en": "wet-on-wet"}, "danbooru_tag": None}
+UNTAGGED_LINE = "  沒有對應的 Danbooru 標籤\t濕畫法（ek-000006）"
 
 
 @pytest.mark.parametrize(
@@ -236,7 +236,7 @@ UNTAGGED_LINE = "  沒有對應的動漫標籤\t濕畫法（ek-000006）"
         # The English name of an entry whose tag is watercolor_(medium).
         pytest.param("watercolor", 1, f"候選\twatercolor\t{SIMILAR}\n  watercolor_(medium)\t水彩（ek-000003）",
                      {"status": "candidate",
-                      "candidates": [{"id": "ek-000003", "names": WATERCOLOR_NAMES, "anime_tag": "watercolor_(medium)"}]},
+                      "candidates": [{"id": "ek-000003", "names": WATERCOLOR_NAMES, "danbooru_tag": "watercolor_(medium)"}]},
                      id="name-of-a-tagged-entry"),
         pytest.param("Wet-on-wet", 1, f"候選\tWet-on-wet\t{SIMILAR}\n{UNTAGGED_LINE}",
                      {"status": "candidate", "candidates": [UNTAGGED_CANDIDATE]}, id="name-without-tag"),
@@ -277,7 +277,7 @@ def test_check_lists_the_five_nearest_entries_once(run, dataset):
 
     edit_entry(dataset, STYLE, "ek-000006", synonyms={"zh": [], "ja": [value("Soft Glow", "wikidata")], "en": []})
     edit_entry(dataset, FACE, "ek-000001", names=named("soft glowed"))
-    edit_entry(dataset, FACE, "ek-000002", anime_tag=value("soft_glows", "tagcomplete"), names=named("soft-glowy"))
+    edit_entry(dataset, FACE, "ek-000002", danbooru_tag=value("soft_glows", "tagcomplete"), names=named("soft-glowy"))
     edit_entry(dataset, STYLE, "ek-000003", names=named("glow of a very large and soft lamp"))
     edit_entry(dataset, STYLE, "ek-000005", names=named("glow of a soft lamp"))
     edit_entry(dataset, STYLE, "ek-000102", names=named("glow of a large soft lamp"))
@@ -305,7 +305,7 @@ def test_held_tag_is_not_answered_from_an_alias(run, dataset):
     ],
 )
 def test_tag_starting_with_a_hyphen(run, dataset, words, as_json):
-    tags = {"anime_tag": value("-_-", "tagcomplete"), "tag_aliases": [value("--json", "tagcomplete")]}
+    tags = {"danbooru_tag": value("-_-", "tagcomplete"), "tag_aliases": [value("--json", "tagcomplete")]}
     edit_entry(dataset, FACE, "ek-000001", **tags)
 
     for command in ("check", "show", "search"):

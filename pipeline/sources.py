@@ -15,10 +15,10 @@ wikidata.jsonl    {"item", "revision", "names": {language: text},
                   "synonyms": {language: [text]}}
 wikipedia.jsonl   {"language", "title", "article_url", "revision", "text"}
 mappings.jsonl    {"key"} and optionally "wikidata": item,
-                  "wikipedia": {language: title}, "anime_tag": tag and
+                  "wikipedia": {language: title}, "danbooru_tag": tag and
                   "same_tags": [tag]. Only a mapped row becomes a claim.
                   "wikidata" is for style, texture and creator terms only.
-                  "anime_tag" is for a word whose key is not its tag, such as "hair:mullet": the first of TAG_LISTS that
+                  "danbooru_tag" is for a word whose key is not its tag, such as "hair:mullet": the first of TAG_LISTS that
                   has the tag gives the tag, its aliases and its count, whatever
                   the count is, and no name or description of the tag. A tag that
                   no list has is refused, unless a list was removed. The build
@@ -354,7 +354,7 @@ def _table(*texts):
 def _read_tagcomplete(text):
     for tag, field, language, value in _tag_facts(COUNT_SOURCE, _rows(text), set()):
         yield tag, field, language, value
-        if field == "anime_tag":
+        if field == "danbooru_tag":
             yield tag, "names", "en", tag
 
 
@@ -365,7 +365,7 @@ def _tag_facts(source, rows, taken):
     for tag, category, count, aliases, *_ in rows:
         if category not in (GENERAL, META):
             continue
-        yield tag, "anime_tag", None, tag
+        yield tag, "danbooru_tag", None, tag
         yield tag, "usage_count", None, _uses(source, tag, count) if count else None
         for alias in aliases.split(","):
             if normalise(alias) not in taken:
@@ -475,8 +475,8 @@ def _mapped_tags(mappings, lists):
     """Return the claims of the mapped tags, each under the key of its word. `lists` are {source: its texts}."""
     keys = {}
     for row in mappings:
-        if "anime_tag" in row:
-            keys.setdefault(normalise(row["anime_tag"]), []).append(row["key"])
+        if "danbooru_tag" in row:
+            keys.setdefault(normalise(row["danbooru_tag"]), []).append(row["key"])
     claims, found, taken = [], set(), set()
     for source, texts in lists.items():
         facts = [fact for fact in _tag_facts(source, _rows(*texts), taken) if normalise(fact[0]) in keys.keys() - found]
@@ -488,8 +488,8 @@ def _mapped_tags(mappings, lists):
         ))
     if lists.keys() == set(TAG_LISTS):
         for row in mappings:
-            if "anime_tag" in row and normalise(row["anime_tag"]) not in found:
-                raise SourceError(f"{row['key']} is mapped to the anime tag {row['anime_tag']!r}, which is in no tag list")
+            if "danbooru_tag" in row and normalise(row["danbooru_tag"]) not in found:
+                raise SourceError(f"{row['key']} is mapped to the anime tag {row['danbooru_tag']!r}, which is in no tag list")
     return claims
 
 
@@ -510,10 +510,10 @@ def _with_highest_counts(claims, texts, mappings, inputs):
     A tag that selection.jsonl rejects or holds for review has no entry to keep an alias, so it hides none.
     """
     chosen = {normalise(row["key"]) for row in read_rows(Path(inputs, "style-terms.jsonl"), optional=True)}
-    kept = {normalise(row[name]) for row in mappings if "anime_tag" in row for name in ("key", "anime_tag")}
+    kept = {normalise(row[name]) for row in mappings if "danbooru_tag" in row for name in ("key", "danbooru_tag")}
     gained = {
-        normalise(row["anime_tag"]): row["key"] for row in mappings
-        if "anime_tag" in row and normalise(row["anime_tag"]) in map(normalise, row.get("same_tags", []))
+        normalise(row["danbooru_tag"]): row["key"] for row in mappings
+        if "danbooru_tag" in row and normalise(row["danbooru_tag"]) in map(normalise, row.get("same_tags", []))
     }
     for source, tag, category, count in _counted_tags({COUNT_SOURCE: texts.get(COUNT_SOURCE, [])}):
         key, uses = normalise(tag), _uses(source, tag, count)
@@ -535,13 +535,13 @@ def _with_highest_counts(claims, texts, mappings, inputs):
     best = {key: highest[key] for key in gained if key in highest}
     claims = [
         claim for claim in claims
-        if claim["field"] not in ("anime_tag", "usage_count")
+        if claim["field"] not in ("danbooru_tag", "usage_count")
         or normalise(claim["key"]) not in admitted.keys() | {normalise(gained[tag]) for tag in best}
     ]
     for of, (uses, tag, source) in best.items():
-        claims += _named(source, [(gained[of], "anime_tag", None, tag), (gained[of], "usage_count", None, uses)])
+        claims += _named(source, [(gained[of], "danbooru_tag", None, tag), (gained[of], "usage_count", None, uses)])
     for uses, tag, source in admitted.values():
-        facts = [("anime_tag", None, tag), ("usage_count", None, uses), ("names", "en", tag)]
+        facts = [("danbooru_tag", None, tag), ("usage_count", None, uses), ("names", "en", tag)]
         claims += _named(source, [(tag, *fact) for fact in facts])
     return claims
 
@@ -561,7 +561,7 @@ def _with_same_tags(claims, texts, mappings):
         claim for claim in claims
         # Every list that has the tag names it in English below, not only the one that did so far.
         if normalise(claim["key"]) in owners
-        and claim["field"] not in ("anime_tag", "usage_count") and claim["language"] != "en"
+        and claim["field"] not in ("danbooru_tag", "usage_count") and claim["language"] != "en"
     ]
     found = set()
     for source, tag, category, _ in _counted_tags(texts):

@@ -2,7 +2,7 @@
 
     ekotoba search <words...> [--domain DOMAIN] [--all] [--json]
     ekotoba find <idea...> [--json]
-    ekotoba show <id | anime tag | tag alias> [--json]
+    ekotoba show <id | Danbooru tag | tag alias> [--json]
     ekotoba styles [family] [--group GROUP] [--all] [--json]
     ekotoba design [place] [--all] [--json]
     ekotoba sources [--json]
@@ -23,7 +23,7 @@ search:
                       "results"; 0 when the search is limited to a domain,
      "results": [{"id",
                   "names": {"zh", "ja", "en"},  text or null
-                  "anime_tag", "usage_count",   null when there is none
+                  "danbooru_tag", "usage_count",   null when there is none
                   "confirmed",                  true when every filled field is
                   "has_record",                 false when nothing was researched
                                                 or judged about the entry
@@ -33,7 +33,7 @@ search:
                                                 part of the dataset
 
 `results` holds the first 10 matches, or all with --all. `matched_field` is
-"names.<language>", "synonyms.<language>", "anime_tag", "tag_aliases",
+"names.<language>", "synonyms.<language>", "danbooru_tag", "tag_aliases",
 "descriptions.<language>" or, for a text of the record, "original_name",
 "visual_traits.<language>" or "historical_background.<language>"; <language> is "zh",
 "ja" or "en". It is "role", with the id of the role, when the search is limited to the
@@ -177,7 +177,7 @@ check:
                   "entry_id",                   entry; both null unless confirmed
                   "reason": why the tag is excluded, else null,
                   "note": "awaiting_exclusion_review" | null,
-                  "candidates": [{"id", "names", "anime_tag"}]}]}   as in a search result
+                  "candidates": [{"id", "names", "danbooru_tag"}]}]}   as in a search result
 
 `results` has one object for each given tag, in the order given, repeats included.
 "confirmed" says that the tag is in the dataset, not that the fields of its entry are
@@ -188,7 +188,7 @@ with one that contains all words of a query of two or more. "not_found" means ab
 this dataset; the tag may exist elsewhere. An excluded tag is "not_found" with its reason,
 and one awaiting exclusion review with that note.
 
-`show` and `check` compare a query with an entry's anime tag and its aliases,
+`show` and `check` compare a query with an entry's Danbooru tag and its aliases,
 and with the excluded and held tags, with hyphens and underscores as spaces,
 so that an excluded or held tag's reason is shown, and a tag or alias
 resolves to its entry.
@@ -242,7 +242,7 @@ USAGE = """\
 用法：ekotoba search <詞彙...> [--domain <領域>] [--subcategory <子分類編號>] [--sort balanced|record|tag] [--sample <筆數>] [--seed <整數>] [--all] [--json]
       ekotoba find <想法...> [--subcategory <子分類編號>] [--sort balanced|record|tag] [--limit <筆數>] [--sample <筆數>] [--seed <整數>] [--json]
       ekotoba pool --subcategory <子分類編號> [--with-tag] [--limit <筆數>] [--sample <筆數>] [--seed <整數>] [--json]
-      ekotoba show <編號、動漫標籤或別名> [--json]
+      ekotoba show <編號、Danbooru 標籤或別名> [--json]
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba sources [--json]
@@ -635,7 +635,7 @@ def _pool(arguments, dataset):
             membership = "secondary"
         else:
             continue
-        if arguments.with_tag and not _content(entry["anime_tag"]):
+        if arguments.with_tag and not _content(entry["danbooru_tag"]):
             continue
         record = dataset.records.get(entry_id)
         found.append((entry, record, membership))
@@ -778,8 +778,8 @@ def _searched_values(entry):
     for language in LANGUAGES:
         if entry["names"][language]:
             yield EXACT_NAME, f"names.{language}", entry["names"][language]
-    if entry["anime_tag"]:
-        yield EXACT_NAME, "anime_tag", entry["anime_tag"]
+    if entry["danbooru_tag"]:
+        yield EXACT_NAME, "danbooru_tag", entry["danbooru_tag"]
     for language in LANGUAGES:
         for value in entry["synonyms"][language]:
             yield EXACT_SYNONYM, f"synonyms.{language}", value
@@ -844,7 +844,7 @@ def _result(entry, record, field, text):
     return {
         "id": entry["id"],
         "names": _names(entry),
-        "anime_tag": _content(entry["anime_tag"]),
+        "danbooru_tag": _content(entry["danbooru_tag"]),
         "usage_count": _content(entry["usage_count"]),
         "confirmed": _is_confirmed(entry),
         "has_record": record is not None,
@@ -869,7 +869,7 @@ def _line(result):
             result["id"],
             first_name,
             names["ja"] or NO_DATA,
-            result["anime_tag"] or "無動漫標籤",
+            result["danbooru_tag"] or "無 Danbooru 標籤",
             "無使用次數" if count is None else f"使用 {count} 次",
             mark,
             *local_mark,
@@ -1127,7 +1127,7 @@ def _tag_form(text):
 def _known_spelling(dataset, query):
     """Return `query` or, if nothing has that name, the excluded or held tag that differs in delimiters only.
 
-    A name covers an entry's anime tag or alias under either delimiter spelling.
+    A name covers an entry's Danbooru tag or alias under either delimiter spelling.
     """
     exact = (dataset.excluded, dataset.held, dataset.retired, dataset.entries)
     if (
@@ -1141,10 +1141,10 @@ def _known_spelling(dataset, query):
 
 
 def _entry_with_tag(dataset, query):
-    """Return the entry whose anime tag or, failing that, tag alias is `query` or differs from it only in delimiters, or None."""
-    tagged = [entry for entry in dataset.entries.values() if entry["anime_tag"]]
+    """Return the entry whose Danbooru tag or, failing that, tag alias is `query` or differs from it only in delimiters, or None."""
+    tagged = [entry for entry in dataset.entries.values() if entry["danbooru_tag"]]
     for entry in tagged:
-        if _tag_form(entry["anime_tag"]["value"]) == _tag_form(query):
+        if _tag_form(entry["danbooru_tag"]["value"]) == _tag_form(query):
             return entry
     for entry in tagged:
         if any(_tag_form(alias["value"]) == _tag_form(query) for alias in entry["tag_aliases"]):
@@ -1204,11 +1204,11 @@ def _details_text(entry, sources):
         *((f"{LANGUAGE_NAMES[language]}名稱", [entry["names"][language]]) for language in LANGUAGES),
         *((f"{LANGUAGE_NAMES[language]}同義詞", entry["synonyms"][language]) for language in LANGUAGES),
         *((f"{LANGUAGE_NAMES[language]}來源說明", [entry["descriptions"][language]]) for language in LANGUAGES),
-        ("動漫標籤", [entry["anime_tag"]]),
+        ("Danbooru 標籤", [entry["danbooru_tag"]]),
         ("標籤別名", entry["tag_aliases"]),
         ("使用次數", [entry["usage_count"]]),
     ]
-    tag_state = "有動漫標籤" if entry["anime_tag"] else "無動漫標籤"
+    tag_state = "有 Danbooru 標籤" if entry["danbooru_tag"] else "無 Danbooru 標籤"
     lines = [
         f"{entry['id']}\t{tag_state}\t{'已確認' if entry['confirmed'] else '未確認'}",
         f"領域：{entry['domain_name']}",
@@ -1374,9 +1374,9 @@ def _checked(tag, spellings, dataset):
         return {**result, "note": "awaiting_exclusion_review"}
     entry = _entry_with_tag(dataset, query)
     if entry:
-        return {**result, "status": "confirmed", "canonical_tag": entry["anime_tag"]["value"], "entry_id": entry["id"]}
+        return {**result, "status": "confirmed", "canonical_tag": entry["danbooru_tag"]["value"], "entry_id": entry["id"]}
     candidates = [
-        {"id": entry["id"], "names": _names(entry), "anime_tag": _content(entry["anime_tag"])}
+        {"id": entry["id"], "names": _names(entry), "danbooru_tag": _content(entry["danbooru_tag"])}
         for entry in _similar_entries(_tag_form(query), spellings)
     ]
     return {**result, "status": "candidate", "candidates": candidates} if candidates else result
@@ -1386,7 +1386,7 @@ def _spellings(dataset):
     """Return {spelling: [entry]} of all names, synonyms, tags and aliases, the most used entries first."""
     spellings = {}
     for entry in sorted(dataset.entries.values(), key=lambda entry: -(_content(entry["usage_count"]) or 0)):
-        values = [entry["anime_tag"], *entry["tag_aliases"], *entry["names"].values(), *sum(entry["synonyms"].values(), [])]
+        values = [entry["danbooru_tag"], *entry["tag_aliases"], *entry["names"].values(), *sum(entry["synonyms"].values(), [])]
         for form in {_tag_form(value["value"]): None for value in values if value}:
             spellings.setdefault(form, []).append(entry)
     return spellings
@@ -1408,7 +1408,7 @@ def _checked_text(result):
         return f"確認\t{tag}\t{result['canonical_tag']}"
     if result["status"] == "candidate":
         lines = [
-            f"  {found['anime_tag'] or '沒有對應的動漫標籤'}\t{_linked_name(found, found['id'])}"
+            f"  {found['danbooru_tag'] or '沒有對應的 Danbooru 標籤'}\t{_linked_name(found, found['id'])}"
             for found in result["candidates"]
         ]
         return "\n".join([f"候選\t{tag}\t未獲確認，只是寫法或名稱相近", *lines])
@@ -1423,7 +1423,7 @@ def _untagged_entry_named(dataset, query):
     matches = [
         entry["id"]
         for entry in dataset.entries.values()
-        if not entry["anime_tag"]
+        if not entry["danbooru_tag"]
         and any(
             normalise(value["value"]) == query
             for value in [entry["names"]["en"], *entry["synonyms"]["en"]]
