@@ -1,6 +1,6 @@
 # Leading line and outfit methods — plan
-intent: 2026-12-28-style-and-coordinate-outfits@41faa4f
-spec: docs/loom/2026-12-28-style-and-coordinate-outfits/spec.md@d6f88ef
+intent: 2026-12-28-style-and-coordinate-outfits@2e9f497
+spec: docs/loom/2026-12-28-style-and-coordinate-outfits/spec.md@5f8d239
 charter: 1.1
 
 ## Task DAG
