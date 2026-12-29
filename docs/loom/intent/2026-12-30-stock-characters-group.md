@@ -4,7 +4,8 @@ kind: product
 needs-design: yes — 查詢結果與詞條會多出新的大類和欄位，現有規格未涵蓋
 evidence: [docs/loom/research/2026-12-29-start-from-base-image.md, docs/loom/research/2026-12-29-start-from-base-image/samples-and-crossings.md]
 status: confirmed 2026-12-30
-intent_confirmed_sha: 407f8ab056040ac5f16def07090dbecebd7486de
+publication: automatic — authorized 2026-12-30 by kouko
+intent_confirmed_sha: cfe29969fe13ab220893806020ece1cd81dee659
 
 ## Problem
 
