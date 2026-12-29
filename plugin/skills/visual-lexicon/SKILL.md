@@ -193,8 +193,11 @@ own for that part.
    condition given. Add `--sample <n>` for random picks.
 3. Exit code 1 means that no type meets all conditions: drop one, and say which. Exit code 2
    with a list of options means that the option does not exist: choose one from the list.
-4. `types --unmarked`, alone or with `--origin`, lists the types that have neither role nor
-   genre. A filter by role or genre misses those.
+4. `--genre` lists only types with a genre mark, which needs a source; most types have none.
+   With every genre list, say that it misses fitting types without a mark, and offer the same
+   filter without the genre.
+5. `types --unmarked`, alone or with `--origin`, lists only the types that have neither role
+   nor genre. A type with a role but no genre is not in it.
 
 **A type may be unverified.** In the list, 已查證 means that every part of the type except
 its origin was checked; 未查證 means that at least one part was not. `show` marks each part:

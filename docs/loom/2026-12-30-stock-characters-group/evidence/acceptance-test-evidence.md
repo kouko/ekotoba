@@ -119,5 +119,10 @@ HEAD export 2c62a63 against an export of origin/main (61484a0).
 - Words only in the texts of a type: 打狗棒 -> 武術宗師, 長菸嘴 -> 蛇蠍美人, 薛蟠 -> 紈褲子弟, 低租金 -> 冷硬派偵探, each marked 只在說明文字中提到 by `find` (exit 0); base finds none. 獵鹿帽 lists the hat before 偵探; 眼罩 lists 中二病 after all ten name matches. `search` gives the same types without the mark, which the spec asks only of `find`.
 - `show` of nine entries that are no type (ek-000252, ek-013757, ek-004560, ek-011125, ek-000029, ek-000108, ek-014918, ek-014113, tag jitome): text and exit code identical to base; `--json` adds only `"type": null`.
 
+## Labelling comparison by the builders
+Not run by the testers. Two AI labellers marked the 96 types apart from each other, and the builders compared the marks.
+- Types with exactly the same marks, of 96: origins 92, story roles 79, genres 73.
+- The weak genre option was `everyday`, with kappa 0.63.
+
 ## Package suite
 Not run by the testers. `package-tests` ran it apart, in a clean worktree at 2c62a63 with the download cache present, and recorded a pass.

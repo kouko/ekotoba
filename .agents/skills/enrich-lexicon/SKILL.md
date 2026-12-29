@@ -78,6 +78,8 @@ The docstring of `pipeline/maintain.py` says what each field means, how a row ad
 ## Two Modes
 
 ### Mode 1: Web Research Mode
+For stock characters, the admission rule in the section "Stock characters" of `inputs/judging-guide.md` replaces steps 1 and 2. In step 3, skip an existing word only when `show --json` gives a `type` that is not null; else return a row with its `id`, `origins` and `type`.
+
 1. Worker searches primary sources (encyclopedias, design histories, museums, official makers) for concrete, drawable items in the assigned sub-topic, and their `historical_background` where a citable source states it.
 2. Drop abstract concepts, ungrounded guesses, and hyper-specific commercial SKUs.
 3. For each candidate, reverse-lookup in `plugin/skills/visual-lexicon/bin/ekotoba find` with at least **two phrasings or languages**:
