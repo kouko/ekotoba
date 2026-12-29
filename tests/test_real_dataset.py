@@ -1266,5 +1266,6 @@ def test_text_from_the_make_up_book_shows_its_page_and_no_passage(lookup):
     pages = {page["url"] for value in record["visual_traits"].values() for page in value["references"]}
 
     assert pages == {MAKEUP_BOOK + "96"}
-    assert record["source_quotes"] == record["source_paraphrase"] == []
+    assert [(row["url"], row["quote"]) for row in record["source_quotes"]] == [(MAKEUP_BOOK + "96", None)]
+    assert record["source_paraphrase"] == []
     assert [row["url"] for row in stored("records/source-quotes") if row["url"].startswith(MAKEUP_BOOK) and row["quote"]] == []
