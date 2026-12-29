@@ -21,6 +21,7 @@ from test_cli_creators import linked, show
 from test_cli_design import design  # noqa: F401 (a fixture)
 from test_cli_entry import run  # noqa: F401 (a fixture)
 from test_dataset import TERMS, dataset, edit_record  # noqa: F401 (dataset is a fixture)
+from test_real_dataset import type_values
 from test_sources import rows_in
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -294,6 +295,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
     }
     assert len(found) == creators
     verified["creators"] = sum(verifier is not None for verifier in found.values())
+    checked = [value["verified_by"] is not None for record in dataset.types.values() for value in type_values(record)]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert common == sum(all(
@@ -305,6 +307,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
         f"共 {words:,} 筆詞彙", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
         f"其中 {common} 種常用畫風", f"還有 {verified['styles'] - common} 種畫風只查證了特徵",
         f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
+        f"共 {len(dataset.types)} 筆典型", f"{len(checked)} 項內容中有 {sum(checked)} 項已查證",
     ):
         assert text in readme, text
 

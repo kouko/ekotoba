@@ -30,6 +30,7 @@ import re
 import shutil
 from dataclasses import replace
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -527,10 +528,17 @@ def changed(before, dataset):
     return sorted(key for key in before.keys() | now.keys() if before.get(key) != now.get(key))
 
 
+def losses(before, dataset):
+    """Return the ids of the entries that lack a text, place or count of `before`; one that only gained some is no loss."""
+    now = snapshot_rows(dataset)
+    return sorted(key for key in before if set(before[key]) - set(now.get(key, [])))
+
+
 def test_no_entry_lost_or_changed_what_the_snapshot_holds(dataset):
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     missing_ids = sorted(snapshot.keys() - dataset.entries.keys())
     assert missing_ids == []
+    assert losses(snapshot, dataset) == []
 
 
 def test_each_kind_of_loss_or_change_is_named(dataset):
@@ -1126,3 +1134,55 @@ def test_type_of_another_home_is_listed_under_its_home_and_its_origins_with_one_
     for entry_id, expected in places.items():
         assert any(place.startswith("stock-character/") for place in expected), entry_id
         assert {place: listed[place].count(entry_id) for place in expected} == dict.fromkeys(expected, 1), entry_id
+
+
+def type_values(record):
+    """Yield every value of a type record that rests on pages: its texts, marks and links."""
+    for field in ("roles", "genres", "broader", "similar"):
+        yield from record[field]
+    looks = [look["text"] for look in record["looks"]]
+    for text in (record["personality"], record["variations"], record["expectation"], *looks):
+        yield from filter(None, text.values())
+
+
+def test_every_origin_has_a_type(lookup):
+    origins = lookup("types")[1]["origins"]
+
+    assert len(origins) == 11
+    assert [origin["id"] for origin in origins if not origin["total"]] == []
+
+
+def test_every_value_of_a_type_has_pages_and_is_verified_only_by_two_sites_in_two_languages(dataset):
+    def site(url):
+        host = urlsplit(url).hostname
+        return "wikipedia.org" if host.endswith(".wikipedia.org") else host  # all editions are one site
+
+    def is_supported(value):
+        sites = {site(page["url"]) for page in value["references"]}
+        languages = {page["language"].split("-")[0] for page in value["references"]}
+        return len(sites) > 1 and len(languages) > 1 if value["verified_by"] else bool(sites)
+
+    values = [(key, value) for key, record in dataset.types.items() for value in type_values(record)]
+
+    assert any(value["verified_by"] for _, value in values)
+    assert [(key, value["value"]) for key, value in values if not is_supported(value)] == []
+
+
+def test_entry_has_an_origin_exactly_when_it_has_a_type_record(dataset):
+    def places(entry):
+        return [place["value"] for place in (entry["subcategory"], *entry["secondary_categories"]) if place]
+
+    with_origin = {
+        key for key, entry in dataset.entries.items()
+        if any(place.startswith("stock-character/") for place in places(entry))
+    }
+
+    assert with_origin == dataset.types.keys()
+
+
+def test_table_of_candidates_keeps_every_row():
+    table = INPUTS.parent / "docs/loom/research/2026-12-29-start-from-base-image/type-candidates.jsonl"
+    rows = [json.loads(line) for line in table.read_text(encoding="utf-8").splitlines()]
+
+    # The table is closed, so its size is fixed. The user asked that no candidate is ever left out.
+    assert [row["n"] for row in rows] == list(range(1, 20_549))
