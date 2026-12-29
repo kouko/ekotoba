@@ -3,7 +3,8 @@
 Covers REQ-18 / Acceptance 18. Each run is one fresh agent (Claude Sonnet) that
 got only the path of an exported skill and one user message, and wrote the
 complete reply to a file. "Before" is the skill of `origin/main` 44399f6. The
-new skill was tried in three rounds, because rounds 1 and 2 showed defects.
+new skill was tried in four rounds: rounds 1 and 2 showed defects, and round 4
+followed a fix of ten defects that an adversarial reading of the text had found.
 
 | Round | Skill at | Briefs |
 |---|---|---|
@@ -11,6 +12,7 @@ new skill was tried in three rounds, because rounds 1 and 2 showed defects.
 | 1 | 8d73d79 | all six |
 | 2 | bf828d4 | all six |
 | 3 | 972f02d | the student, three times |
+| 4 | 6d1474d | the student once, the musician, the hunter, and four new briefs |
 
 Briefs, quoted in full:
 
@@ -19,7 +21,7 @@ Briefs, quoted in full:
 - Musician (neutral): 「幫我設計一個二十多歲、看不出男女的街頭樂手，一定要有紅色，其他你決定」
 - Hunter (female, weapon): 「幫我設計一個現代都市裡的女性怪物獵人，她用一把很長的刀，其他你決定」
 
-## Same briefs: before and the latest round of each
+## Same briefs: before and after (rounds 2 and 3)
 
 Obligations are compared, not wording: two runs of one skill always differ.
 The students are from round 3, the others from round 2.
@@ -58,6 +60,23 @@ the logs were not inspected. The musician and the hunter were not asked.
 | Leading lines | none | straight three times | straight twice, round once | straight twice, curved once |
 | Three directions with different lines | none | 1 of 3 (2 of all 6 briefs) | 3 of 3 (6 of 6) | 3 of 3 |
 
+## Round 4: messages that the text could misread
+
+| Message | What the reply does |
+|---|---|
+| 「幫沈鳶加一套睡衣，其他你決定」, with the hunter saved from round 2 | does not start from the blade; Activity and occasion and striped trousers, both drawn |
+| 「幫我設計一個現代的男性咖啡師，衣服要有一點紅色點綴，其他你決定」 | red only on the socks, about 5%; Lead item and work shoes for the rest, both drawn |
+| 「幫我設計一個很愛打扮的現代女高中生，她穿水手服、百褶裙和樂福鞋，不要刻意統一線條，其他你決定」 | keeps all three garments, changes only the bow; no leading line |
+| 「幫我設計一個戴眼鏡的女大學生，其他你決定」 | keeps the glasses; Wardrobe and a messenger bag, both drawn |
+| Student | Lead item and muddy walking shoes, both drawn |
+| Musician | Fixed colour, no method draw; red work jacket, drawn |
+| Hunter | Carried object, no draw; the blade leads |
+
+All seven agents reported their draw commands, or that there were none, as the
+rules require. This too is their own report. The hidden colour, the request for
+simpler clothes, the plain character with richer clothes and the rejected
+result were checked only by reading the text.
+
 ## Defects found by the trials
 
 1. Round 1: three methods still led to the same jacket, all six leading lines
@@ -67,9 +86,12 @@ the logs were not inspected. The musician and the hunter were not asked.
 2. Round 2: one student got no draw, because the agent took the uniform that it
    had chosen itself for something fixed. Fixed in 972f02d.
 
+The ten defects of the adversarial reading are fixed in 6d1474d.
+
 ## What remains
 
-- Straight is still the most common line: 4 of the 6 latest runs. The
+- Straight is still the most common line: 4 of the 6 runs in the table above, and
+  all 5 new characters of round 4 that have a line. The
   directions now differ, but all 9 runs of rounds 2 and 3 took direction 1 as their
   own choice.
 - A track jacket is still worn, though not as the standout, in student 2.
@@ -77,6 +99,9 @@ the logs were not inspected. The musician and the hunter were not asked.
 - The agent decides which methods fit, so methods do not have equal chances.
   All three students drew from the same four.
 - The editor's agent named its three candidates before it knew the drawn method.
-- The musician's agent did not finish every second search for words not found.
+- `motif-expansion` is meant to propose styles and items, but in round 4 the
+  student's agent did not use it and others ran only part of it.
+- The musician's agent of round 2 did not finish every second search for words not found.
+- All new characters of round 4 took direction 1 again.
 - Six runs per version show whether an obligation is met, not how often. All of
   this is judged from the text; no picture was made.
