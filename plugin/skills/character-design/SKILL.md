@@ -58,6 +58,8 @@ These rules govern every stage and outfit proposal. `[own suggestion]`
   A generic 「好」 after a menu does not select: ask which, or whether to delegate.
   「不知道」 invites new concrete packages; repeating it does not grant permission
   to choose. Reject-all produces new current-stage packages from the feedback.
+- If the user skips a decision, mark it 還沒決定, do not choose it, and go to the
+  next open decision that does not depend on it.
 - For an adjustment or mix, integrate it into one proposal, name what remains
   and what changed, distinguish the user's chosen parts from your joins, and
   stay at that decision until the revised package is settled. Do not treat
@@ -194,7 +196,8 @@ If `motif-expansion` cannot be used, propose the options yourself and say so in 
 
 Design proposals are not verified vocabulary. Early lookup is allowed only when
 it helps the current choice, such as understanding a fashion style; defer
-exhaustive row lookup until refinement is settled or partial output is requested.
+exhaustive row lookup until refinement is settled. 「先這樣」 and 「先存」 follow
+"Shared decisions" instead.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
   English. Split a look into single details first, such as one hair length.
@@ -321,7 +324,10 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
   整套輪廓 and 版型.
-- Another outfit is shown first, whole, with its name, both tables and the lines for its method and checks.
+- For another outfit, first offer integrated outfit packages under "Shared decisions", using only the
+  development and refinement decisions of this outfit, and wait. Skip this wait if the user delegates,
+  wants a quick result, has already described the outfit, or says to skip the look. `[own suggestion]`
+  Once settled, show it whole, with its name, both tables and the lines for its method and checks.
   Invite changes and ask whether to write it to the file, or to save the whole character if it has none.
   Write only after the user agrees, or at once if they said to skip the look, as in 「直接加進檔案」.
 - If a visible feature changes and there is a reference picture or a saved sheet, say it

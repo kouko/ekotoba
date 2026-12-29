@@ -17,6 +17,10 @@ Include only open choices: if only palette remains, compare palettes; do not
 invent ornaments or materials to fill a menu. Special colour needs its existing
 concrete reason. No remaining choice means no new menu. `[own suggestion]`
 
+A name, 印象 and a wanted 背景 that are still open are settled here: include
+them in the packages when they are a meaningful choice, otherwise fill them
+consistently with the settled person as AI 補的. `[own suggestion]`
+
 ## Progression and return
 
 Once the refinement package is settled under the shared selection rule, use
