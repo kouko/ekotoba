@@ -117,26 +117,37 @@ def test_body_marks_origin_and_trace_rules():
     assert "do not guess" in body_marks_text.lower() or "unspecified" in body_marks_text.lower()
 
 
+def _norm(text):
+    """Collapse whitespace and lowercase for phrase assertions."""
+    return re.sub(r"\s+", " ", text).lower()
+
+
 def test_user_specified_mark_exempt_from_backstory():
     defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
-    body_marks_text = defs["身體印記"]
-    assert "user-specified" in body_marks_text.lower()
-    assert "only" in body_marks_text.lower() and "ai-added" in body_marks_text.lower()
+    body_marks_text = _norm(defs["身體印記"])
+    assert "only ai-added acquired marks must trace to `現在的生活`, `一件往事` or `身分`" in body_marks_text
+    assert "user-specified and pre-existing marks are exempt" in body_marks_text
+    assert not re.search(r"\bnot exempt\b|\ball marks must trace\b", body_marks_text)
 
 
 def test_anti_scar_and_face_only_rules():
-    skill_text = INSTRUCTIONS.read_text(encoding="utf-8")
-    concept_text = (SKILL / "references" / "concept.md").read_text(encoding="utf-8")
-    face_guide = (SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8")
-    assert "scar" in skill_text.lower() and "recogni" in skill_text.lower()
-    assert "glasses" in concept_text.lower() and "scar" in concept_text.lower()
-    assert "scar" in face_guide.lower() and "recogni" in face_guide.lower()
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    concept_text = _norm((SKILL / "references" / "concept.md").read_text(encoding="utf-8"))
+    face_guide = _norm((SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8"))
+    assert "do not add a scar solely to make a character recognisable; prefer a distinctive form of an existing facial feature" in skill_text
+    assert "glasses or other removable fixed accessories do not independently satisfy this check" in concept_text
+    assert "do not add a scar solely to pass recognition" in concept_text
+    assert "do not add a scar solely for recognition" in face_guide
+    for text in (skill_text, concept_text, face_guide):
+        assert not re.search(r"\b(?:always|must) add a scar\b", text)
+    assert not re.search(r"glasses[^.]*\bindependently satisfy\b(?!.*not)", concept_text)
 
 
 def test_legacy_combined_section_preserved():
-    skill_text = INSTRUCTIONS.read_text(encoding="utf-8")
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
     assert "痣、傷疤與固定配件" in skill_text
-    assert "preserve" in skill_text.lower() or "converting" in skill_text.lower()
+    assert "preserve it when reading or editing without converting its format unless the user asks" in skill_text
+    assert not re.search(r"\b(?:always convert|do not preserve)\b", skill_text)
 
 
 def test_only_an_outfit_gives_colours_a_share(template):
