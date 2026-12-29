@@ -86,6 +86,6 @@ Ask one at a time, only for what is still open. `[own suggestion]`
 
 - What does the character do all day, and what must the clothes allow?
 - Which one item would the character never leave at home?
-- Not for a plain character: the outfit directions of "Choose a method" in `outfit-styling.md`. Only if something fixed already chose the method, ask instead how simple or ornate the clothes should be, and explain the choices: 簡潔, few clothes, mostly plain, with one thing to notice; 適中, one clear highlight with layers or a special cut, the rest quiet; 繁複, many rich parts and ornaments. For 「你決定」 take 適中.
+- Not for a plain character: the outfit directions of "Choose a method" in `outfit-styling.md`. Only if no method is left to choose, ask instead how simple or ornate the clothes should be, and explain the choices: 簡潔, few clothes, mostly plain, with one thing to notice; 適中, one clear highlight with layers or a special cut, the rest quiet; 繁複, many rich parts and ornaments. For 「你決定」 take 適中.
 - Is the clothing neat, or worn and repaired?
 - Which parts may change in another outfit, and which must stay?

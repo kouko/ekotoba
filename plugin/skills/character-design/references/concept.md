@@ -87,7 +87,7 @@ Settle the basic shape before the details: 双木樹 p.52. The shape of clothes 
 2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
 3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
 4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
-5. Give each direction a different leading line; having none counts as one. Take each reason from a different side of this person: what they do, want, love or hide. If the user, the work or the faction fixed a line, all three keep it.
+5. For each direction, look for a reason for a different leading line on a different side of this person: what they do, want, love or hide. Where you find none, give it no line; never invent a reason. If the user, the work or the faction fixed a line, or the user wants none, all three keep to that.
 
 Say for each direction: `[own suggestion]`
 

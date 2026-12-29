@@ -58,8 +58,8 @@ When every part has been covered, finish with "Make the settings" from step 8.
 
 Do steps 1 to 7 in your own words, from the user's idea and the methods. Their order is a default
 `[own suggestion]`: a part that is already decided stays, whatever its step. Do not open the word
-dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea. The one
-exception is the fashion style, as `references/outfit-styling.md` says.
+dataset before step 8, nor for anything you offer: beginning from its entries narrows the idea. The only
+exceptions are the fashion style and what `motif-expansion` looks up for its proposals.
 
 If the user starts from the look, keep it and derive the core and the 背景 from it. If they want no
 background, leave that section out, but not the core, and put no past event or life story in
@@ -214,10 +214,10 @@ lookup 未確認, give no tags, and say why.
    - For a plain character, one short line that says you kept it plain and added nothing for recognition.
    - Unless the character is plain, one short line for the leading line: which, why and in which parts,
      or why there is none. It is also the line of the line check.
-   - For each outfit made or redesigned now, unless the character is plain, one short line for the outfit
-     method: which, and whether it was drawn, started from what was fixed, or was chosen because no draw
-     could run; also whether the most visible item was drawn. If only the style was fixed, say that too. In
-     the detailed way: the direction that was chosen.
+   - For each outfit made or redesigned now, except the simple clothes of a plain character, one short line
+     for the outfit method: which, and whether it was drawn, with the methods in the draw, given by what
+     the outfit starts from, or chosen because no draw could run; also whether the most visible item was
+     drawn. If only the style was fixed, say that too. In the detailed way: the direction that was chosen.
    - One short line for each other check that was made. A recognition check: the feature that carries it and
      how it differs from others of the same kind. The outfit check: why the outfit works together, from its
      most visible item and what in the character that comes from; or the deliberate mismatch and its

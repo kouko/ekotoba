@@ -58,7 +58,7 @@ The patterns are starting points to judge by eye, never a check that fails. `[ow
 
 ## Place of the colours
 
-Decide this for each outfit, once its garments and the carried objects are settled. A place that the user decided stays. `[own suggestion]` The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
+Decide this for each outfit, once its garments and the carried objects are settled. A place that the user, or "Fixed colour" in `outfit-styling.md`, decided stays. `[own suggestion]` The table, for a special colour on clothes or accessories, and the point on hair, eyes and skin are `[own suggestion]`.
 
 | The character | Place | Role in this outfit |
 |---|---|---|
