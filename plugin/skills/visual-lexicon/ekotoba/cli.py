@@ -28,6 +28,9 @@ search:
                   "has_record",                 false when nothing was researched
                                                 or judged about the entry
                   "verified_by",                of the word, see below
+                  "stock_character":            null when the word is no type, else
+                      {"origins": [origin id],  such as "west-modern", the main one first
+                       "verified_by"},          of the type record, see below
                   "matched_field", "matched_text",
                   "local_only": true}]}         only when "matched_text" is not
                                                 part of the dataset
@@ -35,11 +38,13 @@ search:
 `results` holds the first 10 matches, or all with --all. `matched_field` is
 "names.<language>", "synonyms.<language>", "danbooru_tag", "tag_aliases",
 "descriptions.<language>" or, for a text of the record, "original_name",
-"visual_traits.<language>" or "historical_background.<language>"; <language> is "zh",
-"ja" or "en". It is "role", with the id of the role, when the search is limited to the
+"visual_traits.<language>" or "historical_background.<language>" or, for a text of the
+type record, "personality.<language>", "looks.<language>", "variations.<language>" or
+"expectation.<language>"; <language> is "zh", "ja" or "en". "looks" stands for the period
+of a look too. It is "role", with the id of the role, when the search is limited to the
 domain of the creators and the query is the id or Chinese label of a role: then the
 matches are exactly the creators with that role, those with a "verified_by" first. An original name counts like a synonym, the other texts of the
-record like descriptions. `matched_text` is the text stored there, also when the
+record and those of the type record like descriptions. `matched_text` is the text stored there, also when the
 query matched its Simplified form, writes the dot inside a name differently, or is a
 whole name or synonym apart from its dots and spaces. It
 is "search_forms", with the form itself, when the stored text behind a form cannot
@@ -57,6 +62,12 @@ a role, a link to what it created or its background is unverified, or when it ma
 pictures or objects and none of its creations is recorded; otherwise it is
 that of the first of these. It is independent of "confirmed", which covers
 the fields of the entry only.
+
+The "verified_by" of a type record is that of its first text, or null when any text,
+look, role, genre, broader or similar type of it is unverified. A similar type counts
+for both types. An entry whose home is the domain "stock-characters" takes its
+"has_record" and "verified_by" from the type record. For an entry of another home they
+do not depend on it, and its "confirmed" leaves its origins out.
 
 find, with one argument for each idea, whose phrasings are separated by "|" or
 the full-width "｜":
@@ -84,6 +95,7 @@ show:
      "reason": why the tag is excluded, else null,
      "entry": null unless found,
      "record": null unless the entry has one,
+     "type": null unless the entry is a stock character,
      "used_by": [{"id", "names",                the styles and concepts whose record
                   "verified_by"}],              names this technique, and the mark of
                                                 that link;
@@ -114,6 +126,11 @@ a technique that names another is left out of "used_by". A link between a region
 and its generic word is always verified, so both lists give the "verified_by" of the
 listed word, as in a search result; the link itself, with its references, is in the
 "regional_form_of" of the record of the form.
+
+`type` is the type record described in `ekotoba.dataset`, except that "similar" holds the
+similar types whichever of the two stores the link, and that "narrower" is added: the
+types that name this one as broader. Each item of "broader", "narrower" and "similar" also
+has the "names" of that entry; its "verified_by" and "references" are those of the link.
 
 styles, without a family or a group:
 
@@ -221,6 +238,9 @@ from ekotoba.dataset import (
     LANGUAGES,
     REUSE_BANNED,
     ROLES,
+    TYPE_DOMAIN,
+    TYPE_GENRES,
+    TYPE_ROLES,
     DatasetError,
     entry_groups,
     load,
@@ -256,7 +276,9 @@ LOCAL_ONLY = "僅存本機，不屬於資料集"
 # How well an entry matches, best first.
 EXACT_NAME, EXACT_SYNONYM, JOINED_NAME, PARTIAL, SUBSTRING, DESCRIPTION = range(6)
 SORT_MODES = ("balanced", "record", "tag")
-TEXT_FIELDS = {"descriptions", "visual_traits", "historical_background"}  # those that match at the level DESCRIPTION
+TEXT_FIELDS = {  # those that match at the level DESCRIPTION
+    "descriptions", "visual_traits", "historical_background", "personality", "looks", "variations", "expectation",
+}
 
 # The dot between the parts of a name, in the ways it is written. It touches a letter,
 # so tags such as •_• stay as they are. A full stop counts only between two letters
@@ -293,6 +315,7 @@ DESIGN_PLACES = {  # the subcategories of "design", in the order shown
 # Subcategories whose words can be inventions, such as Boulle marquetry and stainless steel.
 INVENTED_PLACES = {"design/finish", "design/material"}
 NO_STYLES = "這份資料集還沒有畫風資料"
+ORIGIN_PREFIX = "stock-character/"  # of the subcategories that are the origins of a type
 
 
 class CommandError(Exception):
@@ -445,19 +468,24 @@ def _search(arguments, dataset):
     if arguments.subcategory is not None:
         _check_subcategory(arguments.subcategory, dataset)
     role = _id_named(" ".join(arguments.words), ROLES) if arguments.domain == CREATOR_DOMAIN else None
+    types = _linked_types(dataset)
     ranked = []
     creator_total = 0
     for entry_id in visible:
         entry = dataset.entries[entry_id]
         if arguments.subcategory is not None and not _in_subcategory(entry, arguments.subcategory):
             continue
-        record = dataset.records.get(entry_id)
-        match = _role_match(record, role) if role else _match(_searched_texts(entry, record), arguments.words)
+        record, type_record = dataset.records.get(entry_id), types.get(entry_id)
+        if role:
+            match = _role_match(record, role)
+        else:
+            match = _match(_searched_texts(entry, record, type_record), arguments.words)
         if match and arguments.domain is None and entry["domain"] == CREATOR_DOMAIN:
             creator_total += 1
         elif match:
             level, field, text = match
-            ranked.append((level, entry, record, _result(entry, record, field, text)))
+            judged = _judged(entry, dataset, types)
+            ranked.append((level, entry, judged, _result(entry, judged, type_record, field, text)))
     ranked = _rank_items(ranked, arguments.sort)
 
     total = len(ranked)
@@ -561,26 +589,29 @@ def _find(arguments, dataset):
     if arguments.subcategory is not None:
         _check_subcategory(arguments.subcategory, dataset)
     names = {domain["id"]: _category_names(domain) for domain in dataset.catalogue["domains"]}
+    types = _linked_types(dataset)
     searched = []  # prepared once, because normalising the texts takes most of the time of a search
     for entry_id, entry in dataset.entries.items():
         if arguments.subcategory is not None and not _in_subcategory(entry, arguments.subcategory):
             continue
-        record = dataset.records.get(entry_id)
-        searched.append((entry, record, _searched_texts(entry, record)))
+        texts = _searched_texts(entry, dataset.records.get(entry_id), types.get(entry_id))
+        searched.append((entry, _judged(entry, dataset, types), texts))
     if arguments.limit is not None and arguments.limit < 1:
         raise CommandError("usage", USAGE)
     if arguments.sample is not None and arguments.sample < 1:
         raise CommandError("usage", USAGE)
     limit = arguments.limit if arguments.limit is not None else CANDIDATES_SHOWN
     results = [
-        _found(query, phrasings, searched, names, limit, arguments.sort, arguments.sample, arguments.seed)
+        _found(query, phrasings, searched, types, names, limit, arguments.sort, arguments.sample, arguments.seed)
         for query, phrasings in arguments.ideas
     ]
     code = 0 if all(result["total"] for result in results) else 1
     return code, {"results": results}, "\n".join(_found_text(result) for result in results)
 
 
-def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode="balanced", sample=None, seed=None):
+def _found(
+    query, phrasings, searched, types, names, limit=CANDIDATES_SHOWN, sort_mode="balanced", sample=None, seed=None,
+):
     """Return the result of the find report for one idea."""
     ranked = []
     creator_total = 0
@@ -602,7 +633,8 @@ def _found(query, phrasings, searched, names, limit=CANDIDATES_SHOWN, sort_mode=
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
         }
-        candidates.append({**_result(entry, record, field, text), **places, "matched_query": phrasing})
+        result = _result(entry, record, types.get(entry["id"]), field, text)
+        candidates.append({**result, **places, "matched_query": phrasing})
     return {"query": query, "total": len(ranked), "creator_total": creator_total, "candidates": candidates}
 
 
@@ -614,9 +646,11 @@ def _found_text(result):
     else:
         lines = [f"{result['query']}\t找不到對應的詞"]
     for found in candidates:
-        place = f"{found['category']['name']}／{found['subcategory']['name']}"
+        places = [f"{found['category']['name']}／{found['subcategory']['name']}"]
+        if found["stock_character"] and not found["subcategory"]["id"].startswith(ORIGIN_PREFIX):
+            places.append(f"也是角色典型（{_verification_mark(found['stock_character'])}）")
         text_mark = ["只在說明文字中提到"] if found["matched_field"].partition(".")[0] in TEXT_FIELDS else []
-        lines.append("\t".join([f"  {_line(found)}", place, f"由「{found['matched_query']}」找到", *text_mark]))
+        lines.append("\t".join([f"  {_line(found)}", *places, f"由「{found['matched_query']}」找到", *text_mark]))
     if result["creator_total"]:
         lines.append(
             f"  另有 {result['creator_total']} 位創作者相符；用 ekotoba search 加上 --domain {CREATOR_DOMAIN} 可查看"
@@ -627,6 +661,7 @@ def _found_text(result):
 def _pool(arguments, dataset):
     subcategory = arguments.subcategory
     names = {domain["id"]: _category_names(domain) for domain in dataset.catalogue["domains"]}
+    types = _linked_types(dataset)
     found = []
     for entry_id, entry in dataset.entries.items():
         if entry["subcategory"]["value"] == subcategory:
@@ -637,8 +672,7 @@ def _pool(arguments, dataset):
             continue
         if arguments.with_tag and not _content(entry["danbooru_tag"]):
             continue
-        record = dataset.records.get(entry_id)
-        found.append((entry, record, membership))
+        found.append((entry, _judged(entry, dataset, types), membership))
     found.sort(
         key=lambda item: (
             0 if item[2] == "primary" else 1,
@@ -664,7 +698,8 @@ def _pool(arguments, dataset):
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
         }
-        items.append({**_result(entry, record, "subcategory", subcategory), **places, "membership": membership})
+        result = _result(entry, record, types.get(entry["id"]), "subcategory", subcategory)
+        items.append({**result, **places, "membership": membership})
     primary_total = sum(1 for _, _, m in found if m == "primary")
     secondary_total = total - primary_total
     payload = {
@@ -737,10 +772,11 @@ def _match(texts, words):
     return level, field, text
 
 
-def _searched_texts(entry, record):
+def _searched_texts(entry, record, type_record):
     """Return (level of an exact match, field, stored text, its spellings, those of a name joined) for each text."""
     texts = []
-    for level, field, value in [*_searched_values(entry), *_searched_record_values(record)]:
+    values = [*_searched_values(entry), *_searched_record_values(record), *_searched_type_values(type_record)]
+    for level, field, value in values:
         spellings = {_search_form(value["value"]), _search_form(value.get("original") or value["value"])}
         texts.append((level, field, value["value"], spellings))
 
@@ -800,6 +836,27 @@ def _searched_record_values(record):
                 yield DESCRIPTION, f"historical_background.{language}", record["historical_background"][language]
 
 
+def _searched_type_values(type_record):
+    if type_record:
+        for field, value in _type_texts(type_record):
+            yield DESCRIPTION, field, value
+        for look in type_record["looks"]:
+            for language in LANGUAGES:
+                if look["period"][language]:
+                    yield DESCRIPTION, f"looks.{language}", {"value": look["period"][language]}
+
+
+def _type_texts(type_record):
+    """Return (field, record value) of each text of a type, in the order of display."""
+    texts = [
+        ("personality", type_record["personality"]),
+        *(("looks", look["text"]) for look in type_record["looks"]),
+        ("variations", type_record["variations"]),
+        ("expectation", type_record["expectation"]),
+    ]
+    return [(f"{field}.{language}", text[language]) for field, text in texts for language in LANGUAGES if text[language]]
+
+
 def _trait_values(record):
     if record:
         for language in LANGUAGES:
@@ -811,8 +868,10 @@ def _verifier(record):
     """Return the "verified_by" of the word: one for the trait texts; one unverified text makes it null.
 
     For a creator without them the roles, creations and background count instead,
-    unless it is one that `may_lack_traits` says needs them.
+    unless it is one that `may_lack_traits` says needs them. `record` may be a type record.
     """
+    if record is not None and "looks" in record:
+        return _type_verifier(record)
     values = [value for _, _, value in _trait_values(record)]
     is_creator = record is not None and "role" in record
     if not values and is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"]):
@@ -822,9 +881,25 @@ def _verifier(record):
     return verifiers[0] if verifiers and all(verifiers) else None
 
 
+def _type_verifier(type_record):
+    """Return the "verified_by" of a type of `_linked_types`; one unverified part makes it null. Its origin is no part."""
+    texts = [value for _, value in _type_texts(type_record)]
+    marks = [value for field in ("roles", "genres", "broader", "similar") for value in type_record[field]]
+    return texts[0]["verified_by"] if texts and all(value["verified_by"] for value in [*texts, *marks]) else None
+
+
+def _judged(entry, dataset, types):
+    """Return the record that the mark of the word comes from: for a word of the domain of types its type record."""
+    return (types if entry["domain"] == TYPE_DOMAIN else dataset.records).get(entry["id"])
+
+
 def _is_confirmed(entry):
     values = [value for _, _, value in _searched_values(entry)]
-    values += [entry["category"], entry["subcategory"], *entry["secondary_categories"]]
+    values += [entry["category"], entry["subcategory"]]
+    values += [
+        place for place in entry["secondary_categories"]
+        if entry["domain"] == TYPE_DOMAIN or not place["value"].startswith(ORIGIN_PREFIX)
+    ]
     if entry["usage_count"]:
         values.append(entry["usage_count"])
     return all(value["confirmed_by"] for value in values if not value.get("local_only"))
@@ -838,7 +913,28 @@ def _names(entry):
     return {language: _content(entry["names"][language]) for language in LANGUAGES}
 
 
-def _result(entry, record, field, text):
+def _origins(entry):
+    """Return the ids of the origins of a type, without the prefix, the main one first."""
+    places = [entry["subcategory"]["value"], *(place["value"] for place in entry["secondary_categories"])]
+    return [*dict.fromkeys(place.removeprefix(ORIGIN_PREFIX) for place in places if place.startswith(ORIGIN_PREFIX))]
+
+
+def _linked_types(dataset):
+    """Return {id: type record} with the links of each type from both sides and the names of the linked types."""
+    def link_to(entry_id, link):
+        return {**link, "value": entry_id, "names": _names(dataset.entries[entry_id])}
+
+    types = {entry_id: {**record, "broader": [], "narrower": [], "similar": []} for entry_id, record in dataset.types.items()}
+    for entry_id, record in dataset.types.items():
+        for field, reverse in (("broader", "narrower"), ("similar", "similar")):
+            for link in record[field]:
+                types[entry_id][field].append(link_to(link["value"], link))
+                types[link["value"]][reverse].append(link_to(entry_id, link))
+    return types
+
+
+def _result(entry, record, type_record, field, text):
+    """Return a search result; `record` is that of `_judged`, `type_record` that of `_linked_types` or None."""
     name, _, language = field.partition(".")
     is_local = name == "descriptions" and entry[name][language].get("local_only")
     return {
@@ -849,6 +945,7 @@ def _result(entry, record, field, text):
         "confirmed": _is_confirmed(entry),
         "has_record": record is not None,
         "verified_by": _verifier(record),
+        "stock_character": type_record and {"origins": _origins(entry), "verified_by": _type_verifier(type_record)},
         "matched_field": field,
         "matched_text": text,
         **({"local_only": True} if is_local else {}),
@@ -1014,16 +1111,18 @@ def _show(arguments, dataset):
         if entry is None and query not in dataset.held:
             entry = _entry_with_tag(dataset, query)
         status, text = "found" if entry else "not_found", "找不到這筆詞彙"
-    record = used_by = None
+    record = used_by = type_record = None
     originators, regional_forms, regional_form_of = [], [], []
     if entry:
         groups = entry_groups(entry, dataset.groups)
-        record = _record_details(dataset.records.get(entry["id"]), dataset)
+        types = _linked_types(dataset)
+        type_record = types.get(entry["id"])
+        record = _record_details(dataset.records.get(entry["id"]), _verifier(_judged(entry, dataset, types)), dataset)
         originators = _linking_to(entry["id"], "created", dataset)
         forms = _linking_to(entry["id"], "regional_form_of", dataset)
-        regional_forms = _linked_words((form["id"] for form in forms), dataset)
+        regional_forms = _linked_words((form["id"] for form in forms), types, dataset)
         generics = record.get("regional_form_of", []) if record else []
-        regional_form_of = _linked_words((link["value"] for link in generics), dataset)
+        regional_form_of = _linked_words((link["value"] for link in generics), types, dataset)
         link_lines = [
             *_originator_lines(originators, entry, dataset),
             *(_marked_line("地區版本", word) for word in regional_forms),
@@ -1039,8 +1138,11 @@ def _show(arguments, dataset):
             text = "\n".join([text, *link_lines])
         if used_by is not None:
             text += "\n" + _users_text(used_by)
+        if type_record:
+            text += "\n" + _type_text(type_record, dataset.sources)
     report = {
-        "status": status, "reason": reason, "entry": entry, "record": record, "used_by": used_by,
+        "status": status, "reason": reason, "entry": entry, "record": record, "type": type_record,
+        "used_by": used_by,
         "originators": originators, "regional_forms": regional_forms, "regional_form_of": regional_form_of,
         "merged_into": merged_into,
     }
@@ -1069,11 +1171,11 @@ def _linking_to(linked_id, field, dataset):
     ]
 
 
-def _linked_words(entry_ids, dataset):
+def _linked_words(entry_ids, types, dataset):
     """Return these entries, each with the mark of the word itself, in the given order."""
     return [
-        {"id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": _verifier(dataset.records[entry_id])}
-        for entry_id in entry_ids
+        {"id": entry["id"], "names": _names(entry), "verified_by": _verifier(_judged(entry, dataset, types))}
+        for entry in map(dataset.entries.get, entry_ids)
     ]
 
 
@@ -1163,7 +1265,9 @@ def _category_names(domain):
 def _details(entry, catalogue):
     """Return the `entry` object of the show report."""
     domain = next(domain for domain in catalogue["domains"] if domain["id"] == entry["domain"])
-    names = _category_names(domain)
+    names = {}
+    for named_domain in (*catalogue["domains"], domain):  # an origin belongs to another domain; its own names come last
+        names.update(_category_names(named_domain))
 
     def named(value):
         return {**value, "name": names[value["value"]]}
@@ -1180,11 +1284,11 @@ def _details(entry, catalogue):
     return details
 
 
-def _record_details(record, dataset):
-    """Return the `record` object of the show report."""
+def _record_details(record, verified_by, dataset):
+    """Return the `record` object of the show report; `verified_by` is the mark of the word."""
     if record is None:
         return None
-    details = {**record, "verified_by": _verifier(record)}
+    details = {**record, "verified_by": verified_by}
     for field in ("techniques", "creators", "created"):
         if field in record:
             details[field] = [{**link, "names": _names(dataset.entries[link["value"]])} for link in record[field]]
@@ -1245,23 +1349,10 @@ def _book_page(url):
 
 def _record_text(record, groups, link_lines, dataset):
     """Return the lines of a record; `groups` are those of its entry. `link_lines` come before the sources."""
-    references = {}  # url -> its page as first cited; the order gives the numbers
+    references = {}
 
     def line(label, text, value):
-        notes = [f"來源：{dataset.sources[value['source']]['name']}"]
-        if value["verified_by"] != "user":  # a correction by the user replaces what the AI wrote
-            notes.append(ORIGIN_MARKS[value["origin"]])
-        notes.append(VERIFICATIONS[value["verified_by"]])
-        for page in value["references"]:
-            references.setdefault(page["url"], page)
-        if value["references"]:
-            urls = list(references)
-            numbers = dict.fromkeys(urls.index(page["url"]) + 1 for page in value["references"])
-            notes.append(f"依據 {'、'.join(map(str, numbers))}")
-        if value["origin_language_note"]:
-            notes.append(f"沒有可用的原生語言來源：{value['origin_language_note']}")
-        notes += _credit_notes(value)
-        return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
+        return _judged_line(label, text, value, references, dataset.sources)
 
     is_style, is_creator = "families" in record, "role" in record
     has_text = any([*record["historical_background"].values(), *record["visual_traits"].values()])
@@ -1321,10 +1412,67 @@ def _record_text(record, groups, link_lines, dataset):
             text = f"來源原句：{item['quote']}"
         passages.setdefault(item["url"], {})[text] = None
     for number, page in enumerate(references.values(), 1):
-        language = LANGUAGE_NAMES.get(page["language"], page["language"])
-        address = "\t".join(_book_page(page["url"]) or [page["url"]])
-        lines.append(f"依據 {number}：{page['title']}\t{address}\t{language}\t取得日期 {page['retrieved']}")
+        lines.append(_page_line(number, page))
         lines.extend(passages.pop(page["url"], ()))
+    return "\n".join(lines)
+
+
+def _judged_line(label, text, value, references, sources):
+    """Return the line of a record value, and add its pages to `references`.
+
+    `references` is {url: its page as first cited}; the order gives the numbers.
+    """
+    notes = [f"來源：{sources[value['source']]['name']}"]
+    if value["verified_by"] != "user":  # a correction by the user replaces what the AI wrote
+        notes.append(ORIGIN_MARKS[value["origin"]])
+    notes.append(VERIFICATIONS[value["verified_by"]])
+    for page in value["references"]:
+        references.setdefault(page["url"], page)
+    if value["references"]:
+        urls = list(references)
+        numbers = dict.fromkeys(urls.index(page["url"]) + 1 for page in value["references"])
+        notes.append(f"依據 {'、'.join(map(str, numbers))}")
+    if value["origin_language_note"]:
+        notes.append(f"沒有可用的原生語言來源：{value['origin_language_note']}")
+    notes += _credit_notes(value)
+    return f"{label}：{text}［{'；'.join(note for note in notes if note)}］"
+
+
+def _page_line(number, page):
+    language = LANGUAGE_NAMES.get(page["language"], page["language"])
+    address = "\t".join(_book_page(page["url"]) or [page["url"]])
+    return f"依據 {number}：{page['title']}\t{address}\t{language}\t取得日期 {page['retrieved']}"
+
+
+def _type_text(type_record, sources):
+    """Return the lines of a type of `_linked_types`; its pages are numbered apart from those of the record."""
+    references = {}
+    lines = ["角色典型"]
+
+    def add(label, items):
+        """Add the line of each (text, record value), or one that says there is none."""
+        lines.extend([_judged_line(label, *item, references, sources) for item in items] or [f"{label}：{NO_DATA}"])
+
+    def add_text(label, text, period=None):
+        """Add the Chinese line, and below it those of the other languages there are."""
+        for language in LANGUAGES:
+            value = text[language]
+            if value or language == "zh":
+                content = value and (f"{period[language]}：{value['value']}" if period else value["value"])
+                add(label if language == "zh" else f"  {LANGUAGE_NAMES[language]}", [(content, value)] if value else [])
+
+    for field, label, names in (("roles", "故事作用", TYPE_ROLES), ("genres", "常見題材", TYPE_GENRES)):
+        add(label, [(names[mark["value"]], mark) for mark in type_record[field]])
+    add_text("個性與行為", type_record["personality"])
+    for look in type_record["looks"]:
+        add_text("常見樣子", look["text"], look["period"])
+    if not type_record["looks"]:
+        add("常見樣子", [])
+    add_text("可以改的部分", type_record["variations"])
+    add_text("故事作用與觀眾預期", type_record["expectation"])
+    for field, label in (("broader", "上層典型"), ("narrower", "下層典型"), ("similar", "相近典型")):
+        add(label, [(_linked_name(link, link["value"]), link) for link in type_record[field]])
+    lines += [_page_line(number, page) for number, page in enumerate(references.values(), 1)]
     return "\n".join(lines)
 
 
