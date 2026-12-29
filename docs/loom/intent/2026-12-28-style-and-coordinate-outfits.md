@@ -5,7 +5,7 @@ needs-design: yes — 對話中的大形狀和服裝設計步驟、詳細做法�
 evidence: [docs/loom/2026-12-28-style-and-coordinate-outfits/research/01-outfit-design-process.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/02-starting-points-and-gender.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/03-what-the-books-say.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/04-check-of-the-pasted-report.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/05-steps-of-each-method.md, docs/loom/2026-12-28-style-and-coordinate-outfits/research/06-one-line-through-the-character.md, docs/loom/2026-12-28-complete-modern-clothing-words/research/style-notes.jsonl, docs/loom/research/2026-12-27-outfit-and-colour-sources.md]
 status: confirmed 2026-12-29
 publication: automatic — authorized 2026-12-29 by kouko
-intent_confirmed_sha: 22871d10320f19a9c5905987622765636198015d
+intent_confirmed_sha: f1d05140d84709e8f3f4cca6506652e28521f255
 
 ## Problem
 現在設計角色時，AI 會從身分選一套基本衣服，再替其中一處加上設計重點。它沒有先決定整套衣服是哪一種穿搭風格，也沒有方法判斷上衣、下身、鞋子、包包和配件放在一起是否協調。kouko 只能自己指定風格，或看到結果後再指出哪幾件不搭。詞彙庫剛補齊現代穿搭風格和單品，但設計角色時還不會用風格來決定整套衣服。
@@ -136,6 +136,7 @@ flowchart TD
 - user-decided — 搭配方法從書的內容開始，並延伸研究網路上的服裝搭配理論（2026-12-28）。
 - user-decided — 研究同時搜尋英文、中文、日文和韓文；現代服飾以時尚界的資料為主。
 - user-decided — 主要線條和穿搭方法在同一次變更裡完成（2026-12-29）。
+- user-decided — 刪掉「不照抄」的規則；使用者決定的內容只有使用者能改，AI 有意見就說出來（2026-12-29）。
 - 書籍只用自己的話整理方法，不收錄原文和圖片。
 - 不把未成年角色性化。
 
