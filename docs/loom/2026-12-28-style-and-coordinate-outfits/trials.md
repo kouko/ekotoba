@@ -8,9 +8,9 @@ new skill was tried in three rounds, because rounds 1 and 2 showed defects.
 | Round | Skill at | Briefs |
 |---|---|---|
 | Before | 44399f6 | all six |
-| 1 | 1beb5bd | all six |
-| 2 | cc0d1d9 | all six |
-| 3 | 743e654 | the student, three times |
+| 1 | 8d73d79 | all six |
+| 2 | bf828d4 | all six |
+| 3 | 972f02d | the student, three times |
 
 Briefs, quoted in full:
 
@@ -62,10 +62,10 @@ the logs were not inspected. The musician and the hunter were not asked.
 
 1. Round 1: three methods still led to the same jacket, all six leading lines
    were straight, and two uniforms had no style without saying why. Fixed in
-   cc0d1d9: three candidates of different kinds and a draw for the most visible
+   bf828d4: three candidates of different kinds and a draw for the most visible
    item, a different line for each direction, and a reason when no style is named.
 2. Round 2: one student got no draw, because the agent took the uniform that it
-   had chosen itself for something fixed. Fixed in 743e654.
+   had chosen itself for something fixed. Fixed in 972f02d.
 
 ## What remains
 
