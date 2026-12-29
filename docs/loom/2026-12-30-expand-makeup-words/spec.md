@@ -1,12 +1,12 @@
 # Expand makeup, eyebrow, eye and face-shape vocabulary from a makeup drawing book and the web — spec
-intent: 2026-12-30-expand-makeup-words@75db123
-confirmed-behavior: 2026-12-30 @d2b8dec
+intent: 2026-12-30-expand-makeup-words@7e859fb
+confirmed-behavior: 2026-12-30 @47833c3
 pre-build-review: not-required — words and texts are added with the existing record shapes and commands; two subcategories are added; no format, contract or existing user data changes
 
 Terms: **the book** is メイクで女の子キャラを描き分けるテクニック (姐川, 玄光社, 2020). A **technique** is a way of
 applying make-up or drawing it, such as a gradient lip. A **look** is a whole make-up, such as
-韓系妝. A **face word** is a technique, a look, an eyebrow shape, an eye or eyelid shape or a
-face-shape category. A name is **generic** when a source other than the book uses it for the same
+韓系妝. A **face word** is a technique, a look, an eyebrow shape, an eye or eyelid shape, a
+face-shape category, a natural lip shape or a nose shape. A name is **generic** when a source other than the book uses it for the same
 thing. **Verified**, **unverified**, **record**, **entry** and **lookup** mean what the specs of the
 earlier changes say.
 
@@ -34,6 +34,7 @@ REQ-6 — Existing words stay
 - Impression and personality lead; occasions are recorded in passing and not searched for on their own. user-decided (2026-12-30).
 - Impression and personality go into the trait text now; choosing make-up from a character's personality or background is the next change. user-decided (2026-12-30).
 - An impression is worded as how the make-up is usually read, never as a fact about the wearer. agent-decided.
+- Natural lip shapes and nose shapes are in; lip shapes go to `face/mouth`, nose shapes to a new subcategory `face/nose`. user-decided (2026-12-30); the places are agent-decided.
 - A word that is itself different is a different word; no quantity target; no own translations; ready-made datasets first. user-decided.
 - Names only the book uses are left out with a reason. user-decided at decision point ①.
 - Looks get a new subcategory `face/makeup-look` and face-shape categories a new one `face/face-shape`, so each can be listed on its own. Techniques stay in `face/blush-makeup`, eyebrows in `face/eyebrows`, eye and eyelid shapes in `face/eye-shape`. A held word keeps its place unless it is a look. agent-decided: a list of looks mixed with blush positions and lip colours would not answer "which looks are there".
