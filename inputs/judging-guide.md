@@ -204,7 +204,9 @@ such as the femme fatale or the martial-arts master.
 audience expectation: hearing only the word, the audience expects a certain
 personality, conduct or part in the story. The expectation must show in the plain
 meaning of the word or in a text of the candidate. What a text says of one
-character or one work is no expectation of the word.
+character or one work is no expectation of the word. What it says of the works of
+one country, such as "in Japanese comics the maid is devoted", is still about the
+type and counts.
 
 - A fixed look is optional: a type with several usual looks, or with a look that
   differs from work to work, is selected too.
@@ -215,13 +217,16 @@ character or one work is no expectation of the word.
   kinship term, wicked stepmother is a stock character.
 - The other items of step 2 still apply: the name of one character is rejected.
 
-**Place.** The subcategories of `stock-character` are origins.
+**Place.** The subcategories of `stock-character` are origins, such as
+`stock-character/west-modern`. For a word that is only a type, the origin id goes
+into `subcategory`, with `stock-character` as `category`. For a word that keeps
+another home, the origin id goes into `secondary_categories`.
 
 | the word is | main | secondary |
 |---|---|---|
-| only a type, such as the femme fatale | its origin | a second origin, if there is one |
+| only a type, such as the femme fatale, or a compound such as 惡毒繼母 (wicked stepmother) | its origin | a second origin, if there is one |
 | a type, and also an occupation or another word with a place in step 4, such as maid | the place of step 4 | that of step 4, and its origin |
-| an occupation or kinship term only, such as nurse | the place of step 4 | that of step 4, no origin |
+| an occupation or kinship term only, such as nurse or aunt | as before this section: judge it by steps 2 to 4 | as step 4 says, no origin |
 
 **Origin.** Choose the place where the type took shape, not the nationality of the
 characters or of the text.
@@ -231,9 +236,12 @@ characters or of the text.
   folk tales.
 - Add a second origin only if a text shows that the type has a clearly different look
   or conduct there. Being known there too is not enough.
-- If no text says where the type took shape, do not guess: use
-  `stock-character/general` and say in `reason` that the origin is open. It is also
-  the place of a type that took shape in several cultures at once.
+- A text that places the type in the works of one culture, and names no other place,
+  counts as saying where it took shape: "in Chinese films, the blind old fortune
+  teller" gives `stock-character/zh-modern`.
+- `stock-character/general` is for a type that took shape in several cultures at
+  once, or when the texts name no place at all. In the second case do not guess, and
+  say in `reason` that the origin is open.
 
 **Story role and genre.** These two marks are no part of your verdict. Whoever writes
 the texts of the type chooses them by this table, from the pages about the type.
