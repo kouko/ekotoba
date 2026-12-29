@@ -1,6 +1,9 @@
 # Leading line and whole outfits — acceptance test evidence
 
-Tried on 2026-12-29, in a clean copy of the project at c5fcebd.
+Tried on 2026-12-29, in a clean copy of the project at 2fa1f6c. No trial ran at 2fa1f6c: the last one
+ran at c5fcebd, and between c5fcebd and 2fa1f6c only the intent, the spec, the plan and
+the report changed. The skill files and the tests are the same at both commits
+(`git diff --stat c5fcebd 2fa1f6c -- plugin tests` prints nothing).
 
 Three testers who had not made the change split the rows. The first run was at
 e6005b0; the re-runs were at 639a3bc, f83ce4b, 5d2f5bc, 4128a9b and c5fcebd. Their notes follow word for
