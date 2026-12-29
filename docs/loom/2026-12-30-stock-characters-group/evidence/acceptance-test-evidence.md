@@ -1,6 +1,6 @@
 # Stock characters group — acceptance test evidence
 
-Tried on 2026-12-30, in a clean copy of the project at 2c62a63.
+First tried on 2026-12-30, in a clean copy of the project at 2c62a63; every line was tried again at 9d73117, see the re-run at the end.
 Two testers split the lines: one tried 1-5 and 9, the other 6-8.
 
 ## Setup and shared checks of lines 1-5 and 9
@@ -126,3 +126,61 @@ Not run by the testers. Two AI labellers marked the 96 types apart from each oth
 
 ## Package suite
 Not run by the testers. `package-tests` ran it apart, in a clean worktree at 2c62a63 with the download cache present, and recorded a pass.
+
+## Re-run on 2026-12-30, at 9d73117
+
+Clean `git archive` export of 9d73117ccc1cd0032505dd4af4d2c6536255e886; base export of 61484a0e6caa45d4b3e866967c75a6b786984efb. Nothing was carried over. The package suite was not run here.
+
+Setup:
+- The README's commands run in the export without an install step.
+- With an empty `CLAUDE_CONFIG_DIR`, `claude plugin marketplace add ./` and `claude plugin install ekotoba@ekotoba` succeeded. The installed copy found 武術宗師 and printed the overview.
+
+Output of `check_types.py`, which calls only the shipped command:
+
+```
+overview total 96 | collected over origins 96 | unmarked 13
+combinations tried 755 without a match 616 wrong 0
+options that give the same total by Chinese name 25 of 25
+{'fields': 9, 'values': 565, 'verified': 72, 'printed 未查證': 504} problems 8 [8 x (id, 'looks', 'empty')]
+looks per type [(0, 8), (1, 56), (2, 24), (3, 7), (4, 1)]
+links {'similar': 32, 'narrower': 11, 'broader': 11} types with a broader or similar type 35
+types listed as unverified 95 of 96
+```
+
+It shows each similar link from both sides (32 shown, 16 stored): 565 - 16 = 549 values, the README's figure.
+
+Tests: `uv run --frozen pytest -q -p no:cacheprovider tests/test_cli_types.py tests/test_add_words.py tests/test_real_dataset.py tests/test_inputs.py -k "test_cli_types or test_add_words or type or origin or guide or snapshot or every_published_id or candidates or found_by_its_names"` -> `103 passed in 50.44s`. Supporting evidence.
+
+- 1: re-tested. `ekotoba types`: folklore 7, general 1, ja-acg 9, ja-popular 4, ja-stage 8, ko-modern 5, ko-stage 7, west-modern 19, west-stage 15, zh-modern 10, zh-stage 13. `search 偵探 --domain nope` lists the three domains (exit 2); `pool --subcategory stock-character/xx` -> 找不到相符的子分類詞彙.
+- 2: re-tested. `find 武術宗師` -> ek-015079. `show ek-015079` has 個性與行為, 可以改的部分, 故事作用與觀眾預期 and two 常見樣子: martial arts films (an old man, calm, meditating in a dojo) and films set at Shaolin (usually the abbot). All its values are 未查證.
+  - Counts over `records-types.jsonl` of 96 types, at 2c62a63 -> 9d73117: no look 10 -> 8; one look 48 -> 56; no 可以改的部分 24 -> 26; no 故事作用與觀眾預期 4 -> 6; no 個性與行為 1 -> 1; all four parts with two or more looks 33 -> 29.
+  - No look: ek-015084 gentleman detective, ek-015104 紈褲子弟, ek-015118 惡毒繼母, ek-015130 三枚目, ek-015154 tricky slave, ek-015157 absent-minded professor, ek-015164 サイドキック, ek-015166 超級反派.
+  - No 故事作用與觀眾預期: ek-015085, ek-015092, ek-015097, ek-015136, ek-015155, ek-015157. No 個性與行為: ek-015161.
+  - Which of the 56 have one fixed look was not judged. The intent lets fields without a source stay empty.
+  - `find 不存在的典型xyz` -> 找不到對應的詞 (exit 1).
+- 3: re-tested. ek-000246 女僕 in `subject/occupation`, `stock-character/ja-acg` and `stock-character/west-stage`; ek-005120 偵探 in `subject/occupation` and `stock-character/west-modern`.
+- 4: re-tested. ek-015083 -> 上層典型 ek-005120, 相近典型 ek-015084; ek-005120 -> 下層典型 ek-015083 and ek-015084; ek-015081 -> 相近典型 ek-015080. The script found no one-sided link and no link to a non-type. `show 不存在xyz` -> 找不到這筆詞彙 (exit 1).
+- 5: re-tested. For all 96 types every value has a page, every page is printed, every filled line has a mark, and no page is on pixiv.net or donmai.us. One type for each origin: 11 of 11 listed as 未查證, 53 of their 66 values unverified.
+  - Opened with curl and compared with new texts: en.wikipedia Elderly_martial_arts_master (serene and calm, meditating in a dojo, East Asian male, usually the abbot, reformed villain, lecherous in Japanese media, students rescue or avenge him), Final_girl (knife or chainsaw), Yama-uba (yōkai). Each contains the points compared. The other pages were not opened.
+- 6: re-tested. `inputs/judging-guide.md` is unchanged in the fix range. Its section "Stock characters" still says that a fixed look is optional and leaves out plain occupations and kinship terms, such as nurse or aunt. `search 護士` -> ek-001443, whose `type` is null; `search 姑姑` -> only ek-012869; `search 惡毒繼母` -> ek-015118.
+- 7: re-tested. `compare.py`: base 15074, head 15167, lost ids none, 93 added, changed fields of old entries only on ek-000246, ek-005120 and ek-013748; creators, styles, terms and descriptions lost or changed 0; old subcategories lost or changed 0 of 120. `lookups.py`: `lookups 95 same 89`; the six others (`search 水 --all`, 女僕, 偵探, detective, `show maid`, `show detective`) only gain lines or a higher total. `wide_lookups.py` was not run again.
+- 8: re-tested. `candidates.py`: 20548 lines, none blank, byte-identical to the first commit b73c98b, rows lost 0, added 0. The file is unchanged in the fix range.
+- 9: re-tested. 755 of 755 combinations correct. `--origin 歐美現代作品與大眾文化 --role 對手 --genre 犯罪` -> ek-015080. `--role 反派` lists the six roles (exit 2); `--unmarked --role 對手` and `--origin ''` -> usage (exit 2); no match -> 沒有符合全部條件的典型，請減少一個條件 (exit 1).
+
+Flows:
+- Overview: fantasy 6 -> 7 (山姥), scifi 2 -> 3 (ek-015165), lead 23 -> 22 (武術宗師); 13 unmarked.
+- Filtering: as line 9; `--origin folklore --genre fantasy --sample 2` -> 5 筆相符，隨機顯示 2 筆.
+- Finding a word: `find スケバン` -> ek-013748 (base: none). 長菸嘴 -> ek-015080 and 低租金 -> ek-015083, each marked 只在說明文字中提到. 打坐 -> 盤腿坐 by name, then 武術宗師 with the mark. 獵鹿帽 lists the hat before 偵探. 眼罩 lists 中二病 after the name matches. `search` gives the same types without the mark. 打狗棒 and 薛蟠 find nothing now, because the fix removed the texts about single characters.
+- Reading a type: as lines 2 and 4. `show` of nine non-types (ek-000252, ek-013757, ek-004560, ek-011125, ek-000029, ek-000108, ek-014918, ek-014113, jitome) is identical to base.
+- Following a result: ids from find, from filters and from links were opened with `show`; the script opened all 96.
+
+Adding a word, in a separate export with a copy of the download cache. The stock-character row was taken from `.agents/skills/enrich-lexicon/SKILL.md` and put on one line:
+- With `"synonyms": {"zh": "隱者"}`: `第 1 行（type:sample_hermit）：synonyms 的 zh 必須是清單`, `沒有儲存任何變更`, exit 1. `inputs/` and the data folder stayed identical to the clean export.
+- As documented: `共 15168 筆：新增 1 筆`, `角色典型新增 1 筆`, `add-words 完成：新增 1 筆`, exit 0. `find 隱士` -> ek-015172 under 角色典型／華語傳統戲劇與表演, its text marked 未查證 with its page.
+- The same row again: `跳過 1 筆`, exit 0.
+
+### Package suite at 9d73117
+`package-tests` ran it apart, in a clean worktree with the download cache present, and recorded a pass.
+
+### Programs that tests run
+The code reviewer read the tests: build.py, maintain.py, records.py, selection.py, type_records.py, cli.py and dataset.py are all run by the changed test files. No coverage tool was used.
