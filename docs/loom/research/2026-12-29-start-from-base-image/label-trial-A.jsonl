@@ -1,0 +1,133 @@
+{"n": 1477, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 10915, "origin": "general", "origin2": null, "roles": [], "genres": ["fantasy"], "sure": false}
+{"n": 6701, "origin": "ko-modern", "origin2": null, "roles": ["lead"], "genres": ["fantasy"], "sure": false}
+{"n": 5042, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2590, "origin": "jp-stage", "origin2": null, "roles": ["opponent"], "genres": [], "sure": true}
+{"n": 2922, "origin": "jp-popular", "origin2": null, "roles": [], "genres": ["everyday", "school"], "sure": false}
+{"n": 10591, "origin": "west-modern", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 2319, "origin": "west-modern", "origin2": "folklore", "roles": ["opponent"], "genres": ["scifi"], "sure": false}
+{"n": 84, "origin": "west-modern", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 5811, "origin": "folklore", "origin2": "ko-stage", "roles": ["opponent"], "genres": ["everyday"], "sure": true}
+{"n": 1416, "origin": "general", "origin2": null, "roles": ["mentor"], "genres": [], "sure": false}
+{"n": 6030, "origin": "west-modern", "origin2": null, "roles": ["comic"], "genres": [], "sure": false}
+{"n": 5897, "origin": "ko-modern", "origin2": null, "roles": ["love", "opponent"], "genres": [], "sure": true}
+{"n": 4926, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 10582, "origin": "jp-acg", "origin2": "ko-modern", "roles": ["love", "lead"], "genres": [], "sure": false}
+{"n": 1545, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 1423, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 5046, "origin": "general", "origin2": null, "roles": ["bystander"], "genres": ["everyday"], "sure": false}
+{"n": 5825, "origin": "general", "origin2": null, "roles": [], "genres": ["wuxia"], "sure": false}
+{"n": 5899, "origin": "west-modern", "origin2": "ko-modern", "roles": ["opponent"], "genres": [], "sure": true}
+{"n": 13242, "origin": "west-modern", "origin2": null, "roles": ["opponent"], "genres": ["crime", "everyday"], "sure": true}
+{"n": 2176, "origin": "zh-stage", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 580, "origin": "west-modern", "origin2": null, "roles": ["opponent"], "genres": ["scifi"], "sure": true}
+{"n": 10567, "origin": "general", "origin2": "ko-modern", "roles": ["lead", "love"], "genres": ["court"], "sure": false}
+{"n": 5115, "origin": "zh-modern", "origin2": "zh-stage", "roles": [], "genres": ["court"], "sure": false}
+{"n": 1539, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 6120, "origin": "jp-popular", "origin2": null, "roles": ["lead"], "genres": ["crime"], "sure": true}
+{"n": 4414, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2921, "origin": "general", "origin2": null, "roles": ["comic"], "genres": [], "sure": false}
+{"n": 13202, "origin": "west-modern", "origin2": null, "roles": ["opponent"], "genres": ["school"], "sure": true}
+{"n": 216, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": false}
+{"n": 138, "origin": "folklore", "origin2": "west-modern", "roles": [], "genres": ["fantasy", "scifi"], "sure": false}
+{"n": 5816, "origin": "folklore", "origin2": "ko-stage", "roles": ["lead", "comic"], "genres": ["everyday"], "sure": false}
+{"n": 5990, "origin": "west-modern", "origin2": null, "roles": ["bystander"], "genres": ["scifi"], "sure": true}
+{"n": 4527, "origin": "zh-stage", "origin2": null, "roles": ["lead", "love"], "genres": [], "sure": true}
+{"n": 6773, "origin": "jp-acg", "origin2": "ko-modern", "roles": ["lead"], "genres": ["everyday"], "sure": false}
+{"n": 5255, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 264, "origin": "folklore", "origin2": null, "roles": [], "genres": ["fantasy"], "sure": true}
+{"n": 2775, "origin": "jp-stage", "origin2": null, "roles": ["opponent", "comic"], "genres": [], "sure": true}
+{"n": 50, "origin": "west-modern", "origin2": "folklore", "roles": ["opponent"], "genres": ["fantasy"], "sure": false}
+{"n": 1945, "origin": "jp-acg", "origin2": null, "roles": ["lead"], "genres": ["fantasy"], "sure": true}
+{"n": 4823, "origin": "folklore", "origin2": null, "roles": ["opponent"], "genres": ["fantasy"], "sure": true}
+{"n": 2712, "origin": "folklore", "origin2": "jp-stage", "roles": [], "genres": ["fantasy"], "sure": false}
+{"n": 407, "origin": "west-modern", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 10935, "origin": "general", "origin2": null, "roles": [], "genres": ["fantasy"], "sure": false}
+{"n": 1540, "origin": "general", "origin2": null, "roles": [], "genres": ["scifi"], "sure": false}
+{"n": 386, "origin": "west-modern", "origin2": null, "roles": [], "genres": ["school", "everyday"], "sure": false}
+{"n": 6392, "origin": "zh-modern", "origin2": null, "roles": ["opponent"], "genres": ["everyday"], "sure": true}
+{"n": 5448, "origin": "jp-acg", "origin2": "zh-modern", "roles": ["love"], "genres": [], "sure": true}
+{"n": 6200, "origin": "jp-popular", "origin2": null, "roles": ["opponent", "bystander"], "genres": ["scifi"], "sure": true}
+{"n": 10578, "origin": "jp-acg", "origin2": "ko-modern", "roles": ["love"], "genres": [], "sure": false}
+{"n": 6750, "origin": "ko-modern", "origin2": null, "roles": ["lead"], "genres": ["crime"], "sure": true}
+{"n": 4502, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2270, "origin": "jp-popular", "origin2": null, "roles": ["bystander", "comic"], "genres": [], "sure": false}
+{"n": 2589, "origin": "jp-stage", "origin2": null, "roles": ["opponent", "comic"], "genres": [], "sure": true}
+{"n": 2218, "origin": "west-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": false}
+{"n": 10589, "origin": "west-modern", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 5060, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 6546, "origin": "zh-modern", "origin2": null, "roles": ["lead"], "genres": ["everyday", "court"], "sure": false}
+{"n": 1102, "origin": "general", "origin2": null, "roles": [], "genres": ["court"], "sure": false}
+{"n": 4448, "origin": "zh-stage", "origin2": null, "roles": ["lead", "love"], "genres": [], "sure": true}
+{"n": 813, "origin": "west-modern", "origin2": null, "roles": ["love"], "genres": ["court"], "sure": false}
+{"n": 5890, "origin": "zh-modern", "origin2": null, "roles": [], "genres": ["wuxia"], "sure": false}
+{"n": 5489, "origin": "west-modern", "origin2": "folklore", "roles": ["love"], "genres": ["court"], "sure": false}
+{"n": 4601, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2171, "origin": "zh-stage", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 1135, "origin": "general", "origin2": null, "roles": ["mentor"], "genres": ["school"], "sure": true}
+{"n": 6163, "origin": "west-modern", "origin2": "jp-popular", "roles": ["lead"], "genres": ["crime"], "sure": false}
+{"n": 2782, "origin": "jp-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": true}
+{"n": 1729, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 1994, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 4649, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 1919, "origin": "folklore", "origin2": null, "roles": [], "genres": ["fantasy"], "sure": true}
+{"n": 6550, "origin": "zh-modern", "origin2": null, "roles": ["love"], "genres": [], "sure": true}
+{"n": 1620, "origin": "general", "origin2": null, "roles": ["bystander"], "genres": [], "sure": false}
+{"n": 5335, "origin": "west-modern", "origin2": "zh-modern", "roles": ["lead"], "genres": [], "sure": true}
+{"n": 5649, "origin": "folklore", "origin2": "ko-stage", "roles": [], "genres": [], "sure": false}
+{"n": 13196, "origin": "west-modern", "origin2": null, "roles": ["opponent"], "genres": ["school"], "sure": true}
+{"n": 4589, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 4679, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2226, "origin": "general", "origin2": null, "roles": ["love", "lead"], "genres": [], "sure": false}
+{"n": 1045, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 5471, "origin": "general", "origin2": null, "roles": [], "genres": ["court"], "sure": false}
+{"n": 31, "origin": "west-modern", "origin2": null, "roles": ["love", "opponent"], "genres": [], "sure": false}
+{"n": 2223, "origin": "zh-modern", "origin2": null, "roles": ["mentor"], "genres": ["wuxia"], "sure": true}
+{"n": 4585, "origin": "zh-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": true}
+{"n": 2003, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 6145, "origin": "jp-popular", "origin2": null, "roles": ["opponent", "bystander"], "genres": ["crime"], "sure": true}
+{"n": 590, "origin": "west-stage", "origin2": "west-modern", "roles": ["lead", "love"], "genres": [], "sure": false}
+{"n": 2910, "origin": "jp-popular", "origin2": null, "roles": [], "genres": ["court"], "sure": true}
+{"n": 5670, "origin": "ko-stage", "origin2": null, "roles": [], "genres": ["fantasy"], "sure": true}
+{"n": 13260, "origin": "west-modern", "origin2": null, "roles": ["lead"], "genres": ["crime"], "sure": false}
+{"n": 6560, "origin": "jp-popular", "origin2": "zh-modern", "roles": ["opponent"], "genres": ["everyday", "school"], "sure": false}
+{"n": 1785, "origin": "west-modern", "origin2": null, "roles": [], "genres": ["everyday"], "sure": false}
+{"n": 1480, "origin": "jp-acg", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 701, "origin": "jp-acg", "origin2": null, "roles": ["love"], "genres": ["school"], "sure": true}
+{"n": 2733, "origin": "folklore", "origin2": "jp-stage", "roles": [], "genres": ["fantasy"], "sure": true}
+{"n": 13217, "origin": "west-modern", "origin2": null, "roles": ["comic"], "genres": [], "sure": true}
+{"n": 2237, "origin": "west-modern", "origin2": null, "roles": ["ally"], "genres": ["scifi"], "sure": false}
+{"n": 10866, "origin": "west-stage", "origin2": null, "roles": ["comic", "opponent"], "genres": ["everyday"], "sure": true}
+{"n": 614, "origin": "west-modern", "origin2": null, "roles": ["comic"], "genres": ["school"], "sure": false}
+{"n": 955, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 6038, "origin": "jp-acg", "origin2": null, "roles": ["love"], "genres": ["school"], "sure": true}
+{"n": 4445, "origin": "zh-stage", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 6597, "origin": "west-modern", "origin2": "ko-modern", "roles": ["love"], "genres": ["court", "everyday"], "sure": false}
+{"n": 6724, "origin": "ko-modern", "origin2": null, "roles": ["opponent"], "genres": ["crime"], "sure": false}
+{"n": 5037, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 2196, "origin": "west-stage", "origin2": null, "roles": ["comic"], "genres": ["everyday"], "sure": false}
+{"n": 844, "origin": "west-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": false}
+{"n": 4950, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 2595, "origin": "jp-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
+{"n": 10874, "origin": "west-stage", "origin2": null, "roles": ["comic"], "genres": ["everyday"], "sure": true}
+{"n": 4276, "origin": "zh-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": true}
+{"n": 13235, "origin": "west-modern", "origin2": null, "roles": ["lead"], "genres": ["crime"], "sure": true}
+{"n": 2249, "origin": "west-modern", "origin2": null, "roles": ["lead"], "genres": ["crime"], "sure": false}
+{"n": 2184, "origin": "zh-stage", "origin2": null, "roles": ["comic"], "genres": [], "sure": true}
+{"n": 10563, "origin": "ko-modern", "origin2": null, "roles": ["lead", "love"], "genres": [], "sure": true}
+{"n": 297, "origin": "west-modern", "origin2": null, "roles": ["love"], "genres": [], "sure": false}
+{"n": 5428, "origin": "zh-modern", "origin2": null, "roles": ["comic"], "genres": ["everyday"], "sure": true}
+{"n": 6768, "origin": "ko-modern", "origin2": null, "roles": ["ally"], "genres": [], "sure": false}
+{"n": 6197, "origin": "jp-popular", "origin2": null, "roles": ["ally"], "genres": ["scifi"], "sure": true}
+{"n": 2174, "origin": "zh-stage", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 10920, "origin": "general", "origin2": null, "roles": ["love"], "genres": ["fantasy"], "sure": false}
+{"n": 2173, "origin": "zh-stage", "origin2": null, "roles": ["lead"], "genres": [], "sure": true}
+{"n": 6250, "origin": "jp-acg", "origin2": null, "roles": ["love", "lead"], "genres": ["school"], "sure": false}
+{"n": 1171, "origin": "general", "origin2": null, "roles": [], "genres": ["everyday"], "sure": true}
+{"n": 2440, "origin": "jp-stage", "origin2": null, "roles": ["comic", "bystander"], "genres": ["court"], "sure": true}
+{"n": 1234, "origin": "general", "origin2": null, "roles": [], "genres": [], "sure": false}
+{"n": 6463, "origin": "zh-modern", "origin2": null, "roles": ["love", "lead"], "genres": ["fantasy"], "sure": true}
+{"n": 2172, "origin": "zh-stage", "origin2": null, "roles": ["lead", "love"], "genres": [], "sure": true}
+{"n": 553, "origin": "west-modern", "origin2": null, "roles": ["comic"], "genres": [], "sure": false}
+{"n": 10881, "origin": "west-stage", "origin2": null, "roles": ["love"], "genres": [], "sure": false}
+{"n": 6279, "origin": "zh-stage", "origin2": null, "roles": [], "genres": [], "sure": true}
