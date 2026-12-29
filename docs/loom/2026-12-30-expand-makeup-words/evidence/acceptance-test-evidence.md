@@ -87,3 +87,21 @@ Tests (selected, not the full suite):
 - 6: re-tested — script over `git show` of 8a7bec4, ef16995 and 3384ab1 (data rows with `id` and `names`): 15167 -> 15485, 0 ids lost, 318 added (8 since ef16995), 0 names, synonyms or tags lost against either. Snapshot and held-word tests passed.
 - Flow A: re-tested — `claude -p "<question>" --setting-sources project,local --plugin-dir <copy>/plugin --model sonnet --output-format stream-json --verbose`, lookup allowed. Skill called and lookup run: 韓系妝長什麼樣子 (twice), 港風妝長什麼樣子 (answer noted the entry mentions no brows), 御姐妝和甜妹妝差在哪, 適合知性、內向角色的妝有哪些, 霧面妝是什麼樣子 (said no whole-look entry), 有哪些眉型, 約會妝長什麼樣子 (已查證 and two sources), 血色メイクってどんなメイク？ (未查証 and source), 長焦拍出來是什麼樣子, 有哪些室內設計風格. No skill call and no source: 約會妝怎麼畫, 3 of 3 runs.
 - Flow B: carried over — no program changed in the fix; `search` and `show` ran throughout.
+
+## Re-run on 2026-12-30, at 713052a
+
+Fix range `ab69f98..713052a`: data, research notes, README count and test snapshot; no program or skill file changed. Setup: `git worktree add --detach <scratch>/accept-713052a 713052a`; `claude plugin validate plugin` -> "Validation passed with warnings"; lookup run from the copy.
+
+Tests (selected, not the full suite):
+`uv run pytest tests/test_real_dataset.py -q -n auto -k "book or outcome or added or name or make or minors or old or snapshot or held or look"` -> `91 passed, 1 skipped`.
+
+- 1: carried over — the fix diff does not touch `book-review.jsonl`.
+- 2: re-tested — `search`: 偽素顏妝 and 素顏妝 -> ek-015490; すっぴん風メイク and すっぴんメイク -> ek-015475; 港風妝 -> ek-015482; 裸妝 -> ek-015473, ek-015470. The misses listed at 3384ab1 were not re-run; the fix adds no word under those names.
+- 3: re-tested — `show ek-015482`, `ek-015475`, `ek-015490`: traits in three languages, each marked 未查證.
+- 4: re-tested — `show ek-015482` now states brows (tidied, brushed, curved arch, filled, tail slightly bent) with eyes, contour and lips; `list-review.jsonl` records that thickness is left out because the page says both 野生眉/濃眉 and 彎彎細眉. WebFetch of https://www.beauty321.com/post/49941: uses 偽素顏; base, brows along their own shape, earth-tone lids, under-eye line, lashes; no blush or lips. `show ek-015490` agrees.
+- 5: carried over — `git diff ab69f98..713052a --stat` shows no binary file, and the changed words cite web pages only.
+- 6: re-tested — script over `git show` of 8a7bec4, ab69f98 and 713052a: 15167 -> 15486, 0 ids lost, 319 added (1 since ab69f98). Against 8a7bec4 no name or synonym lost. Against ab69f98 one string moved: zh 偽素顏妝 from ek-015475 (added by this change) to ek-015490. Snapshot and held-word tests passed.
+- Flow A: carried over — the skill description did not change.
+- Flow B: carried over — no program changed.
+- Nits left as they are: ek-015488 甜妹妝 brow and eye line (the builder records that the source sentence is about one actress, 赵露思; the page was not re-read in this run); how-to questions not triggering the lookup.
+
