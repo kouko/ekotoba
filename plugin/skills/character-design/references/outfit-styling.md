@@ -4,17 +4,17 @@ Use this file to work out a whole outfit: a first one, another one, or a redesig
 
 Read "What to settle first" and "Choose a method", then the section of the chosen method, then "Shared steps". Do not read the other methods, except to prepare directions.
 
-A source without a label is professional practice: what an illustrator, designer, stylist or other professional does or teaches. `[convention]` marks commonly taught advice. None is a study. The order of the steps within a method, the drawing and the choice between methods are `[own suggestion]`.
+A source without a label is professional practice: what an illustrator, designer, stylist or other professional does or teaches. `[convention]` marks commonly taught advice. None is a study. The order within a method and selection between methods are `[own suggestion]`. These tools serve the current stage; detailed cut, wear and material work waits until that stage needs it.
 
 Every step is the same for male, female and neutral characters. Rule out no line, style, silhouette, garment or colour because of gender alone.
 
 ## What to settle first
 
 1. **Life and occasion.** Where is the outfit worn, and what does the character do there? What can they afford, and how did they get their clothes? What do they carry? Take this from the settings and infer the rest. Every garment must fit these answers. `[own suggestion]`
-2. **The large shape and the leading line**, already decided. The outfit stays inside that shape: a layer, a cut or an ornament may sharpen the outline, not replace it. It chooses no method. `[own suggestion]`
+2. **The accepted large shape and leading line.** Work within them; a layer, cut or ornament can clarify the outline. If an AI-provisional form obstructs the intent, use the main entry's relevant return and ownership rules; do not silently replace a user-fixed form. Shape does not choose the method. `[own suggestion]`
 3. **Density**, as in `costume.md`.
 4. **The fashion style**, for a modern character. Clothes show what a person is like, so imagine what this one would wear (a manga artist: https://www.fashionsnap.com/article/2022-11-28/fashion-manga/).
-   - Unless the user fixed a style, let `motif-expansion` propose some. Choose one, or a mix of two, that suits this person, and keep the reason. `[own suggestion]`
+   - Unless the user fixed a style, use the main entry's `motif-expansion` caller when useful. Integrate suitable styles in current-stage packages and retain the selected reason; on delegation choose a suitable one or a mix of two. `[own suggestion]`
    - Then look the style up at once through `visual-lexicon`, so that the garments follow its description. If that is not possible, go on with your own words. `[own suggestion]`
    - Give no modern style name to a uniform or to historical or fantasy clothes, unless the user asks for one. `[own suggestion]`
 
@@ -22,7 +22,7 @@ Every step is the same for male, female and neutral characters. Rule out no line
 
 All of this section is `[own suggestion]`.
 
-| Method | It fits | Can be drawn |
+| Method | It fits | Available without a fixed starting item |
 |---|---|---|
 | Wardrobe | Almost every character | Yes |
 | Lead item | Almost every character | Yes |
@@ -44,20 +44,25 @@ All of this section is `[own suggestion]`.
 - Several of these: start from the one that affects the most garments. The others stay.
 - The user only wants the present outfit simpler or more ornate: Ready outfit, only its step 1. The most visible item stays too, and the shared steps change the density.
 
-The outfit never starts from what you chose yourself in this design, or from what merely follows from the role, such as a student's uniform: that is a limit or the base within the method.
+An AI-provisional item or what merely follows from a role, such as a student's uniform,
+is a limit or base within a method, not an unchangeable starting item. An item explicitly
+chosen by the user in a stage package is fixed under the main entry's ownership rules.
 
-**It starts from none of these.** Leave out every method that does not fit this character.
+**It starts from none of these.** Choose suitable methods for the selected
+character direction. Use different methods or items where that creates meaningful
+integrated alternatives; the current stage, not a separate outfit interview,
+owns the user choice. Do not change a fixed most visible item to make alternatives.
 
-- **The quick way**, also for another outfit or a redesign unless the user wants to go slowly: draw one of the rest. Run this with the names that are left; the command may be called `python`:
+**Three candidates.** If the most visible item is open, consider a few candidates
+with reasons in this person's life. Different garment kinds or body placements can
+help avoid repetition; they are not a quota when constraints leave fewer useful
+choices. Include the item and how the rest supports it in the current-stage
+packages. On delegation, choose the best fit for the character's intent and
+working structure. Randomness may inspire candidates, but never mandates the
+method or item and never overrides the selected purpose.
 
-  `python3 -c "import random,sys;print(random.choice(sys.argv[1:]))" "Wardrobe" "Lead item"`
-
-  Use the result, also if you would prefer another, and never "draw" in your head. If the user rejects it, leave it out and draw again. If no command can run, choose one yourself and say so.
-- **The detailed way**: offer two or three outfit directions, numbered, each by a different method that fits. Say for each, in a few sentences: the method, the style if there is one, how simple or ornate it is, the most visible item, and what the outfit says of the person. Ask the user to choose, mix them or say 「你決定」; then draw one of those shown.
-
-**Three candidates.** Only once the method is known, and if it leaves the most visible item open, name three candidates for it in your notes, with proposals of `motif-expansion` within the style, if there is one. They differ in kind: not three versions of one garment, not all on the same part of the body, and no small accessory. Each has its own reason in this person's life. Draw one with the command above, once; in the detailed way give each direction a different one instead. Draw no item where it is already settled: by the user, by an item that the outfit starts from, by a carried object that leads, by a method that keeps a whole set as it is, or by the fuller half in Silhouette.
-
-If the user switches to another large shape, keep the method and the item unless they no longer fit.
+If the user switches large shape, keep the method and item where still compatible;
+apply the main entry's ownership rules to any needed change.
 
 ## Wardrobe
 
@@ -156,7 +161,7 @@ Hands over: the whole set.
    - **Main colour**: put it mainly in the top and use it in at least two places (a stylist: https://tennenseikatsu.jp/_ct/17739938).
    - **The only colour**: vary its depth and the materials (a stylist, on grey: https://oggi.jp/7384571).
    - **One colour of a pattern**: take plain colours for the other garments from the same pattern: https://insideoutstyleblog.com/2026/12/style-bright-colours-together.html `[convention]`.
-   - **Accent only**: put it on one small item over a neutral base: https://allabout.co.jp/gm/gc/520621/. Choose this item yourself and skip step 3. Find the base with another method, drawn or chosen as above; that one alone settles the most visible item. `[own suggestion]`
+   - **Accent only**: put it on one small item over a neutral base: https://allabout.co.jp/gm/gc/520621/. Include the item in the current package and skip step 3. Find the base with another suitable method; that one alone settles the most visible item. `[own suggestion]`
 3. Take the item that carries it from three candidates that all suit this job. `[own suggestion]`
 4. Imagine that item without the colour: are its shape, material and season still right? One stylist settles these first and the colour last: https://note.com/kotanyan/n/nda584b1bc99e.
 5. Choose its partners. Soft neutrals suit a bright colour: https://tennenseikatsu.jp/_ct/17739938. Exact places and shares follow in `colour.md`.
@@ -207,7 +212,10 @@ Do these after every method.
    - put one motif on several items, the largest where the eye should go: いずっち p.113;
    - let the shoes repeat the colour of the top: miya p.79;
    - choose shoes that are wrong for the outfit on purpose: https://www.whowhatwear.com/wrong-shoe-theory.
-5. **At most one deliberate contrast** in the whole outfit, a wrong shoe or a clashing object included, and only with a reason in the character. `[own suggestion]`
+5. **Contrast is optional.** A wrong shoe, clashing object or other contrast needs
+   a reason in the selected character direction. Related cues may support one
+   purpose; remove unrelated competing contrasts rather than enforcing a universal
+   count. `[own suggestion]`
 6. **Cut, details and wear**: "From outfit to details" in `costume.md`.
 7. **Take away the surplus**: what competes with the most visible item, and what nobody would miss. Enlarge what matters and simplify the rest: いずっち p.110. Small accessories are optional. `[own suggestion]`
 8. **The outfit check** in `costume.md`.
