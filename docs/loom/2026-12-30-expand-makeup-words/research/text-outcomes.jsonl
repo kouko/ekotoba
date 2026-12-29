@@ -316,3 +316,21 @@
 {"key": "makeup:prosthetic", "id": "ek-015464", "verified": true, "reason": null}
 {"key": "makeup:pachuca", "id": "ek-015465", "verified": false, "reason": "compared with the cited pages; verification status of the review file stands；single language (no origin/second-language page found)"}
 {"key": "sparse_eyebrows", "id": "ek-015076", "verified": false, "reason": "本次沒有改寫或查核：書中「薄い眉」對應到的舊詞，原有敘述沒有查核紀錄"}
+{"key": "makeup:monochrome", "id": "ek-015466", "verified": true, "reason": null}
+{"key": "makeup:boyish", "id": "ek-015467", "verified": false, "reason": "statements found on the cited pages；only one source, only Japanese"}
+{"key": "makeup:mode", "id": "ek-015468", "verified": false, "reason": "statements found on the cited pages；only Japanese; no second-language page"}
+{"key": "makeup:usagi", "id": "ek-015469", "verified": false, "reason": "statements found on the cited pages；only one source, only Japanese"}
+{"key": "makeup:toumeikan", "id": "ek-015470", "verified": true, "reason": null}
+{"key": "makeup:peach", "id": "ek-015471", "verified": true, "reason": null}
+{"key": "makeup:ulzzang", "id": "ek-015472", "verified": false, "reason": "statements found on the cited pages；no Korean page was searched, so the exception for a missing origin-language page is not met"}
+{"key": "makeup:nude-look", "id": "ek-015473", "verified": false, "reason": "statements found on the cited pages；only Chinese; no second-language page"}
+{"key": "makeup:no-makeup", "id": "ek-015474", "verified": false, "reason": "statements found on the cited pages；only English; no second-language page"}
+{"key": "makeup:suppin", "id": "ek-015475", "verified": false, "reason": "statements found on the cited pages；only Japanese; no second-language page"}
+{"key": "makeup:nudy", "id": "ek-015476", "verified": false, "reason": "statements found on the cited pages；only Japanese; no second-language page"}
+{"key": "makeup:mens", "id": "ek-015477", "verified": false, "reason": "statements found on the cited pages；only Japanese; no second-language page"}
+{"key": "makeup:theatrical", "id": "ek-015478", "verified": true, "reason": null}
+{"key": "makeup:bridal", "id": "ek-015479", "verified": true, "reason": null}
+{"key": "makeup:drag", "id": "ek-015480", "verified": false, "reason": "statements found on the cited pages；only English; no second-language page"}
+{"key": "makeup:western-zh", "id": "ek-015481", "verified": false, "reason": "statements found on the cited pages；only one source, only Chinese"}
+{"key": "scheme:warm_tone", "id": "ek-011179", "verified": true, "reason": null}
+{"key": "scheme:cool_tone", "id": "ek-011153", "verified": true, "reason": null}

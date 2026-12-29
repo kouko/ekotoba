@@ -382,3 +382,46 @@
 {"list": "web", "row": "prosthetic makeup", "outcome": "added", "key_or_id": "makeup:prosthetic", "reason": "verified: two independent sources, two hosts, two languages incl. origin"}
 {"list": "web", "row": "pachuca makeup", "outcome": "added", "key_or_id": "makeup:pachuca", "reason": "single language (no origin/second-language page found)"}
 {"list": "web", "row": "宿醉妝", "outcome": "added", "key_or_id": "makeup:shukuzui", "reason": "Split from makeup:igari by the check as a different word."}
+{"list": "web", "row": "ワントーンメイク", "outcome": "added", "key_or_id": "makeup:monochrome", "reason": "met while searching the colour-base rows; maquia, biteki, maybelline"}
+{"list": "web", "row": "うさぎメイク", "outcome": "added", "key_or_id": "makeup:usagi", "reason": "met while searching うさぎ顔メイク; biteki"}
+{"list": "web", "row": "オルチャンメイク", "outcome": "added", "key_or_id": "makeup:ulzzang", "reason": "name stated by the cited page; kept apart from the Korean look (ek-015196): the English page distinguishes ulzzang from other Korean styles; doubt: oggi uses both names loosely"}
+{"list": "web", "row": "ulzzang makeup", "outcome": "added", "key_or_id": "makeup:ulzzang", "reason": "name stated by the cited page"}
+{"list": "web", "row": "裸妝", "outcome": "added", "key_or_id": "makeup:nude-look", "reason": "name stated by the cited page; three separate words (裸妝, no-makeup makeup, すっぴん風メイク): no Taiwan or Japanese page read equates them; only a mainland page glosses the English literally; doubt noted"}
+{"list": "web", "row": "no-makeup makeup", "outcome": "added", "key_or_id": "makeup:no-makeup", "reason": "name stated by the cited page; three separate words (裸妝, no-makeup makeup, すっぴん風メイク): no Taiwan or Japanese page read equates them; only a mainland page glosses the English literally; doubt noted"}
+{"list": "web", "row": "すっぴん風メイク", "outcome": "added", "key_or_id": "makeup:suppin", "reason": "name stated by the cited page; three separate words (裸妝, no-makeup makeup, すっぴん風メイク): no Taiwan or Japanese page read equates them; only a mainland page glosses the English literally; doubt noted"}
+{"list": "web", "row": "ヌーディーメイク", "outcome": "added", "key_or_id": "makeup:nudy", "reason": "name stated by the cited page"}
+{"list": "web", "row": "メンズメイク", "outcome": "added", "key_or_id": "makeup:mens", "reason": "name stated by the cited page"}
+{"list": "web", "row": "theatrical makeup", "outcome": "added", "key_or_id": "makeup:theatrical", "reason": "name stated by the cited page"}
+{"list": "web", "row": "舞台メイク", "outcome": "added", "key_or_id": "makeup:theatrical", "reason": "name stated by the cited page"}
+{"list": "web", "row": "特殊メイク", "outcome": "added", "key_or_id": "makeup:prosthetic", "reason": "same word as 特效化妝 / prosthetic makeup: the ja and en Wikipedia pages are linked as one topic and the en page gives \"also known as special makeup effects\""}
+{"list": "web", "row": "special effects makeup", "outcome": "added", "key_or_id": "makeup:prosthetic", "reason": "same word as 特效化妝 / prosthetic makeup: the ja and en Wikipedia pages are linked as one topic and the en page gives \"also known as special makeup effects\"; doubt: StudioBinder also lists prosthetics as one type of it"}
+{"list": "web", "row": "新娘妝", "outcome": "added", "key_or_id": "makeup:bridal", "reason": "name stated by the cited page"}
+{"list": "web", "row": "ブライダルメイク", "outcome": "added", "key_or_id": "makeup:bridal", "reason": "name stated by the cited page"}
+{"list": "web", "row": "bridal makeup", "outcome": "added", "key_or_id": "makeup:bridal", "reason": "name stated by the cited page"}
+{"list": "web", "row": "drag makeup", "outcome": "added", "key_or_id": "makeup:drag", "reason": "name stated by the cited page"}
+{"list": "web", "row": "歐美妝", "outcome": "added", "key_or_id": "makeup:western-zh", "reason": "name stated by the cited page"}
+{"list": "web", "row": "韓国メイク", "outcome": "added", "key_or_id": "makeup:hanxi", "reason": "ja name of the Korean look"}
+{"list": "web", "row": "Korean makeup", "outcome": "added", "key_or_id": "makeup:hanxi", "reason": "en name of the Korean look"}
+{"list": "web", "row": "地雷メイク", "outcome": "added", "key_or_id": "makeup:jirai-makeup", "reason": "wording variant of 地雷系メイク"}
+{"list": "web", "row": "二日酔いメイク", "outcome": "left-out", "key_or_id": null, "reason": "exists as 宿醉妝 (ek-015187); pages opened did not write this name"}
+{"list": "web", "row": "抖音妝", "outcome": "left-out", "key_or_id": null, "reason": "exists as Douyin makeup (ek-015195); the page opened did not write 抖音"}
+{"list": "web", "row": "曬傷妝", "outcome": "left-out", "key_or_id": null, "reason": "no ja page found; whether 曬傷妝 is the whole look or the blush word (曬傷感腮紅) is unsettled; not researched further"}
+{"list": "web", "row": "日焼けメイク", "outcome": "left-out", "key_or_id": null, "reason": "no ja page found; whether 曬傷妝 is the whole look or the blush word (曬傷感腮紅) is unsettled; not researched further"}
+{"list": "web", "row": "sunburn makeup", "outcome": "left-out", "key_or_id": null, "reason": "no ja page found; whether 曬傷妝 is the whole look or the blush word (曬傷感腮紅) is unsettled; not researched further"}
+{"list": "web", "row": "ハロウィンメイク", "outcome": "left-out", "key_or_id": null, "reason": "names an occasion, not one look; not researched"}
+{"list": "web", "row": "萬聖節妝", "outcome": "left-out", "key_or_id": null, "reason": "names an occasion, not one look; not researched"}
+{"list": "web", "row": "halloween makeup", "outcome": "left-out", "key_or_id": null, "reason": "names an occasion, not one look; not researched"}
+{"list": "web", "row": "clown makeup", "outcome": "left-out", "key_or_id": null, "reason": "covered by separate clown make-up words (whiteface, Auguste, tramp); no generic page opened"}
+{"list": "web", "row": "病みメイク", "outcome": "left-out", "key_or_id": null, "reason": "search results tie it to 地雷メイク; no page opened states the equivalence"}
+{"list": "web", "row": "港風妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "復古妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "蜜桃妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "霧面妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "御姐妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "甜妹妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "約會妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "上班妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "派對妝", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass"}
+{"list": "web", "row": "血色メイク", "outcome": "left-out", "key_or_id": null, "reason": "not researched in this pass (no row in the book review either)"}
+{"list": "web", "row": "ヌードメイク", "outcome": "left-out", "key_or_id": null, "reason": "not a synonym of ヌーディーメイク: the FRaU page says it is not make-up with restrained colour but a one-tone look; only one page, no word of its own"}
+{"list": "web", "row": "drag queen makeup", "outcome": "left-out", "key_or_id": null, "reason": "narrower than drag makeup (Her Campus names drag kings and queens), so not a synonym"}

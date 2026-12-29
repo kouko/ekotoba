@@ -1,37 +1,37 @@
 {"list": "9784768313145", "row": "清楚メイク", "page": 2, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "same look or family name, not a separate row"}
 {"list": "9784768313145", "row": "ナチュラルメイク", "page": 2, "style": null, "outcome": "added", "key_or_id": "makeup:natural-ja", "reason": "one source; the English word natural makeup is a global term, not added as name"}
-{"list": "9784768313145", "row": "クール系メイク", "page": 73, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "うさぎ目メイク", "page": 70, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "屬其他組（眉、腮紅、妝容）"}
+{"list": "9784768313145", "row": "クール系メイク", "page": 73, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Family name over several of the book's looks; no fixed appearance read (the dataset has クール系ファッション for clothes only)"}
+{"list": "9784768313145", "row": "うさぎ目メイク", "page": 70, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; the page found says うさぎメイク makes rabbit-like eyes but names no うさぎ目メイク"}
 {"list": "9784768313145", "row": "清楚系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "same look or family name, not a separate row"}
-{"list": "9784768313145", "row": "小悪魔系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "サブカル系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "肉食系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "清楚系×オフィス", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "清楚系×愛され", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "清楚系×甘えん坊", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "清楚系×ピュア", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "小悪魔系×クール", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "小悪魔系×キャット", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "小悪魔系×モード", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "小悪魔系×オリエンタル", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "サブカル系×ボーイッシュ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "サブカル系×おフェロ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "サブカル系×レトロ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール系×ナチュラル", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール系×ピュア", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール系×大人", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール系×原宿系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "肉食系×シャープ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "肉食系×ドラマチック", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "肉食系×ムーディー", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "肉食系×ピーチ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "盛りすぎNGメイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "季節メイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "動物メイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "小悪魔系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Family name over the book's 小悪魔 looks; pages write 小悪魔顔 or 小悪魔的, and no page opened uses 小悪魔系 for one make-up"}
+{"list": "9784768313145", "row": "サブカル系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Family name over the book's looks; searched サブカルメイク, no page found that describes such a make-up"}
+{"list": "9784768313145", "row": "森ガール系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Family name; 森ガール is in the dataset as a fashion (ek-010291), and no page found describes its make-up"}
+{"list": "9784768313145", "row": "肉食系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Family name from a word for a personality; no page found that describes a 肉食系 make-up"}
+{"list": "9784768313145", "row": "清楚系×オフィス", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 清楚系 with the variation オフィス; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "清楚系×愛され", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 清楚系 with the variation 愛され; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "清楚系×甘えん坊", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 清楚系 with the variation 甘えん坊; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "清楚系×ピュア", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 清楚系 with the variation ピュア; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "小悪魔系×クール", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 小悪魔系 with the variation クール; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "小悪魔系×キャット", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 小悪魔系 with the variation キャット; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "小悪魔系×モード", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 小悪魔系 with the variation モード; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "小悪魔系×オリエンタル", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 小悪魔系 with the variation オリエンタル; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "サブカル系×ボーイッシュ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family サブカル系 with the variation ボーイッシュ; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "サブカル系×おフェロ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family サブカル系 with the variation おフェロ; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "サブカル系×レトロ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family サブカル系 with the variation レトロ; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "森ガール系×ナチュラル", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 森ガール系 with the variation ナチュラル; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "森ガール系×ピュア", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 森ガール系 with the variation ピュア; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "森ガール系×大人", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 森ガール系 with the variation 大人; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "森ガール系×原宿系", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 森ガール系 with the variation 原宿系; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "肉食系×シャープ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 肉食系 with the variation シャープ; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "肉食系×ドラマチック", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 肉食系 with the variation ドラマチック; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "肉食系×ムーディー", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 肉食系 with the variation ムーディー; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "肉食系×ピーチ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 肉食系 with the variation ピーチ; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "盛りすぎNGメイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book's example of overdone make-up to avoid; not a look"}
+{"list": "9784768313145", "row": "季節メイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Chapter heading for the four seasons; no look of its own"}
+{"list": "9784768313145", "row": "動物メイク", "page": 8, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Chapter heading for the animal-face looks; 猫顔メイク and いぬ顔メイク are words already"}
 {"list": "9784768313145", "row": "フェイスメイク", "page": 10, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "A section heading for the make-up of the whole face; no technique or look of its own."}
 {"list": "9784768313145", "row": "ベースメイク", "page": 14, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "化妝步驟／部位的總稱章節名，非本組技法詞"}
-{"list": "9784768313145", "row": "アイブロウ", "page": 13, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "屬其他組（眉、腮紅、妝容）"}
+{"list": "9784768313145", "row": "アイブロウ", "page": 13, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Section heading for the eyebrow step; the word for a part of make-up, not an eyebrow shape or look"}
 {"list": "9784768313145", "row": "アイライン", "page": 13, "style": null, "outcome": "held", "key_or_id": "ek-001054", "reason": ""}
 {"list": "9784768313145", "row": "アイラッシュ", "page": 13, "style": null, "outcome": "held", "key_or_id": "ek-000223", "reason": "特徵文僅有日文來源"}
 {"list": "9784768313145", "row": "アイシャドウ", "page": 13, "style": null, "outcome": "held", "key_or_id": "ek-000667", "reason": ""}
@@ -84,7 +84,7 @@
 {"list": "9784768313145", "row": "アーモンド型", "page": 62, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "名稱只有本書使用或一次性組合"}
 {"list": "9784768313145", "row": "囲み型", "page": 63, "style": null, "outcome": "added", "key_or_id": "kakomi_eye_makeup", "reason": "只有日文來源"}
 {"list": "9784768313145", "row": "二重型", "page": 64, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "名稱只有本書使用或一次性組合"}
-{"list": "9784768313145", "row": "ハイライト型", "page": 65, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "眼影技法，屬眼妝組"}
+{"list": "9784768313145", "row": "ハイライト型", "page": 65, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book's label for an eyeshadow layout; searched, no page uses it as a name (打亮 ハイライト is the technique word already)"}
 {"list": "9784768313145", "row": "個性型", "page": 66, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "名稱只有本書使用或一次性組合"}
 {"list": "9784768313145", "row": "上下カラー", "page": 67, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "名稱只有本書使用或一次性組合"}
 {"list": "9784768313145", "row": "左右カラー", "page": 67, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "名稱只有本書使用或一次性組合"}
@@ -113,18 +113,18 @@
 {"list": "9784768313145", "row": "グラデーションリップ", "page": 9, "style": null, "outcome": "added", "key_or_id": "makeup:gradient_lips", "reason": "日英一致。美的稱雙色畫法為韓系；韓文頁未讀到，origin_language_note 需註明"}
 {"list": "9784768313145", "row": "おちょぼリップ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "只有本書使用此名稱（查過網頁找不到同義用法）"}
 {"list": "9784768313145", "row": "トントンリップ", "page": 9, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "只有本書使用此名稱（查過網頁找不到同義用法）"}
-{"list": "9784768313145", "row": "暖色", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "寒色", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ピンクベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ブラウンベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "オレンジベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "パープルベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ブルーベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ボルドーベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ゴールドベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "グレーベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "グリーンベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "単色メイク", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "暖色", "page": 22, "style": null, "outcome": "held", "key_or_id": "ek-011179", "reason": "Generic colour-temperature word; already in the dataset (ek-011179)"}
+{"list": "9784768313145", "row": "寒色", "page": 23, "style": null, "outcome": "held", "key_or_id": "ek-011153", "reason": "Generic colour-temperature word; already in the dataset (ek-011153)"}
+{"list": "9784768313145", "row": "ピンクベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (ピンクベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "ブラウンベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (ブラウンベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "オレンジベース", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (オレンジベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "パープルベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (パープルベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "ブルーベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (ブルーベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "ボルドーベース", "page": 23, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (ボルドーベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "ゴールドベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (ゴールドベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "グレーベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (グレーベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "グリーンベース", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the main colour of one eye and lip colour example (グリーンベース); a colour choice, not a look with a form of its own"}
+{"list": "9784768313145", "row": "単色メイク", "page": 24, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book means one eyeshadow colour without gradation (p24), a way of applying, used here as a chapter heading; web pages found write ワントーンメイク for another thing (one colour family on eyes, cheeks, lips), so not merged"}
 {"list": "9784768313145", "row": "ヌーディーカラー", "page": 63, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "眼窩部位或配色用語，非眼妝種類"}
 {"list": "9784768313145", "row": "たれ目", "page": 12, "style": null, "outcome": "held", "key_or_id": "ek-000814", "reason": "書中詞對應到此詞"}
 {"list": "9784768313145", "row": "つり目", "page": 12, "style": null, "outcome": "held", "key_or_id": "ek-000746", "reason": "書中詞對應到此詞"}
@@ -165,7 +165,7 @@
 {"list": "9784768313145", "row": "セクシー", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book's own label for a kind of eyelashes."}
 {"list": "9784768313145", "row": "グラマラス", "page": 136, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book's own label for a kind of eyelashes."}
 {"list": "9784768313145", "row": "ゴージャス", "page": 138, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "The book's own label for a kind of eyelashes."}
-{"list": "9784768313145", "row": "下まぶたハイライト", "page": 142, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "眼影技法，屬眼妝組"}
+{"list": "9784768313145", "row": "下まぶたハイライト", "page": 142, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Placement phrase (highlight on the lower lid); pages found use 涙袋ハイライト or 涙袋メイク, not this name"}
 {"list": "9784768313145", "row": "引き算メイク", "page": 126, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "效果或失敗例，非獨立詞"}
 {"list": "9784768313145", "row": "抜け感", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "An impression of a finish, not a make-up word."}
 {"list": "9784768313145", "row": "血色感", "page": 118, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "效果的形容詞，非技法"}
@@ -177,35 +177,35 @@
 {"list": "9784768313145", "row": "切れ長の目", "page": 106, "style": null, "outcome": "added", "key_or_id": "kirenaga_eyes", "reason": "只有日文來源"}
 {"list": "9784768313145", "row": "キャットアイ", "page": 108, "style": null, "outcome": "added", "key_or_id": "cat_eye_makeup", "reason": "書中詞對應到此詞"}
 {"list": "9784768313145", "row": "ねこ目メイク", "page": 142, "style": null, "outcome": "added", "key_or_id": "cat_eye_makeup", "reason": "書中詞對應到此詞"}
-{"list": "9784768313145", "row": "メイク雑誌風", "page": 86, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "春メイク", "page": 86, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "夏メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "秋メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "冬メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "メイク雑誌風", "page": 86, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Label for a magazine-style drawing example; not a make-up name"}
+{"list": "9784768313145", "row": "春メイク", "page": 86, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the season a make-up is worn in; trends change yearly and no fixed appearance was read"}
+{"list": "9784768313145", "row": "夏メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the season a make-up is worn in; trends change yearly and no fixed appearance was read"}
+{"list": "9784768313145", "row": "秋メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the season a make-up is worn in; trends change yearly and no fixed appearance was read"}
+{"list": "9784768313145", "row": "冬メイク", "page": 92, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the season a make-up is worn in; trends change yearly and no fixed appearance was read"}
 {"list": "9784768313145", "row": "オフィスメイク", "page": 96, "style": null, "outcome": "added", "key_or_id": "makeup:office", "reason": "only Japanese; visual detail rests on the book"}
-{"list": "9784768313145", "row": "愛されメイク", "page": 98, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "甘えん坊メイク", "page": 100, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ピュアメイク", "page": 102, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "透明感メイク", "page": 102, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "クールメイク", "page": 106, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "キャットメイク", "page": 108, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "モードメイク", "page": 110, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "オリエンタルメイク", "page": 112, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ボーイッシュメイク", "page": 116, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "愛されメイク", "page": 98, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names the aim of being liked; one page calls its meaning different from the old モテメイク, and no fixed appearance was read"}
+{"list": "9784768313145", "row": "甘えん坊メイク", "page": 100, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Named for a personality; no page found that uses the name"}
+{"list": "9784768313145", "row": "ピュアメイク", "page": 102, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; pages use ピュア as an impression word and none opened describes a ピュアメイク"}
+{"list": "9784768313145", "row": "透明感メイク", "page": 102, "style": null, "outcome": "added", "key_or_id": "makeup:toumeikan", "reason": "Generic look; kinarino and biteki use this name"}
+{"list": "9784768313145", "row": "クールメイク", "page": 106, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Impression word plus メイク; the page that names it (oggi) offers seven different patterns, so no single appearance"}
+{"list": "9784768313145", "row": "キャットメイク", "page": 108, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "No page opened uses キャットメイク; pages write 猫目メイク (an eye look) and the dataset has 猫顔メイク, neither merged without a page saying they are the same"}
+{"list": "9784768313145", "row": "モードメイク", "page": 110, "style": null, "outcome": "added", "key_or_id": "makeup:mode", "reason": "Generic look; oggi and maquia use this name"}
+{"list": "9784768313145", "row": "オリエンタルメイク", "page": 112, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "One page only mentions the name as one artist's proposal; no appearance described"}
+{"list": "9784768313145", "row": "ボーイッシュメイク", "page": 116, "style": null, "outcome": "added", "key_or_id": "makeup:boyish", "reason": "Generic look; biteki uses this name"}
 {"list": "9784768313145", "row": "おフェロメイク", "page": 118, "style": null, "outcome": "added", "key_or_id": "makeup:ofero", "reason": "only Japanese; web page supports only the name, traits rest on book p118"}
-{"list": "9784768313145", "row": "レトロメイク", "page": 120, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガール×ナチュラル", "page": 124, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "大人メイク", "page": 128, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "森ガールメイク", "page": 128, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "原宿系メイク", "page": 130, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "シャープメイク", "page": 134, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ドラマチックメイク", "page": 136, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ムーディーメイク", "page": 138, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "ピーチメイク", "page": 140, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
-{"list": "9784768313145", "row": "うさぎ顔メイク", "page": 142, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "レトロメイク", "page": 120, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Umbrella for revivals of past decades with different appearances; decade looks are separate words; pages found write ネオレトロメイク for another thing"}
+{"list": "9784768313145", "row": "森ガール×ナチュラル", "page": 124, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book-made pairing of its own family 森ガール with the variation ナチュラル; no page read uses the pair as one name"}
+{"list": "9784768313145", "row": "大人メイク", "page": 128, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Names make-up suited to adults; many different looks carry it, no single appearance"}
+{"list": "9784768313145", "row": "森ガールメイク", "page": 128, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; no page found that describes a 森ガールメイク"}
+{"list": "9784768313145", "row": "原宿系メイク", "page": 130, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; only a passing mention of 原宿系 girls, no page describes the make-up (原宿系ファッション is a clothes word)"}
+{"list": "9784768313145", "row": "シャープメイク", "page": 134, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; no page found that uses the name"}
+{"list": "9784768313145", "row": "ドラマチックメイク", "page": 136, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; no page found that uses the name for one look"}
+{"list": "9784768313145", "row": "ムーディーメイク", "page": 138, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; no page found that uses the name"}
+{"list": "9784768313145", "row": "ピーチメイク", "page": 140, "style": null, "outcome": "added", "key_or_id": "makeup:peach", "reason": "Generic look; maquia writes ピーチカラーメイク, thelist writes peach makeup"}
+{"list": "9784768313145", "row": "うさぎ顔メイク", "page": 142, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Book's face-type label; pages found write うさぎメイク (added as its own word) and none opened uses うさぎ顔メイク, so not merged"}
 {"list": "9784768313145", "row": "ねこ顔メイク", "page": 142, "style": null, "outcome": "added", "key_or_id": "makeup:nekogao", "reason": "only Japanese; web page uses the name for a cool look; book writes ねこ顔メイク"}
 {"list": "9784768313145", "row": "いぬ顔メイク", "page": 143, "style": null, "outcome": "added", "key_or_id": "makeup:inugao", "reason": "only Japanese; book writes いぬ顔メイク, biteki イヌ顔"}
-{"list": "9784768313145", "row": "きつね顔メイク", "page": 143, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "heading, colour scheme, combination, or name only the book uses (web name not confirmed)"}
+{"list": "9784768313145", "row": "きつね顔メイク", "page": 143, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Searched; pages describe long narrow eye make-up but none opened uses the name"}
 {"list": "9784768313145", "row": "鵝蛋臉/卵型/たまご型", "page": 36, "style": null, "outcome": "added", "key_or_id": "faceshape:oval", "reason": ""}
 {"list": "9784768313145", "row": "方臉/ベース型/エラ", "page": 27, "style": null, "outcome": "added", "key_or_id": "faceshape:square", "reason": ""}
-{"list": "9784768313145", "row": "色ベース各種（ピンクベース等）", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "整體配色妝容，屬 look 組"}
+{"list": "9784768313145", "row": "色ベース各種（ピンクベース等）", "page": 22, "style": null, "outcome": "left-out", "key_or_id": null, "reason": "Collective heading for the colour-base examples; not a name"}
