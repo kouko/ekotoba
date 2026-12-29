@@ -66,7 +66,7 @@ another section; features may still come from work and daily life.
 
 A **plain character** is someone in the background of a picture, 「畫面裡的路人」, or one whom the user
 wants plain, 「要很普通」. It has no core and simple clothes without 設計重點: skip steps 1 and 2
-and all five checks of step 10, and add no feature for the sake of recognition. If the user asks
+and all six checks of step 10, and add no feature for the sake of recognition. If the user asks
 for richer clothes, design and check that outfit like any other. If 「普通」 describes the
 person's life, role or clothes, or it is unclear what it describes, the character is not plain, unless already
 settled as plain.
@@ -79,6 +79,9 @@ settled as plain.
    - The quick way: pick one yourself and go on; the others are shown at the end.
    - The detailed way: tell all three in words, numbered, and ask the user to choose, mix them or say
      「你決定」.
+
+   Settle the **leading line** with the shape, as in "Shape language" in `references/body.md`. Ask no
+   separate question about it: each direction names its line, and without directions you decide it.
 
    From here on this shape stays, and the core guides way of wearing, objects, stance and expression.
 3. **背景, if wanted, and the impressions; then a special colour**, as in "A special colour": only with a concrete reason in
@@ -99,14 +102,15 @@ settled as plain.
       outfit with what is carried. Each hand does one thing at a time, or the row says when. No
       garment hides what must be seen, such as an identifying colour, or its row says which is on
       top, or the outfit says why it is hidden.
-    - The five checks are met: the three **recognition checks** of "Is the character recognised?",
-      small, same white shirt and face alone; and for each outfit made or redesigned now
+    - The six checks are met: the three **recognition checks** of "Is the character recognised?",
+      small, same white shirt and face alone; if there is a leading line, **the line check** in
+      `references/body.md`; and for each outfit made or redesigned now
       **the outfit check** in `references/costume.md` and, if it has 重點色, **the accent check** in `references/colour.md`.
       If one is not, revise only what you added, look up what changed, and check
       all of step 10 again, at most two rounds. If it still fails, or only a change to something the
       user decided could meet it, change nothing more; "Show and save" says what to tell. If you change
       the large shape, the other directions must still differ from it. Leave out a check while the
-      rows that would carry it are 還沒決定, and all five after 「先這樣」.
+      rows that would carry it are 還沒決定, and all six after 「先這樣」.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
@@ -116,7 +120,7 @@ section, write 見「平常的習慣」的「表情」.
 **Who decided.** What the user said, or agreed to when asked about that very point, is 你決定的 and keeps
 its meaning. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
 A yes to a whole character or outfit changes no mark. In a direction that the user chose or mixed, the
-shape as you stated it to them is 你決定的; how you join a mix, and all else you add to it, is AI 補的.
+shape and line as you stated them are 你決定的; how you join a mix, and all else you add to it, is AI 補的.
 
 - A feature or garment keeps one row, also for details that its definition does not name. The mark
   is that of the thing itself, and a note marks each point that the other side decided:
@@ -193,7 +197,7 @@ tag as `\|`, and tell the user that the stored tag has no backslash.
 | 未確認 | It could not be looked up, or the user stopped or saved before it was |
 
 Look up every decided row, age, gender, 剪影 and 整套輪廓 included, except 名字, 個性, 顏色的由來,
-角色標示色, 設計重點, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
+角色標示色, 主要線條, 設計重點 without a fashion style, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
 可以改和不能改的; these, and a row that is 還沒決定, have —. Do not copy the dataset's own marks 已確認 and 未確認 on an entry: they are
 about its sources, not the word's fit.
 
@@ -204,14 +208,16 @@ lookup 未確認, give no tags, and say why.
 
 1. Show the complete settings of a new character in the conversation first. Below them, in this order:
    - For a plain character, one short line that says you kept it plain and added nothing for recognition.
-   - One short line for each check that was made. A recognition check: the feature that carries it and
+   - Unless the character is plain, one short line for the leading line: which, why and in which parts,
+     or why there is none. It is also the line of the line check.
+   - One short line for each other check that was made. A recognition check: the feature that carries it and
      how it differs from others of the same kind. The outfit check: the standout part and what in the
      character it comes from. The accent check: where the accent is seen and why the face still leads.
      If one is not met: say so, why, and a change you suggest. Say once that you judged
      this from the text, so it does not promise that a picture will show it.
    - Where a hidden special colour is, in one line.
    - If you picked the direction in the quick way, the two others in one sentence each: the large
-     shape and how it feels. Number them 2 and 3; the shown one is 1. A switch
+     shape, its line and how it feels. Number them 2 and 3; the shown one is 1. A switch
      changes no number.
    - What was left out and why.
    - An invitation to change it and the question 「要存成檔案嗎？」, or 「要改選、修改，還是存成檔案？」 if
@@ -259,7 +265,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   the 背景, the look stays.
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; the large shape stays, and so does what else the user decided.
-- A file may have no 人物核心, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
+- A file may have no 人物核心, 主要線條, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
   unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. If there is
   no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
   辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
@@ -271,7 +277,7 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay. The outfit and accent checks may revise an
-  outfit made or redesigned now; otherwise the five checks change nothing here unless the user asks; if the change itself breaks one, say so.
+  outfit made or redesigned now; otherwise the six checks change nothing here unless the user asks; if the change itself breaks one, say so.
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
   of one garment or one colour is not. Do steps 5 and 6 of "Make the settings" again on that outfit.
   Keep what the user decided and the large shape: 整套輪廓 or, if missing, the outline of the present
@@ -320,7 +326,7 @@ your current tools for one that makes images.
    what build, hair and garments give if a row is missing; only the view, such as front and full
    body, may stand before it. Then the details. Name each garment
    with its colour, without percentages.
-   Describe only what can be seen, never 角色標示色, 顏色的由來, 設計重點, 人物核心 or
+   Describe only what can be seen, never 角色標示色, 顏色的由來, 主要線條, 設計重點, 人物核心 or
    the story under 背景. Leave out what is
    還沒決定, and say so.
    A style that the user names is for this picture only.
@@ -354,4 +360,6 @@ The method files give each method's page or URL and mark the plugin's own advice
 | めめんち | めめんち『考えて上手くなる キャラクターの作り方と描き方』, 秀和システム, 2025, ISBN 978-4-7980-7140-4 |
 | 松岡 | 松岡伸治『イラスト、漫画のための配色教室』, エムディエヌコーポレーション, 2018, ISBN 978-4-8443-6826-7 |
 | 配色アイデア帳 | 都外川八恵 監修『マンガキャラ＆世界観が引き立つ！配色アイデア帳』, 西東社, 2020, ISBN 978-4-7916-2851-3 |
+| いずっち | いずっち『ストーリーを伝えるためのキャラクターデザイン』, ホビージャパン, 2023, ISBN 978-4-7986-3084-7 |
+| 香川・馬越 | 香川久・馬越嘉彦『香川久×馬越嘉彦 バトルヒロイン作画＆デザインテクニック』, 玄光社, 2017, ISBN 978-4-7683-0856-1 |
 | 鷹氏シミ | 鷹氏シミ『［イラストレーションの授業］強いキャラクターデザイン』, ビー・エヌ・エヌ, 2024, ISBN 978-4-8025-1273-2 |

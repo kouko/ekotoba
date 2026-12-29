@@ -83,7 +83,7 @@ Either side can come first. A character designer drew first, the person in charg
 
 Settle the basic shape before the details: 双木樹 p.52. The shape of clothes and large ornaments can make the outline stronger, and the outline is looked at again while the design goes on: 双木樹 p.54–55. An alternative must give a different overall impression and still meet the request; a change of colour or hairstyle alone is not one: 双木樹 p.106. The number three and the steps are `[own suggestion]`.
 
-1. Keep the core and all that the user decided the same in all three. Start each direction from a different way in which this person could live out the core.
+1. Keep the core and all that the user decided the same in all three. If the user fixed a large weapon or other carried object, or the character is known by one, settle its size and how it is carried now: it is part of the shape. Start each direction from a different way in which this person could live out the core.
 2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
 3. Compare every two of the three. With the figure small and black, the difference must be clear at once in at least one of these: width, narrowness, mass of the hair, length, slant. A small step in one of them is not enough. A hairstyle counts only if it changes the outline of the whole figure. Colour, small things and expression do not count. If one could be taken for the other, replace it.
 4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
@@ -94,6 +94,7 @@ Say for each direction: `[own suggestion]`
 |---|---|
 | What stays | The points that the user has already decided |
 | Large shape | Where it is wide and where narrow, the shape and mass of the hair, the shape that the clothes make. For a minor, the body only as 剪影 in `fields.md` allows |
+| Leading line | Which line and in which parts, or none, as in "Shape language" in `body.md` |
 | How it feels | One short phrase, tied to that shape |
 
 If the choice is yours, take the one from whose outline alone a viewer could guess most of the core. That a look is usual for this kind of person is no reason. Settle a mix into one look before you write it down. `[own suggestion]`

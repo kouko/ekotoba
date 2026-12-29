@@ -4,17 +4,24 @@ Use this file to describe the body in words that can be seen. Usual posture and 
 
 ## Shape language
 
-Circles, squares and triangles tend to give the impressions below: https://www.21-draw.com/shape-language-for-strong-character-design/. That this is a tendency and not a rule, and the features in the last column, are `[own suggestion]`.
+Lines and shapes tend to give the impressions below: https://www.21-draw.com/shape-language-for-strong-character-design/. These are tendencies, not fixed meanings; a round figure can be the villain: https://www.waltdisney.org/sites/default/files/2020-04/T&T_ShapeLang_v9.pdf. The features in the last column are `[own suggestion]`.
 
-| Shape | Tends to feel | Features that carry it |
+| Line (shape) | Tends to feel | Features that can carry it |
 |---|---|---|
-| Circle, curve | Friendly, soft, safe | Round cheeks, sloping shoulders, curled hair |
-| Square, box | Stable, sturdy, reliable | Broad straight shoulders, square jaw |
-| Triangle, point | Quick, sharp, dangerous | Pointed chin, narrow waist under wide shoulders, spiky hair ends |
+| Curved (circle) | Friendly, soft, safe | Round cheeks, sloping shoulders, curled hair, rounded collar or shoe toe |
+| Straight (square) | Stable, sturdy, reliable | Broad straight shoulders, square jaw, blunt hair ends, straight-cut garments |
+| Pointed (triangle) | Quick, sharp, dangerous | Pointed chin, narrow waist under wide shoulders, spiky hair ends, pointed collar or shoe toe |
 
-- Let one shape lead and use at most one other as an accent, for example a square frame with round glasses. `[own suggestion]`
-- A shape does not fix the role. A villain can be round and a healer angular; the contrast can make the character more interesting. `[own suggestion]`
-- Write the feature, not the shape alone: name the part and its form, not "square design", in the row of that part: cheeks, jaw and chin under 臉型, hair under 髮型. A garment that repeats the shape stands under its outfit. `[own suggestion]`
+A **leading line** is one of these lines, or a mix of them, that several parts of one character share. The same line in hair, clothes, shoes and a carried item gives unity: いずっち p.83. This and the pages below are professional practice and teaching, not research. A leading line is optional, and a plain character has none. The order of the steps is `[own suggestion]`.
+
+1. **Choose it.** If the user, the work or the character's faction already has a line style, follow it; one game studio sets the lines for each faction: https://www.warframe.com/en/steamworkshop/content-creator-art-style-guide. Otherwise take it from the personality and the story: いずっち p.106, 130. If nothing in them gives a reason for a line, choose none. `[own suggestion]`
+2. **Give it to a few parts** that really have a choice, such as hair, brows, collar, cut, shoes, an accessory or a weapon, and leave the others ordinary. For a realistic modern person use only forms that such people really wear, and no odd outline. `[own suggestion]`
+3. **Add an opposite line only for a reason**: to show another side of the person (いずっち p.184), or to keep the leading line from getting too strong (香川・馬越 p.20, 66). Give it to fewer parts than the leading line. `[own suggestion]`
+4. **Write the feature, not the line alone**: the part and its form, not "square design", in the row of that part, such as 臉型, 髮型 or a garment. 主要線條 holds the choice, the reason and pointers. `[own suggestion]`
+
+Another outfit may have another line, for an occasion or a disguise. `[own suggestion]` The features that identify the character stay; a game studio keeps the main one in every skin: https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/.
+
+**The line check.** It is met if you can name several parts whose rows show the line in a concrete form, other parts are free of it, any opposite line has its reason, and a realistic modern person has no odd outline. `[own suggestion]`
 
 ## Build by age
 

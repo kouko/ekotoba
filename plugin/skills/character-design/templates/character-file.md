@@ -55,6 +55,7 @@ For the AI. Remove every comment from the finished file.
 | 特徵 1 | | 還沒決定 | — |
 | 特徵 2（可省略） | | 還沒決定 | — |
 | 圖案主題（可省略） | | 還沒決定 | — |
+| 主要線條（可省略） | | 還沒決定 | — |
 
 ## 身體
 
