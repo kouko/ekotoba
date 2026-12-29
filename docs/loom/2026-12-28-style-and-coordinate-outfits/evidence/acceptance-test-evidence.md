@@ -4,7 +4,8 @@ Tried on 2026-12-29, in a clean copy of the project at c5fcebd.
 
 Three testers who had not made the change split the rows. The first run was at
 e6005b0; the re-runs were at 639a3bc, f83ce4b, 5d2f5bc, 4128a9b and c5fcebd. Their notes follow word for
-word, only with lower heading levels. The "ev/", "runs/", "work/", "rework/",
+word, only with lower heading levels and with commit ids brought up to date
+after unpushed history was rewritten. The "ev/", "runs/", "work/", "rework/",
 "ev2/" and later "rework" files that they name were temporary and are not kept; the
 quotes here back the verdicts. In the report, row 17 is `works` by the re-run;
 its first verdict was `partly`.
@@ -585,7 +586,7 @@ None.
 
 Tested commit: 5d2f5bc6d8555b10e46e2d43cdaaf8143d98b3fa, clean copy in `repo4/`, made with `git archive`. The vocabulary command and the draw command ran.
 
-What changes since f83ce4b: in outfit-styling.md "What stays?", "Outfits of others", "What does the outfit start from?" and step 4 of Reference outfit, one source mark and one page number; one fallback line in SKILL.md; one design line in spec.md; records. fd120f5 and f83ce4b differ only in 3 files of records.
+What changes since f83ce4b: in outfit-styling.md "What stays?", "Outfits of others", "What does the outfit start from?" and step 4 of Reference outfit, one source mark and one page number; one fallback line in SKILL.md; one design line in spec.md; records. fd120f5 (an id from before the history was rewritten) and f83ce4b differ only in 3 files of records.
 
 Limits: one tester plays the AI and judges from text. The runs are short and hold only the outfit. The looks of the uniform and of the two pieces come from the tester's memory; no picture or web page was opened. No test was run, and nothing is claimed about the suite.
 
