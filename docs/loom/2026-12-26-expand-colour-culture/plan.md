@@ -45,6 +45,7 @@ Wave 2 — the words.
 - Files: inputs/records/research.jsonl, inputs/records/checks.jsonl, inputs/selection.jsonl, plugin/skills/visual-lexicon/data, tests/test_real_dataset.py
 - Test: A3 positive: every-combination-has-sourced-members; negative: load-refuses-hex-on-combination. A4 positive: colours-lists-every-region-entry; boundary: empty-region-reported. A6 positive: combination-subcategories-browsable; boundary: empty-subcategory-reported.
 - Risk: REQ-3, REQ-4. Only combinations with a name in general use; a source without a fixed member set is left out and reported.
+- Scope, 2026-12-31: all 221 combinations in the word list are researched: 184 added, 21 left out, 16 pending (15 await the user's decision whether they are set names; Bergischer Dreiklang has no Chinese, Japanese or English name). Candidates beyond the list are still to do.
 
 ## Simplicity check
 - Delete the add-words task; append new fields as research and check rows — taken
