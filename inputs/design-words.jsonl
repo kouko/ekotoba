@@ -3635,3 +3635,477 @@
 {"key": "type:nerd", "names": {"zh": {"value": "怪咖", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/Nerd"}, "ja": {"value": "ナード", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ナード"}, "en": {"value": "nerd", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Nerd"}}, "synonyms": {"zh": [{"value": "怪胎", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/Nerd"}]}}
 {"key": "type:jock", "names": {"zh": {"value": "喬克", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/乔克"}, "ja": {"value": "ジョック", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ジョック"}, "en": {"value": "jock", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Jock_(stereotype)"}}}
 {"key": "type:reluctant_hero", "names": {"en": {"value": "reluctant hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Reluctant_hero"}}}
+{"key": "type:nekomusume_ja-acg", "names": {"zh": {"value": "貓娘", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/猫耳娘"}, "ja": {"value": "猫娘", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/猫耳"}, "en": {"value": "cat girl", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/猫耳"}}}
+{"key": "type:kuudere_ja-acg", "names": {"zh": {"value": "冷嬌", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/冷娇"}, "ja": {"value": "クーデレ", "source": "web-page", "url": "https://www.weblio.jp/content/クーデレ"}, "en": {"value": "kuudere", "source": "web-page", "url": "https://allthetropes.org/wiki/Kuudere"}}}
+{"key": "type:dandere_ja-acg", "names": {"ja": {"value": "ダンデレ", "source": "web-page", "url": "https://haruhimemo.hatenablog.jp/entry/2018/06/28/180937"}, "en": {"value": "dandere", "source": "web-page", "url": "https://allthetropes.org/wiki/Dandere"}}}
+{"key": "type:deredere_ja-acg", "names": {"ja": {"value": "デレデレ", "source": "web-page", "url": "https://mangapedia.com/gd/8prnc5oco"}, "en": {"value": "deredere", "source": "web-page", "url": "https://www.cbr.com/deredere-anime-characters/"}}}
+{"key": "type:yangire_ja-acg", "names": {"zh": {"value": "病切", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/病切"}, "ja": {"value": "ヤンギレ", "source": "web-page", "url": "https://chigai-hikaku.com/?p=25068"}, "en": {"value": "Yangire", "source": "web-page", "url": "https://sakuranihongo.jp/articles/302_3.html"}}}
+{"key": "type:katabutsu_ja-acg", "names": {"ja": {"value": "堅物", "source": "web-page", "url": "https://mangapedia.com/gd/aviglsj14"}}}
+{"key": "type:himedere_ja-acg", "names": {"en": {"value": "himedere", "source": "web-page", "url": "https://myanimelist.net/featured/1937"}, "ja": {"value": "姫デレ", "source": "web-page", "url": "https://myanimelist.net/featured/1937"}}}
+{"key": "type:gandere_ja-acg", "names": {"en": {"value": "gandere", "source": "web-page", "url": "https://www.japanesewithanime.com/2016/07/tsundere-kuudere-yandere-meaning.html"}}, "synonyms": {"en": [{"value": "gundere", "source": "web-page", "url": "https://www.japanesewithanime.com/2016/07/tsundere-kuudere-yandere-meaning.html"}]}}
+{"key": "type:mayadere_ja-acg", "names": {"en": {"value": "mayadere", "source": "web-page", "url": "https://whatnerd.com/most-common-anime-character-archetypes-explaine"}}}
+{"key": "type:dojikko_ja-acg", "names": {"en": {"value": "Dojikko", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Dojikko"}, "ja": {"value": "ドジっ娘", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%B8%E3%81%A3%E5%A8%98"}, "zh": {"value": "冒失娘", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%86%92%E5%A4%B1%E5%A8%98"}}, "synonyms": {"ja": [{"value": "ドジっ子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%B8%E3%81%A3%E5%A8%98"}]}}
+{"key": "type:ahonoko_ja-acg", "names": {"ja": {"value": "アホの子", "source": "web-page", "url": "https://www.paradisearmy.com/doujin/pasok2_ahonoko.htm"}}}
+{"key": "type:onee_ja-acg", "names": {"zh": {"value": "御姊", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%BE%A1%E5%A7%90"}}, "synonyms": {"zh": [{"value": "御姐", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%BE%A1%E5%A7%90"}]}}
+{"key": "type:aniki_ja-acg", "names": {"zh": {"value": "兄貴", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%97%A5%E6%9C%AC%E5%8B%95%E6%BC%AB%E8%BF%B7%E4%BD%BF%E7%94%A8%E8%A1%93%E8%AA%9E%E5%88%97%E8%A1%A8"}}}
+{"key": "type:magical_girl_ja-acg", "names": {"en": {"value": "Magical girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Magical_girl"}, "ja": {"value": "魔法少女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3"}, "zh": {"value": "魔法少女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3"}}}
+{"key": "type:henshin_heroine_ja-acg", "names": {"ja": {"value": "変身ヒロイン", "source": "web-page", "url": "https://mangapedia.com/gd/0ym151gro"}}}
+{"key": "type:henshin_hero_ja-popular", "names": {"ja": {"value": "変身ヒーロー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%A4%89%E8%BA%AB%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC"}}}
+{"key": "type:sentai_red_ja-popular", "names": {"ja": {"value": "レッド", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:sentai_blue_ja-popular", "names": {"ja": {"value": "ブルー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:sentai_yellow_ja-popular", "names": {"ja": {"value": "イエロー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:sentai_pink_ja-popular", "names": {"ja": {"value": "ピンク", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:sentai_green_ja-popular", "names": {"ja": {"value": "グリーン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:tsuika_senshi_ja-popular", "names": {"ja": {"value": "追加戦士", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E6%88%A6%E9%9A%8A%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:nigo_rider_ja-popular", "names": {"ja": {"value": "2号ライダー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA"}}}
+{"key": "type:imouto_ja-acg", "names": {"ja": {"value": "妹キャラ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%A6%B9%E8%90%8C%E3%81%88"}}}
+{"key": "type:shonen_nekketsu_shujinko_ja-acg", "names": {"ja": {"value": "熱血主人公", "source": "web-page", "url": "https://note.com/nao8600_/n/n44a5880d7e40"}}}
+{"key": "type:shonen_rival_ja-acg", "names": {"ja": {"value": "ライバル", "source": "web-page", "url": "https://enomotomethod.jp/column/enemy_rival/"}, "en": {"value": "rival", "source": "web-page", "url": "https://gamerant.com/importance-of-rivalry-in-shonen-anime/"}}}
+{"key": "type:otokonoko_ja-acg", "names": {"ja": {"value": "男の娘", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/男の娘"}, "zh": {"value": "偽娘", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/伪娘"}}}
+{"key": "type:trap_ja-acg", "names": {"en": {"value": "trap", "source": "web-page", "url": "https://www.japanesewithanime.com/2018/03/reverse-trap.html"}}}
+{"key": "type:reverse_trap_ja-acg", "names": {"en": {"value": "reverse trap", "source": "web-page", "url": "https://www.japanesewithanime.com/2018/03/reverse-trap.html"}}}
+{"key": "type:bifauxnen_ja-acg", "names": {"en": {"value": "bifauxnen", "source": "web-page", "url": "https://allthetropes.org/wiki/Bifauxnen"}}}
+{"key": "type:meido_ja-acg", "names": {"ja": {"value": "メイド", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/メイド"}, "zh": {"value": "女僕", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/女僕"}}}
+{"key": "type:obocchan_ja-acg", "names": {"ja": {"value": "お坊ちゃん", "source": "web-page", "url": "https://animeanime.jp/article/2025/02/21/89440.html"}}}
+{"key": "type:ohimesama_heroine_ja-acg", "names": {"ja": {"value": "お姫様タイプのヒロイン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ヒロイン"}}}
+{"key": "type:choroin_ja-acg", "names": {"ja": {"value": "ちょろイン", "source": "web-page", "url": "https://netyougo.com/an/10635.html"}}}
+{"key": "type:geroin_ja-acg", "names": {"ja": {"value": "ゲロイン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ヒロイン"}}}
+{"key": "type:genki_girl_ja-acg", "names": {"en": {"value": "genki girl", "source": "web-page", "url": "https://allthetropes.org/wiki/Genki_Girl"}}}
+{"key": "type:meganekko_ja-acg", "names": {"ja": {"value": "眼鏡っ娘", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/眼鏡っ娘"}, "zh": {"value": "眼鏡娘", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/眼镜娘"}}}
+{"key": "type:megane_character_ja-acg", "names": {"zh": {"value": "眼鏡角色", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/眼镜娘"}}}
+{"key": "type:magical_girlfriend_ja-acg", "names": {"en": {"value": "magical girlfriend", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Magical_girlfriend"}}}
+{"key": "type:sento_bishojo_ja-acg", "names": {"ja": {"value": "戦闘美少女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/戦闘美少女"}}}
+{"key": "type:bishojo_ja-acg", "names": {"en": {"value": "bishōjo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bishōjo"}, "ja": {"value": "美少女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/美少女"}}}
+{"key": "type:bishonen_ja-acg", "names": {"en": {"value": "Bishōnen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bishōnen"}, "zh": {"value": "美少年", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/美少年"}, "ja": {"value": "美少年", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/美少年"}}}
+{"key": "type:tennen_boke_ja-acg", "names": {"ja": {"value": "天然ボケ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/天然ボケ"}, "zh": {"value": "天然呆", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/天然呆"}}}
+{"key": "type:zannen_bijin_ja_acg", "names": {"ja": {"value": "残念美人", "source": "web-page", "url": "https://www.weblio.jp/content/%E6%AE%8B%E5%BF%B5%E3%81%AA%E7%BE%8E%E4%BA%BA"}}}
+{"key": "type:mysterious_ja_acg", "names": {"ja": {"value": "ミステリアス", "source": "web-page", "url": "https://mangapedia.com/gd/8rloq72av"}}}
+{"key": "type:denpa_kei_ja_acg", "names": {"ja": {"value": "電波系", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%9B%BB%E6%B3%A2%E7%B3%BB"}, "en": {"value": "denpa", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Denpa"}}}
+{"key": "type:boss_character_ja_acg", "names": {"ja": {"value": "ボスキャラクター", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%9C%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC"}}}
+{"key": "type:maou_ja_acg", "names": {"ja": {"value": "魔王", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%AD%94%E7%8E%8B"}}}
+{"key": "type:yuusha_ja_acg", "names": {"ja": {"value": "勇者", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%8B%87%E8%80%85"}}}
+{"key": "type:monster_girl_ja_acg", "names": {"en": {"value": "Monster Girl", "source": "web-page", "url": "https://www.japanesewithanime.com/2018/09/monster-girl.html"}}}
+{"key": "type:chikoku_shokupan_shoujo_ja_acg", "names": {"ja": {"value": "遅刻する食パン少女", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Girl_Late_for_School_with_Toast_in_Her_Mouth"}}}
+{"key": "type:otaku_ni_yasashii_gyaru_ja_acg", "names": {"ja": {"value": "オタクに優しいギャル", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%82%BF%E3%82%AF%E3%81%AB%E5%84%AA%E3%81%97%E3%81%84%E3%82%AE%E3%83%A3%E3%83%AB"}}}
+{"key": "type:mecha_shoujo_ja_acg", "names": {"ja": {"value": "メカ少女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%82%AB%E5%B0%91%E5%A5%B3"}}}
+{"key": "type:robo_musume_ja_acg", "names": {"ja": {"value": "ロボ娘", "source": "web-page", "url": "https://www.weblio.jp/content/%E3%83%AD%E3%83%9C%E5%A8%98"}}}
+{"key": "type:seitokaichou_ja_acg", "names": {"ja": {"value": "生徒会長", "source": "web-page", "url": "https://ciatr.jp/topics/314977"}}}
+{"key": "type:iinchou_ja_acg", "names": {"ja": {"value": "委員長", "source": "web-page", "url": "https://sazano123.com/%E6%80%A7%E5%88%86%E5%B8%96%E3%80%82/89796.html"}}}
+{"key": "type:miko_ja_acg", "names": {"ja": {"value": "巫女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%B7%AB%E5%A5%B3_(%E3%82%B5%E3%83%96%E3%82%AB%E3%83%AB%E3%83%81%E3%83%A3%E3%83%BC)"}}}
+{"key": "type:samurai_ja_popular", "names": {"en": {"value": "Samurai", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Samurai_cinema"}}}
+{"key": "type:haoxia_zh-modern", "names": {"zh": {"value": "豪俠", "source": "web-page", "url": "https://www.moedict.tw/豪俠"}}}
+{"key": "type:daxia_zh-modern", "names": {"zh": {"value": "大俠", "source": "web-page", "url": "https://www.moedict.tw/大俠"}}}
+{"key": "type:yinshi_gaoren_zh-modern", "names": {"zh": {"value": "隱世高人", "source": "web-page", "url": "https://m.hkej.com/monthly/article/id/1577114/金庸筆下高人的遺憾：絕學失傳"}}}
+{"key": "type:xiaoxiong_zh-modern", "names": {"zh": {"value": "梟雄", "source": "web-page", "url": "https://www.moedict.tw/梟雄"}}}
+{"key": "type:motou_zh-modern", "names": {"zh": {"value": "魔頭", "source": "web-page", "url": "https://www.moedict.tw/魔頭"}}}
+{"key": "type:mozun_zh-modern", "names": {"zh": {"value": "魔尊", "source": "web-page", "url": "https://news.qq.com/rain/a/20230425A0AHKZ00"}}}
+{"key": "type:lao_wushi_zh-modern", "names": {"en": {"value": "Elderly martial arts master", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Elderly_martial_arts_master"}}}
+{"key": "type:dijun_zh-modern", "names": {"zh": {"value": "帝君", "source": "web-page", "url": "https://www.beauty321.com/post/49699"}}}
+{"key": "type:zhanshen_zh-modern", "names": {"zh": {"value": "戰神", "source": "web-page", "url": "https://www.storm.mg/article/11160155"}}}
+{"key": "type:bingshan_leng_meiren_zh-modern", "names": {"zh": {"value": "冰山冷美人", "source": "web-page", "url": "https://www.beauty321.com/post/47360"}}, "synonyms": {"zh": [{"value": "冰山美人", "source": "web-page", "url": "https://www.beauty321.com/post/47360"}, {"value": "冰美人", "source": "web-page", "url": "https://www.beauty321.com/post/47360"}]}}
+{"key": "type:fengpi_meiren_zh-modern", "names": {"zh": {"value": "瘋批美人", "source": "web-page", "url": "https://www.beauty321.com/post/47837"}}}
+{"key": "type:meiqiangcan_zh-modern", "names": {"zh": {"value": "美强惨", "source": "web-page", "url": "https://www.163.com/dy/article/FMC5FBD20517RMNV.html"}}}
+{"key": "type:heilianhua_zh-modern", "names": {"zh": {"value": "黑莲花", "source": "web-page", "url": "https://news.qq.com/rain/a/20231110A0AEQU00"}}}
+{"key": "type:xiaobaihua_zh-modern", "names": {"zh": {"value": "小白花", "source": "web-page", "url": "https://news.qq.com/rain/a/20231110A0AEQU00"}}}
+{"key": "type:baiqiehei_zh-modern", "names": {"zh": {"value": "白切黑", "source": "web-page", "url": "https://www.tmtpost.com/6003258.html"}}}
+{"key": "type:xiaomianhu_zh-modern", "names": {"zh": {"value": "笑面虎", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E7%AC%91%E9%9D%A2%E8%99%8E"}}}
+{"key": "type:siwen_bailei_zh-modern", "names": {"zh": {"value": "斯文敗類", "source": "web-page", "url": "https://www.beauty321.com/post/45135"}}}
+{"key": "type:xinji_binv_zh-modern", "names": {"zh": {"value": "心機婢女", "source": "web-page", "url": "https://www.beauty321.com/post/38269"}}}
+{"key": "type:xiaoxianrou_zh-modern", "names": {"zh": {"value": "小鮮肉", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/小鲜肉"}}}
+{"key": "type:fu_er_dai_zh-modern", "names": {"zh": {"value": "富二代", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/富家子弟"}}}
+{"key": "type:gongzige_zh-modern", "names": {"zh": {"value": "公子哥兒", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/富家子弟"}}}
+{"key": "type:gaofushuai_zh-modern", "names": {"zh": {"value": "高富帥", "source": "web-page", "url": "https://www.interpreting.hku.hk/glossary/?p=49990"}}}
+{"key": "type:baifumei_zh-modern", "names": {"zh": {"value": "白富美", "source": "web-page", "url": "https://finance.huanqiu.com/article/9CaKrnJvvBx"}}}
+{"key": "type:xiaonaigou_zh-modern", "names": {"zh": {"value": "小奶狗", "source": "web-page", "url": "https://www.marieclaire.com.tw/entertainment/tvshow/92900"}}}
+{"key": "type:shentan_zh-modern", "names": {"zh": {"value": "神探", "source": "web-page", "url": "https://www.jiemian.com/article/7732872.html"}}}
+{"key": "type:laoqian_zh-modern", "names": {"zh": {"value": "老千", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/老千"}}}
+{"key": "type:songshi_zh-modern", "names": {"zh": {"value": "訟師", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/訟師"}}}
+{"key": "type:gu_wak_zai_zh-modern", "names": {"zh": {"value": "古惑仔", "source": "web-page", "url": "https://www.thepaper.cn/newsDetail_forward_7618024"}}}
+{"key": "type:xiaocao_zh-modern", "names": {"zh": {"value": "校草", "source": "web-page", "url": "https://www.beauty321.com/post/65445"}}}
+{"key": "type:xiaohua_zh-modern", "names": {"zh": {"value": "校花", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E6%A0%A1%E8%8A%B1"}}}
+{"key": "type:xueba_zh-modern", "names": {"zh": {"value": "學霸", "source": "web-page", "url": "https://www.beauty321.com/post/51094"}}}
+{"key": "type:nuannan_zh-modern", "names": {"zh": {"value": "暖男", "source": "web-page", "url": "https://today.line.me/tw/v2/article/EQyWxa"}}}
+{"key": "type:dajiaguixiu_zh-modern", "names": {"zh": {"value": "大家閨秀", "source": "web-page", "url": "https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=-114674"}}}
+{"key": "type:xiaojiabiyu_zh-modern", "names": {"zh": {"value": "小家碧玉", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E5%B0%8F%E5%AE%B6%E7%A2%A7%E7%8E%89"}}}
+{"key": "type:nvqiangren_zh-modern", "names": {"zh": {"value": "女強人", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E5%A5%B3%E5%BC%B7%E4%BA%BA"}}}
+{"key": "type:wonangnan_zh-modern", "names": {"zh": {"value": "窩囊男", "source": "web-page", "url": "https://m.huxiu.com/article/3587086.html"}}}
+{"key": "type:baiyueguang_zh-modern", "names": {"zh": {"value": "白月光", "source": "web-page", "url": "https://www.beauty321.com/post/29329"}}}
+{"key": "type:diaoximeiren_zh-modern", "names": {"zh": {"value": "釣系美人", "source": "web-page", "url": "https://news.qq.com/rain/a/20250816A048IY00"}}}
+{"key": "type:xiaotaiyang_zh-modern", "names": {"zh": {"value": "小太陽", "source": "web-page", "url": "https://www.beauty321.com/post/47568"}}}
+{"key": "type:doubi_zh-modern", "names": {"zh": {"value": "逗比", "source": "web-page", "url": "https://language.chinadaily.com.cn/a/201408/18/WS5b206c07a31001b82572017b.html"}}}
+{"key": "type:tuanchong_zh-modern", "names": {"zh": {"value": "團寵", "source": "web-page", "url": "https://mzh.moegirl.org.cn/%E5%9B%A2%E5%AE%A0"}}}
+{"key": "type:gongzhubing_zh-modern", "names": {"zh": {"value": "公主病", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%85%AC%E4%B8%BB%E7%97%85"}}}
+{"key": "type:jiaoqi_zh-modern", "names": {"zh": {"value": "嬌妻", "source": "web-page", "url": "https://www.jiemian.com/article/10541042.html"}}}
+{"key": "type:xianqiliangmu_zh-modern", "names": {"zh": {"value": "賢妻良母", "source": "web-page", "url": "https://www.163.com/dy/article/G19SULBI0548L352.html"}}}
+{"key": "type:lama_zh-modern", "names": {"zh": {"value": "辣媽", "source": "web-page", "url": "https://today.line.me/tw/v2/article/qBMoOW"}}}
+{"key": "type:muyecha_zh-modern", "names": {"zh": {"value": "母夜叉", "source": "web-page", "url": "https://www.moedict.tw/a/%E6%AF%8D%E5%A4%9C%E5%8F%89.json"}}}
+{"key": "type:mulaohu_zh-modern", "names": {"zh": {"value": "母老虎", "source": "web-page", "url": "https://www.moedict.tw/a/%E6%AF%8D%E8%80%81%E8%99%8E.json"}}}
+{"key": "type:hedongshi_zh-modern", "names": {"zh": {"value": "河東獅", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%B2%B3%E6%9D%B1%E7%8D%85%E5%90%BC"}}}
+{"key": "type:gangnyu_zh-modern", "names": {"zh": {"value": "港女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%B8%AF%E5%A5%B3"}}}
+{"key": "type:kongquenyu_zh-modern", "names": {"zh": {"value": "孔雀女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%B3%B3%E5%87%B0%E7%94%B7"}}}
+{"key": "type:dunan_zh-modern", "names": {"zh": {"value": "毒男", "source": "web-page", "url": "https://www.hk01.com/article/10207/"}}}
+{"key": "type:feizhai_zh-modern", "names": {"zh": {"value": "肥宅", "source": "web-page", "url": "https://mzh.moegirl.org.cn/%E8%82%A5%E5%AE%85"}}}
+{"key": "type:diaosi_zh-modern", "names": {"zh": {"value": "屌絲", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%B1%8C%E4%B8%9D"}}}
+{"key": "type:mk_zh-modern", "names": {"zh": {"value": "MK", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/MK%E6%96%87%E5%8C%96"}}}
+{"key": "type:jingshenxiaohuo_zh-modern", "names": {"zh": {"value": "精神小伙", "source": "web-page", "url": "https://www.jiemian.com/article/4223083.html"}}}
+{"key": "type:taike_zh-modern", "names": {"zh": {"value": "台客", "source": "web-page", "url": "https://mzh.moegirl.org.cn/%E5%8F%B0%E5%AE%A2"}}}
+{"key": "type:bajiajiu_zh-modern", "names": {"zh": {"value": "8+9", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/8%2B9"}}}
+{"key": "type:feizhuliu_zh-modern", "names": {"zh": {"value": "非主流", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%9D%9E%E4%B8%BB%E6%B5%81_(%E7%BD%91%E7%BB%9C%E6%96%87%E5%8C%96)"}}}
+{"key": "type:xiaoqingxin_zh-modern", "names": {"zh": {"value": "小清新", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%B0%8F%E6%B8%85%E6%96%B0"}}}
+{"key": "type:fenqing_zh-modern", "names": {"zh": {"value": "憤青", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%86%A4%E9%9D%92"}}}
+{"key": "type:jiahao_zh-modern", "names": {"zh": {"value": "嘉豪", "source": "web-page", "url": "https://news.ifeng.com/c/8y1SghFuZZG"}}}
+{"key": "type:card_sharp_west-modern", "names": {"en": {"value": "card sharp", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Card_sharp"}}}
+{"key": "type:crime_boss_west-modern", "names": {"en": {"value": "crime boss", "source": "web-page", "url": "https://www.denofgeek.com/movies/he-s-the-boss-the-screen-s-greatest-crime-lords/"}}}
+{"key": "type:psycho_for_hire_west-modern", "names": {"en": {"value": "Psycho for Hire", "source": "web-page", "url": "https://allthetropes.org/wiki/Psycho_for_Hire"}}}
+{"key": "type:stupid_crooks_west-modern", "names": {"en": {"value": "Stupid Crooks", "source": "web-page", "url": "https://allthetropes.org/wiki/Stupid_Crooks"}}}
+{"key": "type:classy_cat_burglar_west-modern", "names": {"en": {"value": "Classy Cat Burglar", "source": "web-page", "url": "https://allthetropes.org/wiki/Classy_Cat_Burglar"}}}
+{"key": "type:el_bandido_west-modern", "names": {"en": {"value": "El bandido", "source": "web-page", "url": "https://www.asu.edu/courses/lia294a/total-readings/RamirezBerg--Categorizing.htm"}}}
+{"key": "type:butler_west-modern", "names": {"en": {"value": "butler", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Butler"}}}
+{"key": "type:maid_west-modern", "names": {"en": {"value": "maid", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Soubrette"}}}
+{"key": "type:french_maid_west-modern", "names": {"en": {"value": "French maid", "source": "web-page", "url": "https://en.wikipedia.org/wiki/French_maid"}}}
+{"key": "type:mammy_west-modern", "names": {"en": {"value": "Mammy", "source": "web-page", "url": "https://jimcrowmuseum.ferris.edu/mammies/"}}}
+{"key": "type:irish_mammy_west-modern", "names": {"en": {"value": "Irish mammy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Irish_mammy"}}}
+{"key": "type:jewish_mother_west-modern", "names": {"en": {"value": "Jewish mother", "source": "web-page", "url": "https://allthetropes.org/wiki/Jewish_Mother"}}}
+{"key": "type:jewish_american_princess_west-modern", "names": {"en": {"value": "Jewish American Princess", "source": "web-page", "url": "https://condor.depaul.edu/~mwilson/multicult/jap.html"}}}
+{"key": "type:belle_juive_west-modern", "names": {"en": {"value": "La belle juive", "source": "web-page", "url": "https://en.wikipedia.org/wiki/La_belle_juive"}}}
+{"key": "type:polish_mother_west-modern", "names": {"en": {"value": "Polish Mother", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Matka_Polka"}}}
+{"key": "type:tiger_mom_west-modern", "names": {"en": {"value": "tiger mom", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tiger_parenting"}}}
+{"key": "type:hot_mom_west-modern", "names": {"en": {"value": "Hot Mom", "source": "web-page", "url": "https://allthetropes.org/wiki/Hot_Mom"}}, "synonyms": {"en": [{"value": "MILF", "source": "web-page", "url": "https://allthetropes.org/wiki/Hot_Mom"}]}}
+{"key": "type:hot_dad_west-modern", "names": {"en": {"value": "Hot Dad", "source": "web-page", "url": "https://allthetropes.org/wiki/Hot_Dad"}}, "synonyms": {"en": [{"value": "DILF", "source": "web-page", "url": "https://allthetropes.org/wiki/Hot_Dad"}]}}
+{"key": "type:mama_bear_west-modern", "names": {"en": {"value": "Mama Bear", "source": "web-page", "url": "https://allthetropes.org/wiki/Mama_Bear"}}}
+{"key": "type:papa_wolf_west-modern", "names": {"en": {"value": "Papa Wolf", "source": "web-page", "url": "https://allthetropes.org/wiki/Papa_Wolf"}}}
+{"key": "type:eccentric_uncle_west-modern", "names": {"en": {"value": "eccentric uncle", "source": "web-page", "url": "https://doctorwaffle.substack.com/p/le-monocle-de-mon-oncle-week-14-of"}}}
+{"key": "type:cool_uncle_west-modern", "names": {"en": {"value": "Cool Uncle", "source": "web-page", "url": "https://allthetropes.org/wiki/Cool_Uncle"}}, "synonyms": {"en": [{"value": "Cool Aunt", "source": "web-page", "url": "https://allthetropes.org/wiki/Cool_Uncle"}]}}
+{"key": "type:eccentric_mentor_west-modern", "names": {"en": {"value": "Eccentric Mentor", "source": "web-page", "url": "https://allthetropes.org/wiki/Eccentric_Mentor"}}}
+{"key": "type:caveman_west-modern", "names": {"en": {"value": "caveman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Caveman"}}}
+{"key": "type:cavewoman_west-modern", "names": {"en": {"value": "cavewoman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Caveman"}}}
+{"key": "type:noble_savage_west-modern", "names": {"en": {"value": "noble savage", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Noble_savage"}, "zh": {"value": "高貴野蠻人", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E8%B4%B5%E7%9A%84%E9%87%8E%E8%9B%AE%E4%BA%BA"}, "ja": {"value": "高貴な野蛮人", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%BD%94%E3%81%AA%E9%87%8E%E8%9B%AE%E4%BA%BA"}}}
+{"key": "type:feral_child_west-modern", "names": {"en": {"value": "feral child", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Feral_child"}}}
+{"key": "type:jungle_girl_west-modern", "names": {"en": {"value": "Jungle girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Jungle_girl"}}}
+{"key": "type:magical_native_american_west-modern", "names": {"en": {"value": "Magical Native American", "source": "web-page", "url": "https://allthetropes.org/wiki/Magical_Native_American"}}}
+{"key": "type:magical_negro_west-modern", "names": {"en": {"value": "Magical Negro", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Magical_Negro"}, "ja": {"value": "マジカル・ニグロ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%BB%E3%83%8B%E3%82%B0%E3%83%AD"}}}
+{"key": "type:indian_princess_west-modern", "names": {"en": {"value": "Indian princess", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Indian_princess"}}}
+{"key": "type:tragic_mulatto_west-modern", "names": {"en": {"value": "Tragic mulatto", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tragic_mulatto"}}}
+{"key": "type:southern_belle_west-modern", "names": {"en": {"value": "Southern belle", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Southern_belle"}, "ja": {"value": "サザン・ベル", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%82%B6%E3%83%B3%E3%83%BB%E3%83%99%E3%83%AB"}}}
+{"key": "type:dragon_lady_west-modern", "names": {"zh": {"value": "龍女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%BE%99%E5%A5%B3_(%E5%88%BB%E6%9D%BF%E5%8D%B0%E8%B1%A1)"}, "ja": {"value": "ドラゴン・レディ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%83%BB%E3%83%AC%E3%83%87%E3%82%A3"}, "en": {"value": "Dragon Lady", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Dragon_Lady"}}}
+{"key": "type:cloudcuckoolander_west-modern", "names": {"en": {"value": "Cloudcuckoolander", "source": "web-page", "url": "https://allthetropes.org/wiki/Cloudcuckoolander"}}}
+{"key": "type:curmudgeon_west-modern", "names": {"en": {"value": "curmudgeon", "source": "web-page", "url": "https://www.museumofplay.org/blog/curmudgeonly-charm/"}}}
+{"key": "type:grumpy_old_man_west-modern", "names": {"en": {"value": "grumpy old man", "source": "web-page", "url": "https://allthetropes.org/wiki/Grumpy_Old_Man"}}}
+{"key": "type:mountain_man_west-modern", "names": {"en": {"value": "Mountain man", "source": "web-page", "url": "https://allthetropes.org/wiki/Mountain_Man"}}}
+{"key": "type:granola_person_west-modern", "names": {"en": {"value": "granola", "source": "web-page", "url": "https://greensdictofslang.com/entry/4dw7qsy"}}}
+{"key": "type:hippie_west-modern", "names": {"zh": {"value": "嬉皮", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E5%AC%89%E7%9A%AE%E5%A3%AB"}, "en": {"value": "Hippie", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hippie"}}}
+{"key": "type:stoner_west-modern", "names": {"en": {"value": "stoner", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Stoner"}}}
+{"key": "type:slacker_west-modern", "names": {"en": {"value": "Slacker", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Slacker"}}}
+{"key": "type:surfer_dude_west-modern", "names": {"en": {"value": "surfer dude", "source": "web-page", "url": "https://allthetropes.org/wiki/Surfer_Dude"}}}
+{"key": "type:hobo_west-modern", "names": {"en": {"value": "Hobo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hobo"}}}
+{"key": "type:town_drunk_west-modern", "names": {"en": {"value": "Town drunk", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Town_drunk"}}}
+{"key": "type:lovable_loser_west-modern", "names": {"en": {"value": "Lovable loser", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lovable_loser"}}}
+{"key": "type:lovable_rogue_west-modern", "names": {"en": {"value": "Lovable rogue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lovable_rogue"}}, "synonyms": {"en": [{"value": "loveable rogue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lovable_rogue"}]}}
+{"key": "type:picaro_west-modern", "names": {"en": {"value": "picaro", "source": "web-page", "url": "https://www.newworldencyclopedia.org/entry/Picaresque_novel"}, "ja": {"value": "ピカロ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ピカレスク小説"}}}
+{"key": "type:lounge_lizard_west-modern", "names": {"en": {"value": "lounge lizard", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lounge_lizard"}}}
+{"key": "type:waif_west-modern", "names": {"en": {"value": "waif", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Waif"}}}
+{"key": "type:pigpen_west-modern", "names": {"en": {"value": "Pigpen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:klutz_west-modern", "names": {"en": {"value": "klutz", "source": "web-page", "url": "https://www.dictionary.com/browse/klutz"}}}
+{"key": "type:wimp_west-modern", "names": {"en": {"value": "Wimp", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:nice_guy_west-modern", "names": {"en": {"value": "Nice guy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:simp_west-modern", "names": {"en": {"value": "simp", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Simp"}}}
+{"key": "type:hopeless_romantic_west-modern", "names": {"en": {"value": "Hopeless romantic", "source": "web-page", "url": "https://writershelpingwriters.net/2023/07/character-type-and-trope-thesaurus-hopeless-romantic/"}}}
+{"key": "type:man_alone_west-modern", "names": {"en": {"value": "Man alone", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:old_hero_west-modern", "names": {"en": {"value": "Old Hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:dandy_west-modern", "names": {"en": {"value": "Dandy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Dandy"}, "ja": {"value": "ダンディ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ダンディ"}}}
+{"key": "type:fop_west-modern", "names": {"en": {"value": "Fop", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:upper_class_twit_west-modern", "names": {"en": {"value": "Upper class twit", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}, "synonyms": {"en": [{"value": "aristocratic twit", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}]}}
+{"key": "type:snob_west-modern", "names": {"ja": {"value": "スノッブ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/スノッブ"}}}
+{"key": "type:flaneur_west-modern", "names": {"en": {"value": "flâneur", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flâneur"}}}
+{"key": "type:princesse_lointaine_west-modern", "names": {"en": {"value": "Princesse lointaine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Princesse_lointaine"}}}
+{"key": "type:ice_king_west-modern", "names": {"en": {"value": "Ice King", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:ice_queen_west-modern", "names": {"en": {"value": "Ice queen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:diva_west-modern", "names": {"en": {"value": "Diva", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Diva"}}}
+{"key": "type:prima_donna_west-modern", "names": {"en": {"value": "Prima donna", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}, "ja": {"value": "プリマドンナ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/プリマ・ドンナ"}}}
+{"key": "type:grande_dame_west-modern", "names": {"en": {"value": "Grande dame", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:dowager_west-modern", "names": {"en": {"value": "Dowager", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:silver_fox_west-modern", "names": {"en": {"value": "Silver fox", "source": "web-page", "url": "https://en.wikipedia.org/wiki/List_of_stock_characters"}}}
+{"key": "type:silver_vixen_west", "names": {"en": {"value": "silver vixen", "source": "web-page", "url": "https://thespinoff.co.nz/society/20-05-2023/the-sunday-essay-learning-to-embrace-the-silver-vixen"}}}
+{"key": "type:gay_best_friend_west", "names": {"en": {"value": "gay best friend", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gay_best_friend"}}}
+{"key": "type:sissy_west", "names": {"en": {"value": "sissy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sissy"}}}
+{"key": "type:drag_queen_west", "names": {"zh": {"value": "變裝皇后", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E8%AE%8A%E8%A3%9D%E7%9A%87%E5%90%8E"}, "en": {"value": "drag queen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Drag_queen"}}}
+{"key": "type:pantomime_dame_west", "names": {"en": {"value": "pantomime dame", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pantomime_dame"}}}
+{"key": "type:principal_boy_west", "names": {"en": {"value": "principal boy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Principal_boy"}}}
+{"key": "type:geek_west", "names": {"ja": {"value": "ギーク", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AE%E3%83%BC%E3%82%AF"}, "en": {"value": "geek", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Geek"}}}
+{"key": "type:big_man_on_campus_west", "names": {"en": {"value": "big man on campus", "source": "web-page", "url": "https://barrypopik.com/blog/big_man_on_campus"}}}
+{"key": "type:jerk_jock_west", "names": {"en": {"value": "jerk jock", "source": "web-page", "url": "https://melmagazine.com/en-us/story/why-do-we-love-sports-but-hate-jocks"}}}
+{"key": "type:alpha_male_west", "names": {"en": {"value": "alpha male", "source": "web-page", "url": "https://eng.calm.com/blog/alpha-male"}}}
+{"key": "type:weeaboo_west", "names": {"en": {"value": "weeaboo", "source": "web-page", "url": "https://www.dictionary.com/e/slang/weeaboo/"}}}
+{"key": "type:tumblr_sexyman_west", "names": {"en": {"value": "Tumblr Sexyman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tumblr_Sexyman"}}}
+{"key": "type:hacker_west", "names": {"zh": {"value": "駭客", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%BB%91%E5%AE%A2"}, "en": {"value": "hacker", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hacker"}}, "synonyms": {"zh": [{"value": "黑客", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E9%BB%91%E5%AE%A2"}]}}
+{"key": "type:gadgeteer_genius_west", "names": {"en": {"value": "gadgeteer genius", "source": "web-page", "url": "https://allthetropes.org/wiki/Gadgeteer_Genius"}}}
+{"key": "type:whiz_kid_west", "names": {"en": {"value": "whiz kid", "source": "web-page", "url": "https://en.wiktionary.org/wiki/whiz_kid"}}}
+{"key": "type:child_prodigy_west", "names": {"en": {"value": "child prodigy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Child_prodigy"}}}
+{"key": "type:dirty_cop_west", "names": {"en": {"value": "dirty cop", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Police_corruption"}}, "synonyms": {"en": [{"value": "corrupt cop", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Police_corruption"}]}}
+{"key": "type:keystone_cop_west", "names": {"en": {"value": "Keystone Cop", "source": "web-page", "url": "https://www.encyclopedia.com/media/encyclopedias-almanacs-transcripts-and-maps/keystone-kops"}}, "synonyms": {"en": [{"value": "Keystone Kop", "source": "web-page", "url": "https://www.encyclopedia.com/media/encyclopedias-almanacs-transcripts-and-maps/keystone-kops"}]}}
+{"key": "type:cowboy_cop_west", "names": {"en": {"value": "cowboy cop", "source": "web-page", "url": "https://allthetropes.org/wiki/Cowboy_Cop"}}}
+{"key": "type:detective_west", "names": {"zh": {"value": "偵探", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E5%81%B5%E6%8E%A2"}, "en": {"value": "detective", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Detective_fiction"}}, "synonyms": {"zh": [{"value": "侦探", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E5%81%B5%E6%8E%A2"}]}}
+{"key": "type:private_detective_west", "names": {"ja": {"value": "私立探偵", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%A7%81%E7%AB%8B%E6%8E%A2%E5%81%B5"}, "en": {"value": "private detective", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Private_investigator"}}}
+{"key": "type:kuuzoku_ja-acg", "names": {"ja": {"value": "空賊", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/空賊"}}}
+{"key": "type:ninja_ja-popular", "names": {"en": {"value": "Ninja", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ninja"}, "ja": {"value": "忍者", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/忍者"}, "zh": {"value": "忍者", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/忍者"}}}
+{"key": "type:kunoichi_ja-popular", "names": {"ja": {"value": "くノ一", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/くノ一"}}}
+{"key": "type:joousama_ja-acg", "names": {"ja": {"value": "女王様", "source": "web-page", "url": "https://mangapedia.com/gd/23b8sc6x4"}}}
+{"key": "type:akuyaku_ja-acg", "names": {"ja": {"value": "悪役", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/悪役"}}}
+{"key": "type:chuunibyou_ja-acg", "names": {"ja": {"value": "中二病", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/中二病"}}}
+{"key": "type:harem_shujinkou_ja-acg", "names": {"ja": {"value": "ハーレムものの男性主人公", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ハーレムもの"}}}
+{"key": "type:gyaru_ja-popular", "names": {"en": {"value": "Gyaru", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gyaru"}, "ja": {"value": "ギャル", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ギャル"}}}
+{"key": "type:kurogyaru_ja-popular", "names": {"ja": {"value": "黒ギャル", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ギャル"}}}
+{"key": "type:gyaruo_ja-popular", "names": {"en": {"value": "Gyaruo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gyaruo"}, "ja": {"value": "ギャル男", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ギャル男"}}}
+{"key": "type:seigi_no_mikata_ja-popular", "names": {"ja": {"value": "正義の味方", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/正義の味方"}}}
+{"key": "type:salaryman_ja-popular", "names": {"en": {"value": "salaryman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Salaryman"}, "ja": {"value": "サラリーマン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/サラリーマン"}, "zh": {"value": "上班族", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/上班族"}}}
+{"key": "type:kaijin_ja-popular", "names": {"en": {"value": "Kaijin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Kaiju#Kaijin"}, "ja": {"value": "怪人", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/怪人"}, "zh": {"value": "怪人", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/怪人"}}}
+{"key": "type:gaki_daishou_ja-popular", "names": {"ja": {"value": "ガキ大将", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ガキ大将"}}}
+{"key": "type:otaku_ja-popular", "names": {"en": {"value": "Otaku", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Otaku"}, "ja": {"value": "おたく", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/おたく"}}, "synonyms": {"ja": [{"value": "オタク", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/おたく"}]}}
+{"key": "type:onna_otaku_ja-popular", "names": {"ja": {"value": "女オタク", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/腐女子"}}}
+{"key": "type:akibakei_ja-popular", "names": {"ja": {"value": "アキバ系", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/アキバ系"}}}
+{"key": "type:fujoshi_ja-popular", "names": {"en": {"value": "fujoshi", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Boys'_love_fandom#Fujoshi_and_fudanshi"}, "ja": {"value": "腐女子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/腐女子"}}}
+{"key": "type:yakuza_ja-popular", "names": {"en": {"value": "Yakuza", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Yakuza"}, "ja": {"value": "ヤクザ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ヤクザ"}}}
+{"key": "type:gokutsuma_ja-popular", "names": {"ja": {"value": "極妻", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E6%A5%B5%E9%81%93%E3%81%AE%E5%A6%BB%E3%81%9F%E3%81%A1"}}}
+{"key": "type:kanban_musume_ja-popular", "names": {"ja": {"value": "看板娘", "source": "web-page", "url": "https://www.ndl.go.jp/kaleido/entry/34/1.html"}}}
+{"key": "type:hikikomori_ja-popular", "names": {"ja": {"value": "引きこもり", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%BC%95%E3%81%8D%E3%81%93%E3%82%82%E3%82%8A"}, "en": {"value": "Hikikomori", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%BC%95%E3%81%8D%E3%81%93%E3%82%82%E3%82%8A"}}}
+{"key": "type:onzoushi_ja-popular", "names": {"ja": {"value": "御曹司", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%BE%A1%E6%9B%B9%E5%8F%B8"}}}
+{"key": "type:camera_kozou_ja-popular", "names": {"ja": {"value": "カメラ小僧", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%A1%E3%83%A9%E5%B0%8F%E5%83%A7"}}}
+{"key": "type:gariben_ja-popular", "names": {"ja": {"value": "ガリ勉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AC%E3%83%AA%E5%8B%89"}}}
+{"key": "type:yuutousei_ja-popular", "names": {"ja": {"value": "優等生", "source": "web-page", "url": "https://www.weblio.jp/content/%E5%84%AA%E7%AD%89%E7%94%9F"}}}
+{"key": "type:burikko_ja-popular", "names": {"ja": {"value": "ぶりっ子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A3%E5%AD%90"}}}
+{"key": "type:hetare_ja-popular", "names": {"ja": {"value": "へたれ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%81%B8%E3%81%9F%E3%82%8C"}}}
+{"key": "type:megitsune_ja-popular", "names": {"ja": {"value": "女狐", "source": "web-page", "url": "https://www.weblio.jp/content/%E5%A5%B3%E7%8B%90"}}}
+{"key": "type:kyushu_danji_ja-popular", "names": {"ja": {"value": "九州男児", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%B9%9D%E5%B7%9E%E7%94%B7%E5%85%90"}}}
+{"key": "type:dokufu_ja-popular", "names": {"ja": {"value": "毒婦", "source": "web-page", "url": "https://allabout.co.jp/gm/gc/203056/"}}}
+{"key": "type:mashou_no_onna_ja-popular", "names": {"ja": {"value": "魔性の女", "source": "web-page", "url": "https://smartlog.jp/148569"}}}
+{"key": "type:koakuma_ja-popular", "names": {"ja": {"value": "小悪魔", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%82%AA%E9%AD%94"}}}
+{"key": "type:akutoku_shounin_ja-popular", "names": {"ja": {"value": "悪徳商人", "source": "web-page", "url": "https://intojapanwaraku.com/culture/135954/"}}}
+{"key": "type:fushigi_chan_ja-popular", "names": {"ja": {"value": "不思議ちゃん", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%A1%E3%82%83%E3%82%93"}}}
+{"key": "type:ishiki_takai_kei_ja-popular", "names": {"ja": {"value": "意識高い系", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E6%84%8F%E8%AD%98%E9%AB%98%E3%81%84%E7%B3%BB"}}}
+{"key": "type:shachiku_ja-popular", "names": {"ja": {"value": "社畜", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%A4%BE%E7%95%9C"}}}
+{"key": "type:bankara_ja-popular", "names": {"ja": {"value": "バンカラ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/バンカラ"}}}
+{"key": "type:menhera_ja-popular", "names": {"ja": {"value": "メンヘラ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/メンヘラ"}, "en": {"value": "menhera", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Menhera"}}}
+{"key": "type:takane_no_hana_ja-popular", "names": {"ja": {"value": "高嶺の花", "source": "web-page", "url": "https://smartlog.jp/149681"}}}
+{"key": "type:himono_onna_ja-popular", "names": {"zh": {"value": "乾物女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B9%BE%E7%89%A9%E5%A5%B3"}, "ja": {"value": "干物女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/干物女"}}, "synonyms": {"zh": [{"value": "干物女", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B9%BE%E7%89%A9%E5%A5%B3"}]}}
+{"key": "type:ronin_ja-popular", "names": {"ja": {"value": "浪人", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/浪人"}}}
+{"key": "type:toseinin_ja-popular", "names": {"ja": {"value": "渡世人", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/渡世人"}}}
+{"key": "type:bakuto_ja-popular", "names": {"ja": {"value": "博徒", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/博徒"}}}
+{"key": "type:okappiki_ja-popular", "names": {"ja": {"value": "岡っ引", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/岡っ引"}}}
+{"key": "type:odaikan_sama_ja-popular", "names": {"ja": {"value": "お代官様", "source": "web-page", "url": "https://ja.wikid.org/%E6%82%AA%E4%BB%A3%E5%AE%98"}}}
+{"key": "type:echigoya_ja-popular", "names": {"ja": {"value": "越後屋", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/越後屋"}}}
+{"key": "type:kabukimono_ja-popular", "names": {"ja": {"value": "かぶき者", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かぶき者"}}}
+{"key": "type:chinpira_ja-popular", "names": {"ja": {"value": "チンピラ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/チンピラ"}}}
+{"key": "type:anego_ja-popular", "names": {"ja": {"value": "姐御", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/姐御"}}}
+{"key": "type:katayaburi_nekketsu_kyoshi_ja-popular", "names": {"ja": {"value": "型破りの教師", "source": "web-page", "url": "https://toyokeizai.net/articles/-/874298?display=b"}}}
+{"key": "type:iyami_na_kyoto_ja-popular", "names": {"ja": {"value": "イヤミな教頭", "source": "web-page", "url": "https://president.jp/articles/-/93862"}}}
+{"key": "type:kokou_no_gekai_ja-popular", "names": {"ja": {"value": "孤高の外科医", "source": "web-page", "url": "https://allabout.co.jp/gm/gc/474952/"}}}
+{"key": "type:do_s_danshi_ja-popular", "names": {"ja": {"value": "ドS男子", "source": "web-page", "url": "https://smartlog.jp/148827"}}}
+{"key": "type:nekketsukan_ja-popular", "names": {"ja": {"value": "熱血漢", "source": "web-page", "url": "https://smartlog.jp/179944"}}}
+{"key": "type:bukbu_daegong_ko-modern", "names": {"ja": {"value": "北部大公", "source": "web-page", "url": "https://news.yahoo.co.jp/articles/a7e9d7768fc20ce156c3242c5f0e303d29445bf7"}}}
+{"key": "type:siljangnim_ko-modern", "names": {"ko": {"value": "실장님", "source": "web-page", "url": "https://www.khan.co.kr/article/201302110858222"}}}
+{"key": "type:nappeun_namja_ko-modern", "names": {"en": {"value": "bad boy", "source": "web-page", "url": "https://www.tatlerasia.com/lifestyle/entertainment/bad-boy-k-drama-characters-we-know-we-shouldnt-love"}}}
+{"key": "type:chagaun_dosi_namja_ko-modern", "names": {"ja": {"value": "チャドナム", "source": "web-page", "url": "https://danmee.jp/knews/koreandrama/koreandrama-topic-199/"}, "en": {"value": "Chadonam", "source": "web-page", "url": "https://creatrip.com/en/news/11594"}}}
+{"key": "type:sangsongnyeo_ko-modern", "names": {"en": {"value": "heiress", "source": "web-page", "url": "https://www.tatlerasia.com/lifestyle/entertainment/scene-stealing-heiresses-in-k-drama"}}}
+{"key": "type:kkonminam_ko-modern", "names": {"en": {"value": "Kkonminam", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Kkonminam"}}}
+{"key": "type:daehyeonggyeon_ko-modern", "names": {"zh": {"value": "大型犬", "source": "web-page", "url": "https://www.beauty321.com/post/54906"}}}
+{"key": "type:girl_crush_ko-modern", "names": {"en": {"value": "girl crush", "source": "web-page", "url": "https://www.koreaherald.com/article/10743060"}, "ja": {"value": "ガールクラッシュ", "source": "web-page", "url": "https://koreantrend-research.jp/794/"}}}
+{"key": "type:hyeonmo_yangcheo_ko-modern", "names": {"en": {"value": "Hyonmo Yangcho", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Good_Wife,_Wise_Mother"}}}
+{"key": "type:doenjangnyeo_ko-modern", "names": {"en": {"value": "Doenjang girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Doenjang_girl"}}}
+{"key": "type:jopok_ko-modern", "names": {"en": {"value": "Jopok", "source": "web-page", "url": "https://v.daum.net/v/bdvNPX0Cj3"}}}
+{"key": "type:kkangpae_ko-modern", "names": {"en": {"value": "Kkangpae", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Kkangpae"}}}
+{"key": "type:iljin_ko-modern", "names": {"en": {"value": "Iljin", "source": "web-page", "url": "https://jetsflyover.com/2580/features/an-overview-of-the-delinquents-and-outcast-culture-in-korean-society/"}}}
+{"key": "type:kkondae_ko-modern", "names": {"en": {"value": "kkondae", "source": "web-page", "url": "https://view.asiae.co.kr/en/article/2020052812563406329"}}}
+{"key": "type:jaemmini_ko-modern", "names": {"en": {"value": "jaemini", "source": "web-page", "url": "https://www.90daykorean.com/?p=2431"}}}
+{"key": "type:dajeonggong_ko-modern", "names": {"en": {"value": "Affectionate top", "source": "web-page", "url": "https://koreascience.kr/article/JAKO202005653789483.pdf"}}}
+{"key": "type:hunter_ko-modern", "names": {"en": {"value": "Hunter", "source": "web-page", "url": "https://grinchenko-inform.kubg.edu.ua/not-another-raid-thing-or-whether-solo-leveling-is-really-so-unique/"}}}
+{"key": "type:samonim_ko-modern", "names": {"ko": {"value": "사모님", "source": "web-page", "url": "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003065333"}}}
+{"key": "type:ttolmani_ko-modern", "names": {"ko": {"value": "똘마니", "source": "web-page", "url": "https://ko.wiktionary.org/wiki/똘마니"}}}
+{"key": "type:hallyang_ko-modern", "names": {"ko": {"value": "한량", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0061567"}}}
+{"key": "type:cheolbuji_ko-modern", "names": {"ko": {"value": "철부지", "source": "web-page", "url": "https://hangulhanja.com/en/words/철부지"}}}
+{"key": "type:ttalbabo_ko-modern", "names": {"ko": {"value": "딸바보", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/대한민국의_인터넷_신조어_목록"}}}
+{"key": "type:armchair_detective_west-modern", "names": {"en": {"value": "Armchair detective", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Armchair_detective"}, "ja": {"value": "安楽椅子探偵", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/安楽椅子探偵"}, "zh": {"value": "安樂椅偵探", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/名偵探"}}}
+{"key": "type:great_detective_west-modern", "names": {"en": {"value": "Great Detective", "source": "web-page", "url": "https://allthetropes.org/wiki/Great_Detective"}, "zh": {"value": "名偵探", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/名偵探"}}}
+{"key": "type:occult_detective_west-modern", "names": {"en": {"value": "Occult detective", "source": "web-page", "url": "https://allthetropes.org/wiki/Occult_Detective"}}}
+{"key": "type:informant_west-modern", "names": {"en": {"value": "Informant", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Informant"}}}
+{"key": "type:spy_west-modern", "names": {"en": {"value": "Spy", "source": "web-page", "url": "https://allthetropes.org/wiki/Conspicuous_Trenchcoat"}, "zh": {"value": "間諜", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/間諜"}}}
+{"key": "type:secret_agent_west-modern", "names": {"en": {"value": "Secret agent", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Spy_fiction"}}}
+{"key": "type:g-man_west-modern", "names": {"en": {"value": "G-Man", "source": "web-page", "url": "https://en.wikipedia.org/wiki/G-man"}}}
+{"key": "type:men_in_black_west-modern", "names": {"en": {"value": "men in black", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Men_in_black"}, "ja": {"value": "メン・イン・ブラック", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/メン・イン・ブラック"}}}
+{"key": "type:creepy_child_west-modern", "names": {"en": {"value": "Creepy kid", "source": "web-page", "url": "https://vice.com/en/article/xygq5d/why-the-horror-trope-of-the-creepy-young-girl-persists"}}}
+{"key": "type:dark_lord_west-modern", "names": {"en": {"value": "Dark Lord", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Dark_lord"}}}
+{"key": "type:dastardly_whiplash_west-modern", "names": {"en": {"value": "Dastardly Whiplash", "source": "web-page", "url": "https://allthetropes.org/wiki/Dastardly_Whiplash"}}}
+{"key": "type:disfigured_villain_west-modern", "names": {"en": {"value": "Disfigured villain", "source": "web-page", "url": "https://www.slashfilm.com/820789/the-problem-with-disfigured-villains-in-pop-culture"}}}
+{"key": "type:masked_villain_west-modern", "names": {"en": {"value": "Masked villain", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Masked_villain"}}, "synonyms": {"en": [{"value": "masked mystery villain", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Masked_villain"}]}}
+{"key": "type:heel_west-modern", "names": {"en": {"value": "Heel", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Heel_(professional_wrestling)"}, "ja": {"value": "ヒール", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ヒール_(プロレス)"}}}
+{"key": "type:evil_clown_west-modern", "names": {"en": {"value": "Evil clown", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Evil_clown"}, "zh": {"value": "邪惡小丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/邪惡小丑"}}}
+{"key": "type:clown_west-modern", "names": {"en": {"value": "Clown", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Clown"}}}
+{"key": "type:evil_twin_west-modern", "names": {"en": {"value": "Evil twin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Evil_twin"}}}
+{"key": "type:jekyll_and_hyde_west-modern", "names": {"en": {"value": "Jekyll and Hyde", "source": "web-page", "url": "https://allthetropes.org/wiki/Jekyll_and_Hyde"}}}
+{"key": "type:psychopath_west-modern", "names": {"en": {"value": "Psychopath", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Fictional_portrayals_of_psychopaths"}}}
+{"key": "type:serial_killer_west", "names": {"en": {"value": "Serial killer", "source": "web-page", "url": "https://allthetropes.org/wiki/Serial_Killer"}}}
+{"key": "type:cannibal_west", "names": {"en": {"value": "Cannibal", "source": "web-page", "url": "https://collider.com/cannibal-horror-movies-history-explained/"}}}
+{"key": "type:monster_west", "names": {"en": {"value": "Monster", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Monster"}}}
+{"key": "type:psycho_biddy_west", "names": {"en": {"value": "Psycho-biddy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Psycho-biddy"}}}
+{"key": "type:evil_prince_west", "names": {"en": {"value": "Evil Prince", "source": "web-page", "url": "https://allthetropes.org/wiki/Evil_Prince"}}}
+{"key": "type:psychopathic_manchild_west", "names": {"en": {"value": "Psychopathic Manchild", "source": "web-page", "url": "https://allthetropes.org/wiki/Psychopathic_Manchild"}}}
+{"key": "type:manchild_west", "names": {"en": {"value": "Manchild", "source": "web-page", "url": "https://allthetropes.org/wiki/Man_Child"}}}
+{"key": "type:innocent_west", "names": {"en": {"value": "Innocent", "source": "web-page", "url": "https://dabblewriter.com/articles/the-innocent-archetype"}}}
+{"key": "type:crazy_jealous_guy_west", "names": {"en": {"value": "Crazy Jealous Guy", "source": "web-page", "url": "https://allthetropes.org/wiki/Crazy_Jealous_Guy"}}}
+{"key": "type:svengali_west", "names": {"en": {"value": "Svengali", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Svengali"}}}
+{"key": "type:hypnotist_west", "names": {"en": {"value": "Hypnotist", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hypnosis_in_popular_culture"}}}
+{"key": "type:igor_west", "names": {"en": {"value": "Igor", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Igor_(character)"}}}
+{"key": "type:nazi_zombie_west", "names": {"en": {"value": "Nazi zombies", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Nazi_zombies"}}}
+{"key": "type:zombie_west", "names": {"en": {"value": "Zombie", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Zombie"}}}
+{"key": "type:space_nazi_west", "names": {"en": {"value": "Space Nazis", "source": "web-page", "url": "https://www.vice.com/en/article/nazis-in-space/"}}}
+{"key": "type:henchman_west", "names": {"en": {"value": "Henchman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Henchman"}}}
+{"key": "type:cyborg_west", "names": {"en": {"value": "Cyborg", "source": "web-page", "url": "https://sf-encyclopedia.com/entry/cyborgs"}}}
+{"key": "type:drill_sergeant_west", "names": {"en": {"value": "Drill sergeant", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Drill_instructor"}}}
+{"key": "type:drill_sergeant_nasty_west", "names": {"en": {"value": "Drill Sergeant Nasty", "source": "web-page", "url": "https://allthetropes.org/wiki/Drill_Sergeant_Nasty"}}}
+{"key": "type:incompetent_officer_west", "names": {"en": {"value": "The Neidermeyer", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Neidermeyer"}}}
+{"key": "type:martinet_west", "names": {"en": {"value": "Martinet", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Martinet"}}}
+{"key": "type:officer_and_gentleman_west", "names": {"en": {"value": "Officer and a Gentleman", "source": "web-page", "url": "https://allthetropes.org/wiki/Officer_and_a_Gentleman"}}}
+{"key": "type:raw_recruit_west", "names": {"en": {"value": "Recruit", "source": "web-page", "url": "https://www.wearethemighty.com/mighty-movies/the-characters-you-meet-in-war-movies/"}}}
+{"key": "type:greenhorn_west", "names": {"en": {"value": "Greenhorn", "source": "web-page", "url": "https://allthetropes.org/wiki/City_Slicker"}}}
+{"key": "type:redshirt_west", "names": {"en": {"value": "Redshirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Redshirt_(stock_character)"}}}
+{"key": "type:ace_pilot_west", "names": {"en": {"value": "Ace pilot", "source": "web-page", "url": "https://allthetropes.org/wiki/Ace_Pilot"}}, "synonyms": {"en": [{"value": "Flying ace", "source": "web-page", "url": "https://allthetropes.org/wiki/Ace_Pilot"}, {"value": "fighter ace", "source": "web-page", "url": "https://allthetropes.org/wiki/Ace_Pilot"}, {"value": "air ace", "source": "web-page", "url": "https://allthetropes.org/wiki/Ace_Pilot"}]}}
+{"key": "type:mad_bomber_west", "names": {"en": {"value": "Mad bomber", "source": "web-page", "url": "https://allthetropes.org/wiki/Mad_Bomber"}}}
+{"key": "type:super_soldier_west", "names": {"en": {"value": "Super soldier", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Supersoldier"}}, "synonyms": {"en": [{"value": "Supersoldier", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Supersoldier"}]}}
+{"key": "type:space_marine_west", "names": {"en": {"value": "Space marine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Space_marine"}}}
+{"key": "type:speedster_west", "names": {"en": {"value": "Speedster", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Speedster_(fiction)"}}}
+{"key": "type:wrench_wench_west", "names": {"en": {"value": "Wrench Wench", "source": "web-page", "url": "https://allthetropes.org/wiki/Wrench_Wench"}}}
+{"key": "type:survivalist_west", "names": {"en": {"value": "Survivalist", "source": "web-page", "url": "https://theconversation.com/colorados-survivalists-hunker-down-for-the-election-and-the-apocalypse-67475"}}}
+{"key": "type:crazy_survivalist_west", "names": {"en": {"value": "Crazy survivalist", "source": "web-page", "url": "https://allthetropes.org/wiki/Crazy_Survivalist"}}}
+{"key": "type:pirate_west", "names": {"en": {"value": "Pirate", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pirates_in_popular_culture"}}}
+{"key": "type:space_pirate_west", "names": {"en": {"value": "Space Pirate", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Space_pirate"}}}
+{"key": "type:swashbuckler_west", "names": {"en": {"value": "Swashbuckler", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Swashbuckler"}}}
+{"key": "type:rebel_west", "names": {"en": {"value": "Rebel", "source": "web-page", "url": "https://scribophile.com/academy/what-is-the-rebel-archetype"}}}
+{"key": "type:maverick_west", "names": {"en": {"value": "maverick", "source": "web-page", "url": "https://scribophile.com/academy/what-is-the-rebel-archetype"}}}
+{"key": "type:white_hunter_west", "names": {"en": {"value": "White hunter", "source": "web-page", "url": "https://en.wikipedia.org/wiki/White_hunter"}}, "synonyms": {"en": [{"value": "Great White Hunter", "source": "web-page", "url": "https://en.wikipedia.org/wiki/White_hunter"}]}}
+{"key": "type:explorer_west", "names": {"en": {"value": "Explorer", "source": "web-page", "url": "https://writershelpingwriters.net/2023/05/character-type-and-trope-thesaurus-explorer/"}}, "synonyms": {"en": [{"value": "The Explorer", "source": "web-page", "url": "https://writershelpingwriters.net/2023/05/character-type-and-trope-thesaurus-explorer/"}]}}
+{"key": "type:pioneer_west", "names": {"en": {"value": "The Pioneer", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Pioneer"}}}
+{"key": "type:adventurer_archaeologist_west", "names": {"en": {"value": "adventurer archaeologist", "source": "web-page", "url": "https://allthetropes.org/wiki/Adventurer_Archaeologist"}}}
+{"key": "type:fastest_gun_west", "names": {"en": {"value": "fastest gun in the west", "source": "web-page", "url": "https://allthetropes.org/wiki/Fastest_Gun_in_the_West"}}}
+{"key": "type:singing_cowboy_west", "names": {"en": {"value": "singing cowboy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Singing_cowboy"}}}
+{"key": "type:lone_cowboy_west", "names": {"en": {"value": "Lone Cowboy", "source": "web-page", "url": "https://allthetropes.org/wiki/Cowboy"}}}
+{"key": "type:charro_west", "names": {"en": {"value": "charro", "source": "web-page", "url": "https://hrcak.srce.hr/file/271612"}}}
+{"key": "type:little_johnny_west", "names": {"en": {"value": "Little Johnny", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Little_Johnny"}}}
+{"key": "type:runyonesque_character_west", "names": {"en": {"value": "Runyonesque", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Damon_Runyon"}}}
+{"key": "type:ruler_west", "names": {"en": {"value": "The Ruler", "source": "web-page", "url": "https://www.scribophile.com/academy/what-is-the-ruler-archetype"}}}
+{"key": "type:egomaniac_hunter_west", "names": {"en": {"value": "Egomaniac Hunter", "source": "web-page", "url": "https://allthetropes.org/wiki/Egomaniac_Hunter"}}}
+{"key": "type:ophelia_west", "names": {"en": {"value": "The Ophelia", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Ophelia"}}}
+{"key": "type:dean_bitterman_west", "names": {"en": {"value": "Dean Bitterman", "source": "web-page", "url": "https://allthetropes.org/wiki/Dean_Bitterman"}}}
+{"key": "type:corrupt_corporate_executive_west", "names": {"en": {"value": "Corrupt Corporate Executive", "source": "web-page", "url": "https://allthetropes.org/wiki/Corrupt_Corporate_Executive"}}}
+{"key": "type:shyster_lawyer_west", "names": {"en": {"value": "shyster lawyer", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shyster"}}}
+{"key": "type:sleazy_politician_west", "names": {"en": {"value": "Sleazy Politician", "source": "web-page", "url": "https://allthetropes.org/wiki/Sleazy_Politician"}}}
+{"key": "type:whisky_priest_west", "names": {"en": {"value": "Whisky priest", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Whisky_priest"}}}
+{"key": "type:witchfinder_west", "names": {"en": {"value": "witchfinder", "source": "web-page", "url": "https://www.thefilmagazine.com/witch-hunting-eurocult-cinema-1968-1976/"}}}
+{"key": "type:henpecked_husband_west", "names": {"en": {"value": "Henpecked Husband", "source": "web-page", "url": "https://allthetropes.org/wiki/Henpecked_Husband"}}}
+{"key": "type:pollyanna_west", "names": {"en": {"value": "The Pollyanna", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Pollyanna"}}}
+{"key": "type:hawksian_woman_west", "names": {"en": {"value": "Hawksian woman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hawksian_woman"}}}
+{"key": "type:straight_man_west", "names": {"en": {"value": "Straight man", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Straight_man"}}}
+{"key": "type:superfluous_man_west", "names": {"zh": {"value": "多餘人", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%9A%E4%BD%99%E4%BA%BA"}, "ja": {"value": "余計者", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%BD%99%E8%A8%88%E8%80%85"}, "en": {"value": "Superfluous man", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Superfluous_man"}}}
+{"key": "type:stakhanovite_west", "names": {"en": {"value": "Stakhanovite", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Stakhanovite_movement"}}}
+{"key": "type:starving_artist_west", "names": {"en": {"value": "Starving artist", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Starving_artist"}}}
+{"key": "type:tortured_artist_west", "names": {"en": {"value": "Tortured artist", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tortured_artist"}}}
+{"key": "type:dominatrix_west", "names": {"en": {"value": "Dominatrix", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Dominatrix"}}}
+{"key": "type:boffin_west-modern", "names": {"en": {"value": "Boffin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Boffin"}}}
+{"key": "type:evil_genius_west-modern", "names": {"en": {"value": "Evil genius", "source": "web-page", "url": "https://www.scribophile.com/academy/what-is-the-villain-archetype"}, "zh": {"value": "邪惡天才", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/瘋狂科學家"}}}
+{"key": "type:action_hero_west-modern", "names": {"en": {"value": "Action hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Action_hero"}}}
+{"key": "type:angry_black_woman_west-modern", "names": {"en": {"value": "Angry black woman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Angry_black_woman"}}}
+{"key": "type:angry_young_man_west-modern", "names": {"en": {"value": "Angry young man", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Angry_young_men"}, "zh": {"value": "憤怒的青年", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/愤怒的青年"}}}
+{"key": "type:yobbo_west-modern", "names": {"en": {"value": "Yobbo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Yob_(slang)"}}}
+{"key": "type:bad_boy_west-modern", "names": {"en": {"value": "Bad boy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bad_boy_archetype"}}}
+{"key": "type:rake_west-modern", "names": {"en": {"value": "Rake", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Rake_(stock_character)"}}}
+{"key": "type:cad_west-modern", "names": {"en": {"value": "Cad", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Rake_(stock_character)"}}}
+{"key": "type:bounder_west-modern", "names": {"en": {"value": "Bounder", "source": "web-page", "url": "https://www.wordsmith.org/words/bounder.html"}}}
+{"key": "type:libertine_west-modern", "names": {"en": {"value": "Libertine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Libertine"}}}
+{"key": "type:latin_lover_west-modern", "names": {"en": {"value": "Latin lover", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Latin_lover"}}}
+{"key": "type:casanova_west-modern", "names": {"en": {"value": "Casanova", "source": "web-page", "url": "https://www.dictionary.com/browse/casanova"}}}
+{"key": "type:bad_girl_west-modern", "names": {"en": {"value": "Bad girl", "source": "web-page", "url": "https://btchflcks.com/?p=19242"}}}
+{"key": "type:hotshot_west-modern", "names": {"en": {"value": "Hotshot", "source": "web-page", "url": "https://writershelpingwriters.net/2024/04/character-type-trope-thesaurus-hotshot/"}}}
+{"key": "type:tough_guy_west-modern", "names": {"en": {"value": "Tough guy", "source": "web-page", "url": "https://theamericanscholar.org/fedora-trench-coat-cigarette-and-gun/"}, "zh": {"value": "硬漢", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/冷硬派"}}}
+{"key": "type:barbarian_west-modern", "names": {"en": {"value": "Barbarian", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Barbarian_(Dungeons_&_Dragons)"}, "ja": {"value": "バーバリアン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/バーバリアン"}}}
+{"key": "type:bard_west-modern", "names": {"en": {"value": "Bard", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bard_(Dungeons_%26_Dragons)"}}}
+{"key": "type:ranger_west-modern", "names": {"en": {"value": "Ranger", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ranger_(Dungeons_%26_Dragons)"}}}
+{"key": "type:rogue_west-modern", "names": {"en": {"value": "Rogue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Rogue_(Dungeons_%26_Dragons)"}}}
+{"key": "type:paladin_west-modern", "names": {"ja": {"value": "パラディン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%A9%E3%83%87%E3%82%A3%E3%83%B3_(%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E3%82%BA%26%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%82%BA)"}, "en": {"value": "Paladin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Paladin_(Dungeons_%26_Dragons)"}}}
+{"key": "type:necromancer_west-modern", "names": {"en": {"value": "Necromancer", "source": "web-page", "url": "https://www.thegamer.com/most-iconic-necromancers-in-video-games-list/"}}}
+{"key": "type:death_knight_west-modern", "names": {"en": {"value": "Death knight", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Death_knight_(Dungeons_%26_Dragons)"}}}
+{"key": "type:knight_west-modern", "names": {"en": {"value": "Knight", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Knight"}}}
+{"key": "type:knight_errant_west-modern", "names": {"en": {"value": "Knight-errant", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Knight-errant"}}}
+{"key": "type:black_knight_west-modern", "names": {"en": {"value": "Black knight", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Black_knight"}}}
+{"key": "type:white_knight_west-modern", "names": {"en": {"value": "White knight", "source": "web-page", "url": "https://en.wikipedia.org/wiki/White_knight"}}}
+{"key": "type:battle_axe_west-modern", "names": {"en": {"value": "Battle-axe", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Battle-axe_(woman)"}}}
+{"key": "type:virago_west-modern", "names": {"en": {"value": "Virago", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Virago"}}}
+{"key": "type:beatnik_west-modern", "names": {"en": {"value": "Beatnik", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Beatnik"}}}
+{"key": "type:hepcat_west-modern", "names": {"en": {"value": "Hep cat", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hipster_(1940s_subculture)"}}}
+{"key": "type:greaser_west-modern", "names": {"en": {"value": "Greaser", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Greaser_(subculture)"}}}
+{"key": "type:pachuco_west-modern", "names": {"en": {"value": "Pachuco", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pachuco"}}}
+{"key": "type:outlaw_biker_west-modern", "names": {"en": {"value": "outlaw biker", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Outlaw_biker_film"}}}
+{"key": "type:bimbo_west-modern", "names": {"en": {"value": "Bimbo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bimbo"}}}
+{"key": "type:dumb_blonde_west-modern", "names": {"en": {"value": "Dumb blonde", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Blonde_stereotype"}}}
+{"key": "type:himbo_west-modern", "names": {"en": {"value": "Himbo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Himbo"}}}
+{"key": "type:latina_maid_west-modern", "names": {"en": {"value": "Latina maid", "source": "web-page", "url": "https://www.refinery29.com/2017/12/185168/latina-maid-in-manhattan-housekeeper-racist-stereotype"}}}
+{"key": "type:dumb_muscle_west-modern", "names": {"en": {"value": "dumb muscle", "source": "web-page", "url": "https://allthetropes.org/wiki/Dumb_Muscle"}}}
+{"key": "type:ditz_west-modern", "names": {"en": {"value": "ditz", "source": "web-page", "url": "https://www.dictionary.com/browse/ditz"}}}
+{"key": "type:blonde_bombshell_west-modern", "names": {"en": {"value": "blonde bombshell", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Blonde_stereotype"}}}
+{"key": "type:pin-up_girl_west-modern", "names": {"en": {"value": "pin-up girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pin-up_model"}}}
+{"key": "type:good_girl_west-modern", "names": {"en": {"value": "good girl", "source": "web-page", "url": "https://gulfnews.com/entertainment/books/the-cool-girls-good-girls-and-bad-girls-of-modern-books-1.1836586"}}}
+{"key": "type:gibson_girl_west-modern", "names": {"en": {"value": "Gibson Girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gibson_Girl"}, "ja": {"value": "ギブソン・ガール", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ギブソン・ガール"}}}
+{"key": "type:flapper_west-modern", "names": {"en": {"value": "flapper", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flapper"}, "ja": {"value": "フラッパー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/フラッパー"}, "zh": {"value": "飛來波女郎", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/飛來波女郎"}}}
+{"key": "type:black_widow_west-modern", "names": {"en": {"value": "black widow", "source": "web-page", "url": "https://grunge.com/716651/the-most-infamous-black-widow-serial-killers"}}}
+{"key": "type:dark_lady_west-modern", "names": {"en": {"value": "Dark Lady", "source": "web-page", "url": "https://revistascientificas.us.es/index.php/futhark/article/download/16127/14053/61429"}}}
+{"key": "type:vixen_west-modern", "names": {"en": {"value": "vixen", "source": "web-page", "url": "https://www.dictionary.com/browse/vixen"}}}
+{"key": "type:coquette_west-modern", "names": {"en": {"value": "coquette", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Coquette"}}}
+{"key": "type:gamine_west-modern", "names": {"en": {"value": "gamine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gamine"}}}
+{"key": "type:sciantosa_west-modern", "names": {"en": {"value": "sciantosa", "source": "web-page", "url": "https://grancaffegambrinus.com/en/the-tradition-of-the-cafe-chantant/"}}}
+{"key": "type:grisette_west-modern", "names": {"en": {"value": "grisette", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Grisette_(person)"}}}
+{"key": "type:gangsters_moll_west-modern", "names": {"en": {"value": "gangster's moll", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gun_moll"}}}
+{"key": "type:ride-or-die_chick_west-modern", "names": {"en": {"value": "ride-or-die chick", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ride-or-die_chick"}}}
+{"key": "type:bond_girl_west-modern", "names": {"en": {"value": "Bond girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bond_girl"}, "ja": {"value": "ボンドガール", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ボンドガール"}, "zh": {"value": "龐德女郎", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/龐德女郎"}}}
+{"key": "type:ingenue_west-modern", "names": {"en": {"value": "ingénue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ingénue"}}}
+{"key": "type:bluestocking_west-modern", "names": {"en": {"value": "bluestocking", "source": "web-page", "url": "https://daily.jstor.org/the-bluestockings/"}}}
+{"key": "type:sexy_librarian_west-modern", "names": {"en": {"value": "sexy librarian", "source": "web-page", "url": "https://litreactor.com/columns/library-love-the-sexy-librarian-and-our-collective-imagination"}}}
+{"key": "type:schoolmarm_west-modern", "names": {"en": {"value": "schoolmarm", "source": "web-page", "url": "https://chalkboardchampions.org/the-wild-west-tamed-by-frontier-schoolmarms/"}}}
+{"key": "type:spinster_west-modern", "names": {"en": {"value": "spinster", "source": "web-page", "url": "https://www.dictionary.com/browse/spinster"}}}
+{"key": "type:cat_lady_west-modern", "names": {"en": {"value": "cat lady", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Cat_lady"}, "ja": {"value": "キャットレディ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/猫おばさん"}}}
+{"key": "type:fallen_woman_west-modern", "names": {"en": {"value": "fallen woman", "source": "web-page", "url": "https://victorianweb.org/gender/fallen.html"}}}
+{"key": "type:farmers_daughter_west-modern", "names": {"en": {"value": "farmer's daughter", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Farmer%27s_daughter"}}}
+{"key": "type:essex_girl_west-modern", "names": {"en": {"value": "Essex girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Essex_girl"}}}
+{"key": "type:chav_west-modern", "names": {"en": {"value": "chav", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Chav"}}}
+{"key": "type:redneck_west-modern", "names": {"en": {"value": "redneck", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Redneck"}, "zh": {"value": "红脖子", "source": "web-page", "url": "https://m.huxiu.com/article/381075.html"}}}
+{"key": "type:yokel_west-modern", "names": {"en": {"value": "yokel", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Yokel"}}}
+{"key": "type:hillbilly_west-modern", "names": {"en": {"value": "hillbilly", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hillbilly"}, "zh": {"value": "鄉巴佬", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E9%84%89%E5%B7%B4%E4%BD%AC_(%E7%BE%8E%E5%9C%8B)"}}}
+{"key": "type:valley_girl_west-modern", "names": {"en": {"value": "Valley girl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Valley_girl"}}}
+{"key": "type:preppy_west-modern", "names": {"en": {"value": "preppy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Preppy"}}}
+{"key": "type:yuppie_west-modern", "names": {"en": {"value": "yuppie", "source": "web-page", "url": "https://ebsco.com/research-starters/economics/yuppies"}}}
+{"key": "type:theatre_kid_west-modern", "names": {"en": {"value": "theatre kid", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatre_kid"}}}
+{"key": "type:bobby_soxer_west-modern", "names": {"en": {"value": "bobby soxer", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bobby_soxer_(subculture)"}}}
+{"key": "type:teenybopper_west-modern", "names": {"en": {"value": "teenybopper", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Teenybopper"}}}
+{"key": "type:mean_girl_west-modern", "names": {"en": {"value": "mean girl", "source": "web-page", "url": "https://www.vanityteen.com/?p=136332"}}}
+{"key": "type:karen_west-modern", "names": {"en": {"value": "Karen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Karen_(slang)"}, "zh": {"value": "凯伦", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E5%87%AF%E4%BC%A6_(%E8%B4%AC%E7%A7%B0)"}}}
+{"key": "type:becky_west-modern", "names": {"en": {"value": "Becky", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Becky_(slang)"}}}
+{"key": "type:boy_next_door_west-modern", "names": {"en": {"value": "boy next door", "source": "web-page", "url": "https://www.soompi.com/article/772619wpp/7-korean-actors-who-are-the-ultimate-boy-next-door"}}}
+{"key": "type:bounty_hunter_west-modern", "names": {"en": {"value": "bounty hunter", "source": "web-page", "url": "https://allthetropes.org/wiki/Bounty_Hunter"}}}
+{"key": "type:vampire_hunter_west-modern", "names": {"en": {"value": "vampire hunter", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Vampire_hunter"}}}
+{"key": "type:monster_hunter_west-modern", "names": {"en": {"value": "monster hunter", "source": "web-page", "url": "https://onestopforwriters.com/tropes/monster-hunter"}}}
+{"key": "type:vigilante_west-modern", "names": {"en": {"value": "vigilante", "source": "web-page", "url": "https://onestopforwriters.com/tropes/vigilante"}}}
+{"key": "type:outlaw_west-modern", "names": {"en": {"value": "outlaw", "source": "web-page", "url": "https://www.scribophile.com/academy/what-is-the-outlaw-archetype"}, "zh": {"value": "法外之徒", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%B3%95%E5%A4%96%E4%B9%8B%E5%BE%92"}}}
+{"key": "type:con_artist_west-modern", "names": {"en": {"value": "con artist", "source": "web-page", "url": "https://allthetropes.org/wiki/Con_Man"}}}
+{"key": "type:spiv_west-modern", "names": {"en": {"value": "spiv", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Spiv"}}}
+{"key": "type:gambler_west-modern", "names": {"en": {"value": "frontier gambler", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Frontier_gambler"}}}
+{"key": "type:agi_jangsu_ko_folklore", "names": {"ko": {"value": "아기장수", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0034222"}}}
+{"key": "type:babo_myeoneuri_ko-folklore", "names": {"ko": {"value": "바보며느리", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5816"}}}
+{"key": "type:gumiho_ko-folklore", "names": {"ko": {"value": "구미호", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/구미호"}, "en": {"value": "Gumiho", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Kumiho"}}, "synonyms": {"en": [{"value": "Kumiho", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Kumiho"}]}}
+{"key": "type:seonmudang_ko-folklore", "names": {"ko": {"value": "선무당", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/2362"}}}
+{"key": "type:babo_hyeongje_ko-folklore", "names": {"ko": {"value": "바보형제", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5821"}}}
+{"key": "type:heopungseoni_ko", "names": {"ko": {"value": "허풍선이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/6008"}}}
+{"key": "type:banggwijaengi_myeoneuri_ko", "names": {"ko": {"value": "방귀쟁이 며느리", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5826"}}}
+{"key": "type:kkoejaengi_hain_ko-folklore", "names": {"ko": {"value": "꾀쟁이 하인", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5761"}}}
+{"key": "type:babo_sawi_ko-folklore", "names": {"ko": {"value": "바보사위", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5817"}}}
+{"key": "type:seongjil_geuphan_sawi_ko-folklore", "names": {"ko": {"value": "성질 급한 사위", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5866"}}}
+{"key": "type:kkoma_myeongjaepangwan_ko-folklore", "names": {"ko": {"value": "꼬마 명재판관", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5757"}}}
+{"key": "type:gajja_yeollyeo_ko-folklore", "names": {"ko": {"value": "가짜열녀", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5717"}}}
+{"key": "type:yeounui_ko-folklore", "names": {"ko": {"value": "여우누이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5910"}}}
+{"key": "type:babo_wonnim_ko-folklore", "names": {"ko": {"value": "바보 원님", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5819"}}}
+{"key": "type:ureong_gaksi_ko-folklore", "names": {"ko": {"value": "우렁각시", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0039857"}}, "synonyms": {"ko": [{"value": "우렁이각시", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0039857"}]}}

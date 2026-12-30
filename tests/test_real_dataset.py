@@ -1148,7 +1148,7 @@ def type_values(record):
 def test_every_origin_has_a_type(lookup):
     origins = lookup("types")[1]["origins"]
 
-    assert len(origins) == 11
+    assert len(origins) == 15
     assert [origin["id"] for origin in origins if not origin["total"]] == []
 
 
