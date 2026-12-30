@@ -224,7 +224,7 @@ another home, the origin id goes into `secondary_categories`.
 
 | the word is | main | secondary |
 |---|---|---|
-| only a type, such as the femme fatale, or a compound such as 惡毒繼母 (wicked stepmother) | its origin | a second origin, if there is one |
+| only a type, such as the femme fatale, or a compound such as 惡毒繼母 (wicked stepmother) | its origin | none |
 | a type, and also an occupation or another word with a place in step 4, such as maid | the place of step 4 | that of step 4, and its origin |
 | an occupation or kinship term only, such as nurse or aunt | as before this section: judge it by steps 2 to 4 | as step 4 says, no origin |
 
@@ -232,15 +232,21 @@ another home, the origin id goes into `secondary_categories`.
 characters or of the text.
 
 - A role of a stage tradition that is also known from folklore takes the origin of
-  the stage. `stock-character/folklore` is for types that took shape in myths and
-  folk tales.
-- Add a second origin only if a text shows that the type has a clearly different look
-  or conduct there. Being known there too is not enough.
+  the stage. A type that took shape in myths and folk tales takes the folklore origin
+  of its culture: `stock-character/ja-folklore`, `zh-folklore`, `ko-folklore` or
+  `west-folklore`. `stock-character/folklore` is for one that took shape in several
+  cultures, or in a culture without its own folklore origin.
+- One word used in two or more cultures gets an entry of its own in each, with the
+  same name, a key of its own and that culture's origin, because the meaning and the
+  description may differ. Each entry's texts come from pages about the type in that
+  culture. A page that only says the word is also known elsewhere is not enough for a
+  second entry. Spellings of one word in one culture stay one entry.
 - A text that places the type in the works of one culture, and names no other place,
   counts as saying where it took shape: "in Chinese films, the blind old fortune
   teller" gives `stock-character/zh-modern`.
 - `stock-character/general` is for a type that took shape in several cultures at
-  once, or when the texts name no place at all. In the second case do not guess, and
+  once and that no page describes differently by culture, or when the texts name no
+  place at all. In the second case do not guess, and
   say in `reason` that the origin is open.
 
 **Story role and genre.** These two marks are no part of your verdict. Whoever writes
