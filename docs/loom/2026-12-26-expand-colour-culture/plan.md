@@ -46,6 +46,7 @@ Wave 2 — the words.
 - Test: A3 positive: every-combination-has-sourced-members; negative: load-refuses-hex-on-combination. A4 positive: colours-lists-every-region-entry; boundary: empty-region-reported. A6 positive: combination-subcategories-browsable; boundary: empty-subcategory-reported.
 - Risk: REQ-3, REQ-4. Only combinations with a name in general use; a source without a fixed member set is left out and reported.
 - Scope, 2026-12-31: all 221 combinations in the word list are researched: 184 added, 21 left out, 16 pending (15 await the user's decision whether they are set names; Bergischer Dreiklang has no Chinese, Japanese or English name). Candidates beyond the list are still to do.
+- Beyond the list, 2026-12-31: of 42 Japanese candidates 18 are added, 19 left out and 5 (railway liveries such as 湘南色) await the user's decision. 玄纁 stays pending, because no cited page writes that name. Six CJK craft types are left out: 淺絳山水, 三藍繡, 虎皮三彩, 遼三彩, 釉裡三色, 青花釉裡紅.
 
 ## Simplicity check
 - Delete the add-words task; append new fields as research and check rows — taken
