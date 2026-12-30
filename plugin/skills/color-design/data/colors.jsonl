@@ -1,0 +1,372 @@
+{"id":"jp-001","culture":"jp","source":"nippon-colors","name":"鴇","reading":"toki","hex":"#EEA9A9","luma":72}
+{"id":"jp-002","culture":"jp","source":"nippon-colors","name":"真朱","reading":"shinsyu","hex":"#AB3B3A","luma":32}
+{"id":"jp-003","culture":"jp","source":"nippon-colors","name":"長春","reading":"cyohsyun","hex":"#BF6766","luma":48}
+{"id":"jp-004","culture":"jp","source":"nippon-colors","name":"甚三紅","reading":"jinzamomi","hex":"#EB7A77","luma":57}
+{"id":"jp-005","culture":"jp","source":"nippon-colors","name":"銀朱","reading":"ginsyu","hex":"#C73E3A","luma":36}
+{"id":"jp-006","culture":"jp","source":"nippon-colors","name":"蘇芳香","reading":"suohkoh","hex":"#A96360","luma":45}
+{"id":"jp-007","culture":"jp","source":"nippon-colors","name":"小豆","reading":"azuki","hex":"#954A45","luma":35}
+{"id":"jp-008","culture":"jp","source":"nippon-colors","name":"栗梅","reading":"kuriume","hex":"#904840","luma":34}
+{"id":"jp-009","culture":"jp","source":"nippon-colors","name":"深緋","reading":"kokiake","hex":"#86473F","luma":33}
+{"id":"jp-010","culture":"jp","source":"nippon-colors","name":"紅樺","reading":"benikaba","hex":"#B54434","luma":36}
+{"id":"jp-011","culture":"jp","source":"nippon-colors","name":"猩猩緋","reading":"syojyohi","hex":"#E83015","luma":33}
+{"id":"jp-012","culture":"jp","source":"nippon-colors","name":"紅鳶","reading":"benitobi","hex":"#994639","luma":34}
+{"id":"jp-013","culture":"jp","source":"nippon-colors","name":"珊瑚朱","reading":"sangosyu","hex":"#F17C67","luma":58}
+{"id":"jp-014","culture":"jp","source":"nippon-colors","name":"曙","reading":"akebono","hex":"#F19483","luma":65}
+{"id":"jp-015","culture":"jp","source":"nippon-colors","name":"芝翫茶","reading":"shikancha","hex":"#B55D4C","luma":43}
+{"id":"jp-016","culture":"jp","source":"nippon-colors","name":"緋","reading":"ake","hex":"#CC543A","luma":42}
+{"id":"jp-017","culture":"jp","source":"nippon-colors","name":"水がき","reading":"mizugaki","hex":"#B9887D","luma":57}
+{"id":"jp-018","culture":"jp","source":"nippon-colors","name":"海老茶","reading":"ebicha","hex":"#734338","luma":30}
+{"id":"jp-019","culture":"jp","source":"nippon-colors","name":"紅緋","reading":"benihi","hex":"#F75C2F","luma":48}
+{"id":"jp-020","culture":"jp","source":"nippon-colors","name":"檜皮","reading":"hiwada","hex":"#854836","luma":33}
+{"id":"jp-021","culture":"jp","source":"nippon-colors","name":"紅檜皮","reading":"benihiwada","hex":"#884C3A","luma":34}
+{"id":"jp-022","culture":"jp","source":"nippon-colors","name":"照柿","reading":"terigaki","hex":"#C46243","luma":46}
+{"id":"jp-023","culture":"jp","source":"nippon-colors","name":"柿渋","reading":"kakishibu","hex":"#A35E47","luma":42}
+{"id":"jp-024","culture":"jp","source":"nippon-colors","name":"ときがら茶","reading":"tokigaracha","hex":"#DB8E71","luma":61}
+{"id":"jp-025","culture":"jp","source":"nippon-colors","name":"弁柄","reading":"bengara","hex":"#9A5034","luma":37}
+{"id":"jp-026","culture":"jp","source":"nippon-colors","name":"唐茶","reading":"karacha","hex":"#B47157","luma":49}
+{"id":"jp-027","culture":"jp","source":"nippon-colors","name":"纁","reading":"sohi","hex":"#ED784A","luma":56}
+{"id":"jp-028","culture":"jp","source":"nippon-colors","name":"洗朱","reading":"araisyu","hex":"#FB966E","luma":66}
+{"id":"jp-029","culture":"jp","source":"nippon-colors","name":"百塩茶","reading":"momoshiocha","hex":"#724938","luma":32}
+{"id":"jp-030","culture":"jp","source":"nippon-colors","name":"樺茶","reading":"kabacha","hex":"#B35C37","luma":42}
+{"id":"jp-031","culture":"jp","source":"nippon-colors","name":"赤香","reading":"akakoh","hex":"#E3916E","luma":63}
+{"id":"jp-032","culture":"jp","source":"nippon-colors","name":"江戸茶","reading":"edocha","hex":"#AF5F3C","luma":43}
+{"id":"jp-033","culture":"jp","source":"nippon-colors","name":"遠州茶","reading":"ensyucha","hex":"#CA7853","luma":53}
+{"id":"jp-034","culture":"jp","source":"nippon-colors","name":"黄丹","reading":"ohni","hex":"#F05E1C","luma":47}
+{"id":"jp-035","culture":"jp","source":"nippon-colors","name":"灰桜","reading":"haizakura","hex":"#D7C4BB","luma":78}
+{"id":"jp-036","culture":"jp","source":"nippon-colors","name":"宗伝唐茶","reading":"sodenkaracha","hex":"#A0674B","luma":44}
+{"id":"jp-037","culture":"jp","source":"nippon-colors","name":"宍","reading":"shishi","hex":"#F0A986","luma":71}
+{"id":"jp-038","culture":"jp","source":"nippon-colors","name":"樺","reading":"kaba","hex":"#C1693C","luma":47}
+{"id":"jp-039","culture":"jp","source":"nippon-colors","name":"深支子","reading":"kokikuchinashi","hex":"#FB9966","luma":67}
+{"id":"jp-040","culture":"jp","source":"nippon-colors","name":"鳶","reading":"tobi","hex":"#724832","luma":31}
+{"id":"jp-041","culture":"jp","source":"nippon-colors","name":"雀茶","reading":"suzumecha","hex":"#8F5A3C","luma":39}
+{"id":"jp-042","culture":"jp","source":"nippon-colors","name":"栗皮茶","reading":"kurikawacha","hex":"#6A4028","luma":28}
+{"id":"jp-043","culture":"jp","source":"nippon-colors","name":"洗柿","reading":"araigaki","hex":"#E79460","luma":63}
+{"id":"jp-044","culture":"jp","source":"nippon-colors","name":"代赭","reading":"taisya","hex":"#A36336","luma":43}
+{"id":"jp-045","culture":"jp","source":"nippon-colors","name":"焦茶","reading":"kogecha","hex":"#563F2E","luma":26}
+{"id":"jp-046","culture":"jp","source":"nippon-colors","name":"赤白橡","reading":"akashirotsurubami","hex":"#E1A679","luma":69}
+{"id":"jp-047","culture":"jp","source":"nippon-colors","name":"洒落柿","reading":"sharegaki","hex":"#FFBA84","luma":77}
+{"id":"jp-048","culture":"jp","source":"nippon-colors","name":"赤朽葉","reading":"akakuchiba","hex":"#C78550","luma":56}
+{"id":"jp-049","culture":"jp","source":"nippon-colors","name":"梅染","reading":"umezome","hex":"#E9A368","luma":68}
+{"id":"jp-050","culture":"jp","source":"nippon-colors","name":"萱草","reading":"kanzo","hex":"#FC9F4D","luma":68}
+{"id":"jp-051","culture":"jp","source":"nippon-colors","name":"薄柿","reading":"usugaki","hex":"#ECB88A","luma":75}
+{"id":"jp-052","culture":"jp","source":"nippon-colors","name":"枇杷茶","reading":"biwacha","hex":"#B17844","luma":50}
+{"id":"jp-053","culture":"jp","source":"nippon-colors","name":"黄櫨染","reading":"kohrozen","hex":"#7D532C","luma":35}
+{"id":"jp-054","culture":"jp","source":"nippon-colors","name":"礪茶","reading":"tonocha","hex":"#985F2A","luma":41}
+{"id":"jp-055","culture":"jp","source":"nippon-colors","name":"琥珀","reading":"kohaku","hex":"#CA7A2C","luma":52}
+{"id":"jp-056","culture":"jp","source":"nippon-colors","name":"煎茶","reading":"sencha","hex":"#855B32","luma":38}
+{"id":"jp-057","culture":"jp","source":"nippon-colors","name":"紅鬱金","reading":"beniukon","hex":"#E98B2A","luma":60}
+{"id":"jp-058","culture":"jp","source":"nippon-colors","name":"丁子茶","reading":"chojicha","hex":"#96632E","luma":42}
+{"id":"jp-059","culture":"jp","source":"nippon-colors","name":"柴染","reading":"fushizome","hex":"#967249","luma":47}
+{"id":"jp-060","culture":"jp","source":"nippon-colors","name":"丁子染","reading":"chojizome","hex":"#B07736","luma":50}
+{"id":"jp-061","culture":"jp","source":"nippon-colors","name":"朽葉","reading":"kuchiba","hex":"#E2943B","luma":62}
+{"id":"jp-062","culture":"jp","source":"nippon-colors","name":"金茶","reading":"kincha","hex":"#C7802D","luma":54}
+{"id":"jp-063","culture":"jp","source":"nippon-colors","name":"伽羅","reading":"kyara","hex":"#78552B","luma":35}
+{"id":"jp-064","culture":"jp","source":"nippon-colors","name":"薄香","reading":"usukoh","hex":"#EBB471","luma":73}
+{"id":"jp-065","culture":"jp","source":"nippon-colors","name":"白茶","reading":"shiracha","hex":"#BC9F77","luma":64}
+{"id":"jp-066","culture":"jp","source":"nippon-colors","name":"黄土","reading":"ohdo","hex":"#B68E55","luma":57}
+{"id":"jp-067","culture":"jp","source":"nippon-colors","name":"砥粉","reading":"tonoko","hex":"#D7B98E","luma":74}
+{"id":"jp-068","culture":"jp","source":"nippon-colors","name":"煤竹","reading":"susutake","hex":"#6E552F","luma":34}
+{"id":"jp-069","culture":"jp","source":"nippon-colors","name":"媚茶","reading":"kobicha","hex":"#876633","luma":41}
+{"id":"jp-070","culture":"jp","source":"nippon-colors","name":"銀煤竹","reading":"ginsusutake","hex":"#82663A","luma":41}
+{"id":"jp-071","culture":"jp","source":"nippon-colors","name":"狐","reading":"kitsune","hex":"#9B6E23","luma":45}
+{"id":"jp-072","culture":"jp","source":"nippon-colors","name":"白橡","reading":"shirotsurubami","hex":"#DCB879","luma":73}
+{"id":"jp-073","culture":"jp","source":"nippon-colors","name":"黄唐茶","reading":"kigaracha","hex":"#C18A26","luma":56}
+{"id":"jp-074","culture":"jp","source":"nippon-colors","name":"山吹","reading":"yamabuki","hex":"#FFB11B","luma":72}
+{"id":"jp-075","culture":"jp","source":"nippon-colors","name":"山吹茶","reading":"yamabukicha","hex":"#D19826","luma":61}
+{"id":"jp-076","culture":"jp","source":"nippon-colors","name":"鳥の子","reading":"torinoko","hex":"#DAC9A6","luma":79}
+{"id":"jp-077","culture":"jp","source":"nippon-colors","name":"桑茶","reading":"kuwacha","hex":"#C99833","luma":61}
+{"id":"jp-078","culture":"jp","source":"nippon-colors","name":"玉子","reading":"tamago","hex":"#F9BF45","luma":76}
+{"id":"jp-079","culture":"jp","source":"nippon-colors","name":"浅黄","reading":"usuki","hex":"#FAD689","luma":85}
+{"id":"jp-080","culture":"jp","source":"nippon-colors","name":"櫨染","reading":"hajizome","hex":"#DDA52D","luma":66}
+{"id":"jp-081","culture":"jp","source":"nippon-colors","name":"玉蜀黍","reading":"tamamorokoshi","hex":"#E8B647","luma":72}
+{"id":"jp-082","culture":"jp","source":"nippon-colors","name":"生壁","reading":"namakabe","hex":"#7D6C46","luma":43}
+{"id":"jp-083","culture":"jp","source":"nippon-colors","name":"黄朽葉","reading":"kikuchiba","hex":"#D9AB42","luma":68}
+{"id":"jp-084","culture":"jp","source":"nippon-colors","name":"梔子","reading":"kuchinashi","hex":"#F6C555","luma":78}
+{"id":"jp-085","culture":"jp","source":"nippon-colors","name":"黄橡","reading":"kitsurubami","hex":"#BA9132","luma":58}
+{"id":"jp-086","culture":"jp","source":"nippon-colors","name":"利休白茶","reading":"rikyushiracha","hex":"#B4A582","luma":65}
+{"id":"jp-087","culture":"jp","source":"nippon-colors","name":"花葉","reading":"hanaba","hex":"#F7C242","luma":77}
+{"id":"jp-088","culture":"jp","source":"nippon-colors","name":"芥子","reading":"karashi","hex":"#CAAD5F","luma":68}
+{"id":"jp-089","culture":"jp","source":"nippon-colors","name":"鬱金","reading":"ukon","hex":"#EFBB24","luma":73}
+{"id":"jp-090","culture":"jp","source":"nippon-colors","name":"肥後煤竹","reading":"higosusutake","hex":"#8D742A","luma":45}
+{"id":"jp-091","culture":"jp","source":"nippon-colors","name":"路考茶","reading":"rokohcha","hex":"#74673E","luma":40}
+{"id":"jp-092","culture":"jp","source":"nippon-colors","name":"籐黄","reading":"tohoh","hex":"#FFC408","luma":76}
+{"id":"jp-093","culture":"jp","source":"nippon-colors","name":"菜種油","reading":"nataneyu","hex":"#A28C37","luma":54}
+{"id":"jp-094","culture":"jp","source":"nippon-colors","name":"刈安","reading":"kariyasu","hex":"#E9CD4C","luma":79}
+{"id":"jp-095","culture":"jp","source":"nippon-colors","name":"菜の花","reading":"nanohana","hex":"#F7D94C","luma":84}
+{"id":"jp-096","culture":"jp","source":"nippon-colors","name":"黄海松茶","reading":"kimirucha","hex":"#867835","luma":46}
+{"id":"jp-097","culture":"jp","source":"nippon-colors","name":"海松茶","reading":"mirucha","hex":"#62592C","luma":34}
+{"id":"jp-098","culture":"jp","source":"nippon-colors","name":"鶯茶","reading":"uguisucha","hex":"#6C6024","luma":37}
+{"id":"jp-099","culture":"jp","source":"nippon-colors","name":"蒸栗","reading":"mushikuri","hex":"#D9CD90","luma":80}
+{"id":"jp-100","culture":"jp","source":"nippon-colors","name":"黄蘗","reading":"kihada","hex":"#FBE251","luma":87}
+{"id":"jp-101","culture":"jp","source":"nippon-colors","name":"青朽葉","reading":"aokuchiba","hex":"#ADA142","luma":61}
+{"id":"jp-102","culture":"jp","source":"nippon-colors","name":"女郎花","reading":"ominaeshi","hex":"#DDD23B","luma":79}
+{"id":"jp-103","culture":"jp","source":"nippon-colors","name":"鶸茶","reading":"hiwacha","hex":"#A5A051","luma":61}
+{"id":"jp-104","culture":"jp","source":"nippon-colors","name":"鶯","reading":"uguisu","hex":"#6C6A2D","luma":40}
+{"id":"jp-105","culture":"jp","source":"nippon-colors","name":"璃寛茶","reading":"rikancha","hex":"#616138","luma":37}
+{"id":"jp-106","culture":"jp","source":"nippon-colors","name":"鶸","reading":"hiwa","hex":"#BEC23F","luma":72}
+{"id":"jp-107","culture":"jp","source":"nippon-colors","name":"柳茶","reading":"yanagicha","hex":"#939650","luma":57}
+{"id":"jp-108","culture":"jp","source":"nippon-colors","name":"麹塵","reading":"kikujin","hex":"#B1B479","luma":69}
+{"id":"jp-109","culture":"jp","source":"nippon-colors","name":"苔","reading":"koke","hex":"#838A2D","luma":51}
+{"id":"jp-110","culture":"jp","source":"nippon-colors","name":"藍媚茶","reading":"aikobicha","hex":"#4B4E2A","luma":29}
+{"id":"jp-111","culture":"jp","source":"nippon-colors","name":"海松","reading":"miru","hex":"#5B622E","luma":36}
+{"id":"jp-112","culture":"jp","source":"nippon-colors","name":"鶸萌黄","reading":"hiwamoegi","hex":"#90B44B","luma":65}
+{"id":"jp-113","culture":"jp","source":"nippon-colors","name":"萌黄","reading":"moegi","hex":"#7BA23F","luma":57}
+{"id":"jp-114","culture":"jp","source":"nippon-colors","name":"柳染","reading":"yanagizome","hex":"#91AD70","luma":64}
+{"id":"jp-115","culture":"jp","source":"nippon-colors","name":"裏柳","reading":"urayanagi","hex":"#B5CAA0","luma":76}
+{"id":"jp-116","culture":"jp","source":"nippon-colors","name":"松葉","reading":"matsuba","hex":"#42602D","luma":34}
+{"id":"jp-117","culture":"jp","source":"nippon-colors","name":"青丹","reading":"aoni","hex":"#516E41","luma":39}
+{"id":"jp-118","culture":"jp","source":"nippon-colors","name":"苗","reading":"nae","hex":"#86C166","luma":68}
+{"id":"jp-119","culture":"jp","source":"nippon-colors","name":"常磐","reading":"tokiwa","hex":"#1B813E","luma":40}
+{"id":"jp-120","culture":"jp","source":"nippon-colors","name":"白緑","reading":"byakuroku","hex":"#A8D8B9","luma":80}
+{"id":"jp-121","culture":"jp","source":"nippon-colors","name":"若竹","reading":"wakatake","hex":"#5DAC81","luma":60}
+{"id":"jp-122","culture":"jp","source":"nippon-colors","name":"木賊","reading":"tokusa","hex":"#2D6D4B","luma":36}
+{"id":"jp-123","culture":"jp","source":"nippon-colors","name":"緑","reading":"midori","hex":"#227D51","luma":40}
+{"id":"jp-124","culture":"jp","source":"nippon-colors","name":"緑青","reading":"rokusyoh","hex":"#24936E","luma":47}
+{"id":"jp-125","culture":"jp","source":"nippon-colors","name":"ビロード","reading":"veludo","hex":"#096148","luma":30}
+{"id":"jp-126","culture":"jp","source":"nippon-colors","name":"虫襖","reading":"mushiao","hex":"#20604F","luma":32}
+{"id":"jp-127","culture":"jp","source":"nippon-colors","name":"鉄","reading":"tetsu","hex":"#26453D","luma":24}
+{"id":"jp-128","culture":"jp","source":"nippon-colors","name":"青竹","reading":"aotake","hex":"#00896C","luma":41}
+{"id":"jp-129","culture":"jp","source":"nippon-colors","name":"青緑","reading":"aomidori","hex":"#00AA90","luma":52}
+{"id":"jp-130","culture":"jp","source":"nippon-colors","name":"高麗納戸","reading":"korainando","hex":"#305A56","luma":32}
+{"id":"jp-131","culture":"jp","source":"nippon-colors","name":"青磁","reading":"seiji","hex":"#69B0AC","luma":63}
+{"id":"jp-132","culture":"jp","source":"nippon-colors","name":"水浅葱","reading":"mizuasagi","hex":"#66BAB7","luma":66}
+{"id":"jp-133","culture":"jp","source":"nippon-colors","name":"青碧","reading":"seiheki","hex":"#268785","luma":45}
+{"id":"jp-134","culture":"jp","source":"nippon-colors","name":"白群","reading":"byakugun","hex":"#78C2C4","luma":70}
+{"id":"jp-135","culture":"jp","source":"nippon-colors","name":"御召茶","reading":"omeshicha","hex":"#376B6D","luma":38}
+{"id":"jp-136","culture":"jp","source":"nippon-colors","name":"瓶覗","reading":"kamenozoki","hex":"#A5DEE4","luma":82}
+{"id":"jp-137","culture":"jp","source":"nippon-colors","name":"鉄御納戸","reading":"tetsuonando","hex":"#255359","luma":29}
+{"id":"jp-138","culture":"jp","source":"nippon-colors","name":"藍","reading":"ai","hex":"#0D5661","luma":28}
+{"id":"jp-139","culture":"jp","source":"nippon-colors","name":"浅葱","reading":"asagi","hex":"#33A6B8","luma":56}
+{"id":"jp-140","culture":"jp","source":"nippon-colors","name":"水","reading":"mizu","hex":"#81C7D4","luma":73}
+{"id":"jp-141","culture":"jp","source":"nippon-colors","name":"新橋","reading":"shinbashi","hex":"#0089A7","luma":43}
+{"id":"jp-142","culture":"jp","source":"nippon-colors","name":"錆御納戸","reading":"sabionando","hex":"#336774","luma":36}
+{"id":"jp-143","culture":"jp","source":"nippon-colors","name":"花浅葱","reading":"hanaasagi","hex":"#1E88A8","luma":45}
+{"id":"jp-144","culture":"jp","source":"nippon-colors","name":"縹","reading":"hanada","hex":"#006284","luma":31}
+{"id":"jp-145","culture":"jp","source":"nippon-colors","name":"御召御納戸","reading":"omeshionando","hex":"#2E5C6E","luma":33}
+{"id":"jp-146","culture":"jp","source":"nippon-colors","name":"熨斗目花","reading":"noshimehana","hex":"#2B5F75","luma":34}
+{"id":"jp-147","culture":"jp","source":"nippon-colors","name":"露草","reading":"tsuyukusa","hex":"#2EA9DF","luma":58}
+{"id":"jp-148","culture":"jp","source":"nippon-colors","name":"空","reading":"sora","hex":"#58B2DC","luma":63}
+{"id":"jp-149","culture":"jp","source":"nippon-colors","name":"千草","reading":"chigusa","hex":"#3A8FB7","luma":50}
+{"id":"jp-150","culture":"jp","source":"nippon-colors","name":"群青","reading":"gunjyo","hex":"#51A8DD","luma":60}
+{"id":"jp-151","culture":"jp","source":"nippon-colors","name":"勿忘草","reading":"wasurenagusa","hex":"#7DB9DE","luma":69}
+{"id":"jp-152","culture":"jp","source":"nippon-colors","name":"瑠璃","reading":"ruri","hex":"#005CAF","luma":31}
+{"id":"jp-153","culture":"jp","source":"nippon-colors","name":"瑠璃紺","reading":"rurikon","hex":"#0B346E","luma":19}
+{"id":"jp-154","culture":"jp","source":"nippon-colors","name":"紺青","reading":"konjyo","hex":"#113285","luma":19}
+{"id":"jp-155","culture":"jp","source":"nippon-colors","name":"紅碧","reading":"benimidori","hex":"#7B90D2","luma":57}
+{"id":"jp-156","culture":"jp","source":"nippon-colors","name":"紅掛花","reading":"benikakehana","hex":"#4E4F97","luma":33}
+{"id":"jp-157","culture":"jp","source":"nippon-colors","name":"紺桔梗","reading":"konkikyo","hex":"#211E55","luma":14}
+{"id":"jp-158","culture":"jp","source":"nippon-colors","name":"藤","reading":"fuji","hex":"#8B81C3","luma":53}
+{"id":"jp-159","culture":"jp","source":"nippon-colors","name":"楝","reading":"ouchi","hex":"#9B90C2","luma":59}
+{"id":"jp-160","culture":"jp","source":"nippon-colors","name":"藤紫","reading":"fujimurasaki","hex":"#8A6BBE","luma":47}
+{"id":"jp-161","culture":"jp","source":"nippon-colors","name":"桔梗","reading":"kikyo","hex":"#6A4C9C","luma":35}
+{"id":"jp-162","culture":"jp","source":"nippon-colors","name":"紫苑","reading":"shion","hex":"#8F77B5","luma":50}
+{"id":"jp-163","culture":"jp","source":"nippon-colors","name":"薄","reading":"usu","hex":"#B28FCE","luma":61}
+{"id":"jp-164","culture":"jp","source":"nippon-colors","name":"半","reading":"hashita","hex":"#986DB2","luma":48}
+{"id":"jp-165","culture":"jp","source":"nippon-colors","name":"深紫","reading":"kokimurasaki","hex":"#4A225D","luma":18}
+{"id":"jp-166","culture":"jp","source":"nippon-colors","name":"菫","reading":"sumire","hex":"#66327C","luma":26}
+{"id":"jp-167","culture":"jp","source":"nippon-colors","name":"江戸紫","reading":"edomurasaki","hex":"#77428D","luma":32}
+{"id":"jp-168","culture":"jp","source":"nippon-colors","name":"菖蒲","reading":"ayame","hex":"#6F3381","luma":27}
+{"id":"jp-169","culture":"jp","source":"nippon-colors","name":"紫","reading":"murasaki","hex":"#592C63","luma":23}
+{"id":"jp-170","culture":"jp","source":"nippon-colors","name":"紅藤","reading":"benifuji","hex":"#B481BB","luma":56}
+{"id":"jp-171","culture":"jp","source":"nippon-colors","name":"杜若","reading":"kakitsubata","hex":"#622954","luma":22}
+{"id":"jp-172","culture":"jp","source":"nippon-colors","name":"蒲葡","reading":"ebizome","hex":"#6D2E5B","luma":25}
+{"id":"jp-173","culture":"jp","source":"nippon-colors","name":"牡丹","reading":"botan","hex":"#C1328E","luma":34}
+{"id":"jp-174","culture":"jp","source":"nippon-colors","name":"梅紫","reading":"umemurasaki","hex":"#A8497A","luma":38}
+{"id":"jp-175","culture":"jp","source":"nippon-colors","name":"躑躅","reading":"tsutsuji","hex":"#E03C8A","luma":39}
+{"id":"jp-176","culture":"jp","source":"nippon-colors","name":"茄子紺","reading":"nasukon","hex":"#572A3F","luma":21}
+{"id":"jp-177","culture":"jp","source":"nippon-colors","name":"撫子","reading":"nadeshiko","hex":"#DC9FB4","luma":68}
+{"id":"jp-178","culture":"jp","source":"nippon-colors","name":"韓紅花","reading":"karakurenai","hex":"#D0104C","luma":24}
+{"id":"jp-179","culture":"jp","source":"nippon-colors","name":"紅梅","reading":"kohbai","hex":"#E16B8C","luma":53}
+{"id":"jp-180","culture":"jp","source":"nippon-colors","name":"紅","reading":"kurenai","hex":"#CB1B45","luma":26}
+{"id":"jp-181","culture":"jp","source":"nippon-colors","name":"蘇芳","reading":"suoh","hex":"#8E354A","luma":29}
+{"id":"jp-182","culture":"jp","source":"nippon-colors","name":"中紅","reading":"nakabeni","hex":"#DB4D6D","luma":43}
+{"id":"jp-183","culture":"jp","source":"nippon-colors","name":"似紫","reading":"nisemurasaki","hex":"#562E37","luma":22}
+{"id":"jp-184","culture":"jp","source":"nippon-colors","name":"桃","reading":"momo","hex":"#F596AA","luma":67}
+{"id":"jp-185","culture":"jp","source":"nippon-colors","name":"薄紅","reading":"usubeni","hex":"#E87A90","luma":58}
+{"id":"jp-186","culture":"jp","source":"nippon-colors","name":"紫鳶","reading":"murasakitobi","hex":"#60373E","luma":25}
+{"id":"jp-187","culture":"jp","source":"nippon-colors","name":"今様","reading":"imayoh","hex":"#D05A6E","luma":46}
+{"id":"jp-188","culture":"jp","source":"nippon-colors","name":"苺","reading":"ichigo","hex":"#B5495B","luma":38}
+{"id":"jp-189","culture":"jp","source":"nippon-colors","name":"桑染","reading":"kuwazome","hex":"#64363C","luma":25}
+{"id":"jp-190","culture":"jp","source":"nippon-colors","name":"燕脂","reading":"enji","hex":"#9F353A","luma":30}
+{"id":"jp-191","culture":"jp","source":"nippon-colors","name":"赤紅","reading":"akabeni","hex":"#CB4042","luma":37}
+{"id":"jp-192","culture":"jp","source":"nippon-colors","name":"鉛丹","reading":"entan","hex":"#D75455","luma":44}
+{"id":"jp-193","culture":"jp","source":"nippon-colors","name":"一斥染","reading":"ikkonzome","hex":"#F4A7B9","luma":72}
+{"id":"jp-194","culture":"jp","source":"nippon-colors","name":"退紅","reading":"taikoh","hex":"#F8C3CD","luma":81}
+{"id":"jp-195","culture":"jp","source":"nippon-colors","name":"桜","reading":"sakura","hex":"#FEDFE1","luma":90}
+{"id":"jp-196","culture":"jp","source":"nippon-colors","name":"白練","reading":"shironeri","hex":"#FCFAF2","luma":98}
+{"id":"jp-197","culture":"jp","source":"nippon-colors","name":"胡粉","reading":"gofun","hex":"#FFFFFB","luma":100}
+{"id":"jp-198","culture":"jp","source":"nippon-colors","name":"鉛","reading":"namari","hex":"#787878","luma":47}
+{"id":"jp-199","culture":"jp","source":"nippon-colors","name":"灰","reading":"hai","hex":"#828282","luma":51}
+{"id":"jp-200","culture":"jp","source":"nippon-colors","name":"消炭","reading":"keshizumi","hex":"#434343","luma":26}
+{"id":"jp-201","culture":"jp","source":"nippon-colors","name":"鈍","reading":"nibi","hex":"#656765","luma":40}
+{"id":"jp-202","culture":"jp","source":"nippon-colors","name":"素鼠","reading":"sunezumi","hex":"#787D7B","luma":49}
+{"id":"jp-203","culture":"jp","source":"nippon-colors","name":"青鈍","reading":"aonibi","hex":"#535953","luma":34}
+{"id":"jp-204","culture":"jp","source":"nippon-colors","name":"藍墨茶","reading":"aisumicha","hex":"#373C38","luma":23}
+{"id":"jp-205","culture":"jp","source":"nippon-colors","name":"白鼠","reading":"shironezumi","hex":"#BDC0BA","luma":75}
+{"id":"jp-206","culture":"jp","source":"nippon-colors","name":"溝鼠","reading":"dobunezumi","hex":"#4F4F48","luma":31}
+{"id":"jp-207","culture":"jp","source":"nippon-colors","name":"利休鼠","reading":"rikyunezumi","hex":"#707C74","luma":47}
+{"id":"jp-208","culture":"jp","source":"nippon-colors","name":"藤煤竹","reading":"fujisusutake","hex":"#574C57","luma":31}
+{"id":"jp-209","culture":"jp","source":"nippon-colors","name":"銀鼠","reading":"ginnezumi","hex":"#91989F","luma":59}
+{"id":"jp-210","culture":"jp","source":"nippon-colors","name":"鳩羽鼠","reading":"hatobanezumi","hex":"#72636E","luma":40}
+{"id":"jp-211","culture":"jp","source":"nippon-colors","name":"柳鼠","reading":"yanaginezumi","hex":"#808F7C","luma":54}
+{"id":"jp-212","culture":"jp","source":"nippon-colors","name":"岩井茶","reading":"iwaicha","hex":"#646A58","luma":41}
+{"id":"jp-213","culture":"jp","source":"nippon-colors","name":"老竹","reading":"oitake","hex":"#6A8372","luma":49}
+{"id":"jp-214","culture":"jp","source":"nippon-colors","name":"灰汁","reading":"aku","hex":"#877F6C","luma":50}
+{"id":"jp-215","culture":"jp","source":"nippon-colors","name":"御納戸茶","reading":"onandocha","hex":"#465D4C","luma":34}
+{"id":"jp-216","culture":"jp","source":"nippon-colors","name":"藍鼠","reading":"ainezumi","hex":"#566C73","luma":41}
+{"id":"jp-217","culture":"jp","source":"nippon-colors","name":"紅消鼠","reading":"benikeshinezumi","hex":"#52433D","luma":27}
+{"id":"jp-218","culture":"jp","source":"nippon-colors","name":"深川鼠","reading":"fukagawanezumi","hex":"#77969A","luma":56}
+{"id":"jp-219","culture":"jp","source":"nippon-colors","name":"梅幸茶","reading":"baikocha","hex":"#89916B","luma":55}
+{"id":"jp-220","culture":"jp","source":"nippon-colors","name":"錆青磁","reading":"sabiseiji","hex":"#86A697","luma":62}
+{"id":"jp-221","culture":"jp","source":"nippon-colors","name":"胡桃","reading":"kurumi","hex":"#947A6D","luma":50}
+{"id":"jp-222","culture":"jp","source":"nippon-colors","name":"梅鼠","reading":"umenezumi","hex":"#9E7A7A","luma":51}
+{"id":"jp-223","culture":"jp","source":"nippon-colors","name":"紫紺","reading":"shikon","hex":"#3C2F41","luma":20}
+{"id":"jp-224","culture":"jp","source":"nippon-colors","name":"桜鼠","reading":"sakuranezumi","hex":"#B19693","luma":61}
+{"id":"jp-225","culture":"jp","source":"nippon-colors","name":"千歳茶","reading":"sensaicha","hex":"#4D5139","luma":31}
+{"id":"jp-226","culture":"jp","source":"nippon-colors","name":"錆鉄御納戸","reading":"sabitetsuonando","hex":"#405B55","luma":33}
+{"id":"jp-227","culture":"jp","source":"nippon-colors","name":"沈香茶","reading":"tonocha2","hex":"#4F726C","luma":42}
+{"id":"jp-228","culture":"jp","source":"nippon-colors","name":"柳煤竹","reading":"yanagisusutake","hex":"#4A593D","luma":33}
+{"id":"jp-229","culture":"jp","source":"nippon-colors","name":"黒紅","reading":"kurobeni","hex":"#3F2B36","luma":19}
+{"id":"jp-230","culture":"jp","source":"nippon-colors","name":"薄青","reading":"usuao","hex":"#91B493","luma":67}
+{"id":"jp-231","culture":"jp","source":"nippon-colors","name":"滅紫","reading":"messhi","hex":"#533D5B","luma":27}
+{"id":"jp-232","culture":"jp","source":"nippon-colors","name":"二藍","reading":"futaai","hex":"#70649A","luma":42}
+{"id":"jp-233","culture":"jp","source":"nippon-colors","name":"葡萄鼠","reading":"budohnezumi","hex":"#5E3D50","luma":27}
+{"id":"jp-234","culture":"jp","source":"nippon-colors","name":"黒鳶","reading":"kurotobi","hex":"#554236","luma":27}
+{"id":"jp-235","culture":"jp","source":"nippon-colors","name":"舛花","reading":"masuhana","hex":"#577C8A","luma":46}
+{"id":"jp-236","culture":"jp","source":"nippon-colors","name":"千歳緑","reading":"chitosemidori","hex":"#36563C","luma":30}
+{"id":"jp-237","culture":"jp","source":"nippon-colors","name":"藤鼠","reading":"fujinezumi","hex":"#6E75A4","luma":47}
+{"id":"jp-238","culture":"jp","source":"nippon-colors","name":"利休茶","reading":"rikyucha","hex":"#897D55","luma":49}
+{"id":"jp-239","culture":"jp","source":"nippon-colors","name":"錆浅葱","reading":"sabiasagi","hex":"#6699A1","luma":56}
+{"id":"jp-240","culture":"jp","source":"nippon-colors","name":"黒","reading":"kuro","hex":"#080808","luma":3}
+{"id":"jp-241","culture":"jp","source":"nippon-colors","name":"呂","reading":"ro","hex":"#0C0C0C","luma":5}
+{"id":"jp-242","culture":"jp","source":"nippon-colors","name":"黒橡","reading":"kurotsurubami","hex":"#0B1013","luma":6}
+{"id":"jp-243","culture":"jp","source":"nippon-colors","name":"褐","reading":"kachi","hex":"#08192D","luma":9}
+{"id":"jp-244","culture":"jp","source":"nippon-colors","name":"墨","reading":"sumi","hex":"#1C1C1C","luma":11}
+{"id":"jp-245","culture":"jp","source":"nippon-colors","name":"紺","reading":"kon","hex":"#0F2540","luma":13}
+{"id":"jp-246","culture":"jp","source":"nippon-colors","name":"御納戸","reading":"onando","hex":"#0C4842","luma":23}
+{"id":"jp-247","culture":"jp","source":"nippon-colors","name":"藍海松茶","reading":"aimirucha","hex":"#0F4C3A","luma":24}
+{"id":"jp-248","culture":"jp","source":"nippon-colors","name":"憲法染","reading":"kenpohzome","hex":"#43341B","luma":21}
+{"id":"jp-249","culture":"jp","source":"nippon-colors","name":"檳榔子染","reading":"binrojizome","hex":"#3A3226","luma":20}
+{"id":"jp-250","culture":"jp","source":"nippon-colors","name":"鉄紺","reading":"tetsukon","hex":"#261E47","luma":14}
+{"id":"zh-001","culture":"zh","source":"traditional-chinese-colors","name":"胭脂","reading":"yānzhī","english":"Rouge","hex":"#9D2933","luma":26}
+{"id":"zh-002","culture":"zh","source":"traditional-chinese-colors","name":"朱砂","reading":"zhūshā","english":"Cinnabar","hex":"#FF461F","luma":42}
+{"id":"zh-003","culture":"zh","source":"traditional-chinese-colors","name":"朱红","reading":"zhūhóng","english":"Vermilion","hex":"#ED5736","luma":46}
+{"id":"zh-004","culture":"zh","source":"traditional-chinese-colors","name":"丹","reading":"dān","english":"Alchemy Red","hex":"#FF4C00","luma":43}
+{"id":"zh-005","culture":"zh","source":"traditional-chinese-colors","name":"绛","reading":"jiàng","english":"Deep Crimson","hex":"#8C4356","luma":33}
+{"id":"zh-006","culture":"zh","source":"traditional-chinese-colors","name":"绯","reading":"fēi","english":"Ceremonial Red","hex":"#C83C23","luma":34}
+{"id":"zh-007","culture":"zh","source":"traditional-chinese-colors","name":"茜色","reading":"qiànsè","english":"Madder Rose","hex":"#CB3A56","luma":36}
+{"id":"zh-008","culture":"zh","source":"traditional-chinese-colors","name":"石榴红","reading":"shíliúhóng","english":"Pomegranate","hex":"#F20C00","luma":24}
+{"id":"zh-009","culture":"zh","source":"traditional-chinese-colors","name":"海棠红","reading":"hǎitánghóng","english":"Crabapple","hex":"#DB5A6B","luma":47}
+{"id":"zh-010","culture":"zh","source":"traditional-chinese-colors","name":"妃色","reading":"fēisè","english":"Consort Pink","hex":"#EC9BAD","luma":68}
+{"id":"zh-011","culture":"zh","source":"traditional-chinese-colors","name":"银红","reading":"yínhóng","english":"Silver Pink","hex":"#F0A1A8","luma":70}
+{"id":"zh-012","culture":"zh","source":"traditional-chinese-colors","name":"殷红","reading":"yānhóng","english":"Blood Red","hex":"#A61B29","luma":23}
+{"id":"zh-013","culture":"zh","source":"traditional-chinese-colors","name":"赭石","reading":"zhěshí","english":"Ochre Stone","hex":"#955539","luma":38}
+{"id":"zh-014","culture":"zh","source":"traditional-chinese-colors","name":"苏芳","reading":"sūfāng","english":"Sappan Wood","hex":"#A12C4B","luma":28}
+{"id":"zh-015","culture":"zh","source":"traditional-chinese-colors","name":"珊瑚红","reading":"shānhúhóng","english":"Coral","hex":"#ED6D46","luma":52}
+{"id":"zh-016","culture":"zh","source":"traditional-chinese-colors","name":"樱桃红","reading":"yīngtáohóng","english":"Cherry","hex":"#C93756","luma":35}
+{"id":"zh-017","culture":"zh","source":"traditional-chinese-colors","name":"银朱","reading":"yínzhū","english":"Vermilion Lake","hex":"#BF242A","luma":27}
+{"id":"zh-018","culture":"zh","source":"traditional-chinese-colors","name":"品红","reading":"pǐnhóng","english":"Magenta","hex":"#F00056","luma":22}
+{"id":"zh-019","culture":"zh","source":"traditional-chinese-colors","name":"缃色","reading":"xiāngsè","english":"Pale Silk Yellow","hex":"#F0C239","luma":76}
+{"id":"zh-020","culture":"zh","source":"traditional-chinese-colors","name":"鹅黄","reading":"éhuáng","english":"Gosling Yellow","hex":"#FFF143","luma":91}
+{"id":"zh-021","culture":"zh","source":"traditional-chinese-colors","name":"姜黄","reading":"jiānghuáng","english":"Turmeric","hex":"#FFC773","luma":80}
+{"id":"zh-022","culture":"zh","source":"traditional-chinese-colors","name":"杏黄","reading":"xìnghuáng","english":"Apricot","hex":"#FFA631","luma":69}
+{"id":"zh-023","culture":"zh","source":"traditional-chinese-colors","name":"橘黄","reading":"júhuáng","english":"Tangerine","hex":"#FF8936","luma":61}
+{"id":"zh-024","culture":"zh","source":"traditional-chinese-colors","name":"琥珀","reading":"hǔpò","english":"Amber","hex":"#CA6924","luma":47}
+{"id":"zh-025","culture":"zh","source":"traditional-chinese-colors","name":"柘黄","reading":"zhèhuáng","english":"Zhe Wood Yellow","hex":"#FFC64B","luma":79}
+{"id":"zh-026","culture":"zh","source":"traditional-chinese-colors","name":"藤黄","reading":"ténghuáng","english":"Gamboge","hex":"#F7C51E","luma":77}
+{"id":"zh-027","culture":"zh","source":"traditional-chinese-colors","name":"蜜色","reading":"mìsè","english":"Honey","hex":"#E9C36F","luma":77}
+{"id":"zh-028","culture":"zh","source":"traditional-chinese-colors","name":"缊黄","reading":"yùnhuáng","english":"Deep Ochre Yellow","hex":"#A78E44","luma":56}
+{"id":"zh-029","culture":"zh","source":"traditional-chinese-colors","name":"秋香色","reading":"qiūxiāngsè","english":"Autumn Fragrance","hex":"#D9B611","luma":70}
+{"id":"zh-030","culture":"zh","source":"traditional-chinese-colors","name":"明黄","reading":"mínghuáng","english":"Bright Imperial Yellow","hex":"#FFE211","luma":85}
+{"id":"zh-031","culture":"zh","source":"traditional-chinese-colors","name":"栀子","reading":"zhīzi","english":"Gardenia","hex":"#F9C125","luma":76}
+{"id":"zh-032","culture":"zh","source":"traditional-chinese-colors","name":"土黄","reading":"tǔhuáng","english":"Raw Earth","hex":"#C7A252","luma":64}
+{"id":"zh-033","culture":"zh","source":"traditional-chinese-colors","name":"枯黄","reading":"kūhuáng","english":"Withered","hex":"#D3B17D","luma":71}
+{"id":"zh-034","culture":"zh","source":"traditional-chinese-colors","name":"金黄","reading":"jīnhuáng","english":"Gold","hex":"#EACD76","luma":80}
+{"id":"zh-035","culture":"zh","source":"traditional-chinese-colors","name":"缇色","reading":"tísè","english":"Orange Silk","hex":"#D2513A","luma":42}
+{"id":"zh-036","culture":"zh","source":"traditional-chinese-colors","name":"半见","reading":"bànjiàn","english":"Faint Glimpse","hex":"#FFF1A0","luma":93}
+{"id":"zh-037","culture":"zh","source":"traditional-chinese-colors","name":"青碧","reading":"qīngbì","english":"Blue-Green Jade","hex":"#48C0A3","luma":64}
+{"id":"zh-038","culture":"zh","source":"traditional-chinese-colors","name":"碧色","reading":"bìsè","english":"Jade Green","hex":"#1BD1A5","luma":66}
+{"id":"zh-039","culture":"zh","source":"traditional-chinese-colors","name":"竹青","reading":"zhúqīng","english":"Bamboo","hex":"#789262","luma":54}
+{"id":"zh-040","culture":"zh","source":"traditional-chinese-colors","name":"松花色","reading":"sōnghuāsè","english":"Pine Pollen","hex":"#BCE672","luma":83}
+{"id":"zh-041","culture":"zh","source":"traditional-chinese-colors","name":"豆绿","reading":"dòulǜ","english":"Pea Green","hex":"#9ED900","luma":74}
+{"id":"zh-042","culture":"zh","source":"traditional-chinese-colors","name":"葱青","reading":"cōngqīng","english":"Scallion","hex":"#0EB83A","luma":54}
+{"id":"zh-043","culture":"zh","source":"traditional-chinese-colors","name":"苔绿","reading":"táilǜ","english":"Moss","hex":"#887322","luma":45}
+{"id":"zh-044","culture":"zh","source":"traditional-chinese-colors","name":"艾绿","reading":"àilǜ","english":"Mugwort","hex":"#A4E2C6","luma":83}
+{"id":"zh-045","culture":"zh","source":"traditional-chinese-colors","name":"柳绿","reading":"liǔlǜ","english":"Willow","hex":"#AFDD22","luma":78}
+{"id":"zh-046","culture":"zh","source":"traditional-chinese-colors","name":"官绿","reading":"guānlǜ","english":"Official Green","hex":"#2A6E3F","luma":36}
+{"id":"zh-047","culture":"zh","source":"traditional-chinese-colors","name":"蟹壳青","reading":"xièqiàoqīng","english":"Crab Shell","hex":"#61797D","luma":46}
+{"id":"zh-048","culture":"zh","source":"traditional-chinese-colors","name":"鸭卵青","reading":"yāluǎnqīng","english":"Duck Egg","hex":"#E0EEE8","luma":92}
+{"id":"zh-049","culture":"zh","source":"traditional-chinese-colors","name":"铜绿","reading":"tónglǜ","english":"Patina","hex":"#549688","luma":53}
+{"id":"zh-050","culture":"zh","source":"traditional-chinese-colors","name":"石绿","reading":"shílǜ","english":"Malachite","hex":"#57BA98","luma":64}
+{"id":"zh-051","culture":"zh","source":"traditional-chinese-colors","name":"孔雀绿","reading":"kǒngquèlǜ","english":"Peacock","hex":"#008B8B","luma":43}
+{"id":"zh-052","culture":"zh","source":"traditional-chinese-colors","name":"水色","reading":"shuǐsè","english":"Water","hex":"#88ADA6","luma":65}
+{"id":"zh-053","culture":"zh","source":"traditional-chinese-colors","name":"粉绿","reading":"fěnlǜ","english":"Powder Green","hex":"#A9D7B0","luma":79}
+{"id":"zh-054","culture":"zh","source":"traditional-chinese-colors","name":"油绿","reading":"yóulǜ","english":"Oil Green","hex":"#0AA344","luma":48}
+{"id":"zh-055","culture":"zh","source":"traditional-chinese-colors","name":"松柏绿","reading":"sōngbǎilǜ","english":"Pine & Cypress","hex":"#2F6B4F","luma":36}
+{"id":"zh-056","culture":"zh","source":"traditional-chinese-colors","name":"碧绿","reading":"bìlǜ","english":"Bright Jade","hex":"#2ADD9C","luma":70}
+{"id":"zh-057","culture":"zh","source":"traditional-chinese-colors","name":"竹月","reading":"zhúyuè","english":"Bamboo Under Moonlight","hex":"#83B98E","luma":67}
+{"id":"zh-058","culture":"zh","source":"traditional-chinese-colors","name":"空青","reading":"kōngqīng","english":"Hollow Azure","hex":"#6FC8C4","luma":71}
+{"id":"zh-059","culture":"zh","source":"traditional-chinese-colors","name":"苍绿","reading":"cānglǜ","english":"Deep Verdant","hex":"#356E51","luma":38}
+{"id":"zh-060","culture":"zh","source":"traditional-chinese-colors","name":"靛青","reading":"diànqīng","english":"Indigo","hex":"#177CB0","luma":42}
+{"id":"zh-061","culture":"zh","source":"traditional-chinese-colors","name":"群青","reading":"qúnqīng","english":"Ultramarine","hex":"#3B5EA8","luma":36}
+{"id":"zh-062","culture":"zh","source":"traditional-chinese-colors","name":"石青","reading":"shíqīng","english":"Azurite","hex":"#1685A9","luma":44}
+{"id":"zh-063","culture":"zh","source":"traditional-chinese-colors","name":"天青","reading":"tiānqīng","english":"Sky Clearing","hex":"#B4D5E8","luma":81}
+{"id":"zh-064","culture":"zh","source":"traditional-chinese-colors","name":"花青","reading":"huāqīng","english":"Flower Indigo","hex":"#2B4E6B","luma":28}
+{"id":"zh-065","culture":"zh","source":"traditional-chinese-colors","name":"宝蓝","reading":"bǎolán","english":"Treasure Blue","hex":"#4B5CC4","luma":38}
+{"id":"zh-066","culture":"zh","source":"traditional-chinese-colors","name":"藏青","reading":"zàngqīng","english":"Tibetan Blue","hex":"#2B3E5C","luma":24}
+{"id":"zh-067","culture":"zh","source":"traditional-chinese-colors","name":"黛蓝","reading":"dàilán","english":"Eyebrow Blue","hex":"#425066","luma":31}
+{"id":"zh-068","culture":"zh","source":"traditional-chinese-colors","name":"月白","reading":"yuèbái","english":"Moon White","hex":"#D6ECF0","luma":91}
+{"id":"zh-069","culture":"zh","source":"traditional-chinese-colors","name":"青金","reading":"qīngjīn","english":"Lapis","hex":"#1F3A5F","luma":22}
+{"id":"zh-070","culture":"zh","source":"traditional-chinese-colors","name":"毛月色","reading":"máoyuèsè","english":"Fur Moon","hex":"#A0C4D4","luma":74}
+{"id":"zh-071","culture":"zh","source":"traditional-chinese-colors","name":"普鲁士蓝","reading":"pǔlǔshìlán","english":"Prussian Blue","hex":"#003153","luma":16}
+{"id":"zh-072","culture":"zh","source":"traditional-chinese-colors","name":"海蓝","reading":"hǎilán","english":"Sea Blue","hex":"#1E7BA6","luma":42}
+{"id":"zh-073","culture":"zh","source":"traditional-chinese-colors","name":"湖蓝","reading":"húlán","english":"Lake Blue","hex":"#2EB8D6","luma":62}
+{"id":"zh-074","culture":"zh","source":"traditional-chinese-colors","name":"霁蓝","reading":"jìlán","english":"Clear-Sky Blue","hex":"#2C5DA6","luma":34}
+{"id":"zh-075","culture":"zh","source":"traditional-chinese-colors","name":"品蓝","reading":"pǐnlán","english":"Standard Blue","hex":"#34669E","luma":37}
+{"id":"zh-076","culture":"zh","source":"traditional-chinese-colors","name":"钴蓝","reading":"gǔlán","english":"Cobalt","hex":"#1257A0","luma":30}
+{"id":"zh-077","culture":"zh","source":"traditional-chinese-colors","name":"苍青","reading":"cāngqīng","english":"Vast Azure","hex":"#47698C","luma":39}
+{"id":"zh-078","culture":"zh","source":"traditional-chinese-colors","name":"天蓝","reading":"tiānlán","english":"Daylight Sky","hex":"#4A9FD4","luma":57}
+{"id":"zh-079","culture":"zh","source":"traditional-chinese-colors","name":"靛蓝","reading":"diànlán","english":"Indigo Dark","hex":"#1C3C6E","luma":22}
+{"id":"zh-080","culture":"zh","source":"traditional-chinese-colors","name":"水蓝","reading":"shuǐlán","english":"Water Blue","hex":"#A5D6E3","luma":80}
+{"id":"zh-081","culture":"zh","source":"traditional-chinese-colors","name":"缥色","reading":"piǎosè","english":"Pale Silk Blue","hex":"#CFE7EA","luma":89}
+{"id":"zh-082","culture":"zh","source":"traditional-chinese-colors","name":"紫棠","reading":"zǐtáng","english":"Dark Crabapple Purple","hex":"#4C2A4F","luma":20}
+{"id":"zh-083","culture":"zh","source":"traditional-chinese-colors","name":"青莲","reading":"qīnglián","english":"Blue Lotus","hex":"#7A70BA","luma":47}
+{"id":"zh-084","culture":"zh","source":"traditional-chinese-colors","name":"藕荷","reading":"ǒuhé","english":"Lotus Root","hex":"#E4C6D0","luma":80}
+{"id":"zh-085","culture":"zh","source":"traditional-chinese-colors","name":"丁香色","reading":"dīngxiāngsè","english":"Lilac","hex":"#CCA4E3","luma":69}
+{"id":"zh-086","culture":"zh","source":"traditional-chinese-colors","name":"雪青","reading":"xuěqīng","english":"Snow Blue","hex":"#B0A4E3","luma":67}
+{"id":"zh-087","culture":"zh","source":"traditional-chinese-colors","name":"紫罗兰","reading":"zǐluólán","english":"Violet","hex":"#8B5FA8","luma":43}
+{"id":"zh-088","culture":"zh","source":"traditional-chinese-colors","name":"绛紫","reading":"jiàngzǐ","english":"Crimson Purple","hex":"#7A3B49","luma":29}
+{"id":"zh-089","culture":"zh","source":"traditional-chinese-colors","name":"黛紫","reading":"dàizǐ","english":"Smoky Purple","hex":"#574266","luma":29}
+{"id":"zh-090","culture":"zh","source":"traditional-chinese-colors","name":"葡萄紫","reading":"pútáozǐ","english":"Grape","hex":"#52294C","luma":20}
+{"id":"zh-091","culture":"zh","source":"traditional-chinese-colors","name":"玫瑰紫","reading":"méiguīzǐ","english":"Rose Purple","hex":"#A93A6B","luma":33}
+{"id":"zh-092","culture":"zh","source":"traditional-chinese-colors","name":"魏紫","reading":"wèizǐ","english":"Wei Purple","hex":"#8B3B62","luma":31}
+{"id":"zh-093","culture":"zh","source":"traditional-chinese-colors","name":"茄紫","reading":"qiézǐ","english":"Eggplant","hex":"#6B3A57","luma":28}
+{"id":"zh-094","culture":"zh","source":"traditional-chinese-colors","name":"荸荠紫","reading":"bíqízǐ","english":"Water Chestnut","hex":"#5A3A4C","luma":26}
+{"id":"zh-095","culture":"zh","source":"traditional-chinese-colors","name":"霜色","reading":"shuāngsè","english":"Frost","hex":"#E9F1F6","luma":94}
+{"id":"zh-096","culture":"zh","source":"traditional-chinese-colors","name":"铅白","reading":"qiānbái","english":"Lead White","hex":"#F0F0F4","luma":94}
+{"id":"zh-097","culture":"zh","source":"traditional-chinese-colors","name":"素","reading":"sù","english":"Undyed","hex":"#F2F0EF","luma":94}
+{"id":"zh-098","culture":"zh","source":"traditional-chinese-colors","name":"缟","reading":"gǎo","english":"Raw Silk White","hex":"#F0EDE4","luma":93}
+{"id":"zh-099","culture":"zh","source":"traditional-chinese-colors","name":"象牙白","reading":"xiàngyábái","english":"Ivory","hex":"#FFFBF0","luma":98}
+{"id":"zh-100","culture":"zh","source":"traditional-chinese-colors","name":"珍珠白","reading":"zhēnzhūbái","english":"Pearl","hex":"#F8F4ED","luma":96}
+{"id":"zh-101","culture":"zh","source":"traditional-chinese-colors","name":"鱼肚白","reading":"yúdùbái","english":"Fish Belly","hex":"#FCEFE8","luma":95}
+{"id":"zh-102","culture":"zh","source":"traditional-chinese-colors","name":"灰","reading":"huī","english":"Ash Grey","hex":"#808080","luma":50}
+{"id":"zh-103","culture":"zh","source":"traditional-chinese-colors","name":"墨灰","reading":"mòhuī","english":"Ink Grey","hex":"#758A99","luma":53}
+{"id":"zh-104","culture":"zh","source":"traditional-chinese-colors","name":"鸦青","reading":"yāqīng","english":"Crow Blue","hex":"#424C50","luma":29}
+{"id":"zh-105","culture":"zh","source":"traditional-chinese-colors","name":"青灰","reading":"qīnghuī","english":"Blue Grey","hex":"#97AAB2","luma":65}
+{"id":"zh-106","culture":"zh","source":"traditional-chinese-colors","name":"银灰","reading":"yínhuī","english":"Silver Grey","hex":"#BCC3C7","luma":76}
+{"id":"zh-107","culture":"zh","source":"traditional-chinese-colors","name":"玄色","reading":"xuánsè","english":"Mystic Black","hex":"#352F31","luma":19}
+{"id":"zh-108","culture":"zh","source":"traditional-chinese-colors","name":"墨色","reading":"mòsè","english":"Ink","hex":"#181818","luma":9}
+{"id":"zh-109","culture":"zh","source":"traditional-chinese-colors","name":"乌黑","reading":"wūhēi","english":"Crow Black","hex":"#0D0D0D","luma":5}
+{"id":"zh-110","culture":"zh","source":"traditional-chinese-colors","name":"皂色","reading":"zàosè","english":"Soap Black","hex":"#212121","luma":13}
+{"id":"zh-111","culture":"zh","source":"traditional-chinese-colors","name":"漆黑","reading":"qīhēi","english":"Lacquer Black","hex":"#0A0A0A","luma":4}
+{"id":"zh-112","culture":"zh","source":"traditional-chinese-colors","name":"缁色","reading":"zīsè","english":"Black Silk","hex":"#3A3A38","luma":23}
+{"id":"zh-113","culture":"zh","source":"traditional-chinese-colors","name":"玄青","reading":"xuánqīng","english":"Black Indigo","hex":"#3D3B4A","luma":24}
+{"id":"zh-114","culture":"zh","source":"traditional-chinese-colors","name":"酱色","reading":"jiàngsè","english":"Sauce","hex":"#532B1D","luma":20}
+{"id":"zh-115","culture":"zh","source":"traditional-chinese-colors","name":"栗色","reading":"lìsè","english":"Chestnut","hex":"#6E3B26","luma":27}
+{"id":"zh-116","culture":"zh","source":"traditional-chinese-colors","name":"茶色","reading":"chásè","english":"Tea","hex":"#7A5B3A","luma":37}
+{"id":"zh-117","culture":"zh","source":"traditional-chinese-colors","name":"驼色","reading":"tuósè","english":"Camel","hex":"#B79A76","luma":62}
+{"id":"zh-118","culture":"zh","source":"traditional-chinese-colors","name":"檀色","reading":"tánsè","english":"Sandalwood","hex":"#B36D61","luma":48}
+{"id":"zh-119","culture":"zh","source":"traditional-chinese-colors","name":"赭色","reading":"zhěsè","english":"Burnt Sienna","hex":"#9C5333","luma":38}
+{"id":"zh-120","culture":"zh","source":"traditional-chinese-colors","name":"沉香色","reading":"chénxiāngsè","english":"Agarwood","hex":"#8A6A4B","luma":43}
+{"id":"zh-121","culture":"zh","source":"traditional-chinese-colors","name":"豆沙色","reading":"dòushāsè","english":"Red Bean Paste","hex":"#B3706A","luma":49}
+{"id":"zh-122","culture":"zh","source":"traditional-chinese-colors","name":"铁色","reading":"tiěsè","english":"Iron","hex":"#4E4B46","luma":30}

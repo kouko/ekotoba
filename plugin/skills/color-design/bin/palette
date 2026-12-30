@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Offline zero-dependency CLI for querying color-design palettes & traditional colours.
+
+Commands:
+    palette search [--source ID] [--count N] [--min-count N] [--max-count N]
+                   [--key high-key|mid-key|low-key] [--strategy STR]
+                   [--temperature STR] [--quadrant STR] [--pbr-safe]
+                   [--cvd-safe] [--no-halation] [--tag QUERY]
+                   [--sample N] [--seed INT] [--limit N] [--json]
+    palette show <id> [--json]
+    palette color <query-or-hex> [--culture jp|zh] [--limit N] [--json]
+    palette sources [--json]
+
+Exit codes: 0 found, 1 nothing found, 2 usage/data error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_HEX_RE = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+
+
+def _load_jsonl(name: str) -> list[dict[str, Any]]:
+    path = DATA_DIR / name
+    if not path.is_file():
+        print(f"資料檔遺失：{path}", file=sys.stderr)
+        sys.exit(2)
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _hex_to_rgb(hx: str) -> tuple[int, int, int]:
+    h = hx.strip().lstrip("#").upper()
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _rgb_to_lab(r: int, g: int, b: int) -> tuple[float, float, float]:
+    def lin(c: int) -> float:
+        x = c / 255.0
+        return x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4
+
+    lr, lg, lb = lin(r), lin(g), lin(b)
+    x = (0.4124564 * lr + 0.3575761 * lg + 0.1804375 * lb) / 0.95047
+    y = (0.2126729 * lr + 0.7151522 * lg + 0.0721750 * lb) / 1.00000
+    z = (0.0193339 * lr + 0.1191920 * lg + 0.9503041 * lb) / 1.08883
+
+    def f(t: float) -> float:
+        return t ** (1.0 / 3.0) if t > 0.008856 else 7.787 * t + 16.0 / 116.0
+
+    fx, fy, fz = f(x), f(y), f(z)
+    return 116.0 * fy - 16.0, 500.0 * (fx - fy), 200.0 * (fy - fz)
+
+
+def _delta_e(l1: tuple[float, float, float], l2: tuple[float, float, float]) -> float:
+    return math.sqrt(sum((a - b) ** 2 for a, b in zip(l1, l2)))
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    rows = _load_jsonl("palettes.jsonl")
+    out = []
+    tag_q = args.tag.lower() if args.tag else None
+    for r in rows:
+        m = r["computed_metrics"]
+        f = r["estimated_feel"]
+        if args.source and r["source"] != args.source:
+            continue
+        if args.count is not None and m["swatch_count"] != args.count:
+            continue
+        if args.min_count is not None and m["swatch_count"] < args.min_count:
+            continue
+        if args.max_count is not None and m["swatch_count"] > args.max_count:
+            continue
+        if args.key and m["key"] != args.key:
+            continue
+        if args.strategy and m["hue_strategy"] != args.strategy:
+            continue
+        if args.temperature and m["temperature"] != args.temperature:
+            continue
+        if args.quadrant and f["quadrant"] != args.quadrant:
+            continue
+        if args.pbr_safe and not m["pbr_safe"]:
+            continue
+        if args.cvd_safe and not m["cvd_safe"]:
+            continue
+        if args.no_halation and m["halation_risk"]:
+            continue
+        if tag_q:
+            hay = " ".join([r.get("name", ""), r.get("description", ""), *r.get("source_tags", [])]).lower()
+            if tag_q not in hay:
+                continue
+        out.append(r)
+
+    if not out:
+        if args.json:
+            print(json.dumps({"total": 0, "results": []}, ensure_ascii=False))
+        else:
+            print("找不到相符的色票")
+        return 1
+
+    total = len(out)
+    if args.sample is not None:
+        rng = random.Random(args.seed)
+        k = min(max(0, args.sample), len(out))
+        shown = rng.sample(out, k)
+    else:
+        shown = out[: args.limit]
+
+    if args.json:
+        print(json.dumps({"total": total, "results": shown}, ensure_ascii=False, indent=2))
+    else:
+        print(f"共 {total} 組相符，顯示 {len(shown)} 組")
+        for r in shown:
+            m = r["computed_metrics"]
+            f = r["estimated_feel"]
+            sw = " ".join(f"{s['hex']}(L{s['luma']}%)" for s in r["swatches"])
+            print(
+                f"  {r['id']}\t[{r['source']}]\t{m['swatch_count']}色\t"
+                f"{m['key']}\t{m['hue_strategy']}\t{m['temperature']}\t"
+                f"est:{f['quadrant']}\t{sw}"
+            )
+    return 0
+
+
+def _cmd_show(args: argparse.Namespace) -> int:
+    rows = _load_jsonl("palettes.jsonl")
+    match = next((r for r in rows if r["id"] == args.id), None)
+    if not match:
+        if args.json:
+            print(json.dumps({"error": "not_found", "id": args.id}, ensure_ascii=False))
+        else:
+            print(f"找不到色票 ID：{args.id}")
+        return 1
+    if args.json:
+        print(json.dumps(match, ensure_ascii=False, indent=2))
+    else:
+        print(f"{match['id']} — {match['name']} ({match['source']})")
+        if match.get("description"):
+            print(f"說明：{match['description']}")
+        if match.get("background"):
+            print(f"背景色：{match['background']}")
+        if match.get("stroke"):
+            print(f"線條色：{match['stroke']}")
+        print("色票：")
+        for s in match["swatches"]:
+            nm = f" {s['name']}" if s.get("name") else ""
+            print(f"  {s['hex']} (L {s['luma']}%){nm}")
+        print(f"客觀指標 computed_metrics：{json.dumps(match['computed_metrics'], ensure_ascii=False)}")
+        print(f"感官估算 estimated_feel：{json.dumps(match['estimated_feel'], ensure_ascii=False)}")
+        print(f"原始標籤 source_tags：{', '.join(match.get('source_tags', []))}")
+    return 0
+
+
+def _cmd_color(args: argparse.Namespace) -> int:
+    rows = _load_jsonl("colors.jsonl")
+    if args.culture:
+        rows = [r for r in rows if r["culture"] == args.culture]
+    q = args.query.strip()
+    is_hex = bool(_HEX_RE.match(q))
+    if is_hex:
+        target = _rgb_to_lab(*_hex_to_rgb(q))
+        ranked = sorted(
+            ((round(_delta_e(target, _rgb_to_lab(*_hex_to_rgb(r["hex"]))), 2), r) for r in rows),
+            key=lambda x: x[0],
+        )[: args.limit]
+        results = [{**r, "delta_e": de} for de, r in ranked]
+    else:
+        ql = q.lower()
+        results = [
+            r for r in rows
+            if ql in r.get("name", "").lower()
+            or ql in r.get("reading", "").lower()
+            or ql in r.get("english", "").lower()
+        ][: args.limit]
+
+    if not results:
+        if args.json:
+            print(json.dumps({"total": 0, "results": []}, ensure_ascii=False))
+        else:
+            print("找不到相符的傳統色")
+        return 1
+
+    if args.json:
+        print(json.dumps({"total": len(results), "results": results}, ensure_ascii=False, indent=2))
+    else:
+        for r in results:
+            de_str = f"\tΔE={r['delta_e']}" if "delta_e" in r else ""
+            extra = f" ({r['reading']})" if r.get("reading") else ""
+            eng = f" / {r['english']}" if r.get("english") else ""
+            print(f"  {r['id']}\t[{r['culture']}]\t{r['name']}{extra}{eng}\t{r['hex']}(L{r['luma']}%){de_str}")
+    return 0
+
+
+def _cmd_sources(args: argparse.Namespace) -> int:
+    path = DATA_DIR / "sources.json"
+    if not path.is_file():
+        print(f"資料檔遺失：{path}", file=sys.stderr)
+        return 2
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if args.json:
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+    else:
+        for s in data["sources"]:
+            print(f"  {s['id']}\t[{s['kind']}]\t{s['count']} 筆\t{s['license']}\t{s['url']}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="palette", description="Offline color-design palette & colour lookup.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_search = sub.add_parser("search", help="Filter and optionally sample palettes.")
+    p_search.add_argument("--source")
+    p_search.add_argument("--count", type=int)
+    p_search.add_argument("--min-count", type=int)
+    p_search.add_argument("--max-count", type=int)
+    p_search.add_argument("--key", choices=["high-key", "mid-key", "low-key"])
+    p_search.add_argument("--strategy")
+    p_search.add_argument("--temperature")
+    p_search.add_argument("--quadrant")
+    p_search.add_argument("--pbr-safe", action="store_true")
+    p_search.add_argument("--cvd-safe", action="store_true")
+    p_search.add_argument("--no-halation", action="store_true")
+    p_search.add_argument("--tag")
+    p_search.add_argument("--sample", type=int)
+    p_search.add_argument("--seed", type=int)
+    p_search.add_argument("--limit", type=int, default=10)
+    p_search.add_argument("--json", action="store_true")
+    p_search.set_defaults(func=_cmd_search)
+
+    p_show = sub.add_parser("show", help="Show one palette by ID.")
+    p_show.add_argument("id")
+    p_show.add_argument("--json", action="store_true")
+    p_show.set_defaults(func=_cmd_show)
+
+    p_color = sub.add_parser("color", help="Search traditional colour names or nearest HEX.")
+    p_color.add_argument("query")
+    p_color.add_argument("--culture", choices=["jp", "zh"])
+    p_color.add_argument("--limit", type=int, default=10)
+    p_color.add_argument("--json", action="store_true")
+    p_color.set_defaults(func=_cmd_color)
+
+    p_sources = sub.add_parser("sources", help="List licensed dataset sources.")
+    p_sources.add_argument("--json", action="store_true")
+    p_sources.set_defaults(func=_cmd_sources)
+
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return 2 if exc.code != 0 else 0
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
