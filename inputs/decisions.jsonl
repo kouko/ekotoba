@@ -17487,3 +17487,15 @@
 {"key": "colour:korean_haneulsaek", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/korean", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "colour:korean_sian", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/korean", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "colour:korean_serullian_beullu", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/korean", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_zheshi", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_zhehong", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_jiangzi", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_jinse", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_jinhuang", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_gulan", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_yinzhu", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_yinhui", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_yinbai", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_yinhong", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_yinse", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:zh_tiehui", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
