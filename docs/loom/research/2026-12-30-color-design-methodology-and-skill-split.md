@@ -60,6 +60,22 @@ During dogfooding of the newly merged `costume-design` skill (PR #46, `124862a`)
 - **Lighting-variant derivation:** Clone the baseline for Sunset (warmer amber, slightly lower value), Night (cooler blue-violet, lower value/chroma without pitch black), and Flashback (desaturated, higher value).
 - **Color tracing (`色トレス`) & background alignment:** Match interior line art to local dark tones and align darkest shadow depth with background dark values.
 
+### 7. Industry color-specification document standards
+Japanese anime `色指定表` / `カラー設定`, Game/Animation `Color Bible`, and Fashion `Colorway Tech Pack` converge on **four core sections**:
+1. **Metadata & baseline:** asset/character/theme name, type, baseline lighting condition (anime `ノーマル色` standard daylight), palette strategy, and area-share ratio.
+2. **Palette & zone mapping matrix:** colour slot ID (`主色` / `副色` / `重點色` / `分隔色` / `內襯`), mapped part/zone, HEX code, Rec. 709 luminance `L%`, material finish (matte/sheen/metallic), and optional anime shading tier (`1影` / `2影` / `高光` / `色トレス`).
+3. **Variants & lighting/team matrix (optional):** side-by-side Colorways (A/B/C), anime time-of-day conversions (Sunset/Night/Flashback), or team shared-vs-unique hues.
+4. **Checks & special notes:** material/optical remarks, forbidden clashes, and the four mandatory check outcomes.
+
+### 8. Markdown visual-swatch rendering compatibility evaluation
+| Rendering method | GitHub (GFM) | Obsidian | VS Code Preview | Plain text / Terminal |
+|---|---|---|---|---|
+| Inline HTML (`style="..."`) | Stripped by sanitizer | Renders | Renders | Cluttered HTML noise |
+| Raw inline `<svg>...</svg>` in `.md` | Stripped by sanitizer | Reading view | Preview only | Cluttered XML diff |
+| Pure `.md` + external `palettes/<name>.svg` (`![...](./<name>.svg)`) | Renders cleanly (plus `` `#HEX` `` colour dot) | Renders cleanly | Renders cleanly | Clean `.md` + ~6 KB static `.svg` |
+
+**Decision:** Keep `palettes/<name>.md` pure Markdown (4-section spec with `` `#HEX` `` and `L%`) and offer an optional standalone `palettes/<name>.svg` generated offline with Python stdlib (proportional colour bar + Rec. 709 grayscale luminance bar + legend below the bar to prevent label clipping).
+
 ## Architectural decisions
 
 1. **Extract `color-design` as a cross-cutting tool skill** (same tier as `motif-expansion` and `visual-lexicon`), using **Context-Lock handoff** from `costume-design`, `character-design`, future `appearance-design`, and optional `concept-design`.
