@@ -8,7 +8,7 @@ A claim is one fact read from a source, a dict of
     key           the anime tag, or an authored key for a term without one
     field         "names", "synonyms" or "descriptions", each with a language;
                   "danbooru_tag", "tag_aliases" or "usage_count"
-    language      "zh", "ja" or "en"; absent or null for the last three fields
+    language      "zh", "ja" or "en", and for names and synonyms any of NAME_LANGUAGES; absent or null for the last three fields
     value         the source's own text, or an integer for "usage_count"
     source        source id
     article_url, revision   optional
@@ -151,6 +151,7 @@ from pathlib import Path
 
 from opencc import OpenCC
 
+import ekotoba.dataset as lexicon
 from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, load, normalise
 from pipeline.files import read_rows
 from pipeline.records import FAMILIES, BuildError, read_records
@@ -414,10 +415,15 @@ def _read_decisions(path, sources, removed):
     return {normalise(row["key"]): row for row in rows}
 
 
+def text_languages(field):
+    """Return the languages of a text field. The list of name languages is read at each call."""
+    return lexicon.NAME_LANGUAGES if field in ("names", "synonyms") else LANGUAGES
+
+
 def _check_slot(row, what):
     """Check the field and language of a correction or confirmation."""
     field, language = row["field"], row.get("language")
-    known = (field in TEXT_FIELDS and language in LANGUAGES) or (
+    known = (field in TEXT_FIELDS and language in text_languages(field)) or (
         field in TAG_FIELDS + CATEGORY_FIELDS and language is None
     )
     _check(known, f"{what} of {row['id']} has the unknown field {field!r}, language {language!r}")
@@ -434,7 +440,7 @@ def _read_dropped_claims(path, sources, removed):
         field, language = row["field"], row.get("language")
         what = f"a dropped claim of {row['key']}"
         _check(row.keys() <= set(DROP_FIELDS), f"{what} may only have {', '.join(DROP_FIELDS)}")
-        known = (field in TEXT_FIELDS and language in LANGUAGES) or (field == "tag_aliases" and language is None)
+        known = (field in TEXT_FIELDS and language in text_languages(field)) or (field == "tag_aliases" and language is None)
         _check(known, f"{what} has an unknown field or language")
         _check(row["source"] in sources or row["source"] in removed, f"{what} has an unknown source")
         _check(re.fullmatch("[0-9a-f]{64}", str(row["hash"])), f"{what} has no SHA-256 hash")
@@ -544,11 +550,14 @@ def _group_claims(claims, register, selected, blocked, dropped):
     for claim in claims:
         key, field, language, source = normalise(claim["key"]), claim["field"], claim.get("language"), claim["source"]
         _check(source in register["sources"], f"{key} has a claim from the unknown source {source!r}")
-        known = (field in TEXT_FIELDS and language in LANGUAGES) or (field in TAG_FIELDS and language is None)
+        known = (field in TEXT_FIELDS and language in text_languages(field)) or (field in TAG_FIELDS and language is None)
         _check(known, f"{key} has a claim for the unknown field {field!r}, language {language!r}")
         ranked = "names" if field == "synonyms" else field
         slot = f"{ranked}.{language}" if language else ranked
-        _check(source in register["priority"].get(slot, []), f"{key}: source {source!r} has no priority for {slot}")
+        priority = register["priority"].get(slot)
+        if priority is None and language not in (None, *LANGUAGES):
+            priority = [source]  # a name language without a priority of its own ranks every source alike
+        _check(source in (priority or []), f"{key}: source {source!r} has no priority for {slot}")
         if field == "tag_aliases" and key in blocked:
             alias = claim["value"]
             _check(normalise(alias) in blocked, f"{alias!r}, an alias of the excluded or held {key!r}, is not listed")
@@ -566,7 +575,7 @@ def _group_claims(claims, register, selected, blocked, dropped):
             claim = {**claim, "value": _without_tag_form(claim["value"], language)}
             if normalise(claim["value"]) in blocked:
                 continue
-        rank = claim.get("joined", False), register["priority"][slot].index(source)
+        rank = claim.get("joined", False), priority.index(source)
         grouped[key].setdefault((field, language), []).append((rank, json.dumps(claim, sort_keys=True), claim))
 
     for key, fields in grouped.items():
@@ -604,9 +613,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
 
     tags = [normalise(claim["value"]) for claim in fields.get(("danbooru_tag", None), [])]
     _check(len(set(tags)) <= 1, f"{key} has more than one anime tag: {', '.join(tags)}")
-    names = {language: first("names", language) for language in LANGUAGES}
+    names = {language: first("names", language) for language in lexicon.NAME_LANGUAGES}
     synonyms = {}
-    for language in LANGUAGES:
+    for language in lexicon.NAME_LANGUAGES:
         others = fields.get(("names", language), [])[1:] + fields.get(("synonyms", language), [])
         others.sort(key=lambda claim: claim.get("joined", False))
         synonyms[language] = _distinct([_value(claim, convert, language) for claim in others], names[language])
@@ -627,6 +636,9 @@ def _entry(entry_id, key, decision, fields, corrections, blocked, convert):
         "usage_count": first("usage_count"),
     }
     _correct(entry, corrections, blocked)
+    # Only the languages of the long texts keep a key without content.
+    for field in ("names", "synonyms"):
+        entry[field] = {language: content for language, content in entry[field].items() if content or language in LANGUAGES}
     chinese = [value for value in [entry["names"]["zh"], *entry["synonyms"]["zh"]] if value]
     entry["search_forms"] = list(dict.fromkeys(form for value in chinese for form in _search_forms(value)))
     return entry
@@ -657,7 +669,7 @@ def _correct(entry, corrections, blocked):
         holder[name] = kept + [corrected(row["add"], row["by"]) for row in rows if "add" in row]
 
     # A corrected name or tag may repeat one of the synonyms or aliases.
-    for language in LANGUAGES:
+    for language in lexicon.NAME_LANGUAGES:
         entry["synonyms"][language] = _distinct(entry["synonyms"][language], entry["names"][language])
     entry["tag_aliases"] = _distinct(entry["tag_aliases"], entry["danbooru_tag"])
 

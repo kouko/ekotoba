@@ -19,8 +19,11 @@ No numeric strength scale or extreme contrast is required. `[own suggestion]`
 Resolve how the clothes support movement and objects, what leads and what
 supports it, and visible habits consistent with the person. Use outfit methods
 as tools inside these packages, not a second selection workflow; choose methods
-and items for the character rather than by mandatory random draw. Keep palette,
-material finish and small details open where they do not affect structure.
+and items for the character rather than by mandatory random draw. When open
+structural or styling motifs still need variation without reopening the settled
+form, use the main entry's `motif-expansion` caller within the settled
+direction. Keep palette, material finish and small details open where they do
+not affect structure.
 Do not fill every field just because its method is available. `[own suggestion]`
 
 ## Progression and return

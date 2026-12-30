@@ -245,3 +245,47 @@ def test_plugin_manifest_and_readme_mention_the_skill():
 
     assert "character" in manifest["description"] and SKILL.name in manifest["keywords"]
     assert f"`{SKILL.name}`" in (plugin.parent / "README.md").read_text(encoding="utf-8")
+
+
+def test_open_visual_exploration_requires_motif_expansion():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    stage2_text = _norm((SKILL / "references" / "stage-02-exploration.md").read_text(encoding="utf-8"))
+    stage3_text = _norm((SKILL / "references" / "stage-03-development.md").read_text(encoding="utf-8"))
+    assert "when an open or vague brief needs motif proposals" not in skill_text
+    assert "enters visual form exploration with open appearance choices" in skill_text
+    assert "motif-expansion" in skill_text and "scope: whole-character" in skill_text
+    assert "stream a" in skill_text
+    assert "../motif-expansion/" not in skill_text
+    assert "use the main entry's motif caller when useful" not in stage2_text
+    assert "motif-expansion" in stage2_text and "scope: whole-character" in stage2_text
+    assert "motif-expansion" in stage3_text
+
+
+def test_specific_brief_not_skipped():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    stage2_text = _norm((SKILL / "references" / "stage-02-exploration.md").read_text(encoding="utf-8"))
+    assert "even when the brief already names a specific era, role, or premise" in skill_text
+    assert "specific era/role" in stage2_text or "specific era, role" in stage2_text
+
+
+def test_plain_fixed_and_local_edit_exempt():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "plain characters" in skill_text
+    assert "fully-fixed looks" in skill_text
+    assert "local edits to saved characters" in skill_text
+    assert "do not trigger whole-character motif expansion or sampling" in skill_text
+
+
+def test_motif_unavailable_fallback():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "if `motif-expansion` or `visual-lexicon` cannot be used" in skill_text
+    assert "archetype-varied options" in skill_text
+    assert "lexicon lookup and sampling did not run" in skill_text
+    assert "without fabricating tags" in skill_text
+
+
+def test_tags_deferred_until_refinement():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "design proposals are not verified vocabulary" in skill_text
+    assert "defer exhaustive row lookup until refinement is settled" in skill_text
+

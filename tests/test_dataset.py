@@ -76,6 +76,28 @@ def test_reject_entry_without_any_name(dataset):
     assert "ek-000006" in str(caught.value)
 
 
+@pytest.mark.parametrize(
+    ("field", "key", "content"),
+    [
+        pytest.param("names", "fr", {"value": "lavis", "source": "ekotoba", "origin": "manual", "confirmed_by": None},
+                     id="unlisted-language"),
+        pytest.param("names", "ko", None, id="empty-korean-name"),
+        pytest.param("synonyms", "ko", [], id="empty-korean-synonyms"),
+    ],
+)
+def test_reject_name_language_that_is_unlisted_or_empty(dataset, field, key, content):
+    rows = [json.loads(line) for line in (dataset / STYLE).read_text(encoding="utf-8").splitlines()]
+    next(row for row in rows if row["id"] == "ek-000006")[field][key] = content
+    (dataset / STYLE).write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
+    update_checksum(dataset, STYLE)
+
+    with pytest.raises(DatasetError) as caught:
+        load(dataset)
+
+    assert caught.value.file == STYLE
+    assert "ek-000006" in str(caught.value)
+
+
 def test_load_with_network_blocked(monkeypatch):
     def blocked(*args, **kwargs):
         raise AssertionError("network used")

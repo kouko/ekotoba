@@ -11,7 +11,7 @@ import pytest
 
 from ekotoba.cli import main
 from test_cli_entry import run  # noqa: F401 (a fixture)
-from test_dataset import CREATORS, FACE, FIXTURE, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
+from test_dataset import CREATORS, FACE, FIXTURE, TYPE_ENTRIES, dataset, edit_record, update_checksum  # noqa: F401 (dataset is a fixture)
 
 SKILL = Path(__file__).parent.parent / "plugin" / "skills" / "visual-lexicon"
 
@@ -26,7 +26,7 @@ def value(text, confirmed_by=None):
 
 
 def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases=(), count=None,
-              forms=(), confirmed_by=None, en=None):
+              forms=(), confirmed_by=None, en=None, other_names={}, other_synonyms={}):
     def optional(content):
         return None if content is None else value(content, confirmed_by)
 
@@ -36,8 +36,10 @@ def add_entry(root, number, zh, synonyms=(), description=None, tag=None, aliases
         "category": value("face", confirmed_by),
         "subcategory": value("face/look", confirmed_by),
         "secondary_categories": [],
-        "names": {"zh": optional(zh), "ja": None, "en": optional(en)},
-        "synonyms": {"zh": [value(text, confirmed_by) for text in synonyms], "ja": [], "en": []},
+        "names": {"zh": optional(zh), "ja": None, "en": optional(en),
+                  **{language: optional(text) for language, text in other_names.items()}},
+        "synonyms": {"zh": [value(text, confirmed_by) for text in synonyms], "ja": [], "en": [],
+                     **{language: [value(text, confirmed_by)] for language, text in other_synonyms.items()}},
         "descriptions": {"zh": optional(description), "ja": None, "en": None},
         "danbooru_tag": optional(tag),
         "tag_aliases": [value(text, confirmed_by) for text in aliases],
@@ -661,3 +663,50 @@ def test_search_and_find_sample_and_seed(capsys):
     assert code == 2
     assert json.loads(capsys.readouterr().out)["error"] == "usage"
 
+
+
+def add_korean_entry(root):
+    add_entry(root, 10, None, other_names={"ko": "츤데레"}, other_synonyms={"ko": "새침데기"})
+
+
+@pytest.mark.parametrize(("query", "field", "text"), [("츤데레", "names.ko", "츤데레"), ("새침데기", "synonyms.ko", "새침데기")])
+def test_entry_is_found_by_its_korean_name_and_synonym(search, dataset, query, field, text):
+    add_korean_entry(dataset)
+
+    [result] = json.loads(search(query, "--json", root=dataset)[1])["results"]
+
+    assert (result["id"], result["matched_field"], result["matched_text"]) == ("ek-000010", field, text)
+    assert result["names"] == {"zh": None, "ja": None, "en": None, "ko": "츤데레"}
+    assert search("ジト目", root=dataset) == (0, JITOME_LINE)
+
+
+def test_unknown_korean_word_is_not_found(search, dataset):
+    add_korean_entry(dataset)
+
+    assert search("얀데레", root=dataset) == search("沒有這種詞", root=dataset)
+
+
+def test_show_has_the_korean_name_and_synonym_lines(run, dataset):  # noqa: F811
+    add_korean_entry(dataset)
+
+    lines = run("show", "ek-000010", root=dataset)[1].splitlines()
+
+    assert "韓文名稱：츤데레［來源：ekotoba；人工修正；未確認］" in lines
+    assert "韓文同義詞：새침데기［來源：ekotoba；人工修正；未確認］" in lines
+
+
+def test_entry_with_only_a_korean_name_has_it_in_the_name_column(run, search, typed_dataset):  # noqa: F811
+    edit_record(typed_dataset, TYPE_ENTRIES, "ek-000202", ["names"],
+                {"zh": None, "ja": None, "en": None, "ko": value("츤데레")})
+
+    assert search("츤데레", root=typed_dataset)[1].split("\t")[:3] == ["ek-000202", "츤데레", "（無資料）"]
+    listed = run("types", "--origin", "general", root=typed_dataset)[1].splitlines()
+    assert "ek-000202\t츤데레\t（無資料）\t（無資料）" in [line.rsplit("\t", 4)[0] for line in listed]
+
+
+def test_name_language_added_to_the_list_is_looked_up_and_shown(run, search, dataset, monkeypatch):  # noqa: F811
+    monkeypatch.setattr("ekotoba.dataset.NAME_LANGUAGES", ("zh", "ja", "en", "ko", "fr"))
+    add_entry(dataset, 10, None, other_names={"fr": "ombre portée"})
+
+    assert ids(search("ombre portée", root=dataset)[1]) == ["ek-000010"]
+    assert "法文名稱：ombre portée［" in run("show", "ek-000010", root=dataset)[1]
