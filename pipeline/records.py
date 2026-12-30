@@ -76,6 +76,14 @@ checks.jsonl      the checker's result for one value of research.jsonl:
                           value, and neither copy nor translate one another
     "reason"              which statement failed and why; null when supported
 
+reliable-sites.jsonl    the closed list of the sites that alone can verify a text of a colour name:
+    "site"                a host without "www.", such as "encykorea.aks.ac.kr", or a host
+                          and the beginning of a path, when only that part of it is
+                          reliable. "wikipedia.org" stands for all its editions
+    "kind"                one of SITE_KINDS
+    "reason"              who runs it and why that makes it reliable
+    "about"               the address of the page that shows who runs it
+
 stylebook-decisions.jsonl   one row for each item of inputs/stylebook.jsonl, either
     {"key", "omitted"}    left out, for the reason in "omitted", or
     {"key", "id", "families", "conditions", "derived_from"} and optionally "techniques"
@@ -181,7 +189,12 @@ All editions of Wikipedia count as one host, and so do all pages of one ISBN.
 "zh-TW" and "zh-CN" are one language. An empty list of conditions needs the
 check only, and an original name the check and one independent reference in its
 own language. A region, period, reading, reference colour or account of a combination
-needs the check and one independent reference in any language. Any change to the
+needs the check and one independent reference in any language. A text of a colour
+name, one of ONE_RELIABLE_FIELDS, may also be verified by the check and one independent
+reference on a site of reliable-sites.jsonl. Then every reference must be on such a
+site, since the check does not tell which page supports which statement. Of Wikipedia
+only the edition in the origin language counts. A combination and any other word do not
+have this second way. Any change to the
 value, its references, origin language or notes changes the hash. An unverified
 value is published with its references to books only, or with all of them in a field
 of `pipeline.colour_records`.
@@ -216,8 +229,8 @@ from urllib.parse import unquote, urlsplit
 
 import ekotoba.dataset as lexicon
 from ekotoba.dataset import (
-    BOOK_ADDRESS, COLOUR_CATEGORY, COLOUR_FIELDS, COMBINATION_CATEGORY, CREATOR_DOMAIN, LANGUAGES, QUOTE_LIMIT,
-    QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, TYPE_DOMAIN, check_colour_value, entry_groups, is_within,
+    BOOK_ADDRESS, COLOUR_CATEGORY, COLOUR_FIELDS, COLOUR_TEXTS, COMBINATION_CATEGORY, CREATOR_DOMAIN, LANGUAGES,
+    QUOTE_LIMIT, QUOTED_FIELDS, REUSE_BANNED, ROLES, STYLE_CATEGORY, TYPE_DOMAIN, check_colour_value, entry_groups, is_within,
     may_lack_traits, normalise, quoted_values,
 )
 from pipeline.colour_records import COLOUR_SLOTS, LIST_SLOTS, ONE_PAGE_FIELDS, TEXT_SLOTS, colour_fields, read_tables
@@ -241,6 +254,8 @@ FAMILIES = [
     {"id": "print-graphic", "name": {"zh": "印刷與平面", "en": "Print and graphic design"}},
     {"id": "3d-games", "name": {"zh": "3D 與遊戲", "en": "3D and games"}},
 ]
+SITE_KINDS = ("dictionary", "encyclopedia", "institution", "publisher")  # of a reliable site
+WIKIPEDIA = "wikipedia.org"
 FAMILY_IDS = [family["id"] for family in FAMILIES]
 
 # A slot is the (field, language) of a value; SLOTS is also the order of reports.
@@ -258,6 +273,7 @@ TRAITS = [("visual_traits", language) for language in LANGUAGES]
 CONDITIONS = [("conditions", language) for language in LANGUAGES]
 SLOTS = [ORIGINAL_NAME, FAMILY, *BACKGROUND, *TRAITS, *CONDITIONS, *ID_LISTS, *COLOUR_SLOTS]
 STYLE_SLOTS = {FAMILY, *CONDITIONS, *LINKS}
+ONE_RELIABLE_FIELDS = ("visual_traits", "historical_background", *COLOUR_TEXTS)  # of a colour name
 
 
 class BuildError(Exception):
@@ -410,7 +426,10 @@ def _values(rows, removed):
             shortened.add(entry_id)
             continue
         check = rows.checks.get((entry_id, row["field"], row["language"], research_hash(row)))
-        value = researched(row, check, keeps_pages=row["field"] in COLOUR_FIELDS)
+        has_second_way = row["field"] in ONE_RELIABLE_FIELDS and _is_colour_name(rows.entries[entry_id])
+        value = researched(
+            row, check, keeps_pages=row["field"] in COLOUR_FIELDS, reliable_sites=rows.reliable_sites if has_second_way else (),
+        )
         if slot == ORIGINAL_NAME:
             value["language"] = row["language"]
         if "credit_note" in row:
@@ -462,18 +481,23 @@ def _in_order(families):
     return sorted(families, key=FAMILY_IDS.index)
 
 
-def researched(row, check, keeps_pages=False):
+def _is_colour_name(entry):
+    return is_within(entry, COLOUR_CATEGORY) and not is_within(entry, COMBINATION_CATEGORY)
+
+
+def researched(row, check, keeps_pages=False, reliable_sites=()):
     """Return the record value of a row of research.jsonl, or of one with the same fields.
 
     `check` is the check of the row as it is now, or None. An unverified value
     names only the books among its references, or all of them if it `keeps_pages`.
+    One page on `reliable_sites` is enough to verify it.
     """
     content = _in_order(row["value"]) if row["field"] == "families" else row["value"]
     origin = _main_language(row["origin_language"])
     references = sorted(
         row["references"], key=lambda page: (_main_language(page["language"]) != origin, page["language"], page["url"])
     )
-    if not _is_verified(row, check):
+    if not _is_verified(row, check, reliable_sites):
         kept = [page for page in references if keeps_pages or _is_book(page["url"])]
         return _value(content, RESEARCH_SOURCE, "ai", references=kept)
     return _value(content, RESEARCH_SOURCE, "ai", "ai", references, row["origin_language_note"])
@@ -485,10 +509,19 @@ def _site(url):
     The Wikipedias of all languages are one, as they copy from each other.
     """
     host = _page(url)[0]
-    return "wikipedia.org" if host.endswith(".wikipedia.org") else host
+    return WIKIPEDIA if host.endswith(f".{WIKIPEDIA}") else host
 
 
-def _is_verified(row, check):
+def _is_reliable(url, origin_language, sites):
+    """Return whether the page is on one of `sites`; of Wikipedia only the edition in the origin language is."""
+    host, path, _ = _page(url)
+    if _site(url) == WIKIPEDIA:
+        return WIKIPEDIA in sites and host == f"{_main_language(origin_language)}.{WIKIPEDIA}"
+    parts = [site.partition("/") for site in sites]
+    return any(host == site_host and path.startswith(slash + start) for site_host, slash, start in parts)
+
+
+def _is_verified(row, check, reliable_sites):
     if check is None or check["result"] != "supported":
         return False
     if row["value"] == []:
@@ -499,6 +532,8 @@ def _is_verified(row, check):
         return _main_language(row["language"]) in languages
     if row["field"] in ONE_PAGE_FIELDS:
         return bool(pages)
+    if pages and all(_is_reliable(page["url"], row["origin_language"], reliable_sites) for page in row["references"]):
+        return True
     # With two hosts and two languages, some two pages differ in both.
     hosts = {_site(page["url"]) for page in pages}
     origin_settled = _main_language(row["origin_language"]) in languages or row["origin_language_note"] is not None
@@ -675,6 +710,7 @@ class _Files:
         self.decisions = read_checked(inputs, "records/stylebook-decisions.jsonl", self._decision_key).values()
         self.research = read_checked(inputs, "records/research.jsonl", self._research_key).values()
         self.checks = read_checked(inputs, "records/checks.jsonl", self._check_key)
+        self.reliable_sites = read_checked(inputs, "records/reliable-sites.jsonl", _site_key)
         self.corrections = read_checked(inputs, "records/corrections.jsonl", self._correction_key).values()
         self.required = read_checked(inputs, "records/required.jsonl", self._required_key).values()
         self.evidence = read_checked(inputs, "records/synonym-evidence.jsonl", self._evidence_key).values()
@@ -870,6 +906,17 @@ class _Files:
         _check(type(row["derived_from"]) is list, "derived_from is no list")
         unknown = sorted({source, *row["derived_from"]} - self._sources)
         _check(not unknown, f"sources.json lacks {', '.join(unknown)}")
+
+
+def _site_key(row):
+    check_fields(row, "site", "kind", "reason", "about")
+    site = row["site"]
+    is_plain = re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+(/\S*[^/\s])?", site) and not site.startswith("www.")
+    _check(is_plain, f"{site!r} is not written as host or host/path, without scheme and www.")
+    _check(row["kind"] in SITE_KINDS, f"unknown kind {row['kind']!r}")
+    check_text(row["reason"])
+    _check_address(row["about"])
+    return site
 
 
 def _check(condition, reason):

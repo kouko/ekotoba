@@ -62,3 +62,4 @@ Wave 2 — the words.
 2. Data files are shared by the batch tasks, so batches are imported one at a time; word batches also touch selection, decisions, style-terms, design-words and the test snapshot.
 3. Spec wording "uses and origin" of a combination means its history; the name origin goes in name_origin.
 4. user-decided — field design principles go into guide.md (W1-03): one meaning one field and format; kind-only fields only where meaningful; links stored one way.
+5. user-decided — one checked reliable source verifies a colour name's four texts (2026-12-30). W2-02 adds `inputs/records/reliable-sites.jsonl` and judges imported batches again. Rows also citing an unlisted site stay unverified.

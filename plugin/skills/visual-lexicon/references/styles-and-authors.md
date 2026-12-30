@@ -99,10 +99,12 @@ whose texts do not mention it may be missing.
 
 - **已查證**: AI compared the value with independent sources in at least two languages. No
   person did. For the region, period, reading, reference colour or member colours of a colour
-  name or combination, one source is enough.
+  name or combination, one source is enough. For the traits, background, name origin and
+  cultural meaning of a colour name, one reliable source, such as a dictionary, can be enough;
+  the sources shown tell which it was.
 - **人工修正**: the user set this value. Do not call it checked against sources.
 - **未查證**: not compared with other sources, or the sources found do not settle it, for
-  example because the independent ones are all in one language. It may be wrong. Most such
+  example because the independent ones are all in one language and not known to be reliable. It may be wrong. Most such
   values come from one dataset or from AI.
 
 Another pair of marks concerns other things:

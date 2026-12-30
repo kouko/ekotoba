@@ -12,7 +12,7 @@ from test_build_decisions import add_rows
 from test_dataset import edit_record
 from test_real_dataset import DATA
 from test_records import (  # noqa: F401 (stored is a fixture)
-    RECORD_CLAIMS, add_checked, banned_page, check, page, require, research, source_paraphrase, source_quote, stored,
+    RECORD_CLAIMS, TERM, add_checked, banned_page, check, page, require, research, source_paraphrase, source_quote, stored, wikipedia,
 )
 
 # Below LAST_ID_BEFORE_DESIGN: a colour has a record for its place alone.
@@ -22,6 +22,13 @@ PERIOD = {"name": "平安", "from": 794, "to": 1185, "region": "japan", "kind": 
 MEMBERS = [{"colour": RED, "wording": "紅", "role": "outer"}, {"colour": None, "wording": "蘇芳", "role": None}]
 COLOUR_CLAIMS = RECORD_CLAIMS + [claim(key, "names", key, "wikidata", "en") for key in ("madder red", "red over sappan")]
 TERMS = "records-terms.jsonl"
+SITES = "records/reliable-sites.jsonl"
+MUSEUM = {
+    "site": "ja.example.org", "kind": "institution", "reason": "An invented museum.",
+    "about": "https://ja.example.org/about",
+}
+WIKIPEDIA = {**MUSEUM, "site": "wikipedia.org", "kind": "encyclopedia"}
+ONE_PAGE = [page("ja")]
 
 
 @pytest.fixture
@@ -97,6 +104,59 @@ def test_unverified_new_field_keeps_its_page(colours, out):  # noqa: F811
     # What nobody checked does not hold back a required word.
     require(colours, RED, "term")
     assert build(colours, COLOUR_CLAIMS, out).unverified_required == []
+
+
+@pytest.mark.parametrize(
+    ("entry_id", "field", "references", "verified_by"),
+    [
+        (RED, "visual_traits", ONE_PAGE, "ai"),
+        (RED, "historical_background", ONE_PAGE, "ai"),
+        (RED, "name_origin", ONE_PAGE, "ai"),
+        (RED, "cultural_meaning", ONE_PAGE, "ai"),
+        (RED, "visual_traits", [wikipedia("ja")], "ai"),
+        (RED, "visual_traits", [wikipedia("en")], None),
+        (RED, "visual_traits", [page("ja", "shop")], None),
+        (RED, "visual_traits", [page("ja"), page("ja", "shop")], None),
+        (RED, "visual_traits", [{**page("ja"), "url": "https://ja.example.org.shop.example/page"}], None),
+        (PAIR, "visual_traits", ONE_PAGE, None),
+        (TERM, "visual_traits", ONE_PAGE, None),
+    ],
+    ids=["traits", "background", "name-origin", "meaning", "origin-wikipedia", "other-wikipedia", "unlisted",
+         "listed-beside-unlisted", "host-that-only-begins-alike", "combination", "ordinary-word"],
+)
+def test_one_reliable_source_verifies_only_a_text_of_a_colour_name(  # noqa: F811
+    colours, out, entry_id, field, references, verified_by,
+):
+    add_rows(colours, SITES, MUSEUM, WIKIPEDIA)
+    fields = {"visual_traits", field}  # a background needs traits beside it
+    add_checked(colours, *(
+        research(entry_id, name, language, f"{name} {language}", references=references)
+        for name in sorted(fields) for language in ("zh", "ja", "en")
+    ))
+
+    build(colours, COLOUR_CLAIMS, out)
+
+    texts = load(out).records[entry_id][field]
+    assert {text["verified_by"] for text in texts.values()} == {verified_by}
+
+
+@pytest.mark.parametrize(
+    ("rows", "named"),
+    [
+        ([{**MUSEUM, "kind": "shop"}], "unknown kind 'shop'"),
+        ([{**MUSEUM, "reason": " "}], "a text is blank"),
+        ([{**MUSEUM, "about": "the museum"}], "no web address"),
+        ([{**MUSEUM, "site": "https://www.example.org/"}], "is not written as host or host/path"),
+        ([MUSEUM, MUSEUM], "occurs twice"),
+    ],
+    ids=["kind", "reason", "about", "site", "twice"],
+)
+def test_malformed_reliable_site_stops_the_build(colours, out, rows, named):  # noqa: F811
+    add_rows(colours, SITES, *rows)
+
+    with pytest.raises(BuildError, match="reliable-sites.jsonl") as error:
+        build(colours, COLOUR_CLAIMS, out)
+    assert named in str(error.value)
 
 
 @pytest.mark.parametrize(

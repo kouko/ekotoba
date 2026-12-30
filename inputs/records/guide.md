@@ -274,6 +274,9 @@ If you find none, return no row and say what you searched.
 **Five fields of colours** need one source instead: `regions`, `periods`, `readings`,
 `reference_colour` and `colour_sets`, as "Colour names and colour combinations" in part 4 says.
 
+**The four texts of a colour name** can also be verified by one reliable source, as "One
+reliable source" in part 4 says. This does not hold for a combination or any other word.
+
 If you cannot meet the rule, do not lower it. Return no row for that value and say
 what you searched; the main agent then takes a spare from part 7. The texts of colours are an
 exception, which "Colour names and colour combinations" in part 4 gives.
@@ -596,8 +599,9 @@ the words to enter, with the pages that name them. The main agent sets `outcome`
 colours the table replaces what they say about content. Their rules on evidence still hold:
 every statement stands on a page, a cause is joined to a result only where a page joins them,
 and no word stands that shows nothing. All four texts follow the rule of part 3 on two sources
-and two languages. When, after a search in both languages, the pages do support a text but are
-too few or all in one language, return the row with those pages: it is published as 未查證.
+and two languages; for a colour name, "One reliable source" below gives a second way. When, after
+a search in both languages, the pages do support a text but meet neither, return the row with
+those pages: it is published as 未查證.
 Cite no page that supports nothing in the row. A page about the pigment or dye supports an entry only
 when a page connects that material with this colour name.
 
@@ -611,6 +615,41 @@ when a page connects that material with this colour name.
 
 `name_origin`, `cultural_meaning` and `historical_background` each need `zh`, `ja` and `en`, or
 none. A text may be shorter than the table under "Languages" says when the sources say little.
+
+**One reliable source** (user, 2026-12-30). Only for `visual_traits`, `historical_background`,
+`name_origin` and `cultural_meaning` of a colour name, not of a combination.
+
+1. For every word, search the origin language and a second language first. Say in your answer
+   what you searched. Two sources in two languages that meet the rule of part 3 come first.
+2. When you do not find them, one reliable source that supports the whole text is enough, once
+   a separate checker confirms it. The checker sets `supported` when the page supports every
+   statement; that there is only one source is then no reason for `unsupported`.
+3. Reliable is only a site in `inputs/records/reliable-sites.jsonl`. Its `kind` is `dictionary`,
+   `encyclopedia`, `institution` (academic or museum) or `publisher` (a named specialist
+   publisher). Of Wikipedia only the edition in the `origin_language` of the row counts, so write
+   there the language in which the colour name arose, not that of your text.
+4. In this way every page in `references` must be on such a site, because the check does not
+   tell which page supports which statement. When a listed page supports the whole text, leave
+   an unlisted one out; when a statement stands only on the unlisted page, leave the statement
+   out or return the row as it is, as 未查證.
+
+The list is also how a new site gets added. Open the page that shows who runs the site, then
+add one row with `site`, `kind`, `reason` and `about`, that page. Limit `site` to a part of the
+host when other parts are a shop, a blog or course work. The build refuses a row that is
+incomplete. A site whose operator or author you cannot establish, a page that may be written by
+AI, a shop and a repost get no row. Refused on 2026-12-30:
+
+| sites | why |
+|---|---|
+| `zdic.net` | its about page names nobody who runs it |
+| `en.wiktionary.org`, `zh.wikisource.org` | written or copied by volunteers without named authors; the user's exception is for Wikipedia only |
+| `i-iro.com` | also a shop; its author's books are on colour therapy and colouring, and the site says that older articles are still being checked |
+| `colors.japanesewithanime.com` | by a learner of Japanese, as the site says |
+| `jiemian.com`, `thepaper.cn`, `m.gmw.cn`, `chinanews.com.cn` | news sites; the pages cited are reposts or guest posts |
+| `ourchinastory.com` | a popular media site of a cultural body, not an academic institution |
+| `epson.jp`, `fujifilm-x.com`, `printing-glossary.com` | makers and a printing company, none of the four kinds |
+| `pmc.ncbi.nlm.nih.gov` | an archive of many publishers, so the site says nothing about one page |
+| `hpu.edu` | the page about its working papers could not be opened |
 
 **One-source fields.** `regions`, `periods`, `readings`, `reference_colour` and `colour_sets`
 need one page, in any language, that states the value for the colour of this culture. A second
