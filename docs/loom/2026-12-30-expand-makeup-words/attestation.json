@@ -1,0 +1,108 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-expand-makeup-words",
+  "content_digest": "663478223306036bc76bf936c1b64f512f472c72",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8"
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "The behaviour defects found (wrong name citations, unsupported verified marks, missing quote rows, model-side skill triggering) need the live web pages or a live model to detect, so no committed case would measure them."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "r-code",
+      "vendor": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "lens": "code",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "8a7bec4f1ad895a832dd14e5633de40f9f3effbf",
+      "review_target_sha": "a7b4722a3e5630365a12689e1c9289093f22279b",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS_WITH_NOTES — a rebuild from inputs matched the committed data at 5444c41, and the data is unchanged since; the eight re-cited pages, the other web sources and the book page images were not opened",
+        "naming": "PASS",
+        "tests": "PASS — tests/test_real_dataset.py ran at 5444c41, 123 passed; no test or code file changed since",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "N/A — no new call into an external API, SDK, tool or CLI; only data, tests and records changed",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — the repository has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "docs/loom/2026-12-30-expand-makeup-words/research/text-outcomes.jsonl:275",
+          "text": "note (non-blocking): the reason for ek-003789 calls the Chinese description older content from before this change, but this change edited that visual_traits text (it removed 或細弓形).",
+          "fix": "Say that the Chinese text was trimmed in this change and has not been checked since."
+        },
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "docs/loom/2026-12-30-expand-makeup-words/plan.md:24",
+          "text": "note (non-blocking): the plan still lists look-text-names-supported-parts, unsupported-part-absent and book-page-shown as test cases for this task, and the tests that carried those names were removed.",
+          "fix": "Note on that line that A4 rests on the recorded text checks, and that book page display is covered by the existing generic test at tests/test_cli_entry.py:128-145."
+        }
+      ]
+    },
+    {
+      "reviewer": "r-docs",
+      "vendor": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "lens": "docs",
+      "verdict": "PASS",
+      "reviewed_sha": "8a7bec4f1ad895a832dd14e5633de40f9f3effbf",
+      "review_target_sha": "a7b4722a3e5630365a12689e1c9289093f22279b",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "da6a3444098c93b4e16d9824617746c81b28646b",
+  "tested_commit": "a7b4722",
+  "reviewed_commit": "bddf94e0563e450c2efc8da991130f73cf6de58a",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    }
+  ]
+}
