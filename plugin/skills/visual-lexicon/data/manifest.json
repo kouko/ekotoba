@@ -1,6 +1,6 @@
 {
   "files": {
-    "catalogue.json": "477e0e1b2942394e0d47aead44a5d8c2f19a9781aa2504b6b41d16347adec940",
+    "catalogue.json": "32670cb3c972e20cb97b5a33ea32c8915e1824785209fb2039fb098e7f861769",
     "descriptions-amenorira.jsonl": "67fd88ebeb70887b8fd9a1f67b01862b3262feef67a04abdbb3db491742247e0",
     "descriptions-getty-aat.jsonl": "d09ae82303476c522315014aaae9171d46711770e3be80e5a0de8ecfa83d407d",
     "descriptions-wikipedia.jsonl": "c578eb22c6743394f79e493ea06fe2ad16ab4e495520850d541298e45b88e352",
@@ -8,7 +8,7 @@
     "held.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "records-creators.jsonl": "dff4c461ec40db913a756cc33f6202514469ea90aaa79926c3e237695c8f6425",
     "records-styles.jsonl": "d0f0b45e9169f1caf488a2f48b0859e1a871e9296f1661580f34628c7277714d",
-    "records-terms.jsonl": "b286fb5450d1812da2b6d5e9feda3048d4d4f78b88d41c3a6f4f6e2f74f2e79e",
+    "records-terms.jsonl": "eb19aa63c92692458d5d3be4738eff8ed58c063b4ba7531f426c8c2cba4c4794",
     "records-types.jsonl": "f57d9b6124bae68e3a40e97f85fec8c066dad9733a34e6c06f36e46523c04404",
     "retired.jsonl": "03860908869c835dfb36bec424b483316e65d58c91e051291d1d352faa0bc18c",
     "sources.json": "a658b270dac1d4be5088f2b31939c272022ca646dcfa552b5036181b21e4a125",
@@ -16,6 +16,8 @@
     "stock-characters-stock-character.jsonl": "7aba0a5ee84c65a4a803fbc6104f5d19cced998a4b199f22eeb159a40142c1bd",
     "visual-basics-body.jsonl": "2342e78137e96d799eeed9a7680590c06c789db2d4dcb453e9dfb99f8201bacb",
     "visual-basics-clothing.jsonl": "3b8397a19ac590e40333fa05b5b7045cf8de39ef6f0e54cc03056c9d040ea11e",
+    "visual-basics-colour-combination.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visual-basics-colour-name.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "visual-basics-composition.jsonl": "2a94a9e614c80a7fcdc3277a002a23161265875a9e886ebc8ba274ecf0ed4e79",
     "visual-basics-design.jsonl": "6da5e3f5a185bf2d789c30917b7ca78278cfd6115cb330f19b1e6fac8236a966",
     "visual-basics-face.jsonl": "111f507eebcf7db92c76634ea72338d6d5c28fbde3d8d212e5acdaf0b5a039d3",

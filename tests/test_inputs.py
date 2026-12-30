@@ -25,7 +25,7 @@ from test_selection import (  # noqa: F401 (root is a fixture)
 
 MAIN_CATEGORIES = [
     "subject", "body", "hair", "face", "pose", "clothing", "objects", "nature", "scene", "composition",
-    "light-colour", "style", "symbols", "overlays", "design",
+    "light-colour", "style", "symbols", "overlays", "design", "colour-name", "colour-combination",
 ]
 CREATOR_FIELDS = [
     "fine-art", "photography", "film", "animation", "comics", "illustration", "graphic-digital", "architecture",

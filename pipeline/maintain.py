@@ -172,7 +172,9 @@ SKILL = ROOT / "plugin" / "skills" / "visual-lexicon"
 sys.path.insert(0, str(SKILL))  # `python -m` finds only the packages in the repository root
 
 import ekotoba.dataset as lexicon
-from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, _check_type_links, load, name_languages, normalise
+from ekotoba.dataset import (
+    COLOUR_LISTS, LANGUAGES, TYPE_DOMAIN, TYPE_TEXTS, DatasetError, _check_type_links, load, name_languages, normalise,
+)
 from pipeline.build import (
     CATEGORY_FIELDS, CHANGES, DROP_FIELDS, LIST_FIELDS, TAG_FIELDS, TEXT_FIELDS, BuildError, build, claim_id,
     dropped_id, text_languages, value_hash,
@@ -216,7 +218,9 @@ OWN_SOURCE = "ekotoba"
 OPTIONAL_FILES = ("corrections.jsonl", "confirmations.jsonl", "references.jsonl", "dropped-claims.jsonl")
 RECORD_CORRECTIONS = "records/corrections.jsonl"
 RECORD_FIELDS = list(dict.fromkeys(field for field, _ in RECORD_SLOTS))
-RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created", "regional_form_of")
+RECORD_LISTS = ("families", "conditions", "techniques", "creators", "role", "created", "regional_form_of", *COLOUR_LISTS)
+# Their items have several parts, which one text on the command line cannot give.
+STRUCTURED_LISTS = ("periods", "colour_sets")
 EVIDENCE = "records/synonym-evidence.jsonl"
 ORIGIN_REASON = "角色典型的文化來源另外加上，不佔用原有的兩個次要分類"
 KINDS = {
@@ -971,6 +975,8 @@ def _corrected_record_value(arguments, values):
         return arguments.set
     if arguments.empty:
         return []
+    if field in STRUCTURED_LISTS:
+        raise Refused(f"{field} 的項目有好幾個部分，指令只能用 --empty；其他修正要寫入 {RECORD_CORRECTIONS}")
     if arguments.set is not None:
         raise Refused(f"{field} 是清單，要用 --add、--remove 或 --empty 修正")
     present = [item for value in values for item in _items(value)]
@@ -1376,6 +1382,8 @@ def _record_values(record, field, language):
     An entry has one original name, which is returned whatever the `language`.
     """
     content = (record or {}).get(field)
+    if field == "readings":
+        return [reading for reading in content or [] if reading["language"] == language]
     if language and field != "original_name":
         content = (content or {}).get(language)
     if (field, language) in LISTS:
@@ -1384,7 +1392,8 @@ def _record_values(record, field, language):
 
 
 def _items(value):
-    return value["value"] if type(value["value"]) is list else [value["value"]]
+    content = value["value"]
+    return [item if type(item) is str else _json(item) for item in (content if type(content) is list else [content])]
 
 
 def _values(entry, field, language):

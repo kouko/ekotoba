@@ -64,6 +64,8 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
                   accepts only null, which drops everything the sources gave
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
+colour-tables.json   optional: the regions and periods that the records of colours may
+                  name, as `pipeline.colour_records` describes them
 records/          optional, with stylebook.jsonl: the records of styles, terms and
                   creators. `pipeline.records` describes the files, and
                   `pipeline.type_records` types.jsonl, the types of the domain
@@ -153,6 +155,7 @@ from opencc import OpenCC
 
 import ekotoba.dataset as lexicon
 from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, load, normalise
+from pipeline.colour_records import read_tables
 from pipeline.files import read_rows
 from pipeline.records import FAMILIES, BuildError, read_records
 from pipeline.type_records import read_types
@@ -309,6 +312,7 @@ def build(inputs, claims, out):
         "description_files": sorted(description_files),
         "record_files": RECORD_FILES,
         "families": FAMILIES,
+        **read_tables(inputs),
     })
 
     unconfirmed = _unconfirmed(entries, core, records.verdicts, _origins(catalogue))
