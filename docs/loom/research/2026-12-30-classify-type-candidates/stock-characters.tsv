@@ -1,0 +1,2761 @@
+origin	sure	look_known	in_dataset	names	rows
+folklore	yes	yes	no	en:Amazon/ Shield maiden/ Valkyrie	8
+folklore	yes	yes	no	en:Angels and demons	9
+folklore	yes	yes	no	en:Blind seer	52
+folklore	yes	yes	no	en:Bogeyman/ monster under the bed	57
+folklore	yes	yes	no	en:Bogatyr / en:bogatyr / ja:ボガティーリ / zh:博加特耶尔	58,775
+folklore	yes	yes	yes	en:Damsel in distress / en:damsel in distress / ja:囚われの姫君 / zh:落難少女 / ko:비탄에 빠진 소녀 / ja:Damsel in distress	117,800,2225,2299
+folklore	yes	yes	no	en:Doppelgänger/lookalike/human clone	138
+folklore	yes	yes	no	en:Dream maker/Sandman	141
+folklore	yes	yes	no	en:Enchantress/Priestess/Sorceress	153
+folklore	yes	yes	no	en:Ghost	210
+folklore	yes	yes	no	en:Grim Reaper / ko:그림 리퍼	224,5984,13270
+folklore	yes	yes	no	en:Hag or Crone	233
+folklore	yes	yes	no	en:Headless horseman / en:Headless Horseman / ja:首なし騎士 / zh:無頭騎師 / ko:목 없는 기수	241,13318
+folklore	yes	yes	no	en:Loathly lady / en:loathly lady / ja:醜き婦人 / zh:讨厌的女士	302,804,4114
+folklore	yes	yes	no	en:Merpeople	339
+folklore	yes	yes	no	en:Mother Nature/Earth goddess	354
+folklore	yes	yes	no	en:Muse	356
+folklore	yes	yes	no	en:Mythological king/good king or queen	359
+folklore	yes	yes	yes	en:Prince Charming / en:prince charming / ja:プリンス・チャーミング / zh:白马王子 / ko:백마 탄 왕자 / zh:白馬王子	410,733,2230,2326,5489,6597
+folklore	yes	yes	no	en:Rightful king	435
+folklore	yes	yes	no	en:Santa Claus / ja:サンタクロース / zh:聖誕老人 / ko:산타클로스	443,13269
+folklore	yes	yes	no	en:Shapeshifter/skinwalker	459
+folklore	yes	yes	no	en:Succubus	491
+folklore	yes	yes	yes	en:Trickster / zh:行骗者	520,4079
+folklore	yes	yes	no	en:Vampire	537
+folklore	yes	yes	no	en:Village idiot / en:village idiot / ja:村の馬鹿者 / zh:村中白痴	542,816
+folklore	yes	yes	no	en:Werewolf or hellhound	554
+folklore	yes	yes	yes	en:Wicked stepmother	556
+folklore	yes	yes	no	en:Wise old man/Wizard	564
+folklore	yes	yes	no	en:Witch	565
+folklore	yes	yes	no	en:Death / ja:死神 / zh:死神 / ko:죽음의 의인화	588,6019,12408
+folklore	yes	yes	no	en:simpleton	618
+folklore	yes	yes	no	en:crone / ja:妖怪 / zh:老丑婆 / en:Crone	620,4111
+folklore	yes	yes	no	en:swan maiden / ja:羽衣伝説 / zh:天鵝少女 / ko:날개옷 설화 / en:Swan maiden	743,11132
+folklore	yes	yes	no	en:polenitsa	753
+folklore	yes	yes	no	en:White Lady / ja:白い貴婦人 / zh:白色貴婦人 / ko:화이트 레이디	798
+folklore	yes	yes	no	en:hag / ja:ハッグ / zh:鬼婆 (妖精) / ko:하그	823,7804
+folklore	yes	yes	no	en:Shinigami	1066
+folklore	yes	yes	no	en:Valkyrie	1067
+folklore	yes	yes	no	en:Demon	1110
+folklore	yes	yes	no	en:Tengu / ja:天狗 / en:tengu / zh:天狗 / ko:텐구	1232,12618,14167
+folklore	yes	yes	no	en:Angel	1254
+folklore	yes	yes	no	en:Yuki-onna / ja:雪女 / zh:雪女 / ko:설녀	1292,13034,13274
+folklore	yes	yes	no	en:Merperson	1378
+folklore	yes	yes	no	en:Genie	1475
+folklore	yes	yes	no	en:Oni	1498
+folklore	yes	yes	no	en:Jiangshi	1513
+folklore	yes	yes	no	en:Incubus	1596
+folklore	yes	yes	no	en:Fallen Angel	1852
+folklore	yes	yes	no	en:Zashiki-Warashi / ja:座敷童子 / en:Zashiki-warashi / zh:座敷童子 / ko:자시키와라시	1854,12364,14155
+folklore	yes	yes	no	en:Kappa	1931
+folklore	yes	yes	no	en:The Prophet	2112
+folklore	yes	yes	no	en:The Seer	2115
+folklore	yes	yes	no	ja:ドラゴンスレイヤー	2305
+folklore	yes	yes	no	ja:ブギーマン / en:Bogeyman / zh:僻奇 / ko:보기맨	2323,11661,13279
+folklore	yes	yes	no	ja:吸血鬼 / zh:吸血鬼	2357,4094
+folklore	yes	yes	no	ja:幽霊	2566
+folklore	yes	yes	no	ja:亡霊	2567
+folklore	yes	yes	no	ja:鬼 / zh:鬼	2568,4784
+folklore	yes	yes	yes	ja:山姥 / en:Yama-uba / zh:山姥 / ko:야마우바	2669,14162,14587
+folklore	yes	yes	no	ja:悪魔	2811
+folklore	yes	yes	no	ja:天邪鬼 / en:amanojaku / zh:天邪鬼 / ko:아마노자쿠	2859,13320
+folklore	yes	yes	no	zh:傻瓜伊万 / en:Ivan the Fool / ja:イワンのばか / zh:傻子伊凡 / ko:바보 이반	4072,13310
+folklore	yes	yes	yes	zh:仙女教母 / en:Fairy Godmother / en:fairy godmother / ja:フェアリー・ゴッドマザー	4112,13396,15261
+folklore	yes	yes	no	zh:亚马逊人	4119
+folklore	yes	yes	no	zh:神仙	4758
+folklore	yes	yes	no	zh:女仙	4759
+folklore	yes	yes	yes	zh:狐狸精	5021
+folklore	yes	yes	no	zh:狐貍精	5022
+folklore	yes	yes	no	zh:鮫人 / zh:鲛人	5361,6484
+folklore	yes	yes	no	zh:仙女	5467
+folklore	yes	yes	no	zh:殭屍 / zh:僵尸	5469,6453
+folklore	yes	yes	no	ko:박수	5744
+folklore	yes	yes	no	ko:만신	5748
+folklore	yes	yes	no	ko:의무	5758
+folklore	yes	yes	no	ko:허풍선이	5764
+folklore	yes	yes	no	ko:꾀쟁이 하인	5776
+folklore	yes	yes	no	ko:꼬마 명재판관	5777
+folklore	yes	yes	no	ko:바보 원님	5779
+folklore	yes	yes	no	ko:베르세르크	5996
+folklore	yes	yes	no	ko:스캴드메르	6006
+folklore	yes	yes	no	ko:좀비	6017
+folklore	yes	yes	no	ko:드루이드 / en:Druid / en:druid / ja:ドルイド (ダンジョンズ&ドラゴンズ) / ja:ドルイド / zh:德鲁伊 (魔兽世界)	6049,10598,15445,15454,15478
+folklore	yes	yes	no	ko:위저드 / zh:法师 / en:Wizard / en:wizard / ja:ウィザード / zh:法師 / zh:魔法师 / ko:위저드(캐릭터 클래스)	6059,6576,10606,15447,15457
+folklore	yes	yes	no	ko:용살자	6070
+folklore	yes	yes	no	ko:트릭스터	6071
+folklore	yes	yes	no	zh:傻女婿	6348
+folklore	yes	yes	no	zh:九尾狐	6483
+folklore	yes	yes	no	ko:신데렐라	6593
+folklore	yes	yes	no	ko:백마 탄 왕자님	6598
+folklore	yes	yes	no	ko:무속인	6649
+folklore	yes	yes	no	ko:신데렐라형	6669
+folklore	yes	yes	no	ja:妖狐	6788
+folklore	yes	yes	no	en:leprechaun	7816
+folklore	yes	yes	no	en:mermaid	7819
+folklore	yes	yes	no	en:merman	7820
+folklore	yes	yes	no	en:spectre	7838
+folklore	yes	yes	no	en:The Devil	7872
+folklore	yes	yes	no	en:Sorcerer / en:sorcerer / ja:ソーサラー / ko:소서러	10604,15450
+folklore	yes	yes	no	en:Warlock / en:warlock / ja:ウォーロック (ダンジョンズ&ドラゴンズ) / ko:워락	10605,15459
+folklore	yes	yes	no	en:Berserker	10641
+folklore	yes	yes	no	en:Mage	10643
+folklore	yes	yes	no	en:Monster Slayer	10793
+folklore	yes	yes	no	en:Jorōgumo	11051
+folklore	yes	yes	yes	en:Huli jing	11260
+folklore	yes	yes	no	en:Kitsune	11261
+folklore	yes	yes	no	en:Kumiho	11262
+folklore	yes	yes	no	en:Bakeneko	11272
+folklore	yes	yes	no	en:Onryō	11596
+folklore	yes	yes	no	en:Vengeful ghost	11599
+folklore	yes	yes	no	en:Banshee	11602
+folklore	yes	yes	no	en:Devil	11604
+folklore	yes	yes	no	en:Maenad	11622
+folklore	yes	yes	no	en:Dragon King	11761
+folklore	yes	yes	no	en:Jinn	11784
+folklore	yes	yes	no	en:Yurei	11828
+folklore	yes	yes	no	ja:悪鬼	11903
+folklore	yes	yes	no	ja:あまんじゃく	11928
+folklore	yes	yes	no	ja:鬼婆	12107
+folklore	yes	yes	no	ja:怨霊	12130
+folklore	yes	yes	no	ja:河童	12167
+folklore	yes	yes	no	ja:烏天狗	12197
+folklore	yes	yes	no	ja:鬼女	12230
+folklore	yes	yes	no	ja:人魚	12701
+folklore	yes	yes	no	ja:化け狸	12758
+folklore	yes	yes	no	ja:化け猫	12760
+folklore	yes	yes	no	ja:貧乏神	12840
+folklore	yes	yes	no	ja:雪女郎	13036
+folklore	yes	yes	no	zh:吉勒	13371
+folklore	yes	yes	no	en:Tchantchès / zh:昌切斯	13372
+folklore	yes	yes	no	en:Joaldun	13387
+folklore	yes	yes	no	en:Sack Man / ja:トルバラン	13388
+folklore	yes	yes	no	en:Touloulou	13394
+folklore	yes	yes	no	en:Felo	13422
+folklore	yes	yes	no	en:Jan Klaassen	13423
+folklore	yes	yes	no	en:Maskarita	13443
+folklore	yes	yes	no	en:Zaldiko	13457
+folklore	yes	yes	no	en:Cipotegato	13489
+folklore	yes	yes	no	en:Fairy Queen / ja:妖精の女王 / zh:精靈皇后	13492
+folklore	yes	yes	no	en:Lakhey / ja:ラケー	13501
+folklore	yes	yes	no	en:Boteiro	13519
+folklore	yes	yes	no	en:Cigarrón	13520
+folklore	yes	yes	no	ja:クレント	13521
+folklore	yes	yes	no	en:Momotxorro	13522
+folklore	yes	yes	no	en:Carnestoltes	13526
+folklore	yes	yes	no	en:Bedezi	13534
+folklore	yes	yes	no	en:Buhame	13535
+folklore	yes	yes	no	en:Entseinari	13536
+folklore	yes	yes	no	en:Gatüzain	13537
+folklore	yes	yes	no	en:Jauna eta Anderea	13538
+folklore	yes	yes	no	en:Kantiniersa	13539
+folklore	yes	yes	no	en:Kautera	13540
+folklore	yes	yes	no	en:Khestu	13541
+folklore	yes	yes	no	en:Küküllero	13542
+folklore	yes	yes	no	en:Laboraria eta Laborarisa	13543
+folklore	yes	yes	no	en:Marexal	13544
+folklore	yes	yes	no	en:Txerrero	13547
+folklore	yes	yes	no	en:Xorrotx	13548
+folklore	yes	yes	no	en:Zamalzain	13549
+folklore	yes	yes	no	en:Aintzindariak	13552
+folklore	yes	yes	no	en:China Morena	13556
+folklore	yes	yes	no	en:Zarrones	13573
+folklore	yes	yes	no	en:caganer / ja:カガネル / zh:加卡內	13678
+folklore	yes	yes	no	en:Peliqueiro	13679
+folklore	yes	yes	no	en:Kusillo	13699
+folklore	yes	yes	no	en:seeress / ja:ヴォルヴァ / zh:渥爾娃女巫 / ko:볼바	14832
+folklore	yes	yes	no	en:Noble outlaw	14998
+folklore	yes	yes	no	zh:巫医 / zh:巫醫	17325,17328
+folklore	yes	yes	no	zh:巫师 / zh:巫師	17326,17327
+folklore	yes	yes	no	zh:萨满 / zh:薩滿	18166,18175
+folklore	yes	yes	no	zh:戆大女婿 / zh:戇大女婿	20423,20424
+folklore	yes	no	no	en:Donor / en:donor / ja:恩寵譚	134,15163
+folklore	yes	no	no	en:Folk hero	186
+folklore	yes	no	no	en:Frozen/ Time Displaced Hero/ Sleeping King	193
+folklore	yes	no	no	en:Judas/ traitor	288
+folklore	yes	no	no	en:Prodigal son/ Black sheep	413
+folklore	yes	no	no	en:Jack / zh:傑克 / zh:杰克 / en:Jack (hero)	660,4078
+folklore	yes	no	no	en:false hero / ja:偽りの主人公 / zh:假英雄 / en:False hero	664,2805,4087
+folklore	yes	no	no	en:The Trickster	2077
+folklore	yes	no	no	en:The Herald	2119
+folklore	yes	no	no	en:The Herald of Doom	2148
+folklore	yes	no	no	en:The Shapeshifter	2161
+folklore	yes	no	yes	ja:トリックスター	2306
+folklore	yes	no	no	ja:偽の主人公	2804
+folklore	yes	no	no	ja:派遣者	2806
+folklore	yes	no	no	ja:偽のドナー	2807
+folklore	yes	no	no	ja:贈与者	2808
+folklore	yes	no	no	zh:民间英雄	4071
+folklore	yes	no	no	zh:赠送者 / en:Donor (fairy tale)	4160
+folklore	yes	no	no	zh:巧媳妇和傻女婿	4168
+folklore	yes	no	no	ko:바보사위	5762
+folklore	yes	no	no	ko:가짜열녀	5767
+folklore	yes	no	no	ko:조력자	5772
+folklore	yes	no	no	ko:파송자	5773
+folklore	yes	no	no	ko:바보며느리	5781
+folklore	yes	no	no	ko:바보형제	5782
+folklore	yes	no	no	ko:문화 영웅	6068
+folklore	yes	no	no	zh:機智巧女	6343
+folklore	yes	no	no	zh:巧言善辯型	6345
+folklore	yes	no	no	zh:巧媳婦	6347
+folklore	yes	no	no	ko:평강공주형	6670
+folklore	yes	no	no	ko:가짜 영웅	10588
+folklore	yes	no	no	ko:원조자 / fr:adjuvant	10592
+folklore	yes	no	no	ko:반대자 / fr:opposant	10593
+folklore	yes	no	no	en:Guardian of the Threshold	15337
+folklore	no	yes	no	en:Ferryman	176
+folklore	no	yes	no	en:Golem/Homunculus	217
+folklore	no	yes	no	en:Lotus eaters	311
+folklore	no	yes	no	en:Ogre	379
+folklore	no	yes	no	en:Prophet	415
+folklore	no	yes	no	en:Sin-eater	469
+folklore	no	yes	no	en:Troll	521
+folklore	no	yes	no	en:Black Arab / zh:黑色阿拉伯人	609
+folklore	no	yes	no	en:genie in a bottle	734
+folklore	no	yes	no	en:Fates / zh:命运三女神 / ko:운명의 세 여신	799
+folklore	no	yes	no	en:Barandales	891
+folklore	no	yes	no	en:Werewolf	1188
+folklore	no	yes	no	en:Cupid	1445
+folklore	no	yes	no	en:Nurarihyon	1517
+folklore	no	yes	no	en:Tanuki	1625
+folklore	no	yes	no	en:Jorougumo	1663
+folklore	no	yes	no	en:Rokurokubi / ja:ろくろ首 / zh:轆轤首 / ko:로쿠로쿠비	1755,13076,14187
+folklore	no	yes	no	en:Dullahan	1956
+folklore	no	yes	no	zh:神话国王 / en:Mythological king	4073
+folklore	no	yes	no	zh:方士	4760
+folklore	no	yes	no	zh:異僧	4762
+folklore	no	yes	no	zh:仙姑	4855
+folklore	no	yes	no	ko:선무당	5745
+folklore	no	yes	no	ko:강신무	5747
+folklore	no	yes	no	ko:방귀쟁이 며느리	5763
+folklore	no	yes	no	ko:성질 급한 사위	5783
+folklore	no	yes	no	ko:여우누이	5791
+folklore	no	yes	no	ko:우렁각시	5793
+folklore	no	yes	no	ko:아기장수	5796
+folklore	no	yes	no	ko:대지모신	6067
+folklore	no	yes	no	zh:天帝	6470
+folklore	no	yes	no	zh:花仙	6482
+folklore	no	yes	no	ko:바보온달형	6664
+folklore	no	yes	no	ja:神さま	6789
+folklore	no	yes	no	en:djinn	7782
+folklore	no	yes	no	en:golem / ja:ゴーレム / zh:魔像 / ko:골렘	7800,13266
+folklore	no	yes	no	en:gremlin	7802
+folklore	no	yes	no	en:imp	7810
+folklore	no	yes	no	en:pixie	7831
+folklore	no	yes	no	en:satyr	7835
+folklore	no	yes	no	en:wraith	7853
+folklore	no	yes	no	en:Undine	11173
+folklore	no	yes	no	en:Ningyo	11182
+folklore	no	yes	no	en:Nekomata	11274
+folklore	no	yes	no	en:Lamia / ja:ラミアー / zh:拉米亞 / ko:라미아	11501,13280
+folklore	no	yes	no	en:Dhampir	11539
+folklore	no	yes	no	en:Hitotsume-kozou	11557
+folklore	no	yes	no	en:Noppera-bō	11563
+folklore	no	yes	no	en:Kuchisake-onna	11584
+folklore	no	yes	no	en:Sandman / ja:ザントマン / zh:沙人 / ko:샌드맨	11614,13304
+folklore	no	yes	no	en:Cherub	11644
+folklore	no	yes	no	en:Tennin	11646
+folklore	no	yes	no	en:Father Time	11651
+folklore	no	yes	no	en:Baba Yaga / ja:バーバ・ヤーガ / zh:芭芭雅嘎 / ko:바바 야가	11653,13767
+folklore	no	yes	no	en:Rusalka	11719
+folklore	no	yes	no	en:Undine/Ondine	11724
+folklore	no	yes	no	en:Ondine	11753
+folklore	no	yes	no	en:Revenant	11820
+folklore	no	yes	no	en:Bhoot	11829
+folklore	no	yes	no	en:Pontianak / ja:ポンティアナック / zh:龐蒂雅娜 / ko:쿤틸라낙	11839,13322
+folklore	no	yes	no	ja:生霊	11941
+folklore	no	yes	no	ja:産女 / en:Ubume / zh:产女 / ko:우부메	12021,14179
+folklore	no	yes	no	ja:鬼娘	12110
+folklore	no	yes	no	ja:女天狗	12126
+folklore	no	yes	no	ja:餓鬼	12140
+folklore	no	yes	no	ja:ガメ（河童）	12191
+folklore	no	yes	no	ja:鬼神	12231
+folklore	no	yes	no	ja:小鬼	12435
+folklore	no	yes	no	ja:絡新婦	12446
+folklore	no	yes	no	ja:死霊	12455
+folklore	no	yes	no	ja:大天狗	12524
+folklore	no	yes	no	ja:生剥	12680
+folklore	no	yes	no	ja:ぬらりひょん	12711
+folklore	no	yes	no	ja:猫又	12722
+folklore	no	yes	no	ja:疫病神	12977
+folklore	no	yes	no	en:straw bear	13331
+folklore	no	yes	no	en:wicked fairy godmother	13335
+folklore	no	yes	no	en:Father Christmas / ja:ファーザー・クリスマス	13346
+folklore	no	yes	no	en:Hörelibajass	13348
+folklore	no	yes	no	en:Silvesterklaus	13353
+folklore	no	yes	no	en:Big Bad Wolf / ja:ビッグバッドウルフ / zh:大灰狼	13368
+folklore	no	yes	no	en:Pierke Pierlala	13375
+folklore	no	yes	no	en:The Prince	13409
+folklore	no	yes	no	en:Rollate	13474
+folklore	no	yes	no	en:Tarlisu	13475
+folklore	no	yes	no	en:Hobby horse	13497
+folklore	no	yes	no	en:Wolf Leader	13527
+folklore	no	yes	no	en:Old Lady Lent	13529
+folklore	no	yes	no	ja:ミエル・オチン	13546
+folklore	no	yes	no	en:Tololo	13553
+folklore	no	yes	no	en:Generale (Historical Carnival of Ivrea)	13671
+folklore	no	yes	no	en:Mugnaia (Ivrea Carnival)	13672
+folklore	no	yes	no	en:Zambrona	13677
+folklore	no	yes	no	en:Cinderella / ja:シンデレラ / zh:辛德瑞拉	13686
+folklore	no	yes	no	en:Sacamantecas	13698
+folklore	no	yes	no	en:Schnappviech	13701
+folklore	no	yes	no	en:Watcher / ja:グリゴリ / zh:看守天使 / ko:그리고리	13761
+folklore	no	yes	no	en:Shayatin / ja:シャヤーティーン / zh:晒衣陀乃 / ko:샤이탄	13778
+folklore	no	yes	no	en:destroying angel / ja:滅びの使者 / zh:滅命天使	13861
+folklore	no	yes	no	en:The Genie of the Lamp	13988
+folklore	no	yes	no	en:Divine twins / zh:神圣双生子 / ko:신성한 쌍둥이 신	14714
+folklore	no	yes	no	en:sky father / ja:天父神 / zh:天空之父 / ko:천공신	14850
+folklore	no	no	no	en:Gatekeeper/game show host/Riddler	202
+folklore	no	no	no	en:Vasily	608
+folklore	no	no	no	en:youngest son / zh:小儿子 / en:Youngest son	833,4075
+folklore	no	no	no	en:Messiah	1905
+folklore	no	no	no	en:herald	2039
+folklore	no	no	no	en:samaritan	2062
+folklore	no	no	no	ja:文化英雄	2327
+folklore	no	no	no	ja:動物の化身	2571
+folklore	no	no	no	ko:계모	5820
+folklore	no	no	no	ko:천부신	6072
+folklore	no	no	no	zh:處事機伶型	6344
+folklore	no	no	no	zh:解語花型	6346
+folklore	no	no	no	en:poltergeist	7832
+folklore	no	no	no	ja:送り狼	12082
+folklore	no	no	no	ja:覚	12366
+folklore	no	no	no	en:Jezebel	13554
+folklore	no	no	no	en:changeling / ja:取り替え子 / zh:調換兒 / ko:체인질링	13811
+folklore	no	no	no	zh:孝女	19000
+folklore	no	no	no	zh:孝子	19001
+general	yes	yes	no	en:Big eater	42
+general	yes	yes	no	en:Blind warrior	53
+general	yes	yes	no	en:Brat/ prankster	65
+general	yes	yes	no	en:Bully	68
+general	yes	yes	no	en:{{anchor|curmudgeon}} Curmudgeon/Malcontent/Misanthrope	115
+general	yes	yes	no	en:Exorcist/Paranormal investigator/Occultist	163
+general	yes	yes	no	en:Flunky/Vizier/Evil Advisor	183
+general	yes	yes	no	en:Gentle giant	206
+general	yes	yes	no	en:Glutton	214
+general	yes	yes	no	en:Guru/Fakir/cult leader	227
+general	yes	yes	no	en:Healer / ko:힐러 / zh:治疗师	237,6062,15451
+general	yes	yes	no	en:Hero / heroine	239
+general	yes	yes	no	en:Loner	307
+general	yes	yes	no	en:Malcontent/Misanthrope	324
+general	yes	yes	no	en:Matchmaker	336
+general	yes	yes	no	en:Mother's boy / en:mother's boy / ja:マザーコンプレックス / zh:妈宝 / ko:마마보이 / zh:媽寶	353,791,2896,4818,4820
+general	yes	yes	no	en:Necromancer/ sorcerer/ black magician	363
+general	yes	yes	no	en:Optimist/ Pessimist	380
+general	yes	yes	no	en:Outlaw/ bandit	385
+general	yes	yes	no	en:Player/ adulterer/ polygamist	403
+general	yes	yes	no	en:Psychic	416
+general	yes	yes	no	en:Ronin, drifter or gunfighter	439
+general	yes	yes	no	en:Shaman / en:shaman / ja:シャーマン	458,15473
+general	yes	yes	no	en:Strong man/Brute	490
+general	yes	yes	no	en:Thug	505
+general	yes	yes	no	en:Tomboy / en:tomboy / ja:お転婆 / zh:男人婆 / ko:톰보이	510,770,2262,6022
+general	yes	yes	no	en:Underground doctor	529
+general	yes	yes	no	en:Villain / en:villain / ja:悪役 / zh:反派 / ko:악당 / ko:빌런	543,822,2255,5899,6009,6471,6693
+general	yes	yes	no	en:Zealot / Fanatic /Inquisitor	573
+general	yes	yes	no	en:jester / ja:宮廷道化師 / zh:弄臣 / ko:궁정 광대	592
+general	yes	yes	no	en:outlaw / ja:アウトロー	607
+general	yes	yes	no	en:hero / ja:架空のヒーロー / zh:英雄 / en:Hero / ja:ヒーロー / ko:영웅 / fr:heros	639,915,2317,6063,10587,14674
+general	yes	yes	no	en:American mappillai	647
+general	yes	yes	no	en:gag character	655
+general	yes	yes	no	en:Bahadur	686
+general	yes	yes	no	en:Ramu kaka	687
+general	yes	yes	no	en:sage / ja:セージ / zh:圣人	796
+general	yes	yes	yes	en:wise old man / ja:賢者 / zh:年長智者 / ko:현자	803,2234,2280,6029
+general	yes	yes	no	en:İbiş	905
+general	yes	yes	no	en:Magician	913
+general	yes	yes	no	en:Thief / ja:シーフ / ko:도둑 / en:thief / zh:盗贼	1049,2289,6048,15432
+general	yes	yes	no	en:Assassin / ko:암살자 / en:assassin	1054,6057,15440
+general	yes	yes	no	en:Alchemist / en:alchemist / ja:錬金術師	1129,15477
+general	yes	yes	no	en:Womanizer	1241
+general	yes	yes	no	en:Exorcist	1308
+general	yes	yes	no	en:Feral Child	1537
+general	yes	yes	no	en:Fortune Teller	1546
+general	yes	yes	no	en:Hermit	1547
+general	yes	yes	no	en:Monster Hunter	1897
+general	yes	yes	no	en:wanderer	2045
+general	yes	yes	no	en:gossip	2053
+general	yes	yes	no	en:sycophant	2065
+general	yes	yes	no	en:temptress	2066
+general	yes	yes	no	en:The Sage	2083
+general	yes	yes	no	en:The Jester	2085
+general	yes	yes	no	en:The Healer	2087
+general	yes	yes	no	en:The Scholar	2096
+general	yes	yes	no	en:The Warrior	2097
+general	yes	yes	no	en:The Seducer	2103
+general	yes	yes	no	en:The Monster	2106
+general	yes	yes	no	en:The Mercenary	2118
+general	yes	yes	no	en:The Wanderer	2132
+general	yes	yes	no	en:The Gambler	2136
+general	yes	yes	no	en:The Conqueror	2140
+general	yes	yes	no	en:The Philosopher	2142
+general	yes	yes	no	en:The Pilgrim	2145
+general	yes	yes	no	en:The Carefree Spirit	2149
+general	yes	yes	no	en:The Monster Hunter	2162
+general	yes	yes	no	en:The Hermit	2164
+general	yes	yes	no	zh:搞笑人物	2238
+general	yes	yes	no	zh:醉漢	2248
+general	yes	yes	no	ja:魔法使い	2341
+general	yes	yes	no	ja:悪女	2816
+general	yes	yes	no	ja:無法者	3030
+general	yes	yes	no	zh:海贼 / en:Pirates in popular culture / zh:海賊	4084,17754,17755
+general	yes	yes	no	zh:书呆子	4132
+general	yes	yes	no	zh:野孩子	4150
+general	yes	yes	no	zh:娘娘腔	4156
+general	yes	yes	no	zh:傻瓜 / en:Fool (stock character)	4162
+general	yes	yes	no	zh:無賴	4777
+general	yes	yes	no	zh:刺客	4797
+general	yes	yes	yes	zh:恶女 / zh:惡女	4972,4975
+general	yes	yes	no	zh:悍妇 / zh:悍婦	4973,4974
+general	yes	yes	no	zh:泼妇 / zh:潑婦	5013,5018
+general	yes	yes	no	zh:辣妹	5108
+general	yes	yes	no	zh:长舌妇 / zh:長舌婦	5119,5120
+general	yes	yes	no	zh:媒人	5464
+general	yes	yes	no	zh:富家子弟	5471
+general	yes	yes	no	zh:假小子	5487
+general	yes	yes	yes	zh:遇险少女	5490
+general	yes	yes	no	zh:反派角色	5495
+general	yes	yes	no	zh:纯粹的邪恶反派角色	5506
+general	yes	yes	no	zh:女反派角色	5507
+general	yes	yes	no	ko:간신	5821
+general	yes	yes	no	ko:자객	5847
+general	yes	yes	no	ko:도적	5862
+general	yes	yes	no	ko:마적	5865
+general	yes	yes	no	ko:산적	5866
+general	yes	yes	no	ko:최종보스	5886
+general	yes	yes	no	ko:남장여자	5887
+general	yes	yes	no	ko:스승	5904
+general	yes	yes	no	ko:괴짜 교수	5926
+general	yes	yes	no	ko:졸부	5971
+general	yes	yes	no	ko:곤경에 빠진 아가씨	5979
+general	yes	yes	no	ko:야생아	6012
+general	yes	yes	no	ko:말괄량이	6046
+general	yes	yes	no	ko:마법사	6052
+general	yes	yes	no	ko:기생	6104
+general	yes	yes	no	ko:책사	6110
+general	yes	yes	no	ko:악녀	6113
+general	yes	yes	no	ko:바람둥이	6620
+general	yes	yes	no	ko:여전사	6638
+general	yes	yes	no	ko:폭군	6651
+general	yes	yes	no	ko:익살꾼	6712
+general	yes	yes	no	ko:형사	6738
+general	yes	yes	no	ko:여성 형사	6747
+general	yes	yes	no	ko:살인마	6749
+general	yes	yes	no	ko:신입형사	6755
+general	yes	yes	no	ko:반항아	6783
+general	yes	yes	no	ko:연쇄살인범	6784
+general	yes	yes	no	en:The Fool	7857
+general	yes	yes	no	en:The Magician	7858
+general	yes	yes	no	en:The Papess/High Priestess	7859
+general	yes	yes	no	en:The Empress	7860
+general	yes	yes	no	en:The Emperor	7861
+general	yes	yes	no	en:The Pope/Hierophant	7862
+general	yes	yes	no	en:Demon Hunter	10843
+general	yes	yes	no	en:The High Priestess	10916
+general	yes	yes	no	en:The Hierophant	10919
+general	yes	yes	no	en:master swordsman	13241
+general	yes	yes	no	en:warrior poet	13263
+general	yes	yes	no	zh:仆人 / zh:僕人	16795,16898
+general	yes	yes	no	zh:半仙	17048
+general	yes	yes	no	zh:地理先生	17157
+general	yes	yes	no	zh:奴才	17217
+general	yes	yes	no	zh:家僮	17270
+general	yes	yes	no	zh:家僮仔	17271
+general	yes	yes	no	zh:密探	17279
+general	yes	yes	no	zh:小丑仔	17297
+general	yes	yes	no	zh:暗探	17631
+general	yes	yes	no	zh:暗杀者 / zh:暗殺者	17632,17634
+general	yes	yes	no	zh:杀手 / zh:殺手	17662,17722
+general	yes	yes	no	zh:武士	17714
+general	yes	yes	no	zh:海匪	17753
+general	yes	yes	no	zh:特务 / zh:特務	17807,17808
+general	yes	yes	no	zh:相命仙	17890
+general	yes	yes	no	zh:看命仙	17891
+general	yes	yes	no	zh:看命先生	17892
+general	yes	yes	no	zh:相命的	17893
+general	yes	yes	no	zh:相命者	17894
+general	yes	yes	no	zh:睇相佬	17898
+general	yes	yes	no	zh:算命仔	17978
+general	yes	yes	no	zh:算命仙	17979
+general	yes	yes	no	zh:算命佬	17980
+general	yes	yes	no	zh:算命先生	17981
+general	yes	yes	no	zh:算命家	17982
+general	yes	yes	no	zh:管家	17983
+general	yes	yes	no	zh:草寇	18156
+general	yes	yes	no	zh:草賊 / zh:草贼	18157,18158
+general	yes	yes	no	zh:騎士 / zh:骑士	18484,18485
+general	yes	yes	no	zh:大小姐	18840
+general	yes	yes	no	zh:少爷 / zh:少爺	19142,19143
+general	yes	yes	no	zh:吟游诗人 / zh:吟遊詩人	19840,19841
+general	yes	no	no	en:Archenemy/ Nemesis	21
+general	yes	no	no	en:Chosen one	88
+general	yes	no	no	en:Evil uncle/Aunt	162
+general	yes	no	no	en:False friend/Frenemy	170
+general	yes	no	no	en:Imposter/False hero/Kamidere	265
+general	yes	no	no	en:Rival/Love rat	437
+general	yes	no	no	en:Scapegoat	445
+general	yes	no	no	en:rival	651
+general	yes	no	no	en:The Chosen One / ja:選ばれし者 / ko:선택받은 자	654
+general	yes	no	no	en:snitch / ja:告げ口屋	676
+general	yes	no	no	en:mentor	755
+general	yes	no	no	en:childhood friend	768
+general	yes	no	no	en:Antagonist / ko:악역 / en:antagonist	1323,5898,6692
+general	yes	no	no	en:Loan Shark	1899
+general	yes	no	no	en:Con Artist	1986
+general	yes	no	no	en:Professional Matchmaker	1996
+general	yes	no	no	en:rebel	2060
+general	yes	no	no	en:tyrant	2067
+general	yes	no	no	en:The Hero	2071
+general	yes	no	no	en:The Mentor	2072
+general	yes	no	no	en:The Outcast	2084
+general	yes	no	no	en:The Rebel Leader	2086
+general	yes	no	no	en:The Rival	2088
+general	yes	no	no	en:The Martyr	2090
+general	yes	no	no	en:The Tyrant	2091
+general	yes	no	no	en:The Guardian	2092
+general	yes	no	no	en:The Orphan	2093
+general	yes	no	no	en:The Outsider	2100
+general	yes	no	no	en:The Trickster Mentor	2101
+general	yes	no	no	en:The Peacemaker	2102
+general	yes	no	no	en:The Zealot	2104
+general	yes	no	no	en:The Companion	2105
+general	yes	no	no	en:The Idealist	2108
+general	yes	no	no	en:The Realist	2109
+general	yes	no	no	en:The Strategist	2110
+general	yes	no	no	en:The Manipulator	2114
+general	yes	no	no	en:The Loner	2120
+general	yes	no	no	en:The Protector	2122
+general	yes	no	no	en:The Opportunist	2123
+general	yes	no	no	en:The Dreamer	2126
+general	yes	no	no	en:The Lost Soul	2129
+general	yes	no	no	en:The Crusader	2135
+general	yes	no	no	en:The Avenger	2138
+general	yes	no	no	en:The Bureaucrat	2143
+general	yes	no	no	en:The Redeemed Villain	2144
+general	yes	no	no	en:The Natural Leader	2152
+general	yes	no	no	en:The Pacifist	2158
+general	yes	no	no	en:The Exile	2159
+general	yes	no	no	en:The Revolutionary	2163
+general	yes	no	no	en:The Savior	2165
+general	yes	no	no	en:The Redeemer	2168
+general	yes	no	no	en:The Child Prodigy	2169
+general	yes	no	no	zh:復仇者	2229
+general	yes	no	yes	ja:けち	2278
+general	yes	no	no	ja:宿敵	2290
+general	yes	no	no	ja:悲劇のヒロイン	2318
+general	yes	no	no	ja:ライバル	2494
+general	yes	no	no	ja:トレイター	2813
+general	yes	no	no	ja:裏切り者	2814
+general	yes	no	no	ja:女傑	2830
+general	yes	no	no	ja:女丈夫	2831
+general	yes	no	no	zh:女英雄	4076
+general	yes	no	no	zh:主要敌人 / en:Archenemy	4097
+general	yes	no	no	zh:贤妻 / zh:賢妻	5092,5099
+general	yes	no	no	ko:라이벌	5905
+general	yes	no	no	ko:대적	5989
+general	yes	no	no	ko:반동인물	5993
+general	yes	no	no	zh:情敵	6560
+general	yes	no	no	ko:언더커버	6636
+general	yes	no	no	ko:멘토	6654
+general	yes	no	no	ko:동반자	6655
+general	yes	no	no	ko:여성 대립자	6657
+general	yes	no	no	ko:연적	6659
+general	yes	no	no	ko:대적자	6710
+general	yes	no	no	ko:협력자	6711
+general	yes	no	no	ko:비리 경찰	6739
+general	yes	no	no	en:Avenger / en:avenger / ja:アヴェンジャー	10638,15483
+general	no	yes	no	en:Child prodigy / wunderkind	85
+general	no	yes	no	en:Dictator/Tyrant	126
+general	no	yes	no	en:Extrovert/ Yokyo	164
+general	no	yes	no	en:Loan shark/moneylender/tax collector	304
+general	no	yes	no	en:Outcast/ pariah	384
+general	no	yes	no	en:Patriarch/ matriarch	393
+general	no	yes	no	en:Voyeur	547
+general	no	yes	no	en:Warlord/ Enclave ruler	549
+general	no	yes	no	en:Mercenary	1063
+general	no	yes	no	en:Coward	1346
+general	no	yes	no	en:Vagabond	1538
+general	no	yes	no	en:Adventurer	1915
+general	no	yes	no	en:scholar	2063
+general	no	yes	no	en:The Orator	2117
+general	no	yes	no	en:The Artisan	2125
+general	no	yes	no	en:The Performer	2134
+general	no	yes	no	en:The Strategist General	2139
+general	no	yes	no	en:The Merchant	2147
+general	no	yes	no	en:The Monk	2155
+general	no	yes	no	en:The Judge	2157
+general	no	yes	no	ja:紳士・淑女	3924
+general	no	yes	no	zh:滑稽	4803
+general	no	yes	no	zh:贵妇 / zh:貴婦	5097,5098
+general	no	yes	no	zh:鶞母	5148
+general	no	yes	no	zh:𱊑母	5149
+general	no	yes	no	ko:강화인간	5976
+general	no	yes	no	ko:부랑자	5998
+general	no	yes	no	ko:전사 / zh:战士 / en:warrior / zh:戰士	6016,6578,15458,17421
+general	no	yes	no	zh:远攻法师	6407
+general	no	yes	no	ko:로맨티스트	6781
+general	no	yes	no	en:The Lovers	7863
+general	no	yes	no	en:The Hanged Man	7869
+general	no	yes	no	en:Geomancer	10650
+general	no	yes	no	en:storyteller	13255
+general	no	yes	no	zh:佣人 / zh:傭人	16829,16893
+general	no	yes	no	zh:保鏢 / zh:保镖	16872,16873
+general	no	yes	no	zh:刽子手 / zh:劊子手	16970,17022
+general	no	yes	no	zh:卦姑	17060
+general	no	yes	no	zh:权臣 / zh:權臣	17664,17708
+general	no	no	no	en:Golden child	216
+general	no	no	no	(no name)	766
+general	no	no	no	en:Revolutionary	1455
+general	no	no	no	en:Unwilling Antagonist	1816
+general	no	no	no	en:bureaucrat	2032
+general	no	no	no	en:guardian	2054
+general	no	no	no	en:martyr	2057
+general	no	no	no	en:The Heir	2111
+general	no	no	no	en:The Headhunter	2127
+general	no	no	no	en:The Heir Apparent	2130
+general	no	no	no	en:The Diplomat	2137
+general	no	no	no	en:The Vision Bearer	2146
+general	no	no	no	en:The Headhunter of Justice	2151
+general	no	no	no	en:The Strategist of Shadows	2154
+general	no	no	no	en:The Orphaned Leader	2156
+general	no	no	no	en:The Guardian of Knowledge	2166
+general	no	no	no	en:The Harbinger of Change	2170
+general	no	no	no	ja:主人公	2291
+general	no	no	no	ja:主役 (フィクション)	2292
+general	no	no	no	ja:ヒロイン	2320
+general	no	no	no	ja:端役	2975
+general	no	no	no	ja:脇役	2981
+general	no	no	no	zh:孽嬖	4796
+general	no	no	no	zh:酷吏	4800
+general	no	no	no	zh:佞幸	4802
+general	no	no	no	zh:烈女	5019
+general	no	no	no	zh:老处女 / zh:老處女	5046,5070
+general	no	no	no	zh:奸夫 / zh:姦夫	5189,5195
+general	no	no	no	ko:주인공	6018
+general	no	no	no	ko:국가영웅	6064
+general	no	no	no	zh:恶人	6570
+general	no	no	no	ko:추종자	6656
+general	no	no	no	ko:전직 형사	6748
+general	no	no	no	ko:악인	6760
+general	no	no	no	zh:逆子	19551
+jp-acg	yes	yes	no	en:Cat girl	77
+jp-acg	yes	yes	no	en:Dandere/ Introvert	120
+jp-acg	yes	yes	no	en:Dojikko (Clumsy girl)	133
+jp-acg	yes	yes	no	en:Imōto (Little sister)	272
+jp-acg	yes	yes	no	en:''Kuudere''	294
+jp-acg	yes	yes	no	en:Magical girl	318
+jp-acg	yes	yes	no	en:Shonen manga-style hero	462
+jp-acg	yes	yes	no	en:Shonen manga-style rival	463
+jp-acg	yes	yes	yes	en:Tsundere / en:tsundere / ja:ツンデレ / zh:傲嬌 / ko:츤데레 / zh:傲娇	523,773,2393,4207,4815,5936
+jp-acg	yes	yes	no	en:Yandere/Stalker	567
+jp-acg	yes	yes	no	en:mesugaki / ja:メスガキ / zh:雌小鬼 / ko:메스가키	578
+jp-acg	yes	yes	no	en:dojikko / ja:ドジっ娘 / zh:冒失娘 / ko:도짓코	589,2396,4204,6032,10941
+jp-acg	yes	yes	no	en:otokonoko / ja:男の娘 / zh:偽娘 / ko:오토코노코 / zh:伪娘	600,2372,4187,5420,6044,10946
+jp-acg	yes	yes	no	en:kuudere / ja:クーデレ / zh:冷娇 / ko:쿨데레 / en:Kuudere / zh:冷嬌	641,924,2376,4209,6038
+jp-acg	yes	yes	no	zh:蘿莉 / zh:萝莉	642,4102
+jp-acg	yes	yes	no	en:meido	661
+jp-acg	yes	yes	no	en:genki girl	673
+jp-acg	yes	yes	no	en:coodere	680
+jp-acg	yes	yes	no	en:deretsun	682
+jp-acg	yes	yes	no	en:kuugire	683
+jp-acg	yes	yes	no	en:mayadere	684
+jp-acg	yes	yes	no	en:modern tsundere	685
+jp-acg	yes	yes	no	en:tsun'aho	689
+jp-acg	yes	yes	no	en:tsundra	690
+jp-acg	yes	yes	no	en:himedere / ja:ひめデレ / en:Himedere	691,1534
+jp-acg	yes	yes	no	en:trap	693
+jp-acg	yes	yes	yes	en:villainess / ja:悪役令嬢 / zh:惡役千金	695,2356
+jp-acg	yes	yes	no	en:gundere / ja:ガンデレ	700
+jp-acg	yes	yes	no	en:classic tsundere	701
+jp-acg	yes	yes	no	en:bifauxnen	702
+jp-acg	yes	yes	no	en:shota / ja:ショタ / zh:正太	726,2383,4136
+jp-acg	yes	yes	no	en:naturally 'boke' / ja:天然ボケ / zh:天然呆	729,2394,4206
+jp-acg	yes	yes	yes	en:yandere / ja:ヤンデレ / zh:病嬌 / ko:얀데레 / en:Yandere / zh:病娇	735,925,2423,4208,4827,6036
+jp-acg	yes	yes	no	en:dandere / ja:ダンデレ / ko:단데레 / en:Dandere	750,1420
+jp-acg	yes	yes	no	en:yangire	789
+jp-acg	yes	yes	no	en:meganekko / ja:眼鏡っ娘 / zh:眼鏡娘 / zh:眼镜娘	795,4131
+jp-acg	yes	yes	no	en:boss / ja:ボスキャラクター / zh:頭目 / ko:보스	815,2334,5500,6637
+jp-acg	yes	yes	no	en:magical girlfriend / ja:落ちもの / zh:从天而降的剧情 / zh:魔法女友 / en:Magical girlfriend	841,4128
+jp-acg	yes	yes	no	en:sentō bishōjo / ja:戦闘美少女 / zh:戰鬥美少女	892,2439
+jp-acg	yes	yes	no	en:tsundere heroine	893
+jp-acg	yes	yes	no	en:tsundere protagonist	894
+jp-acg	yes	yes	no	en:tsundere hero	895
+jp-acg	yes	yes	no	en:mayadere hero	896
+jp-acg	yes	yes	no	en:mayadere heroine	897
+jp-acg	yes	yes	no	en:Deredere	928
+jp-acg	yes	yes	no	en:Mahou Shoujo	1015
+jp-acg	yes	yes	no	en:Maou	1111
+jp-acg	yes	yes	no	en:School Gang Leader	1181
+jp-acg	yes	yes	yes	en:Ojousama	1494
+jp-acg	yes	yes	no	en:Monster Girl / zh:怪物娘	1511,4110
+jp-acg	yes	yes	no	en:Mahou Shounen	1945
+jp-acg	yes	yes	no	ja:遅刻する食パン少女	2300
+jp-acg	yes	yes	no	ja:猫娘 / zh:貓娘	2310,4109
+jp-acg	yes	yes	yes	ja:番長 / zh:番長	2314,4233
+jp-acg	yes	yes	no	ja:魔法少女 / zh:魔法少女	2340,4229
+jp-acg	yes	yes	no	ja:ムヒョキャラ	2343
+jp-acg	yes	yes	no	ja:勇者	2347
+jp-acg	yes	yes	no	ja:変身ヒロイン	2359
+jp-acg	yes	yes	no	ja:オタクに優しいギャル	2371
+jp-acg	yes	yes	no	ja:巫女 (サブカルチャー)	2410
+jp-acg	yes	yes	no	ja:メイド	2416
+jp-acg	yes	yes	no	ja:メカ少女	2418
+jp-acg	yes	yes	no	ja:ロボ娘	2426
+jp-acg	yes	yes	no	ja:ちょろイン	2834
+jp-acg	yes	yes	no	ja:チョロイン	2835
+jp-acg	yes	yes	no	ja:お姫様タイプのヒロイン	2836
+jp-acg	yes	yes	no	ja:ゲロイン	2841
+jp-acg	yes	yes	no	ja:総番	2847
+jp-acg	yes	yes	no	ja:正義の番長	2851
+jp-acg	yes	yes	no	ja:ボコデレ	2857
+jp-acg	yes	yes	no	ja:デレデレ	2858
+jp-acg	yes	yes	no	ja:代打ち	2955
+jp-acg	yes	yes	no	ja:立喰師	2956
+jp-acg	yes	yes	no	ja:空賊	2961
+jp-acg	yes	yes	no	ja:忍者・エージェント	3044
+jp-acg	yes	yes	no	ja:生徒会長	3051
+jp-acg	yes	yes	no	ja:委員長	3052
+jp-acg	yes	yes	no	ja:お嬢様・お坊ちゃん	3925
+jp-acg	yes	yes	no	ja:ドジっ子	3954
+jp-acg	yes	yes	no	zh:美少年 / en:Bishōnen / en:bishōnen	4137,5245,10938
+jp-acg	yes	yes	no	zh:御姊	4178
+jp-acg	yes	yes	no	zh:女僕	4230
+jp-acg	yes	yes	no	zh:巫女	4231
+jp-acg	yes	yes	no	zh:女王	4910
+jp-acg	yes	yes	no	zh:兄貴	5307
+jp-acg	yes	yes	no	zh:姊貴	5308
+jp-acg	yes	yes	no	zh:御兄	5310
+jp-acg	yes	yes	no	zh:忠犬	5342
+jp-acg	yes	yes	no	zh:惡役	5360
+jp-acg	yes	yes	no	zh:中二少年	5393
+jp-acg	yes	yes	no	zh:眼鏡角色	5492
+jp-acg	yes	yes	no	ko:지각한 식빵소녀	6020
+jp-acg	yes	yes	no	ko:전파계	6037
+jp-acg	yes	yes	no	ko:미소녀	6040
+jp-acg	yes	yes	no	ko:미소년	6041
+jp-acg	yes	yes	no	ko:청순파 / ja:清純派	6073
+jp-acg	yes	yes	no	ko:여장부계 / ja:男勝り系	6074
+jp-acg	yes	yes	no	ko:츤데레계 / ja:ツンデレ系	6075
+jp-acg	yes	yes	no	ko:위원장계 / ja:委員長系	6076
+jp-acg	yes	yes	no	ko:아가씨계 / ja:お嬢様系	6077
+jp-acg	yes	yes	no	ko:누님계 / ja:お姉様系	6078
+jp-acg	yes	yes	no	ko:천연보케계 / ja:天然ボケ系	6079
+jp-acg	yes	yes	no	ko:얀데레계 / ja:ヤンデレ系	6082
+jp-acg	yes	yes	no	ko:미스테리어스계 / ja:ミステリアス系	6083
+jp-acg	yes	yes	no	ja:取り巻き	6227
+jp-acg	yes	yes	no	ja:腹黒公爵令嬢	6230
+jp-acg	yes	yes	no	ja:成金お嬢様	6231
+jp-acg	yes	yes	no	ja:男勝りでクールなお嬢様	6232
+jp-acg	yes	yes	no	ja:ハーレムものの男性主人公	6242
+jp-acg	yes	yes	no	ja:ツンデレお嬢様	6244
+jp-acg	yes	yes	no	ja:アホの子	6246
+jp-acg	yes	yes	no	ja:お金持ちで元気なアホの子	6247
+jp-acg	yes	yes	no	ja:残念美人	6248
+jp-acg	yes	yes	no	ja:ヤンデレ気味なメインヒロイン	6249
+jp-acg	yes	yes	no	ja:おたく娘	6251
+jp-acg	yes	yes	no	zh:御姐	6542
+jp-acg	yes	yes	no	ja:ロリババア	6791
+jp-acg	yes	yes	no	ja:侍娘	6793
+jp-acg	yes	yes	no	en:Reverse-trap	7984
+jp-acg	yes	yes	no	ja:オラニャン	10540
+jp-acg	yes	yes	no	ja:高慢/お嬢様	10542
+jp-acg	yes	yes	no	ja:孤高/交友拒絶	10544
+jp-acg	yes	yes	no	ja:堅物/規律重視	10545
+jp-acg	yes	yes	no	ja:ドジ女	10556
+jp-acg	yes	yes	no	en:bishōjo	10937
+jp-acg	yes	yes	no	en:kūdere	10950
+jp-acg	yes	no	no	en:Childhood sweetheart / ja:幼馴染 / zh:青梅竹馬 / ko:소꿉친구 / zh:幼馴染	662,2370,4234,5332
+jp-acg	yes	no	no	en:silent protagonist / ja:無口な主人公 / zh:沉默的主角 / ko:침묵하는 주인공	792,2342
+jp-acg	yes	no	no	ja:かませ犬	2269
+jp-acg	yes	no	no	ja:負けヒロイン	2336
+jp-acg	yes	no	no	ja:モブキャラクター	2346
+jp-acg	yes	no	no	ja:ボク少女	2408
+jp-acg	yes	no	no	ja:影番	2848
+jp-acg	yes	no	no	ja:裏番	2849
+jp-acg	yes	no	no	ja:素直クール	2855
+jp-acg	yes	no	no	ja:幼なじみ	3726
+jp-acg	yes	no	no	ja:ボクっ娘	4018
+jp-acg	yes	no	no	ja:俺女	4019
+jp-acg	yes	no	no	zh:僕娘	4203
+jp-acg	yes	no	no	zh:電波系 / ja:電波系	4214,10460
+jp-acg	yes	no	no	zh:腐女	5080
+jp-acg	yes	no	no	zh:攻	5363
+jp-acg	yes	no	no	zh:受	5364
+jp-acg	yes	no	no	ko:미미도시마계 / ja:耳年増系	6080
+jp-acg	yes	no	no	ja:お邪魔キャラ	6224
+jp-acg	yes	no	no	ja:黒幕的存在	6256
+jp-acg	yes	no	no	ja:曇らせ系ヒロイン	6259
+jp-acg	yes	no	no	ja:鈍感系主人公	6261
+jp-acg	yes	no	no	ja:「モブ」として転生した主人公	6262
+jp-acg	yes	no	no	ja:拙者娘	6794
+jp-acg	yes	no	no	ja:悪友/幼馴染	10543
+jp-acg	yes	no	no	ja:ボクっ子	10553
+jp-acg	yes	no	no	ja:僕女	10554
+jp-acg	yes	no	no	ja:オレっ娘	10555
+jp-acg	yes	no	no	ko:공	10571
+jp-acg	yes	no	no	ko:수	10572
+jp-acg	yes	no	no	en:goudere	10949
+jp-acg	no	yes	no	en:Sailor Soldier / ja:セーラー戦士	902
+jp-acg	no	yes	no	en:Class President	996
+jp-acg	no	yes	no	en:Student Council President	1002
+jp-acg	no	yes	no	en:Miko	1005
+jp-acg	no	yes	no	en:Honor Student	1294
+jp-acg	no	yes	no	en:Discipline Committee Member	1306
+jp-acg	no	yes	no	en:Discipline Committee Leader	1307
+jp-acg	no	yes	no	en:Mascot Character	1597
+jp-acg	no	yes	no	ja:博士 (曖昧さ回避)	2311
+jp-acg	no	yes	no	ja:眼鏡キャラクター	2345
+jp-acg	no	yes	no	ja:メンヘラ・精神崩壊した	3817
+jp-acg	no	yes	no	zh:美少女	4103
+jp-acg	no	yes	no	zh:外冷内热型	4118
+jp-acg	no	yes	no	zh:三無	4202
+jp-acg	no	yes	no	zh:秀吉	5304
+jp-acg	no	yes	no	ko:반장	5995
+jp-acg	no	yes	no	ko:로리계 / ja:ロリ系	6081
+jp-acg	no	yes	no	ja:すごいです係	6240
+jp-acg	no	yes	no	ja:ロボット娘	6253
+jp-acg	no	yes	no	ja:大人ヒロイン	6258
+jp-acg	no	yes	no	ja:アニオタ幽霊	6796
+jp-acg	no	yes	no	en:-dere	10947
+jp-acg	no	no	no	en:Hetare	920
+jp-acg	no	no	no	en:Transfer Student	1166
+jp-acg	no	no	no	en:Haraguro	1366
+jp-acg	no	no	no	en:Imouto Act	1809
+jp-acg	no	no	no	en:Ane Act	1830
+jp-acg	no	no	no	en:Former Delinquent	1947
+jp-acg	no	no	no	ja:学級委員	2268
+jp-acg	no	no	no	ja:メインヒロイン	2832
+jp-acg	no	no	no	ja:サブヒロイン	2833
+jp-acg	no	no	no	ja:恋人タイプのヒロイン	2837
+jp-acg	no	no	no	ja:主役タイプのヒロイン	2838
+jp-acg	no	no	no	ja:パートナータイプのヒロイン	2839
+jp-acg	no	no	no	ja:ボス	3054
+jp-acg	no	no	no	ja:転校生	3716
+jp-acg	no	no	no	zh:腹黑	4210
+jp-acg	no	no	no	zh:腐男	5258
+jp-acg	no	no	no	ja:攻略キャラクターに立ち塞がる女の子	6223
+jp-acg	no	no	no	ja:チート	6233
+jp-acg	no	no	no	ja:愛され・生活チート	6241
+jp-acg	no	no	no	ja:主人公嫌悪	10541
+jp-acg	no	no	no	ja:幼友達	10557
+jp-popular	yes	yes	no	en:Chūnibyō/ Larper	91
+jp-popular	yes	yes	no	en:Gyaru	228
+jp-popular	yes	yes	no	en:Ninja	369
+jp-popular	yes	yes	no	en:champion of justice / ja:正義の味方	636,2296
+jp-popular	yes	yes	yes	en:chūnibyō / ja:中二病 / zh:中二病 / ko:중2병	671,3933,5322,10939
+jp-popular	yes	yes	no	en:salaryman / ja:サラリーマン / zh:上班族 / ko:샐러리맨	711
+jp-popular	yes	yes	no	en:Kaijin / ja:怪人 / zh:怪人 / ko:괴인	727,2264,5982
+jp-popular	yes	yes	no	en:gaki-daishō / ja:ガキ大将	903,2266
+jp-popular	yes	yes	no	en:Otaku	927
+jp-popular	yes	yes	no	en:Yakuza	1051
+jp-popular	yes	yes	no	en:Samurai	1056
+jp-popular	yes	yes	no	en:Onmyouji	1058
+jp-popular	yes	yes	yes	en:Yamato Nadeshiko	1172
+jp-popular	yes	yes	no	en:Kanban Musume	1176
+jp-popular	yes	yes	no	en:Hikikomori	1195
+jp-popular	yes	yes	no	en:Delinquent	1244
+jp-popular	yes	yes	no	en:Office Lady	1250
+jp-popular	yes	yes	no	en:Chuunibyou	1345
+jp-popular	yes	yes	no	en:Onzoushi	1568
+jp-popular	yes	yes	yes	ja:悪代官	2254
+jp-popular	yes	yes	no	ja:カメラ小僧	2270
+jp-popular	yes	yes	no	ja:ガリ勉	2272
+jp-popular	yes	yes	no	ja:ぶりっ子	2325
+jp-popular	yes	yes	no	ja:へたれ	2328
+jp-popular	yes	yes	no	ja:変身ヒーロー	2358
+jp-popular	yes	yes	no	ja:女狐 (ストックキャラクター)	2364
+jp-popular	yes	yes	no	ja:ヤンキー	2790
+jp-popular	yes	yes	no	ja:ヤクザ	2791
+jp-popular	yes	yes	no	ja:九州男児	2792
+jp-popular	yes	yes	no	ja:毒婦	2817
+jp-popular	yes	yes	no	ja:知的悪女	2819
+jp-popular	yes	yes	no	ja:魔性の女	2820
+jp-popular	yes	yes	no	ja:小悪魔	2821
+jp-popular	yes	yes	no	ja:小悪魔系女子	2822
+jp-popular	yes	yes	no	ja:悪徳商人	2827
+jp-popular	yes	yes	no	ja:悪老中	2828
+jp-popular	yes	yes	no	ja:女番	2844
+jp-popular	yes	yes	no	ja:スケ番	2845
+jp-popular	yes	yes	no	ja:スケバン	2846
+jp-popular	yes	yes	no	ja:不思議ちゃん	2893
+jp-popular	yes	yes	no	ja:意識高い系	2902
+jp-popular	yes	yes	no	ja:おたく	2905
+jp-popular	yes	yes	no	ja:社畜	2909
+jp-popular	yes	yes	no	ja:バンカラ	2929
+jp-popular	yes	yes	no	ja:メンヘラ	2936
+jp-popular	yes	yes	no	ja:忍者 / zh:忍者	2998,17396
+jp-popular	yes	yes	no	ja:くノ一	2999
+jp-popular	yes	yes	no	ja:ギャル	3922
+jp-popular	yes	yes	no	ja:優等生	3929
+jp-popular	yes	yes	no	ja:オタク	3934
+jp-popular	yes	yes	no	ja:ヤンキー系	3936
+jp-popular	yes	yes	no	ja:引きこもり	3942
+jp-popular	yes	yes	yes	zh:大和撫子	4205
+jp-popular	yes	yes	no	zh:OL	4841
+jp-popular	yes	yes	no	zh:痴汉 / zh:痴漢 / zh:癡漢	5233,5234,5235
+jp-popular	yes	yes	no	zh:高嶺之花	5404
+jp-popular	yes	yes	no	zh:宅男	5415
+jp-popular	yes	yes	no	zh:宅女	5416
+jp-popular	yes	yes	no	zh:干物女	5445
+jp-popular	yes	yes	no	ko:낭인	5860
+jp-popular	yes	yes	no	ko:건어물녀	5950
+jp-popular	yes	yes	no	ko:덕후	5957
+jp-popular	yes	yes	no	ko:부릿코	5999
+jp-popular	yes	yes	no	ja:剣豪	6116
+jp-popular	yes	yes	no	ja:渡世人	6117
+jp-popular	yes	yes	no	ja:不遇の武芸者	6119
+jp-popular	yes	yes	no	ja:岡っ引	6120
+jp-popular	yes	yes	no	ja:下っ引	6121
+jp-popular	yes	yes	no	ja:お代官様	6123
+jp-popular	yes	yes	no	ja:越後屋	6124
+jp-popular	yes	yes	no	ja:隠密	6127
+jp-popular	yes	yes	no	ja:用心棒	6128
+jp-popular	yes	yes	no	ja:かぶき者	6138
+jp-popular	yes	yes	no	ja:女賭博師	6143
+jp-popular	yes	yes	no	ja:チンピラ	6145
+jp-popular	yes	yes	no	ja:博徒	6146
+jp-popular	yes	yes	no	ja:極妻	6150
+jp-popular	yes	yes	no	ja:姐御	6151
+jp-popular	yes	yes	no	ja:女賊	6153
+jp-popular	yes	yes	no	ja:体育会系熱血教師	6173
+jp-popular	yes	yes	no	ja:イヤミな教頭	6174
+jp-popular	yes	yes	no	ja:型破り系熱血教師	6175
+jp-popular	yes	yes	no	ja:孤高の外科医	6178
+jp-popular	yes	yes	no	ja:ツンデレ先輩	6185
+jp-popular	yes	yes	no	ja:ドS男子	6186
+jp-popular	yes	yes	no	ja:レッド	6192
+jp-popular	yes	yes	no	ja:ブルー	6193
+jp-popular	yes	yes	no	ja:イエロー	6194
+jp-popular	yes	yes	no	ja:ピンク	6195
+jp-popular	yes	yes	no	ja:グリーン	6196
+jp-popular	yes	yes	no	ja:追加戦士	6199
+jp-popular	yes	yes	no	ja:2号ライダー	6204
+jp-popular	yes	yes	no	en:Kuro-Gyaru	9235
+jp-popular	yes	yes	no	en:Sukeban	9690
+jp-popular	yes	yes	no	en:Gyaruo	10025
+jp-popular	yes	yes	no	ja:アキバ系	10371
+jp-popular	yes	yes	no	ja:熱血漢	10561
+jp-popular	yes	yes	no	en:Bushi	10622
+jp-popular	yes	yes	no	en:denpa	10940
+jp-popular	yes	yes	no	en:menhera	10943
+jp-popular	yes	yes	no	en:fujoshi	10964
+jp-popular	yes	no	no	ja:お山の大将	2263
+jp-popular	yes	no	no	ja:好敵手	2493
+jp-popular	yes	no	no	ja:プチ悪女	2823
+jp-popular	yes	no	no	ja:ダメ男	2879
+jp-popular	yes	no	no	ja:だめんず	2880
+jp-popular	yes	no	no	ja:ダメンズ	2881
+jp-popular	yes	no	no	ja:かまってちゃん	2906
+jp-popular	yes	no	no	ja:腐女子 / zh:腐女子	2947,5081
+jp-popular	yes	no	no	ja:一匹狼	3057
+jp-popular	yes	no	no	ko:초식남	5952
+jp-popular	yes	no	no	ko:육식계	5953
+jp-popular	yes	no	no	ja:鉄砲玉	6149
+jp-popular	yes	no	no	ja:権力を嫌う孤高の医師	6179
+jp-popular	yes	no	no	ja:恋のライバル	6187
+jp-popular	yes	no	no	ja:当て馬	6188
+jp-popular	yes	no	no	ja:2番手キャラ	6189
+jp-popular	no	yes	no	en:Geisha	205
+jp-popular	no	yes	no	en:Idol/ Japanese idol/ K-pop singer	261
+jp-popular	no	yes	no	en:Idol	1019
+jp-popular	no	yes	no	en:NEET	1034
+jp-popular	no	yes	no	en:Chief of Ninja Clan	1664
+jp-popular	no	yes	no	ja:等身大ヒーロー	2304
+jp-popular	no	yes	no	ja:硬派	2871
+jp-popular	no	yes	no	ja:カミナリ族	2907
+jp-popular	no	yes	no	ja:カラス族	2908
+jp-popular	no	yes	no	ja:太陽族	2916
+jp-popular	no	yes	no	ja:ハイカラ	2925
+jp-popular	no	yes	no	ja:フーテン族	2931
+jp-popular	no	yes	no	ja:鉄ヲタ	2949
+jp-popular	no	yes	no	ja:ミリオタ	2950
+jp-popular	no	yes	no	ja:乙女	3926
+jp-popular	no	yes	no	zh:哥德蘿莉	4215
+jp-popular	no	yes	no	ja:名悪役	6125
+jp-popular	no	yes	no	ja:実録ヤクザ	6142
+jp-popular	no	yes	no	ja:テキヤ	6144
+jp-popular	no	yes	no	ja:問題児	6176
+jp-popular	no	yes	no	ja:いじめられっ子	6177
+jp-popular	no	yes	no	ja:ブラック	6197
+jp-popular	no	yes	no	ja:ホワイト	6198
+jp-popular	no	yes	no	ja:黒タイツ姿の男	6200
+jp-popular	no	yes	no	en:Ganguro	8556
+jp-popular	no	yes	no	en:Jirai Kei	10136
+jp-popular	no	yes	no	ja:アニヲタ	10386
+jp-popular	no	yes	no	ja:首領	10558
+jp-popular	no	yes	no	ja:大幹部	10559
+jp-popular	no	yes	no	en:Sohei	10620
+jp-popular	no	yes	no	en:Kensai	10621
+jp-popular	no	yes	no	en:Kensei	10775
+jp-popular	no	yes	no	zh:欧巴桑	15950
+jp-popular	no	yes	no	zh:舞妓	18123
+jp-popular	no	no	no	ja:草食系	2877
+jp-popular	no	no	no	ja:肉食系	2888
+jp-popular	no	no	no	ja:ソクバッキー	2913
+jp-popular	no	no	no	ja:ソフト老害	2914
+jp-popular	no	no	no	ja:正論モンスター	2919
+jp-popular	no	no	no	ja:出羽守 (俗語)	2920
+jp-popular	no	no	no	ja:濡れ落ち葉	2923
+jp-popular	no	no	no	ja:マニュアル人間	2934
+jp-popular	no	no	no	ja:リア充	2938
+jp-popular	no	no	no	ja:腐男子	2948
+jp-popular	no	no	no	ja:偽物・影武者	3686
+jp-popular	no	no	no	ja:相棒	6206
+jp-popular	no	no	no	ja:着物警察	10277
+jp-popular	no	no	no	ja:自粛警察	10291
+jp-popular	no	no	no	en:fudanshi	10963
+jp-stage	yes	yes	no	en:Gonsuke / ja:権助	637,2444
+jp-stage	yes	yes	no	en:Akai Gomonnokami / ja:赤井御門守	645,2440
+jp-stage	yes	yes	no	en:Hyottoko / ja:ひょっとこ / zh:火男	714
+jp-stage	yes	yes	no	en:Yotaro / ja:与太郎	719,2449
+jp-stage	yes	yes	no	en:Sadakichi / ja:定吉	720,2445
+jp-stage	yes	yes	no	en:Sugidaira Masamenoshō / ja:杉平柾目正	721,2447
+jp-stage	yes	yes	no	en:Hachigoro / ja:八五郎	722,2448
+jp-stage	yes	yes	no	en:Ippachi / ja:一八	728,2441
+jp-stage	yes	yes	no	en:Sandayu / ja:三太夫 (落語) / zh:田中三太夫	730,2446
+jp-stage	yes	yes	no	en:Okame / ja:おかめ / zh:阿龜	878
+jp-stage	yes	yes	no	en:Tsukkomi	1178
+jp-stage	yes	yes	yes	ja:二枚目	2308
+jp-stage	yes	yes	no	ja:熊五郎	2443
+jp-stage	yes	yes	no	ja:ご隠居	2452
+jp-stage	yes	yes	no	ja:若旦那	2453
+jp-stage	yes	yes	yes	ja:太郎冠者	2457
+jp-stage	yes	yes	no	ja:次郎冠者	2458
+jp-stage	yes	yes	no	ja:熊さん	2459
+jp-stage	yes	yes	no	ja:八っつぁん	2460
+jp-stage	yes	yes	no	ja:増女	2463
+jp-stage	yes	yes	no	ja:色男	2468
+jp-stage	yes	yes	yes	ja:三枚目	2469
+jp-stage	yes	yes	no	ja:道化	2470
+jp-stage	yes	yes	no	ja:実敵	2477
+jp-stage	yes	yes	yes	ja:実悪	2478
+jp-stage	yes	yes	no	ja:立役	2480
+jp-stage	yes	yes	no	ja:道化役	2487
+jp-stage	yes	yes	no	ja:老役	2488
+jp-stage	yes	yes	no	ja:姫	2498
+jp-stage	yes	yes	no	ja:花車方	2500
+jp-stage	yes	yes	no	ja:老女形	2501
+jp-stage	yes	yes	no	ja:女の道化役	2503
+jp-stage	yes	yes	no	ja:花魁	2505
+jp-stage	yes	yes	no	ja:女装の美少年	2507
+jp-stage	yes	yes	yes	ja:赤姫	2509
+jp-stage	yes	yes	no	ja:公家悪	2514
+jp-stage	yes	yes	no	ja:国崩し	2515
+jp-stage	yes	yes	no	ja:つっころばし	2517
+jp-stage	yes	yes	no	ja:若衆役	2518
+jp-stage	yes	yes	no	ja:片外し	2520
+jp-stage	yes	yes	no	ja:道外方	2521
+jp-stage	yes	yes	no	ja:道化方	2522
+jp-stage	yes	yes	no	ja:チャリ	2531
+jp-stage	yes	yes	no	ja:ピントコナ	2534
+jp-stage	yes	yes	yes	ja:色悪	2538
+jp-stage	yes	yes	no	ja:手代敵	2539
+jp-stage	yes	yes	no	ja:半道敵	2540
+jp-stage	yes	yes	no	ja:四天	2541
+jp-stage	yes	yes	no	ja:老け	2542
+jp-stage	yes	yes	no	ja:赤っ面	2543
+jp-stage	yes	yes	no	ja:若衆	2544
+jp-stage	yes	yes	no	ja:男伊達	2545
+jp-stage	yes	yes	no	ja:傾城	2547
+jp-stage	yes	yes	no	ja:若女形	2549
+jp-stage	yes	yes	no	ja:片はずし	2551
+jp-stage	yes	yes	no	ja:娘方	2554
+jp-stage	yes	yes	yes	ja:悪婆	2555
+jp-stage	yes	yes	no	ja:世話女房	2560
+jp-stage	yes	yes	no	ja:女武道	2561
+jp-stage	yes	yes	no	ja:老け女方	2562
+jp-stage	yes	yes	no	ja:若女方	2563
+jp-stage	yes	yes	no	ja:若衆方	2578
+jp-stage	yes	yes	no	ja:親仁方	2579
+jp-stage	yes	yes	no	ja:荒事師	2581
+jp-stage	yes	yes	no	ja:和事師	2582
+jp-stage	yes	yes	no	ja:老女方	2595
+jp-stage	yes	yes	no	ja:猿若	2597
+jp-stage	yes	yes	yes	ja:立敵	2605
+jp-stage	yes	yes	no	ja:チャリ敵	2612
+jp-stage	yes	yes	no	ja:立敵花車	2619
+jp-stage	yes	yes	no	ja:文七	2631
+jp-stage	yes	yes	no	ja:検非違使	2632
+jp-stage	yes	yes	no	ja:源太	2633
+jp-stage	yes	yes	no	ja:若男	2634
+jp-stage	yes	yes	no	ja:鬼若	2635
+jp-stage	yes	yes	no	ja:孔明	2636
+jp-stage	yes	yes	no	ja:団七	2637
+jp-stage	yes	yes	no	ja:金時	2638
+jp-stage	yes	yes	no	ja:陀羅助	2639
+jp-stage	yes	yes	no	ja:与勘平	2640
+jp-stage	yes	yes	no	ja:鬼一	2641
+jp-stage	yes	yes	no	ja:白太夫	2642
+jp-stage	yes	yes	no	ja:又平	2643
+jp-stage	yes	yes	no	ja:祐仙	2644
+jp-stage	yes	yes	no	ja:八汐	2648
+jp-stage	yes	yes	no	ja:お福	2649
+jp-stage	yes	yes	no	ja:婆	2650
+jp-stage	yes	yes	no	ja:莫耶	2651
+jp-stage	yes	yes	no	ja:角出しのガブ	2652
+jp-stage	yes	yes	no	ja:双髭尉	2654
+jp-stage	yes	yes	no	ja:小尉	2655
+jp-stage	yes	yes	no	ja:舞尉	2656
+jp-stage	yes	yes	no	ja:若女	2657
+jp-stage	yes	yes	no	ja:更女	2658
+jp-stage	yes	yes	no	ja:喝食	2659
+jp-stage	yes	yes	no	ja:荒男	2661
+jp-stage	yes	yes	no	ja:老女	2662
+jp-stage	yes	yes	no	ja:童子	2663
+jp-stage	yes	yes	no	ja:泥眼	2664
+jp-stage	yes	yes	no	ja:橋姫	2665
+jp-stage	yes	yes	no	ja:痩女	2666
+jp-stage	yes	yes	no	ja:怪士	2667
+jp-stage	yes	yes	no	ja:痩男	2668
+jp-stage	yes	yes	no	ja:悪尉	2670
+jp-stage	yes	yes	no	ja:癋見悪尉	2671
+jp-stage	yes	yes	no	ja:蛇	2672
+jp-stage	yes	yes	no	ja:癋見	2673
+jp-stage	yes	yes	no	ja:飛出	2674
+jp-stage	yes	yes	no	ja:顰	2675
+jp-stage	yes	yes	no	ja:野干	2676
+jp-stage	yes	yes	no	ja:天神	2677
+jp-stage	yes	yes	no	ja:翁面	2680
+jp-stage	yes	yes	no	ja:尉面	2681
+jp-stage	yes	yes	no	ja:白式尉	2686
+jp-stage	yes	yes	no	ja:黒式尉	2687
+jp-stage	yes	yes	no	ja:父尉	2688
+jp-stage	yes	yes	no	ja:延命冠者	2689
+jp-stage	yes	yes	no	ja:三光尉	2690
+jp-stage	yes	yes	no	ja:朝倉尉	2691
+jp-stage	yes	yes	no	ja:笑尉	2692
+jp-stage	yes	yes	no	ja:小牛尉	2694
+jp-stage	yes	yes	no	ja:阿古父尉	2695
+jp-stage	yes	yes	no	ja:皺尉	2697
+jp-stage	yes	yes	no	ja:増	2699
+jp-stage	yes	yes	no	ja:孫次郎	2701
+jp-stage	yes	yes	no	ja:小面	2702
+jp-stage	yes	yes	no	ja:万媚	2703
+jp-stage	yes	yes	no	ja:近江女	2704
+jp-stage	yes	yes	no	ja:深井	2705
+jp-stage	yes	yes	no	ja:曲見	2706
+jp-stage	yes	yes	no	ja:姥	2711
+jp-stage	yes	yes	no	ja:邯鄲男	2715
+jp-stage	yes	yes	no	ja:今若	2716
+jp-stage	yes	yes	no	ja:十六	2717
+jp-stage	yes	yes	no	ja:中将	2718
+jp-stage	yes	yes	no	ja:平太	2720
+jp-stage	yes	yes	no	ja:三日月	2723
+jp-stage	yes	yes	no	ja:神体	2724
+jp-stage	yes	yes	no	ja:鷹	2725
+jp-stage	yes	yes	no	ja:蛙	2728
+jp-stage	yes	yes	no	ja:慈童	2732
+jp-stage	yes	yes	no	ja:猩々	2733
+jp-stage	yes	yes	no	ja:弱法師	2734
+jp-stage	yes	yes	no	ja:大悪尉	2735
+jp-stage	yes	yes	no	ja:鼻瘤悪尉	2736
+jp-stage	yes	yes	no	ja:茗荷悪尉	2737
+jp-stage	yes	yes	no	ja:真蛇	2739
+jp-stage	yes	yes	no	ja:般若	2740
+jp-stage	yes	yes	no	ja:生成	2741
+jp-stage	yes	yes	no	ja:大癋見	2742
+jp-stage	yes	yes	no	ja:小癋見	2743
+jp-stage	yes	yes	no	ja:長霊癋見	2744
+jp-stage	yes	yes	no	ja:大飛出	2745
+jp-stage	yes	yes	no	ja:小飛出	2746
+jp-stage	yes	yes	no	ja:猿飛出	2747
+jp-stage	yes	yes	no	ja:黒髭	2748
+jp-stage	yes	yes	no	ja:獅子口	2750
+jp-stage	yes	yes	no	ja:大天神	2753
+jp-stage	yes	yes	no	ja:大名	2768
+jp-stage	yes	yes	no	ja:山伏	2773
+jp-stage	yes	yes	no	ja:盗人	2779
+jp-stage	yes	yes	no	ja:ツッコミ	3949
+jp-stage	yes	yes	no	ja:男役	6210
+jp-stage	yes	yes	no	ja:娘役	6211
+jp-stage	yes	yes	no	ja:老け役	6216
+jp-stage	yes	yes	no	ja:国崩し (歌舞伎)	10160
+jp-stage	yes	yes	no	ja:悪人形	10538
+jp-stage	yes	yes	no	ja:女方	13098
+jp-stage	yes	yes	no	ja:敵親仁方役	13102
+jp-stage	yes	no	no	ja:敵役	2267
+jp-stage	yes	no	no	ja:狂言回し	2276
+jp-stage	yes	no	no	ja:喜六と清八	2442
+jp-stage	yes	no	no	ja:甚兵衛さん	2454
+jp-stage	yes	no	no	ja:居候	2456
+jp-stage	yes	no	no	ja:五枚目	2472
+jp-stage	yes	no	no	ja:六枚目	2473
+jp-stage	yes	no	no	ja:七枚目	2474
+jp-stage	yes	no	no	ja:さばき役	2483
+jp-stage	yes	no	no	ja:実事師	2484
+jp-stage	yes	no	no	ja:女の敵役	2502
+jp-stage	yes	no	no	ja:辛抱立役	2535
+jp-stage	yes	no	no	ja:捌き役	2536
+jp-stage	yes	no	no	ja:叔父敵	2590
+jp-stage	yes	no	no	ja:悪人方	2602
+jp-stage	yes	no	no	ja:悪方	2603
+jp-stage	yes	no	no	ja:端敵	2608
+jp-stage	yes	no	no	ja:平敵	2609
+jp-stage	yes	no	no	ja:親敵	2616
+jp-stage	yes	no	no	ja:世話敵	2617
+jp-stage	yes	no	no	ja:継母敵	2618
+jp-stage	yes	no	no	ja:憎まれ役	2620
+jp-stage	yes	no	no	ja:すっぱ	2775
+jp-stage	yes	no	no	ja:悪形	2802
+jp-stage	no	yes	yes	ja:荒事	2481
+jp-stage	no	yes	no	ja:和事	2485
+jp-stage	no	yes	no	ja:座頭	2489
+jp-stage	no	yes	no	ja:娘	2497
+jp-stage	no	yes	no	ja:女房	2499
+jp-stage	no	yes	no	ja:奥女中	2506
+jp-stage	no	yes	no	ja:子役	2508
+jp-stage	no	yes	no	ja:三姫	2510
+jp-stage	no	yes	no	ja:芸者	2553
+jp-stage	no	yes	no	ja:三婆	2558
+jp-stage	no	yes	no	ja:奥方	2559
+jp-stage	no	yes	no	ja:獅子	2565
+jp-stage	no	yes	no	ja:梨割	2653
+jp-stage	no	yes	no	ja:明王	2678
+jp-stage	no	yes	no	ja:如来	2679
+jp-stage	no	yes	no	ja:女面	2682
+jp-stage	no	yes	no	ja:男面	2683
+jp-stage	no	yes	no	ja:鬼面	2684
+jp-stage	no	yes	no	ja:仏面	2685
+jp-stage	no	yes	no	ja:蝉丸	2719
+jp-stage	no	yes	no	ja:頼政	2721
+jp-stage	no	yes	no	ja:一角仙人	2726
+jp-stage	no	yes	no	ja:俊寛	2729
+jp-stage	no	yes	no	ja:景清	2730
+jp-stage	no	yes	no	ja:不動	2754
+jp-stage	no	yes	no	ja:釈迦	2755
+jp-stage	no	yes	no	ja:子方	2759
+jp-stage	no	yes	no	ja:女	2771
+jp-stage	no	yes	no	ja:出家	2772
+jp-stage	no	yes	no	ja:商人	2776
+jp-stage	no	yes	no	ja:百姓	2781
+jp-stage	no	yes	no	ja:新発意	2782
+jp-stage	no	yes	no	ja:女形	2993
+jp-stage	no	yes	no	ja:町奴	6139
+jp-stage	no	yes	no	ja:旗本奴	6140
+jp-stage	no	no	no	ja:一枚目	2465
+jp-stage	no	no	no	ja:主役	2466
+jp-stage	no	no	no	ja:四枚目	2471
+jp-stage	no	no	no	ja:実事	2482
+jp-stage	no	no	no	ja:勢い	2546
+jp-stage	no	no	no	ja:シテ	2598
+jp-stage	no	no	no	ja:ワキ	2599
+jp-stage	no	no	no	ja:ツレ	2600
+jp-stage	no	no	no	ja:アイ	2760
+jp-stage	no	no	no	ja:語リアイ	2761
+jp-stage	no	no	no	ja:アシライアイ	2762
+jp-stage	no	no	no	ja:アド	2764
+jp-stage	no	no	no	ja:小アド	2765
+jp-stage	no	no	no	ja:立衆	2766
+jp-stage	no	no	no	ja:立頭	2767
+jp-stage	no	no	no	ja:聟	2770
+jp-stage	no	no	no	ja:舅	2778
+jp-stage	no	no	no	ja:果報者	2780
+ko-modern	yes	yes	no	ko:북부 대공	5913
+ko-modern	yes	yes	no	ko:냉혈 공작	5914
+ko-modern	yes	yes	no	ko:진짜 성녀	5917
+ko-modern	yes	yes	no	ko:마탑주	5921
+ko-modern	yes	yes	no	ko:귀족 라이벌	5925
+ko-modern	yes	yes	no	ko:헌터	5933
+ko-modern	yes	yes	no	ko:철부지	5940
+ko-modern	yes	yes	no	ko:까칠남	5942
+ko-modern	yes	yes	no	ko:매너남	5944
+ko-modern	yes	yes	no	ko:반항의 아이콘	5946
+ko-modern	yes	yes	no	ko:차가운 도시 남자	5947
+ko-modern	yes	yes	no	ko:된장녀	5949
+ko-modern	yes	yes	no	ko:딸바보	5958
+ko-modern	yes	yes	no	ko:꼰대	5962
+ko-modern	yes	yes	no	ko:잼민이	5963
+ko-modern	yes	yes	no	ko:일진	5973
+ko-modern	yes	yes	no	ko:한량	6105
+ko-modern	yes	yes	yes	ko:재벌 2세	6588
+ko-modern	yes	yes	no	ko:나쁜 남자	6589
+ko-modern	yes	yes	yes	ko:캔디	6592
+ko-modern	yes	yes	no	ko:알바소녀	6595
+ko-modern	yes	yes	no	ko:재벌 3세	6599
+ko-modern	yes	yes	no	ko:현모양처	6602
+ko-modern	yes	yes	no	ko:사모님	6610
+ko-modern	yes	yes	no	ko:꽃미남	6625
+ko-modern	yes	yes	no	ko:요조숙녀	6626
+ko-modern	yes	yes	no	ko:걸크러시	6629
+ko-modern	yes	yes	no	ko:캔디형	6630
+ko-modern	yes	yes	no	ko:왕자형	6632
+ko-modern	yes	yes	no	ko:상속녀	6635
+ko-modern	yes	yes	no	ko:선머슴	6642
+ko-modern	yes	yes	no	ko:유아독존형	6661
+ko-modern	yes	yes	no	ko:청순/가련형	6668
+ko-modern	yes	yes	no	ko:여기사	6673
+ko-modern	yes	yes	no	ko:능력남	6680
+ko-modern	yes	yes	no	ko:다정남	6682
+ko-modern	yes	yes	no	ko:망나니	6705
+ko-modern	yes	yes	no	ko:조폭	6721
+ko-modern	yes	yes	no	ko:똘마니	6727
+ko-modern	yes	yes	no	ko:조폭 마누라	6729
+ko-modern	yes	yes	no	ko:어수룩한 남편	6730
+ko-modern	yes	yes	no	ko:칼잡이	6731
+ko-modern	yes	yes	no	ko:동네 깡패	6734
+ko-modern	yes	yes	no	ko:강력반 형사	6741
+ko-modern	yes	yes	no	ko:마초 형	6742
+ko-modern	yes	yes	no	ko:무능한 형사	6752
+ko-modern	yes	yes	no	ko:똑순이	6763
+ko-modern	yes	yes	no	ko:백수아들	6765
+ko-modern	yes	yes	no	ko:실장님	6771
+ko-modern	yes	yes	no	ko:독한 캔디	6776
+ko-modern	yes	yes	no	ko:조폭 같은 선생	6777
+ko-modern	yes	yes	no	ko:깡패	6778
+ko-modern	yes	yes	no	ko:순정 연하남	10565
+ko-modern	yes	yes	no	ko:대형견	10566
+ko-modern	yes	yes	no	ko:다정공 / en:Affectionate top	10573
+ko-modern	yes	yes	no	ko:다정수 / en:Affectionate bottom	10574
+ko-modern	yes	yes	no	ko:미인공 / en:Beautiful top	10575
+ko-modern	yes	yes	no	ko:미인수 / en:Beautiful bottom	10576
+ko-modern	yes	yes	no	en:Strong top	10580
+ko-modern	yes	yes	no	en:Younger top	10581
+ko-modern	yes	yes	no	en:Innocent bottom	10582
+ko-modern	yes	no	yes	ko:서브 남주 / en:second lead	5895,5918
+ko-modern	yes	no	no	ko:섭남	5896
+ko-modern	yes	no	no	ko:서브 여주 / en:second female lead	5897,6691
+ko-modern	yes	no	no	ko:사이다패스	5903
+ko-modern	yes	no	no	ko:회귀한 황녀	5911
+ko-modern	yes	no	no	ko:가짜 성녀	5916
+ko-modern	yes	no	no	ko:평민 특례생	5924
+ko-modern	yes	no	no	ko:숨은 랭커	5935
+ko-modern	yes	no	no	ko:사랑꾼	5937
+ko-modern	yes	no	no	ko:집착남	5938
+ko-modern	yes	no	no	ko:야누스	5941
+ko-modern	yes	no	no	ko:돌직구남	5943
+ko-modern	yes	no	no	ko:엄친아	5948
+ko-modern	yes	no	no	ko:맘충	5959
+ko-modern	yes	no	no	ko:기레기	5974
+ko-modern	yes	no	no	ko:깍쟁이	5985
+ko-modern	yes	no	no	ko:복수의 화신	6603
+ko-modern	yes	no	no	ko:순정남	6606
+ko-modern	yes	no	no	ko:내연녀	6618
+ko-modern	yes	no	no	ko:답답한 여주인공	6627
+ko-modern	yes	no	no	ko:민폐 여주	6628
+ko-modern	yes	no	no	ko:천재형	6631
+ko-modern	yes	no	no	ko:비리 검사	6633
+ko-modern	yes	no	no	ko:민폐 캐릭터	6652
+ko-modern	yes	no	no	ko:사랑맹목적형	6662
+ko-modern	yes	no	no	ko:희생형	6663
+ko-modern	yes	no	no	ko:상처녀	6686
+ko-modern	yes	no	no	ko:엑스트라	6703
+ko-modern	yes	no	no	ko:귀환자	6704
+ko-modern	yes	no	no	ko:부정부패 형	6743
+ko-modern	yes	no	no	ko:의로움 형	6744
+ko-modern	yes	no	no	ko:엘리트 악인	6758
+ko-modern	yes	no	no	ko:김치녀	6787
+ko-modern	yes	no	no	ko:집착남주	10563
+ko-modern	yes	no	no	ko:직진남주	10570
+ko-modern	yes	no	no	ko:집착공 / en:Obsessed top	10577
+ko-modern	no	yes	no	zh:阿珠妈 / zh:阿珠媽	5131,5132
+ko-modern	no	yes	no	ko:황태자	5919
+ko-modern	no	yes	no	ko:빵셔틀	5969
+ko-modern	no	yes	no	ko:부드러운 남자	6643
+ko-modern	no	yes	no	ko:영애	6679
+ko-modern	no	yes	no	ko:형님	6722
+ko-modern	no	yes	no	ko:어르신	6737
+ko-modern	no	yes	no	ko:전근대적 형사	6750
+ko-modern	no	yes	no	ko:강력반장	6753
+ko-modern	no	yes	no	ko:여성조폭	6756
+ko-modern	no	yes	no	ko:지식인	6782
+ko-modern	no	yes	no	ko:연하남주	10569
+ko-modern	no	no	no	ko:권력형	5927
+ko-modern	no	no	no	ko:집착형	5928
+ko-modern	no	no	no	ko:동맹형	5929
+ko-modern	no	no	no	ko:위협형	5930
+ko-modern	no	no	no	ko:각성자	5934
+ko-modern	no	no	no	ko:착한 남자	5945
+ko-modern	no	no	no	ko:월급루팡	5970
+ko-modern	no	no	no	ko:후계자	6596
+ko-modern	no	no	no	ko:욕망의 화신	6604
+ko-modern	no	no	no	ko:나쁜 놈	6623
+ko-modern	no	no	no	ko:성장하는 영웅	6653
+ko-modern	no	no	no	ko:주변인물	6702
+ko-modern	no	no	no	ko:성과주체	6707
+ko-modern	no	no	no	ko:완성된 영웅	6709
+ko-modern	no	no	no	ko:근대적 형사	6751
+ko-modern	no	no	no	ko:사이다	6768
+ko-modern	no	no	no	ko:좋은 놈	6769
+ko-modern	no	no	no	ko:절륜공 / en:Top with full sexual energy	10578
+ko-modern	no	no	no	ko:능욕공	10579
+ko-modern	no	no	no	ko:절륜남 / en:Man with full sexual energy	10583
+ko-modern	no	no	no	en:Man with a broken heart	10584
+ko-stage	yes	yes	no	ko:상좌	5508
+ko-stage	yes	yes	no	ko:목중	5509
+ko-stage	yes	yes	no	ko:묵승	5510
+ko-stage	yes	yes	no	ko:목승	5511
+ko-stage	yes	yes	no	ko:거사	5512
+ko-stage	yes	yes	no	ko:사당	5514
+ko-stage	yes	yes	no	ko:소무	5515
+ko-stage	yes	yes	yes	ko:노장	5516
+ko-stage	yes	yes	no	ko:신장수	5517
+ko-stage	yes	yes	yes	ko:취발이	5519
+ko-stage	yes	yes	no	ko:맏양반	5520
+ko-stage	yes	yes	no	ko:둘째양반	5521
+ko-stage	yes	yes	no	ko:셋째양반	5522
+ko-stage	yes	yes	yes	ko:말뚝이	5523
+ko-stage	yes	yes	no	ko:영감	5524
+ko-stage	yes	yes	no	ko:미얄	5525
+ko-stage	yes	yes	no	ko:덜머리집	5526
+ko-stage	yes	yes	no	ko:남강노인	5527
+ko-stage	yes	yes	no	ko:무당	5528
+ko-stage	yes	yes	no	ko:옴	5531
+ko-stage	yes	yes	no	ko:연잎	5533
+ko-stage	yes	yes	no	ko:눈끔적이	5534
+ko-stage	yes	yes	no	ko:완보	5535
+ko-stage	yes	yes	no	ko:왜장녀	5537
+ko-stage	yes	yes	no	ko:애사당	5540
+ko-stage	yes	yes	no	ko:쇠뚝이	5545
+ko-stage	yes	yes	no	ko:샌님	5546
+ko-stage	yes	yes	no	ko:서방님	5547
+ko-stage	yes	yes	no	ko:도련님	5548
+ko-stage	yes	yes	no	ko:포도부장	5549
+ko-stage	yes	yes	no	ko:신할아비	5550
+ko-stage	yes	yes	no	ko:미얄할미	5551
+ko-stage	yes	yes	no	ko:첫째상좌	5552
+ko-stage	yes	yes	no	ko:둘째상좌	5553
+ko-stage	yes	yes	no	ko:옴중	5554
+ko-stage	yes	yes	no	ko:먹중	5555
+ko-stage	yes	yes	no	ko:팔먹중	5556
+ko-stage	yes	yes	no	ko:신할미	5569
+ko-stage	yes	yes	no	ko:해산어멈	5571
+ko-stage	yes	yes	yes	ko:초랭이	5575
+ko-stage	yes	yes	no	ko:각시	5577
+ko-stage	yes	yes	no	ko:중	5578
+ko-stage	yes	yes	yes	ko:양반	5579
+ko-stage	yes	yes	no	ko:선비	5580
+ko-stage	yes	yes	no	ko:이매	5582
+ko-stage	yes	yes	no	ko:부네	5583
+ko-stage	yes	yes	no	ko:백정	5584
+ko-stage	yes	yes	yes	ko:할미	5585
+ko-stage	yes	yes	no	ko:문둥이양반	5586
+ko-stage	yes	yes	no	ko:홍색양반	5587
+ko-stage	yes	yes	no	ko:비틀양반	5588
+ko-stage	yes	yes	no	ko:곰보양반	5589
+ko-stage	yes	yes	no	ko:검정양반	5590
+ko-stage	yes	yes	no	ko:조리중	5591
+ko-stage	yes	yes	no	ko:원양반	5592
+ko-stage	yes	yes	no	ko:팔선녀	5594
+ko-stage	yes	yes	no	ko:영노	5595
+ko-stage	yes	yes	no	ko:비비양반	5596
+ko-stage	yes	yes	no	ko:할미양반	5597
+ko-stage	yes	yes	no	ko:할미광대	5598
+ko-stage	yes	yes	no	ko:제자각시	5599
+ko-stage	yes	yes	no	ko:봉사	5601
+ko-stage	yes	yes	no	ko:작은상제	5603
+ko-stage	yes	yes	no	ko:큰상제	5604
+ko-stage	yes	yes	no	ko:포수	5606
+ko-stage	yes	yes	no	ko:문둥이	5609
+ko-stage	yes	yes	no	ko:젓양반	5611
+ko-stage	yes	yes	no	ko:젓광대	5612
+ko-stage	yes	yes	no	ko:소모	5616
+ko-stage	yes	yes	no	ko:비비	5618
+ko-stage	yes	yes	no	ko:작은어미	5620
+ko-stage	yes	yes	no	ko:큰어미	5621
+ko-stage	yes	yes	no	ko:수양반	5622
+ko-stage	yes	yes	no	ko:넷째양반	5625
+ko-stage	yes	yes	no	ko:종가도령	5626
+ko-stage	yes	yes	no	ko:제대각시	5630
+ko-stage	yes	yes	no	ko:오방신장	5633
+ko-stage	yes	yes	no	ko:순사	5637
+ko-stage	yes	yes	no	ko:큰양반	5639
+ko-stage	yes	yes	no	ko:작은 양반	5640
+ko-stage	yes	yes	no	ko:노승	5641
+ko-stage	yes	yes	no	ko:양반의 첩	5642
+ko-stage	yes	yes	no	ko:마당쇠	5644
+ko-stage	yes	yes	no	ko:서울애기	5646
+ko-stage	yes	yes	no	ko:박봉사	5647
+ko-stage	yes	yes	no	ko:옹생원	5648
+ko-stage	yes	yes	no	ko:재물대감	5656
+ko-stage	yes	yes	no	ko:도령	5657
+ko-stage	yes	yes	no	ko:진한양반	5658
+ko-stage	yes	yes	no	ko:마한양반	5659
+ko-stage	yes	yes	no	ko:변한양반	5660
+ko-stage	yes	yes	no	ko:용산삼개집	5669
+ko-stage	yes	yes	no	ko:사령	5671
+ko-stage	yes	yes	no	ko:꺾쇠	5673
+ko-stage	yes	yes	no	ko:꼽새	5675
+ko-stage	yes	yes	no	ko:상좌중	5678
+ko-stage	yes	yes	no	ko:박첨지	5691
+ko-stage	yes	yes	yes	ko:꼭두각시	5692
+ko-stage	yes	yes	no	ko:홍동지	5693
+ko-stage	yes	yes	no	ko:피조리	5695
+ko-stage	yes	yes	no	ko:홍백가	5697
+ko-stage	yes	yes	no	ko:표생원	5698
+ko-stage	yes	yes	no	ko:묵대사	5699
+ko-stage	yes	yes	no	ko:평안감사	5702
+ko-stage	yes	yes	no	ko:작은 박첨지	5703
+ko-stage	yes	yes	no	ko:상주	5705
+ko-stage	yes	yes	no	ko:상도꾼	5709
+ko-stage	yes	yes	no	ko:향도	5716
+ko-stage	yes	yes	no	ko:평안 감사	5718
+ko-stage	yes	yes	no	ko:만석중	5721
+ko-stage	yes	yes	no	ko:선녀	5732
+ko-stage	yes	yes	no	ko:광대	5799
+ko-stage	yes	yes	no	ko:방자	5807
+ko-stage	yes	yes	no	ko:놀보	5811
+ko-stage	yes	yes	no	ko:변강쇠	5813
+ko-stage	yes	yes	no	ko:옹고집	5816
+ko-stage	yes	yes	no	ko:암행어사	6107
+ko-stage	yes	no	no	ko:홀아비 거사	5513
+ko-stage	yes	no	no	ko:신주부	5536
+ko-stage	yes	no	no	ko:도끼	5542
+ko-stage	yes	no	no	ko:당녀	5570
+ko-stage	yes	no	no	ko:몽돌이	5605
+ko-stage	yes	no	no	ko:귀팔이	5701
+ko-stage	yes	no	no	ko:박첨지 손자	5704
+ko-stage	yes	no	no	ko:동방석이	5706
+ko-stage	yes	no	no	ko:도끼 누이	5713
+ko-stage	no	yes	no	ko:원숭이	5518
+ko-stage	no	yes	no	ko:사자	5529
+ko-stage	no	yes	no	ko:의사	5566
+ko-stage	no	yes	no	ko:주지	5576
+ko-stage	no	yes	no	ko:애기	5602
+ko-stage	no	yes	no	ko:담보	5607
+ko-stage	no	yes	no	ko:호랑이	5632
+ko-stage	no	yes	no	ko:마부	5663
+ko-stage	no	yes	no	ko:무동	5674
+ko-stage	no	yes	no	ko:의원	5679
+ko-stage	no	yes	no	ko:매호씨	5687
+ko-stage	no	yes	no	ko:이심이	5710
+ko-stage	no	yes	no	ko:뺑덕이네	5801
+ko-stage	no	no	no	ko:유람객	5729
+ko-stage	no	no	no	ko:어물도가 주인	5733
+west-modern	yes	yes	no	en:Absent-minded professor/ Boffin	1
+west-modern	yes	yes	no	en:Action hero	2
+west-modern	yes	yes	no	en:Adolescent/ juvenile action hero	3
+west-modern	yes	yes	no	en:Angry black woman	10
+west-modern	yes	yes	no	en:Angry white man	11
+west-modern	yes	yes	no	en:Angry young man/ Yobbo	12
+west-modern	yes	yes	no	en:Bad boy / en:bad boy / ja:不良少年 / zh:坏男孩 / en:Bad boy (archetype)	30,622,2852,4082
+west-modern	yes	yes	no	en:Bad girl	31
+west-modern	yes	yes	no	en:Barbarian / en:barbarian / ja:バーバリアン / ko:바바리안	33,15442
+west-modern	yes	yes	no	en:Bard / en:bard / ja:バード (ダンジョンズ&ドラゴンズ) / ko:바드	34,15443
+west-modern	yes	yes	no	en:Battle-axe	38
+west-modern	yes	yes	no	en:Beatnik	39
+west-modern	yes	yes	no	en:Bimbo/ Dumb blonde / Himbo	45
+west-modern	yes	yes	no	en:Black knight / en:black knight / ja:黒騎士 / zh:黑卒立大功 / ko:흑기사 / zh:黑骑士	50,817,4158,6031
+west-modern	yes	yes	no	en:Black widow	51
+west-modern	yes	yes	no	en:Bluestocking	55
+west-modern	yes	yes	no	en:Bobby soxer/ teenybopper	56
+west-modern	yes	yes	no	en:Bounty hunter	61
+west-modern	yes	yes	no	en:Boy next door / zh:邻家男孩	62,4143
+west-modern	yes	yes	no	en:Butler/ Maid	71
+west-modern	yes	yes	yes	en:Byronic hero / ja:バイロニックヒーロー / zh:拜倫式英雄 / ko:바이런적 영웅 / zh:拜伦式英雄	72,776,4069,6066
+west-modern	yes	yes	no	en:Cat lady / en:cat lady / ja:キャットレディ / zh:貓夫人 / ko:캣맘 / zh:猫女士	78,599,2362,4130
+west-modern	yes	yes	no	en:Cavemen/Cavewomen	80
+west-modern	yes	yes	no	en:Cloudcuckoolander/ Daydreamer	94
+west-modern	yes	yes	no	en:Con artist/ spiv	101
+west-modern	yes	yes	no	en:Corrupt cop/Dirty cop	107
+west-modern	yes	yes	no	en:Creepy/evil kid	111
+west-modern	yes	yes	no	en:Crime boss	112
+west-modern	yes	yes	no	en:Cultured villain	113
+west-modern	yes	yes	no	en:Cursed soldier/Japanese holdout	114
+west-modern	yes	yes	no	en:Dandy / en:Fop / en:dandy / ja:ダンディ / zh:花花公子 / ko:댄디 / en:fop	119,188,772,2232,4296
+west-modern	yes	yes	no	en:Dark lady/Villainess	122
+west-modern	yes	yes	no	en:Dark Lord / ja:ダークロード / zh:黑魔王 / ko:어둠의 신	123,801,2297
+west-modern	yes	yes	no	en:Dastardly Whiplash	124
+west-modern	yes	yes	no	en:Disfigured villain	130
+west-modern	yes	yes	no	en:Diva/Prima donna/Ojou-sama	131
+west-modern	yes	yes	no	en:Don Quixote/Old Hero	137
+west-modern	yes	yes	no	en:Dragon Lady / ja:ドラゴン・レディ / zh:龙女士	140,744
+west-modern	yes	yes	no	en:Drill sergeant	142
+west-modern	yes	yes	no	en:Eccentric/cool uncle or aunt	145
+west-modern	yes	yes	no	en:El bandido/Vaquero	147
+west-modern	yes	yes	no	en:Essex girl/chav	156
+west-modern	yes	yes	no	en:Evil clown / en:evil clown / ja:邪悪な道化師 / zh:小丑恐懼症 / ko:광대공포증	159,812
+west-modern	yes	yes	no	en:Evil twin / zh:邪恶分身 / en:evil twin / zh:邪惡分身	161,4089,14949
+west-modern	yes	yes	no	en:Fallen woman	169
+west-modern	yes	yes	no	en:Farmer's daughter	172
+west-modern	yes	yes	yes	en:Femme fatale / en:femme fatale / ja:ファム・ファタル	175,718
+west-modern	yes	yes	yes	en:Final girl / en:final girl / ja:ファイナル・ガール / zh:最後女孩	181,738,2321
+west-modern	yes	yes	no	en:Flying ace/Fighter pilot ace/Air ace/Ace pilot/Daredevil pilot/Starfighter pilot	184
+west-modern	yes	yes	no	en:French maid	192
+west-modern	yes	yes	no	en:Gambler/card cheat	197
+west-modern	yes	yes	no	en:Gamine	198
+west-modern	yes	yes	no	en:Gangster's moll	199
+west-modern	yes	yes	no	en:{{anchor|Gay best friend}} Gay best friend	203
+west-modern	yes	yes	no	en:Geek	204
+west-modern	yes	yes	yes	en:Gentleman thief / en:gentleman thief / ja:怪盗 / zh:義賊 / ko:괴도	207,802,2265,5496,5981
+west-modern	yes	yes	yes	en:Girl next door / en:girl next door / ja:ガール・ネクスト・ドア / zh:鄰家女孩 / ko:옆집 소녀 / zh:邻家女孩	211,821,4104,5491,6013
+west-modern	yes	yes	no	en:Grande dame/Dowager	220
+west-modern	yes	yes	no	en:Greaser	222
+west-modern	yes	yes	no	en:Gung ho American	226
+west-modern	yes	yes	no	en:Hacker	230
+west-modern	yes	yes	no	en:Halfbreed harlot	231
+west-modern	yes	yes	yes	en:Hardboiled detective	234
+west-modern	yes	yes	no	en:Hawksian woman / ja:ホークス的女性像 / zh:鷹女郎	236,663,2333
+west-modern	yes	yes	no	en:Hells Angel or outlaw biker	240
+west-modern	yes	yes	no	en:Hep cat	242
+west-modern	yes	yes	no	en:Hispanic maid	243
+west-modern	yes	yes	no	en:Hippie/ stoner	244
+west-modern	yes	yes	no	en:Hobo	247
+west-modern	yes	yes	no	en:Holmesian detective	248
+west-modern	yes	yes	no	en:Hopeless romantic	250
+west-modern	yes	yes	no	en:Hotshot	253
+west-modern	yes	yes	no	en:Ice King	257
+west-modern	yes	yes	no	en:Ice queen	258
+west-modern	yes	yes	no	en:Igor / Ygor	260
+west-modern	yes	yes	no	en:Incompetent military officer	267
+west-modern	yes	yes	no	en:Informant	269
+west-modern	yes	yes	no	en:Innocent/ Manchild	271
+west-modern	yes	yes	no	en:Irish mammy	274
+west-modern	yes	yes	no	en:Jazz Baby/ Flapper	281
+west-modern	yes	yes	no	en:Jekyll and Hyde/Schizo/Psychopath	282
+west-modern	yes	yes	no	en:Jewish American Princess	284
+west-modern	yes	yes	no	en:Jewish mother	285
+west-modern	yes	yes	yes	en:Jock / en:jock / ja:ジョック / zh:Jock（刻板印象） / ko:Jock	286,778,2293,5975
+west-modern	yes	yes	no	en:Jungle boy/ feral child	289
+west-modern	yes	yes	no	en:Jungle girl / en:jungle girl / ja:女ターザン	290,704
+west-modern	yes	yes	no	en:Karen / ja:カレン / zh:凯伦 / ko:캐런	291,698
+west-modern	yes	yes	no	en:Keystone Cop	292
+west-modern	yes	yes	no	en:Knight-errant / en:knight-errant / ja:遍歴の騎士 / zh:聖羅慕德 / ko:편력기사 / zh:漂泊骑士	293,805,4149,6026
+west-modern	yes	yes	no	en:Latin lover / zh:拉丁情人	298,752
+west-modern	yes	yes	no	en:Lolita / ja:ロリータ・シンドローム / ko:님펫	303,782
+west-modern	yes	yes	no	en:Lovable loser	312
+west-modern	yes	yes	no	en:Mad bomber/sapper/demolitions expert	316
+west-modern	yes	yes	yes	en:Mad scientist / en:mad scientist / ja:マッド・サイエンティスト / zh:科學狂人 / ko:매드 사이언티스트	317,715,5991
+west-modern	yes	yes	no	en:Magical Negro / en:magical negro / ja:マジカル・ニグロ / zh:魔法黑人	319,712,2337,4142
+west-modern	yes	yes	no	en:Magical Native American	320
+west-modern	yes	yes	no	en:Mama bear/Papa wolf	326
+west-modern	yes	yes	no	en:Mammy archetype / zh:黑人保姆	327,4129
+west-modern	yes	yes	no	en:Man alone	328
+west-modern	yes	yes	no	en:Manic Pixie Dream Girl/ loosu ponnu	329
+west-modern	yes	yes	no	en:Martinet	331
+west-modern	yes	yes	no	en:Masked villain	333
+west-modern	yes	yes	no	en:{{anchor|Medium}} Medium	337
+west-modern	yes	yes	no	en:Mean girl/Himedere	338
+west-modern	yes	yes	no	en:Miser/Scrooge	348
+west-modern	yes	yes	no	en:Monster slayer/Zombie hunter	351
+west-modern	yes	yes	no	en:Napoleonic villain	360
+west-modern	yes	yes	no	en:Nazi zombies / ja:ナチゾンビ / ko:나치 좀비	362,616,5986
+west-modern	yes	yes	yes	en:Nerd	365
+west-modern	yes	yes	no	en:Nice guy	367
+west-modern	yes	yes	no	en:Noble savage / en:noble savage / ja:高潔な未開人 / zh:高贵野蛮人 / ko:고귀한 야만인 / zh:高貴的野蠻人	371,706,2239,4151,4303,5977
+west-modern	yes	yes	no	en:Occult detective	376
+west-modern	yes	yes	no	en:Oddball/ Misfit	377
+west-modern	yes	yes	no	en:Old timer/Mountain man	378
+west-modern	yes	yes	no	en:Pantomime dame/ Drag queen	389
+west-modern	yes	yes	no	en:Pantomime principal boy	390
+west-modern	yes	yes	no	en:Paul Lynde-type villain/ sissy villain	395
+west-modern	yes	yes	no	en:Peter Pan/ "Man-boy”	396
+west-modern	yes	yes	no	en:Pigpen	399
+west-modern	yes	yes	no	en:Pin-up girl/ Good girl/ Blonde Bombshell	401
+west-modern	yes	yes	no	en:Pirate	402
+west-modern	yes	yes	no	en:Pollyanna	407
+west-modern	yes	yes	no	en:Preppy	408
+west-modern	yes	yes	no	en:Princesse lointaine / zh:冷淡公主	411,4121
+west-modern	yes	yes	no	en:Psycho-biddy	417
+west-modern	yes	yes	no	en:Psychotic manchild/ Evil prince	418
+west-modern	yes	yes	no	en:Puritan/ witch finder	419
+west-modern	yes	yes	no	en:Quincy punk	421
+west-modern	yes	yes	no	en:Rake/bad boy/bounder/cad/libertine/Latin lover	423
+west-modern	yes	yes	no	en:Raw recruit/Greenhorn	426
+west-modern	yes	yes	no	en:Rebel / maverick	428
+west-modern	yes	yes	no	en:Redneck	430
+west-modern	yes	yes	no	en:Redshirts	431
+west-modern	yes	yes	no	en:Ride-or-die chick	434
+west-modern	yes	yes	no	en:"Runyonesque" characters	442
+west-modern	yes	yes	no	en:Sarcastic jerk/ Karen	444
+west-modern	yes	yes	no	en:Schoolmarm	447
+west-modern	yes	yes	no	en:Secret agent/ G-Man	451
+west-modern	yes	yes	no	en:Serial killer/ cannibal/ monster	455
+west-modern	yes	yes	no	en:Sexy mother	456
+west-modern	yes	yes	no	en:Sexy dad	457
+west-modern	yes	yes	no	en:Sheriff / Cowboy cop	460
+west-modern	yes	yes	no	en:Silver fox/Silver vixen	468
+west-modern	yes	yes	no	en:Sissy	471
+west-modern	yes	yes	no	en:Skate punk/ rollerskater	472
+west-modern	yes	yes	no	en:Slacker	473
+west-modern	yes	yes	no	en:Sleazy lawyer	474
+west-modern	yes	yes	no	en:Sleazy politician	475
+west-modern	yes	yes	no	en:Smurfette	479
+west-modern	yes	yes	no	en:Southern belle / ja:サザン・ベル / zh:南方淑女 / ko:남부 영애 / zh:南国美人	482,717,2287,4122
+west-modern	yes	yes	no	en:Speedster	484
+west-modern	yes	yes	no	en:Spinster	485
+west-modern	yes	yes	no	en:Stakhanovite heroic worker	486
+west-modern	yes	yes	no	en:Starving artist	487
+west-modern	yes	yes	no	en:Straight man / en:straight man / ja:ストレートマン / zh:被戲弄的配角	489,797
+west-modern	yes	yes	yes	en:Superhero / en:superhero / ja:スーパーヒーロー / zh:超级英雄 / ko:슈퍼히어로 / zh:超級英雄	492,594,2222,2295,4067
+west-modern	yes	yes	no	en:Superfluous man / en:superfluous man / ja:余計者 / zh:多余人 / ko:잉여인간	493,595,2349,4148
+west-modern	yes	yes	no	en:Super soldier/Space marine	494
+west-modern	yes	yes	yes	en:Supervillain / en:supervillain / ja:スーパーヴィラン / zh:超級壞蛋 / ko:슈퍼 악당	495,657,2294,5505
+west-modern	yes	yes	no	en:Surfer	496
+west-modern	yes	yes	no	en:Survivalist/ prepper	497
+west-modern	yes	yes	no	en:Svengali/hypnotist	498
+west-modern	yes	yes	no	en:Swashbuckler/Cavalier	499
+west-modern	yes	yes	no	en:Theatre kid	504
+west-modern	yes	yes	no	en:Tiger mom	506
+west-modern	yes	yes	no	en:Tortured artist / zh:饱受折磨的艺术家 / ko:고뇌하는 예술가	511,827,5978
+west-modern	yes	yes	no	en:Town drunk / en:town drunk / zh:醉民 / zh:城镇酒鬼	513,846,4173
+west-modern	yes	yes	no	en:Tragic mulatto/ Mestizo/ Mixed race person	518
+west-modern	yes	yes	no	en:Tumblr Sexyman	525
+west-modern	yes	yes	no	en:Underground lab scientist	530
+west-modern	yes	yes	no	en:Upper class twit/aristocratic twit	534
+west-modern	yes	yes	no	en:Valley girl	535
+west-modern	yes	yes	yes	en:Vamp	536
+west-modern	yes	yes	no	en:Virago	544
+west-modern	yes	yes	no	en:Vixen{{anchor|Vixen (stock character)}}/Coquette	546
+west-modern	yes	yes	no	en:Wealthy Southern aristocrat	552
+west-modern	yes	yes	no	en:{{Anchor|whisky_priest}}Whisky priest	557
+west-modern	yes	yes	no	en:White hunter/Explorer	559
+west-modern	yes	yes	no	en:Wimp	562
+west-modern	yes	yes	no	en:Wrench Wench	566
+west-modern	yes	yes	no	en:Yokel, peasant or hillbilly	568
+west-modern	yes	yes	no	en:Yuppie	571
+west-modern	yes	yes	no	en:Zombie / zh:行尸	574,4095,6521
+west-modern	yes	yes	no	en:good girl	579
+west-modern	yes	yes	no	en:Mean girl	582
+west-modern	yes	yes	no	en:men in black / ja:メン・イン・ブラック / zh:黑衣人 / ko:멘 인 블랙	586,5992
+west-modern	yes	yes	no	en:henchperson / ja:手下 / zh:手下	596
+west-modern	yes	yes	no	en:mammy / zh:黑人保姆的刻板印象	611
+west-modern	yes	yes	no	en:Sciantosa	615
+west-modern	yes	yes	no	en:Lovable rogue	625
+west-modern	yes	yes	no	en:lounge lizard	631
+west-modern	yes	yes	no	en:Grande Dame	632
+west-modern	yes	yes	no	en:singing cowboy / zh:歌唱牛仔	640
+west-modern	yes	yes	no	en:Indian princess	644
+west-modern	yes	yes	no	en:Charo	649
+west-modern	yes	yes	no	en:swashbuckler / ja:冒険活劇 / zh:冒險活劇 / en:Swashbuckler	658,10672
+west-modern	yes	yes	no	en:La Belle Juive	667
+west-modern	yes	yes	yes	en:gentleman detective / zh:绅士侦探	672
+west-modern	yes	yes	no	en:sexy librarian	679
+west-modern	yes	yes	no	en:White knight	681
+west-modern	yes	yes	no	en:The Polish Mother	692
+west-modern	yes	yes	no	en:simp / zh:舔狗 / ko:심프	694,5384
+west-modern	yes	yes	no	en:Celadon	696
+west-modern	yes	yes	no	en:Tarzanesque	708
+west-modern	yes	yes	no	en:Little Johnny / ja:小さなジョニー	709
+west-modern	yes	yes	no	en:Grisette / ja:グリゼット	710
+west-modern	yes	yes	no	en:evil genius	739
+west-modern	yes	yes	no	en:yokel / ja:田舎者	741
+west-modern	yes	yes	no	en:Becky / zh:贝姬	757
+west-modern	yes	yes	no	en:Lone Cowboy / ja:孤独なカウボーイ	761
+west-modern	yes	yes	yes	en:Manic Pixie Dream Girl / ja:マニック・ピクシー・ドリーム・ガール / zh:狂躁小妖精梦女孩	771,2339,4107
+west-modern	yes	yes	yes	en:absent-minded professor / ja:ぼんやり博士 / en:absent minded professor	777,13193
+west-modern	yes	yes	no	en:supersoldier / ja:超兵士 / zh:超級戰士	781
+west-modern	yes	yes	no	en:Conanesque	785
+west-modern	yes	yes	no	en:redshirt / ja:レッドシャツ / zh:红色制服 / ko:레드셔츠	786,2353,5990
+west-modern	yes	yes	no	en:Bond girl / ja:ボンドガール / zh:邦德女郎 / ko:본드걸	788
+west-modern	yes	yes	no	en:Dark Lady	813
+west-modern	yes	yes	no	en:Igor / ja:イゴール（キャラクター） / zh:伊果	814
+west-modern	yes	yes	no	en:picaro / ja:ピカロ	818
+west-modern	yes	yes	no	en:rake / ja:トム・レイクウェル / zh:浪子 / en:Rake (character)	828,4086,20541
+west-modern	yes	yes	no	en:Space Nazis / zh:太空纳粹党	830,4169
+west-modern	yes	yes	no	en:tragic mulatto	836
+west-modern	yes	yes	no	en:professor / ja:教授	838
+west-modern	yes	yes	no	en:Masked Mystery Villain / ja:仮面の悪役 / zh:戴面具的神秘反派	839,2271,4100
+west-modern	yes	yes	no	en:White hunter	840
+west-modern	yes	yes	no	en:whisky priest	843
+west-modern	yes	yes	no	en:pantomime dame	844
+west-modern	yes	yes	yes	en:superheroine / ja:スーパーヒロイン / zh:超级女英雄	904
+west-modern	yes	yes	no	en:Butler	1026
+west-modern	yes	yes	no	en:Maid	1027
+west-modern	yes	yes	no	en:Knight	1055
+west-modern	yes	yes	no	en:Spy	1061
+west-modern	yes	yes	no	en:Detective	1105
+west-modern	yes	yes	no	en:Clown	1479
+west-modern	yes	yes	no	en:Space Pirate	1607
+west-modern	yes	yes	no	en:Dominatrix	1652
+west-modern	yes	yes	no	en:Vigilante / zh:法外制裁者	1832,2249,4313
+west-modern	yes	yes	no	en:Vampire Hunter / en:vampire hunter / ja:ヴァンパイアハンター / zh:吸血鬼猎人 / ko:흡혈귀 사냥꾼	1898,13302
+west-modern	yes	yes	no	en:curmudgeon	2036
+west-modern	yes	yes	no	en:waif	2069
+west-modern	yes	yes	no	en:The Explorer	2078
+west-modern	yes	yes	no	en:The Ruler	2079
+west-modern	yes	yes	no	en:The Scientist	2099
+west-modern	yes	yes	no	en:The Detective	2107
+west-modern	yes	yes	no	en:The Artist	2116
+west-modern	yes	yes	no	en:The Pioneer	2133
+west-modern	yes	yes	no	en:The Tinkerer	2141
+west-modern	yes	yes	no	en:The Investigator	2150
+west-modern	yes	yes	no	en:The Broken Knight	2160
+west-modern	yes	yes	no	zh:黑寡婦	2227
+west-modern	yes	yes	no	zh:名偵探	2231
+west-modern	yes	yes	no	zh:電腦兒童 / en:whiz kid	2237,4301
+west-modern	yes	yes	no	zh:黑暗魔王	2240
+west-modern	yes	yes	yes	zh:瘋狂科學家	2243
+west-modern	yes	yes	no	zh:法外之徒	2245
+west-modern	yes	yes	no	zh:硬漢	2246
+west-modern	yes	yes	no	zh:心不在焉的教授	2247
+west-modern	yes	yes	no	ja:アンジェーヌ	2258
+west-modern	yes	yes	no	ja:宇宙海賊	2260
+west-modern	yes	yes	no	ja:ギブソン・ガール	2274
+west-modern	yes	yes	no	ja:原始人	2279
+west-modern	yes	yes	no	ja:高貴な野蛮人	2281
+west-modern	yes	yes	no	ja:ヒール (プロレス)	2316
+west-modern	yes	yes	yes	ja:ファム・ファタール	2322
+west-modern	yes	yes	yes	ja:マッドサイエンティスト	2338
+west-modern	yes	yes	no	ja:良い警官・悪い警官	2348
+west-modern	yes	yes	no	ja:ギーク	2867
+west-modern	yes	yes	no	ja:スノッブ	2875
+west-modern	yes	yes	yes	ja:ナード	2886
+west-modern	yes	yes	no	ja:プリマドンナ	2979
+west-modern	yes	yes	no	zh:圣骑士	4074
+west-modern	yes	yes	no	zh:绅士盗贼	4083
+west-modern	yes	yes	no	zh:好警察和坏警察	4085
+west-modern	yes	yes	no	zh:黑暗领主 / en:Dark Lord (fiction)	4090
+west-modern	yes	yes	yes	zh:超级反派	4091
+west-modern	yes	yes	no	zh:邪恶小丑	4092
+west-modern	yes	yes	no	zh:伊戈尔 / en:Igor (character)	4099
+west-modern	yes	yes	no	zh:无邪少女 / en:Ingenue (stock character)	4106
+west-modern	yes	yes	no	zh:黑暗女士 / en:Dark Lady (character)	4115
+west-modern	yes	yes	no	zh:龙女	4116
+west-modern	yes	yes	yes	zh:蛇蝎美人 / zh:蛇蠍美人	4117,5087
+west-modern	yes	yes	no	zh:丛林女孩 / en:Jungle girl (stock character)	4120
+west-modern	yes	yes	no	zh:山谷女孩	4123
+west-modern	yes	yes	yes	zh:最後的女孩	4133
+west-modern	yes	yes	no	zh:大学运动员 / en:Jock (athlete)	4145
+west-modern	yes	yes	no	zh:穴居人	4152
+west-modern	yes	yes	no	zh:山人 / en:Mountain man	4153
+west-modern	yes	yes	no	zh:花衣不良少年 / en:Pachuco	4157
+west-modern	yes	yes	no	zh:太空海贼	4170
+west-modern	yes	yes	no	zh:超级士兵	4171
+west-modern	yes	yes	no	zh:游侠 / ko:순찰자 / en:Ranger / en:ranger / ja:レンジャー (ダンジョンズ&ドラゴンズ) / ko:레인저	4801,6056,10602,15452,15456
+west-modern	yes	yes	no	zh:变装皇后 / zh:變裝皇后	5172,5266
+west-modern	yes	yes	no	zh:扮装皇后 / zh:扮裝皇后	5209,5210
+west-modern	yes	yes	no	zh:阿尔法男 / zh:阿爾法男	5278,5282
+west-modern	yes	yes	yes	zh:致命女郎	5499
+west-modern	yes	yes	no	ko:기사	5920
+west-modern	yes	yes	no	ko:팜 파탈	5954
+west-modern	yes	yes	no	ko:너드	5987
+west-modern	yes	yes	no	ko:다크로드	5988
+west-modern	yes	yes	no	ko:사이보그	6001
+west-modern	yes	yes	no	ko:슈퍼빌런	6004
+west-modern	yes	yes	no	ko:스페이스 머린	6007
+west-modern	yes	yes	no	ko:액션히어로	6010
+west-modern	yes	yes	no	ko:우주 해적	6014
+west-modern	yes	yes	no	ko:총잡이	6021
+west-modern	yes	yes	no	ko:팔라딘 / ko:성기사 / en:Paladin / en:paladin / ja:パラディン (ダンジョンズ&ドラゴンズ)	6023,6054,10601,15449,15455
+west-modern	yes	yes	no	ko:프린스 차밍	6027
+west-modern	yes	yes	no	ko:플라뇌르	6028
+west-modern	yes	yes	no	ko:혈거인	6030
+west-modern	yes	yes	no	ko:다크 히어로	6065
+west-modern	yes	yes	no	ja:私立探偵	6159
+west-modern	yes	yes	no	ja:安楽椅子探偵	6160
+west-modern	yes	yes	no	ja:ハードボイルド探偵	6161
+west-modern	yes	yes	no	ja:ダークヒーロー	6163
+west-modern	yes	yes	no	ko:구마사제	6650
+west-modern	yes	yes	no	ko:알파남	6681
+west-modern	yes	yes	no	en:private detective	7501
+west-modern	yes	yes	no	en:Bimbo	9902
+west-modern	yes	yes	no	en:Rogue / en:rogue / ja:ローグ (ダンジョンズ&ドラゴンズ) / ko:로그	10603,15441
+west-modern	yes	yes	no	en:Necromancer / en:necromancer / ja:ネクロマンサー	10856,15480
+west-modern	yes	yes	no	en:weeaboo	10970
+west-modern	yes	yes	no	en:adventurer archaeologist	13194
+west-modern	yes	yes	no	en:arrogant kungfu guy	13195
+west-modern	yes	yes	no	en:big man on campus	13196
+west-modern	yes	yes	no	en:brainless beauty	13198
+west-modern	yes	yes	no	en:bruiser with a soft center	13201
+west-modern	yes	yes	no	en:casanova	13204
+west-modern	yes	yes	no	en:charmer	13206
+west-modern	yes	yes	no	en:child prodigy	13207
+west-modern	yes	yes	no	en:classy cat burglar	13208
+west-modern	yes	yes	no	en:corrupt corporate executive	13210
+west-modern	yes	yes	no	en:crazy jealous guy	13212
+west-modern	yes	yes	no	en:crazy survivalist	13213
+west-modern	yes	yes	no	en:cultured badass	13214
+west-modern	yes	yes	no	en:dean bitterman	13215
+west-modern	yes	yes	no	en:ditz	13217
+west-modern	yes	yes	no	en:drill sargeant nasty	13219
+west-modern	yes	yes	no	en:dumb blonde	13220
+west-modern	yes	yes	no	en:dumb muscle	13221
+west-modern	yes	yes	no	en:eccentric mentor	13222
+west-modern	yes	yes	no	en:egomaniac hunter	13223
+west-modern	yes	yes	no	en:evil prince	13224
+west-modern	yes	yes	no	en:fastest gun in the west	13225
+west-modern	yes	yes	no	en:gadgeteer genius	13228
+west-modern	yes	yes	no	en:granola person	13230
+west-modern	yes	yes	no	en:grumpy old man	13231
+west-modern	yes	yes	no	en:henpecked husband	13234
+west-modern	yes	yes	no	en:jerk jock	13236
+west-modern	yes	yes	no	en:junkie prophet	13237
+west-modern	yes	yes	no	en:klutz	13238
+west-modern	yes	yes	no	en:loveable rogue	13240
+west-modern	yes	yes	no	en:morally bankrupt banker	13242
+west-modern	yes	yes	no	en:officer and a gentleman	13243
+west-modern	yes	yes	no	en:ophelia	13244
+west-modern	yes	yes	no	en:playful hacker	13245
+west-modern	yes	yes	no	en:psycho for hire	13247
+west-modern	yes	yes	no	en:stoner	13254
+west-modern	yes	yes	no	en:stupid crooks	13256
+west-modern	yes	yes	no	en:surfer dude	13257
+west-modern	yes	yes	no	en:young gun	13264
+west-modern	yes	yes	no	en:Death knight / zh:死亡騎士	15460
+west-modern	yes	yes	no	zh:黑客	16091
+west-modern	yes	yes	no	zh:极客	16096
+west-modern	yes	yes	no	zh:侦探 / zh:偵探	16847,16883
+west-modern	yes	yes	no	zh:間諜 / zh:间谍	18418,18419
+west-modern	yes	no	no	en:Annoying neighbor	14
+west-modern	yes	no	no	en:Antihero / en:antihero / ja:アンチヒーロー / zh:反英雄 / ko:반영웅	15,587,2259,4817,5994
+west-modern	yes	no	no	en:Antivillain	16
+west-modern	yes	no	no	en:Author surrogate	28
+west-modern	yes	no	no	en:Black best friend	48
+west-modern	yes	no	no	en:Born Sexy Yesterday	60
+west-modern	yes	no	no	en:Christ figure/ Sacrificial lamb	89
+west-modern	yes	no	no	en:Competent man	100
+west-modern	yes	no	no	en:Cousin Oliver	109
+west-modern	yes	no	no	en:Evil foreigner	160
+west-modern	yes	no	no	en:Fall guy	167
+west-modern	yes	no	no	en:Fallen hero	168
+west-modern	yes	no	no	en:Fantasist/Baron Munchausen/Walter Mitty	171
+west-modern	yes	no	no	en:Fixer/Cleaner/Bagman	182
+west-modern	yes	no	no	en:Foil	185
+west-modern	yes	no	no	en:Hooker with a heart of gold / zh:金心妓女	249,4105
+west-modern	yes	no	no	en:Idiot savant	259
+west-modern	yes	no	no	en:Legacy hero	299
+west-modern	yes	no	no	en:Lost love	308
+west-modern	yes	no	no	en:Mary Sue / ja:Mary Sue / zh:玛丽苏 / ko:메리 수 / zh:瑪麗蘇 / ko:메리수	332,746,4825,4826,5893,6687
+west-modern	yes	no	no	en:Master of disguise/ enemy agent	335
+west-modern	yes	no	no	en:Miltonic hero	344
+west-modern	yes	no	no	en:Mole/ double agent	349
+west-modern	yes	no	no	en:Former/hiding Nazi	361
+west-modern	yes	no	no	en:Noble adversary	370
+west-modern	yes	no	no	en:Red herring character	429
+west-modern	yes	no	no	en:Reformed villain	432
+west-modern	yes	no	yes	en:Reluctant hero / en:reluctant hero / zh:非自願英雄	433,832
+west-modern	yes	no	yes	en:Sidekick / en:sidekick / ja:サイドキック / zh:跟班 / ko:사이드킥	467,820,2236,2285,6000
+west-modern	yes	no	no	en:Time traveller	508
+west-modern	yes	no	no	en:Token black character	509
+west-modern	yes	no	no	en:Town hero	514
+west-modern	yes	no	no	en:Town villain	515
+west-modern	yes	no	no	en:Unseen character	533
+west-modern	yes	no	no	en:White friend	558
+west-modern	yes	no	no	en:White savior / en:White Savior / zh:白人救世主	560,747
+west-modern	yes	no	no	en:Zero-to-hero / Schlemiel	575
+west-modern	yes	no	no	en:Christ figure / zh:基督式人物	598
+west-modern	yes	no	no	en:Romantic hero / ja:ロマン主義ヒーロー	603
+west-modern	yes	no	no	en:competent person	613
+west-modern	yes	no	no	en:Big Bad / ja:ビッグ・バッド / zh:頭號反派	621,2495
+west-modern	yes	no	no	en:anti-villain / ja:アンチヴィラン / zh:反派英雄 / en:Anti-villain	627,901,5504
+west-modern	yes	no	no	en:Morris the Explainer	688
+west-modern	yes	no	no	en:puppet master	742
+west-modern	yes	no	no	en:rogue AI	760
+west-modern	yes	no	no	en:Beautiful Soul	783
+west-modern	yes	no	no	en:Mitică	834
+west-modern	yes	no	no	en:Villain of the week / ja:今週の悪役 / zh:每集反派	847,2496
+west-modern	yes	no	no	en:Butt Monkey	1483
+west-modern	yes	no	no	en:Serial Killer	1548
+west-modern	yes	no	no	en:Sugar Daddy	1914
+west-modern	yes	no	no	en:Henchman	1958
+west-modern	yes	no	no	en:anti-hero	2030
+west-modern	yes	no	no	en:minion	2070
+west-modern	yes	no	no	en:The Shadow	2073
+west-modern	yes	no	no	en:The Innocent	2074
+west-modern	yes	no	no	en:The Caregiver	2075
+west-modern	yes	no	no	en:The Rebel	2076
+west-modern	yes	no	no	en:The Lover	2080
+west-modern	yes	no	no	en:The Everyman	2081
+west-modern	yes	no	no	en:The Creator	2082
+west-modern	yes	no	no	en:The Visionary	2089
+west-modern	yes	no	no	en:The Seeker	2094
+west-modern	yes	no	no	en:The Survivor	2095
+west-modern	yes	no	no	en:The Reluctant Hero	2124
+west-modern	yes	no	no	en:The Spy	2131
+west-modern	yes	no	no	en:The Puppetmaster	2167
+west-modern	yes	no	no	zh:邪惡天才	2241
+west-modern	yes	no	no	zh:嘍囉/炮灰	2242
+west-modern	yes	no	no	ja:コミックリリーフ	2282
+west-modern	yes	no	no	ja:偽主人公	2307
+west-modern	yes	no	no	ja:白人の救世主 / en:white savior narrative	2312,15219
+west-modern	yes	no	no	ja:ベビーフェイス (プロレス)	2330
+west-modern	yes	no	no	ja:メアリー・スー	2344
+west-modern	yes	no	no	ja:冷蔵庫の女	2352
+west-modern	yes	no	no	ja:アンタゴニスト	2492
+west-modern	yes	no	no	ja:オーソリティ・フィギュア	2812
+west-modern	yes	no	no	ja:ヴィラン	2815
+west-modern	yes	no	no	zh:双重间谍	4088
+west-modern	yes	no	no	zh:好犹太男孩 / en:Nice Jewish boy stereotype	4147
+west-modern	yes	no	no	zh:能人 / en:Hotshot (stock character)	4159
+west-modern	yes	no	no	zh:傑克蘇 / zh:杰克苏	4814,4824
+west-modern	yes	no	no	zh:直升机父母 / zh:直升機父母	4829,4830
+west-modern	yes	no	no	zh:gay蜜	5152
+west-modern	yes	no	no	ko:게리 스튜 / en:Gary Stu	5894,6688
+west-modern	yes	no	no	ko:먼치킨 / en:overpowered (OP) protagonist	5901,6699
+west-modern	yes	no	no	ko:알파 걸	5951
+west-modern	yes	no	no	ko:상상의 친구	6003
+west-modern	yes	no	no	ko:키다리 아저씨	10568
+west-modern	yes	no	no	en:Mastermind	10798
+west-modern	yes	no	no	en:broken bird	13199
+west-modern	yes	no	no	en:bromantic foil	13200
+west-modern	yes	no	no	en:consummate professional	13209
+west-modern	yes	no	no	en:dirty cop	13216
+west-modern	yes	no	no	en:doormat	13218
+west-modern	yes	no	no	en:father to his men	13226
+west-modern	yes	no	no	en:heartbroken badass	13233
+west-modern	yes	no	no	en:hitman with a heart	13235
+west-modern	yes	no	no	en:loser protagonist	13239
+west-modern	yes	no	no	en:pupil turned to evil	13248
+west-modern	yes	no	no	en:retired outlaw	13249
+west-modern	yes	no	no	en:romantic runnerup	13251
+west-modern	yes	no	no	en:self made man	13252
+west-modern	no	yes	no	en:Alien	6
+west-modern	no	yes	no	en:Archaeologist/ Palaeontologist/ treasure hunter	20
+west-modern	no	yes	no	en:Baby-appearing man	29
+west-modern	no	yes	no	en:Brain in a jar	66
+west-modern	no	yes	no	en:Bug-eyed monster/ Alien	67
+west-modern	no	yes	no	en:Bunny girl / Playboy bunny	69
+west-modern	no	yes	no	en:Chaperone	82
+west-modern	no	yes	no	en:{{anchor|college widow}} College widow	97
+west-modern	no	yes	no	en:Cyborg	116
+west-modern	no	yes	no	en:Daredevil/stuntman	121
+west-modern	no	yes	no	en:Domestic servant (Black)	136
+west-modern	no	yes	no	en:Fagin	166
+west-modern	no	yes	no	en:Female clown (Hispanic)	174
+west-modern	no	yes	no	en:Getaway driver/Hot rodder/Street racer	209
+west-modern	no	yes	no	en:Goon squad	218
+west-modern	no	yes	no	en:Grotesque/ Recluse	225
+west-modern	no	yes	no	en:Hot Men at Work/Lifeguard/Swimming pool cleaner	251
+west-modern	no	yes	no	en:Invisible man	273
+west-modern	no	yes	no	en:Latin Lady	297
+west-modern	no	yes	no	en:Little Green Men / en:little green men / ja:リトル・グリーン・マン / zh:小綠人 / zh:小绿人	301,808,2351,4163
+west-modern	no	yes	no	en:Male buffoon (Hispanic)	325
+west-modern	no	yes	no	en:Masochist and sadist	334
+west-modern	no	yes	no	en:Minstrel/Uncle Tom	347
+west-modern	no	yes	no	en:Numskulls / Emotions	373
+west-modern	no	yes	no	en:Pimp	400
+west-modern	no	yes	no	en:Robots and androids	438
+west-modern	no	yes	no	en:Strafbattalion/Convict commando/ French Foreign Legionnaire	488
+west-modern	no	yes	no	en:Terrorist	503
+west-modern	no	yes	no	en:Tracker/Guide/Army scout	516
+west-modern	no	yes	no	en:Tribal/Savage	519
+west-modern	no	yes	no	en:White supremacist/skinhead	561
+west-modern	no	yes	no	en:Killer robot	580
+west-modern	no	yes	no	en:bug-eyed monster / ja:ベム / zh:眼睛突出的怪物 / ko:곤충 눈 괴물 / zh:凸眼怪物 / en:Bug-eyed monster	604,2331,4098
+west-modern	no	yes	no	en:dunce / ja:劣等生 / zh:劣等生高帽	614
+west-modern	no	yes	no	en:strong female character / ja:強い女性キャラクター / zh:堅強的女性角色	635
+west-modern	no	yes	no	en:killer toy / ja:キラー・トイ / zh:詛咒娃娃 / ko:살인 장난감	666,6002
+west-modern	no	yes	no	en:Idealistic Lieutenant	678
+west-modern	no	yes	no	en:scream queen / ja:絶叫クイーン / zh:尖叫女王	736
+west-modern	no	yes	no	(no name)	763
+west-modern	no	yes	no	en:bon viveur / ja:享楽家	819
+west-modern	no	yes	no	en:Blanquito	883
+west-modern	no	yes	no	en:Cheerleader	1029
+west-modern	no	yes	no	en:Bodyguard	1053
+west-modern	no	yes	no	en:Robot	1095
+west-modern	no	yes	no	en:Gang Member	1182
+west-modern	no	yes	no	en:Gang Leader	1183
+west-modern	no	yes	no	en:Drag Performer	1684
+west-modern	no	yes	no	en:Mummy	1754
+west-modern	no	yes	no	en:The Explorer Captain	2113
+west-modern	no	yes	no	ja:ビースト	2809
+west-modern	no	yes	no	ja:野獣	2810
+west-modern	no	yes	no	zh:杀人玩具 / en:Killer toys	4093
+west-modern	no	yes	no	zh:兔女郎	4870
+west-modern	no	yes	no	ko:사이코패스	6761
+west-modern	no	yes	no	en:lich	7817
+west-modern	no	yes	no	en:Magic-User / en:Magic User	10608,10633
+west-modern	no	yes	no	en:Blackguard	10709
+west-modern	no	yes	no	en:Archmage	10713
+west-modern	no	yes	no	en:Duelist	10715
+west-modern	no	yes	no	en:Beast Master	10789
+west-modern	no	yes	no	en:Frankenstein's monster	11525
+west-modern	no	yes	no	en:chanteuse	13205
+west-modern	no	yes	no	en:the chief	13258
+west-modern	no	yes	no	en:the editor	13259
+west-modern	no	yes	no	en:Black Santa	13673
+west-modern	no	yes	no	en:antipaladin	15476
+west-modern	no	yes	no	zh:狙击手 / zh:狙擊手	17820,17821
+west-modern	no	no	no	en:Besserwessi/ East and West Germans	41
+west-modern	no	no	no	en:Chuck Cunningham	90
+west-modern	no	no	no	en:Contender	105
+west-modern	no	no	no	en:Imaginary friend	262
+west-modern	no	no	no	en:Pacifist/ Conchie	387
+west-modern	no	no	no	en:Übermensch	527
+west-modern	no	no	no	en:leading man / ja:主演男優 / zh:男主演	656
+west-modern	no	no	no	en:Anarch	707
+west-modern	no	no	no	en:Honnête homme	716
+west-modern	no	no	no	en:leading lady / ja:主演女優 / zh:女主演	737
+west-modern	no	no	no	en:companion / ja:コンパニオン / zh:同伴 / ko:동행자	749
+west-modern	no	no	no	en:leading lady and leading man / ja:主演女優と主演男優	762
+west-modern	no	no	no	en:Telepath	1245
+west-modern	no	no	no	en:Temporary Protagonist	1646
+west-modern	no	no	no	en:Sugar Baby	1913
+west-modern	no	no	no	en:The Visionary Leader	2098
+west-modern	no	no	no	en:The Innovator	2121
+west-modern	no	no	no	en:The Visionary Architect	2128
+west-modern	no	no	no	en:The Dreamer Scientist	2153
+west-modern	no	no	no	zh:競賽者	2228
+west-modern	no	no	no	zh:竞争者 / en:Contender (stock character)	4068
+west-modern	no	no	no	zh:好小伙	4146
+west-modern	no	no	no	ko:트롤	6718
+west-stage	yes	yes	yes	en:Braggart/ Miles Gloriosus/ Falstaff	64
+west-stage	yes	yes	no	en:Corydon	108
+west-stage	yes	yes	no	en:Fool / en:fool / ja:愚者 / zh:愚者	187,626,2233
+west-stage	yes	yes	no	en:Gracioso	219
+west-stage	yes	yes	no	en:Harlequin/Jester	235
+west-stage	yes	yes	no	en:Ingénue	270
+west-stage	yes	yes	no	en:Lovers	313
+west-stage	yes	yes	no	en:Machiavel	315
+west-stage	yes	yes	no	en:Petrushka/ Mr. Punch	397
+west-stage	yes	yes	yes	en:Pierrot / zh:粉白脸丑角	398,4139
+west-stage	yes	yes	no	en:Senex amans	453
+west-stage	yes	yes	no	en:Senex iratus	454
+west-stage	yes	yes	no	en:Shrew	464
+west-stage	yes	yes	no	en:Sinnekins	470
+west-stage	yes	yes	no	en:Soubrette / ja:スーブレット	480,15625
+west-stage	yes	yes	no	en:Spear carrier	483
+west-stage	yes	yes	no	en:Vecchio	538
+west-stage	yes	yes	no	en:Vice	540
+west-stage	yes	yes	no	en:Wise fool / zh:聰明的傻瓜	563,842
+west-stage	yes	yes	no	en:Zanni/Zany sidekick	572
+west-stage	yes	yes	yes	en:Harlequin / ja:アルレッキーノ / zh:哈利奎恩 / ko:할리퀸 / zh:花衣小丑	583,2257,4080,10862
+west-stage	yes	yes	no	en:Thrasonides	584
+west-stage	yes	yes	no	en:ingenue / ja:純情な女性 / zh:天真無邪的少女 / zh:純情少女	590,2226,4290
+west-stage	yes	yes	no	en:Hanswurst / ja:ハンス・ウルスト	593
+west-stage	yes	yes	no	en:Maschere	612
+west-stage	yes	yes	no	en:Gilles	659
+west-stage	yes	yes	no	en:Amaryllis	703
+west-stage	yes	yes	yes	en:Il Dottore / ja:イル・ドットーレ / zh:博士 / ja:博士	732,2464,10864
+west-stage	yes	yes	no	en:Norcino	759
+west-stage	yes	yes	no	en:breeches role / ja:ズボン役 / zh:反串 / ko:바지 역할	774,2972
+west-stage	yes	yes	no	en:Gianduja / ja:ジャンドゥイヤ / zh:詹杜亚	780,10861
+west-stage	yes	yes	no	en:Pickelhering	784
+west-stage	yes	yes	yes	en:Scaramouche / zh:斯卡拉穆什 / ko:스카라무슈	793,6005,10870
+west-stage	yes	yes	no	en:Alazon / zh:阿拉宗 / zh:大话王	794,4096
+west-stage	yes	yes	yes	en:Innamorati / ja:インナモラーティ	806,10865
+west-stage	yes	yes	no	en:Shakespearean fool	809
+west-stage	yes	yes	no	(no name)	811
+west-stage	yes	yes	no	en:lover / ja:恋人役	825
+west-stage	yes	yes	yes	en:tricky slave	837
+west-stage	yes	yes	no	en:Pedrolino / ja:ペドロリーノ	845,10876
+west-stage	yes	yes	no	en:Ratschkathl	884
+west-stage	yes	yes	no	en:Thaddädl	885
+west-stage	yes	yes	no	ja:ジョッピーノ	887
+west-stage	yes	yes	no	en:Peppe Nappa	888
+west-stage	yes	yes	no	en:Bicciolano	906
+west-stage	yes	yes	no	zh:諂媚者	2186
+west-stage	yes	yes	no	zh:喋喋不休的人	2187
+west-stage	yes	yes	no	zh:粗魯的人	2188
+west-stage	yes	yes	no	zh:殷勤的人	2189
+west-stage	yes	yes	no	zh:多話的人	2191
+west-stage	yes	yes	yes	zh:守財奴	2194
+west-stage	yes	yes	no	zh:愛發號施令的人	2197
+west-stage	yes	yes	no	zh:愛懷疑的人	2202
+west-stage	yes	yes	no	zh:愛炫耀的人	2206
+west-stage	yes	yes	no	zh:自大的人	2207
+west-stage	yes	yes	no	zh:懦夫	2208
+west-stage	yes	yes	no	zh:陷入愛河的年輕人	2215
+west-stage	yes	yes	no	zh:聰明（或狡猾）的奴隸	2216
+west-stage	yes	yes	no	zh:笨奴隸	2217
+west-stage	yes	yes	no	zh:交際花	2219
+west-stage	yes	yes	no	zh:自吹擂台的士兵	2221
+west-stage	yes	yes	yes	ja:コロンビーナ	2283
+west-stage	yes	yes	no	ja:サンドローネ	2288
+west-stage	yes	yes	no	ja:ペトルーシカ / ko:페트루슈카 / en:Petrushka	2329,6025,13308
+west-stage	yes	yes	yes	zh:滑稽仆人 / en:Zanni	4081,10872
+west-stage	yes	yes	no	zh:阴暗老女人 / en:La Ruffiana	4113
+west-stage	yes	yes	no	zh:小鸽子 / en:Columbina	4127
+west-stage	yes	yes	no	zh:有情人 / en:overs (stock characters)	4164
+west-stage	yes	yes	yes	zh:吝啬鬼 / en:Miser	4166
+west-stage	yes	yes	no	ko:아를레키노	6008
+west-stage	yes	yes	no	en:Beltrame	10858
+west-stage	yes	yes	yes	en:Brighella	10859
+west-stage	yes	yes	yes	en:Colombina	10860
+west-stage	yes	yes	yes	en:Il Capitano	10863
+west-stage	yes	yes	yes	en:Pantalone	10866
+west-stage	yes	yes	yes	en:Pulcinella	10868
+west-stage	yes	yes	no	en:Sandrone	10869
+west-stage	yes	yes	no	en:Tartaglia	10871
+west-stage	yes	yes	no	en:Vecchi	10873
+west-stage	yes	yes	yes	en:Arlecchino	10874
+west-stage	yes	yes	no	en:Scapino	10875
+west-stage	yes	yes	no	en:Flavio	10877
+west-stage	yes	yes	no	en:Isabella	10878
+west-stage	yes	yes	no	en:Scaramuccia	10879
+west-stage	yes	yes	no	en:la Signora	10880
+west-stage	yes	yes	no	en:Pierrette	10881
+west-stage	yes	yes	yes	en:Columbine	10882
+west-stage	yes	yes	no	en:Prima Donna	10883
+west-stage	yes	yes	no	en:The Courtisane	10884
+west-stage	yes	no	no	en:Everyman / en:everyman / ja:エブリマン / zh:普通人	158,633,4161
+west-stage	yes	no	no	en:Parasite/ moocher	391
+west-stage	yes	no	no	en:Tragic hero/ Tragic heroine/ Star crossed lovers	517
+west-stage	yes	no	no	en:Sganarelle	748
+west-stage	yes	no	no	en:tragic hero / ja:トラジック・ヒーロー / zh:悲劇英雄 / zh:悲剧英雄 / en:Tragic hero	779,4070,6375
+west-stage	yes	no	no	zh:不忠心的人	2185
+west-stage	yes	no	no	zh:沒有道德的人	2190
+west-stage	yes	no	no	zh:假造者	2192
+west-stage	yes	no	no	zh:不知羞恥的貪婪者	2193
+west-stage	yes	no	no	zh:行為冒犯的人	2195
+west-stage	yes	no	no	zh:倒楣人	2196
+west-stage	yes	no	no	zh:心不在焉的人	2198
+west-stage	yes	no	no	zh:不愛交際的人	2199
+west-stage	yes	no	no	zh:迷信的人	2200
+west-stage	yes	no	no	zh:吹毛求疵的人	2201
+west-stage	yes	no	no	zh:討厭的人	2203
+west-stage	yes	no	no	zh:令人不快的人	2204
+west-stage	yes	no	no	zh:志向小的人	2205
+west-stage	yes	no	no	zh:晚學的人	2210
+west-stage	yes	no	no	zh:毀謗者	2211
+west-stage	yes	no	no	zh:下賤地貪婪的人	2213
+west-stage	yes	no	no	zh:販奴者或拉皮條者	2220
+west-stage	no	yes	no	en:Figaro/ barber	180
+west-stage	no	yes	no	en:Tabarin	648
+west-stage	no	yes	no	en:funny person	745
+west-stage	no	yes	no	zh:老人	2214
+west-stage	no	no	no	en:Alongside the hero, these are probably the oldest of archetypes, dating back to prehistory, occurring time and again in ancient mythologies from around the world. These main characters who fall in deeply love, often despite the blocking effect of other characters (chaperones or family) or events as star-crossed lovers that are strongly fraternizing with the "enemy". This pair of stock characters appear as the Innamorati in the 16th-century Italian theatre style of {{lang|it|commedia dell'arte}}. In the plays, everything revolved around the lovers in some regard. While ''commedia dell'arte'' lovers typically overcome all obstacles and are united happily at the end, later dramatic and literary works may have the young lovers face a tragic end.	314
+west-stage	no	no	no	zh:主張寡頭政治的人	2209
+west-stage	no	no	no	zh:壞朋友的愛人	2212
+west-stage	no	no	no	zh:攀附權貴	2218
+zh-modern	yes	yes	no	en:Elderly martial arts master / en:elderly martial arts master / ja:武道の老師 / zh:武學宗師 / zh:老武师	148,601,2324,4141
+zh-modern	yes	yes	yes	en:Youxia / ja:侠客 / zh:俠客 / ko:유협 / zh:侠客	570,713,2860,5457,6015,6374
+zh-modern	yes	yes	no	zh:絕世高手	2223
+zh-modern	yes	yes	no	zh:功夫師傅	2235
+zh-modern	yes	yes	no	zh:小鲜肉 / zh:小鮮肉	4138,6567
+zh-modern	yes	yes	no	zh:豪俠	4767
+zh-modern	yes	yes	yes	zh:傻白甜	4867
+zh-modern	yes	yes	no	zh:大家閨秀 / zh:大家闺秀	4881,4882
+zh-modern	yes	yes	no	zh:女強人 / zh:女强人	4901,4902
+zh-modern	yes	yes	no	zh:小家碧玉	4959
+zh-modern	yes	yes	no	zh:校花	4999
+zh-modern	yes	yes	no	zh:母夜叉	5005
+zh-modern	yes	yes	no	zh:母老虎	5006
+zh-modern	yes	yes	no	zh:河东狮 / zh:河東獅	5012,5014
+zh-modern	yes	yes	no	zh:港女	5017
+zh-modern	yes	yes	no	zh:白富美	5027
+zh-modern	yes	yes	yes	zh:綠茶婊 / zh:绿茶婊	5040,5041
+zh-modern	yes	yes	no	zh:老姑婆	5054
+zh-modern	yes	yes	no	zh:辣妈 / zh:辣媽	5107,5109
+zh-modern	yes	yes	no	zh:公子哥	5166
+zh-modern	yes	yes	no	zh:公子哥儿 / zh:公子哥兒	5167,5168
+zh-modern	yes	yes	no	zh:小奶狗	5200
+zh-modern	yes	yes	no	zh:校草	5215
+zh-modern	yes	yes	no	zh:班草	5223
+zh-modern	yes	yes	no	zh:高富帅 / zh:高富帥	5286,5287
+zh-modern	yes	yes	no	zh:白月光	5346
+zh-modern	yes	yes	yes	zh:白蓮花	5347
+zh-modern	yes	yes	no	zh:逗比	5349
+zh-modern	yes	yes	no	zh:學霸	5356
+zh-modern	yes	yes	no	zh:校霸	5358
+zh-modern	yes	yes	yes	zh:霸总	5366
+zh-modern	yes	yes	yes	zh:霸道总裁	5367
+zh-modern	yes	yes	no	zh:暖男	5368
+zh-modern	yes	yes	no	zh:黑莲花	5370
+zh-modern	yes	yes	no	zh:美强惨	5373
+zh-modern	yes	yes	no	zh:沙雕	5379
+zh-modern	yes	yes	yes	zh:纨绔	5380
+zh-modern	yes	yes	no	zh:毒妃	5390
+zh-modern	yes	yes	no	zh:冰山冷美人	5394
+zh-modern	yes	yes	no	zh:高智商事業型	5395
+zh-modern	yes	yes	no	zh:大家閨秀淑女型	5396
+zh-modern	yes	yes	no	zh:蠢萌傻白甜	5397
+zh-modern	yes	yes	no	zh:古靈精怪俏皮型	5398
+zh-modern	yes	yes	no	zh:堅忍果敢霸氣御姐型	5399
+zh-modern	yes	yes	no	zh:瘋批病嬌邪魅型	5400
+zh-modern	yes	yes	no	zh:傲嬌豔麗大美女型	5401
+zh-modern	yes	yes	no	zh:年下小奶狗	5403
+zh-modern	yes	yes	no	zh:傲嬌霸道總裁	5405
+zh-modern	yes	yes	no	zh:沙雕小太陽	5406
+zh-modern	yes	yes	no	zh:溫文儒雅翩翩公子	5407
+zh-modern	yes	yes	no	zh:純情蠢萌型	5408
+zh-modern	yes	yes	no	zh:瘋批偏執邪魅型	5409
+zh-modern	yes	yes	no	zh:白切黑腹黑型	5410
+zh-modern	yes	yes	no	zh:高智商理智溫柔型	5411
+zh-modern	yes	yes	no	zh:毒男	5413
+zh-modern	yes	yes	no	zh:毒女	5414
+zh-modern	yes	yes	no	zh:MK	5418
+zh-modern	yes	yes	no	zh:愤青	5419
+zh-modern	yes	yes	no	zh:孔雀女	5425
+zh-modern	yes	yes	no	zh:屌丝	5428
+zh-modern	yes	yes	no	zh:富二代	5432
+zh-modern	yes	yes	no	zh:台客	5440
+zh-modern	yes	yes	no	zh:小清新	5446
+zh-modern	yes	yes	no	zh:扫地老太太	5452
+zh-modern	yes	yes	yes	zh:俠女	5456
+zh-modern	yes	yes	no	zh:訟師 / zh:讼师	5463,18227
+zh-modern	yes	yes	no	zh:奸角	5501
+zh-modern	yes	yes	no	ko:소협	5822
+zh-modern	yes	yes	no	ko:대협	5823
+zh-modern	yes	yes	no	ko:검객	5831
+zh-modern	yes	yes	no	ko:마두	5863
+zh-modern	yes	yes	no	ko:수적	5867
+zh-modern	yes	yes	no	ko:살수	5868
+zh-modern	yes	yes	no	ko:은거고인	5873
+zh-modern	yes	yes	yes	zh:扫地僧	6270
+zh-modern	yes	yes	no	zh:团宠	6273
+zh-modern	yes	yes	no	zh:冰山冷美人型	6357
+zh-modern	yes	yes	no	zh:瘋批美男	6366
+zh-modern	yes	yes	no	zh:壞女人	6372
+zh-modern	yes	yes	no	zh:娇妻	6390
+zh-modern	yes	yes	no	zh:“狠绝”女主	6391
+zh-modern	yes	yes	no	zh:贤妻良母	6397
+zh-modern	yes	yes	no	zh:冷感精英型文艺中女	6398
+zh-modern	yes	yes	no	zh:女版霸道总裁	6399
+zh-modern	yes	yes	no	zh:禁欲师父	6402
+zh-modern	yes	yes	no	zh:刁蛮恶女	6403
+zh-modern	yes	yes	no	zh:小白花	6410
+zh-modern	yes	yes	no	zh:励志小太阳	6412
+zh-modern	yes	yes	no	zh:枭雄	6415
+zh-modern	yes	yes	no	zh:宠妃	6422
+zh-modern	yes	yes	no	zh:神探	6436
+zh-modern	yes	yes	no	zh:光头神探	6437
+zh-modern	yes	yes	no	zh:疯癫神探	6439
+zh-modern	yes	yes	no	zh:大佬	6441
+zh-modern	yes	yes	no	zh:忠心的小弟	6442
+zh-modern	yes	yes	no	zh:奸人	6445
+zh-modern	yes	yes	no	zh:太监头目	6447
+zh-modern	yes	yes	no	zh:黑社会小头目	6448
+zh-modern	yes	yes	no	zh:笑面虎	6449
+zh-modern	yes	yes	no	zh:打手	6450
+zh-modern	yes	yes	no	zh:面无表情的杀手	6451
+zh-modern	yes	yes	no	zh:草莽英雄	6452
+zh-modern	yes	yes	no	zh:老千	6458
+zh-modern	yes	yes	no	zh:小師妹	6461
+zh-modern	yes	yes	no	zh:女魔頭	6462
+zh-modern	yes	yes	no	zh:高冷美男	6463
+zh-modern	yes	yes	no	zh:神尊	6465
+zh-modern	yes	yes	no	zh:帝君	6466
+zh-modern	yes	yes	no	zh:心機婢女	6467
+zh-modern	yes	yes	yes	zh:綠茶	6469
+zh-modern	yes	yes	no	zh:古惑仔	6475
+zh-modern	yes	yes	no	zh:小混混	6476
+zh-modern	yes	yes	no	zh:師父	6478
+zh-modern	yes	yes	no	zh:冷面帝君	6480
+zh-modern	yes	yes	no	zh:战神	6481
+zh-modern	yes	yes	no	zh:魔尊	6485
+zh-modern	yes	yes	no	zh:教主	6486
+zh-modern	yes	yes	no	zh:清纯小白花	6487
+zh-modern	yes	yes	no	zh:斯文敗類	6499
+zh-modern	yes	yes	no	zh:惡奶奶	6501
+zh-modern	yes	yes	no	zh:贱格律师	6503
+zh-modern	yes	yes	no	zh:惡女小三	6504
+zh-modern	yes	yes	no	zh:反派心機女	6505
+zh-modern	yes	yes	no	zh:护妹狂魔	6508
+zh-modern	yes	yes	no	zh:窝囊男	6511
+zh-modern	yes	yes	no	zh:钓系美人	6550
+zh-modern	yes	yes	no	zh:拽姐	6554
+zh-modern	yes	yes	no	zh:公主病	6562
+zh-modern	yes	yes	no	zh:瘋批帝王	6568
+zh-modern	yes	yes	no	zh:瘋批美人	6569
+zh-modern	yes	yes	no	en:Drunken Master	10774
+zh-modern	yes	yes	no	zh:WSN	15862
+zh-modern	yes	yes	no	zh:非主流	16058
+zh-modern	yes	yes	no	zh:精神小伙	16322
+zh-modern	yes	yes	no	zh:嘉豪	16324
+zh-modern	yes	yes	no	zh:肥宅	16346
+zh-modern	yes	yes	no	zh:8+9	16350
+zh-modern	yes	yes	no	zh:变态色魔	20542
+zh-modern	yes	no	no	zh:武林盟主	2224
+zh-modern	yes	no	no	zh:妈宝男 / zh:媽寶男	4819,4821
+zh-modern	yes	no	no	zh:裙脚仔 / zh:裙腳仔	4831,4832
+zh-modern	yes	no	no	zh:龍傲天 / zh:龙傲天	4836,4837
+zh-modern	yes	no	no	zh:軟飯男 / zh:软饭男	5269,5270
+zh-modern	yes	no	no	zh:渣男	5343
+zh-modern	yes	no	no	zh:渣女	5344
+zh-modern	yes	no	no	zh:炮灰	5359
+zh-modern	yes	no	no	zh:圣母 / zh:聖母	5369,5479
+zh-modern	yes	no	no	zh:白切黑	5374
+zh-modern	yes	no	no	zh:扮猪吃虎	5376
+zh-modern	yes	no	no	zh:弃少	5386
+zh-modern	yes	no	no	zh:赘婿 / zh:贅婿	5387,19534
+zh-modern	yes	no	no	zh:庶女	5388
+zh-modern	yes	no	no	zh:三觀正智慧溫柔型	5402
+zh-modern	yes	no	no	zh:废柴	5422
+zh-modern	yes	no	no	zh:凤凰男	5424
+zh-modern	yes	no	no	zh:经济适用男	5426
+zh-modern	yes	no	no	zh:魯蛇	5454
+zh-modern	yes	no	no	ko:고수	5857
+zh-modern	yes	no	no	ko:색마	5882
+zh-modern	yes	no	no	zh:凤傲天	6264
+zh-modern	yes	no	no	zh:穿越者	6271
+zh-modern	yes	no	no	zh:重生者	6272
+zh-modern	yes	no	no	zh:大女主	6369
+zh-modern	yes	no	no	zh:敗犬女王	6370
+zh-modern	yes	no	no	zh:工具人	6373
+zh-modern	yes	no	no	zh:废婿	6381
+zh-modern	yes	no	no	zh:小三	6392
+zh-modern	yes	no	no	zh:国民媳妇	6396
+zh-modern	yes	no	no	zh:伪君子	6408
+zh-modern	yes	no	no	zh:卧底	6440
+zh-modern	yes	no	no	zh:高级反派	6446
+zh-modern	yes	no	no	zh:軟飯王	6494
+zh-modern	yes	no	no	zh:模范型母亲	6514
+zh-modern	yes	no	no	zh:女海王	6553
+zh-modern	yes	no	no	zh:賢慧媽媽	6561
+zh-modern	yes	no	no	zh:MPJ	15867
+zh-modern	yes	no	no	zh:黑警	16416
+zh-modern	yes	no	no	zh:恋爱脑	20546
+zh-modern	no	yes	no	zh:佳人	4863
+zh-modern	no	yes	no	zh:师太 / zh:師太	4965,4967
+zh-modern	no	yes	no	zh:才女	4979
+zh-modern	no	yes	no	zh:辣厉婆 / zh:辣厲婆	5105,5106
+zh-modern	no	yes	no	zh:酷盖 / zh:酷蓋	5271,5272
+zh-modern	no	yes	no	zh:女强 / zh:女強	5337,5340
+zh-modern	no	yes	no	zh:男強	5341
+zh-modern	no	yes	no	zh:學渣	5357
+zh-modern	no	yes	no	zh:农女	5389
+zh-modern	no	yes	no	zh:女神	5438
+zh-modern	no	yes	no	zh:小资	5449
+zh-modern	no	yes	no	ko:걸개	5824
+zh-modern	no	yes	no	ko:점소이	5827
+zh-modern	no	yes	no	ko:도객	5832
+zh-modern	no	yes	no	ko:검왕	5853
+zh-modern	no	yes	no	ko:검마	5854
+zh-modern	no	yes	no	ko:검후	5855
+zh-modern	no	yes	no	zh:憨婿	6382
+zh-modern	no	yes	no	zh:英雌	6389
+zh-modern	no	yes	no	zh:黑化的男二	6404
+zh-modern	no	yes	no	zh:奶妈	6405
+zh-modern	no	yes	no	zh:脂粉英雄	6417
+zh-modern	no	yes	no	zh:道长	6454
+zh-modern	no	yes	no	zh:赌神	6455
+zh-modern	no	yes	no	zh:赌侠	6456
+zh-modern	no	yes	no	zh:赌圣	6457
+zh-modern	no	yes	no	zh:赌王	6459
+zh-modern	no	yes	no	zh:上神	6490
+zh-modern	no	yes	no	zh:小仙	6491
+zh-modern	no	yes	no	zh:有錢佬	6495
+zh-modern	no	yes	no	zh:苦情	6506
+zh-modern	no	yes	no	zh:老大	6574
+zh-modern	no	yes	no	zh:总裁	6584
+zh-modern	no	yes	no	zh:如花	16014
+zh-modern	no	yes	no	zh:邪修	16306
+zh-modern	no	yes	no	zh:嘉欣	16325
+zh-modern	no	yes	no	zh:军阀 / zh:軍閥	16952,18326
+zh-modern	no	yes	no	zh:拳头师 / zh:拳頭師	17504,17517
+zh-modern	no	yes	no	zh:武夫	17715
+zh-modern	no	no	no	zh:小仙女	4956
+zh-modern	no	no	no	zh:龜男 / zh:龟男	5300,5301
+zh-modern	no	no	no	zh:种马	5338
+zh-modern	no	no	no	zh:小市民	5392
+zh-modern	no	no	no	zh:官二代	5433
+zh-modern	no	no	no	ko:초고수	5858
+zh-modern	no	no	no	ko:천하제일인	5885
+zh-modern	no	no	no	zh:神婿	6378
+zh-modern	no	no	no	zh:仙婿	6379
+zh-modern	no	no	no	zh:罪婿	6380
+zh-modern	no	no	no	zh:叛逆者	6434
+zh-modern	no	no	no	zh:小人物	6435
+zh-modern	no	no	no	zh:大弟子	6460
+zh-modern	no	no	no	zh:反套路男主	6464
+zh-modern	no	no	no	zh:徒弟	6479
+zh-modern	no	no	no	zh:好哥哥	6509
+zh-modern	no	no	no	zh:另类母亲	6513
+zh-modern	no	no	no	zh:狂婿	6545
+zh-modern	no	no	no	zh:豪婿	6546
+zh-modern	no	no	no	zh:霸婿	6547
+zh-modern	no	no	no	zh:大国婿	6548
+zh-modern	no	no	no	zh:女二号	6557
+zh-modern	no	no	no	zh:砖家	15921
+zh-modern	no	no	no	zh:叫兽	15922
+zh-modern	no	no	no	zh:京爷	16331
+zh-modern	no	no	no	zh:上門女婿 / zh:上门女婿	20264,20265
+zh-stage	yes	yes	no	en:dan / zh:旦角	605,4432
+zh-stage	yes	yes	no	en:sheng / zh:生	628,4365
+zh-stage	yes	yes	yes	en:Jing / zh:花脸 / zh:花臉	643,4433,4488
+zh-stage	yes	yes	yes	en:laosheng / zh:老生	646,2171
+zh-stage	yes	yes	no	en:Chou / zh:丑角	723,4435
+zh-stage	yes	yes	yes	en:xiaosheng / zh:小生	724,2172
+zh-stage	yes	yes	no	zh:末	879
+zh-stage	yes	yes	no	zh:文武生	881
+zh-stage	yes	yes	yes	zh:武生	2173
+zh-stage	yes	yes	yes	zh:青衣	2174
+zh-stage	yes	yes	yes	zh:花旦	2175
+zh-stage	yes	yes	no	zh:花衫	2176
+zh-stage	yes	yes	yes	zh:武旦	2177
+zh-stage	yes	yes	yes	zh:刀马旦 / zh:刀馬旦	2178,4259
+zh-stage	yes	yes	yes	zh:老旦	2179
+zh-stage	yes	yes	yes	zh:彩旦	2180
+zh-stage	yes	yes	no	zh:文净 / zh:文淨	2181,4489
+zh-stage	yes	yes	no	zh:武净 / zh:武淨	2182,4490
+zh-stage	yes	yes	yes	zh:文丑	2183
+zh-stage	yes	yes	yes	zh:武丑	2184
+zh-stage	yes	yes	no	zh:短打	4236
+zh-stage	yes	yes	no	zh:長靠	4237
+zh-stage	yes	yes	no	zh:紗帽	4240
+zh-stage	yes	yes	no	zh:扇子	4241
+zh-stage	yes	yes	no	zh:窮	4242
+zh-stage	yes	yes	no	zh:衰派	4245
+zh-stage	yes	yes	no	zh:靠把	4246
+zh-stage	yes	yes	no	zh:紅生 / zh:红生	4249,4516
+zh-stage	yes	yes	no	zh:娃娃生	4250
+zh-stage	yes	yes	no	zh:正旦	4253
+zh-stage	yes	yes	no	zh:貼旦	4254
+zh-stage	yes	yes	no	zh:花衫旦	4255
+zh-stage	yes	yes	no	zh:小旦	4260
+zh-stage	yes	yes	no	zh:闺门旦	4261
+zh-stage	yes	yes	no	zh:悲旦	4263
+zh-stage	yes	yes	no	zh:正淨	4267
+zh-stage	yes	yes	no	zh:副淨	4268
+zh-stage	yes	yes	no	zh:武二花	4269
+zh-stage	yes	yes	no	zh:摔打花	4270
+zh-stage	yes	yes	no	zh:油花	4271
+zh-stage	yes	yes	no	zh:方巾	4273
+zh-stage	yes	yes	no	zh:袍帶	4274
+zh-stage	yes	yes	no	zh:茶衣丑	4276
+zh-stage	yes	yes	no	zh:老丑	4277
+zh-stage	yes	yes	no	zh:婆子	4278
+zh-stage	yes	yes	no	zh:大丑	4280
+zh-stage	yes	yes	no	zh:小丑	4281
+zh-stage	yes	yes	no	zh:生行	4343
+zh-stage	yes	yes	no	zh:旦行	4344
+zh-stage	yes	yes	no	zh:淨行	4345
+zh-stage	yes	yes	no	zh:末行	4346
+zh-stage	yes	yes	no	zh:丑行	4347
+zh-stage	yes	yes	no	zh:裝孤	4354
+zh-stage	yes	yes	no	zh:裝旦	4355
+zh-stage	yes	yes	no	zh:正末	4356
+zh-stage	yes	yes	no	zh:孤	4359
+zh-stage	yes	yes	no	zh:靚	4360
+zh-stage	yes	yes	no	zh:鴇 / zh:鸨	4361,18497
+zh-stage	yes	yes	no	zh:旦	4366
+zh-stage	yes	yes	no	zh:丑	4369
+zh-stage	yes	yes	yes	zh:淨	4370
+zh-stage	yes	yes	no	zh:正生	4374
+zh-stage	yes	yes	no	zh:老外	4375
+zh-stage	yes	yes	no	zh:大面	4376
+zh-stage	yes	yes	no	zh:二面	4377
+zh-stage	yes	yes	no	zh:三面	4378
+zh-stage	yes	yes	no	zh:大官生	4384
+zh-stage	yes	yes	no	zh:小官生	4385
+zh-stage	yes	yes	no	zh:巾生	4386
+zh-stage	yes	yes	no	zh:窮生 / zh:穷生	4387,4578
+zh-stage	yes	yes	no	zh:雉尾生	4388
+zh-stage	yes	yes	no	zh:作旦	4391
+zh-stage	yes	yes	no	zh:刺殺旦	4392
+zh-stage	yes	yes	no	zh:五旦	4393
+zh-stage	yes	yes	no	zh:六旦	4394
+zh-stage	yes	yes	no	zh:白面	4396
+zh-stage	yes	yes	no	zh:邋遢白面	4397
+zh-stage	yes	yes	no	zh:副丑	4401
+zh-stage	yes	yes	no	zh:大花臉 / zh:大花脸	4404,4538
+zh-stage	yes	yes	no	zh:二花臉 / zh:二花脸	4405,4539
+zh-stage	yes	yes	no	zh:小花臉	4406
+zh-stage	yes	yes	no	zh:正印花旦	4421
+zh-stage	yes	yes	no	zh:二幫花旦	4422
+zh-stage	yes	yes	no	zh:丑生	4423
+zh-stage	yes	yes	no	zh:鬚生 / zh:須生 / zh:须生	4434,4504,13191
+zh-stage	yes	yes	no	zh:花面	4439
+zh-stage	yes	yes	no	zh:武小生	4440
+zh-stage	yes	yes	no	zh:文小生	4441
+zh-stage	yes	yes	no	zh:武老生	4442
+zh-stage	yes	yes	no	zh:文老生	4443
+zh-stage	yes	yes	no	zh:苦旦	4444
+zh-stage	yes	yes	no	zh:查某𡢃仔	4452
+zh-stage	yes	yes	no	zh:大花	4453
+zh-stage	yes	yes	no	zh:二花	4454
+zh-stage	yes	yes	no	zh:三花	4457
+zh-stage	yes	yes	no	zh:公末	4465
+zh-stage	yes	yes	no	zh:付丑	4470
+zh-stage	yes	yes	no	zh:铜锤花脸 / zh:銅錘花臉	4491,4678
+zh-stage	yes	yes	no	zh:架子花脸 / zh:架子花臉	4492,4681
+zh-stage	yes	yes	no	zh:黑頭	4494
+zh-stage	yes	yes	no	zh:三花臉 / zh:三花脸	4496,4543
+zh-stage	yes	yes	yes	zh:開口跳	4499
+zh-stage	yes	yes	no	zh:旗旦	4501
+zh-stage	yes	yes	no	zh:潑辣旦	4502
+zh-stage	yes	yes	no	zh:幼生	4506
+zh-stage	yes	yes	no	zh:媒旦	4512
+zh-stage	yes	yes	no	zh:大净	4513
+zh-stage	yes	yes	no	zh:毛净	4514
+zh-stage	yes	yes	no	zh:大生	4517
+zh-stage	yes	yes	no	zh:大红脸	4518
+zh-stage	yes	yes	no	zh:二红脸	4520
+zh-stage	yes	yes	no	zh:马上红脸	4521
+zh-stage	yes	yes	no	zh:婆旦	4531
+zh-stage	yes	yes	no	zh:泼旦	4533
+zh-stage	yes	yes	no	zh:丑旦	4534
+zh-stage	yes	yes	no	zh:帅旦	4535
+zh-stage	yes	yes	no	zh:武花脸	4540
+zh-stage	yes	yes	no	zh:摔打花脸 / zh:摔打花臉	4541,4684
+zh-stage	yes	yes	no	zh:毛脸	4542
+zh-stage	yes	yes	no	zh:黑脸	4544
+zh-stage	yes	yes	no	zh:花生	4549
+zh-stage	yes	yes	no	zh:三花生	4550
+zh-stage	yes	yes	no	zh:彩羅衣旦	4551
+zh-stage	yes	yes	no	zh:烏毛老旦	4554
+zh-stage	yes	yes	no	zh:白毛老旦	4555
+zh-stage	yes	yes	no	zh:女丑	4557
+zh-stage	yes	yes	no	zh:丑乌面	4561
+zh-stage	yes	yes	no	zh:官袍丑	4562
+zh-stage	yes	yes	no	zh:项衫丑	4563
+zh-stage	yes	yes	no	zh:踢鞋丑	4564
+zh-stage	yes	yes	no	zh:裘头丑	4566
+zh-stage	yes	yes	no	zh:长衫丑	4567
+zh-stage	yes	yes	no	zh:褛衣丑	4568
+zh-stage	yes	yes	no	zh:书生	4577
+zh-stage	yes	yes	no	zh:官生	4579
+zh-stage	yes	yes	no	zh:官丑	4584
+zh-stage	yes	yes	no	zh:短衫丑	4585
+zh-stage	yes	yes	no	zh:靓妆	4598
+zh-stage	yes	yes	no	zh:搽旦	4610
+zh-stage	yes	yes	no	zh:孛老	4612
+zh-stage	yes	yes	no	zh:卜老	4613
+zh-stage	yes	yes	no	zh:邦老	4614
+zh-stage	yes	yes	no	zh:徠	4634
+zh-stage	yes	yes	no	zh:卜兒	4636
+zh-stage	yes	yes	no	zh:員外	4637
+zh-stage	yes	yes	no	zh:唱功老生	4655
+zh-stage	yes	yes	no	zh:衰派老生	4656
+zh-stage	yes	yes	no	zh:靠把老生	4657
+zh-stage	yes	yes	no	zh:文武老生	4658
+zh-stage	yes	yes	no	zh:紗帽生	4661
+zh-stage	yes	yes	no	zh:翎子生	4662
+zh-stage	yes	yes	no	zh:扇子生	4663
+zh-stage	yes	yes	no	zh:長靠武生	4666
+zh-stage	yes	yes	no	zh:短打武生	4667
+zh-stage	yes	yes	no	zh:唱工花臉	4677
+zh-stage	yes	yes	no	zh:袍帶丑	4686
+zh-stage	yes	yes	no	zh:方巾丑	4687
+zh-stage	yes	yes	no	zh:丑婆子	4690
+zh-stage	yes	yes	no	zh:花童	4693
+zh-stage	yes	yes	no	zh:花童生	4694
+zh-stage	yes	yes	no	zh:文生	4695
+zh-stage	yes	yes	no	zh:鬚文	4697
+zh-stage	yes	yes	no	zh:武鬚文	4698
+zh-stage	yes	yes	no	zh:黲文	4699
+zh-stage	yes	yes	no	zh:村公	4700
+zh-stage	yes	yes	no	zh:春公	4701
+zh-stage	yes	yes	no	zh:武村公	4702
+zh-stage	yes	yes	no	zh:白闊	4703
+zh-stage	yes	yes	no	zh:女童旦	4704
+zh-stage	yes	yes	no	zh:結鬃旦	4705
+zh-stage	yes	yes	no	zh:雙結鬃旦	4706
+zh-stage	yes	yes	no	zh:少女旦	4707
+zh-stage	yes	yes	no	zh:齊眉旦	4708
+zh-stage	yes	yes	no	zh:結髻旦	4709
+zh-stage	yes	yes	no	zh:開面旦	4710
+zh-stage	yes	yes	no	zh:黲旦	4711
+zh-stage	yes	yes	no	zh:白髮旦	4712
+zh-stage	yes	yes	no	zh:嫺旦	4713
+zh-stage	yes	yes	no	zh:女扮	4714
+zh-stage	yes	yes	no	zh:花面旦	4715
+zh-stage	yes	yes	no	zh:毒旦	4716
+zh-stage	yes	yes	no	zh:散髮旦	4717
+zh-stage	yes	yes	no	zh:卻老旦	4718
+zh-stage	yes	yes	no	zh:憨童旦	4719
+zh-stage	yes	yes	no	zh:大頭旦	4720
+zh-stage	yes	yes	no	zh:闊嘴旦	4721
+zh-stage	yes	yes	no	zh:紅關仔	4722
+zh-stage	yes	yes	no	zh:紅關	4723
+zh-stage	yes	yes	no	zh:白鬚紅關	4724
+zh-stage	yes	yes	no	zh:黑花仔	4725
+zh-stage	yes	yes	no	zh:黑短鬍	4726
+zh-stage	yes	yes	no	zh:黑大花	4727
+zh-stage	yes	yes	no	zh:白鬚黑	4728
+zh-stage	yes	yes	no	zh:紅花仔	4729
+zh-stage	yes	yes	no	zh:紅短鬍	4730
+zh-stage	yes	yes	no	zh:紅大花	4731
+zh-stage	yes	yes	no	zh:白鬚紅	4732
+zh-stage	yes	yes	no	zh:青花仔	4733
+zh-stage	yes	yes	no	zh:青短鬍	4734
+zh-stage	yes	yes	no	zh:青大花	4735
+zh-stage	yes	yes	no	zh:白鬚青大花	4736
+zh-stage	yes	yes	no	zh:白奸仔	4737
+zh-stage	yes	yes	no	zh:短鬍奸	4738
+zh-stage	yes	yes	no	zh:白奸	4739
+zh-stage	yes	yes	no	zh:黲奸	4740
+zh-stage	yes	yes	no	zh:白鬚奸	4741
+zh-stage	yes	yes	no	zh:文奸仔	4742
+zh-stage	yes	yes	no	zh:文奸	4743
+zh-stage	yes	yes	no	zh:黲鬚文奸	4744
+zh-stage	yes	yes	no	zh:白鬚文奸	4745
+zh-stage	yes	yes	no	zh:斜目	4746
+zh-stage	yes	yes	no	zh:紅黲北	4747
+zh-stage	yes	yes	no	zh:北仔	4748
+zh-stage	yes	yes	no	zh:大北	4749
+zh-stage	yes	yes	no	zh:金面北仔	4750
+zh-stage	yes	yes	no	zh:小笑	4751
+zh-stage	yes	yes	no	zh:笑生	4752
+zh-stage	yes	yes	no	zh:長鬚笑	4753
+zh-stage	yes	yes	no	zh:紅鬚笑	4754
+zh-stage	yes	yes	no	zh:三花笑	4755
+zh-stage	yes	yes	no	zh:紅猴	4756
+zh-stage	yes	yes	no	zh:黑闊	4757
+zh-stage	yes	yes	no	zh:丫鬟	4849
+zh-stage	yes	yes	no	zh:清官	5459
+zh-stage	yes	yes	no	zh:衙內	5470
+zh-stage	yes	yes	no	zh:才子	6419
+zh-stage	yes	yes	no	zh:紅娘	6516
+zh-stage	yes	yes	no	zh:輕薄浪子	6517
+zh-stage	yes	yes	no	zh:小末	13142
+zh-stage	yes	yes	no	zh:小淨	13143
+zh-stage	yes	yes	no	zh:一旦	13160
+zh-stage	yes	yes	no	zh:二旦	13161
+zh-stage	yes	yes	no	zh:三旦	13163
+zh-stage	yes	yes	no	zh:四旦	13165
+zh-stage	yes	yes	no	zh:白臉門	13172
+zh-stage	yes	yes	no	zh:花臉門	13173
+zh-stage	yes	yes	no	zh:包頭門	13174
+zh-stage	yes	yes	no	zh:小武	13183
+zh-stage	yes	yes	no	zh:做媒人	16880
+zh-stage	yes	yes	no	zh:大媒	17191
+zh-stage	yes	yes	no	zh:媒人公	17228
+zh-stage	yes	yes	no	zh:媒人姐	17229
+zh-stage	yes	yes	no	zh:媒人婆	17230
+zh-stage	yes	yes	no	zh:媒人婆仔	17231
+zh-stage	yes	yes	no	zh:媒人嫲	17232
+zh-stage	yes	yes	no	zh:媒人棍	17233
+zh-stage	yes	yes	no	zh:媒侬 / zh:媒儂	17234,17236
+zh-stage	yes	yes	no	zh:媒侬婆 / zh:媒儂婆	17235,17237
+zh-stage	yes	yes	no	zh:媒公	17238
+zh-stage	yes	yes	no	zh:媒姨	17239
+zh-stage	yes	yes	no	zh:媒婆	17240
+zh-stage	yes	yes	no	zh:媒婆子	17241
+zh-stage	yes	yes	no	zh:媒老太	17243
+zh-stage	yes	yes	no	zh:小二	17298
+zh-stage	yes	yes	no	zh:店小二	17364
+zh-stage	yes	yes	no	zh:状师 / zh:狀師	17818,17819
+zh-stage	yes	yes	no	zh:老鴇 / zh:老鸨	18091,18092
+zh-stage	yes	yes	no	zh:鸨儿 / zh:鴇兒	18498,18499
+zh-stage	yes	yes	no	zh:鴇母 / zh:鸨母	18500,18501
+zh-stage	yes	no	no	zh:蒼鶻	4348
+zh-stage	yes	no	no	zh:參軍	4349
+zh-stage	yes	no	no	zh:副末	4350
+zh-stage	yes	no	no	zh:末泥	4352
+zh-stage	yes	no	no	zh:引戲	4353
+zh-stage	yes	no	no	zh:付末	4357
+zh-stage	yes	no	no	zh:狚	4358
+zh-stage	yes	no	no	zh:猱	4362
+zh-stage	yes	no	no	zh:捷譏	4363
+zh-stage	yes	no	no	zh:外	4367
+zh-stage	yes	no	no	zh:貼	4368
+zh-stage	yes	no	no	zh:雜 / zh:杂	4383,4604
+zh-stage	yes	no	no	zh:二手旦	4451
+zh-stage	yes	no	no	zh:付生	4468
+zh-stage	yes	no	no	zh:二生	4519
+zh-stage	yes	no	no	zh:边生	4525
+zh-stage	yes	no	no	zh:贴生	4596
+zh-stage	yes	no	no	zh:则旦	4597
+zh-stage	yes	no	no	zh:外末	4607
+zh-stage	yes	no	no	zh:沖末	4608
+zh-stage	yes	no	no	zh:外旦	4609
+zh-stage	yes	no	no	zh:小外	4630
+zh-stage	yes	no	no	zh:二路老生	4659
+zh-stage	yes	no	no	zh:陈世美 / zh:陳世美	5276,5283
+zh-stage	yes	no	no	zh:小人	6515
+zh-stage	yes	no	no	zh:負心漢	6518
+zh-stage	no	yes	no	zh:文武	4247
+zh-stage	no	yes	no	zh:榮衣	4275
+zh-stage	no	yes	no	zh:武行	4285
+zh-stage	no	yes	no	zh:北	4620
+zh-stage	no	yes	no	zh:謝娘	4638
+zh-stage	no	yes	no	zh:行首	4640
+zh-stage	no	yes	no	zh:小玉	4641
+zh-stage	no	yes	no	zh:女婢	4895
+zh-stage	no	yes	no	zh:婢女	4932
+zh-stage	no	yes	no	zh:婢子	4943
+zh-stage	no	yes	no	zh:閨秀 / zh:闺秀	5123,5124
+zh-stage	no	yes	no	zh:莽汉 / zh:莽漢	5260,5261
+zh-stage	no	yes	no	zh:伐柯人	16815
+zh-stage	no	yes	no	zh:大葵扇	17198
+zh-stage	no	yes	no	zh:秀才	17935
+zh-stage	no	yes	no	zh:红叶婆 / zh:紅葉婆	17998,18000
+zh-stage	no	yes	no	zh:花和尙	18149
+zh-stage	no	yes	no	zh:花和尚	18150
+zh-stage	no	yes	no	zh:草丑仔	18152
+zh-stage	no	no	no	zh:唱功	4244
+zh-stage	no	no	no	zh:二路	4248
+zh-stage	no	no	no	zh:乾生	4251
+zh-stage	no	no	no	zh:坤生	4252
+zh-stage	no	no	no	zh:乾旦	4265
+zh-stage	no	no	no	zh:坤旦	4266
+zh-stage	no	no	no	zh:雜行	4283
+zh-stage	no	no	no	zh:小	4415
+zh-stage	no	no	no	zh:夫	4417
+zh-stage	no	no	no	zh:什役	4458
+zh-stage	no	no	no	zh:什	4476
+zh-stage	no	no	no	zh:勤兒	4639
+zh-stage	no	no	no	zh:打諢	4653
