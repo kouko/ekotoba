@@ -5722,3 +5722,24 @@
 {"key": "colour:jiangzi_zh", "names": {"zh": {"value": "絳紫", "source": "web-page", "url": "https://www.moedict.tw/絳紫"}}}
 {"key": "colour:zhuanhong_zh", "names": {"zh": {"value": "磚紅色", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300311462"}, "en": {"value": "brick red", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300311462"}}}
 {"key": "colour:huilan_zh", "names": {"zh": {"value": "灰藍色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E8%93%9D%E8%89%B2"}, "en": {"value": "gray-blue", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E8%93%9D%E8%89%B2"}}}
+{"key": "colour:zh_lyuse", "names": {"zh": {"value": "綠色", "source": "web-page", "url": "https://www.moedict.tw/%E7%B6%A0%E8%89%B2"}}}
+{"key": "colour:zh_lyuchen", "names": {"zh": {"value": "綠沉", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%BB%BF%E6%B2%89"}}}
+{"key": "colour:zh_zise", "names": {"zh": {"value": "緇", "url": "https://www.moedict.tw/%E7%B7%87", "source": "web-page"}, "ja": {"value": "緇", "url": "https://kotobank.jp/word/%E7%B7%87", "source": "web-page"}}}
+{"key": "colour:zh_fei", "names": {"zh": {"value": "緋", "source": "web-page", "url": "https://www.moedict.tw/%E7%B7%8B"}}}
+{"key": "colour:zh_feihong", "names": {"zh": {"value": "緋紅", "source": "web-page", "url": "https://www.moedict.tw/%E7%B7%8B%E7%B4%85"}, "en": {"value": "crimson", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%BB%AF%E7%BA%A2"}}}
+{"key": "colour:zh_xiangse", "names": {"zh": {"value": "緗", "url": "https://www.moedict.tw/%E7%B7%97", "source": "web-page"}}}
+{"key": "colour:zh_gao", "names": {"zh": {"value": "縞", "source": "web-page", "url": "https://www.moedict.tw/%E7%B8%9E"}}}
+{"key": "colour:zh_piaose", "names": {"zh": {"value": "縹色", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E7%BC%A5%E8%89%B2"}, "ja": {"value": "縹", "url": "https://kotobank.jp/word/%E7%B8%B9", "source": "web-page"}}}
+{"key": "colour:zh_xunhuang", "names": {"zh": {"value": "纁黃", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%BA%81%E9%BB%84"}, "en": {"value": "orange-yellow", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%BA%81%E9%BB%84"}}}
+{"key": "colour:zh_qunqing", "names": {"zh": {"value": "群青", "source": "web-page", "url": "https://www.moedict.tw/%E7%BE%A4%E9%9D%92"}, "en": {"value": "ultramarine", "source": "web-page", "url": "https://kotobank.jp/word/%E7%BE%A4%E9%9D%92"}, "ja": {"value": "群青", "url": "https://kotobank.jp/word/%E7%BE%A4%E9%9D%92", "source": "web-page"}}}
+{"key": "colour:zh_cuilyu", "names": {"zh": {"value": "翠綠", "source": "web-page", "url": "https://www.moedict.tw/%E7%BF%A0%E7%B6%A0"}, "en": {"value": "jade green", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%BF%A0%E7%BB%BF"}}}
+{"key": "colour:zh_rouse", "names": {"zh": {"value": "肉色", "source": "web-page", "url": "https://www.moedict.tw/%E8%82%89%E8%89%B2"}, "en": {"value": "incarnadine", "source": "web-page", "url": "https://www.zdic.net/hans/%E8%82%89%E8%89%B2"}, "ja": {"value": "肉色", "url": "https://kotobank.jp/word/%E8%82%89%E8%89%B2", "source": "web-page"}}}
+{"key": "colour:zh_yanzhi", "names": {"zh": {"value": "胭脂", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9"}, "ja": {"value": "臙脂", "source": "web-page", "url": "https://kotobank.jp/word/%E8%87%99%E8%84%82"}}}
+{"key": "colour:zh_yanzhishui", "names": {"zh": {"value": "胭脂水", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9C%8B%E9%99%B6%E7%93%B7%E5%8F%B2"}}}
+{"key": "colour:zh_yanzhihong", "names": {"zh": {"value": "胭脂紅", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E8%83%AD%E8%84%82%E7%BA%A2"}}}
+{"key": "colour:zh_huaqing", "names": {"zh": {"value": "花青", "source": "web-page", "url": "https://www.moedict.tw/%E8%8A%B1%E9%9D%92"}}}
+{"key": "colour:zh_qianse", "names": {"zh": {"value": "茜", "url": "https://www.moedict.tw/%E8%8C%9C", "source": "web-page"}}}
+{"key": "colour:zh_chase", "names": {"zh": {"value": "茶色", "source": "web-page", "url": "https://www.moedict.tw/%E8%8C%B6%E8%89%B2"}}}
+{"key": "colour:zh_caolyu", "names": {"zh": {"value": "草綠", "source": "web-page", "url": "https://www.moedict.tw/%E8%8D%89%E7%B6%A0"}}}
+{"key": "colour:zh_putaozi", "names": {"zh": {"value": "葡萄紫", "source": "web-page", "url": "https://www.moedict.tw/%E8%91%A1%E8%90%84%E7%B4%AB"}}}
+{"key": "colour:zh_putaohe", "names": {"zh": {"value": "葡萄褐", "source": "web-page", "url": "https://www.zdic.net/hans/%E8%91%A1%E8%90%84%E8%A4%90"}, "en": {"value": "grape brown", "source": "web-page", "url": "https://www.zdic.net/hans/%E8%91%A1%E8%90%84%E8%A4%90"}}}
