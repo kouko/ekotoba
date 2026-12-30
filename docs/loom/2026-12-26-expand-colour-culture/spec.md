@@ -1,7 +1,7 @@
 # Colour names and colour combinations — spec
-intent: 2026-12-26-expand-colour-culture@9c3a8a5
+intent: 2026-12-26-expand-colour-culture@b5650b7
 pre-build-review: required — the record format and lookup output that other skills read are extended, a public contract
-confirmed-behavior: 2026-12-30 @c1ee531
+confirmed-behavior: 2026-12-30 @3e2ab1c
 
 Terms: a **colour name** is an entry whose main or secondary subcategory is under
 `colour-name/`; it names one colour. A **combination** is an entry under
@@ -18,10 +18,10 @@ REQ-1 — Colour names by name
   WHEN the user searches a colour name on the per-culture word list (less the words reported as left out with a reason) by its recorded Chinese, Japanese, English or Korean name or by a sourced romanised reading, the lookup shall find its entry; the basic colours of China, Japan, Korea and Europe, 朱紅, 靛藍 and 赭色 shall be found; a romanised reading used as an English word by an English source shall be an English name, and any other sourced reading shall be searchable and shown as a reading, not as a translation → Acceptance #1
 
 REQ-2 — What a colour name shows
-  WHEN the user opens a colour name, the lookup shall show its region, periods, historical background, cultural meaning with its time, region and occasion, its hue, lightness and vividness, its difference from a named close colour, and its reference colour marked as a reference value, each with its source; a field no source states shall be empty and no Pantone number shall be held → Acceptance #2
+  WHEN the user opens a colour name, the lookup shall show the origin of its name, its region, periods, historical background, cultural meaning with its time, region and occasion, its hue, lightness and vividness, its difference from a named close colour, and its reference colour marked as a reference value, each with its source; a field no source states shall be empty and no Pantone number shall be held → Acceptance #2
 
 REQ-3 — Combinations
-  WHEN the user opens a combination, the lookup shall show its region, periods, uses, origin and member colours with the role of each where a source states it, with sources, listing differing accounts side by side; WHEN the user opens a member colour, the lookup shall list the combinations that use it; a combination shall have no reference colour of its own → Acceptance #3
+  WHEN the user opens a combination, the lookup shall show the origin of its name, its region, periods, uses, history and member colours with the role of each where a source states it, with sources, listing differing accounts side by side; WHEN the user opens a member colour, the lookup shall list the combinations that use it; a combination shall have no reference colour of its own → Acceptance #3
 
 REQ-4 — Listing by dynasty or year and region
   WHEN the user asks for the colour names or combinations of a region, with or without a dynasty name or a year, the lookup shall list every one of that region, grouped by what the sourced periods say about that time, showing those without a usable period as unknown and never as unsuitable → Acceptance #4
@@ -52,6 +52,7 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 | `regions` | list of record values; value is a region id |
 | `periods` | list of record values; value is `{name, from, to, region, kind, years_from}` |
 | `cultural_meaning` | `{zh, ja, en}`, each a record value or null, all three or none |
+| `name_origin` | `{zh, ja, en}`, each a record value or null, all three or none |
 | `reference_colour` | record value `#RRGGBB`, or null; colour names only |
 | `readings` | list of record values, value the romanised text, plus `language` |
 | `colour_sets` | combinations only: list of record values, one per account; value is an ordered list of `{colour, wording, role}` |
@@ -78,7 +79,8 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 - Examples the tests shall cover, for one `in-use` period 1600–1650: year 1500 → 較晚才有紀錄; 1600 → 可能已有; 1650 and 1900 → 當時已有. `in-use` to 927 with no `from`: 900 → 年代未知; 927 → 當時已有. Source-year `fashion` 1700–1750: 1699 → 較晚才有紀錄; 1700 → 當時流行; 1751 → 當時已有. Period-table `fashion` 1700–1800: 1750 → 可能已有; 1800 → 當時已有. A shared entry with a French `fashion` period only: a question about Italy → 年代未知.
 
 ### Sources and verification
-- `visual_traits`, `historical_background` and `cultural_meaning` follow the current two-source, two-language rule of `inputs/records/guide.md`. A region, period, reading, reference colour or combination account needs one source that states it, checked by a separate checker, else 未查證. agent-decided: a second source is rarely found for these.
+- `name_origin` says where the name itself comes from; differing accounts are stated side by side, and a folk account without evidence is said to be one. It may carry a supporting quote or paraphrase. user-decided.
+- `visual_traits`, `historical_background`, `name_origin` and `cultural_meaning` follow the current two-source, two-language rule of `inputs/records/guide.md`. A region, period, reading, reference colour or combination account needs one source that states it, checked by a separate checker, else 未查證. agent-decided: a second source is rarely found for these.
 - A colour name or combination is marked 已查證 only when traits and background are both verified, else 未查證; each text keeps its own mark, and an empty field never fails the build. `_verifier` in `cli.py`, which reads only the traits, changes for these two categories. A test shall cover verified traits with an empty background: the build passes and the word shows 未查證. agent-decided.
 - `cultural_meaning`, `regions` and `periods` may carry a supporting quote or paraphrase; hex values need none.
 - `inputs/records/guide.md` gains a row format and check rule for every new field.
@@ -109,8 +111,8 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 |---|---|---|
 | Success, search | `ekotoba search 朱紅` | matching words, one per line; a colour name or combination is followed by its region, such as （中國）, several as （法國、英國）, unverified as （日本，未查證）, none as nothing; same-named entries of different cultures are all listed; exit 0 |
 | Success, browse | `ekotoba pool --subcategory colour-name/japanese` | the entries of 色名 › 日本; exit 0 |
-| Success, a colour | `ekotoba show <id>` | names, 讀音, 地區, 年代, 歷史背景, 文化意義, 視覺特徵, 參考色碼：#RRGGBB（參考值）, 用於配色, sources, 已查證 or 未查證; exit 0 |
-| Success, a combination | `ekotoba show <id>` | names, 地區, 年代, 歷史背景, 文化意義, 視覺特徵, 組成顏色 by name, id and role, each differing account on its own line with its source; no 參考色碼 line; exit 0 |
+| Success, a colour | `ekotoba show <id>` | names, 命名由來, 讀音, 地區, 年代, 歷史背景, 文化意義, 視覺特徵, 參考色碼：#RRGGBB（參考值）, 用於配色, sources, 已查證 or 未查證; exit 0 |
+| Success, a combination | `ekotoba show <id>` | names, 命名由來, 地區, 年代, 歷史背景, 文化意義, 視覺特徵, 組成顏色 by name, id and role, each differing account on its own line with its source; no 參考色碼 line; exit 0 |
 | Success, a field without source | `ekotoba show <id>` | that line reads （無資料）; these colour lines never appear for other kinds of word; exit 0 |
 | Success, list by region | `ekotoba colours --region japan` | every colour name of Japan with its mark, and the total; exit 0 |
 | Success, list by time | adds `--year 1780` or `--period 唐` | the names in the groups 當時流行, 當時已有, 可能已有, 年代未知 (said not to mean unsuitable), 較晚才有紀錄; exit 0 |
