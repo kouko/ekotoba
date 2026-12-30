@@ -5353,3 +5353,97 @@
 {"key": "zombie", "names": {"ko": {"value": "좀비", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/좀비"}}}
 {"key": "werewolf", "synonyms": {"en": [{"value": "lycanthrope", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Werewolf"}]}}
 {"key": "merfolk", "synonyms": {"en": [{"value": "merpeople", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Merfolk"}]}}
+{"key": "type:coward_general", "names": {"en": {"value": "coward", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/coward"}}}
+{"key": "type:pariah_general", "names": {"en": {"value": "pariah", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/pariah"}}}
+{"key": "type:voyeur_general", "names": {"en": {"value": "voyeur", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/voyeur"}}}
+{"key": "type:martyr_general", "names": {"en": {"value": "martyr", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/martyr"}}}
+{"key": "type:opportunist_general", "names": {"en": {"value": "opportunist", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/opportunist"}}}
+{"key": "type:avenger_general", "names": {"en": {"value": "avenger", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/avenger"}}}
+{"key": "type:savior_general", "names": {"en": {"value": "savior", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/savior"}}}
+{"key": "type:lost_soul_general", "names": {"en": {"value": "lost soul", "source": "web-page", "url": "https://www.dictionary.com/browse/lost-soul"}}}
+{"key": "type:seer_folklore", "names": {"en": {"value": "seer", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/seer"}}}
+{"key": "type:cherub_west_folklore", "names": {"en": {"value": "cherub", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/cherub"}}}
+{"key": "type:lotus_eater_west_folklore", "names": {"en": {"value": "lotus-eater", "source": "web-page", "url": "https://www.dictionary.com/browse/lotus-eater"}}}
+{"key": "type:xiaozi_zh_folklore", "names": {"zh": {"value": "孝子", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%AD%9D%E5%AD%90"}}}
+{"key": "type:rival_ko_modern", "names": {"ko": {"value": "라이벌", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%9D%BC%EC%9D%B4%EB%B2%8C"}}}
+{"key": "type:agin_ko_modern", "names": {"ko": {"value": "악인", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=%EC%95%85%EC%9D%B8"}}}
+{"key": "type:village_idiot_general", "names": {"en": {"value": "village idiot", "source": "web-page", "url": "https://www.oxfordlearnersdictionaries.com/definition/english/village-idiot"}}}
+{"key": "type:aibou_ja-acg", "names": {"ja": {"value": "相棒", "source": "web-page", "url": "https://zh.moegirl.org.cn/搭档"}, "zh": {"value": "搭檔", "source": "web-page", "url": "https://zh.moegirl.org.cn/搭档"}, "en": {"value": "partner", "source": "web-page", "url": "https://zh.moegirl.org.cn/搭档"}}}
+{"key": "type:mimidoshima_ja-popular", "names": {"ja": {"value": "耳年増", "source": "web-page", "url": "https://kotobank.jp/word/耳年増"}}}
+{"key": "type:jirokaja_ja-stage", "names": {"ja": {"value": "次郎冠者", "source": "web-page", "url": "https://kotobank.jp/word/次郎冠者"}}}
+{"key": "type:mabaonan_zh", "names": {"zh": {"value": "媽寶男", "source": "web-page", "url": "https://n.yam.com/Article/20250310594066"}}}
+{"key": "type:munchausen_west-modern", "names": {"en": {"value": "The Munchausen", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Munchausen"}}}
+{"key": "type:hot_rodder_general", "names": {"en": {"value": "hot rodder", "source": "web-page", "url": "https://www.dictionary.com/browse/hot-rodder"}}}
+{"key": "type:double_agent_west-modern", "names": {"en": {"value": "Double Agent", "source": "web-page", "url": "https://allthetropes.org/wiki/Double_Agent"}}}
+{"key": "type:cannon_fodder_west-modern", "names": {"en": {"value": "Cannon Fodder", "source": "web-page", "url": "https://allthetropes.org/wiki/Cannon_Fodder"}}}
+{"key": "type:dreamer_general", "names": {"en": {"value": "dreamer", "source": "web-page", "url": "https://www.dictionary.com/browse/dreamer"}}}
+{"key": "type:blackguard_general", "names": {"en": {"value": "blackguard", "source": "web-page", "url": "https://www.dictionary.com/browse/blackguard"}}}
+{"key": "type:dunce_general", "names": {"en": {"value": "dunce", "source": "web-page", "url": "https://www.dictionary.com/browse/dunce"}}}
+{"key": "type:puppet_master_general", "names": {"en": {"value": "puppet master", "source": "web-page", "url": "https://www.dictionary.com/browse/puppet-master"}}}
+{"key": "type:christ_figure_west-modern", "names": {"en": {"value": "Christ Figure", "source": "web-page", "url": "https://allthetropes.org/wiki/Christ_Figure"}}}
+{"key": "type:la_ruffiana_west-stage", "names": {"en": {"value": "La Ruffiana", "source": "web-page", "url": "https://en.wikipedia.org/wiki/La_Ruffiana"}}}
+{"key": "type:vagabond_general", "names": {"en": {"value": "vagabond", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/vagabond"}}}
+{"key": "type:adventurer_general", "names": {"en": {"value": "adventurer", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/adventurer"}}}
+{"key": "type:warlord_general", "names": {"en": {"value": "warlord", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/warlord"}}}
+{"key": "type:guardian_general", "names": {"en": {"value": "guardian", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/guardian"}}}
+{"key": "type:matriarch_general", "names": {"en": {"value": "matriarch", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/matriarch"}}}
+{"key": "type:strategist_general", "names": {"en": {"value": "strategist", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/strategist"}}}
+{"key": "type:peacemaker_general", "names": {"en": {"value": "peacemaker", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/peacemaker"}}}
+{"key": "type:snitch_general", "names": {"en": {"value": "snitch", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/snitch"}}}
+{"key": "type:seducer_general", "names": {"en": {"value": "seducer", "source": "web-page", "url": "https://www.dictionary.com/browse/seducer"}}}
+{"key": "type:traitor_general", "names": {"en": {"value": "traitor", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/traitor"}}}
+{"key": "type:earth_mother_folklore", "names": {"en": {"value": "earth mother", "source": "web-page", "url": "https://www.dictionary.com/browse/earth-mother"}}}
+{"key": "type:shieldmaiden_west_folklore", "names": {"en": {"value": "shieldmaiden", "source": "web-page", "url": "https://www.dictionary.com/browse/shieldmaiden"}}}
+{"key": "type:warrior_poet_general", "names": {"en": {"value": "warrior-poet", "source": "web-page", "url": "https://en.wiktionary.org/wiki/warrior-poet"}}}
+{"key": "type:laochunu_zh_modern", "names": {"zh": {"value": "老處女", "source": "web-page", "url": "https://www.zdic.net/hans/%E8%80%81%E8%99%95%E5%A5%B3"}}}
+{"key": "type:mentor_ko_modern", "names": {"ko": {"value": "멘토", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%A9%98%ED%86%A0"}}}
+{"key": "type:kuromaku_ja-popular", "names": {"ja": {"value": "黒幕", "source": "web-page", "url": "https://kotobank.jp/word/黒幕"}}}
+{"key": "type:saruwaka_ja-stage", "names": {"ja": {"value": "猿若", "source": "web-page", "url": "https://kotobank.jp/word/猿若"}}}
+{"key": "type:heitou_zh", "names": {"zh": {"value": "黑頭", "source": "web-page", "url": "https://www.moedict.tw/%E9%BB%91%E9%A0%AD"}}}
+{"key": "type:danvzhu_zh", "names": {"zh": {"value": "大女主", "source": "web-page", "url": "https://www.hk01.com/%E4%BA%BA%E6%B0%A3%E5%A8%9B%E6%A8%82/60300849/%E5%BE%9E%E5%BB%B6%E7%A6%A7%E6%94%BB%E7%95%A5%E7%94%84%E5%AC%9B%E5%82%B3%E5%88%B0%E5%9C%8B%E8%89%B2%E8%8A%B3%E8%8F%AF%E9%9B%81%E5%9B%9E%E6%99%82-%E8%A7%A3%E6%A7%8B-%E5%8F%A4%E8%A3%9D%E5%A4%A7%E5%A5%B3%E4%B8%BB%E5%8A%87-%E5%90%B8%E5%BC%95%E9%BB%9E"}}}
+{"key": "type:daredevil_general", "names": {"en": {"value": "daredevil", "source": "web-page", "url": "https://www.dictionary.com/browse/daredevil"}}}
+{"key": "type:bagman_general", "names": {"en": {"value": "bagman", "source": "web-page", "url": "https://www.dictionary.com/browse/bagman"}}}
+{"key": "type:sadist_general", "names": {"en": {"value": "sadist", "source": "web-page", "url": "https://www.dictionary.com/browse/sadist"}}}
+{"key": "type:idiot_savant_west-modern", "names": {"en": {"value": "Idiot Savant", "source": "web-page", "url": "https://allthetropes.org/wiki/Idiot_Savant"}}}
+{"key": "type:visionary_general", "names": {"en": {"value": "visionary", "source": "web-page", "url": "https://www.dictionary.com/browse/visionary"}}}
+{"key": "type:beast_master_general", "names": {"en": {"value": "Beast Master", "source": "web-page", "url": "https://allthetropes.org/wiki/Beast_Master"}}}
+{"key": "type:authority_figure_general", "names": {"en": {"value": "authority figure", "source": "web-page", "url": "https://www.dictionary.com/browse/authority-figure"}}}
+{"key": "type:bon_vivant_general", "names": {"en": {"value": "bon vivant", "source": "web-page", "url": "https://www.dictionary.com/browse/bon-vivant"}}, "synonyms": {"en": [{"value": "bon viveur", "source": "web-page", "url": "https://www.dictionary.com/browse/bon-vivant"}]}}
+{"key": "type:pickelhering_west-stage", "names": {"en": {"value": "Pickelhering", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pickelhering"}}, "synonyms": {"en": [{"value": "Pickelhäring", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pickelhering"}]}}
+{"key": "type:gilles_west-stage", "names": {"en": {"value": "Gilles", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gilles_%28stock_character%29"}}, "synonyms": {"en": [{"value": "Gille", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gilles_%28stock_character%29"}]}}
+{"key": "type:outcast_general", "names": {"en": {"value": "outcast", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/outcast"}}}
+{"key": "type:extrovert_general", "names": {"en": {"value": "extrovert", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/extrovert"}}}
+{"key": "type:dictator_general", "names": {"en": {"value": "dictator", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/dictator"}}}
+{"key": "type:outsider_general", "names": {"en": {"value": "outsider", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/outsider"}}}
+{"key": "type:idealist_general", "names": {"en": {"value": "idealist", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/idealist"}}}
+{"key": "type:crusader_general", "names": {"en": {"value": "crusader", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/crusader"}}}
+{"key": "type:revolutionary_general", "names": {"en": {"value": "revolutionary", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/revolutionary"}}}
+{"key": "type:optimist_general", "names": {"en": {"value": "optimist", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/optimist"}}}
+{"key": "type:love_rat_general", "names": {"en": {"value": "love rat", "source": "web-page", "url": "https://www.dictionary.com/browse/love-rat"}}}
+{"key": "type:prophet_general", "names": {"en": {"value": "prophet", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/prophet"}}}
+{"key": "type:mother_nature_folklore", "names": {"en": {"value": "Mother Nature", "source": "web-page", "url": "https://www.dictionary.com/browse/mother-nature"}}}
+{"key": "type:bhoot_folklore", "names": {"en": {"value": "bhoot", "source": "web-page", "url": "https://www.dictionary.com/browse/bhoot"}}}
+{"key": "type:lienu_zh_folklore", "names": {"zh": {"value": "烈女", "source": "web-page", "url": "https://www.zdic.net/hans/%E7%83%88%E5%A5%B3"}}}
+{"key": "type:mabao_zh_modern", "names": {"zh": {"value": "媽寶", "source": "web-page", "url": "https://zh.wiktionary.org/wiki/%E5%AA%BD%E5%AF%B6"}}}
+{"key": "type:yeonjeok_ko_modern", "names": {"ko": {"value": "연적", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=%EC%97%B0%EC%A0%81"}}}
+{"key": "type:fuuki_iin_ja-acg", "names": {"ja": {"value": "風紀委員", "source": "web-page", "url": "https://zh.moegirl.org.cn/风纪委员"}, "zh": {"value": "風紀委員", "source": "web-page", "url": "https://zh.moegirl.org.cn/风纪委员"}, "en": {"value": "disciplinary committee member", "source": "web-page", "url": "https://zh.moegirl.org.cn/风纪委员"}}}
+{"key": "type:mondaiji_ja-popular", "names": {"ja": {"value": "問題児", "source": "web-page", "url": "https://kotobank.jp/word/問題児"}}}
+{"key": "type:jieji_zh", "names": {"zh": {"value": "捷譏", "source": "web-page", "url": "https://www.moedict.tw/%E6%8D%B7%E8%AD%8F"}}}
+{"key": "type:weijunzi_zh", "names": {"zh": {"value": "偽君子", "source": "web-page", "url": "https://vocus.cc/article/5b2d75f5fd89780001fa5486"}}}
+{"key": "type:fantasist_general", "names": {"en": {"value": "fantasist", "source": "web-page", "url": "https://www.dictionary.com/browse/fantasist"}}}
+{"key": "type:goon_squad_general", "names": {"en": {"value": "goon squad", "source": "web-page", "url": "https://www.dictionary.com/browse/goon-squad"}}}
+{"key": "type:terrorist_general", "names": {"en": {"value": "terrorist", "source": "web-page", "url": "https://www.dictionary.com/browse/terrorist"}}}
+{"key": "type:masochist_general", "names": {"en": {"value": "masochist", "source": "web-page", "url": "https://www.dictionary.com/browse/masochist"}}}
+{"key": "type:sniper_west-modern", "names": {"en": {"value": "sniper", "source": "web-page", "url": "https://allthetropes.org/wiki/Cold_Sniper"}}}
+{"key": "type:sugar_baby_general", "names": {"en": {"value": "sugar baby", "source": "web-page", "url": "https://www.dictionary.com/browse/sugar-baby"}}}
+{"key": "type:telepath_general", "names": {"en": {"value": "telepath", "source": "web-page", "url": "https://www.dictionary.com/browse/telepath"}}}
+{"key": "type:chanteuse_west-modern", "names": {"en": {"value": "The Chanteuse", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Chanteuse"}}}
+{"key": "type:pacifist_general", "names": {"en": {"value": "pacifist", "source": "web-page", "url": "https://www.dictionary.com/browse/pacifist"}}}
+{"key": "type:token_black_west-modern", "names": {"en": {"value": "token black character", "source": "web-page", "url": "https://allthetropes.org/wiki/Token_Black"}}}
+{"key": "type:ratschkathl_west-stage", "names": {"en": {"value": "Ratschkathl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ratschkathl"}}}
+{"key": "type:la_signora_west-stage", "names": {"en": {"value": "La Signora", "source": "web-page", "url": "https://en.wikipedia.org/wiki/La_Signora"}}}
+{"key": "type:rival_general", "names": {"en": {"value": "rival", "source": "web-page", "url": "https://www.vocabulary.com/dictionary/rival"}}}
+{"key": "type:xiaogui_zh_folklore", "names": {"zh": {"value": "小鬼", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%B0%8F%E9%AC%BC"}}}
+{"key": "type:onimusume_ja_popular", "names": {"ja": {"value": "鬼娘", "source": "web-page", "url": "https://kotobank.jp/word/%E9%AC%BC%E5%A8%98-0"}}}
+{"key": "type:wushi_zh_folklore", "names": {"zh": {"value": "巫師", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%B7%AB%E5%B8%AB"}}}
+{"key": "type:tategataki_ja-stage", "names": {"ja": {"value": "立敵", "source": "web-page", "url": "https://kotobank.jp/word/立敵"}}}
