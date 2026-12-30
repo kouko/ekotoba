@@ -61,9 +61,9 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 - The region table (China, Japan, Korea, European countries, the wide region Europe, `international`) and the period table (each row: id, Chinese name, region, years, source) are closed, written to `catalogue.json`, and checked by the build. agent-decided.
 
 ### Listing command
-`colours --region R [--year Y | --period P] [--combinations]`; `--region` is required, `--year` and `--period` exclude each other, `--period` accepts a period id or its Chinese name of that region. agent-decided: testable and usable without an agent.
+`colours --region R [--year Y | --period P] [--combinations]`; `--region` is required, `--year` and `--period` exclude each other, `--period` accepts a period id or its Chinese name, resolved among the period rows of the asked region, the wide region around it and, for a wide region, its countries; the asked region's own row wins, and if several rows still match the command lists their ids and exits 2. Tests cover France with a Europe-wide era and Europe with a country's era. agent-decided: testable and usable without an agent.
 
-- Periods used for a region question: those whose region is the asked region, a wide region around it, or (when a wide region is asked) a country inside it. `international` periods never decide a country's group. A wide-region entry is not listed for a country question, and the answer says such names exist.
+- Periods used for a region question: those whose region is the asked region, a wide region around it, or (when a wide region is asked) a country inside it. `international` periods never decide a country's group. A wide-region or `international` entry is not listed for another region's question, and the answer says such names exist; `--region international` lists the latter.
 - A time is an interval [a, b]: a year Y is [Y, Y]; a dynasty is its years in the period table. First match wins:
 
 | Group | Condition on any usable period |
@@ -78,7 +78,7 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 
 ### Sources and verification
 - `visual_traits`, `historical_background` and `cultural_meaning` follow the current two-source, two-language rule of `inputs/records/guide.md`. A region, period, reading, reference colour or combination account needs one source that states it, checked by a separate checker, else 未查證. agent-decided: a second source is rarely found for these.
-- A colour name or combination is marked verified only when traits and background are both verified; the build fails on verified traits without a verified background. Cultural meaning carries its own mark. agent-decided.
+- A colour name or combination is marked 已查證 only when traits and background are both verified, else 未查證; each text keeps its own mark, and an empty field never fails the build. `_verifier` in `cli.py`, which reads only the traits, changes for these two categories. A test shall cover verified traits with an empty background: the build passes and the word shows 未查證. agent-decided.
 - `cultural_meaning`, `regions` and `periods` may carry a supporting quote or paraphrase; hex values need none.
 - `inputs/records/guide.md` gains a row format and check rule for every new field.
 - Reference colour: a source is usable only when its origin and licence are stated; values from JIS Z 8102 tables, NIPPON COLORS copies and unlicensed repositories are not taken. user-decided. The source must give the value for this entry's own culture and colour, else the field is null. Only among regions of one shared entry, differing values are settled by the region with the earliest sourced use, and the difference is noted. agent-decided. A checker compares hex and description; on contradiction an unverified word loses the hex.
@@ -119,6 +119,7 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 | In progress | waits | nothing; the answer comes in about a second |
 | Error, region missing or unknown | `colours`, `colours --region mars` | the message names the accepted regions; exit 2 |
 | Error, unknown dynasty | `colours --region japan --period 唐` | the message names that region's dynasties and eras; exit 2 |
+| Error, ambiguous dynasty | a name matching several periods | the message lists their ids to use with `--period`; exit 2 |
 | Error, bad year, or year with period | `colours --region japan --year abc` | how to write a year (negative before the common era), and to give only one of year or period; exit 2 |
 | Error, dataset missing or damaged | any command | which file is at fault, and to rebuild, reinstall or update; exit 2 |
 
