@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2026-12-30-extract-color-design-skill",
-  "content_digest": "6157ba9e502f294c328053dd524c4495dcaf55cc",
+  "content_digest": "a2771d412d88142a7b5ed97ff9659e3ee5f993f6",
   "executions": [
     {
       "kind": "package-tests",
@@ -10,9 +10,9 @@
       "result": "pass",
       "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
       "reused_run": {
-        "head_sha": "decd8d9ef447a212394483754dfa0ce82687037b",
-        "ran_at": "2026-12-30T14:55:05.499720+00:00",
-        "content_digest": "6157ba9e502f294c328053dd524c4495dcaf55cc"
+        "head_sha": "4cacad812840c5c1f0a38687ade2a58a24053811",
+        "ran_at": "2026-12-30T15:28:57.809645+00:00",
+        "content_digest": "a2771d412d88142a7b5ed97ff9659e3ee5f993f6"
       }
     },
     {
@@ -28,15 +28,15 @@
       "lens": "skill",
       "verdict": "PASS",
       "reviewed_sha": "f3ea165294cb4a5dd970a92e9ebb945fd4c9fc09",
-      "review_target_sha": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+      "review_target_sha": "7fc8c6315ba079ee05a7b849255033ab9f6911a7",
       "dimension_scores": {
-        "omission": "PASS — 4-tier progressive input, 5-step workflow, Context-Lock inputs, 4 mandatory checks, save/no-overwrite rules, and visual-lexicon fallback are all specified; sibling skills delegate by name without cross-reading.",
-        "ambiguity": "PASS — Entry conditions, Context-Lock contracts, and single-file palettes/<name>.md save behavior have one clear executable reading.",
-        "inconsistency": "PASS — SKILL.md, references/theory.md, references/checks-and-fields.md, templates/palette-file.md, README.md, plugin.json, costume-design, and character-design agree; dangling colour.md reference in outfit-styling.md is removed.",
-        "incorrect-fact": "PASS — Checked all modified files and ran tests/test_color_design.py and tests/test_motif_expansion.py (18 passed in 1.93s).",
-        "missing-population": "PASS — Area-share templates and chroma ratios explicitly state their scope (e.g. achromatics excluded before counting 70:25:5; 7:3 dominance when mixing clear and dull).",
-        "user-judgment-leak": "PASS — No technical questions leak to the user; user confirmation is only required before saving palettes/<name>.md or resolving an existing-file conflict.",
-        "deletion-first": "PASS — Minimal cross-cutting tool skill with no copied visual-lexicon dataset, no companion SVG file, and zero unrequested changes to concept-design or appearance-design."
+        "omission": "PASS — All 4 REQs (4-tier input, 5-step workflow, 6 progressive-disclosure modules, 4-layer composable stacking, unrestricted 1..N colours, 4 mandatory checks, single-file palettes/<name>.md template, costume-design dangling link fix, and character-design delegation with exemptions) are present and actionable.",
+        "ambiguity": "PASS — Layer boundaries, Context-Lock handoff inputs, fallback behavior when visual-lexicon is unavailable, and save/no-overwrite rules have single clear readings.",
+        "inconsistency": "PASS — SKILL.md, the 6 reference modules, templates/palette-file.md, costume-design/SKILL.md, costume-design/references/outfit-styling.md, character-design/references/colour.md, plugin.json, and README.md agree; polarity against base is preserved (delegation added without dropping plain-character/local-edit exemptions or fallback guarantees).",
+        "incorrect-fact": "PASS — Verified paths, module list, template fields, Rec. 709 formula, and sibling delegation boundaries; plugin.json and README.md both register color-design; tests/test_color_design.py and tests/test_motif_expansion.py pass (18 passed).",
+        "missing-population": "PASS — Quantitative ranges (PCCS/area ratios, 30–240 sRGB dielectrics, 180–255 sRGB metals, optional 5–10 Normal Color animation swatches) state their scope and explicitly distinguish guidelines from hard caps.",
+        "user-judgment-leak": "PASS — Asks the user only for palette confirmation before saving and conflict resolution when palettes/<name>.md already exists; no technical or review questions leak to the user.",
+        "deletion-first": "PASS — Extracts shared colour methodology into a single cross-cutting tool skill with zero copied visual-lexicon datasets and no companion .svg artifact."
       },
       "findings": []
     },
@@ -47,18 +47,18 @@
       "lens": "spec",
       "verdict": "PASS",
       "reviewed_sha": "f3ea165294cb4a5dd970a92e9ebb945fd4c9fc09",
-      "review_target_sha": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+      "review_target_sha": "7fc8c6315ba079ee05a7b849255033ab9f6911a7",
       "dimension_scores": {
-        "omission": "PASS — REQ-1 through REQ-4, 4-tier input, 5-step workflow, 4 mandatory checks, single-file template, delegation, and no-overwrite rules are all present.",
-        "ambiguity": "PASS — Entry tiers, Context-Lock inputs, fallback behavior, and save confirmation rules are clear and unambiguous.",
-        "inconsistency": "PASS — Dangling `colour.md` reference is removed from `costume-design/references/outfit-styling.md`, and callers match `color-design` skill-name delegation with no cross-reading.",
-        "incorrect-fact": "PASS — Inspected paths, registration in `plugin.json`/`README.md`, and changed tests match; `uv run pytest tests/test_color_design.py tests/test_motif_expansion.py -q` passed (18 passed).",
-        "missing-population": "PASS — Area shares, 5–10 Normal Color cap, and Rec. 709 formula state their scope and basis clearly.",
-        "deletion-first": "PASS — Minimal self-contained skill structure with no companion `.svg`, no duplicated `visual-lexicon` data, and no unrequested scope creep.",
-        "spec-conformance": "PASS — Satisfies REQ-1 through REQ-4 and Acceptance #1–#4 while keeping Phase 2 `appearance-design` and `concept-design` out of scope.",
-        "design-conformance": "N/A — no DESIGN.md in repository.",
-        "principles-conformance": "PASS — Preserves SSOT in `visual-lexicon`, honest `未確認` offline fallback, and zero fabricated Danbooru tags.",
-        "user-judgment-leak": "PASS — No technical questions leaked to the user; user prompts are limited to save confirmation and filename conflicts."
+        "omission": "PASS — all 4 requirements (REQ-1..REQ-4) and all 4 Acceptance lines are present and implemented without missing obligations or referents.",
+        "ambiguity": "PASS — Context-Lock handoff inputs, 4-tier progressive input, 5-step workflow, and single-file save rules have one clear reading.",
+        "inconsistency": "PASS — README.md, plugin.json, color-design/SKILL.md, costume-design/SKILL.md, outfit-styling.md, and character-design/references/colour.md agree on skill-name delegation and no-overwrite rules; polarity clauses are preserved.",
+        "incorrect-fact": "PASS — dangling reference to `colour.md` in `outfit-styling.md` is fixed, and all referenced paths (`references/*.md`, `templates/palette-file.md`) exist in the repo.",
+        "missing-population": "PASS — numeric rules (e.g., `1..N`, `2–3` proposals, `4+` hues, `L%`) state their scope clearly.",
+        "deletion-first": "PASS — `color-design` is a lightweight cross-cutting skill with no unrequested scope creep; Phase 2 `appearance-design`, `concept-design` changes, and `visual-lexicon` data copies remain excluded.",
+        "spec-conformance": "PASS — REQ-1 through REQ-4 are satisfied; `costume-design` delegates with structural/material/lining constraints, `character-design` delegates while preserving special colour origin, hair/eye/skin, face dominance, and plain/local-edit exemptions.",
+        "design-conformance": "N/A — no `DESIGN.md` exists in the repository; spec UI flows are covered cleanly.",
+        "principles-conformance": "PASS — adheres to `PRINCIPLES.md` (SSOT `visual-lexicon` verification without copying datasets, honest `未確認` offline fallback, no fabricated tags).",
+        "user-judgment-leak": "PASS — no technical questions leaked to the user; design decisions are marked `agent-decided` / `user-decided` with clear stakes."
       },
       "findings": []
     }
@@ -66,8 +66,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": "d112bc24f336634cee1895ebdeb386ad1744a18e",
-  "tested_commit": "decd8d9",
-  "reviewed_commit": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+  "tested_commit": "4cacad8",
+  "reviewed_commit": "37f2f846bf3280fea4ac4a3e8d154876ad2e0a06",
   "acceptance_status": [
     {
       "acceptance": 1,
