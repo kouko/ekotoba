@@ -496,3 +496,5 @@
 {"id": "ek-017135", "field": "historical_background", "url": "https://irocore.com/moegi-iro3/", "language": "ja", "text": "平安時代から用いられた色名で、歌舞伎の定式幕の色の一つでもある。", "check": null}
 {"id": "ek-017222", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E7%BB%BF", "language": "ja", "text": "灰色がかった緑。", "check": null}
 {"id": "ek-017251", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E8%93%9D%E8%89%B2", "language": "ja", "text": "やや灰色を帯びた青色。", "check": null}
+{"id": "ek-017646", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "日本の有職装束に伝わる襲の色目の一つ。五節の日から二月まで用いる。", "check": null}
+{"id": "ek-017652", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "日本の有職装束に伝わる襲の色目の一つ。春の三月に用いる。", "check": null}

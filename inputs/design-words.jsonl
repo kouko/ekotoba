@@ -6116,3 +6116,20 @@
 {"key": "colour:ja_off_white", "names": {"ja": {"value": "オフホワイト", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%95%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88"}, "en": {"value": "off-white", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%95%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88"}}}
 {"key": "colour:ja_shocking_pink", "names": {"ja": {"value": "ショッキングピンク", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%AB%E3%82%B6%E3%83%BB%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%91%E3%83%AC%E3%83%83%E3%83%AA"}, "en": {"value": "shocking pink", "source": "web-page", "url": "https://www.dictionary.com/browse/shocking-pink"}}}
 {"key": "colour:ja_greige", "names": {"ja": {"value": "グレージュ", "source": "web-page", "url": "https://oggi.jp/6301096"}, "en": {"value": "greige", "source": "web-page", "url": "https://oggi.jp/6301096"}}}
+{"key": "colour-combination:ume_ja", "names": {"ja": {"value": "梅", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:kobai_no_nioi_ja", "names": {"ja": {"value": "紅梅匂", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:yanagi_ja", "names": {"ja": {"value": "柳", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:sakura_ja", "names": {"ja": {"value": "桜", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:kabazakura_ja", "names": {"ja": {"value": "樺桜", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:sakura_moegi_ja", "names": {"ja": {"value": "桜萌黄", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:momo_ja", "names": {"ja": {"value": "桃", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:fuji_ja", "names": {"ja": {"value": "藤", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:unohana_ja", "names": {"ja": {"value": "卯花", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:kakitsubata_ja", "names": {"ja": {"value": "杜若", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:shobu_ja", "names": {"ja": {"value": "菖蒲", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:nadeshiko_ja", "names": {"ja": {"value": "撫子", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:kikyo_ja", "names": {"ja": {"value": "桔梗", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:ominaeshi_ja", "names": {"ja": {"value": "女郎花", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:hagi_ja", "names": {"ja": {"value": "萩", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:shion_ja", "names": {"ja": {"value": "紫苑", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
+{"key": "colour-combination:momiji_ja", "names": {"ja": {"value": "紅葉", "source": "web-page", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm"}}}
