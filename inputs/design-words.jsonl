@@ -5856,3 +5856,9 @@
 {"key": "colour:delft_blue_eu", "names": {"en": {"value": "Delft blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Delftware"}}}
 {"key": "colour:savoy_blue_eu", "names": {"en": {"value": "Savoy blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Savoy_blue"}}}
 {"key": "colour:wedgwood_blue_eu", "names": {"en": {"value": "Wedgwood blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Jasperware"}}}
+{"key": "colour:zh_canghuang", "names": {"zh": {"value": "蒼黃", "source": "web-page", "url": "https://www.moedict.tw/%E8%92%BC%E9%BB%83"}}}
+{"key": "colour:zh_weilan", "names": {"zh": {"value": "蔚藍", "source": "web-page", "url": "https://www.moedict.tw/%E8%94%9A%E8%97%8D"}, "ja": {"value": "紺碧", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E8%94%9A%E8%93%9D"}, "en": {"value": "azure", "source": "web-page", "url": "https://www.chinesepod.com/dictionary/%E8%94%9A%E8%93%9D"}}}
+{"key": "colour:zh_conglv", "names": {"zh": {"value": "蔥綠", "source": "web-page", "url": "https://www.moedict.tw/%E8%94%A5%E7%B6%A0"}}}
+{"key": "colour:zh_lanse", "names": {"zh": {"value": "藍色", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%8D%E8%89%B2"}, "ja": {"value": "青色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E8%93%9D%E8%89%B2"}, "en": {"value": "blue", "source": "web-page", "url": "https://www.chinesepod.com/dictionary/%E8%93%9D%E8%89%B2"}}}
+{"key": "colour:zh_zangqing", "names": {"zh": {"value": "藏青", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%8F%E9%9D%92"}, "ja": {"value": "濃紺", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E8%97%8F%E9%9D%92"}}}
+{"key": "colour:zh_ouhe", "names": {"zh": {"value": "藕荷", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%95%E8%8D%B7"}}}
