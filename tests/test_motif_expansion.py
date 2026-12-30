@@ -65,6 +65,24 @@ def test_costume_design_no_cross_reading_motif():
     assert "../motif-expansion/" not in costume_text
 
 
+def test_plugin_json_and_readme_list_color_design():
+    plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
+    assert "color-design" in plugin["keywords"]
+    assert "color-design" in README.read_text(encoding="utf-8")
+
+
+def test_color_design_delegation_without_cross_reading():
+    costume_text = COSTUME.read_text(encoding="utf-8")
+    assert "color-design" in costume_text
+    assert "../color-design/" not in costume_text
+    outfit_styling = (ROOT / "plugin" / "skills" / "costume-design" / "references" / "outfit-styling.md").read_text(encoding="utf-8")
+    assert "follow in `colour.md`" not in outfit_styling
+    assert "color-design" in outfit_styling
+    char_colour = (ROOT / "plugin" / "skills" / "character-design" / "references" / "colour.md").read_text(encoding="utf-8")
+    assert "color-design" in char_colour
+    assert "../color-design/" not in char_colour
+
+
 def test_motif_expansion_includes_mandala_and_random_sampling():
     text = MOTIF.read_text(encoding="utf-8")
     assert "マンダラート" in text

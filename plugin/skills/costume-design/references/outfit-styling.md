@@ -164,7 +164,7 @@ Hands over: the whole set.
    - **Accent only**: put it on one small item over a neutral base: https://allabout.co.jp/gm/gc/520621/. Include the item in the current package and skip step 3. Find the base with another suitable method; that one alone settles the most visible item. `[own suggestion]`
 3. Take the item that carries it from three candidates that all suit this job. `[own suggestion]`
 4. Imagine that item without the colour: are its shape, material and season still right? One stylist settles these first and the colour last: https://note.com/kotanyan/n/nda584b1bc99e.
-5. Choose its partners. Soft neutrals suit a bright colour: https://tennenseikatsu.jp/_ct/17739938. Exact places and shares follow in `colour.md`.
+5. Choose its partners. Soft neutrals suit a bright colour: https://tennenseikatsu.jp/_ct/17739938. Exact places, value separation, tone strategy, and shares follow by delegating to `color-design` by skill name (never cross-read sibling files).
 
 Hands over: the most visible item; for an accent only, what the other method hands over.
 
