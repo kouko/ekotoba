@@ -1,6 +1,7 @@
 # Colour names and colour combinations — spec
 intent: 2026-12-26-expand-colour-culture@9c3a8a5
 pre-build-review: required — the record format and lookup output that other skills read are extended, a public contract
+confirmed-behavior: 2026-12-30 @c1ee531
 
 Terms: a **colour name** is an entry whose main or secondary subcategory is under
 `colour-name/`; it names one colour. A **combination** is an entry under
