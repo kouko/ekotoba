@@ -7,6 +7,8 @@
     ekotoba design [place] [--all] [--json]
     ekotoba types [--origin ORIGIN] [--role ROLE] [--genre GENRE] [--unmarked]
                   [--sample N] [--json]
+    ekotoba colours --region REGION [--year YEAR | --period PERIOD]
+                    [--combinations] [--json]
     ekotoba sources [--json]
     ekotoba check <tag...> [--json]
 
@@ -214,6 +216,35 @@ types, with conditions, each given by its Chinese name or its id:
 type meets all conditions. Each option is given once at most; --unmarked excludes
 --role and --genre, and --sample needs a condition.
 
+colours, the colour names or, with --combinations, the combinations of a region:
+
+    {"schema_version": 3,
+     "region": its id,
+     "time": {"period": id or null,             null without --year and --period;
+              "from", "to"},                    the first and last year asked about
+     "total": number of words,
+     "results": [{"id", "names",                as in a search result
+                  "regions",                    as in a search result
+                  "periods": [{...,             the fields of a period of the record that
+                               "verified_by"}], counts for this region
+                  "group": "fashionable" | "existing" | "possible" | "unknown" | "later",
+                                                null without a time
+                  "has_record", "verified_by"}],   as in a search result
+     "elsewhere": [{"id", "name", "total"}]}    the wide region around this one and
+                                                "international", each with its number of
+                                                words that are not listed here
+
+A region or period is given by its id or its Chinese name, a year as a whole number,
+negative before the common era. A wide region, such as Europe, lists the words of its
+countries too. The periods that count are those of the region, of the wide region around
+it and of the countries inside it. The same regions are searched for a period, and one of
+the region itself comes before others of the same name.
+
+`results` is sorted by group in the order above, then the verified words, then by id.
+"fashionable" was in vogue then, "existing" was in use by then, "possible" may have been,
+"later" is only recorded from a later time, and "unknown" says that the periods do not
+tell, never that the word does not suit. The exit code is 1 when nothing is listed.
+
 sources:
 
     {"schema_version": 3,
@@ -260,6 +291,10 @@ When the command could not be carried out (exit code 2):
     error "unknown_origin"      adds "origins": [{"id", "name"}]
     error "unknown_role"        adds "roles": [{"id", "name"}]
     error "unknown_genre"       adds "genres": [{"id", "name"}]
+    error "unknown_region"      adds "regions": [{"id", "name"}], also without a region
+    error "unknown_period"      adds "periods": [{"id", "name"}], those that count for
+                                the region
+    error "ambiguous_period"    adds "periods": [{"id", "name"}], those with this name
     error "dataset_unusable"    adds "file" and
                                 "recovery": "rebuild" | "reinstall_or_update",
                                 or "fetch" for the local wiki file
@@ -272,6 +307,7 @@ import random
 import re
 from pathlib import Path
 
+from ekotoba.colours import GROUPS, bears_on, grouped
 from ekotoba.dataset import (
     BOOK_ADDRESS,
     COLOUR_CATEGORY,
@@ -310,6 +346,7 @@ USAGE = """\
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba types [--origin <文化來源>] [--role <故事作用>] [--genre <常見題材>] [--unmarked] [--sample <筆數>] [--json]
+      ekotoba colours --region <地區> [--year <年份> | --period <朝代或時代>] [--combinations] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
 每個想法都用單引號括住，同一個想法的幾種說法用 | 隔開，例如 ekotoba find '留聲機' '空椅子|椅子|chair'
@@ -444,6 +481,10 @@ def _parse(argv):
         types.add_argument(option, type=_tag, action=_Once)
     types.add_argument("--unmarked", nargs=0, action=_Once)
     types.add_argument("--sample", type=int, action=_Once)
+    colours = add_command("colours", _colours)
+    for option in ("--region", "--year", "--period"):
+        colours.add_argument(option, action=_Once)
+    colours.add_argument("--combinations", action="store_true")
     add_command("sources", _sources)
     add_command("check", _check).add_argument("tags", nargs="+", type=_tag)
     if argv[:1] in (["styles"], ["design"]):
@@ -1184,6 +1225,122 @@ def _origin_names(catalogue):
         for domain in catalogue["domains"] if domain["id"] == TYPE_DOMAIN
         for place, name in _category_names(domain).items() if place.startswith(ORIGIN_PREFIX)
     }
+
+
+def _colours(arguments, dataset):
+    asked = _asked_region(arguments.region, dataset.regions)
+    time = _asked_time(arguments, asked, dataset)
+    category, noun = (COMBINATION_CATEGORY, "配色組合") if arguments.combinations else (COLOUR_CATEGORY, "色名")
+
+    wide = dataset.regions[asked]["within"]
+    listed = []
+    elsewhere_totals = {region: 0 for region in (wide, "international") if region in dataset.regions and region != asked}
+    for entry_id, entry in dataset.entries.items():
+        if not is_within(entry, category):
+            continue
+        word = _colour_word(entry, dataset.records.get(entry_id), asked, dataset.regions)
+        places = {region["id"] for region in word["regions"]}
+        if any(place == asked or dataset.regions[place]["within"] == asked for place in places):
+            listed.append(word)
+        else:
+            for region in places & elsewhere_totals.keys():
+                elsewhere_totals[region] += 1
+    verified, unverified = _by_mark(listed)
+    words = {word["id"]: word for word in [*verified, *unverified]}
+    if time:
+        periods = {entry_id: word["periods"] for entry_id, word in words.items()}
+        groups = grouped(periods, asked, dataset.regions, time["from"], time["to"])
+        words = {entry_id: {**words[entry_id], "group": group} for group, ids in groups.items() for entry_id in ids}
+
+    results = list(words.values())
+    others = [
+        {"id": region, "name": dataset.regions[region]["name"]["zh"], "total": total}
+        for region, total in elsewhere_totals.items() if total
+    ]
+    report = {"region": asked, "time": time, "total": len(results), "results": results, "elsewhere": others}
+    lines = [
+        f"另有 {other['total']} 個{noun}屬於{'整個' if other['id'] == wide else ''}{other['name']}，沒有列在這裡；"
+        f"用 --region {other['id']} 可查看" for other in others
+    ]
+    if not results:
+        return 1, report, "\n".join(["找不到相符的詞\n可以換一個地區，或改查色名或配色組合（--combinations）", *lines])
+    title = dataset.regions[asked]["name"]["zh"] + (f"，{_time_text(time, dataset.periods)}" if time else "")
+    return 0, report, "\n".join([f"{title}：共 {len(results)} 個{noun}", *_colour_word_lines(results, time, dataset), *lines])
+
+
+def _asked_region(query, regions):
+    names = {region_id: region["name"]["zh"] for region_id, region in regions.items()}
+    asked = None if query is None else _id_named(normalise(query), names)
+    if asked is None:
+        problem = "請用 --region 指定地區" if query is None else f"沒有這個地區：{query}"
+        known = "、".join(f"{name}（{region_id}）" for region_id, name in names.items()) or NO_DATA
+        raise CommandError("unknown_region", f"{problem}\n可用的地區：{known}", regions=_named_ids(names))
+    return asked
+
+
+def _asked_time(arguments, asked, dataset):
+    """Return the "time" of the report of `colours`; raise CommandError when the year or period cannot be used."""
+    if arguments.year is not None:
+        try:
+            year = int(arguments.year)
+        except ValueError:
+            year = 0
+        if year == 0 or arguments.period is not None:
+            raise CommandError(
+                "usage", "年份寫成不是 0 的整數，西元前寫成負數，例如 --year 1780 或 --year -200\n--year 和 --period 只能用其中一個"
+            )
+        return {"period": None, "from": year, "to": year}
+    if arguments.period is None:
+        return None
+    query = normalise(arguments.period)
+    known = [period for period in dataset.periods.values() if bears_on(period["region"], asked, dataset.regions)]
+    matches = [period for period in known if query in (normalise(period["id"]), normalise(period["name"]["zh"]))]
+    matches = [period for period in matches if period["region"] == asked] or matches
+    if len(matches) == 1:
+        return {"period": matches[0]["id"], "from": matches[0]["from"], "to": matches[0]["to"]}
+    error, listed = ("ambiguous_period", matches) if matches else ("unknown_period", known)
+    if matches:
+        rows = [f"  {period['id']}\t{dataset.regions[period['region']]['name']['zh']}" for period in matches]
+        message = "\n".join([f"不只一個時代叫做「{arguments.period}」，請把編號寫在 --period 後面：", *rows])
+    else:
+        names = "、".join(dict.fromkeys(period["name"]["zh"] for period in known)) or f"{NO_DATA}，請改用 --year"
+        message = f"{dataset.regions[asked]['name']['zh']}沒有這個朝代或時代：{arguments.period}\n可用的朝代或時代：{names}"
+    raise CommandError(error, message, periods=_named_ids({period["id"]: period["name"]["zh"] for period in listed}))
+
+
+def _colour_word(entry, record, asked, regions):
+    """Return a result of `colours` without its group."""
+    periods = [
+        {**period["value"], "verified_by": period["verified_by"]} for period in (record or {}).get("periods", [])
+        if bears_on(period["value"]["region"], asked, regions)
+    ]
+    return {**_listed_word(entry, record), "regions": _named_regions(record, regions), "periods": periods, "group": None}
+
+
+def _colour_word_lines(words, time, dataset):
+    """Return a line for each of the listed `words`, with a time below the lines of all groups."""
+    def line(word):
+        periods = [
+            _period_text(period, dataset.regions) + ("" if period["verified_by"] else f"，{VERIFICATIONS[None]}")
+            for period in word["periods"]
+        ]
+        columns = [word["id"], *_name_columns(word["names"]), _regions_suffix(word["regions"]), _verification_mark(word)]
+        return "\t".join([*columns, f"年代：{'；'.join(periods) or NO_DATA}"])
+
+    if not time:
+        return [line(word) for word in words]
+    lines = []
+    for group, name in GROUPS.items():
+        members = [line(word) for word in words if word["group"] == group]
+        note = "（只表示年代資料不足以判斷，不表示不適合）" if group == "unknown" else ""
+        lines += [f"{name}：{len(members)} 個{note}", *members]
+    return lines
+
+
+def _time_text(time, periods):
+    if time["period"] is None:
+        return _year_text(time["from"])
+    return f"{periods[time['period']]['name']['zh']}（{_year_text(time['from'])}～{_year_text(time['to'])}）"
 
 
 def _listing(verified, unverified, with_unverified, counter, empty):
