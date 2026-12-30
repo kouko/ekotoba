@@ -5829,3 +5829,30 @@
 {"key": "colour:bottle_green_eu", "names": {"en": {"value": "bottle green", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bottle_green"}, "ja": {"value": "ボトルグリーン", "url": "https://www.colordic.org/y/", "source": "web-page"}}}
 {"key": "colour:forest_green_eu", "names": {"en": {"value": "forest green", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Forest_green"}, "ja": {"value": "フォレストグリーン", "url": "https://www.colordic.org/y/", "source": "web-page"}}}
 {"key": "colour:british_racing_green_eu", "names": {"en": {"value": "British racing green", "source": "web-page", "url": "https://en.wikipedia.org/wiki/British_racing_green"}}}
+{"key": "colour:lime_eu", "names": {"ja": {"value": "ライムグリーン", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "lime", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lime_(color)"}}}
+{"key": "colour:chartreuse_eu", "names": {"en": {"value": "chartreuse", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Chartreuse_(color)"}}}
+{"key": "colour:teal_eu", "names": {"en": {"value": "teal", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Teal"}}}
+{"key": "colour:turquoise_eu", "names": {"ja": {"value": "ターコイズブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "turquoise", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Turquoise_(color)"}}}
+{"key": "colour:aquamarine_eu", "names": {"ja": {"value": "アクアマリン", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "aquamarine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Aquamarine_(color)"}}}
+{"key": "colour:feldgrau_eu", "names": {"en": {"value": "feldgrau", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Feldgrau"}}}
+{"key": "colour:ultramarine_eu", "names": {"ja": {"value": "ウルトラマリンブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "ultramarine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ultramarine"}}}
+{"key": "colour:lapis_lazuli_eu", "names": {"en": {"value": "lapis lazuli", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lapis_lazuli"}}}
+{"key": "colour:indigo_eu", "names": {"ja": {"value": "インディゴ", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "indigo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Indigo_(color)"}}}
+{"key": "colour:cobalt_blue_eu", "names": {"ja": {"value": "コバルトブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "cobalt blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Cobalt_blue"}}}
+{"key": "colour:cerulean_eu", "names": {"ja": {"value": "セルリアンブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "cerulean", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Cerulean"}}}
+{"key": "colour:prussian_blue_eu", "names": {"zh": {"value": "普魯士藍色", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300311044"}, "ja": {"value": "プルシャンブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "Prussian blue", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300311044"}}}
+{"key": "colour:bleu_de_france_eu", "names": {"en": {"value": "bleu de France", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bleu_de_France_(colour)"}}}
+{"key": "colour:bleu_celeste_eu", "names": {"ja": {"value": "スカイブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "sky blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sky_blue"}}}
+{"key": "colour:bleu_barbeau_eu", "names": {"en": {"value": "cornflower blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Cornflower_blue"}}}
+{"key": "colour:bleu_horizon_eu", "names": {"en": {"value": "horizon blue", "source": "web-page", "url": "https://www.museedelagrandeguerre.com/?p=3253"}}}
+{"key": "colour:international_klein_blue_eu", "names": {"en": {"value": "International Klein Blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/International_Klein_Blue"}}}
+{"key": "colour:bleu_majorelle_eu", "names": {"en": {"value": "Majorelle Blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Majorelle_Garden"}}}
+{"key": "colour:bleu_nuit_eu", "names": {"ja": {"value": "ミッドナイトブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "midnight blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Midnight_blue"}}}
+{"key": "colour:navy_blue_eu", "names": {"en": {"value": "navy blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Navy_blue"}}}
+{"key": "colour:baby_blue_eu", "names": {"ja": {"value": "ベビーブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "baby blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Baby_blue"}}}
+{"key": "colour:slate_eu", "names": {"en": {"value": "slate", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Slate_gray"}}}
+{"key": "colour:oxford_blue_eu", "names": {"en": {"value": "Oxford blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Oxford_Blue_(colour)"}}}
+{"key": "colour:cambridge_blue_eu", "names": {"ja": {"value": "ケンブリッジブルー", "source": "web-page", "url": "https://www.colordic.org/y/"}, "en": {"value": "Cambridge Blue", "source": "web-page", "url": "https://www.cam.ac.uk/brand-resources/guidelines/colour"}}}
+{"key": "colour:delft_blue_eu", "names": {"en": {"value": "Delft blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Delftware"}}}
+{"key": "colour:savoy_blue_eu", "names": {"en": {"value": "Savoy blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Savoy_blue"}}}
+{"key": "colour:wedgwood_blue_eu", "names": {"en": {"value": "Wedgwood blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Jasperware"}}}
