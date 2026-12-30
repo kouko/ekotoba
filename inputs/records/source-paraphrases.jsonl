@@ -483,3 +483,14 @@
 {"id": "ek-016949", "field": "visual_traits", "url": "https://irocore.com/suna-iro/", "language": "ja", "text": "砂浜の砂のような黄色がかった薄い灰色。", "check": null}
 {"id": "ek-016949", "field": "historical_background", "url": "https://irocore.com/suna-iro/", "language": "ja", "text": "江戸中期から見られ、元禄10年刊の『本朝食鑑』に「砂色」の表記がある。", "check": null}
 {"id": "ek-016950", "field": "visual_traits", "url": "https://irocore.com/karashi-iro/", "language": "ja", "text": "和がらしのようなやや鈍い黄色。", "check": null}
+{"id": "ek-017113", "field": "name_origin", "url": "https://irocore.com/tanpopo-iro/", "language": "ja", "text": "タンポポの花に由来する。", "check": null}
+{"id": "ek-017117", "field": "historical_background", "url": "https://irocore.com/kihada/", "language": "ja", "text": "奈良時代から伝わる古い染め色。黄蘗には防虫作用があり、写経用紙や公文書の染料として重宝された。", "check": null}
+{"id": "ek-017122", "field": "historical_background", "url": "https://irocore.com/kimidori/", "language": "ja", "text": "1957年のJIS Z 8102で基本色の一つに定められた。それ以前、黄みの緑には「若草」「若葉」などの名が多く使われた。", "check": null}
+{"id": "ek-017125", "field": "cultural_meaning", "url": "https://irocore.com/moegi-iro/", "language": "ja", "text": "平安時代には若さを象徴し、若者向けの色として愛好された。『平家物語』では若武者の鎧の色に使われる。", "check": null}
+{"id": "ek-017128", "field": "historical_background", "url": "https://irocore.com/matsuba-iro/", "language": "ja", "text": "『枕草子』にも名が見える古い色名で、藍と刈安で染められる。", "check": null}
+{"id": "ek-017128", "field": "cultural_meaning", "url": "https://irocore.com/matsuba-iro/", "language": "ja", "text": "松の葉は生命力や長寿に通じ、松葉色は吉色として使われる。", "check": null}
+{"id": "ek-017131", "field": "cultural_meaning", "url": "https://irocore.com/tokiwa-iro/", "language": "ja", "text": "江戸時代には長寿と繁栄を願う吉祥の色として好まれた。", "check": null}
+{"id": "ek-017132", "field": "historical_background", "url": "https://irocore.com/rokusho/", "language": "ja", "text": "緑青は孔雀石から作る顔料で、飛鳥時代に中国から色名とともに伝わり、建築や彫刻の彩色に用いられた。", "check": null}
+{"id": "ek-017133", "field": "cultural_meaning", "url": "https://irocore.com/chitosemidori/", "language": "ja", "text": "千年の後も変わらない緑の意を表し、長寿と不変を示す縁起の良い色名。", "check": null}
+{"id": "ek-017134", "field": "name_origin", "url": "https://irocore.com/fukamidori/", "language": "ja", "text": "染色法に由来し、濃く染めたものを「深」と表した。「浅緑」の対語。", "check": null}
+{"id": "ek-017135", "field": "historical_background", "url": "https://irocore.com/moegi-iro3/", "language": "ja", "text": "平安時代から用いられた色名で、歌舞伎の定式幕の色の一つでもある。", "check": null}

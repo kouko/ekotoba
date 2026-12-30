@@ -5582,3 +5582,33 @@
 {"key": "colour:korean_yeonbunhongsaek", "names": {"ko": {"value": "연분홍색", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=연분홍색"}}}
 {"key": "colour:korean_jangdansaek", "names": {"ko": {"value": "장단색", "url": "http://www.mins01.com/mh/tech/read/108", "source": "web-page"}}}
 {"key": "colour:korean_seokganjusaek", "names": {"ko": {"value": "석간주색", "source": "web-page", "url": "https://dh.aks.ac.kr/~katd/wiki/index.php/복식사전:석간주색"}, "en": {"value": "Maroon", "source": "web-page", "url": "https://dh.aks.ac.kr/~katd/wiki/index.php/복식사전:석간주색"}}}
+{"key": "colour:ja_kiiro", "names": {"ja": {"value": "黄色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%84%E8%89%B2"}, "en": {"value": "Yellow", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E9%BB%84%E8%89%B2-kiiro"}}}
+{"key": "colour:ja_tanpopoiro", "names": {"ja": {"value": "蒲公英色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%92%B2%E5%85%AC%E8%8B%B1%E8%89%B2"}}}
+{"key": "colour:ja_uguisucha", "names": {"ja": {"value": "鶯茶", "source": "web-page", "url": "https://kotobank.jp/word/%E9%B6%AF%E8%8C%B6"}, "en": {"value": "Olive", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E9%B6%AF%E8%8C%B6-uguisucha"}}}
+{"key": "colour:ja_chuuki", "names": {"ja": {"value": "中黄", "source": "web-page", "url": "https://kotobank.jp/word/%E4%B8%AD%E9%BB%84"}}}
+{"key": "colour:ja_kariyasu", "names": {"ja": {"value": "刈安色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%88%88%E5%AE%89%E8%89%B2"}, "en": {"value": "Canary Yellow", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E5%88%88%E5%AE%89%E8%89%B2-kariyasuiro"}}}
+{"key": "colour:ja_kihadairo", "names": {"ja": {"value": "黄蘗色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%84%E8%98%97%E8%89%B2"}, "en": {"value": "Lemon Yellow", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E9%BB%84%E8%98%97%E8%89%B2-kihadairo"}}}
+{"key": "colour:ja_miruiro", "names": {"ja": {"value": "海松色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B5%B7%E6%9D%BE%E8%89%B2"}}}
+{"key": "colour:ja_hiwairo", "names": {"ja": {"value": "鶸色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%B6%B8%E8%89%B2"}}}
+{"key": "colour:ja_uguisuiro", "names": {"ja": {"value": "鶯色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%B6%AF%E8%89%B2"}}}
+{"key": "colour:ja_matchairo", "names": {"ja": {"value": "抹茶色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%8A%B9%E8%8C%B6%E8%89%B2"}}}
+{"key": "colour:ja_kimidori", "names": {"ja": {"value": "黄緑", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%84%E7%B7%91"}}}
+{"key": "colour:ja_kokeiro", "names": {"ja": {"value": "苔色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8B%94%E8%89%B2"}, "en": {"value": "moss green", "source": "web-page", "url": "https://irocore.com/koke-iro/"}}}
+{"key": "colour:ja_wakakusairo", "names": {"ja": {"value": "若草色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8B%A5%E8%8D%89%E8%89%B2"}, "en": {"value": "Chartreuse Green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%8B%A5%E8%8D%89%E8%89%B2-wakakusairo"}}}
+{"key": "colour:ja_moegi", "names": {"ja": {"value": "萌黄", "source": "web-page", "url": "https://kotobank.jp/word/%E8%90%8C%E9%BB%84"}}}
+{"key": "colour:ja_kusairo", "names": {"ja": {"value": "草色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8D%89%E8%89%B2"}, "en": {"value": "grass green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%8D%89%E8%89%B2-kusairo"}}}
+{"key": "colour:ja_wakabairo", "names": {"ja": {"value": "若葉色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8B%A5%E8%91%89%E8%89%B2"}}}
+{"key": "colour:ja_matsubairo", "names": {"ja": {"value": "松葉色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%9D%BE%E8%91%89%E8%89%B2"}}}
+{"key": "colour:ja_byakuroku", "names": {"ja": {"value": "白緑", "source": "web-page", "url": "https://kotobank.jp/word/%E7%99%BD%E7%B7%91"}}}
+{"key": "colour:ja_midori", "names": {"ja": {"value": "緑", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B7%91"}, "en": {"value": "Green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E7%B7%91-midori"}}}
+{"key": "colour:ja_tokiwairo", "names": {"ja": {"value": "常磐色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%B8%B8%E7%A3%90%E8%89%B2"}, "en": {"value": "Bottle Green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E5%B8%B8%E7%A3%90%E8%89%B2-tokiwairo"}}}
+{"key": "colour:ja_rokushouiro", "names": {"ja": {"value": "緑青色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B7%91%E9%9D%92%E8%89%B2"}}}
+{"key": "colour:ja_chitosemidori", "names": {"ja": {"value": "千歳緑", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8D%83%E6%AD%B3%E7%B7%91"}}}
+{"key": "colour:ja_fukamidori", "names": {"ja": {"value": "深緑", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B7%B1%E7%B7%91"}}}
+{"key": "colour:ja_moegiiro", "names": {"ja": {"value": "萌葱色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%90%8C%E8%91%B1%E8%89%B2"}, "en": {"value": "Forest Green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%90%8C%E8%91%B1%E8%89%B2-moegiiro"}}}
+{"key": "colour:ja_wakatakeiro", "names": {"ja": {"value": "若竹色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8B%A5%E7%AB%B9%E8%89%B2"}, "en": {"value": "Cobalt Green", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%8B%A5%E7%AB%B9%E8%89%B2-wakatakeiro"}}}
+{"key": "colour:ja_seijiiro", "names": {"ja": {"value": "青磁色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%A3%81%E8%89%B2"}}}
+{"key": "colour:ja_aotakeiro", "names": {"ja": {"value": "青竹色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%AB%B9%E8%89%B2"}}}
+{"key": "colour:ja_tetsuiro", "names": {"ja": {"value": "鉄色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%89%84%E8%89%B2"}}}
+{"key": "colour:ja_aomidori", "names": {"ja": {"value": "青緑", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%B7%91"}}}
+{"key": "colour:ja_sabiasagi", "names": {"ja": {"value": "錆浅葱", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8C%86%E6%B5%85%E8%91%B1"}}}
