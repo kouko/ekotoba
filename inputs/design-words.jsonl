@@ -5612,3 +5612,33 @@
 {"key": "colour:ja_tetsuiro", "names": {"ja": {"value": "鉄色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%89%84%E8%89%B2"}}}
 {"key": "colour:ja_aomidori", "names": {"ja": {"value": "青緑", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%B7%91"}}}
 {"key": "colour:ja_sabiasagi", "names": {"ja": {"value": "錆浅葱", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8C%86%E6%B5%85%E8%91%B1"}}}
+{"key": "colour:ja_mizuasagi", "names": {"ja": {"value": "水浅葱", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B0%B4%E6%B5%85%E8%91%B1-193005"}}}
+{"key": "colour:ja_shinbashiiro", "names": {"ja": {"value": "新橋色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%96%B0%E6%A9%8B%E8%89%B2-192817"}}}
+{"key": "colour:ja_asagiiro", "names": {"ja": {"value": "浅葱色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B5%85%E8%91%B1%E8%89%B2-192626"}}}
+{"key": "colour:ja_byakugun", "names": {"ja": {"value": "白群", "source": "web-page", "url": "https://kotobank.jp/word/%E7%99%BD%E7%BE%A4-192942"}}}
+{"key": "colour:ja_nandoiro", "names": {"ja": {"value": "納戸色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%8D%E6%88%B8%E8%89%B2-192899"}}}
+{"key": "colour:ja_kamenozoki", "names": {"ja": {"value": "瓶覗", "source": "web-page", "url": "https://kotobank.jp/word/%E7%93%B6%E8%A6%97-2024408"}, "en": {"value": "Pale aqua", "source": "web-page", "url": "https://woman.mynavi.jp/kosodate/articles/16484"}}}
+{"key": "colour:ja_mizuiro", "names": {"ja": {"value": "水色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B0%B4%E8%89%B2-193006"}, "en": {"value": "light blue", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E8%89%B2"}}}
+{"key": "colour:ja_ainezu", "names": {"ja": {"value": "藍鼠", "source": "web-page", "url": "https://kotobank.jp/word/%E8%97%8D%E9%BC%A0-192603"}}}
+{"key": "colour:ja_sorairo", "names": {"ja": {"value": "空色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%A9%BA%E8%89%B2-192848"}, "en": {"value": "sky blue", "source": "web-page", "url": "https://kotobank.jp/word/%E7%A9%BA%E8%89%B2-192848"}}}
+{"key": "colour:ja_ao", "names": {"ja": {"value": "青", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92-192607"}}}
+{"key": "colour:ja_aiiro", "names": {"ja": {"value": "藍色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%97%8D%E8%89%B2-192601"}}}
+{"key": "colour:ja_koiai", "names": {"ja": {"value": "濃藍", "source": "web-page", "url": "https://kotobank.jp/word/%E6%BF%83%E8%97%8D-192755"}}}
+{"key": "colour:ja_wasurenagusairo", "names": {"ja": {"value": "勿忘草色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8B%BF%E5%BF%98%E8%8D%89%E8%89%B2-193063"}, "en": {"value": "Forget-me-not blue", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8B%BF%E5%BF%98%E8%8D%89%E8%89%B2-193063"}}}
+{"key": "colour:ja_tsuyukusairo", "names": {"ja": {"value": "露草色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9C%B2%E8%8D%89%E8%89%B2-192875"}}}
+{"key": "colour:ja_hanadairo", "names": {"ja": {"value": "縹色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B8%B9%E8%89%B2-192917"}}}
+{"key": "colour:ja_konjo", "names": {"ja": {"value": "紺青", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%BA%E9%9D%92-192776"}}}
+{"key": "colour:ja_ruriiro", "names": {"ja": {"value": "瑠璃色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%91%A0%E7%92%83%E8%89%B2-193038"}}}
+{"key": "colour:ja_rurikon", "names": {"ja": {"value": "瑠璃紺", "source": "web-page", "url": "https://kotobank.jp/word/%E7%91%A0%E7%92%83%E7%B4%BA-193039"}}}
+{"key": "colour:ja_koniro", "names": {"ja": {"value": "紺色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%BA%E8%89%B2-192775"}, "en": {"value": "navy blue", "source": "web-page", "url": "https://woman.mynavi.jp/kosodate/articles/17560"}}}
+{"key": "colour:ja_kakitsubatairo", "names": {"ja": {"value": "杜若色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%9D%9C%E8%8B%A5%E8%89%B2-192693"}}}
+{"key": "colour:ja_gunjoiro", "names": {"ja": {"value": "群青色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%BE%A4%E9%9D%92%E8%89%B2-192750"}, "en": {"value": "Ultramarine", "source": "web-page", "url": "https://aisf.or.jp/~jaanus/deta/g/gunjou.htm"}}}
+{"key": "colour:ja_tetsukon", "names": {"ja": {"value": "鉄紺", "source": "web-page", "url": "https://kotobank.jp/word/%E9%89%84%E7%B4%BA-192878"}}}
+{"key": "colour:ja_fujinando", "names": {"ja": {"value": "藤納戸", "source": "web-page", "url": "https://kotobank.jp/word/%E8%97%A4%E7%B4%8D%E6%88%B8-192960"}}}
+{"key": "colour:ja_kikyoiro", "names": {"ja": {"value": "桔梗色", "source": "web-page", "url": "https://kotobank.jp/word/%E6%A1%94%E6%A2%97%E8%89%B2-192715"}}}
+{"key": "colour:ja_konai", "names": {"ja": {"value": "紺藍", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%BA%E8%97%8D-192774"}}}
+{"key": "colour:ja_fujiiro", "names": {"ja": {"value": "藤色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%97%A4%E8%89%B2-192959"}}}
+{"key": "colour:ja_fujimurasaki", "names": {"ja": {"value": "藤紫", "source": "web-page", "url": "https://kotobank.jp/word/%E8%97%A4%E7%B4%AB-192961"}}}
+{"key": "colour:ja_aomurasaki", "names": {"ja": {"value": "青紫", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%B4%AB-192613"}}}
+{"key": "colour:ja_sumireiro", "names": {"ja": {"value": "菫色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8F%AB%E8%89%B2-192838"}, "en": {"value": "violet", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8F%AB%E8%89%B2-192838"}}}
+{"key": "colour:ja_kachiiro_victory", "names": {"ja": {"value": "勝色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8B%9D%E8%89%B2-192694"}}}
