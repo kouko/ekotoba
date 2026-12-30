@@ -74,7 +74,7 @@ Japanese anime `色指定表` / `カラー設定`, Game/Animation `Color Bible`,
 | Raw inline `<svg>...</svg>` in `.md` | Stripped by sanitizer | Reading view | Preview only | Cluttered XML diff |
 | Pure `.md` + external `palettes/<name>.svg` (`![...](./<name>.svg)`) | Renders cleanly (plus `` `#HEX` `` colour dot) | Renders cleanly | Renders cleanly | Clean `.md` + ~6 KB static `.svg` |
 
-**Decision:** Keep `palettes/<name>.md` pure Markdown (4-section spec with `` `#HEX` `` and `L%`) and offer an optional standalone `palettes/<name>.svg` generated offline with Python stdlib (proportional colour bar + Rec. 709 grayscale luminance bar + legend below the bar to prevent label clipping).
+**Decision (`user-decided` — single-file portability):** Save **only a single file** `palettes/<name>.md` (no companion `.svg` saved beside it) containing a compact (~6-line) inline HTML proportional colour bar + Rec. 709 grayscale luminance bar (renders natively in Obsidian & VS Code) followed by the pure-Markdown 4-section table with `` `#HEX` `` (renders natively with colour dots on GitHub and stays readable in plain text/terminal). Standalone `.svg` preview cards remain optional ad-hoc previews only when explicitly requested in chat.
 
 ## Architectural decisions
 
