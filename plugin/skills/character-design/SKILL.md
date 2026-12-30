@@ -111,9 +111,10 @@ Before showing completed settings, check:
   does not hide what must show, or names the layering or deliberate hiding.
 - The six applicable design checks: the three recognition checks in
   `references/concept.md` (small, same white shirt, face alone); the line check
-  in `references/body.md` if there is a leading line; the outfit check in
-  `references/costume.md` for each outfit made or redesigned now; and its accent
-  check in `references/colour.md` if it has 重點色.
+  in `references/body.md` if there is a leading line; the outfit check returned
+  by `costume-design` for each outfit made or redesigned now (and verified here
+  in the bidirectional integration check); and the accent check in
+  `references/colour.md` if it has 重點色.
 
 For an unmet check, revise only AI-added choices, look up changes and recheck
 the affected dependencies plus overall consistency. Allow at most two
@@ -170,12 +171,26 @@ ask a separate field question only when its missing fact blocks the current deci
 | Build, proportions, outline | `references/body.md` |
 | Face, eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
 | Hair, eye and skin colour | `references/colour.md` |
-| Unless plain: life and occasion, carried objects, style and outfit method | `references/outfit-styling.md` |
-| Clothes: density, cut, details and wear; another outfit | `references/costume.md` |
+| Unless plain: life and occasion, carried objects, style, outfit method, cut, details and wear; another outfit | Invoke `costume-design` by skill name (see "Costume delegation") |
 | 常用色, the colours of each outfit and their places | `references/colour.md` |
 | Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
 | Recognition checks, during final checks rather than as a question | `references/concept.md` |
 | A sheet for an illustrator, only when asked | `references/artist-sheet.md` |
+
+## Costume delegation
+
+When designing a new character's outfit, adding another outfit, or redesigning a whole outfit for a saved character, invoke the `costume-design` skill by name. Never cross-read its internal files.
+
+Pass these handoff guardrails with the request:
+
+1. **Visual hierarchy and density budget**: keep the face leading, name the main focal point, and give the outfit's density budget (簡潔 / 適中 / 繁複).
+2. **World, realism, body, and palette alignment**: pass era/world, realism level, build and proportions, leading line (`主要線條`), hair/eye/skin colours, and fixed accessories (`固定配件`).
+3. **Neck/collar/shoulder boundary constraints**: note hair length/drape over the shoulders, fixed head or ear accessories, and body marks (`身體印記`) that must stay visible.
+4. **Bidirectional integration check**: when `costume-design` returns the outfit, `character-design` runs the final bidirectional integration check during assembly — confirming the shrunk silhouette, that the face still leads, and that no garment or strap unexpectedly hides required features.
+
+**Storage**: character-specific outfits stay embedded in `characters/<name>.md` (preserving existing file compatibility). If the character wears a reusable uniform or standalone garment saved in `costumes/<name>.md`, link to that file in the character's `服裝` section and record only character-specific wear and styling overrides instead of copying the full garment table.
+
+**Exemptions**: plain characters (simple clothes with no 設計重點) and local edits to a single garment or colour on a saved character stay on `character-design`'s simplified or local path without full `costume-design` delegation.
 
 ## Look words up
 
@@ -314,18 +329,18 @@ For 「試試看」 or 「先不要改檔案」 show only the changed rows, and 
   checks above together with the rows that stay. The outfit and accent checks may revise an
   outfit made or redesigned now; otherwise the six checks change nothing here unless the user asks; if the change itself breaks one, say so.
 - **A redesign** is a request to redesign a whole outfit, or to make it simpler or more ornate; a change
-  of one garment or one colour is not, and uses no outfit method. Use the relevant
-  development/refinement decisions on that outfit only, with `references/outfit-styling.md`
-  and `references/costume.md`.
+  of one garment or one colour is not, and uses no outfit method or full `costume-design` delegation.
+  Invoke `costume-design` by skill name with the four handoff guardrails in "Costume delegation"
+  for that outfit only.
   Keep the large shape: 整套輪廓 or, if missing, the outline of the present
   garments. Take a density that the user names: 簡潔, 適中, 繁複 or words such as 「很簡單」. Otherwise go
   one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
   present one; without 設計重點, judge it from the garments. At the last step it stays: make the
-  most visible item clearer in 繁複, take details away in 簡潔. `[own suggestion]` Make both
-  outfit checks. If 主要線條 points to a garment that is replaced, update that place or take it out. Update
+  most visible item clearer in 繁複, take details away in 簡潔. `[own suggestion]` Run both
+  outfit checks (with the bidirectional integration check here). If 主要線條 points to a garment that is replaced, update that place or take it out. Update
   整套輪廓 and 設計重點 only if they exist; without 設計重點, name style, density and
-  most visible item in the reply. For a plain character follow "Start from identity" in `references/costume.md`
-  instead. Show and write a redesign like another outfit, below.
+  most visible item in the reply. For a plain character stay on the simplified path without
+  full `costume-design` delegation. Show and write a redesign like another outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their

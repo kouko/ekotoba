@@ -5,7 +5,7 @@
 Enter with the selected direction and structure settled. Complete only the
 remaining surface decisions and verify the selected character. The stage
 structure is `[own suggestion]`; use `colour.md` for palette and colour placement,
-`costume.md` for material/detail/wear and `face-and-hair.md` or
+`costume-design` (invoked by skill name) for garment material/detail/wear and `face-and-hair.md` or
 `expression-and-pose.md` for remaining lasting features.
 
 ## Output
