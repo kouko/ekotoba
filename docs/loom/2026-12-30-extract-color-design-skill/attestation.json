@@ -1,0 +1,89 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-extract-color-design-skill",
+  "content_digest": "6157ba9e502f294c328053dd524c4495dcaf55cc",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "decd8d9ef447a212394483754dfa0ce82687037b",
+        "ran_at": "2026-12-30T14:55:05.499720+00:00",
+        "content_digest": "6157ba9e502f294c328053dd524c4495dcaf55cc"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Pure skill/markdown/test addition; full package-tests suite passed with zero production data or pipeline changes."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "gemini-skill",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "f3ea165294cb4a5dd970a92e9ebb945fd4c9fc09",
+      "review_target_sha": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+      "dimension_scores": {
+        "omission": "PASS — 4-tier progressive input, 5-step workflow, Context-Lock inputs, 4 mandatory checks, save/no-overwrite rules, and visual-lexicon fallback are all specified; sibling skills delegate by name without cross-reading.",
+        "ambiguity": "PASS — Entry conditions, Context-Lock contracts, and single-file palettes/<name>.md save behavior have one clear executable reading.",
+        "inconsistency": "PASS — SKILL.md, references/theory.md, references/checks-and-fields.md, templates/palette-file.md, README.md, plugin.json, costume-design, and character-design agree; dangling colour.md reference in outfit-styling.md is removed.",
+        "incorrect-fact": "PASS — Checked all modified files and ran tests/test_color_design.py and tests/test_motif_expansion.py (18 passed in 1.93s).",
+        "missing-population": "PASS — Area-share templates and chroma ratios explicitly state their scope (e.g. achromatics excluded before counting 70:25:5; 7:3 dominance when mixing clear and dull).",
+        "user-judgment-leak": "PASS — No technical questions leak to the user; user confirmation is only required before saving palettes/<name>.md or resolving an existing-file conflict.",
+        "deletion-first": "PASS — Minimal cross-cutting tool skill with no copied visual-lexicon dataset, no companion SVG file, and zero unrequested changes to concept-design or appearance-design."
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "gemini-spec",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "spec",
+      "verdict": "PASS",
+      "reviewed_sha": "f3ea165294cb4a5dd970a92e9ebb945fd4c9fc09",
+      "review_target_sha": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+      "dimension_scores": {
+        "omission": "PASS — REQ-1 through REQ-4, 4-tier input, 5-step workflow, 4 mandatory checks, single-file template, delegation, and no-overwrite rules are all present.",
+        "ambiguity": "PASS — Entry tiers, Context-Lock inputs, fallback behavior, and save confirmation rules are clear and unambiguous.",
+        "inconsistency": "PASS — Dangling `colour.md` reference is removed from `costume-design/references/outfit-styling.md`, and callers match `color-design` skill-name delegation with no cross-reading.",
+        "incorrect-fact": "PASS — Inspected paths, registration in `plugin.json`/`README.md`, and changed tests match; `uv run pytest tests/test_color_design.py tests/test_motif_expansion.py -q` passed (18 passed).",
+        "missing-population": "PASS — Area shares, 5–10 Normal Color cap, and Rec. 709 formula state their scope and basis clearly.",
+        "deletion-first": "PASS — Minimal self-contained skill structure with no companion `.svg`, no duplicated `visual-lexicon` data, and no unrequested scope creep.",
+        "spec-conformance": "PASS — Satisfies REQ-1 through REQ-4 and Acceptance #1–#4 while keeping Phase 2 `appearance-design` and `concept-design` out of scope.",
+        "design-conformance": "N/A — no DESIGN.md in repository.",
+        "principles-conformance": "PASS — Preserves SSOT in `visual-lexicon`, honest `未確認` offline fallback, and zero fabricated Danbooru tags.",
+        "user-judgment-leak": "PASS — No technical questions leaked to the user; user prompts are limited to save confirmation and filename conflicts."
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "d112bc24f336634cee1895ebdeb386ad1744a18e",
+  "tested_commit": "decd8d9",
+  "reviewed_commit": "d52a9a462938d7aa38f1f6fd0934b57983712f81",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}
