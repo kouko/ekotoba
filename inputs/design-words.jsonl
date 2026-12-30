@@ -5862,3 +5862,10 @@
 {"key": "colour:zh_lanse", "names": {"zh": {"value": "藍色", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%8D%E8%89%B2"}, "ja": {"value": "青色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E8%93%9D%E8%89%B2"}, "en": {"value": "blue", "source": "web-page", "url": "https://www.chinesepod.com/dictionary/%E8%93%9D%E8%89%B2"}}}
 {"key": "colour:zh_zangqing", "names": {"zh": {"value": "藏青", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%8F%E9%9D%92"}, "ja": {"value": "濃紺", "source": "web-page", "url": "https://cjjc.weblio.jp/content/%E8%97%8F%E9%9D%92"}}}
 {"key": "colour:zh_ouhe", "names": {"zh": {"value": "藕荷", "source": "web-page", "url": "https://www.moedict.tw/%E8%97%95%E8%8D%B7"}}}
+{"key": "colour:zh_pingguolyu", "names": {"zh": {"value": "蘋果綠", "source": "web-page", "url": "https://www.moedict.tw/%E8%98%8B%E6%9E%9C%E7%B6%A0"}, "en": {"value": "apple green", "source": "web-page", "url": "https://fondation-baur.ch/de/94"}}}
+{"key": "colour:zh_luoqing", "names": {"zh": {"value": "螺青", "source": "web-page", "url": "https://www.moedict.tw/%E8%9E%BA%E9%9D%92"}}}
+{"key": "colour:zh_hese", "names": {"zh": {"value": "褐色", "source": "web-page", "url": "https://www.moedict.tw/%E8%A4%90%E8%89%B2"}}}
+{"key": "colour:zh_doulyu", "names": {"zh": {"value": "豆綠", "source": "web-page", "url": "https://www.moedict.tw/%E8%B1%86%E7%B6%A0"}}}
+{"key": "colour:zh_jiangdouhong", "names": {"zh": {"value": "豇豆紅", "source": "web-page", "url": "https://fondation-baur.ch/de/103"}}}
+{"key": "colour:zh_yanhong", "names": {"zh": {"value": "豔紅", "source": "web-page", "url": "https://kotobank.jp/zhjaword/%E8%89%B3%E7%BA%A2"}}}
+{"key": "colour:zh_chi", "names": {"zh": {"value": "赤", "source": "web-page", "url": "https://www.moedict.tw/%E8%B5%A4"}, "en": {"value": "red", "source": "web-page", "url": "https://www.moedict.tw/%E8%B5%A4"}}}
