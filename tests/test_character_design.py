@@ -207,7 +207,7 @@ def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
 
 
 @pytest.mark.parametrize("name", [
-    "concept.md", "body.md", "face-and-hair.md", "outfit-styling.md", "costume.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
+    "concept.md", "body.md", "face-and-hair.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
 ])
 def test_every_section_of_a_method_file_has_a_source(name):
     path = SKILL / "references" / name
@@ -288,4 +288,40 @@ def test_tags_deferred_until_refinement():
     skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
     assert "design proposals are not verified vocabulary" in skill_text
     assert "defer exhaustive row lookup until refinement is settled" in skill_text
+
+
+def test_character_design_delegates_to_costume_design_with_guardrails():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "costume-design" in skill_text
+    for phrase in (
+        "visual hierarchy",
+        "density budget",
+        "world",
+        "realism",
+        "neck/collar/shoulder",
+        "bidirectional integration check",
+    ):
+        assert phrase in skill_text, f"missing guardrail phrase: {phrase}"
+
+
+def test_character_design_no_cross_reading_costume():
+    for path in (INSTRUCTIONS, *(SKILL / "references").glob("*.md")):
+        assert "../costume-design/" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_external_costume_link_and_embedded_compat():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    fields_text = _norm(DEFINITIONS.read_text(encoding="utf-8"))
+    assert "characters/<name>.md" in skill_text
+    assert "costumes/<name>.md" in skill_text
+    assert "costumes/" in fields_text
+    assert "overrides" in fields_text or "wear" in fields_text
+
+
+def test_plain_and_local_edit_exempt_from_costume_delegation():
+    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    assert "plain character" in skill_text
+    assert "single garment" in skill_text or "one garment" in skill_text
+    assert "costume-design" in skill_text
+    assert "without" in skill_text and "delegat" in skill_text
 

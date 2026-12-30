@@ -5,7 +5,8 @@
 Enter with a selected rough look. Develop its strength and working structure
 while keeping the same person and accepted form. The stage structure is
 `[own suggestion]`; draw needed methods from `body.md`, `face-and-hair.md`,
-`outfit-styling.md`, `costume.md` and `expression-and-pose.md`.
+and `expression-and-pose.md`, and invoke `costume-design` by skill name for
+outfit construction and styling (with the handoff guardrails in `../SKILL.md`).
 
 ## Output
 
