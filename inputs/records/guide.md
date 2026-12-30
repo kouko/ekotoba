@@ -236,7 +236,8 @@ that says it, **at the same scope**:
   unless its title plainly concerns only the last of them. In the edition of the
   origin language, a passage without a footnote counts as one source, as if it had
   one, unless it is marked "citation needed" (user, 2026-12-25). In other editions it
-  supports nothing alone, and two such passages together support nothing either. Two
+  supports nothing alone, and two such passages together support nothing either; it
+  does not supply the second language of the rule. Two
   Wikipedia editions are never independent of each other.
 - When you use Wikipedia, read and cite the edition of the origin language wherever it
   has the page; other editions are often shortened. Cite another edition only for what
@@ -247,6 +248,9 @@ that says it, **at the same scope**:
   supports nothing.
 - A contrast, such as "bold in the south, fine in the north", needs a page that makes
   it. One page for each half is not enough.
+- A short explanation of a foreign word, such as what 五節 is, is a statement too: it
+  needs a page and stands in all three languages. Without a page, leave the word
+  unexplained.
 
 In the evidence file, mark every statement that rests on a single page with
 `single page`, so that the checker looks there first.
@@ -354,6 +358,8 @@ another page.
   personal data in a request.
 - Give the date you opened the page in `retrieved`. Never cite a page you did not
   open.
+- For a page in two languages, such as AAT-Taiwan, `language` of the reference is that of
+  the passage you use.
 - A web tool may return a digest instead of the page. Ask it for the exact wording of
   the passage, and distrust a digest that repeats your question. Prefer pages that
   open without refusal, because the checker must open them too.
@@ -556,9 +562,30 @@ same id, field and language takes the place of that stored row; the main agent d
 one, because the build refuses two. For a word that is held, the main agent adds the culture:
 `uv run python -m pipeline.maintain correct ek-999001 secondary_categories --add colour-name/european --by ai`,
 then confirms it after a check with `confirm ek-999001 secondary_categories --by ai`, which
-prints the hash to repeat as `--hash`. Without that, the rebuild can refuse the place. Until the
+prints the hash to repeat as `--hash`. For a core word, such as one of
+`required.jsonl`, the rebuild refuses the place until this is done; for a word outside the core
+skip the confirmation, because the build refuses one by the AI. The place has no row of its
+own to check: the checker says in its answer whether the pages show the word as a colour name of that culture. `correct` also sorts the whole of
+`inputs/corrections.jsonl`; keep only the new line in the change. Until the
 word has a place in one of the two categories, the build refuses its hex value or its member
 colours.
+
+When the texts of a held word describe another sense, such as sepia as the tone of a
+photograph, leave them as they are. Add only the rows for the colour that do not contradict
+them, and tell the main agent.
+
+**The word list.** `docs/loom/2026-12-26-expand-colour-culture/research/word-list.jsonl` holds
+the words to enter, with the pages that name them. The main agent sets `outcome` in the row of a word:
+
+| `outcome` | when | `key_or_id` | `reason` |
+|---|---|---|---|
+| `pending` | nobody has researched it yet; the test counts these in a warning | null | why it waits |
+| `added` | it has a new entry | the key of the entry | null |
+| `held` | an entry that was there before is this colour | the id of the entry | null |
+| `left-out` | it gets no entry | null | why, with what was searched |
+
+`row` names the row. Two rows of one culture with the same name are told apart there, as in
+`korean/colour/감색 (first variant)`; research decides whether they are two colours.
 
 **The texts.** The rules of "Historical background" and "Traits" above are for pictures. For
 colours the table replaces what they say about content. Their rules on evidence still hold:
@@ -569,7 +596,7 @@ that material with this colour name.
 
 | field | what it says |
 |---|---|
-| `visual_traits` of a colour | hue, then lightness, then vividness, then the difference from a close colour that the text names. No history, no meaning, no hex value |
+| `visual_traits` of a colour | hue, then lightness, then vividness, then the difference from a close colour that the text names, if a page makes that comparison. No history, no meaning, no hex value |
 | `visual_traits` of a combination | how the set looks as a whole and where each colour lies |
 | `historical_background` | what the colour was made from, who used it for what and when, and how it came from or went to another culture. For a combination, its uses and history |
 | `name_origin` | where the word itself comes from, such as a mineral, plant, place or person. Accounts that differ stand side by side, each with who tells it. An account without evidence is called one: 俗說, 俗説, "a folk account". How a colour was used is background, not name origin |
@@ -584,7 +611,8 @@ page is welcome. A value that a page supports stays published as 未查證 until
 it. No page: no row, never a guess. Give the same value once, with all its pages in one row.
 
 - **`regions`**: the id of a region of `inputs/colour-tables.json`, a row for each. Take the
-  narrowest that the page supports: `france`, not `europe`. The page must place the name in
+  narrowest that the page supports: `france`, not `europe`. A wider region stands beside it only
+  when a page shows the name in more of that region than the country. The page must place the name in
   the colour tradition of that region; the nationality of its author shows nothing.
   `international` needs a page that says so. A region without an id: tell the main agent.
 - **`periods`**: a row for each statement about time.
@@ -598,7 +626,9 @@ it. No page: no row, never a guess. Give the same value once, with all its pages
   | `years_from` | `source` when the page gives the years; `period-table` when it gives only a dynasty, era or century, and the years are those of the table or the century |
 
   `in-use` needs `to`, the year by which it existed. When a page only proves that it existed by
-  a year, such as a book of 927 that names it, `from` is null and `to` is 927. `fashion` needs
+  a year, such as a book of 927 that names it, `from` is null and `to` is 927. Of several times
+  that a page proves, take the earliest. "Since the beginning of the 18th century" gives the
+  whole century, 1701 to 1800. `fashion` needs
   `from`; `to` is null when the end is unknown. "In use under the Ming" proves only that it
   existed by the end of the Ming: `from` null, `to` 1644. "First made under the Ming" gives
   1368 to 1644. "Since ancient times" gives no row. For an era that the table lacks and whose
@@ -621,7 +651,7 @@ it. No page: no row, never a guess. Give the same value once, with all its pages
   |---|---|
   | `colour` | the id of the entry of that colour **in the same culture**, in the sense that the source means; null when there is none or you doubt it. 青 of the Heian court is a green |
   | `wording` | what the page calls the colour, in its own words |
-  | `role` | the place of the colour, short and in Chinese: `表`, `裏`, `第一層表`; null when the page gives none |
+  | `role` | the place of the colour, short and in Chinese: `表`, `裏`, `第一層表`, or a direction such as `東`; null when the page gives none |
 
   In layered clothes every layer is a member, and its lining is one more member after it.
   Write a repeated layer again, with the colour's name in place of "same" (同). Pages that
@@ -744,7 +774,8 @@ For each row:
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
-   the origin language if the original is unclear. For a rejected row, list the
+   the origin language if the original is unclear. Of several Wikipedia editions list
+   one: the one that the rule on languages needs. For a rejected row, list the
    independent pages that you could read.
 7. Check that the independent pages still meet the rule in part 3, which for the
    one-source fields of colours is one page. If not, the result is not `supported`.

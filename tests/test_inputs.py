@@ -14,7 +14,7 @@ import pytest
 
 from ekotoba import cli
 from ekotoba.cli import DESIGN_PLACES, main
-from ekotoba.dataset import CREATOR_DOMAIN, normalise
+from ekotoba.dataset import CREATOR_DOMAIN, QUOTED_FIELDS, normalise
 from pipeline.build import LAST_ID_BEFORE_RECORDS, BuildError, build
 from pipeline.selection import THRESHOLD, record
 from pipeline.records import LAST_ID_BEFORE_DESIGN
@@ -688,7 +688,7 @@ def test_each_page_behind_a_verified_text_has_a_quote_or_a_reason():
     ids = {row["id"] for row in stored("selection")}
     for row in stored("records/source-quotes"):
         assert row["id"] in ids
-        assert row["field"] in ("visual_traits", "historical_background", "conditions")
+        assert row["field"] in QUOTED_FIELDS
         assert row["url"]
 
 

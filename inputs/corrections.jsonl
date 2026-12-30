@@ -50,6 +50,7 @@
 {"id": "ek-001993", "field": "tag_aliases", "language": null, "by": "ai", "add": "very_long_braid"}
 {"id": "ek-002067", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_antenna_hair"}
 {"id": "ek-002067", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_hair_strand"}
+{"id": "ek-002254", "field": "secondary_categories", "language": null, "by": "ai", "add": "colour-name/european"}
 {"id": "ek-002347", "field": "names", "language": "zh", "by": "ai", "value": "排線"}
 {"id": "ek-002347", "field": "synonyms", "language": "zh", "by": "ai", "add": "細線法"}
 {"id": "ek-002435", "field": "names", "language": "zh", "by": "ai", "value": "2000 年代日本數位上色動畫"}

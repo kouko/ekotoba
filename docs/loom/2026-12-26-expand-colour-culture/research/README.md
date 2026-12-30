@@ -4,6 +4,7 @@ Written 2026-12-26, before the intent was confirmed.
 
 - `western.md`, `japanese.md`, `chinese.md`: do scholars treat colour names as products of one culture, and when did names become international?
 - `europe-palettes.md`, `asia-palettes.md`: regional palettes and named combinations.
+- `word-list.jsonl` (2026-12-30): the words to enter and what became of each; `inputs/records/guide.md` explains its outcomes.
 - `first-spec-draft.md`: the last draft of the camera-and-colour spec, before colour was split off. Its rules for periods, regions and reference colours were reviewed; its rule on traditional and modern names is replaced by the constraints in the intent.
 
 The five reports are unedited output of research agents. Many quotes passed through a page summariser: check each against its page before it enters the dataset.

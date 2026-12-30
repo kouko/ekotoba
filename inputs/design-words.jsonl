@@ -5353,3 +5353,11 @@
 {"key": "zombie", "names": {"ko": {"value": "좀비", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/좀비"}}}
 {"key": "werewolf", "synonyms": {"en": [{"value": "lycanthrope", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Werewolf"}]}}
 {"key": "merfolk", "synonyms": {"en": [{"value": "merpeople", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Merfolk"}]}}
+{"key": "colour:zhuhong_zh", "names": {"zh": {"value": "朱紅", "source": "web-page", "url": "https://www.moedict.tw/朱紅"}}}
+{"key": "colour:dianlan_zh", "names": {"zh": {"value": "靛藍", "source": "web-page", "url": "https://www.moedict.tw/靛藍"}}}
+{"key": "colour:zhese_zh", "names": {"zh": {"value": "赭色", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300266261"}}}
+{"key": "colour:hong_zh", "names": {"zh": {"value": "紅", "source": "web-page", "url": "https://www.moedict.tw/紅"}}}
+{"key": "colour-combination:wuse_zh", "names": {"zh": {"value": "五色", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/五方色"}}}
+{"key": "colour-combination:obangsaek_ko", "names": {"ko": {"value": "오방색", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/12086"}}}
+{"key": "colour-combination:murasaki_no_nioi_ja", "names": {"ja": {"value": "紫の匂", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:tricolore_fr", "names": {"en": {"value": "French tricolour", "source": "web-page", "url": "https://www.elysee.fr/la-presidence/le-drapeau-francais"}}}
