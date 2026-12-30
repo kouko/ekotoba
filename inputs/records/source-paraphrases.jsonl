@@ -498,3 +498,7 @@
 {"id": "ek-017251", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E8%93%9D%E8%89%B2", "language": "ja", "text": "やや灰色を帯びた青色。", "check": null}
 {"id": "ek-017646", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "日本の有職装束に伝わる襲の色目の一つ。五節の日から二月まで用いる。", "check": null}
 {"id": "ek-017652", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "日本の有職装束に伝わる襲の色目の一つ。春の三月に用いる。", "check": null}
+{"id": "ek-017665", "field": "visual_traits", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "衣の表と裏で色を合わせる重色目で、表が白、裏が青。", "check": null}
+{"id": "ek-017665", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "秋の重色目で、八月から冬至まで着る。出典には『物具装束抄』が挙げられる。", "check": null}
+{"id": "ek-017666", "field": "visual_traits", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "衣の表と裏で色を合わせる重色目で、表が黄、裏が青。", "check": null}
+{"id": "ek-017673", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/5-2.htm", "language": "ja", "text": "『満佐須計装束抄』に白菊の名があり、八月十五日から九月八日まで生絹の衣を着る時期の色目とされる。", "check": null}
