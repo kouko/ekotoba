@@ -13827,3 +13827,75 @@
 {"id": "ek-017201", "field": "name_origin", "url": "https://kotobank.jp/word/%E3%82%8F%E3%81%84%E3%82%93%E3%82%8C%E3%81%A4%E3%81%A9-3221109", "language": "ja", "quote": "赤葡萄酒の色。", "reason": null}
 {"id": "ek-017201", "field": "name_origin", "url": "https://ja.wikipedia.org/wiki/%E3%83%AF%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%83%89", "language": "ja", "quote": "葡萄酒色。", "reason": null}
 {"id": "ek-017201", "field": "regions", "url": "https://kotobank.jp/word/%E3%82%8F%E3%81%84%E3%82%93%E3%82%8C%E3%81%A4%E3%81%A9-3221109", "language": "ja", "quote": "JISの色彩規格では「こい紫みの赤」としている。", "reason": null}
+{"id": "ek-017202", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%AE%B7%E7%B4%85", "language": "zh-TW", "quote": "深紅色中帶有黑調的顏色。", "reason": null}
+{"id": "ek-017202", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%AE%B7%E7%BA%A2", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017202", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%AE%B7%E7%B4%85", "language": "en", "quote": "dark red", "reason": null}
+{"id": "ek-017202", "field": "regions", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9", "language": "zh-TW", "quote": null, "reason": "no passage was recorded"}
+{"id": "ek-017203", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%B0%B4%E7%B4%85", "language": "zh-TW", "quote": "比粉紅略深的鮮艷顏色。", "reason": null}
+{"id": "ek-017203", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B0%B4%E7%BA%A2", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017203", "field": "regions", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "蓮紅、桃紅色、銀紅、水紅色", "reason": null}
+{"id": "ek-017203", "field": "historical_background", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "蓮紅、桃紅色、銀紅、水紅色、（以上質亦紅花餅一味，淺深分兩加減而成。是四色皆非黃繭絲所可為，必用白絲方現。）", "reason": null}
+{"id": "ek-017204", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%B0%B4%E7%B6%A0", "language": "zh-TW", "quote": "淺淡的綠色。", "reason": null}
+{"id": "ek-017204", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B0%B4%E7%BB%BF", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017204", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%B0%B4%E7%B6%A0", "language": "en", "quote": "light green colour", "reason": null}
+{"id": "ek-017204", "field": "regions", "url": "https://www.news.cn/politics/2016-05/16/c_128985409.htm", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017205", "field": "visual_traits", "url": "https://zh.wikipedia.org/zh-tw/%E6%B0%B4%E8%97%8D", "language": "zh-TW", "quote": "水藍（英語：Aqua），為青色的一種，介於藍色與綠色之間，在色譜上較偏向淺藍色。", "reason": null}
+{"id": "ek-017206", "field": "visual_traits", "url": "https://www.zdic.net/hans/%E6%B2%88%E9%A6%99%E8%89%B2", "language": "zh-CN", "quote": "黄黑色。", "reason": null}
+{"id": "ek-017207", "field": "visual_traits", "url": "https://www.zdic.net/hans/%E6%B2%B9%E7%BB%BF", "language": "zh-CN", "quote": "光润而浓绿的颜色", "reason": null}
+{"id": "ek-017207", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B2%B9%E7%BB%BF", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017207", "field": "regions", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "油綠色、（槐花薄染，青礬蓋。）", "reason": null}
+{"id": "ek-017207", "field": "historical_background", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "油綠色、（槐花薄染，青礬蓋。）", "reason": null}
+{"id": "ek-017208", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%B4%8B%E7%B4%85", "language": "zh-TW", "quote": "一種粉紅色的繪畫顏料。", "reason": null}
+{"id": "ek-017208", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B4%8B%E7%BA%A2", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017208", "field": "regions", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9", "language": "zh-TW", "quote": null, "reason": "no passage was recorded"}
+{"id": "ek-017208", "field": "name_origin", "url": "https://www.moedict.tw/%E6%B4%8B%E7%B4%85", "language": "zh-TW", "quote": "本指西洋輸入的紅色染料。今泛指粉紅色的顏料。", "reason": null}
+{"id": "ek-017208", "field": "name_origin", "url": "https://www.zdic.net/hant/%E6%B4%8B%E7%B4%85", "language": "zh-TW", "quote": "本指西洋輸入的紅色染料。今泛指粉紅色的顏料。", "reason": null}
+{"id": "ek-017209", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%B5%81%E9%BB%83", "language": "zh-TW", "quote": "褐黃色。", "reason": null}
+{"id": "ek-017210", "field": "visual_traits", "url": "http://www.rmzxw.com.cn/c/2021-04-14/2829144.shtml", "language": "zh-CN", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017210", "field": "visual_traits", "url": "https://sichuan.scol.com.cn/ggxw/202305/58897610.html", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017210", "field": "regions", "url": "http://www.rmzxw.com.cn/c/2021-04-14/2829144.shtml", "language": "zh-CN", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017210", "field": "historical_background", "url": "http://www.rmzxw.com.cn/c/2021-04-14/2829144.shtml", "language": "zh-CN", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017210", "field": "historical_background", "url": "https://sichuan.scol.com.cn/ggxw/202305/58897610.html", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017210", "field": "name_origin", "url": "http://www.rmzxw.com.cn/c/2021-04-14/2829144.shtml", "language": "zh-CN", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017210", "field": "periods", "url": "http://www.rmzxw.com.cn/c/2021-04-14/2829144.shtml", "language": "zh-CN", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017210", "field": "periods", "url": "https://sichuan.scol.com.cn/ggxw/202305/58897610.html", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017211", "field": "visual_traits", "url": "https://www.news.cn/politics/2016-05/16/c_128985409.htm", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017211", "field": "regions", "url": "https://www.news.cn/politics/2016-05/16/c_128985409.htm", "language": "zh-CN", "quote": null, "reason": "terms of use were not read"}
+{"id": "ek-017212", "field": "visual_traits", "url": "https://zh.wikipedia.org/zh-tw/%E6%B5%B7%E5%86%9B%E8%93%9D", "language": "zh-TW", "quote": "接近於深藍。又名海軍藍，因用於海軍制服而得名。", "reason": null}
+{"id": "ek-017212", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B5%B7%E5%86%9B%E8%93%9D", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017212", "field": "name_origin", "url": "https://zh.wikipedia.org/zh-tw/%E6%B5%B7%E5%86%9B%E8%93%9D", "language": "zh-TW", "quote": "又名海軍藍，因用於海軍制服而得名。", "reason": null}
+{"id": "ek-017212", "field": "name_origin", "url": "https://en.wiktionary.org/wiki/%E6%B5%B7%E8%BB%8D%E8%97%8D", "language": "en", "quote": "Calque of English navy blue.", "reason": null}
+{"id": "ek-017212", "field": "historical_background", "url": "https://zh.wikipedia.org/zh-tw/%E6%B5%B7%E5%86%9B%E8%93%9D", "language": "zh-TW", "quote": "海軍藍的得名是因為英國皇家海軍自1748年以來以此顏色作海軍制服，世界其他海軍隨後採取了海軍藍作為海軍制服的顏色。", "reason": null}
+{"id": "ek-017213", "field": "visual_traits", "url": "https://zh.wikipedia.org/zh-tw/%E7%81%B0%E8%89%B2", "language": "zh-TW", "quote": "可以大致分為深灰和淺灰。", "reason": null}
+{"id": "ek-017213", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B7%B1%E7%81%B0", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017214", "field": "visual_traits", "url": "https://zh.wiktionary.org/wiki/%E6%B7%B1%E7%B4%85", "language": "zh-TW", "quote": "明度更低，較一般紅色更為濃的顏色", "reason": null}
+{"id": "ek-017214", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B7%B1%E7%BA%A2", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017215", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%B7%B1%E7%B6%A0", "language": "en", "quote": "dark green", "reason": null}
+{"id": "ek-017215", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B7%B1%E7%BB%BF", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017216", "field": "visual_traits", "url": "https://zh.wikipedia.org/zh-tw/%E6%B7%B1%E8%93%9D%E8%89%B2", "language": "zh-TW", "quote": "深藍又稱湛藍，一詞泛指一般較深的藍色。", "reason": null}
+{"id": "ek-017217", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%B7%BA%E7%81%B0", "language": "en", "quote": "light gray colour", "reason": null}
+{"id": "ek-017217", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B5%85%E7%81%B0", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017218", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%B7%BA%E7%B6%A0", "language": "en", "quote": "light green colour", "reason": null}
+{"id": "ek-017218", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B5%85%E7%BB%BF", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017219", "field": "visual_traits", "url": "https://zh.wikipedia.org/zh-tw/%E6%B7%BA%E8%97%8D", "language": "zh-TW", "quote": "又稱淡藍色，是藍色顏色之一，介乎藍色和白色之間", "reason": null}
+{"id": "ek-017219", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%B5%85%E8%93%9D", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017220", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E6%BC%86%E9%BB%91", "language": "zh-TW", "quote": "顏色極黑。", "reason": null}
+{"id": "ek-017220", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E6%BC%86%E9%BB%91", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017220", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E6%BC%86%E9%BB%91", "language": "en", "quote": "pitch-black; extremely dark", "reason": null}
+{"id": "ek-017221", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E7%81%B0%E8%89%B2", "language": "zh-TW", "quote": "介於黑色和白色之間的顏色。", "reason": null}
+{"id": "ek-017221", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E8%89%B2", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017221", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E7%81%B0%E8%89%B2", "language": "en", "quote": null, "reason": "no passage was recorded"}
+{"id": "ek-017222", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%81%B0%E7%BB%BF", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017223", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E7%83%8F%E9%BB%91", "language": "zh-TW", "quote": "深黑色。", "reason": null}
+{"id": "ek-017223", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E7%83%8F%E9%BB%91", "language": "en", "quote": "jet-black", "reason": null}
+{"id": "ek-017223", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E4%B9%8C%E9%BB%91", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017224", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E7%8E%84%E8%89%B2", "language": "zh-TW", "quote": "黑中帶微紅的顏色。", "reason": null}
+{"id": "ek-017224", "field": "visual_traits", "url": "https://ja.wiktionary.org/wiki/%E7%8E%84%E8%89%B2", "language": "ja", "quote": "赤黒い色。", "reason": null}
+{"id": "ek-017224", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E7%8E%84%E8%89%B2", "language": "en", "quote": "(literary) the color black", "reason": null}
+{"id": "ek-017224", "field": "regions", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "玄色、（靛水染深青", "reason": null}
+{"id": "ek-017224", "field": "name_origin", "url": "https://zh.wiktionary.org/wiki/%E7%8E%84", "language": "zh-TW", "quote": "黑而有赤色者爲玄。", "reason": null}
+{"id": "ek-017224", "field": "name_origin", "url": "https://en.wiktionary.org/wiki/%E7%8E%84", "language": "en", "quote": "reddish black", "reason": null}
+{"id": "ek-017224", "field": "historical_background", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99", "language": "zh-TW", "quote": "玄色、（靛水染深青，蘆木、楊梅皮等分煎水蓋。", "reason": null}
+{"id": "ek-017225", "field": "visual_traits", "url": "https://www.zdic.net/hant/%E7%8E%84%E9%9D%92", "language": "zh-TW", "quote": "深黑色。也作「元青」。", "reason": null}
+{"id": "ek-017225", "field": "visual_traits", "url": "https://cjjc.weblio.jp/content/%E7%8E%84%E9%9D%92", "language": "ja", "quote": null, "reason": "reuse not allowed"}
+{"id": "ek-017225", "field": "visual_traits", "url": "https://en.wiktionary.org/wiki/%E7%8E%84%E9%9D%92", "language": "en", "quote": "deep black", "reason": null}
