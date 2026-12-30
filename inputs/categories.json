@@ -57,7 +57,10 @@
             {"id": "face/mouth", "name": {"zh": "嘴與牙齒", "en": "Mouth and teeth"}},
             {"id": "face/eyebrows", "name": {"zh": "眉毛", "en": "Eyebrows"}},
             {"id": "face/expression", "name": {"zh": "表情與情緒", "en": "Expression and emotion"}, "holds": "the emotion or look of the whole face; also a face without drawn features"},
-            {"id": "face/blush-makeup", "name": {"zh": "臉紅與妝容", "en": "Blush and makeup"}}
+            {"id": "face/blush-makeup", "name": {"zh": "臉紅與妝容", "en": "Blush and makeup"}},
+            {"id": "face/makeup-look", "name": {"zh": "妝容風格", "en": "Make-up look"}},
+            {"id": "face/face-shape", "name": {"zh": "臉型", "en": "Face shape"}},
+            {"id": "face/nose", "name": {"zh": "鼻型", "en": "Nose"}}
           ]
         },
         {

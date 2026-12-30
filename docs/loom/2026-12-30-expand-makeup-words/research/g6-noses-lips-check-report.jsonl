@@ -1,0 +1,44 @@
+{"key": "aquiline_nose", "verdict": "fixed", "reason": "Removed the drawing sentence (page limits it to big male characters; zh lacked it) and the CLIP STUDIO reference that then supported no statement. Still verified."}
+{"key": "nose:upturned", "verdict": "fixed", "reason": "\"often\" (常) not said by any page. Still verified."}
+{"key": "nose:greek", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "nose:crooked", "verdict": "downgraded", "reason": "Unverified: the lean to one side rests on NewBeauty alone; beauty321/31915 names 歪鼻 without describing its shape, and beauty321/36772 contradicts it. Disagreement now named and 36772 added."}
+{"key": "nose:dango", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "nose:garlic", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:shishi", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:agura", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:flat", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:straight-zh", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:bow", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:roman", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:hooked", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:snub", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:button", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:bifid", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:fleshy", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:short-ja", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:tsun", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:chun", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "nose:wasure", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:thin", "verdict": "fixed", "reason": "zh now says personality, as the page and ja/en do. Drawing-convention reading kept per user; unverified (single source)."}
+{"key": "thick_lips", "verdict": "fixed", "reason": "Allure Korea says thick, not too thick. Drawing convention kept; unverified."}
+{"key": "lip:upper-heavy", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "lip:lower-heavy", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "lip:downturned", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "lip:corners-up", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:smile", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:m-shape", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:petal", "verdict": "fixed", "reason": "Page does not say the lower-lip dip is central. Unverified."}
+{"key": "lip:leaf", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:pout-dudu", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:cherry", "verdict": "fixed", "reason": "\"old-style phrasing\" not in the dictionary entry. Unverified."}
+{"key": "lip:round", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:bow", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:heart", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:wide", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:big-mouth", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:small-mouth", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "o3o", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": ":<", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "pouty_lips", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:ahiru", "verdict": "ok", "reason": "Statements match the cited pages; stays unverified as the review file records."}
+{"key": "lip:underbite", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
