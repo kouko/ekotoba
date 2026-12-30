@@ -282,7 +282,11 @@
             {"id": "stock-character/ko-modern", "name": {"zh": "韓國現代作品與大眾文化", "en": "Modern Korean works and popular culture"}},
             {"id": "stock-character/west-stage", "name": {"zh": "歐美傳統戲劇", "en": "Traditional Western theatre"}},
             {"id": "stock-character/west-modern", "name": {"zh": "歐美現代作品與大眾文化", "en": "Modern Western works and popular culture"}},
-            {"id": "stock-character/folklore", "name": {"zh": "神話與民間傳說", "en": "Myth and folklore"}, "holds": "types formed in myth and folk tales; one that is also a stage role takes the stage origin"},
+            {"id": "stock-character/ja-folklore", "name": {"zh": "日本神話與民間傳說", "en": "Japanese myth and folklore"}, "holds": "types formed in Japanese myth and folk tales"},
+            {"id": "stock-character/zh-folklore", "name": {"zh": "華語神話與民間傳說", "en": "Chinese-language myth and folklore"}, "holds": "types formed in Chinese-language myth and folk tales"},
+            {"id": "stock-character/ko-folklore", "name": {"zh": "韓國神話與民間傳說", "en": "Korean myth and folklore"}, "holds": "types formed in Korean myth and folk tales"},
+            {"id": "stock-character/west-folklore", "name": {"zh": "歐美神話與民間傳說", "en": "Western myth and folklore"}, "holds": "types formed in European and American myth, folk tales and festival customs"},
+            {"id": "stock-character/folklore", "name": {"zh": "跨文化與其他地區神話傳說", "en": "Myth and folklore across cultures and elsewhere"}, "holds": "types formed in myth and folk tales of several cultures, or of a culture without its own folklore origin; a type that is also a stage role takes the stage origin, in any of the folklore origins"},
             {"id": "stock-character/general", "name": {"zh": "跨文化或來源不明", "en": "Across cultures or of unknown origin"}, "holds": "types for which no place of origin can be sourced"}
           ]
         }

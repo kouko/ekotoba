@@ -33,7 +33,7 @@ CREATOR_FIELDS = [
 ]
 TYPE_ORIGINS = [
     "ja-stage", "ja-acg", "ja-popular", "zh-stage", "zh-modern", "ko-stage", "ko-modern", "west-stage", "west-modern",
-    "folklore", "general",
+    "ja-folklore", "zh-folklore", "ko-folklore", "west-folklore", "folklore", "general",
 ]
 PLACED = {  # the examples of the spec for words that combine two parts
     "torn_shorts": "clothing/bottoms-dresses",
