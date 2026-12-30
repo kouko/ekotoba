@@ -61,3 +61,4 @@ Wave 2 — the words.
 1. Pages may refuse a program or state no licence; they are not worked around, and the field stays empty or unverified.
 2. Data files are shared by the batch tasks, so batches are imported one at a time; word batches also touch selection, decisions, style-terms, design-words and the test snapshot.
 3. Spec wording "uses and origin" of a combination means its history; the name origin goes in name_origin.
+4. user-decided — field design principles go into guide.md (W1-03): one meaning one field and format; kind-only fields only where meaningful; links stored one way.
