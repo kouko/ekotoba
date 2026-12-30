@@ -5448,7 +5448,7 @@
 {"key": "colour:kuhuang_zh", "names": {"zh": {"value": "枯黃", "source": "web-page", "url": "https://www.moedict.tw/枯黃"}}}
 {"key": "colour:zhehuang_zh", "names": {"zh": {"value": "柘黃", "source": "web-page", "url": "https://www.thepaper.cn/newsDetail_forward_9667385"}}}
 {"key": "colour:lise_zh", "names": {"zh": {"value": "栗色", "source": "web-page", "url": "https://www.moedict.tw/栗色"}, "en": {"value": "chestnut brown", "source": "web-page", "url": "https://en.wiktionary.org/wiki/栗色"}}}
-{"key": "colour:taohong_zh", "names": {"zh": {"value": "桃紅", "source": "web-page", "url": "https://www.moedict.tw/桃紅"}, "en": {"value": "pink", "source": "web-page", "url": "https://en.wiktionary.org/wiki/桃紅"}}}
+{"key": "colour:taohong_zh", "names": {"zh": {"value": "桃紅", "source": "web-page", "url": "https://www.moedict.tw/桃紅"}}}
 {"key": "colour:zongse_zh", "names": {"zh": {"value": "棕色", "source": "web-page", "url": "https://www.moedict.tw/棕色"}, "en": {"value": "brown", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棕色"}}}
 {"key": "colour:zaohong_zh", "names": {"zh": {"value": "棗紅", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棗紅"}, "en": {"value": "claret", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棗紅"}}}
 {"key": "colour:yangfeise_zh", "names": {"zh": {"value": "楊妃色", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9"}}}
@@ -5696,3 +5696,27 @@
 {"key": "colour:wuhei_zh", "names": {"zh": {"value": "烏黑", "source": "web-page", "url": "https://www.zdic.net/hant/%E7%83%8F%E9%BB%91"}, "en": {"value": "jet-black", "source": "web-page", "url": "https://en.wiktionary.org/wiki/%E7%83%8F%E9%BB%91"}}}
 {"key": "colour:xuanse_zh", "names": {"zh": {"value": "玄色", "source": "web-page", "url": "https://www.zdic.net/hant/%E7%8E%84%E8%89%B2"}}}
 {"key": "colour:xuanqing_zh", "names": {"zh": {"value": "玄青", "source": "web-page", "url": "https://www.zdic.net/hant/%E7%8E%84%E9%9D%92"}}}
+{"key": "colour:yuse_zh", "names": {"zh": {"value": "玉色", "source": "web-page", "url": "https://www.moedict.tw/玉色"}}}
+{"key": "colour:meiguihong_zh", "names": {"zh": {"value": "玫瑰紅", "source": "web-page", "url": "https://www.moedict.tw/玫瑰紅"}}}
+{"key": "colour:meiguizi_zh", "names": {"zh": {"value": "玫瑰紫", "source": "web-page", "url": "https://www.zdic.net/hans/玫瑰紫"}}}
+{"key": "colour:shanhuhong_zh", "names": {"zh": {"value": "珊瑚紅", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/珊瑚紅"}}}
+{"key": "colour:hupo_zh", "names": {"zh": {"value": "琥珀色", "source": "web-page", "url": "https://www.zdic.net/hans/琥珀色"}, "en": {"value": "amber", "source": "web-page", "url": "https://en.wiktionary.org/wiki/琥珀色"}}}
+{"key": "colour:baise_zh", "names": {"zh": {"value": "白色", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/白色"}, "en": {"value": "white", "source": "web-page", "url": "https://en.wiktionary.org/wiki/白色"}}}
+{"key": "colour:shiliuhong_zh", "names": {"zh": {"value": "石榴紅", "source": "web-page", "url": "https://www.zdic.net/hans/石榴红"}}}
+{"key": "colour:shilv_zh", "names": {"zh": {"value": "石綠", "source": "web-page", "url": "https://www.moedict.tw/石綠"}}}
+{"key": "colour:shiqing_zh", "names": {"zh": {"value": "石青", "source": "web-page", "url": "https://www.moedict.tw/石青"}}}
+{"key": "colour:bilv_zh", "names": {"zh": {"value": "碧綠", "source": "web-page", "url": "https://www.moedict.tw/碧綠"}}}
+{"key": "colour:bise_zh", "names": {"zh": {"value": "碧色", "source": "web-page", "url": "https://www.zdic.net/hans/碧"}}}
+{"key": "colour:qiuxiangse_zh", "names": {"zh": {"value": "秋香色", "source": "web-page", "url": "https://www.zdic.net/hans/秋香色"}}}
+{"key": "colour:kongqing_zh", "names": {"zh": {"value": "空青", "source": "web-page", "url": "https://www.zdic.net/hans/空青"}}}
+{"key": "colour:zhuqing_zh", "names": {"zh": {"value": "竹青", "source": "web-page", "url": "https://www.zdic.net/hans/竹青"}}}
+{"key": "colour:mise_zh", "names": {"zh": {"value": "米色", "source": "web-page", "url": "https://www.moedict.tw/米色"}}}
+{"key": "colour:fenbai_zh", "names": {"zh": {"value": "粉白", "source": "web-page", "url": "https://www.moedict.tw/粉白"}}}
+{"key": "colour:fenhong_zh", "names": {"zh": {"value": "粉紅", "source": "web-page", "url": "https://www.moedict.tw/粉紅"}, "en": {"value": "pink", "source": "web-page", "url": "https://en.wiktionary.org/wiki/粉紅"}}}
+{"key": "colour:jingbai_zh", "names": {"zh": {"value": "精白", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/中国传统色彩"}}}
+{"key": "colour:su_zh", "names": {"zh": {"value": "素", "source": "web-page", "url": "https://www.moedict.tw/素"}}}
+{"key": "colour:zise_zh", "names": {"zh": {"value": "紫色", "source": "web-page", "url": "https://www.moedict.tw/紫色"}, "en": {"value": "purple", "source": "web-page", "url": "https://en.wiktionary.org/wiki/紫色"}}}
+{"key": "colour:zihong_zh", "names": {"zh": {"value": "紫紅", "source": "web-page", "url": "https://en.wiktionary.org/wiki/紫紅"}}}
+{"key": "colour:ziluolan_zh", "names": {"zh": {"value": "紫羅蘭色", "source": "web-page", "url": "https://en.wiktionary.org/wiki/紫羅蘭色"}, "en": {"value": "violet", "source": "web-page", "url": "https://en.wiktionary.org/wiki/紫羅蘭色"}}}
+{"key": "colour:jiang_zh", "names": {"zh": {"value": "絳", "source": "web-page", "url": "https://www.moedict.tw/絳"}}}
+{"key": "colour:jiangzi_zh", "names": {"zh": {"value": "絳紫", "source": "web-page", "url": "https://www.moedict.tw/絳紫"}}}
