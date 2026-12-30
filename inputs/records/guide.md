@@ -20,7 +20,7 @@ How far a statement can be trusted:
   page was read for it. Use it as a search lead, never as a fact.
 
 Words used below: an **item** is one style, term, author or stock character. A **term** is a word of
-composition, lighting, photography, colour schemes or design. An **author** is any creator, companies and groups
+composition, lighting, photography, colour schemes, design, or a colour name or colour combination. An **author** is any creator, companies and groups
 included. An **entry** is the item's word in the dataset, with an id such as
 `ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
 page you opened and read.
@@ -266,6 +266,9 @@ that is not Chinese, Japanese or English, such as Korean or French. It helps to 
 and check sources. It needs one page in that language that uses it for this very
 item. Copy it as the page writes it; never translate a name back into that language.
 If you find none, return no row and say what you searched.
+
+**Five fields of colours** need one source instead: `regions`, `periods`, `readings`,
+`reference_colour` and `colour_sets`, as "Colour names and colour combinations" in part 4 says.
 
 If you cannot meet the rule, do not lower it. Return no row for that value and say
 what you searched; the main agent then takes a spare from part 7.
@@ -513,9 +516,133 @@ background" and "Traits" above do not apply to these texts. The rules of part 3 
   contradict it, say so in your answer.
 - The checker judges every text, look, role, genre and link as a row of its own.
 
+### Colour names and colour combinations
+
+A **colour name** is a word for one colour, in a subcategory of `colour-name/`. A
+**combination** is a set of colours in a subcategory of `colour-combination/`: the set has a
+name of its own in general use, and a source states which colours belong to it. The palette of
+one film or the trend colours of one year without such a name are no combination. When no
+source fixes the colours, return no combination and give the reason.
+
+**Which entry.**
+
+- One entry for each culture: `chinese`, `japanese`, `korean`, `european` or `cross-cultural`.
+  朱紅 of China and 朱色 of Japan are two entries, even if they look the same. Say in the
+  background which culture took the name or dye from which, when a source says so.
+- A name that several European countries share is one entry in `european`, with a region row for
+  each country. A name that only one place uses is an entry of its own.
+- Merge a modern name across cultures into `cross-cultural` only when a page says that it is the
+  same colour name. Within one region, split a name only when it means clearly different colours.
+- Never copy a text, period or hex value from the entry of one culture to that of another.
+- A theme of a whole picture, such as 紅色主題, is another word than the colour. A word that is
+  held and is itself the colour, such as sepia, keeps its id and gets no second entry in the
+  same culture. Search the dataset first: `plugin/skills/visual-lexicon/bin/ekotoba search 朱紅`.
+
+**Search.** Put the culture and the kind of word into every query, in the language of origin
+first: `朱紅 中國傳統色`, `桜襲 襲の色目 平安`, `오방색 한국 전통색`. A bare word returns the colour
+of another culture. Research each word before you judge that two are the same.
+
+**Names.** Follow **Names** in part 3. Chinese characters that only copy the Japanese name are
+no Chinese name: leave `zh` empty. A romanised word that an English page uses as an English
+word, without explaining it as a foreign reading, is the English name. Any other romanisation
+that a page gives is a reading.
+
+**How a word gets its rows.** A new word is first created with `pipeline.maintain add-words`;
+its row, with `subcategory`, `names`, `references` and a `visual_traits` text in at least one
+language, is described in `.agents/skills/enrich-lexicon/SKILL.md`. Then the rows below name it
+by the id it got. `add-words` also stores the trait and background texts of its row in
+`research.jsonl`, with the language of each text as `origin_language`. Your full row for the
+same id, field and language takes the place of that stored row; the main agent deletes the old
+one, because the build refuses two. For a word that is held, the main agent adds the culture:
+`uv run python -m pipeline.maintain correct ek-999001 secondary_categories --add colour-name/european --by ai`,
+then confirms it after a check with `confirm ek-999001 secondary_categories --by ai`, which
+prints the hash to repeat as `--hash`. Without that, the rebuild can refuse the place. Until the
+word has a place in one of the two categories, the build refuses its hex value or its member
+colours.
+
+**The texts.** The rules of "Historical background" and "Traits" above are for pictures. For
+colours the table replaces what they say about content. Their rules on evidence still hold:
+every statement stands on a page, a cause is joined to a result only where a page joins them,
+and no word stands that shows nothing. All four texts follow the rule of part 3 on two sources
+and two languages. A page about the pigment or dye supports an entry only when a page connects
+that material with this colour name.
+
+| field | what it says |
+|---|---|
+| `visual_traits` of a colour | hue, then lightness, then vividness, then the difference from a close colour that the text names. No history, no meaning, no hex value |
+| `visual_traits` of a combination | how the set looks as a whole and where each colour lies |
+| `historical_background` | what the colour was made from, who used it for what and when, and how it came from or went to another culture. For a combination, its uses and history |
+| `name_origin` | where the word itself comes from, such as a mineral, plant, place or person. Accounts that differ stand side by side, each with who tells it. An account without evidence is called one: 俗說, 俗説, "a folk account". How a colour was used is background, not name origin |
+| `cultural_meaning` | what the colour stood for, with the time, the region and the occasion of each meaning. A meaning without these is left out or gets the limit that the page gives |
+
+`name_origin`, `cultural_meaning` and `historical_background` each need `zh`, `ja` and `en`, or
+none. A text may be shorter than the table under "Languages" says when the sources say little.
+
+**One-source fields.** `regions`, `periods`, `readings`, `reference_colour` and `colour_sets`
+need one page, in any language, that states the value for the colour of this culture. A second
+page is welcome. A value that a page supports stays published as 未查證 until a check confirms
+it. No page: no row, never a guess. Give the same value once, with all its pages in one row.
+
+- **`regions`**: the id of a region of `inputs/colour-tables.json`, a row for each. Take the
+  narrowest that the page supports: `france`, not `europe`. The page must place the name in
+  the colour tradition of that region; the nationality of its author shows nothing.
+  `international` needs a page that says so. A region without an id: tell the main agent.
+- **`periods`**: a row for each statement about time.
+
+  | part | content |
+  |---|---|
+  | `name` | the dynasty or era in Chinese, as `name.zh` in `inputs/colour-tables.json`; for one that the table lacks, the Chinese name that a page gives, when a page also gives its years; null when the page gives only years or a century |
+  | `from`, `to` | whole years; negative before the common era; never 0. One known year stands in both |
+  | `region` | the region that the statement is about |
+  | `kind` | `in-use`: the time in which the name, dye, pigment or combination **came into use**, not how long it was used. `fashion`: the time in which it was in vogue |
+  | `years_from` | `source` when the page gives the years; `period-table` when it gives only a dynasty, era or century, and the years are those of the table or the century |
+
+  `in-use` needs `to`, the year by which it existed. When a page only proves that it existed by
+  a year, such as a book of 927 that names it, `from` is null and `to` is 927. `fashion` needs
+  `from`; `to` is null when the end is unknown. "In use under the Ming" proves only that it
+  existed by the end of the Ming: `from` null, `to` 1644. "First made under the Ming" gives
+  1368 to 1644. "Since ancient times" gives no row. For an era that the table lacks and whose
+  years the page does not give, write no row and tell the main agent, with a page for its years.
+- **`readings`**: a romanised reading of the name, as the page spells it, for this word. The
+  `language` of the row is that of the name it reads: `zh`, `ja` or `ko`. Never romanise a
+  name yourself.
+- **`reference_colour`**: `#RRGGBB` with capital letters, only for a colour name, never for a
+  combination. Take it only from a page that (1) gives it for this name **in this culture**,
+  (2) says where the value comes from, such as its own measurement of a dyed cloth, and
+  (3) states its licence. Follow a copied value to its origin and judge that. Never use a
+  table of JIS Z 8102, NIPPON COLORS or a copy of it, or a repository without a licence, and
+  never store a Pantone number. Do not measure a picture or average values. When no page meets
+  all three, write no row. When the countries of one shared entry have different values, take
+  that of the country with the earliest sourced use, and name the difference in your answer.
+- **`colour_sets`**: a row for each account, only for a combination. Its value lists all the
+  colours that this account gives, in the order of the source:
+
+  | part | content |
+  |---|---|
+  | `colour` | the id of the entry of that colour **in the same culture**, in the sense that the source means; null when there is none or you doubt it. 青 of the Heian court is a green |
+  | `wording` | what the page calls the colour, in its own words |
+  | `role` | the place of the colour, short and in Chinese: `表`, `裏`, `第一層表`; null when the page gives none |
+
+  In layered clothes every layer is a member, and its lining is one more member after it.
+  Write a repeated layer again, with the colour's name in place of "same" (同). Pages that
+  differ in a colour, and an alternative that a page allows, are accounts of their own. Pages
+  that agree share one row. The link stands only here: never write into a colour's texts or rows
+  that a combination uses it, because the lookup works that out.
+
+### Principles for a new field
+
+For whoever adds a field to the records (decided by the user):
+
+- One meaning has one field and one format, in every kind of entry. Look for a field that already
+  holds the meaning before you add one.
+- A field that only one kind of entry has is added only where it means something there, as
+  `reference_colour` for a colour name but not for a combination.
+- A link is stored on one side only. The lookup works out the other direction.
+
 ### Source quotes
 
-For each page behind the traits, the historical background or the conditions, the file
+For each page behind the traits, the historical background, the conditions, the cultural
+meaning, the name origin, a region or a period, the file
 `source-quotes.jsonl` keeps one or two sentences that support the text, so that a reader can
 compare it with the source. The texts themselves stay in our own words.
 
@@ -567,7 +694,7 @@ paraphrase, never as a quote.
 
 ### Languages
 
-For both texts:
+For every text that is written in three languages:
 
 | | zh | ja | en |
 |---|---|---|---|
@@ -605,13 +732,22 @@ For each row:
    `regional_form_of`, check the rules in part 4. A `credit_note` is a statement too: if the
    pages do not support it, or if they dispute the credit and it is missing, the row is
    `unsupported`.
+   For the fields of colours, check the rules of "Colour names and colour combinations" in
+   part 4, and that the page speaks of the colour of this culture. For `periods`, check `name`,
+   `from`, `to`, `kind` and `years_from` one by one, the years of a dynasty against
+   `inputs/colour-tables.json`. For `reference_colour`, check origin and licence, and compare
+   the hex value with the trait text and the page: when they contradict one another, the row is
+   `unsupported`, and the main agent deletes it, because the build would still publish it as
+   未查證. For `colour_sets`, check that no colour is missing and that each id is that colour
+   (`plugin/skills/visual-lexicon/bin/ekotoba show <id>`). For `name_origin`, check that
+   accounts that differ stand side by side and that a folk account is called one.
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
    the origin language if the original is unclear. For a rejected row, list the
    independent pages that you could read.
-7. Check that the independent pages still meet the rule in part 3. If not, the
-   result is not `supported`.
+7. Check that the independent pages still meet the rule in part 3, which for the
+   one-source fields of colours is one page. If not, the result is not `supported`.
 
 | `result` | When | `reason` |
 |---|---|---|
@@ -657,6 +793,15 @@ traits and the pages ending in `.example` do not exist. Never copy their content
 | `role` | `null` | id of one role, only for a creator; a row for each role |
 | `created` | `null` | id of one technique, material or piece, only for a creator; a row for each |
 | `regional_form_of` | `null` | id of one generic word, only for a term; a row for each generic word |
+| `name_origin` | `zh`, `ja`, `en`: one row each, all three or none | text |
+| `cultural_meaning` | `zh`, `ja`, `en`: one row each, all three or none | text |
+| `regions` | `null` | id of one region; a row for each region |
+| `periods` | `null` | `{"name", "from", "to", "region", "kind", "years_from"}`; a row for each period |
+| `readings` | `zh`, `ja` or `ko`: the language of the name | one romanised reading; a row for each reading |
+| `reference_colour` | `null` | `"#RRGGBB"`, only for a colour name; one row |
+| `colour_sets` | `null` | list of `{"colour", "wording", "role"}`, only for a combination; a row for each account |
+
+The last seven are for colour names and combinations only; part 4 tells what each part holds.
 
 A `created` row may have one more field, `credit_note`: a text in Chinese. The ids of the
 roles are `artist`, `architect`, `interior-designer`, `product-designer`,
@@ -685,6 +830,16 @@ occur only once in `references`.
 The second row is a value without a page in the origin language, which is Korean
 here, so it has a note.
 
+The fields of colours. The text fields look like the first row above:
+
+```jsonl
+{"id": "ek-999004", "field": "regions", "language": null, "value": "china", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "periods", "language": null, "value": {"name": "明", "from": null, "to": 1644, "region": "china", "kind": "in-use", "years_from": "period-table"}, "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "readings", "language": "zh", "value": "fanli hong", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "reference_colour", "language": null, "value": "#A1B2C3", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999005", "field": "colour_sets", "language": null, "value": [{"colour": "ek-999006", "wording": "見本白", "role": "表"}, {"colour": null, "wording": "見本青", "role": "裏"}], "derived_from": [], "origin_language": "ja", "references": [{"title": "見本の襲", "url": "https://museum.example/ja/sample-layers", "language": "ja", "retrieved": "2026-12-30"}], "origin_language_note": null}
+```
+
 ### `checks.jsonl`, by the checker
 
 One row for each research row. `hash` ties the check to the exact row. Never make it
@@ -704,6 +859,16 @@ for row in map(json.loads, sys.stdin):
 {"id": "ek-999001", "field": "visual_traits", "language": "zh", "hash": "7de935e07127c78f562edf89245d941e994f3cb578a297191f7da4934e821401", "result": "supported", "independent": ["https://museum.example/ja/sample-film", "https://archive.example/sample-film"], "reason": null}
 {"id": "ek-999002", "field": "conditions", "language": "en", "hash": "47206f9cf052c277f533e2494264cc1166b3199dca0ba259be2be2e830c2f67b", "result": "unsupported", "independent": ["https://archive.example/lantern"], "reason": "(invented) museum.example shows the same look without a lantern, so the condition is not necessary"}
 ```
+
+One field of colours, with its one page:
+
+```jsonl
+{"id": "ek-999004", "field": "regions", "language": null, "hash": "f92c6c37f2b8a13ab9790df6a9d3cf3ba15f840b83060a0df7671d934be7e8ce", "result": "supported", "independent": ["https://museum.example/zh/sample-red"], "reason": null}
+{"id": "ek-999004", "field": "readings", "language": "zh", "hash": "b490eb1d7f1bc22f64846971dbd5840ba7fd46051a2bb2868d7f3349cfba7fe0", "result": "supported", "independent": ["https://museum.example/zh/sample-red"], "reason": null}
+```
+
+A field with several rows, such as `periods`, needs a check for each row; the hash tells which
+row it is for.
 
 ### `stylebook-decisions.jsonl`, by whoever sorts the stylebook
 
@@ -773,6 +938,8 @@ unverified.
 
 No agent writes a row here on its own. The value replaces the researched one. For
 `techniques`, `creators`, `role`, `created` and `regional_form_of` it is the list of all ids.
+For `regions`, `periods`, `readings` and `colour_sets` it is the list of all values, for
+`readings` those of the one language.
 
 ```jsonl
 {"id": "ek-999001", "field": "families", "language": null, "value": ["photography"]}

@@ -90,14 +90,16 @@ differs.
 
 （無資料） means that nothing is recorded. Do not fill the gap yourself.
 
-No field holds a period or a region. When the user asks for the words of a period or a
-region, choose them by what the names and texts say, and tell the user that you did so
-and that words whose texts do not mention it may be missing.
+Only colour names and combinations have fields for periods and regions, which `colours`
+lists. When the user asks for other words of a period or a region, choose them by what the
+names and texts say, and tell the user that you did so and that words
+whose texts do not mention it may be missing.
 
 ## Marks
 
 - **已查證**: AI compared the value with independent sources in at least two languages. No
-  person did.
+  person did. For the region, period, reading, reference colour or member colours of a colour
+  name or combination, one source is enough.
 - **人工修正**: the user set this value. Do not call it checked against sources.
 - **未查證**: not compared with other sources, or the sources found do not settle it, for
   example because the independent ones are all in one language. It may be wrong. Most such
@@ -118,7 +120,7 @@ The commands print these marks in different places:
 | Where | Mark | What it stands for |
 |---|---|---|
 | last column of `styles` and `design` | 已查證, 未查證 | the traits; the entry may still be 未確認 |
-| last column of `search`, entry with a record | 已查證, 未查證 | the same; for a creator without traits, the roles, creations and background |
+| last column of `search`, entry with a record | 已查證, 未查證 | the same; for a creator without traits, the roles, creations and background; for a colour name or combination, the traits and the background together |
 | last column of `search`, entry without a record | 已確認, 未確認 | the entry as a whole |
 | first line of `show` | 已確認, 未確認 | the entry as a whole |
 | behind each value in `show` | either pair | that value alone |

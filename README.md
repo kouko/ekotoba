@@ -7,7 +7,7 @@
 內容是一個 Claude Code plugin，包含：
 
 - **資料集**：每個欄位都標明來源，分成三個領域：
-  - 「基礎視覺」共 14,020 筆詞彙，分成 14 類，包含畫風、構圖、打光、設計、服裝和髮型。
+  - 「基礎視覺」共 14,020 筆詞彙，分成 17 類，包含畫風、構圖、打光、設計、服裝、髮型、色名和配色組合。
   - 「視覺創作者」共 1,373 位創作者，說明作品看得見的特徵。
   - 「角色典型」共 1519 筆典型，是觀眾熟悉的人物類型，例如蛇蠍美人，依 15 種文化來源分類，記錄個性與行為、常見樣子、可以改的部分，
     以及故事作用與觀眾預期。女僕這類既是職業又是典型的詞，兩邊都查得到，是同一筆。
@@ -32,7 +32,11 @@
 其中 426 筆的外觀說明已查證，部分也寫出由來；來源不足的說明標為「未查證」。
 創作者包含藝術家、建築師、設計師、發明者、公司和團體等角色，並連到他們創造的技術或設計的作品。
 
-目前還不會產生完整的提示詞，畫面設定也不包含提示詞和畫風；各文化的色名與傳統配色也還沒有整理。
+色名（例如朱紅）和配色組合各分成華語、日本、韓國、歐洲與跨文化。同名的顏色在每個文化各有一筆，
+記錄命名由來、地區、年代、歷史背景、文化意義、外觀和參考色碼；配色組合列出組成的顏色。來源沒有說明的欄位留空。
+這兩類的查詢方式已經可用，詞彙還在收錄，所以目前可能查不到。
+
+目前還不會產生完整的提示詞，畫面設定也不包含提示詞和畫風。
 
 ## 安裝
 
@@ -69,6 +73,7 @@ claude plugin update ekotoba@ekotoba
 - 「石版印刷是誰發明的？」
 - 「長焦拍出來是什麼樣子？」
 - 「三角配色是什麼？」
+- 「唐代的中國可以用哪些顏色？」
 - 「咖啡店有哪些相關的詞？」
 - 「咖啡店有哪些變種？」
 - 「有哪些歐美犯罪片裡的反派典型？」
@@ -91,6 +96,9 @@ plugin/skills/visual-lexicon/bin/ekotoba design             # 七個設計分類
 plugin/skills/visual-lexicon/bin/ekotoba design 建築風格    # 列出一個設計分類的詞；加上 --all 也列出未查證的
 plugin/skills/visual-lexicon/bin/ekotoba types              # 角色典型的文化來源、故事作用和常見題材，各有多少筆
 plugin/skills/visual-lexicon/bin/ekotoba types --origin 歐美現代作品與大眾文化 --role 對手 --genre 犯罪   # 列出符合全部條件的典型
+plugin/skills/visual-lexicon/bin/ekotoba colours --region japan --year 1780   # 列出一個地區的色名，依年代分組；--year 可以換成 --period 江戶
+plugin/skills/visual-lexicon/bin/ekotoba colours --region china --combinations   # 改列配色組合
+plugin/skills/visual-lexicon/bin/ekotoba pool --subcategory colour-name/japanese   # 依文化瀏覽色名；配色組合用 colour-combination/japanese
 plugin/skills/visual-lexicon/bin/ekotoba search 新海誠 --domain visual-creators   # 創作者要指定領域才會列出
 plugin/skills/visual-lexicon/bin/ekotoba search 建築師 --domain visual-creators   # 列出某個角色的創作者
 plugin/skills/visual-lexicon/bin/ekotoba check 'jitome' 'cat ears' '>:)'   # 檢查一個或多個標籤是否在資料集中
@@ -103,6 +111,10 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 
 `types` 的條件可以用中文名稱或代號，每種最多給一次；加上 `--sample 5` 隨機挑選最多 5 筆。
 `types --unmarked` 列出故事作用和常見題材都沒有標記的典型。沒有典型符合全部條件時，結束代碼是 1；條件不存在或用法錯誤時是 2。
+
+`colours` 一定要用 `--region` 指定地區；年份寫成整數，西元前寫成負數，`--year` 和 `--period` 只能用其中一個。
+指定年代時，結果分成當時流行、當時已有、可能已有、年代未知和較晚才有紀錄；「年代未知」只表示資料不足，不表示不適合。
+該地區沒有收錄任何詞時，結束代碼是 1；地區、朝代或年份無法使用時是 2，並列出可用的地區或朝代。
 
 `find` 給每個想法各自的結果，最多列出 5 個詞和它們的分類；沒有相符的詞時寫明「找不到對應的詞」。
 每個想法都要用單引號括住。
@@ -134,7 +146,8 @@ plugin/skills/visual-lexicon/bin/ekotoba sources            # 列出來源、授
 
 畫風、構圖、打光、攝影、配色、設計、頭髮詞彙和創作者的研究內容，包括創作者的角色，另有一組標示：
 
-- **已查證**：由 AI 比對至少兩種語言的獨立來源，不是人工檢查。
+- **已查證**：由 AI 比對至少兩種語言的獨立來源，不是人工檢查。色名與配色組合的地區、年代、讀音、參考色碼和組成顏色，
+  有一個來源就可以；整筆要外觀和歷史背景都已查證，才算「已查證」。
 - **人工修正**：由使用者決定的內容。
 - **未查證**：沒有比對其他來源，或找到的獨立來源都是同一種語言，可能有錯。畫風和創作者的特徵大多取自 comfyui-stylebook，角色大多由 AI 判斷；
   許多設計、攝影、配色與頭髮詞彙只有名稱，還沒有外觀說明。
