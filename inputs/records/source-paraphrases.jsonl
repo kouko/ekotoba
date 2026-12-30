@@ -504,3 +504,13 @@
 {"id": "ek-017673", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/5-2.htm", "language": "ja", "text": "『満佐須計装束抄』に白菊の名があり、八月十五日から九月八日まで生絹の衣を着る時期の色目とされる。", "check": null}
 {"id": "ek-017723", "field": "name_origin", "url": "http://www.kariginu.jp/kikata/5-2.htm", "language": "ja", "text": "「村濃」はところどころに濃淡がある配色をいい、「村」は「斑」のことである。", "check": null}
 {"id": "ek-017729", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/5-2.htm", "language": "ja", "text": "平安末期に源雅亮が著したとされる『満佐須計装束抄』に拠る女房装束の色目の一つで、祝いに着る色に挙げられる。", "check": null}
+{"id": "ek-017743", "field": "visual_traits", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "表裏二色の配色で、表が紅梅、裏が濃蘇芳。", "check": null}
+{"id": "ek-017743", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、正月十五日まで祝いに用いる。出典は『四季色目』。", "check": null}
+{"id": "ek-017745", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、春と冬に用いる。多くは若年が着る。出典は『装束抄』。", "check": null}
+{"id": "ek-017746", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、冬から春に用いる。出典は『四季色目』。", "check": null}
+{"id": "ek-017748", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、春の二月と三月に用いる。出典は『薄様色目』。", "check": null}
+{"id": "ek-017749", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、春、あるいは二月に用いる。出典は『薄様色目』。", "check": null}
+{"id": "ek-017752", "field": "visual_traits", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "表裏二色の配色で、表が蘇芳、裏が薄紅。", "check": null}
+{"id": "ek-017752", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、春の二月と三月に用いる。出典は『女官餝抄』。", "check": null}
+{"id": "ek-017758", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、春の三月と四月に用いる。出典は『薄様色目』。", "check": null}
+{"id": "ek-017759", "field": "historical_background", "url": "http://www.kariginu.jp/kikata/kasane-irome.htm", "language": "ja", "text": "有職装束の襲の色目の一つで、夏の四月に用いる。出典は『雁衣抄』。", "check": null}
