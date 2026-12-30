@@ -2,7 +2,7 @@
 originator: kouko
 kind: product
 needs-design: yes — 妝容風格的說明要寫出哪些部位與用色，現有文件沒有定義
-status: confirmed 2026-12-30
+status: confirmed 2026-12-30 (re-confirmed after the added scope)
 intent_confirmed_sha: da6a3444098c93b4e16d9824617746c81b28646b
 publication: automatic — authorized 2026-12-30 by kouko
 
