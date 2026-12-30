@@ -1,6 +1,7 @@
 # Spec: 2026-12-30-color-design-palette-corpus-and-etl
 intent: 2026-12-30-color-design-palette-corpus-and-etl@6546432
 pre-build-review: not-required — additive offline palette dataset, deterministic Python stdlib ETL, and read-only CLI without irreversible user data or security/privacy changes
+confirmed-behavior: 2026-12-30
 
 ## Requirements
 
