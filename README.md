@@ -19,7 +19,7 @@
   細化定案後用 `visual-lexicon` 查詢詞彙與標籤；你同意後才存檔，位置是目前資料夾的 `characters/<名字>.md`。
 - **`costume-design` skill**：為角色或獨立想法設計與修改服裝（含追加新服裝、輪廓／細節層次與 `visual-lexicon` 詞彙與標籤查詢）；
   供 `character-design` 呼叫，也可單獨使用。
-- **`color-design` skill**：提供橫向配色設計與換色比較（支援純氣氛、初期概念、已鎖定單品／角色換色 Colorways 與多人小隊色票），整合明度階層、PCCS 色調、色域遮罩與四項檢查；單檔存為 `palettes/<名稱>.md`（精簡 inline HTML 比例條＋灰階明度條＋純 Markdown 表格），也可由 `costume-design` 與 `character-design` 以技能名稱呼叫。
+- **`color-design` skill**：提供橫向配色設計與換色比較（支援純氣氛、初期概念、已鎖定單品／角色換色 Colorways 與多人小隊色票），內建 6 個專業參考模組、4 層可疊加策略、`1～N` 色彈性與四項檢查；附離線開源色票庫（1,609 組色票＋372 個日／中傳統色，`bin/palette` 支援條件篩選、`--sample` 機械隨機抽樣與色名／HEX 反查，由 `pipeline/palettes.py` 純標準庫 ETL 確定性貼標建置）；單檔存為 `palettes/<名稱>.md`（精簡 inline HTML 比例條＋灰階明度條＋純 Markdown 表格），也可由 `costume-design` 與 `character-design` 以技能名稱呼叫。
 - **`concept-design` skill**：把一句畫面想法發展成一張圖的文字設定，包含故事、感受、物件、構圖、光線和顏色，
   並標明哪些是你決定的、哪些是 AI 補的。沒有說故事時，另外附上四個一句話故事供你改選。
   可以使用已存好的角色，並用 `visual-lexicon` 查詢標籤。你要求時才存檔，位置是目前資料夾的 `scenes/<標題>.md`。

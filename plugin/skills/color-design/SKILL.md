@@ -44,6 +44,16 @@ Stack **across** layers freely; never stack mutually exclusive rules **inside** 
    - From a sibling skill: return settled palette and check results to the caller.
    - Standalone: save a **single self-contained** `palettes/<name>.md` (dynamic `1..N` inline HTML colour + Rec. 709 grayscale bar followed by the 4-section pure-Markdown table; no companion `.svg` saved) only after user confirmation (or earlier on 「先存」).
 
+## Offline palette corpus & sampling (`bin/palette`)
+
+During open colour exploration, draw real curated palettes or look up traditional colour names offline via `bin/palette` (zero external dependencies, Python 3.9+ stdlib):
+- `bin/palette search [--source ID] [--count N] [--key high-key|mid-key|low-key] [--strategy STR] [--temperature STR] [--quadrant STR] [--pbr-safe] [--cvd-safe] [--no-halation] [--tag QUERY] --sample 3`
+- `bin/palette show <id>` — inspect swatches, `computed_metrics`, `estimated_feel`, and `source_tags`.
+- `bin/palette color <query-or-hex> [--culture jp|zh]` — search Japanese/Chinese traditional colours or find the nearest traditional colour by CIELAB ΔE.
+- `bin/palette sources` — show all licensed sources and counts.
+
+If `bin/palette` is unavailable, continue directly with the built-in 6-module strategies below without fabricating dataset IDs.
+
 ## Progressive-disclosure module map
 
 Load only the references needed for the current task:

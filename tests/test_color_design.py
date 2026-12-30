@@ -105,3 +105,13 @@ def test_color_design_no_cross_reading_sibling_internals():
         assert "../character-design/" not in content, path
         assert "../visual-lexicon/" not in content, path
         assert "../motif-expansion/" not in content, path
+
+
+def test_color_design_integrates_offline_palette_cli():
+    skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    assert "bin/palette" in skill
+    assert "--sample" in skill
+    assert (SKILL_DIR / "bin" / "palette").is_file()
+    assert (SKILL_DIR / "data" / "palettes.jsonl").is_file()
+    assert (SKILL_DIR / "data" / "colors.jsonl").is_file()
+    assert (SKILL_DIR / "data" / "sources.json").is_file()
