@@ -1,55 +1,86 @@
-"""Structural and contract checks for plugin/skills/color-design."""
+"""Structural and contract checks for the 6-module plugin/skills/color-design."""
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = ROOT / "plugin" / "skills" / "color-design"
 
+MODULES = (
+    "foundations.md",
+    "hue-and-gamut.md",
+    "layering-and-proportion.md",
+    "optical-and-material.md",
+    "anime-and-team.md",
+    "checks-and-fields.md",
+)
 
-def test_color_design_files_exist_with_frontmatter():
+
+def test_color_design_six_modules_and_frontmatter():
     skill_md = SKILL_DIR / "SKILL.md"
-    theory_md = SKILL_DIR / "references" / "theory.md"
-    checks_md = SKILL_DIR / "references" / "checks-and-fields.md"
     template_md = SKILL_DIR / "templates" / "palette-file.md"
-
-    for path in (skill_md, theory_md, checks_md, template_md):
-        assert path.is_file(), f"Missing {path}"
+    assert skill_md.is_file()
+    assert template_md.is_file()
+    for name in MODULES:
+        assert (SKILL_DIR / "references" / name).is_file(), f"Missing module {name}"
 
     text = skill_md.read_text(encoding="utf-8")
     assert text.startswith("---\nname: color-design\n")
     assert "description:" in text.split("---", 2)[1]
 
 
-def test_color_design_covers_four_tier_input_and_five_step_workflow():
+def test_color_design_workflow_composable_stacking_and_anti_formulaic():
     text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-    assert "4-tier progressive input" in text
-    assert "Mood / theme only" in text
-    assert "Early-stage rough target" in text
-    assert "Locked target colourways" in text
-    assert "Context Lock" in text
-    assert "5-step operational workflow" in text
-
-
-def test_color_design_theory_cites_books_and_anime_practice():
-    theory = (SKILL_DIR / "references" / "theory.md").read_text(encoding="utf-8")
     for marker in (
-        "配色アイデア帳",
-        "松岡伸治",
-        "ダテナオト",
-        "色の事典",
-        "James Gurney",
-        "Gamut Masking",
+        "4-tier progressive input",
+        "4-layer composable stacking",
+        "1..N",
+        "5-step operational workflow",
+        "anti-cliché",
+        "換一批",
+        "motif-expansion",
+        "visual-lexicon",
+    ):
+        assert marker in text, f"Missing SKILL.md marker: {marker}"
+
+
+def test_color_design_modules_cover_professional_strategies():
+    all_refs = "\n".join(
+        (SKILL_DIR / "references" / name).read_text(encoding="utf-8") for name in MODULES
+    )
+    for marker in (
+        "OKLCH",
+        "Notan",
+        "Judd's 4 harmony principles",
+        "PCCS",
         "清濁",
         "Yellow Base",
+        "Gamut Mask",
+        "Zorn Palette",
+        "襲色目",
+        "四十八茶百鼠",
+        "テトラード",
+        "ヘクサード",
+        "フォ・カマイユ",
+        "トーン・オン・トーン",
+        "群化配色",
+        "リピティション",
+        "領地配色",
+        "Romantic",
+        "Ethnic",
         "セパレーション配色",
-        "面積効果",
         "同化",
-        "色量",
+        "面積効果",
+        "色陰現象",
+        "30–240 sRGB",
+        "180–255 sRGB",
+        "Fabrication Shift",
+        "CVD-safe",
         "ノーマル色",
         "1影",
         "色トレス",
+        "Core Neutrals",
     ):
-        assert marker in theory, f"Missing theory marker: {marker}"
+        assert marker in all_refs, f"Missing professional strategy marker: {marker}"
 
 
 def test_color_design_checks_and_single_file_template():
@@ -64,7 +95,7 @@ def test_color_design_checks_and_single_file_template():
     assert "誰決定的" in template
     assert "詞彙庫的詞：標籤（結果）" in template
     assert "display:flex" in template
-    assert "色票與部位對應表" in template
+    assert "動態 1～N 色" in template
 
 
 def test_color_design_no_cross_reading_sibling_internals():
