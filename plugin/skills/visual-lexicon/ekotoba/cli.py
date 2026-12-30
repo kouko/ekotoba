@@ -24,7 +24,8 @@ search:
      "creator_total": number of matching creators left out of "total" and
                       "results"; 0 when the search is limited to a domain,
      "results": [{"id",
-                  "names": {"zh", "ja", "en"},  text or null
+                  "names": {"zh", "ja", "en"},  text or null; a further language of names,
+                                                such as "ko", is a key only when it has one
                   "danbooru_tag", "usage_count",   null when there is none
                   "confirmed",                  true when every filled field is
                   "has_record",                 false when nothing was researched
@@ -42,7 +43,8 @@ search:
 "descriptions.<language>" or, for a text of the record, "original_name",
 "visual_traits.<language>" or "historical_background.<language>" or, for a text of the
 type record, "personality.<language>", "looks.<language>", "variations.<language>" or
-"expectation.<language>"; <language> is "zh", "ja" or "en". "looks" stands for the period
+"expectation.<language>"; <language> is "zh", "ja" or "en", and for "names" and
+"synonyms" also a further language of names, such as "ko". "looks" stands for the period
 of a look too. It is "role", with the id of the role, when the search is limited to the
 domain of the creators and the query is the id or Chinese label of a role: then the
 matches are exactly the creators with that role, those with a "verified_by" first. An original name counts like a synonym, the other texts of the
@@ -273,6 +275,7 @@ from ekotoba.dataset import (
     entry_groups,
     load,
     may_lack_traits,
+    name_languages,
     normalise,
 )
 
@@ -855,12 +858,12 @@ def _possible_sources(form, texts):
 
 
 def _searched_values(entry):
-    for language in LANGUAGES:
+    for language in name_languages(entry["names"]):
         if entry["names"][language]:
             yield EXACT_NAME, f"names.{language}", entry["names"][language]
     if entry["danbooru_tag"]:
         yield EXACT_NAME, "danbooru_tag", entry["danbooru_tag"]
-    for language in LANGUAGES:
+    for language in name_languages(entry["synonyms"]):
         for value in entry["synonyms"][language]:
             yield EXACT_SYNONYM, f"synonyms.{language}", value
     for value in entry["tag_aliases"]:
@@ -954,7 +957,7 @@ def _content(value):
 
 
 def _names(entry):
-    return {language: _content(entry["names"][language]) for language in LANGUAGES}
+    return {language: _content(entry["names"][language]) for language in name_languages(entry["names"])}
 
 
 def _origins(entry):
@@ -1004,7 +1007,7 @@ def _line(result):
         mark = _verification_mark(result)
     else:
         mark = "已確認" if result["confirmed"] else "未確認"
-    first_name = names["zh"] or (NO_DATA if names["ja"] else names["en"])
+    first_name = names["zh"] or (NO_DATA if names["ja"] else names["en"] or next(filter(None, names.values())))
     return "\t".join(
         [
             result["id"],
@@ -1106,7 +1109,7 @@ def _types(arguments, dataset):
     results = matches if arguments.sample is None else random.sample(matches, min(arguments.sample, total))
     lines = [f"{total} 筆相符" + (f"，隨機顯示 {len(results)} 筆" if len(results) < total else "")]
     for item in results:
-        names = [item["names"][language] or NO_DATA for language in LANGUAGES]
+        names = _name_columns(item["names"])
         labels = ["、".join(known[mark] for mark in item[field]) or NO_DATA for field, (_, _, known) in marks.items()]
         lines.append("\t".join([item["id"], *names, *labels, _verification_mark(item)]))
     return 0, {"total": total, "results": results}, "\n".join(lines)
@@ -1202,8 +1205,16 @@ def _by_mark(words):
     return verified, unverified
 
 
+def _name_columns(names):
+    """Return the Chinese, Japanese and English columns; the first holds another name when all three are empty."""
+    columns = [names[language] for language in LANGUAGES]
+    if not any(columns):
+        columns[0] = next(filter(None, names.values()))
+    return [column or NO_DATA for column in columns]
+
+
 def _word_line(word):
-    names = [word["names"][language] or NO_DATA for language in LANGUAGES]
+    names = _name_columns(word["names"])
     return "\t".join([word["id"], *names, _verification_mark(word)])
 
 
@@ -1418,8 +1429,14 @@ def _details_text(entry, sources):
         ("分類", [entry["category"]]),
         ("子分類", [entry["subcategory"]]),
         ("次要分類", entry["secondary_categories"]),
-        *((f"{LANGUAGE_NAMES[language]}名稱", [entry["names"][language]]) for language in LANGUAGES),
-        *((f"{LANGUAGE_NAMES[language]}同義詞", entry["synonyms"][language]) for language in LANGUAGES),
+        *(
+            (f"{LANGUAGE_NAMES.get(language, language)}名稱", [entry["names"][language]])
+            for language in name_languages(entry["names"])
+        ),
+        *(
+            (f"{LANGUAGE_NAMES.get(language, language)}同義詞", entry["synonyms"][language])
+            for language in name_languages(entry["synonyms"])
+        ),
         *((f"{LANGUAGE_NAMES[language]}來源說明", [entry["descriptions"][language]]) for language in LANGUAGES),
         ("Danbooru 標籤", [entry["danbooru_tag"]]),
         ("標籤別名", entry["tag_aliases"]),

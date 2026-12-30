@@ -1,0 +1,110 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-korean-names",
+  "content_digest": "47bd003df307ca8e3ac60d77eddf367c8aaf0051",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "7a286152fd556d78ed7a89738c99cc3cec4e8b21",
+        "ran_at": "2026-12-29T22:30:58.001545+00:00",
+        "content_digest": "47bd003df307ca8e3ac60d77eddf367c8aaf0051"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Trial flow and real-dataset comparison found no defect introduced by the change; the attack on the documentation fix ran the documented commands end to end and they behaved as written, so no case was kept."
+    }
+  ],
+  "verdicts": [
+    {
+      "vendor": "claude",
+      "model": "claude-sonnet-5-6",
+      "reviewed_sha": "8a7bec4",
+      "review_target_sha": "7a286152fd556d78ed7a89738c99cc3cec4e8b21",
+      "verdict": "PASS",
+      "reviewer": "code-reviewer",
+      "lens": "code",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS — the delta changes only docs and a module docstring; the 296 passing tests from round 1 were not re-run",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "N/A — the delta adds no call into an API, SDK, tool or CLI the author does not own",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — the repo has no ARCHITECTURE.md",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "pipeline/maintain.py:95-96",
+          "text": "issue (non-blocking): unfixed from round 1. This docstring still says the source must be in the names priority of each language given, and pipeline/build.py still says a claim whose source is not listed for its field fails the build. Both are false for a name language without its own priority, such as ko.",
+          "fix": "Add to both docstrings that a name language outside zh, ja and en with no priority entry accepts any registered source and ranks them all alike."
+        }
+      ]
+    },
+    {
+      "vendor": "claude",
+      "model": "claude-sonnet-5-6",
+      "reviewed_sha": "8a7bec4",
+      "review_target_sha": "7a286152fd556d78ed7a89738c99cc3cec4e8b21",
+      "verdict": "PASS",
+      "reviewer": "docs-reviewer",
+      "lens": "docs",
+      "dimension_scores": {
+        "omission": "PASS — one nit remains on the lookup skill's description of name languages",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/visual-lexicon/SKILL.md :: from a Chinese, Japanese or English name",
+          "text": "suggestion (non-blocking): The skill description still offers lookup by Chinese, Japanese or English name only, while the body now also searches Korean.",
+          "fix": "Write 'from a Chinese, Japanese, English or Korean name'."
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "f57b210467bbb6c43b496f2098b1cb398872037c",
+  "tested_commit": "af2fcbe",
+  "reviewed_commit": "d3ad414b07e9d1f9b60d5df1077a3d0b655e50e9",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}

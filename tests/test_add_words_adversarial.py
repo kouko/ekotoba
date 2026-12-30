@@ -256,13 +256,13 @@ def test_invalid_historical_background_refused(tmp_path, bad_background):
     assert _snapshot_inputs(inputs) == before
 
 
-@pytest.mark.parametrize("field", ["names", "visual_traits"])
-def test_unknown_language_key_refused(tmp_path, field, capsys):
-    """A names or visual_traits language outside zh/ja/en must be refused before any write."""
+@pytest.mark.parametrize("field, language", [("names", "fr"), ("visual_traits", "ko")])
+def test_unknown_language_key_refused(tmp_path, field, language, capsys):
+    """A names language off the list, or a long text outside zh/ja/en, must be refused before any write."""
     inputs = _make_inputs(tmp_path)
     before = _snapshot_inputs(inputs)
     batch = tmp_path / "unknown_lang.jsonl"
-    _write_jsonl(batch, [_valid_row(key="furniture:unknown_lang", **{field: {"zh": "木椅", "ko": "의자"}})])
+    _write_jsonl(batch, [_valid_row(key="furniture:unknown_lang", **{field: {"zh": "木椅", language: "의자"}})])
     code = _run(batch, inputs, tmp_path)
     assert code == 1
     assert _snapshot_inputs(inputs) == before
