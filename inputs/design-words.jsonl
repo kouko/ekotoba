@@ -6193,3 +6193,21 @@
 {"key": "colour-combination:purple_white_and_green_eu", "names": {"en": {"value": "Purple, white and green", "source": "web-page", "url": "https://www.nps.gov/articles/symbols-of-the-women-s-suffrage-movement.htm"}}}
 {"key": "colour-combination:heraldic_tinctures_eu", "names": {"en": {"value": "Heraldic tinctures", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tincture_(heraldry)"}}}
 {"key": "colour-combination:liturgical_colours_eu", "names": {"en": {"value": "Liturgical colours", "source": "web-page", "url": "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/understanding-the-liturgical-colors"}}}
+{"key": "colour-combination:murasaki_murago_ja", "names": {"ja": {"value": "紫村濃", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:futatsu_iro_ja", "names": {"ja": {"value": "二つ色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:iroiro_ja", "names": {"ja": {"value": "色々", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:shiro_nadeshiko_ja", "names": {"ja": {"value": "白撫子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:mochi_tsutsuji_ja", "names": {"ja": {"value": "餅躑躅", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:susuki_ja", "names": {"ja": {"value": "芒", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:urakoki_suo_ja", "names": {"ja": {"value": "裏濃蘇芳", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:usu_moegi_ja", "names": {"ja": {"value": "淡萌黄", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:umezome_ja", "names": {"ja": {"value": "梅染め", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
+{"key": "colour-combination:asagi_maku_ja", "names": {"ja": {"value": "浅黄幕", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/幕"}}}
+{"key": "colour-combination:goshiki_maku_ja", "names": {"ja": {"value": "五色幕", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/五色幕"}}}
+{"key": "colour-combination:akashiro_ja", "names": {"ja": {"value": "赤白", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/水引"}}}
+{"key": "colour-combination:kijiro_ja", "names": {"ja": {"value": "黄白", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/水引"}}}
+{"key": "colour-combination:kinaka_ja", "names": {"ja": {"value": "金赤", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/水引"}}}
+{"key": "colour-combination:kashidori_odoshi_ja", "names": {"ja": {"value": "樫鳥縅", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/縅"}}}
+{"key": "colour-combination:fushinawame_odoshi_ja", "names": {"ja": {"value": "伏縄目縅", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/縅"}}}
+{"key": "colour-combination:moegi_nioi_odoshi_ja", "names": {"ja": {"value": "萌葱匂縅", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/縅"}}}
+{"key": "colour-combination:haji_nioi_odoshi_ja", "names": {"ja": {"value": "黄櫨匂縅", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/縅"}}}
