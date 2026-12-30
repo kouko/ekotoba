@@ -5642,3 +5642,33 @@
 {"key": "colour:ja_aomurasaki", "names": {"ja": {"value": "青紫", "source": "web-page", "url": "https://kotobank.jp/word/%E9%9D%92%E7%B4%AB-192613"}}}
 {"key": "colour:ja_sumireiro", "names": {"ja": {"value": "菫色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8F%AB%E8%89%B2-192838"}, "en": {"value": "violet", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8F%AB%E8%89%B2-192838"}}}
 {"key": "colour:ja_kachiiro_victory", "names": {"ja": {"value": "勝色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8B%9D%E8%89%B2-192694"}}}
+{"key": "colour:ja_hatobairo", "names": {"ja": {"value": "鳩羽色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%B3%A9%E7%BE%BD%E8%89%B2"}}}
+{"key": "colour:ja_shoubuiro", "names": {"ja": {"value": "菖蒲色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8F%96%E8%92%B2%E8%89%B2"}}}
+{"key": "colour:ja_edomurasaki", "names": {"ja": {"value": "江戸紫", "source": "web-page", "url": "https://kotobank.jp/word/%E6%B1%9F%E6%88%B8%E7%B4%AB"}}}
+{"key": "colour:ja_murasaki", "names": {"ja": {"value": "紫", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%AB"}}}
+{"key": "colour:ja_kodaimurasaki", "names": {"ja": {"value": "古代紫", "source": "web-page", "url": "https://kotobank.jp/word/%E5%8F%A4%E4%BB%A3%E7%B4%AB"}}}
+{"key": "colour:ja_nasukon", "names": {"ja": {"value": "茄子紺", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8C%84%E5%AD%90%E7%B4%BA"}}}
+{"key": "colour:ja_shikon", "names": {"ja": {"value": "紫紺", "source": "web-page", "url": "https://kotobank.jp/word/%E7%B4%AB%E7%B4%BA"}}}
+{"key": "colour:ja_botaniro", "names": {"ja": {"value": "牡丹色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%89%A1%E4%B8%B9%E8%89%B2"}}}
+{"key": "colour:ja_akamurasaki", "names": {"ja": {"value": "赤紫", "source": "web-page", "url": "https://kotobank.jp/word/%E8%B5%A4%E7%B4%AB"}}}
+{"key": "colour:ja_shiro", "names": {"ja": {"value": "白", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%92"}}}
+{"key": "colour:ja_gofuniro", "names": {"ja": {"value": "胡粉色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%83%A1%E7%B2%89%E8%89%B2"}}}
+{"key": "colour:ja_kinariiro", "names": {"ja": {"value": "生成り色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%94%9F%E6%88%90%E3%82%8A%E8%89%B2"}}}
+{"key": "colour:ja_zougeiro", "names": {"ja": {"value": "象牙色", "source": "web-page", "url": "https://kotobank.jp/word/%E8%B1%A1%E7%89%99%E8%89%B2"}, "en": {"value": "ivory", "source": "web-page", "url": "https://kotobank.jp/word/%E8%B1%A1%E7%89%99%E8%89%B2"}}}
+{"key": "colour:ja_ginnezu", "names": {"ja": {"value": "銀鼠", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8A%80%E9%BC%A0"}, "en": {"value": "Silver gray", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8A%80%E9%BC%A0"}}}
+{"key": "colour:ja_chanezumi", "names": {"ja": {"value": "茶鼠", "source": "web-page", "url": "https://kotobank.jp/word/%E8%8C%B6%E9%BC%A0"}}}
+{"key": "colour:ja_nezumiiro", "names": {"ja": {"value": "鼠色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BC%A0%E8%89%B2"}}}
+{"key": "colour:ja_rikyuunezumi", "names": {"ja": {"value": "利休鼠", "source": "web-page", "url": "https://kotobank.jp/word/%E5%88%A9%E4%BC%91%E9%BC%A0"}}}
+{"key": "colour:ja_namariiro", "names": {"ja": {"value": "鉛色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%89%9B%E8%89%B2"}}}
+{"key": "colour:ja_haiiro", "names": {"ja": {"value": "灰色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%81%B0%E8%89%B2"}}}
+{"key": "colour:ja_susutakeiro", "names": {"ja": {"value": "煤竹色", "source": "web-page", "url": "https://kotobank.jp/word/%E7%85%A4%E7%AB%B9%E8%89%B2"}}}
+{"key": "colour:ja_kurocha", "names": {"ja": {"value": "黒茶", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%92%E8%8C%B6"}}}
+{"key": "colour:ja_sumiiro", "names": {"ja": {"value": "墨色", "source": "web-page", "url": "https://kotobank.jp/word/%E5%A2%A8%E8%89%B2"}}}
+{"key": "colour:ja_kuro", "names": {"ja": {"value": "黒", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%92"}, "en": {"value": "black", "source": "web-page", "url": "https://kotobank.jp/word/%E9%BB%92"}}}
+{"key": "colour:ja_tetsuguro", "names": {"ja": {"value": "鉄黒", "source": "web-page", "url": "https://kotobank.jp/word/%E9%89%84%E9%BB%92"}}}
+{"key": "colour:ja_kiniro", "names": {"ja": {"value": "金色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%87%91%E8%89%B2"}, "en": {"value": "gold", "source": "web-page", "url": "https://kotobank.jp/word/%E9%87%91%E8%89%B2"}}}
+{"key": "colour:ja_giniro", "names": {"ja": {"value": "銀色", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8A%80%E8%89%B2"}, "en": {"value": "silver", "source": "web-page", "url": "https://kotobank.jp/word/%E9%8A%80%E8%89%B2"}}}
+{"key": "colour:ja_roozupinku", "names": {"ja": {"value": "ローズピンク", "source": "web-page", "url": "https://kotobank.jp/word/%E3%82%8D%E3%83%BC%E3%81%9A%E3%81%B4%E3%82%93%E3%81%8F-193054"}}}
+{"key": "colour:ja_kochiniirureddo", "names": {"ja": {"value": "コチニールレッド", "source": "web-page", "url": "https://kotobank.jp/word/%E3%81%93%E3%81%A1%E3%81%AB%E3%83%BC%E3%82%8B%E3%82%8C%E3%81%A4%E3%81%A9-192767"}}}
+{"key": "colour:ja_rubiireddo", "names": {"ja": {"value": "ルビーレッド", "source": "web-page", "url": "https://kotobank.jp/word/%E3%82%8B%E3%81%B3%E3%83%BC%E3%82%8C%E3%81%A4%E3%81%A9-193037"}}}
+{"key": "colour:ja_wainreddo", "names": {"ja": {"value": "ワインレッド", "source": "web-page", "url": "https://kotobank.jp/word/%E3%82%8F%E3%81%84%E3%82%93%E3%82%8C%E3%81%A4%E3%81%A9-3221109"}}}
