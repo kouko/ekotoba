@@ -3318,7 +3318,7 @@
 {"key": "shoulder_cutout", "synonyms": {"ja": [{"value": "オープンショルダー", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=241"}, {"value": "肩開き", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=243"}]}}
 {"key": "cabbie_hat", "synonyms": {"en": [{"value": "baker boy hat", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Newsboy_cap"}]}}
 {"key": "wristwatch", "synonyms": {"zh": [{"value": "腕錶", "source": "web-page", "url": "https://www.bella.tw/articles/watches/50560"}]}}
-{"key": "gothic_lolita", "synonyms": {"ja": [{"value": "ゴシック・アンド・ロリータ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ゴシック・アンド・ロリータ"}]}}
+{"key": "gothic_lolita", "synonyms": {"ja": [{"value": "ゴシック・アンド・ロリータ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ゴシック・アンド・ロリータ"}, {"value": "ゴシックロリータ", "source": "web-page", "url": "https://www.weblio.jp/content/ゴスロリ"}]}}
 {"key": "gyaru", "synonyms": {"ja": [{"value": "ギャルファッション", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%AE%E3%83%A3%E3%83%AB"}, {"value": "ギャル系", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=227"}], "en": [{"value": "gyaru fashion", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gyaru"}]}}
 {"key": "flat_cap", "synonyms": {"en": [{"value": "ivy cap", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flat_cap"}]}}
 {"key": "platform_footwear", "names": {"zh": {"value": "厚底鞋", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/厚底鞋"}, "ja": {"value": "厚底シューズ", "source": "book-gendai-fashion", "url": "urn:isbn:9784046063106#page=237"}}}
@@ -5008,3 +5008,26 @@
 {"key": "type:fuxinhan_zh-stage", "names": {"zh": {"value": "負心漢", "source": "web-page", "url": "https://www.newton.com.tw/wiki/負心漢"}}}
 {"key": "type:baoer_zh-stage", "names": {"zh": {"value": "鴇兒", "source": "web-page", "url": "https://m.sohu.com/a/901303286_121158207/"}}}
 {"key": "type:laobao_zh-stage", "names": {"zh": {"value": "老鴇", "source": "web-page", "url": "https://m.sohu.com/a/901303286_121158207/"}}}
+{"key": "type:jiuweihu_zh_folklore", "names": {"zh": {"value": "九尾狐", "source": "web-page", "url": "https://www.hk01.com/藝文中國/519281/歷史探秘-史上第一位狐狸精-狐-到底是神獸還是妖怪"}}}
+{"key": "type:death_grim_reaper_west-folklore", "names": {"en": {"value": "Death", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Death_(personification)"}, "zh": {"value": "死神", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/死神"}, "ja": {"value": "死神", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/死神"}}, "synonyms": {"en": [{"value": "Grim Reaper", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Death_(personification)"}], "ja": [{"value": "グリム・リーパー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/死神"}], "zh": [{"value": "殘酷收割者", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/死神"}]}}
+{"key": "type:devil_west-folklore", "names": {"en": {"value": "devil", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Devil"}, "zh": {"value": "魔鬼", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%83%A1%E9%AD%94"}}, "synonyms": {"zh": [{"value": "惡魔", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%83%A1%E9%AD%94"}]}}
+{"key": "type:ningyo_ja-folklore", "names": {"ja": {"value": "人魚", "source": "web-page", "url": "https://kotobank.jp/word/人魚"}}}
+{"key": "type:jiaoren_zh-folklore", "names": {"zh": {"value": "鮫人", "source": "web-page", "url": "https://m.thepaper.cn/newsDetail_forward_28920171"}}}
+{"key": "type:gui_zh-folklore", "names": {"zh": {"value": "鬼", "source": "web-page", "url": "https://m.thepaper.cn/baijiahao_23437416"}}}
+{"key": "type:sage_general", "names": {"en": {"value": "sage", "source": "web-page", "url": "https://www.dictionary.com/browse/sage"}}}
+{"key": "type:mahoutsukai_ja_general", "names": {"ja": {"value": "魔法使い", "source": "web-page", "url": "https://kotobank.jp/word/魔法使い"}}}
+{"key": "type:nanrenpo_zh_general", "names": {"zh": {"value": "男人婆", "source": "web-page", "url": "https://www.zdic.net/hans/男人婆"}}}
+{"key": "type:nongchen_zh_general", "names": {"zh": {"value": "弄臣", "source": "web-page", "url": "https://www.zdic.net/hans/弄臣"}}}
+{"key": "type:niangniangqiang_zh_general", "names": {"zh": {"value": "娘娘腔", "source": "web-page", "url": "https://www.zdic.net/hans/娘娘腔"}}}
+{"key": "type:lamei_zh_general", "names": {"zh": {"value": "辣妹", "source": "web-page", "url": "https://www.zdic.net/hans/辣妹"}}}
+{"key": "type:jiaxiaozi_zh_general", "names": {"zh": {"value": "假小子", "source": "web-page", "url": "https://www.zdic.net/hans/假小子"}}}
+{"key": "type:katahazushi_ja-stage", "names": {"ja": {"value": "片外し", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/片外し"}}}
+{"key": "type:taka_mask_ja-stage", "names": {"ja": {"value": "鷹", "source": "web-page", "url": "https://kotobank.jp/word/鷹"}}}
+{"key": "type:prima_donna_it", "names": {"en": {"value": "prima donna", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Prima_donna"}}}
+{"key": "type:xiaoxiannv_zh-modern", "names": {"zh": {"value": "小仙女", "source": "web-page", "url": "https://en.wiktionary.org/wiki/小仙女"}}}
+{"key": "type:choujue_zh", "names": {"zh": {"value": "丑角", "source": "web-page", "url": "https://www.moedict.tw/uni/%E4%B8%91%E8%A7%92"}}}
+{"key": "type:xiaochou_zh", "names": {"zh": {"value": "小丑", "source": "web-page", "url": "https://www.sohu.com/a/448753178_120438050"}}}
+{"key": "jiangshi", "names": {"ko": {"value": "강시", "source": "web-page", "url": "https://pages.ucsd.edu/~dkjordan/chin/chtxts/JiangShyNote.html"}}}
+{"key": "zombie", "names": {"ko": {"value": "좀비", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/좀비"}}}
+{"key": "werewolf", "synonyms": {"en": [{"value": "lycanthrope", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Werewolf"}]}}
+{"key": "merfolk", "synonyms": {"en": [{"value": "merpeople", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Merfolk"}]}}
