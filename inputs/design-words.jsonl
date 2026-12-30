@@ -6150,3 +6150,31 @@
 {"key": "colour-combination:goshiki_ja", "names": {"ja": {"value": "五色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/五色"}}}
 {"key": "colour-combination:kingin_ja", "names": {"ja": {"value": "金銀", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/水引"}}}
 {"key": "colour-combination:kurojiro_ja", "names": {"ja": {"value": "黒白", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/水引"}}}
+{"key": "colour-combination:wujianse_zh", "names": {"zh": {"value": "五間色", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/五方色"}}}
+{"key": "colour-combination:fu_axe_zh", "names": {"zh": {"value": "黼", "source": "web-page", "url": "https://www.moedict.tw/黼"}}}
+{"key": "colour-combination:fu_bow_zh", "names": {"zh": {"value": "黻", "source": "web-page", "url": "https://www.moedict.tw/黻"}}}
+{"key": "colour-combination:tangsancai_zh", "names": {"zh": {"value": "唐三彩", "source": "web-page", "url": "https://www.moedict.tw/唐三彩"}}}
+{"key": "colour-combination:susancai_zh", "names": {"zh": {"value": "素三彩", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/釉上彩"}, "en": {"value": "susancai", "source": "web-page", "url": "https://www.roots.gov.sg/collection-landing/listing/1112607"}}}
+{"key": "colour-combination:wucai_porcelain_zh", "names": {"zh": {"value": "五彩", "source": "web-page", "url": "https://www.moedict.tw/五彩"}, "en": {"value": "wucai", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Wucai"}}}
+{"key": "colour-combination:doucai_zh", "names": {"zh": {"value": "鬥彩", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/斗彩"}, "en": {"value": "doucai", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Doucai"}}}
+{"key": "colour-combination:honglvcai_zh", "names": {"zh": {"value": "紅綠彩", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/釉上彩"}}}
+{"key": "colour-combination:qinglvshanshui_zh", "names": {"zh": {"value": "青綠山水", "source": "web-page", "url": "https://www.moedict.tw/青綠山水"}}}
+{"key": "colour-combination:jinbishanshui_zh", "names": {"zh": {"value": "金碧山水", "source": "web-page", "url": "https://www.moedict.tw/金碧山水"}}}
+{"key": "colour-combination:wuseqi_zh", "names": {"zh": {"value": "五色旗", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/五色旗_(中華民國)"}, "en": {"value": "Five-Colored Flag", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Five_Races_Under_One_Union"}}}
+{"key": "colour-combination:qingtianbairi_zh", "names": {"zh": {"value": "青天白日滿地紅", "source": "web-page", "url": "https://www.moedict.tw/青天白日滿地紅"}}}
+{"key": "colour-combination:yawumo_zh", "names": {"zh": {"value": "雅五墨", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/旋子彩画"}}}
+{"key": "colour-combination:shinianyu_zh", "names": {"zh": {"value": "石碾玉", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/旋子彩画"}}}
+{"key": "colour-combination:wucaibianzhuang_zh", "names": {"zh": {"value": "五彩遍裝", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:nianyuzhuang_zh", "names": {"zh": {"value": "碾玉裝", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:qinglvlengjian_zh", "names": {"zh": {"value": "青綠疊暈棱間裝", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:sanyundaihong_zh", "names": {"zh": {"value": "三暈帶紅棱間裝", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:jielvzhuang_zh", "names": {"zh": {"value": "解綠裝", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:danfenshuashi_zh", "names": {"zh": {"value": "丹粉刷飾", "source": "web-page", "url": "https://zh.wikisource.org/wiki/營造法式/第十四卷"}}}
+{"key": "colour-combination:shangwuse_zh", "names": {"zh": {"value": "上五色", "source": "web-page", "url": "https://www.chinanews.com/zxys/jjfs-cp.html"}}}
+{"key": "colour-combination:xiawuse_zh", "names": {"zh": {"value": "下五色", "source": "web-page", "url": "https://www.chinanews.com/zxys/jjfs-cp.html"}}}
+{"key": "colour-combination:obangansaek_ko", "names": {"ko": {"value": "오방간색", "source": "web-page", "url": "https://dh.aks.ac.kr/~katd/wiki/index.php/복식사전:오방간색"}}}
+{"key": "colour-combination:sangsaenggansaek_ko", "names": {"ko": {"value": "상생간색", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/오방색"}}}
+{"key": "colour-combination:saekdong_ko", "names": {"ko": {"value": "색동", "source": "web-page", "url": "https://contents.history.go.kr/mobile/km/view.do?levelId=km_012_0050_0030_0010"}}}
+{"key": "colour-combination:noguihongsang_ko", "names": {"ko": {"value": "녹의홍상", "source": "web-page", "url": "https://dh.aks.ac.kr/~katd/wiki/index.php/복식사전:혼례복"}}}
+{"key": "colour-combination:hwanguihongsang_ko", "names": {"ko": {"value": "황의홍상", "source": "web-page", "url": "https://contents.history.go.kr/mobile/km/view.do?levelId=km_012_0050_0030_0010"}}}
+{"key": "colour-combination:sangnokhadan_ko", "names": {"ko": {"value": "상록하단", "source": "web-page", "url": "https://koreascience.kr/article/JAKO201632747976762.do"}}}
