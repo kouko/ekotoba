@@ -1,0 +1,51 @@
+{"key": "straight_eyebrows", "verdict": "fixed", "reason": "親しみやすい/approachable 無頁面支持，改為やさしい/gentle"}
+{"key": "arched_eyebrows", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "thin_eyebrows", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "upturned_eyebrows", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "drooping_eyebrows", "verdict": "fixed", "reason": "MAQUIA 頁面未支持任何敘述，移除該引用；未查證：引用只有一種語言"}
+{"key": "sword_eyebrows", "verdict": "fixed", "reason": "「像刀」無頁面支持，刪除；未查證：引用只有一種語言"}
+{"key": "willow_leaf_eyebrows", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "thick_eyebrows", "verdict": "fixed", "reason": "「まじめ」出自同頁的ゲジ眉，不屬太眉，刪除；未查證：引用只有一種語言"}
+{"key": "eyebrow:ba_zi_mei", "verdict": "fixed", "reason": "「兩眉合看像八字」無頁面支持，刪除；未查證：引用只有一種語言"}
+{"key": "eyebrow:komari_mayu", "verdict": "fixed", "reason": "「眉頭上揚」的細述與「溫柔」改回頁面寫法：八字形、気弱；未查證：引用只有一種語言"}
+{"key": "eyebrow:luo_wei_mei", "verdict": "fixed", "reason": "頁面未說溫柔，只留女人味；唯一來源是美妝學校的宣傳貼文；未查證：只有一個來源"}
+{"key": "eyebrow:european", "verdict": "downgraded", "reason": "未查證：兩頁同一網站"}
+{"key": "eyebrow:european_high", "verdict": "fixed", "reason": "「眉尾上挑」無頁面描述，刪除；未查證：引用只有一種語言"}
+{"key": "eyebrow:standard", "verdict": "downgraded", "reason": "未查證：兩頁同一網站"}
+{"key": "eyebrow:cloud_mist", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "eyebrow:wild", "verdict": "fixed", "reason": "「率性/easygoing」無頁面支持，刪除；未查證：只有一個來源"}
+{"key": "eyebrow:high_raised", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "eyebrow:new_moon", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "eyebrow:yamagata", "verdict": "fixed", "reason": "重述刪除，只留頁面所說的眉山分明；未查證：只有一個來源"}
+{"key": "eyebrow:he_no_ji", "verdict": "fixed", "reason": "頁面只說弧度很急；角度與「へ」字形的描述刪除；未查證：只有一個來源"}
+{"key": "eyebrow:kamome", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "eyebrow:nachu", "verdict": "fixed", "reason": "「親しみやすい」無頁面支持；未查證：只有一個來源"}
+{"key": "faceshape:oval", "verdict": "fixed", "reason": "「顴骨處最寬」與 bespokeunit 不一致，刪除"}
+{"key": "faceshape:round", "verdict": "fixed", "reason": "補 beauty321 作為中文名稱來源"}
+{"key": "faceshape:square", "verdict": "fixed", "reason": "「有個性/strong in character」改為頁面的帥氣；刪去頁面未寫作的同義詞「四角型」"}
+{"key": "faceshape:long", "verdict": "fixed", "reason": "「成熟/大人っぽい/mature」無引用頁面支持"}
+{"key": "faceshape:heart", "verdict": "ok", "reason": "已查證"}
+{"key": "faceshape:diamond", "verdict": "ok", "reason": "已查證"}
+{"key": "faceshape:triangle", "verdict": "fixed", "reason": "性格詞對齊 hk01：重美感、敏感、決心強"}
+{"key": "faceshape:gyaku_sankaku", "verdict": "ok", "reason": "已查證"}
+{"key": "faceshape:kokuji", "verdict": "fixed", "reason": "「像國字外框」無頁面支持；未查證：引用只有一種語言"}
+{"key": "faceshape:guazi", "verdict": "fixed", "reason": "「像瓜子」的比喻引用頁面沒有；未查證：只有一個來源"}
+{"key": "faceshape:rectangle", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "faceshape:urizane", "verdict": "fixed", "reason": "「成熟」無頁面支持；「中高」不只指鼻樑；未查證：只有一個來源"}
+{"key": "faceshape:shimobukure", "verdict": "removed", "reason": "引用頁面只有名稱與「家庭的」，沒有任何頁面描述臉的形狀；補上形狀來源前不收"}
+{"key": "facetype:dougan", "verdict": "downgraded", "reason": "未查證：引用只有一種語言"}
+{"key": "facetype:kodomo", "verdict": "fixed", "reason": "下巴短、臉頰圓潤、親切無頁面支持；未查證：維持研究者判定，中日頁面同屬顔タイプ分類思路"}
+{"key": "facetype:otona", "verdict": "fixed", "reason": "五官偏大深邃、知性、距離感無頁面支持；未查證：維持研究者判定，中日頁面同屬顔タイプ分類思路"}
+{"key": "facetype:cute", "verdict": "downgraded", "reason": "未查證：引用只有一種語言；七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 有此名，收"}
+{"key": "facetype:feminine", "verdict": "downgraded", "reason": "未查證：引用只有一種語言；七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 有此名，收"}
+{"key": "facetype:elegant", "verdict": "fixed", "reason": "「五官分明」改為頁面的五官偏大；未查證：引用只有一種語言；七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 有此名，收"}
+{"key": "facetype:cool", "verdict": "downgraded", "reason": "未查證：引用只有一種語言；七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 有此名，收"}
+{"key": "facetype:neko", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "facetype:inu", "verdict": "fixed", "reason": "「甜美」無頁面支持；未查證：只有一個來源"}
+{"key": "facetype:sauce", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "facetype:shoyu", "verdict": "fixed", "reason": "「涼しげ/fresh」頁面沒有；未查證：只有一個來源"}
+{"key": "facetype:shio", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "facetype:gaoji", "verdict": "downgraded", "reason": "未查證：只有一個來源"}
+{"key": "ナチュラル", "verdict": "ok", "reason": "七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 的 8 型沒有此名，只有本書使用，維持不收"}
+{"key": "アクティブ", "verdict": "ok", "reason": "七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 的 8 型沒有此名，只有本書使用，維持不收"}
+{"key": "カジュアル", "verdict": "ok", "reason": "七型同一規則：名稱須有本書以外的頁面用於同一套顔タイプ分類（子供／大人、直線／曲線）才收；fashionsnap 的 8 型沒有此名，只有本書使用，維持不收"}

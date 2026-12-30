@@ -1,0 +1,49 @@
+{"key": "makeup:huadian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:mianye", "verdict": "fixed", "reason": "No page says \"often\". Still verified."}
+{"key": "makeup:xiehong", "verdict": "fixed", "reason": "No cited page places it near the temples. Still verified."}
+{"key": "makeup:ehuang", "verdict": "fixed", "reason": "Removed the phrase about \"English material\". Still verified."}
+{"key": "makeup:huahuang", "verdict": "fixed", "reason": "Page says petal-shaped, not flower-shaped. Unverified: Chinese only."}
+{"key": "makeup:cuidian", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:mianhua", "verdict": "ok", "reason": "Statements match the cited pages; unverified: one source."}
+{"key": "makeup:meihuazhuang", "verdict": "downgraded", "reason": "Unverified: all three references are Wikipedia (one host). Removed en name, en synonym and zh synonyms 壽陽妝/落梅妝, given only by Wikipedia outside the origin edition. The World of Chinese page (cited in other rows) tells the Shouyang blossom legend and could be added by a researcher."}
+{"key": "makeup:zhenzhuzhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:sanbaizhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: one source."}
+{"key": "makeup:leizhuang", "verdict": "fixed", "reason": "Removed the \"tear-like\" description, which no page gives. Unverified: Chinese only."}
+{"key": "makeup:taohuazhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: one source."}
+{"key": "makeup:jiuyunzhuang", "verdict": "fixed", "reason": "Restored the page's hedge (大约即是). Unverified: one source."}
+{"key": "makeup:tizhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: one source."}
+{"key": "makeup:shishizhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:xueyunzhuang", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:beiyuanzhuang", "verdict": "fixed", "reason": "Page says 江南晚季, not Southern Tang; \"moulded\" unsupported. Unverified: one source."}
+{"key": "raised_inner_eyebrows", "verdict": "fixed", "reason": "Pages do not say inner ends high and tails low; text limited to what they say. Still verified. Scope doubt: the pages describe Tang drawn brows, the held entry is a general expression tag (raised_inner_eyebrows).", "id": "ek-011711"}
+{"key": "makeup:zhenglian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:sankuaiwa", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:huasankuaiwa", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:shizimen", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only; zh Wikipedia also gives 十字門臉 as a name some use for the patterned three-field face."}
+{"key": "makeup:suilian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:polian", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Chinese only."}
+{"key": "makeup:xiangxinglian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:honglian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:heilian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:bailian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:xiaohualian", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:oshiroi", "verdict": "downgraded", "reason": "Unverified: the en Wikipedia passages have no footnotes, so covering the brows and kabuki thickness were removed with that reference; only NDL (ja) is left. en name removed (Wikipedia only). Tokyo Weekender (cited in the geisha row) uses oshiroi and could be added by a researcher."}
+{"key": "makeup:ohaguro", "verdict": "fixed", "reason": "en name removed: only Wikipedia among cited pages gives it. Still verified."}
+{"key": "hikimayu", "verdict": "fixed", "reason": "Blurred/smudge rests only on an unfootnoted en Wikipedia passage. Still verified.", "id": "ek-003789"}
+{"key": "makeup:tenjomayu", "verdict": "fixed", "reason": "Page does not say forehead. Unverified: one source."}
+{"key": "makeup:sasairobeni", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Japanese only."}
+{"key": "makeup:mehajiki", "verdict": "fixed", "reason": "Restored the hedge. Unverified: one source."}
+{"key": "makeup:maiko", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:geisha", "verdict": "fixed", "reason": "\"More black than maiko\" and the older-geisha statement rest on unfootnoted en Wikipedia; removed. Still verified."}
+{"key": "makeup:mukimiguma", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:sujiguma", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:saruguma", "verdict": "ok", "reason": "Statements match the cited pages; meets the verified rule."}
+{"key": "makeup:ipponguma", "verdict": "fixed", "reason": "\"Each side\" is in no cited page. Unverified: Japanese only."}
+{"key": "makeup:nihonguma", "verdict": "fixed", "reason": "Dropped unfootnoted en Wikipedia reference and the en name it alone gave. Unverified: Japanese only."}
+{"key": "makeup:kagekiyoguma", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Japanese only."}
+{"key": "makeup:kugeare", "verdict": "fixed", "reason": "Dropped unfootnoted en Wikipedia reference and the en name it alone gave. Unverified: Japanese only."}
+{"key": "makeup:akattsura", "verdict": "ok", "reason": "Statements match the cited pages; unverified: Japanese only."}
+{"key": "makeup:chaguma", "verdict": "fixed", "reason": "Dropped unfootnoted en Wikipedia reference. Unverified: Japanese only."}
+{"key": "makeup:namazuguma", "verdict": "fixed", "reason": "Kotobank entries disagree on the whisker colour (青黛 vs 墨); colour removed. Unverified: Japanese only."}
+{"key": "makeup:yeonji", "verdict": "fixed", "reason": "encykorea rejects the warding-off explanation, so it was removed; lips (old murals only) removed. Still verified."}
+{"key": "makeup:gonji", "verdict": "fixed", "reason": "encykorea contradicts the warding-off explanation; removed. Still verified."}

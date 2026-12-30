@@ -498,6 +498,13 @@
               }
             },
             {
+              "id": "face/face-shape",
+              "name": {
+                "en": "Face shape",
+                "zh": "臉型"
+              }
+            },
+            {
               "holds": "what the eyes express, not where they point",
               "id": "face/look",
               "name": {
@@ -506,10 +513,24 @@
               }
             },
             {
+              "id": "face/makeup-look",
+              "name": {
+                "en": "Make-up look",
+                "zh": "妝容風格"
+              }
+            },
+            {
               "id": "face/mouth",
               "name": {
                 "en": "Mouth and teeth",
                 "zh": "嘴與牙齒"
+              }
+            },
+            {
+              "id": "face/nose",
+              "name": {
+                "en": "Nose",
+                "zh": "鼻型"
               }
             }
           ]

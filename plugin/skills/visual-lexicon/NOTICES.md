@@ -185,6 +185,18 @@ descriptions, which are in our own words, each with the page that prints it. The
 book stay with its authors and publisher. No passage or picture of it is in this plugin or in
 the Git repository. The book prints no ISBN; it is the one on the publisher's page.
 
+## book-onnanoko-no-make
+
+- Name: メイクで女の子キャラを描き分けるテクニック
+- URL: urn:isbn:9784768313145
+- Version: 玄光社, 2020
+- Retrieved: 2026-12-30
+- Licence: no reuse licence; all rights reserved; only names, facts and page numbers used
+
+Used for Japanese names of make-up words, and as a source of facts for their descriptions, which
+are in our own words, each with the page that prints it. The rights in the book stay with its author
+and publisher. No passage or picture of it is in this plugin or in the Git repository.
+
 ## book-digital-kami
 
 - Name: デジタルツールで描く！ キャラクターを引き立てる髪の描き方

@@ -102,6 +102,8 @@ SNAPSHOT_FIELDS = (
 )
 # The highest id before each of these word lists was added; ids are given in order.
 LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR, LAST_BEFORE_CLOTHING = "ek-010997", "ek-011187", "ek-014212"
+LAST_BEFORE_MAKEUP = "ek-015171"
+MAKEUP_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-30-expand-makeup-words" / "research"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -117,6 +119,9 @@ NAMES_WITH_TWO_SENSES = {  # main name of a camera or scheme word -> the older w
 HAIR_NAMES_WITH_TWO_SENSES = {  # main name of a hair word -> the older word outside hair that means something else
     "アンカー": "ek-001607", "モンキーテール": "ek-003251", "monkey tail": "ek-003251", "aライン": "ek-009595",
     "waves": "ek-002340", "wings": "ek-000097", "燕尾": "ek-010628",
+}
+MAKEUP_NAMES_WITH_TWO_SENSES = {  # main name of a make-up word -> the older word that means something else
+    "ハイライト": "ek-011293", "baking": "ek-013222",  # streaked hair; cooking
 }
 CLOTHING_LISTS = {
     "aat", "fashionpedia", "kfashion-aihub", "styles", "topism", "wikipedia-ja", "wikipedia-ko", "wikipedia-zh", "x-memory",
@@ -300,8 +305,8 @@ def test_records_and_creators_hold_nothing_that_sexualises_minors(dataset):
 
 
 # Stays: what the check above reads holds no such wording, so only this shows that it would find it in these words.
-@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako"])
-def test_wording_that_sexualises_minors_is_caught_in_a_camera_or_hair_word(dataset, key):
+@pytest.mark.parametrize("key", ["camera:telephoto_lens", "hair:short_bob", "hair:crew_cut", "hair:karako", "faceshape:oval"])
+def test_wording_that_sexualises_minors_is_caught_in_a_camera_hair_or_make_up_word(dataset, key):
     # The finder knows the wording, not the retired exclusion rule: ショタ is the shota tag's own Japanese name.
     forbidden = "ショタ"
     word = selected_ids()[key]
@@ -789,7 +794,10 @@ def test_every_row_of_the_chosen_lists_has_an_outcome(dataset):
     (CLOTHING_RESEARCH, {"9784046063106"}, {
         ("9784046063106", 3, "アメカジ", "ek-009616"), ("9784046063106", 4, "きれいめ", "design:kireime_style"),
     }, CLOTHING_LISTS),
-], ids=["hair", "clothing"])
+    (MAKEUP_RESEARCH, {"9784768313145"}, {
+        ("9784768313145", 36, "たまご型", "faceshape:oval"), ("9784768313145", 18, "涙袋", "ek-004131"),
+    }, {"web"}),
+], ids=["hair", "clothing", "makeup"])
 def test_every_word_of_the_books_and_lists_has_an_outcome(dataset, research, isbns, in_books, list_names):
     books, lists = read_rows(research / "book-review.jsonl"), read_rows(research / "list-review.jsonl")
     reasons = {row["key"]: row["common_because"] for row in read_rows(research / "word-list.jsonl") if "key" in row}
@@ -804,13 +812,16 @@ def test_every_word_of_the_books_and_lists_has_an_outcome(dataset, research, isb
     assert {key: reasons[key] for key in reasons.keys() - named if reasons[key] != "web"} == {}
 
 
-def test_added_word_that_the_dataset_lacks_is_named(dataset):
-    rows = [row for row in read_rows(CLOTHING_RESEARCH / "book-review.jsonl") if row["row"] == "きれいめ"]
-    word = selected_ids().get("design:kireime_style")
-    without = replace(dataset, entries={key: entry for key, entry in dataset.entries.items() if key != word})
+@pytest.mark.parametrize(("research", "term", "key"), [
+    (CLOTHING_RESEARCH, "きれいめ", "design:kireime_style"), (MAKEUP_RESEARCH, "オフィスメイク", "makeup:office"),
+], ids=["clothing", "makeup"])
+def test_added_word_that_the_dataset_lacks_is_named(dataset, research, term, key):
+    rows = [row for row in read_rows(research / "book-review.jsonl") if row["row"] == term]
+    word = selected_ids().get(key)
+    without = replace(dataset, entries={entry_id: entry for entry_id, entry in dataset.entries.items() if entry_id != word})
 
     assert unsettled(rows, dataset) == []
-    assert set(unsettled(rows, without)) == {"きれいめ"}
+    assert set(unsettled(rows, without)) == {term}
 
 
 def test_every_style_of_the_book_has_an_entry(dataset):
@@ -857,7 +868,10 @@ def test_no_outcome_contradicts_a_name_or_another_list(dataset):
     assert contradicting([*rows, {**rows[0], "row": "telephoto lens"}]) == {"color print film", "telephoto lens"}
 
 
-@pytest.mark.parametrize("research", [CAMERA_RESEARCH, HAIR_RESEARCH, CLOTHING_RESEARCH], ids=["camera", "hair", "clothing"])
+@pytest.mark.parametrize(
+    "research", [CAMERA_RESEARCH, HAIR_RESEARCH, CLOTHING_RESEARCH, MAKEUP_RESEARCH],
+    ids=["camera", "hair", "clothing", "makeup"],
+)
 def test_every_name_of_the_word_list_is_held(dataset, research):
     missing = {}
     for row, entry in camera_words(dataset, research):
@@ -879,6 +893,15 @@ def test_name_that_a_page_uses_is_the_main_name_of_a_new_word(dataset, research)
                 listed[row["key"], language] = shown and shown["value"]
 
     assert listed == {}
+
+
+def test_word_without_a_language_is_found_by_another(dataset, lookup):
+    row, entry = next((row, entry) for row, entry in camera_words(dataset, MAKEUP_RESEARCH) if "zh" not in row["names"])
+
+    found = lookup("search", row["names"]["ja"]["value"], "--all")[1]["results"]
+
+    assert entry["names"]["zh"] is None
+    assert entry["id"] in [result["id"] for result in found]
 
 
 # Stays: the snapshot fails too when a word changes its place, but it does not say which place is right.
@@ -936,7 +959,8 @@ def test_common_tags_that_are_no_vocabulary_are_not_collected(lookup):
 @pytest.mark.parametrize(("last_before", "research", "two_senses"), [
     (LAST_BEFORE_CAMERA, CAMERA_RESEARCH, NAMES_WITH_TWO_SENSES),
     (LAST_BEFORE_HAIR, HAIR_RESEARCH, HAIR_NAMES_WITH_TWO_SENSES),
-], ids=["camera", "hair"])
+    (LAST_BEFORE_MAKEUP, MAKEUP_RESEARCH, MAKEUP_NAMES_WITH_TWO_SENSES),
+], ids=["camera", "hair", "makeup"])
 def test_held_word_is_not_added_twice(dataset, last_before, research, two_senses):
     before = {key for key in dataset.entries if key <= last_before}
     owners = {}
@@ -1186,3 +1210,53 @@ def test_table_of_candidates_keeps_every_row():
 
     # The table is closed, so its size is fixed. The user asked that no candidate is ever left out.
     assert [row["n"] for row in rows] == list(range(1, 20_549))
+
+
+# Acceptance 3, 4 and 5 of the make-up words
+
+MAKEUP_BOOK = "urn:isbn:9784768313145#page="
+
+
+def makeup_ids(dataset):
+    """Return the ids of the words that the make-up change added or that its book maps to."""
+    ids = selected_ids()
+    mapped = {
+        ids.get(row["key_or_id"], row["key_or_id"])
+        for row in read_rows(MAKEUP_RESEARCH / "book-review.jsonl") if row["outcome"] in ("added", "held")
+    }
+    return mapped | {entry["id"] for _, entry in camera_words(dataset, MAKEUP_RESEARCH) if entry}
+
+
+def traits_of(dataset, key):
+    return [value for value in dataset.records.get(key, {}).get("visual_traits", {}).values() if value]
+
+
+def test_every_make_up_word_is_verified_or_explained(dataset):
+    reasons = {row["id"]: row["reason"] for row in read_rows(MAKEUP_RESEARCH / "text-outcomes.jsonl") if not row["verified"]}
+    words = makeup_ids(dataset)
+    verified = {key for key in words if traits_of(dataset, key) and all(value["verified_by"] for value in traits_of(dataset, key))}
+
+    assert verified
+    assert sorted(key for key in words - verified if not reasons.get(key, "").strip()) == []
+
+
+def test_make_up_text_that_a_check_did_not_support_stays_unverified(dataset):
+    words = makeup_ids(dataset)
+    refused = [
+        (row["id"], row["language"]) for row in stored("records/checks")
+        if row["id"] in words and row["field"] == "visual_traits" and row["result"] != "supported"
+    ]
+
+    assert refused
+    assert [
+        (key, language) for key, language in refused
+        if (dataset.records[key]["visual_traits"][language] or {}).get("verified_by")
+    ] == []
+
+
+def test_no_passage_of_the_make_up_book_is_stored():
+    quoted = [row for row in stored("records/source-quotes") if row["url"].startswith(MAKEUP_BOOK)]
+
+    assert quoted
+    assert [row["id"] for row in quoted if row["quote"]] == []
+    assert [row["id"] for row in stored("records/source-paraphrases") if row["url"].startswith(MAKEUP_BOOK)] == []

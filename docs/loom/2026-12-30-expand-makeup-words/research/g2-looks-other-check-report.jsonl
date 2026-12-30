@@ -1,0 +1,29 @@
+{"key": "makeup:goth", "verdict": "fixed", "reason": "zh brows: \"細長\" (long) not on any page; now thin. Verified."}
+{"key": "makeup:soft-goth", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:romantic-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:pastel-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:trad-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:pink-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:cyber-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:vampire-goth", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:victorian-goth", "verdict": "fixed", "reason": "Name as the page writes it (\"Victorian goth\"); \"porcelain\" removed. Unverified: single source or one language."}
+{"key": "makeup:corporate-goth", "verdict": "fixed", "reason": "Page never writes \"corporate goth makeup\"; name is now \"corporate goth\". Unverified: single source or one language."}
+{"key": "makeup:mall-goth", "verdict": "fixed", "reason": "Brown and red apply to shadow as well as lips; black lining applies to eyes and lips. Unverified: single source or one language."}
+{"key": "makeup:e-girl", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:punk", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:grunge", "verdict": "fixed", "reason": "\"Rebellious\" not said of the look; replaced by the pages wording (bold, effortless). Verified."}
+{"key": "makeup:indie-sleaze", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:latte", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:mocha", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:strawberry-girl", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:clean-girl", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:soft-glam", "verdict": "ok", "reason": "Verified."}
+{"key": "makeup:thai", "verdict": "fixed", "reason": "beauty321 refused the request (403): replaced by Marie Claire 57167, which writes 泰妝; texts rewritten to what it and PERFECT say (nude/reddish-brown lips and socket detail removed). Unverified: no Thai-language page."}
+{"key": "makeup:light-thai", "verdict": "fixed", "reason": "\"Lighter version of Thai makeup\" not on the page. Unverified: single source or one language."}
+{"key": "makeup:chola", "verdict": "fixed", "reason": "Bold pencilled brows belong to the 1940s-50s pachucas; 1960s pale lips added as the limit on lip colour. Unverified: English only."}
+{"key": "makeup:arabic", "verdict": "ok", "reason": "Unverified: single source or one language."}
+{"key": "makeup:khaleeji", "verdict": "downgraded", "reason": "The only second-language page (Cosmopolitan ME) supports kohl and lipstick, not the described eye look, and says soft, minimal makeup defines Khaleeji; the two Arabic pages share one host. \"Intense\" removed, disagreement named. Unverified."}
+{"key": "makeup:bengali-bridal", "verdict": "removed", "reason": "The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"key": "makeup:maharashtrian-bridal", "verdict": "removed", "reason": "The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"key": "makeup:punjabi-bridal", "verdict": "removed", "reason": "The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}
+{"key": "makeup:south-indian-bridal", "verdict": "removed", "reason": "The only readable page (bigbasket) never writes this name; the second source (Nykaa) refused the request (403), so the name and the extra statements could not be checked. Redo with another source."}

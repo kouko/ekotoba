@@ -1,0 +1,37 @@
+{"key": "makeup:baikaishui", "verdict": "fixed", "reason": "added matte base and brow texture that the pages state; 'gentle' replaced by 'natural'"}
+{"key": "makeup:chunyu", "verdict": "fixed", "reason": "added nose-tip blush and glitter from MAQUIA; removed 'sensual' wording"}
+{"key": "makeup:qingleng", "verdict": "fixed", "reason": "brow wording changed from 'raised peak' to the page's slightly raised natural brow"}
+{"key": "makeup:yanshi", "verdict": "fixed", "reason": "removed 'full/thick' brows (not on page); colours and placement follow the page"}
+{"key": "makeup:seiso", "verdict": "fixed", "reason": "removed red lips (not on page) and 'likeable' (attractiveness judgement)"}
+{"key": "makeup:jirai-makeup", "verdict": "fixed", "reason": "lip colour narrowed to what the pages say; videoland forbids reprinting (keep link, no quote)"}
+{"key": "makeup:ryousangata", "verdict": "ok", "reason": "videoland forbids reprinting (keep link, no quote)"}
+{"key": "makeup:gyaru-makeup", "verdict": "fixed", "reason": "removed the 'flashy, rebellious' impression, on no cited page"}
+{"key": "makeup:yamanba", "verdict": "fixed", "reason": "removed the 'outlandish' impression; note that bunshun reports black round the eyes beside white highlights"}
+{"key": "makeup:manba", "verdict": "fixed", "reason": "removed the 'monster-like' impression"}
+{"key": "makeup:kurogyaru", "verdict": "fixed", "reason": "removed the 'flashy' impression"}
+{"key": "makeup:shirogyaru", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:himegyaru", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:agejo", "verdict": "fixed", "reason": "removed 'sexy'"}
+{"key": "makeup:igari", "verdict": "fixed", "reason": "removed restrained eyes and 'bashful'; 宿醉妝/숙취 split into its own row; lady.khan forbids reprinting (keep link, no quote)"}
+{"key": "makeup:shukuzui", "verdict": "fixed", "reason": "new row split from igari as a different word; unverified (no Japanese page; Korean and Chinese pages call it the same look as Igari)"}
+{"key": "makeup:showa-idol", "verdict": "fixed", "reason": "'approachable' replaced by the page's 'natural'"}
+{"key": "makeup:bubble", "verdict": "fixed", "reason": "removed 'strong-willed'"}
+{"key": "makeup:yurufuwa", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:y2k", "verdict": "fixed", "reason": "removed 'playful'"}
+{"key": "makeup:takoukan", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:chiborg", "verdict": "fixed", "reason": "removed upward angle, shading/highlight and 'hard to approach' (not said of this word)"}
+{"key": "makeup:chuugoku", "verdict": "fixed", "reason": "removed 'outlined' lips; added under-eye red shadow and shading that the pages state"}
+{"key": "makeup:douyin", "verdict": "ok", "reason": "unverified: English sources only"}
+{"key": "makeup:hanxi", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:rixi", "verdict": "fixed", "reason": "'gentle' replaced by the page's 'pure'"}
+{"key": "makeup:zhongshi", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:kuromi", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:dungan", "verdict": "fixed", "reason": "brow wording follows the page (slight droop)"}
+{"key": "makeup:qingtai", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:fugu-meigui", "verdict": "fixed", "reason": "lashes follow the page (long, dense) instead of 'separated'"}
+{"key": "makeup:fugu-nvling", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:natural-ja", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:office", "verdict": "fixed", "reason": "removed restatement ('nothing showy', 'worn for work'); checked against book p96"}
+{"key": "makeup:ofero", "verdict": "fixed", "reason": "removed 'sultry/sexy'; checked against book p118"}
+{"key": "makeup:nekogao", "verdict": "ok", "reason": "statements found on the cited pages"}
+{"key": "makeup:inugao", "verdict": "ok", "reason": "statements found on the cited pages"}
