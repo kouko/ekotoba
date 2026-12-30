@@ -5361,3 +5361,100 @@
 {"key": "colour-combination:obangsaek_ko", "names": {"ko": {"value": "오방색", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/12086"}}}
 {"key": "colour-combination:murasaki_no_nioi_ja", "names": {"ja": {"value": "紫の匂", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/かさねの色目"}}}
 {"key": "colour-combination:tricolore_fr", "names": {"en": {"value": "French tricolour", "source": "web-page", "url": "https://www.elysee.fr/la-presidence/le-drapeau-francais"}}}
+{"key": "colour:ja_tokiiro", "names": {"ja": {"value": "鴇色", "source": "web-page", "url": "https://irocore.com/tokiiro/"}}}
+{"key": "colour:ja_tsutsujiiro", "names": {"ja": {"value": "躑躅色", "source": "web-page", "url": "https://irocore.com/tutuji-iro/"}}}
+{"key": "colour:ja_sakurairo", "names": {"ja": {"value": "桜色", "source": "web-page", "url": "https://irocore.com/sakura-iro/"}, "en": {"value": "Cherry blossom color", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan"}}}
+{"key": "colour:ja_barairo", "names": {"ja": {"value": "薔薇色", "source": "web-page", "url": "https://irocore.com/bara-iro/"}}}
+{"key": "colour:ja_karakurenai", "names": {"ja": {"value": "唐紅", "source": "web-page", "url": "https://irocore.com/karakurenai-2/"}}}
+{"key": "colour:ja_sangoiro", "names": {"ja": {"value": "珊瑚色", "source": "web-page", "url": "https://irocore.com/sango-iro/"}, "en": {"value": "Coral color", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan"}}}
+{"key": "colour:ja_kobaiiro", "names": {"ja": {"value": "紅梅色", "source": "web-page", "url": "https://irocore.com/kobai-iro/"}}}
+{"key": "colour:ja_momoiro", "names": {"ja": {"value": "桃色", "source": "web-page", "url": "https://irocore.com/momo-iro/"}, "zh": {"value": "桃紅", "source": "web-page", "url": "https://www.moedict.tw/%E6%A1%83%E7%B4%85"}, "en": {"value": "Pink", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E6%A1%83%E8%89%B2-momoiro"}}}
+{"key": "colour:ja_beniiro", "names": {"ja": {"value": "紅色", "source": "web-page", "url": "https://irocore.com/beni-iro/"}}}
+{"key": "colour:ja_beniaka", "names": {"ja": {"value": "紅赤", "source": "web-page", "url": "https://irocore.com/beniaka/"}}}
+{"key": "colour:ja_enjiiro", "names": {"ja": {"value": "臙脂色", "source": "web-page", "url": "https://irocore.com/enji-iro/"}}}
+{"key": "colour:ja_suou", "names": {"ja": {"value": "蘇芳", "source": "web-page", "url": "https://irocore.com/suo/"}}}
+{"key": "colour:ja_akaneiro", "names": {"ja": {"value": "茜色", "source": "web-page", "url": "https://irocore.com/akane-iro/"}, "en": {"value": "madder red", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/5226"}}}
+{"key": "colour:ja_aka", "names": {"ja": {"value": "赤", "source": "web-page", "url": "https://irocore.com/aka/"}, "en": {"value": "Red", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%B5%A4-aka"}}}
+{"key": "colour:ja_shuiro", "names": {"ja": {"value": "朱色", "source": "web-page", "url": "https://irocore.com/shu-iro/"}, "en": {"value": "Vermilion", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E6%9C%B1%E8%89%B2-shuiro"}}}
+{"key": "colour:ja_benikabairo", "names": {"ja": {"value": "紅樺色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%B4%85%E6%A8%BA%E8%89%B2"}}}
+{"key": "colour:ja_benihi", "names": {"ja": {"value": "紅緋", "source": "web-page", "url": "https://irocore.com/benihi/"}}}
+{"key": "colour:ja_entaniro", "names": {"ja": {"value": "鉛丹色", "source": "web-page", "url": "https://irocore.com/entan-iro/"}}}
+{"key": "colour:ja_beniebicha", "names": {"ja": {"value": "紅海老茶", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E7%B4%85%E6%B5%B7%E8%80%81%E8%8C%B6-beniebicha"}}}
+{"key": "colour:ja_tobiiro", "names": {"ja": {"value": "鳶色", "source": "web-page", "url": "https://irocore.com/tobi-iro/"}}}
+{"key": "colour:ja_azukiiro", "names": {"ja": {"value": "小豆色", "source": "web-page", "url": "https://irocore.com/azuki-iro/"}}}
+{"key": "colour:ja_bengarairo", "names": {"ja": {"value": "弁柄色", "source": "web-page", "url": "https://irocore.com/bengara-iro2/"}}}
+{"key": "colour:ja_ebicha", "names": {"ja": {"value": "海老茶", "source": "web-page", "url": "https://irocore.com/ebicha2/"}}}
+{"key": "colour:ja_kinaka", "names": {"ja": {"value": "金赤", "source": "web-page", "url": "https://irocore.com/benihi/"}}}
+{"key": "colour:ja_akacha", "names": {"ja": {"value": "赤茶", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/akachairo"}}}
+{"key": "colour:ja_akasabiiro", "names": {"ja": {"value": "赤錆色", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%B5%A4%E9%8C%86%E8%89%B2-akasabiiro"}}}
+{"key": "colour:ja_ouni", "names": {"ja": {"value": "黄丹", "source": "web-page", "url": "https://irocore.com/oni/"}}}
+{"key": "colour:ja_akadaidai", "names": {"ja": {"value": "赤橙", "source": "web-page", "url": "https://irocore.com/akadaidai/"}, "en": {"value": "Carrot Orange", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%B5%A4%E6%A9%99-akadaidai"}}}
+{"key": "colour:ja_kakiiro", "names": {"ja": {"value": "柿色", "source": "web-page", "url": "https://irocore.com/kaki-iro-2/"}}}
+{"key": "colour:ja_nikkeiiro", "names": {"ja": {"value": "肉桂色", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%82%89%E6%A1%82%E8%89%B2-nikkeiiro"}}}
+{"key": "colour:ja_kabairo", "names": {"ja": {"value": "樺色", "source": "web-page", "url": "https://irocore.com/kaba-iro/"}}}
+{"key": "colour:ja_rengairo", "names": {"ja": {"value": "煉瓦色", "source": "web-page", "url": "https://irocore.com/renga-iro/"}}}
+{"key": "colour:ja_sabiiro", "names": {"ja": {"value": "錆色", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E9%8C%86%E8%89%B2-sabiiro"}}}
+{"key": "colour:ja_hihadairo", "names": {"en": {"value": "Cypress bark color", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan"}, "ja": {"value": "檜皮色", "url": "https://ja.wikipedia.org/wiki/%E6%AA%9C%E7%9A%AE%E8%89%B2", "source": "web-page"}}}
+{"key": "colour:ja_kuriiro", "names": {"ja": {"value": "栗色", "source": "web-page", "url": "https://irocore.com/kuri-iro/"}, "zh": {"value": "栗色", "source": "web-page", "url": "https://www.moedict.tw/%E6%A0%97%E8%89%B2"}}}
+{"key": "colour:ja_kiaka", "names": {"ja": {"value": "黄赤", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E9%BB%84%E8%B5%A4-kiaka"}}}
+{"key": "colour:ja_taishairo", "names": {"ja": {"value": "代赭", "source": "web-page", "url": "https://irocore.com/taisha-iro/"}, "en": {"value": "Red ochre color", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan"}}}
+{"key": "colour:ja_rakudairo", "names": {"ja": {"value": "駱駝色", "source": "web-page", "url": "https://irocore.com/rakuda-iro/"}, "zh": {"value": "駝色", "source": "web-page", "url": "https://www.moedict.tw/%E9%A7%9D%E8%89%B2"}}}
+{"key": "colour:ja_kicha", "names": {"ja": {"value": "黄茶", "source": "web-page", "url": "https://irocore.com/kicha/"}}}
+{"key": "colour:ja_hadairo", "names": {"ja": {"value": "肌色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%82%8C%E8%89%B2"}}}
+{"key": "colour:ja_daidaiiro", "names": {"ja": {"value": "橙色", "source": "web-page", "url": "https://irocore.com/daidai-iro/"}, "zh": {"value": "橙色", "source": "web-page", "url": "https://www.moedict.tw/%E6%A9%99%E8%89%B2"}, "en": {"value": "Orange", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E6%A9%99%E8%89%B2-daidaiiro"}}}
+{"key": "colour:ja_haicha", "names": {"ja": {"value": "灰茶", "source": "web-page", "url": "https://irocore.com/haicha/"}}}
+{"key": "colour:ja_chairo", "names": {"ja": {"value": "茶色", "source": "web-page", "url": "https://irocore.com/cha-iro/"}, "zh": {"value": "棕色", "source": "web-page", "url": "https://www.moedict.tw/%E6%A3%95%E8%89%B2"}, "en": {"value": "Brown", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E8%8C%B6%E8%89%B2-chairo"}}}
+{"key": "colour:ja_kogecha", "names": {"ja": {"value": "焦茶", "source": "web-page", "url": "https://irocore.com/kogecha/"}}}
+{"key": "colour:ja_koujiiro", "names": {"ja": {"value": "柑子色", "source": "web-page", "url": "https://irocore.com/kouji-iro/"}}}
+{"key": "colour:ja_anzuiro", "names": {"ja": {"value": "杏色", "source": "web-page", "url": "https://irocore.com/anzu-iro/"}, "en": {"value": "Apricot", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E6%9D%8F%E8%89%B2-anzuiro"}}}
+{"key": "colour:ja_mikaniro", "names": {"ja": {"value": "蜜柑色", "source": "web-page", "url": "https://irocore.com/mikan-iro/"}}}
+{"key": "colour:ja_kachiiro", "names": {"ja": {"value": "褐色", "source": "web-page", "url": "https://irocore.com/kachiiro-2/"}}}
+{"key": "colour:ja_tsuchiiro", "names": {"ja": {"value": "土色", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E5%9C%9F%E8%89%B2-tsuchiiro"}, "zh": {"value": "土色", "source": "web-page", "url": "https://www.moedict.tw/%E5%9C%9F%E8%89%B2"}}}
+{"key": "colour:ja_komugiiro", "names": {"ja": {"value": "小麦色", "source": "web-page", "url": "https://irocore.com/komugi-iro/"}}}
+{"key": "colour:ja_kohakuiro", "names": {"ja": {"value": "琥珀色", "source": "web-page", "url": "https://irocore.com/kohaku-iro/"}, "zh": {"value": "琥珀色", "source": "web-page", "url": "https://www.moedict.tw/%E7%90%A5%E7%8F%80%E8%89%B2"}, "en": {"value": "Amber color", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan"}}}
+{"key": "colour:ja_kincha", "names": {"ja": {"value": "金茶", "source": "web-page", "url": "https://irocore.com/kincha/"}}}
+{"key": "colour:ja_tamagoiro", "names": {"ja": {"value": "卵色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%8D%B5%E8%89%B2"}}}
+{"key": "colour:ja_yamabukiiro", "names": {"ja": {"value": "山吹色", "source": "web-page", "url": "https://irocore.com/yamabuki-iro/"}}}
+{"key": "colour:ja_oudoiro", "names": {"ja": {"value": "黄土色", "source": "web-page", "url": "https://irocore.com/odo-iro/"}, "zh": {"value": "土黃色", "source": "web-page", "url": "https://www.moedict.tw/%E5%9C%9F%E9%BB%83%E8%89%B2"}, "en": {"value": "Yellow Ocher", "source": "web-page", "url": "https://irocore.com/odo-iro/"}}}
+{"key": "colour:ja_kuchibairo", "names": {"ja": {"value": "朽葉色", "source": "web-page", "url": "https://irocore.com/kuchiba-iro/"}}}
+{"key": "colour:ja_himawariiro", "names": {"ja": {"value": "向日葵色", "source": "web-page", "url": "https://irocore.com/himawari-iro/"}}}
+{"key": "colour:ja_ukoniro", "names": {"ja": {"value": "鬱金色", "source": "web-page", "url": "https://irocore.com/ukon-iro/"}}}
+{"key": "colour:ja_sunairo", "names": {"ja": {"value": "砂色", "source": "web-page", "url": "https://irocore.com/suna-iro/"}, "en": {"value": "Beige", "source": "web-page", "url": "https://colors.japanesewithanime.com/japanese-colors/%E7%A0%82%E8%89%B2-sunairo"}}}
+{"key": "colour:ja_karashiiro", "names": {"ja": {"value": "芥子色", "source": "web-page", "url": "https://irocore.com/karashi-iro/"}}}
+{"key": "colour:dan_zh", "names": {"zh": {"value": "丹", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9"}}}
+{"key": "colour:rubaise_zh", "names": {"zh": {"value": "乳白色", "source": "web-page", "url": "https://en.wiktionary.org/wiki/乳白"}, "en": {"value": "milky white", "source": "web-page", "url": "https://en.wiktionary.org/wiki/乳白"}}}
+{"key": "colour:kaqise_zh", "names": {"zh": {"value": "卡其色", "source": "web-page", "url": "https://en.wiktionary.org/wiki/卡其色"}, "en": {"value": "khaki", "source": "web-page", "url": "https://en.wiktionary.org/wiki/卡其色"}}}
+{"key": "colour:kafeise_zh", "names": {"zh": {"value": "咖啡色", "source": "web-page", "url": "https://www.moedict.tw/咖啡色"}, "en": {"value": "coffee", "source": "web-page", "url": "https://en.wiktionary.org/wiki/咖啡色"}}}
+{"key": "colour:pinhong_zh", "names": {"zh": {"value": "品紅", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9"}, "en": {"value": "magenta", "source": "web-page", "url": "https://en.wiktionary.org/wiki/品紅"}}}
+{"key": "colour:tuhuang_zh", "names": {"zh": {"value": "土黃", "source": "web-page", "url": "https://www.moedict.tw/土黃"}, "en": {"value": "ochre", "source": "web-page", "url": "https://en.wiktionary.org/wiki/土黃"}}}
+{"key": "colour:molv_zh", "names": {"zh": {"value": "墨綠", "source": "web-page", "url": "https://www.moedict.tw/墨綠"}, "en": {"value": "dark green", "source": "web-page", "url": "https://en.wiktionary.org/wiki/墨綠"}}}
+{"key": "colour:mose_zh", "names": {"zh": {"value": "墨色", "source": "web-page", "url": "https://en.wiktionary.org/wiki/墨色"}, "en": {"value": "ink color", "source": "web-page", "url": "https://en.wiktionary.org/wiki/墨色"}}}
+{"key": "colour:dahong_zh", "names": {"zh": {"value": "大紅", "source": "web-page", "url": "https://www.moedict.tw/大紅"}, "en": {"value": "scarlet", "source": "web-page", "url": "https://en.wiktionary.org/wiki/大紅"}}}
+{"key": "colour:tianshuibi_zh", "names": {"zh": {"value": "天水碧", "source": "web-page", "url": "https://www.chinanews.com.cn/cul/2022/04-12/9726146.shtml"}}}
+{"key": "colour:tianpiao_zh", "names": {"zh": {"value": "天縹", "source": "web-page", "url": "https://jointpublishing.com/wp-content/uploads/2024/10/9789620447716-text.pdf"}}}
+{"key": "colour:tianlan_zh", "names": {"zh": {"value": "天藍", "source": "web-page", "url": "https://en.wiktionary.org/wiki/天藍"}, "en": {"value": "sky blue", "source": "web-page", "url": "https://en.wiktionary.org/wiki/天藍"}}}
+{"key": "colour:yaohuang_zh", "names": {"zh": {"value": "姚黃", "source": "web-page", "url": "https://www.chunghwabook.com.hk/upload/files/2025/07_05/85788eda7a735dfcf1adfb19a2296042.pdf"}}}
+{"key": "colour:guanlv_zh", "names": {"zh": {"value": "官綠", "source": "web-page", "url": "https://zh.wikisource.org/wiki/%E5%A4%A9%E5%B7%A5%E9%96%8B%E7%89%A9/%E8%AB%B8%E8%89%B2%E8%B3%AA%E6%96%99"}}}
+{"key": "colour:baolan_zh", "names": {"zh": {"value": "寶藍", "source": "web-page", "url": "https://www.moedict.tw/寶藍"}, "en": {"value": "sapphire blue", "source": "web-page", "url": "https://en.wiktionary.org/wiki/寶藍"}}}
+{"key": "colour:tong_zh", "names": {"zh": {"value": "彤", "source": "web-page", "url": "https://www.moedict.tw/彤"}, "en": {"value": "vermilion", "source": "web-page", "url": "https://en.wiktionary.org/wiki/彤"}}}
+{"key": "colour:minghuang_zh", "names": {"zh": {"value": "明黃", "source": "web-page", "url": "https://en.wiktionary.org/wiki/明黃"}, "en": {"value": "bright yellow", "source": "web-page", "url": "https://en.wiktionary.org/wiki/明黃"}}}
+{"key": "colour:mushanzi_zh", "names": {"zh": {"value": "暮山紫", "source": "web-page", "url": "https://www.jiemian.com/article/6232694.html"}}}
+{"key": "colour:muyunhui_zh", "names": {"zh": {"value": "暮雲灰", "source": "web-page", "url": "https://www.chunghwabook.com.hk/upload/files/2025/07_05/457e1ef4aed67712801309c7bc02fb7a.pdf"}}}
+{"key": "colour:yuebai_zh", "names": {"zh": {"value": "月白", "source": "web-page", "url": "https://www.moedict.tw/月白"}}}
+{"key": "colour:zhuyin_zh", "names": {"zh": {"value": "朱殷", "source": "web-page", "url": "https://en.wiktionary.org/wiki/朱殷"}, "ja": {"value": "朱殷", "source": "web-page", "url": "https://en.wiktionary.org/wiki/朱殷"}}}
+{"key": "colour:zhusha_zh", "names": {"zh": {"value": "朱砂", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%9C%B1%E7%A0%82"}}}
+{"key": "colour:dongfangjibai_zh", "names": {"zh": {"value": "東方既白", "source": "web-page", "url": "https://www.jiemian.com/article/6232694.html"}}}
+{"key": "colour:songhuase_zh", "names": {"zh": {"value": "松花", "source": "web-page", "url": "https://jointpublishing.com/wp-content/uploads/2024/10/9789620447716-text.pdf"}}}
+{"key": "colour:kuhuang_zh", "names": {"zh": {"value": "枯黃", "source": "web-page", "url": "https://www.moedict.tw/枯黃"}}}
+{"key": "colour:zhehuang_zh", "names": {"zh": {"value": "柘黃", "source": "web-page", "url": "https://www.thepaper.cn/newsDetail_forward_9667385"}}}
+{"key": "colour:lise_zh", "names": {"zh": {"value": "栗色", "source": "web-page", "url": "https://www.moedict.tw/栗色"}, "en": {"value": "chestnut brown", "source": "web-page", "url": "https://en.wiktionary.org/wiki/栗色"}}}
+{"key": "colour:taohong_zh", "names": {"zh": {"value": "桃紅", "source": "web-page", "url": "https://www.moedict.tw/桃紅"}, "en": {"value": "pink", "source": "web-page", "url": "https://en.wiktionary.org/wiki/桃紅"}}}
+{"key": "colour:zongse_zh", "names": {"zh": {"value": "棕色", "source": "web-page", "url": "https://www.moedict.tw/棕色"}, "en": {"value": "brown", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棕色"}}}
+{"key": "colour:zaohong_zh", "names": {"zh": {"value": "棗紅", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棗紅"}, "en": {"value": "claret", "source": "web-page", "url": "https://en.wiktionary.org/wiki/棗紅"}}}
+{"key": "colour:yangfeise_zh", "names": {"zh": {"value": "楊妃色", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%AD%E5%9B%BD%E4%BC%A0%E7%BB%9F%E8%89%B2%E5%BD%A9"}}}
+{"key": "colour:ganlanlv_zh", "names": {"zh": {"value": "橄欖綠", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/%E6%A9%84%E6%AC%96%E7%BB%BF"}}}
+{"key": "colour:juhong_zh", "names": {"zh": {"value": "橘紅", "source": "web-page", "url": "https://www.moedict.tw/橘紅"}}}
+{"key": "colour:juhuang_zh", "names": {"zh": {"value": "橘黃", "source": "web-page", "url": "https://www.moedict.tw/橘黃"}}}
+{"key": "colour:chengse_zh", "names": {"zh": {"value": "橙色", "source": "web-page", "url": "https://www.moedict.tw/橙色"}, "en": {"value": "orange", "source": "web-page", "url": "https://en.wiktionary.org/wiki/橙色"}}}
+{"key": "colour:xinghuang_zh", "names": {"zh": {"value": "杏黃", "source": "web-page", "url": "https://www.moedict.tw/杏黃"}}}
+{"key": "colour:anhong_zh", "names": {"zh": {"value": "暗紅", "source": "web-page", "url": "https://en.wiktionary.org/wiki/暗紅"}, "en": {"value": "dark red", "source": "web-page", "url": "https://en.wiktionary.org/wiki/暗紅"}}}

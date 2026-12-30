@@ -275,7 +275,8 @@ If you find none, return no row and say what you searched.
 `reference_colour` and `colour_sets`, as "Colour names and colour combinations" in part 4 says.
 
 If you cannot meet the rule, do not lower it. Return no row for that value and say
-what you searched; the main agent then takes a spare from part 7.
+what you searched; the main agent then takes a spare from part 7. The texts of colours are an
+exception, which "Colour names and colour combinations" in part 4 gives.
 
 ### Independent
 
@@ -551,7 +552,9 @@ of another culture. Research each word before you judge that two are the same.
 **Names.** Follow **Names** in part 3. Chinese characters that only copy the Japanese name are
 no Chinese name: leave `zh` empty. A romanised word that an English page uses as an English
 word, without explaining it as a foreign reading, is the English name. Any other romanisation
-that a page gives is a reading.
+that a page gives is a reading. Two entries of one culture never have the same main name, not
+even in different languages: when pages call two colours "beige", give the name to the closer
+one and leave it empty in the other.
 
 **How a word gets its rows.** A new word is first created with `pipeline.maintain add-words`;
 its row, with `subcategory`, `names`, `references` and a `visual_traits` text in at least one
@@ -559,7 +562,9 @@ language, is described in `.agents/skills/enrich-lexicon/SKILL.md`. Then the row
 by the id it got. `add-words` also stores the trait and background texts of its row in
 `research.jsonl`, with the language of each text as `origin_language`. Your full row for the
 same id, field and language takes the place of that stored row; the main agent deletes the old
-one, because the build refuses two. For a word that is held, the main agent adds the culture:
+one, because the build refuses two. Return a full row for every text of the new word, the
+`visual_traits` included, because a checker sees only full rows. For a word that
+is held, the main agent adds the culture:
 `uv run python -m pipeline.maintain correct ek-999001 secondary_categories --add colour-name/european --by ai`,
 then confirms it after a check with `confirm ek-999001 secondary_categories --by ai`, which
 prints the hash to repeat as `--hash`. For a core word, such as one of
@@ -582,7 +587,7 @@ the words to enter, with the pages that name them. The main agent sets `outcome`
 | `pending` | nobody has researched it yet; the test counts these in a warning | null | why it waits |
 | `added` | it has a new entry | the key of the entry | null |
 | `held` | an entry that was there before is this colour | the id of the entry | null |
-| `left-out` | it gets no entry | null | why, with what was searched |
+| `left-out` | it gets no entry | null | why, with what was searched. A dictionary page that does not exist is no search: without a web search the word stays `pending` |
 
 `row` names the row. Two rows of one culture with the same name are told apart there, as in
 `korean/colour/감색 (first variant)`; research decides whether they are two colours.
@@ -591,15 +596,17 @@ the words to enter, with the pages that name them. The main agent sets `outcome`
 colours the table replaces what they say about content. Their rules on evidence still hold:
 every statement stands on a page, a cause is joined to a result only where a page joins them,
 and no word stands that shows nothing. All four texts follow the rule of part 3 on two sources
-and two languages. A page about the pigment or dye supports an entry only when a page connects
-that material with this colour name.
+and two languages. When, after a search in both languages, the pages do support a text but are
+too few or all in one language, return the row with those pages: it is published as 未查證.
+Cite no page that supports nothing in the row. A page about the pigment or dye supports an entry only
+when a page connects that material with this colour name.
 
 | field | what it says |
 |---|---|
 | `visual_traits` of a colour | hue, then lightness, then vividness, then the difference from a close colour that the text names, if a page makes that comparison. No history, no meaning, no hex value |
 | `visual_traits` of a combination | how the set looks as a whole and where each colour lies |
 | `historical_background` | what the colour was made from, who used it for what and when, and how it came from or went to another culture. For a combination, its uses and history |
-| `name_origin` | where the word itself comes from, such as a mineral, plant, place or person. Accounts that differ stand side by side, each with who tells it. An account without evidence is called one: 俗說, 俗説, "a folk account". How a colour was used is background, not name origin |
+| `name_origin` | where the word itself comes from, such as a mineral, plant, place or person. Accounts that differ stand side by side, each with who tells it. An account without evidence is called one: 俗說, 俗説, "a folk account". How a colour was used is background, not name origin. A page must say that the name comes from the thing or name what the word means; "a brown like coffee" only compares, so it gives no row |
 | `cultural_meaning` | what the colour stood for, with the time, the region and the occasion of each meaning. A meaning without these is left out or gets the limit that the page gives |
 
 `name_origin`, `cultural_meaning` and `historical_background` each need `zh`, `ja` and `en`, or
@@ -631,7 +638,10 @@ it. No page: no row, never a guess. Give the same value once, with all its pages
   whole century, 1701 to 1800. `fashion` needs
   `from`; `to` is null when the end is unknown. "In use under the Ming" proves only that it
   existed by the end of the Ming: `from` null, `to` 1644. "First made under the Ming" gives
-  1368 to 1644. "Since ancient times" gives no row. For an era that the table lacks and whose
+  1368 to 1644, and so does a name "since the Ming" or "seen from the Ming on". When the page
+  also dates a book or a law that has the name, `from` is null and `to` is that year. A page
+  that names only an undated book or a treasure house gives no row, even if you know its age.
+  "Since ancient times" gives no row. For an era that the table lacks and whose
   years the page does not give, write no row and tell the main agent, with a page for its years.
 - **`readings`**: a romanised reading of the name, as the page spells it, for this word. The
   `language` of the row is that of the name it reads: `zh`, `ja` or `ko`. Never romanise a
@@ -677,7 +687,8 @@ meaning, the name origin, a region or a period, the file
 compare it with the source. The texts themselves stay in our own words.
 
 - Copy the passage word for word in the language of the page. Never translate, shorten, join
-  or correct it. Only runs of white space may become one space.
+  or correct it. Only runs of white space may become one space. Two cells of a table are not
+  one passage.
 - At most 300 characters. Choose the passage that carries the most of our text, at its true
   scope: from a page about one work, take no sentence that sounds general.
 - A quote counts only when a program finds it in the text of the downloaded page, because a
@@ -687,7 +698,8 @@ compare it with the source. The texts themselves stay in our own words.
   and so is a notice that reprinting needs permission, unless the terms allow lawful
   quotation. The user decided this on 2026-12-24.
 - A ban on a page holds in every row that cites the page, whatever the entry or field. A ban
-  in the terms of a site holds for all its pages.
+  in the terms of a site holds for all its pages. Found so far among the colour pages:
+  `irocore.com` and `chinanews.com.cn`.
 - No quote from pixiv, Danbooru or 《画风图鉴》.
 - Without a quote, `quote` is null and `reason` says why, in one of these texts, copied exactly:
 
@@ -779,6 +791,10 @@ For each row:
    independent pages that you could read.
 7. Check that the independent pages still meet the rule in part 3, which for the
    one-source fields of colours is one page. If not, the result is not `supported`.
+   For a text of a colour, begin the `reason` with `rule:` when this is the only fault, and with
+   `content:` when a statement fails too. After `rule:` alone the main agent keeps the row with
+   the pages in `independent` and stores the check as `supported`; the build still shows the
+   value as 未查證, because it counts hosts and languages itself.
 
 | `result` | When | `reason` |
 |---|---|---|
