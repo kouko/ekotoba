@@ -122,3 +122,19 @@ Tests (selected, not the full suite):
 - Older defect: `show ek-004131` prints 日文名稱 エギョサル (tagdb-updater) and 日文同義詞 涙袋.
 - Unchecked name citations (as reported by the station, not re-checked here): six maquia pages block automated reading; five book citations.
 
+## Re-run on 2026-12-30, at a7b4722
+
+Range `5444c41..a7b4722`: the report and evidence commit, and the intent's `status:` line. Setup: `git worktree add --detach <scratch>/accept-a7b4722 a7b4722`; `claude plugin validate plugin` -> "Validation passed with warnings"; lookup run from the copy.
+
+Tests (selected, not the full suite):
+`uv run pytest tests/test_real_dataset.py -q -n auto -k "book or outcome or added or name or make or minors or old or snapshot or held or look"` -> `90 passed, 1 skipped`.
+
+- 1: carried over — the range changes no data or review list.
+- 2: re-tested — `search` for the eight re-cited names finds each entry; 韓系妝, 韓国メイク, Korean makeup -> ek-015196; 偽素顏妝 -> ek-015490; 港風妝 -> ek-015482; 古風妝 -> 找不到相符的詞. The other names listed in earlier sections were not searched again.
+- 3: re-tested — `show` of the eight re-cited entries prints the source URL and 已查證 or 未查證.
+- 4: carried over — no text changed.
+- 5: re-tested — the quote test passed with the selected tests; `show ek-015204` prints the book, p. 96, ISBN and 不收錄書籍原文.
+- 6: re-tested — script over `git show` of 8a7bec4, b5a022d and a7b4722: 15167 -> 15486, 0 ids lost, 319 added, 0 names or synonyms lost. Snapshot and held-word tests passed.
+- Flow A, Flow B: carried over — no skill file, text or program changed. No chat run in this section.
+- Older defect still present: ek-004131 prints 日文名稱 エギョサル, 日文同義詞 涙袋.
+
