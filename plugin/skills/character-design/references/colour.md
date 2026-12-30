@@ -5,7 +5,7 @@ Choose the character's own colours, those that stay the same from picture to pic
 ## When to decide
 
 1. Note a leading colour early, once motifs and personality are known (双木樹 p.48), as a provisional cue when it affects the whole form; settle it in the refinement package. It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
-2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
+2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Delegate hue-scheme/colourway exploration, value-hierarchy checks, and exterior-visible accent checks to `color-design` by skill name (pass hair/eye/skin colours, special/identifying colours, and face-dominance priority; never cross-read sibling files). For plain characters or single-garment/colour local edits, stay on the simplified local path instead of invoking full multi-colourway exploration. Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## A special colour
 
