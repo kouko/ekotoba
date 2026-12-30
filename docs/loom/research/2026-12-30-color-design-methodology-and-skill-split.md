@@ -11,7 +11,7 @@ tags: [loom/research]
 
 ## Question
 
-Should colour design be extracted into a standalone cross-cutting skill (`color-design`) shared by `costume-design`, `character-design`, and future `appearance-design` (plus optional `concept-design`), and which industry colour-design practices should govern its workflow?
+Should colour design be extracted into a standalone cross-cutting skill (`color-design`) shared by `costume-design`, `character-design`, and future `appearance-design` (plus optional `concept-design`), should colour vocabulary be copied out of `visual-lexicon`, and which industry and reference-book colour-design rules should govern its workflow?
 
 ## Context & gap observed
 
@@ -21,33 +21,52 @@ During dogfooding of the newly merged `costume-design` skill (PR #46, `124862a`)
 - Consequently, two adjacent low-value, low-saturation colours (dark pine green and grey-brown) were paired on the exterior, while the only high-contrast pattern (off-white & charcoal houndstooth) was hidden inside the lining (`羽裏`).
 - Once `appearance-design` (story-free visual base) is extracted in Phase 2, three skills (`character-design`, `appearance-design`, `costume-design`) will all need colour-scheme generation, area-share rules, and value/accent checks.
 
-## Findings from industry & art-practice sources
+## Findings from 5 reference books + anime industry practice
 
-1. **Value hierarchy first (Squint / Monochrome test)**:
-   - Concept art and competitive game-art guides (Riot Games / Overwatch character readability discussions; Japanese `カラーラフ` practice) converge on checking **value separation in grayscale** before judging hues.
-   - Adjacent structural parts (e.g. body vs collar band, coat vs undershirt, hair vs collar) must separate in value so the silhouette and parts do not merge at thumbnail size.
-   - Highest value contrast belongs around the focal point (face/upper torso for characters; front/chest focal band for standalone garments).
-2. **PCCS tone unification + single-tone break**:
-   - Japanese illustration practice uses PCCS tone groups (lightness + saturation combined: `vivid`, `pale`, `dull`, `deep`, `dark`, `grayish`) to keep 2–3 core hues harmonious.
-   - A deliberate **single-tone break** on the 5–10% accent color creates clear focal pop without fragmenting the overall palette.
-3. **Gamut masking (James Gurney) + hue schemes + area shares**:
-   - Restricting palette choices to a geometric mask on the colour wheel prevents muddy or chaotic palettes.
-   - Common area-share starting points: `70:25:5` / `60:30:10` (three roles), `80:20` / `70:30` (two colours, one leading), `90:10` (monochrome/neutral + point), `50:50` (two halves), near-`100` (all-one-colour with material/value depth).
-4. **Colorways & multi-variant comparison workflow**:
-   - Production concept art pipelines rarely lock the first palette. They lock silhouette, seams, and fabric finishes first, then generate **2–3 distinct colourway variants** (e.g. analogous/canonical, complementary/contrast, neutral+accent) for side-by-side comparison.
-   - Separate variant needs include team/faction palettes (shared unifying tone/accent, non-colliding lead hues) and environment/mood variants.
+### 1. 『マンガキャラ＆世界観が引き立つ！ 配色アイデア帳』 (pp. 14–24, 57)
+- **Unity vs. variation dual axis (pp. 18–19):** Close hues → separate tones; close tones → separate hues. When both are far apart, enforce area hierarchy. Avoid the ambiguous mid-hue-gap × similar-tone zone.
+- **Clear vs. dull discipline (`清濁あわせもたず`, p. 15):** Pair clear tints/shades (`b`, `lt+`, `p+`, `dp`, `dk`) together and dull/greyish tones (`sf`, `d`, `ltg`, `g`) together; when mixing, lock a `7:3` dominance ratio.
+- **Vertical value placement (p. 20):** Top-light / bottom-dark feels stable, natural, and formal; top-dark / bottom-light creates dynamic tension and motion.
+- **Natural vs. Complex Harmony (p. 21):** Yellow-side brighter / blue-violet-side darker reads natural and approachable; inverting that rule yields fresh, avant-garde character palettes.
+- **Base colour temperature (Yellow Base / Blue Base, pp. 22–23):** Aligning hues to a shared warm or cool base unifies multi-colour palettes and cues season/era mood.
 
-## Architectural decision
+### 2. 松岡伸治『イラスト、漫画のための配色教室』 (pp. 28–33, 52–53, 76–77, 82–83)
+- **70:25:5 area ratio & accent geometry (pp. 52–53):** Centered accents read static; off-center accents add motion; split accents must be clustered rather than evenly scattered.
+- **Team / multi-character eye-flow (p. 53):** On a shared low-chroma base across a group, placing the same accent hue at varying heights guides the viewer's eye smoothly across characters.
+- **Age tone progression (pp. 32–33):** Keeping the same hue while lowering value and saturation naturally ages a character (high-value/pale for children → lower value/chroma and fewer hues for adults/elderly).
+- **Valeur hierarchy & colour volume (`色量`, pp. 76–77, 82–83):** Deep/dark tones carry the largest visual weight (larger than vivid alone); insert balanced white space if volume feels crowded or gaudy.
 
-Extract `color-design` as a **cross-cutting tool skill** (same tier as `motif-expansion` and `visual-lexicon`), rather than a heavy multi-stage orchestrator:
-- **Context-Lock handoff**: callers pass hard constraints so `color-design` never produces "pretty swatches that fail on the actual object":
-  - `costume-design` passes structural zones, area shares, matte/sheen materials, and exterior vs hidden lining.
-  - `character-design` (and future `appearance-design`) passes hair/eye/skin colours, identifying/special colours, and face-dominance constraints.
-  - Optional future `concept-design` caller passes lighting colour temperature and scene key.
-- **Avoids 3-way duplication**: centralizes value hierarchy, PCCS tone, gamut masking, hue schemes, area shares, and colourway comparison in one skill before Phase 2 (`appearance-design`).
-- **Four mandatory checks**: (1) adjacent value separation, (2) exterior-visible accent (hidden linings never count as the sole `重點色`), (3) focal/face dominance, (4) `visual-lexicon` verification with honest `未確認` fallback and no fabricated tags.
+### 3. ダテナオト『イラスト〈光と色彩〉解体新書』 (pp. 2, 18–25, 36–47, 48–54, 56–60)
+- **Exclude achromatics from 70:25:5 (p. 24):** Remove white/black/grey first, then apply 70:25:5 to the remaining chromatic hues.
+- **Hue count vs. contrast inverse rule (p. 2):** Many hues → lower contrast/saturation, higher value; few hues → stronger contrast, higher saturation, lower value.
+- **Avoid pure `#000` / `#FFF` & extreme-saturation bases (pp. 38–39):** Use tinted near-black/near-white and leave headroom for shadow layers (`final darkness = base + shadow`, p. 37).
+- **Halation / clash fixes (pp. 40–42):** High-saturation similar-value complements vibrate; fix with an achromatic buffer or a hue-shifted lookalike.
+- **Skin vs. outfit separation & dark lining (pp. 44, 60):** Separate skin value from adjacent collar/clothing value; darker garment linings help separate body lines from the outer layer.
+
+### 4. 『色の事典 色彩の基礎・配色・使い方』 (pp. 58–59, 75, 77, 84, 90–93, 104–113)
+- **Separation colour (`セパレーション配色`, pp. 92–93):** Insert high-value-contrast achromatic, low-chroma, or metallic piping/belts/collars to either calm clashing complements or sharpen blurry similar-tone edges.
+- **Pattern-scale assimilation vs. contrast (`同化`, p. 110):** Fine pinstripes/small checks visually blend toward the inserted colour at distance; wide stripes amplify contrast.
+- **Area effect (`面積効果`, p. 113):** Large garment areas look brighter and more saturated than small swatches — dial back brightness/saturation when scaling an accent swatch up to a 70% base coat.
+- **Simultaneous value contrast & coloured-shadow effect (`色陰現象`, pp. 104–106, 113):** Account for neckline/skin perception shifts and neutral linings picking up complementary casts beside saturated outer fabrics.
+
+### 5. James Gurney『色彩與光線』 (Ch. 4–7, PDF pp. 86–88, 120–139, 144–163)
+- **7 canonical Gamut Mask shapes (PDF pp. 152–157):** Balanced/Asymmetric Triad, Narrow Triad, Atmospheric Triad, Mood & Accent, Complementary Diamond, Off-Axis Near-Complementary, and Analogous.
+- **Subjective Neutral & limited-palette formula (PDF pp. 123, 147):** Pair one full-chroma hue with two muted hues; mix greys from complements so neutrals harmonize automatically.
+- **Local colour vs. painted colour & Color Scripts (PDF pp. 86–87, 162–163):** Local colour applies only under neutral light; shift gamut mask position/width across scenes or story beats.
+
+### 6. Japanese anime `色彩設計` & `色指定` practice
+- **Normal Color (`ノーマル色`) baseline:** Cap core character colours at **5–10 colours**, avoiding raw 100% primaries so shadows and VFX retain headroom.
+- **Shadow hue-shifting (`1影` / `2影`):** Shift shadow hue and keep/nudge saturation instead of merely pulling brightness toward black (e.g. cool blue-violet ambient tint outdoors; warm red-orange on skin; indigo on cool cloth).
+- **Lighting-variant derivation:** Clone the baseline for Sunset (warmer amber, slightly lower value), Night (cooler blue-violet, lower value/chroma without pitch black), and Flashback (desaturated, higher value).
+- **Color tracing (`色トレス`) & background alignment:** Match interior line art to local dark tones and align darkest shadow depth with background dark values.
+
+## Architectural decisions
+
+1. **Extract `color-design` as a cross-cutting tool skill** (same tier as `motif-expansion` and `visual-lexicon`), using **Context-Lock handoff** from `costume-design`, `character-design`, future `appearance-design`, and optional `concept-design`.
+2. **Keep colour datasets inside `visual-lexicon` (SSOT — zero duplication):** `visual-lexicon` already holds verified colour-scheme entries (`類似色`, `互補色`, `分裂補色`, `三角配色`, `四角配色`, `カマイユ配色`, `フォカマイユ配色`, `ドミナントカラー`, `ドミナントトーン配色`, `トーン・イン・トーン`, `トーン・オン・トーン`, etc.). `color-design` delegates term/tag verification to `visual-lexicon` by skill name instead of copying dataset files.
+3. **Four mandatory checks:** (1) adjacent value separation & halation/separation-trim check, (2) exterior-visible accent (hidden linings never count as the sole `重點色`), (3) focal/face dominance & colour-volume balance, (4) `visual-lexicon` verification with honest `未確認` fallback and zero fabricated tags.
 
 ## Limitations & unknowns
 
-- Web search summaries provide craft guidelines and industry conventions rather than controlled empirical studies.
-- `color-design` rules do not guarantee automated image-generator adherence to exact hex values or subtle PCCS tone steps; visual inspection remains necessary when generating images.
+- Two additional PDFs in the reference folder were not read: `美少女イラストの配色がわかる本` (156 MB, exceeds single-file 100 MB limit) and `色の教科書` (pure scanned PDF with no embedded text layer and unavailable OCR in the read-only sandbox).
+- Book rules and anime production conventions are craft guidelines rather than controlled empirical studies; visual inspection remains necessary when generating images.
