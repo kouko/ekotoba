@@ -1,7 +1,7 @@
 # Colour names and colour combinations — spec
-intent: 2026-12-26-expand-colour-culture@b5650b7
+intent: 2026-12-26-expand-colour-culture@b77c516
 pre-build-review: required — the record format and lookup output that other skills read are extended, a public contract
-confirmed-behavior: 2026-12-30 @3e2ab1c
+confirmed-behavior: 2026-12-30 @b77c516
 
 Terms: a **colour name** is an entry whose main or secondary subcategory is under
 `colour-name/`; it names one colour. A **combination** is an entry under
@@ -80,7 +80,7 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 
 ### Sources and verification
 - `name_origin` says where the name itself comes from; differing accounts are stated side by side, and a folk account without evidence is said to be one. It may carry a supporting quote or paraphrase. user-decided.
-- `visual_traits`, `historical_background`, `name_origin` and `cultural_meaning` follow the current two-source, two-language rule of `inputs/records/guide.md`. A region, period, reading, reference colour or combination account needs one source that states it, checked by a separate checker, else 未查證. agent-decided: a second source is rarely found for these.
+- `visual_traits`, `historical_background`, `name_origin` and `cultural_meaning` follow the current two-source, two-language rule of `inputs/records/guide.md`, with one exception for colour names (not combinations, not other words): research always searches the origin language and a second language; when two sources in two languages are not found, a text that one reliable source supports, confirmed by a separate checker, is verified. A reliable source is a dictionary, an encyclopedia (Wikipedia only in the colour name's origin language), an academic or museum institution, or a named specialist publisher; a page of unknown author, a page that may be AI-written, a shop or a repost is not. user-decided. A region, period, reading, reference colour or combination account needs one source that states it, checked by a separate checker, else 未查證. agent-decided: a second source is rarely found for these.
 - A colour name or combination is marked 已查證 only when traits and background are both verified, else 未查證; each text keeps its own mark, and an empty field never fails the build. `_verifier` in `cli.py`, which reads only the traits, changes for these two categories. A test shall cover verified traits with an empty background: the build passes and the word shows 未查證. agent-decided.
 - `cultural_meaning`, `regions` and `periods` may carry a supporting quote or paraphrase; hex values need none.
 - `inputs/records/guide.md` gains a row format and check rule for every new field.
