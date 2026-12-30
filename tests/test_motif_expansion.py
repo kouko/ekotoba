@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 MOTIF = ROOT / "plugin" / "skills" / "motif-expansion" / "SKILL.md"
 CHARACTER = ROOT / "plugin" / "skills" / "character-design" / "SKILL.md"
+COSTUME = ROOT / "plugin" / "skills" / "costume-design" / "SKILL.md"
 CONCEPT = ROOT / "plugin" / "skills" / "concept-design" / "SKILL.md"
 PLUGIN_JSON = ROOT / "plugin" / ".claude-plugin" / "plugin.json"
 README = ROOT / "README.md"
@@ -50,6 +51,18 @@ def test_plugin_json_and_readme_list_motif_expansion():
     plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
     assert "motif-expansion" in plugin["keywords"]
     assert "motif-expansion" in README.read_text(encoding="utf-8")
+
+
+def test_plugin_json_and_readme_list_costume_design():
+    plugin = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
+    assert "costume-design" in plugin["keywords"]
+    assert "costume-design" in README.read_text(encoding="utf-8")
+
+
+def test_costume_design_no_cross_reading_motif():
+    costume_text = COSTUME.read_text(encoding="utf-8")
+    assert "motif-expansion" in costume_text
+    assert "../motif-expansion/" not in costume_text
 
 
 def test_motif_expansion_includes_mandala_and_random_sampling():
