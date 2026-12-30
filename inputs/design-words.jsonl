@@ -6178,3 +6178,18 @@
 {"key": "colour-combination:noguihongsang_ko", "names": {"ko": {"value": "녹의홍상", "source": "web-page", "url": "https://dh.aks.ac.kr/~katd/wiki/index.php/복식사전:혼례복"}}}
 {"key": "colour-combination:hwanguihongsang_ko", "names": {"ko": {"value": "황의홍상", "source": "web-page", "url": "https://contents.history.go.kr/mobile/km/view.do?levelId=km_012_0050_0030_0010"}}}
 {"key": "colour-combination:sangnokhadan_ko", "names": {"ko": {"value": "상록하단", "source": "web-page", "url": "https://koreascience.kr/article/JAKO201632747976762.do"}}}
+{"key": "colour-combination:tricolore_italiano_eu", "names": {"en": {"value": "Italian tricolour", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flag_of_Italy"}}}
+{"key": "colour-combination:schwarz_rot_gold_eu", "names": {"en": {"value": "Black, red and gold", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flag_of_Germany"}}}
+{"key": "colour-combination:schwarz_weiss_rot_eu", "names": {"en": {"value": "Black, white and red", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flag_of_the_German_Empire"}}}
+{"key": "colour-combination:rojigualda_eu", "names": {"en": {"value": "Rojigualda", "source": "web-page", "url": "https://es.wikipedia.org/wiki/Bandera_de_Espa%C3%B1a"}}}
+{"key": "colour-combination:red_white_and_blue_eu", "names": {"en": {"value": "Red, white and blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/National_colours_of_the_United_Kingdom"}}}
+{"key": "colour-combination:rood_wit_blauw_eu", "names": {"en": {"value": "Red-white-blue", "url": "https://en.wikipedia.org/wiki/Flag_of_the_Netherlands", "source": "web-page"}}}
+{"key": "colour-combination:rot_weiss_rot_eu", "names": {"en": {"value": "Red-white-red", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Flag_of_Austria"}}}
+{"key": "colour-combination:schwarz_gelb_eu", "names": {"en": {"value": "Black and yellow", "url": "https://en.wikipedia.org/wiki/Flag_of_the_Habsburg_monarchy", "source": "web-page"}}}
+{"key": "colour-combination:weiss_blau_eu", "names": {"en": {"value": "White and blue", "url": "https://en.wikipedia.org/wiki/Flag_of_Bavaria", "source": "web-page"}}}
+{"key": "colour-combination:kyanolefki_eu", "names": {"en": {"value": "Blue and white", "url": "https://en.wikipedia.org/wiki/Flag_of_Greece", "source": "web-page"}}}
+{"key": "colour-combination:pan_slavic_colours_eu", "names": {"en": {"value": "Pan-Slavic colours", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pan-Slavic_colors"}}}
+{"key": "colour-combination:buff_and_blue_eu", "names": {"en": {"value": "Buff and blue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Buff_(colour)"}}}
+{"key": "colour-combination:purple_white_and_green_eu", "names": {"en": {"value": "Purple, white and green", "source": "web-page", "url": "https://www.nps.gov/articles/symbols-of-the-women-s-suffrage-movement.htm"}}}
+{"key": "colour-combination:heraldic_tinctures_eu", "names": {"en": {"value": "Heraldic tinctures", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tincture_(heraldry)"}}}
+{"key": "colour-combination:liturgical_colours_eu", "names": {"en": {"value": "Liturgical colours", "source": "web-page", "url": "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/understanding-the-liturgical-colors"}}}
