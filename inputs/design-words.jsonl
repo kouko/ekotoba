@@ -4109,3 +4109,902 @@
 {"key": "type:yeounui_ko-folklore", "names": {"ko": {"value": "여우누이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5910"}}}
 {"key": "type:babo_wonnim_ko-folklore", "names": {"ko": {"value": "바보 원님", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/5819"}}}
 {"key": "type:ureong_gaksi_ko-folklore", "names": {"ko": {"value": "우렁각시", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0039857"}}, "synonyms": {"ko": [{"value": "우렁이각시", "source": "web-page", "url": "https://encykorea.aks.ac.kr/Article/E0039857"}]}}
+{"key": "type:amanojaku_ja_folklore", "names": {"ja": {"value": "天邪鬼", "source": "web-page", "url": "https://kotobank.jp/word/天邪鬼"}}}
+{"key": "type:satori_ja_folklore", "names": {"ja": {"value": "覚", "source": "web-page", "url": "https://kotobank.jp/word/覚-2041"}}}
+{"key": "type:ikiryo_ja_folklore", "names": {"ja": {"value": "生霊", "source": "web-page", "url": "https://kotobank.jp/word/生霊"}}}
+{"key": "type:jorogumo_ja_folklore", "names": {"ja": {"value": "絡新婦", "source": "web-page", "url": "https://yokai.jp/ja/yokai/jorogumo/dentou"}, "en": {"value": "Jorōgumo", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Jorōgumo"}}}
+{"key": "type:bunka_eiyu_folklore", "names": {"ja": {"value": "文化英雄", "source": "web-page", "url": "https://kotobank.jp/word/文化英雄"}}}
+{"key": "type:pasongja_folklore", "names": {"ko": {"value": "파송자", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/6092"}}}
+{"key": "type:yiseng_zh_folklore", "names": {"zh": {"value": "異僧", "source": "web-page", "url": "https://tdr.lib.ntu.edu.tw/handle/123456789/52867"}}}
+{"key": "type:shield_maiden_west_folklore", "names": {"en": {"value": "shield-maiden", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shield-maiden"}}}
+{"key": "type:amazon_west_folklore", "names": {"en": {"value": "Amazon", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Amazons"}}}
+{"key": "type:maenad_west_folklore", "names": {"en": {"value": "maenad", "source": "web-page", "url": "https://www.thecollector.com/maenads-women-bacchus/"}}}
+{"key": "type:father_time_west_folklore", "names": {"en": {"value": "Father Time", "source": "web-page", "url": "https://www.getty.edu/cona/CONAIconographyRecord.aspx?iconid=901001119"}}}
+{"key": "type:gremlin_west_folklore", "names": {"en": {"value": "gremlin", "source": "web-page", "url": "https://www.historynet.com/gremlins/"}}}
+{"key": "type:hag_west_folklore", "names": {"en": {"value": "hag", "source": "web-page", "url": "https://www.mentalfloss.com/language/sleep-paralysis-names-around-the-world"}}}
+{"key": "type:genie_folklore", "names": {"en": {"value": "genie", "source": "web-page", "url": "https://ebsco.com/research-starters/ethnic-and-cultural-studies/jinn-genie"}}}
+{"key": "type:jack_west_folklore", "names": {"en": {"value": "Jack", "source": "web-page", "url": "https://www.dictionary.com/e/jack/"}}}
+{"key": "type:cupid_west_folklore", "names": {"en": {"value": "Cupid", "source": "web-page", "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/cupid-mythology"}}}
+{"key": "type:carnestoltes_west_folklore", "names": {"en": {"value": "Rei Carnestoltes", "source": "web-page", "url": "https://barcelona.cat/culturapopular/en/festivals-and-traditions/festival-characters-and-elements/rei-carnestoltes"}}}
+{"key": "type:china_morena_folklore", "names": {"en": {"value": "china morena", "source": "web-page", "url": "https://larepublica.pe/opinion/2026/08/18/la-mujer-que-no-siempre-fue-mujer-por-percy-maytatristan-hnews-198900"}}}
+{"key": "type:gille_west_folklore", "names": {"en": {"value": "gille", "source": "web-page", "url": "https://www.irishtimes.com/culture/heritage/an-irishman-s-diary-on-a-carnival-s-summons-to-spring-1.2130812"}}}
+{"key": "type:zaldiko_west_folklore", "names": {"en": {"value": "Zaldiko", "source": "web-page", "url": "https://www.sansebastianturismoa.eus/es/blog/basque/3693-los-carnavales-de-euskal-herria"}}}
+{"key": "type:berserker_west_folklore", "names": {"en": {"value": "berserk", "source": "web-page", "url": "https://snl.no/berserker"}}}
+{"key": "type:divine_twins_folklore", "names": {"en": {"value": "divine twins", "source": "web-page", "url": "https://www-current.chs.harvard.edu/?p=170791"}}}
+{"key": "type:gajja_yeongung_folklore", "names": {"ko": {"value": "가짜 영웅", "source": "web-page", "url": "https://www.newdaily.co.kr/site/data/html/2009/04/28/2009042800024.html"}}}
+{"key": "type:oni_ja-folklore", "names": {"ja": {"value": "鬼", "source": "web-page", "url": "https://kotobank.jp/word/鬼-41178"}}}
+{"key": "type:karasu_tengu_ja-folklore", "names": {"ja": {"value": "烏天狗", "source": "web-page", "url": "https://kotobank.jp/word/烏天狗"}}}
+{"key": "type:ubume_ja-folklore", "names": {"ja": {"value": "産女", "source": "web-page", "url": "https://kotobank.jp/word/産女"}, "en": {"value": "ubume", "source": "web-page", "url": "https://bakemono.lib.byu.edu/yokai/ubume/"}}}
+{"key": "type:shiryo_ja-folklore", "names": {"ja": {"value": "死霊", "source": "web-page", "url": "https://kotobank.jp/word/死霊"}}}
+{"key": "type:nurarihyon_ja-folklore", "names": {"en": {"value": "Nurarihyon", "source": "web-page", "url": "https://bakemono.lib.byu.edu/?p=190"}}}
+{"key": "type:grim_reaper_west-folklore", "names": {"en": {"value": "Grim Reaper", "source": "web-page", "url": "https://www.themorning.lk/grim-reaper-the-personification-of-death/"}}}
+{"key": "type:imp_west-folklore", "names": {"en": {"value": "imp", "source": "web-page", "url": "https://www.languagehumanities.org/what-is-an-imp.htm"}}}
+{"key": "type:zarron_west-folklore", "names": {"en": {"value": "Zarrones", "source": "web-page", "url": "https://www.festivalesdeespana.com/festival/carnaval-de-borobia-los-zarrones-borobia"}}}
+{"key": "type:hobby_horse_west-folklore", "names": {"en": {"value": "hobby horse", "source": "web-page", "url": "https://efdss.org/learning/resources/beginners-guides/34-english-folk-costume/2474-efdss-section-13-animals-and-beasts"}}}
+{"key": "type:dhampir_west-folklore", "names": {"en": {"value": "dhampir", "source": "web-page", "url": "https://gamerant.com/dhampir-trope-explained/"}}}
+{"key": "type:sin_eater_west-folklore", "names": {"en": {"value": "sin-eater", "source": "web-page", "url": "https://cymruuncovered.substack.com/p/the-forgotten-tradition-of-sin-eating"}}}
+{"key": "type:cinderella_west-folklore", "names": {"en": {"value": "Cinderella", "source": "web-page", "url": "https://www.dictionary.com/browse/cinderella"}}}
+{"key": "type:jezebel_west-folklore", "names": {"en": {"value": "Jezebel", "source": "web-page", "url": "https://www.dictionary.com/browse/Jezebel"}}}
+{"key": "type:false_hero_folklore", "names": {"en": {"value": "false hero", "source": "web-page", "url": "https://media-studies.com/propp/"}}}
+{"key": "type:donor_folklore", "names": {"en": {"value": "donor", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Donor_(fairy_tale)"}}}
+{"key": "type:longwang_zh-folklore", "names": {"zh": {"value": "龍王", "source": "web-page", "url": "https://www.zdic.net/hant/龍王"}, "en": {"value": "Dragon King", "source": "web-page", "url": "https://mythopedia.com/topics/dragon-king/"}}}
+{"key": "type:sinderella_ko-modern", "names": {"ko": {"value": "신데렐라", "source": "web-page", "url": "https://www.allurekorea.com/?p=33973"}}}
+{"key": "type:crone_west-folklore", "names": {"en": {"value": "Crone", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Crone"}}}
+{"key": "type:santa_claus_west-folklore", "names": {"en": {"value": "Santa Claus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Santa_Claus"}, "ja": {"value": "サンタクロース", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/サンタクロース"}, "ko": {"value": "산타클로스", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/산타클로스"}, "zh": {"value": "聖誕老人", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/聖誕老人"}}, "synonyms": {"zh": [{"value": "耶誕老人", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/聖誕老人"}], "en": [{"value": "Father Christmas", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Santa_Claus"}]}}
+{"key": "type:bogeyman_west-folklore", "names": {"en": {"value": "Bogeyman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bogeyman"}, "ja": {"value": "ブギーマン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ブギーマン"}, "ko": {"value": "보기맨", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/보기맨"}}, "synonyms": {"en": [{"value": "Boogeyman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bogeyman"}]}}
+{"key": "type:kijo_ja-folklore", "names": {"ja": {"value": "鬼女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/鬼女"}}}
+{"key": "type:daitengu_ja-folklore", "names": {"ja": {"value": "大天狗", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/大天狗"}}}
+{"key": "type:hitotsume_kozo_ja-folklore", "names": {"ja": {"value": "一つ目小僧", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/一つ目小僧"}, "en": {"value": "Hitotsume-kozō", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hitotsume-koz%C5%8D"}}}
+{"key": "type:amazon_west-folklore", "names": {"en": {"value": "Amazons", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Amazons"}, "zh": {"value": "亞馬遜人", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/亚马逊人"}}}
+{"key": "type:pixie_west-folklore", "names": {"en": {"value": "Pixie", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pixie"}}}
+{"key": "type:rusalka_west-folklore", "names": {"en": {"value": "Rusalka", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Rusalka"}}}
+{"key": "type:troll_west-folklore", "names": {"en": {"value": "Troll", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Troll"}}}
+{"key": "type:changeling_west-folklore", "names": {"en": {"value": "Changeling", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Changeling"}, "ja": {"value": "取り替え子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/取り替え子"}, "zh": {"value": "調換兒", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/調換兒"}}}
+{"key": "type:fairy_queen_west-folklore", "names": {"en": {"value": "Fairy Queen", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Fairy_Queen"}}, "synonyms": {"en": [{"value": "Queen of the Fairies", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Fairy_Queen"}]}}
+{"key": "type:joaldun_west-folklore", "names": {"en": {"value": "Joaldun", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Joaldun"}}}
+{"key": "type:caganer_west-folklore", "names": {"en": {"value": "Caganer", "source": "web-page", "url": "https://barcelona.cat/culturapopular/en/festivals-and-traditions/festival-characters-and-elements/caganer"}}}
+{"key": "type:buhame_west-folklore", "names": {"en": {"value": "Buhame", "source": "web-page", "url": "https://www.wikidata.org/wiki/Q12255519"}}}
+{"key": "type:laboraria_eta_laborarisa_west-folklore", "names": {"en": {"value": "Laboraria eta Laborarisa", "source": "web-page", "url": "https://www.wikidata.org/wiki/Q12261773"}}}
+{"key": "type:hoerelibajass_west-folklore", "names": {"en": {"value": "Hörelibajass", "source": "web-page", "url": "https://www.wikidata.org/wiki/Q1644310"}}}
+{"key": "type:meneur_de_loups_west-folklore", "names": {"en": {"value": "Wolf Leader", "source": "web-page", "url": "https://www.wikidata.org/wiki/Q11940200"}}}
+{"key": "type:sacamantecas_west-folklore", "names": {"en": {"value": "Sacamantecas", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sacamantecas"}}}
+{"key": "type:bogeyman_folklore", "names": {"en": {"value": "bogeyman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bogeyman"}}}
+{"key": "type:monster_under_the_bed_folklore", "names": {"en": {"value": "monster under the bed", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Monster_under_the_bed"}}}
+{"key": "type:headless_horseman_west", "names": {"en": {"value": "Headless Horseman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Headless_Horseman"}, "zh": {"value": "無頭騎士", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/无头骑士"}, "ko": {"value": "목 없는 기수", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/목_없는_기수"}}}
+{"key": "type:shapeshifter_folklore", "names": {"en": {"value": "shapeshifter", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shapeshifting"}}}
+{"key": "type:skinwalker_folklore", "names": {"en": {"value": "skinwalker", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Skinwalker"}}}
+{"key": "type:simpleton_folklore", "names": {"en": {"value": "simpleton", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Simpleton"}}}
+{"key": "type:incubus_west", "names": {"en": {"value": "incubus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Incubus"}, "zh": {"value": "夢魔", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/夢魔"}}}
+{"key": "type:shenxian_zh", "names": {"zh": {"value": "神仙", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/神仙"}}}
+{"key": "type:druid_west_modern", "names": {"en": {"value": "druid", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Druid_(Dungeons_&_Dragons)"}, "ja": {"value": "ドルイド", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ドルイド_(ダンジョンズ&ドラゴンズ)"}}}
+{"key": "type:sorcerer_west_modern", "names": {"en": {"value": "sorcerer", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sorcerer_(Dungeons_&_Dragons)"}, "ja": {"value": "ソーサラー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ソーサラー_(ダンジョンズ&ドラゴンズ)"}}}
+{"key": "type:bakeneko_ja", "names": {"en": {"value": "bakeneko", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bakeneko"}, "ja": {"value": "化け猫", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/化け猫"}}}
+{"key": "type:yurei_ja", "names": {"en": {"value": "yūrei", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Yūrei"}, "ja": {"value": "幽霊", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/幽霊"}}}
+{"key": "type:sack_man_folklore", "names": {"en": {"value": "Sack Man", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sack_Man"}}}
+{"key": "type:torbalan_west", "names": {"en": {"value": "Torbalan", "source": "web-page", "url": "https://bg.wikipedia.org/wiki/Торбалан"}, "ja": {"value": "トルバラン", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/トルバラン"}}}
+{"key": "type:lakhey_folklore", "names": {"en": {"value": "Lakhey", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lakhey"}}}
+{"key": "type:entseinari_west", "names": {"en": {"value": "Entseinari", "source": "web-page", "url": "https://eu.wikipedia.org/wiki/Entseinari"}}}
+{"key": "type:marexal_west", "names": {"en": {"value": "Marexal", "source": "web-page", "url": "https://eu.wikipedia.org/wiki/Marexal_(pertsonaia)"}}}
+{"key": "type:peliqueiro_west", "names": {"en": {"value": "Peliqueiro", "source": "web-page", "url": "https://gl.wikipedia.org/wiki/Peliqueiro"}}}
+{"key": "type:silvesterklaus_west", "names": {"en": {"value": "Silvesterklaus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Silvesterklaus"}}}
+{"key": "type:schnappviech_west", "names": {"en": {"value": "Schnappviech", "source": "web-page", "url": "https://egetmann.com/en"}}}
+{"key": "type:black_arab_west", "names": {"en": {"value": "Black Arab", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Black_Arab_(mythology)"}}}
+{"key": "type:onna_tengu_ja", "names": {"ja": {"value": "女天狗", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/天狗"}}}
+{"key": "type:namahage_ja", "names": {"ja": {"value": "なまはげ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/なまはげ"}}}
+{"key": "type:noppera_bo_ja", "names": {"ja": {"value": "のっぺらぼう", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/のっぺらぼう"}, "en": {"value": "Noppera-bō", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Noppera-bō"}}}
+{"key": "type:satyr_west", "names": {"en": {"value": "satyr", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Satyr"}, "zh": {"value": "薩堤爾", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/薩堤爾"}}}
+{"key": "type:undine_west", "names": {"en": {"value": "undine", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Undine"}}}
+{"key": "type:herald_folklore", "names": {"en": {"value": "herald", "source": "web-page", "url": "https://scribophile.com/academy/what-is-the-herald-archetype"}}}
+{"key": "type:culture_hero_folklore", "names": {"en": {"value": "culture hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Culture_hero"}, "ko": {"value": "문화 영웅", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/문화_영웅"}}}
+{"key": "type:threshold_guardian_folklore", "names": {"en": {"value": "threshold guardian", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hero%27s_journey"}}}
+{"key": "type:sky_father_folklore", "names": {"en": {"value": "sky father", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sky_father"}, "ko": {"value": "천부신", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/천부신"}}}
+{"key": "type:bogatyr_folklore", "names": {"en": {"value": "Bogatyr", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bogatyr"}}}
+{"key": "type:loathly_lady_west", "names": {"en": {"value": "Loathly lady", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Loathly_lady"}}}
+{"key": "type:succubus_west", "names": {"en": {"value": "Succubus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Succubus"}}}
+{"key": "type:tengu_ja", "names": {"ja": {"value": "天狗", "source": "web-page", "url": "https://kotobank.jp/word/%E5%A4%A9%E7%8B%97-102256"}}}
+{"key": "type:sinderellahyeong_ko", "names": {"ko": {"value": "신데렐라형", "source": "web-page", "url": "https://koreascience.kr/article/JAKO201408739561459.pdf"}}}
+{"key": "type:babo_ondal_hyeong_ko", "names": {"ko": {"value": "바보온달형", "source": "web-page", "url": "https://koreascience.kr/article/JAKO201408739561459.pdf"}}}
+{"key": "type:jizhi_qiaonu_zh", "names": {"zh": {"value": "機智巧女", "source": "web-page", "url": "https://dcollection.lib.thu.edu.tw/wp-content/uploads/2024/12/%E7%AC%AC10%E6%9C%9F24-47.pdf"}}}
+{"key": "type:nvxian_zh", "names": {"zh": {"value": "女仙", "source": "web-page", "url": "https://www.sohu.com/a/710055843_121180648"}}}
+{"key": "type:akki_ja", "names": {"ja": {"value": "悪鬼", "source": "web-page", "url": "https://kotobank.jp/word/%E6%82%AA%E9%AC%BC-24123"}}}
+{"key": "type:bakedanuki_ja", "names": {"ja": {"value": "化け狸", "source": "web-page", "url": "https://youkaizukan.com/chiba/bakedanuki/"}, "en": {"value": "Bake-danuki", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Bake-danuki"}}}
+{"key": "type:rokurokubi_ja", "names": {"ja": {"value": "ろくろ首", "source": "web-page", "url": "https://kotobank.jp/word/%E3%82%8D%E3%81%8F%E3%82%8D%E9%A6%96-747671"}}}
+{"key": "type:nurarihyon_ja", "names": {"ja": {"value": "ぬらりひょん", "source": "web-page", "url": "https://yokai.jp/en/yokai/nurarihyon"}}}
+{"key": "type:kuchisake_onna_ja", "names": {"ja": {"value": "口裂け女", "source": "web-page", "url": "https://yokai.jp/en/yokai/kuchisake-onna"}}}
+{"key": "type:wraith_west", "names": {"en": {"value": "wraith", "source": "web-page", "url": "https://dsl.ac.uk/entry/snd/wraith_n"}}}
+{"key": "type:watcher_folklore", "names": {"en": {"value": "Watchers", "source": "web-page", "url": "https://www.newworldencyclopedia.org/entry/Grigori"}}}
+{"key": "type:boteiro_es", "names": {"en": {"value": "Boteiro", "source": "web-page", "url": "https://www.eldiario.es/galicia/as-mascaras-ancestrais-do-entroido-galego-despiden-inverno_1_11381581.html"}}}
+{"key": "type:txerrero_eu", "names": {"en": {"value": "Txerrero", "source": "web-page", "url": "https://ondarelagunak.eus/maskaradak/"}}}
+{"key": "type:gatuzain_eu", "names": {"en": {"value": "Gatüzain", "source": "web-page", "url": "https://ondarelagunak.eus/maskaradak/"}}}
+{"key": "type:kusillo_bo", "names": {"en": {"value": "Kusillo", "source": "web-page", "url": "https://www.musef.gob.bo/medios/editorial/catalogos/2014_Mascaras.pdf"}}}
+{"key": "type:touloulou_gf", "names": {"en": {"value": "Touloulou", "source": "web-page", "url": "https://www.guyane-amazonie.fr/une-diversite-infinie/terre-culture/culture-traditions/carnaval-guyane/touloulou/"}}}
+{"key": "type:youngest_son_west", "names": {"en": {"value": "youngest son", "source": "web-page", "url": "https://geniusjournals.org/index.php/ejrdi/article/download/174/152"}}}
+{"key": "type:big_bad_wolf_west", "names": {"en": {"value": "Big Bad Wolf", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Big_Bad_Wolf"}}}
+{"key": "type:folk_hero_folklore", "names": {"en": {"value": "folk hero", "source": "web-page", "url": "https://allthetropes.org/wiki/Folk_Hero"}}}
+{"key": "type:warlock_general", "names": {"en": {"value": "warlock", "source": "web-page", "url": "https://www.dndbeyond.com/posts/392-warlock-101-a-beginners-guide-to-eldritch-might"}}}
+{"key": "type:gaki_ja", "names": {"ja": {"value": "餓鬼", "source": "web-page", "url": "https://youkaizukan.com/zenkoku/gaki/"}}}
+{"key": "type:doppelganger_west-folklore", "names": {"en": {"value": "Doppelgänger", "source": "web-page", "url": "https://de.wikipedia.org/wiki/Doppelgänger"}}}
+{"key": "type:swan_maiden_folklore", "names": {"en": {"value": "swan maiden", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Swan_maiden"}}}
+{"key": "type:zashiki_warashi_ja-folklore", "names": {"ja": {"value": "座敷童子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/座敷童子"}}, "synonyms": {"ja": [{"value": "座敷童", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/座敷童子"}, {"value": "座敷わらし", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/座敷童子"}]}}
+{"key": "type:yoko_ja-folklore", "names": {"ja": {"value": "妖狐", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/妖狐"}}, "synonyms": {"ja": [{"value": "化け狐", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/妖狐"}]}}
+{"key": "type:nekomata_ja-folklore", "names": {"ja": {"value": "猫又", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%8C%AB%E5%8F%88"}}, "synonyms": {"ja": [{"value": "猫股", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%8C%AB%E5%8F%88"}]}}
+{"key": "type:borei_ja-stage", "names": {"ja": {"value": "亡霊", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/phraseology_category/yakugara/ningenigai-no-yaku/"}}}
+{"key": "type:berserker_west-folklore", "names": {"en": {"value": "berserker", "source": "web-page", "url": "https://viking.ucla.edu/hrolf/berserkers.html"}}}
+{"key": "type:sleeping_king_west-folklore", "names": {"en": {"value": "sleeping hero", "source": "web-page", "url": "https://sites.pitt.edu/~dash/sleep.html"}}}
+{"key": "type:sandman_west-folklore", "names": {"en": {"value": "Sandman", "source": "web-page", "url": "https://nerdist.com/article/who-is-sandman-mythology-folklore-fairy-tale-origins-childhood-myths/"}}}
+{"key": "type:dullahan_west-folklore", "names": {"en": {"value": "Dullahan", "source": "web-page", "url": "https://www.irishtimes.com/life-and-style/abroad/how-tales-of-the-headless-horseman-came-from-celtic-mythology-1.4060086"}}}
+{"key": "type:revenant_west-folklore", "names": {"en": {"value": "revenant", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Revenant"}}}
+{"key": "type:vengeful_ghost_folklore", "names": {"en": {"value": "vengeful ghost", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ghost"}}}
+{"key": "type:golem_folklore", "names": {"en": {"value": "golem", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Golem"}}}
+{"key": "type:homunculus_west-folklore", "names": {"en": {"value": "homunculus", "source": "web-page", "url": "https://www.chemie.de/lexikon/Homunculus.html"}}}
+{"key": "type:fates_west-folklore", "names": {"en": {"value": "Fates", "source": "web-page", "url": "https://www.theoi.com/Daimon/Moirai.html"}}, "synonyms": {"en": [{"value": "Moirai", "source": "web-page", "url": "https://www.theoi.com/Daimon/Moirai.html"}]}}
+{"key": "type:volva_west-folklore", "names": {"en": {"value": "völva", "source": "web-page", "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/religion-magic-death-and-rituals/viking-seeresses/"}}}
+{"key": "type:messiah_folklore", "names": {"en": {"value": "Messiah", "source": "web-page", "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/messiah"}}}
+{"key": "type:felo_west-folklore", "names": {"en": {"value": "Felo", "source": "web-page", "url": "https://www.turismo.gal/recurso/-/detalle/23852/entroido-dos-felos-de-maceda"}}}
+{"key": "type:cigarron_west-folklore", "names": {"en": {"value": "Cigarrón", "source": "web-page", "url": "https://blog.mundo-r.com/peliqueiros-cigarrons-e-outros-personaxes-entroido-galego/"}}}
+{"key": "type:yuki_onna_ja-folklore", "names": {"ja": {"value": "雪女", "source": "web-page", "url": "https://kotobank.jp/word/雪女-145469"}}}
+{"key": "type:onibaba_ja-folklore", "names": {"ja": {"value": "鬼婆", "source": "web-page", "url": "https://intojapanwaraku.com/culture/196939/"}}}
+{"key": "type:binbogami_ja-folklore", "names": {"ja": {"value": "貧乏神", "source": "web-page", "url": "https://kotobank.jp/word/貧乏神"}}}
+{"key": "type:yakubyogami_ja-folklore", "names": {"ja": {"value": "疫病神", "source": "web-page", "url": "https://kotobank.jp/word/疫病神"}}, "synonyms": {"ja": [{"value": "厄病神", "source": "web-page", "url": "https://kotobank.jp/word/疫病神"}]}}
+{"key": "type:kijin_ja-folklore", "names": {"ja": {"value": "鬼神", "source": "web-page", "url": "https://kotobank.jp/word/鬼神"}}}
+{"key": "type:qiao_xifu_zh-folklore", "names": {"zh": {"value": "巧媳婦", "source": "web-page", "url": "https://www.airitilibrary.com/Article/Detail/P20161013001-200903-201610200025-201610200025-55-81"}}}
+{"key": "type:leprechaun_west-folklore", "names": {"en": {"value": "leprechaun", "source": "web-page", "url": "https://sites.pitt.edu/~dash/leprechaun.html"}}}
+{"key": "type:banshee_west-folklore", "names": {"en": {"value": "banshee", "source": "web-page", "url": "https://historycooperative.org/banshee/"}}}
+{"key": "type:kurent_west-folklore", "names": {"en": {"value": "kurent", "source": "web-page", "url": "https://slovenia.si/art-and-cultural-heritage/kurent-traditional-slovenian-carnival-character"}}}
+{"key": "type:zamalzain_west-folklore", "names": {"en": {"value": "zamalzaina", "source": "web-page", "url": "https://nabasque.eus/old_nabo/Dance/Maskarada.htm"}}}
+{"key": "type:jinni_folklore", "names": {"en": {"value": "jinn", "source": "web-page", "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/jinn-genie"}}, "synonyms": {"en": [{"value": "djinn", "source": "web-page", "url": "https://www.ebsco.com/research-starters/ethnic-and-cultural-studies/jinn-genie"}]}}
+{"key": "type:poltergeist_west-folklore", "names": {"en": {"value": "poltergeist", "source": "web-page", "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/poltergeist-ghostlore"}}}
+{"key": "type:enchantress_west-folklore", "names": {"en": {"value": "enchantress", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Magician_%28fantasy%29"}}}
+{"key": "type:sorceress_west-folklore", "names": {"en": {"value": "sorceress", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Magician_%28fantasy%29"}}}
+{"key": "type:muse_west-folklore", "names": {"en": {"value": "Muse", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Muses"}, "zh": {"value": "繆思", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E7%BC%AA%E6%96%AF"}}}
+{"key": "type:hellhound_west-folklore", "names": {"en": {"value": "hellhound", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hellhound"}}}
+{"key": "type:white_lady_west-folklore", "names": {"en": {"value": "White Lady", "source": "web-page", "url": "https://en.wikipedia.org/wiki/White_Lady_%28ghost%29"}, "ja": {"value": "白い貴婦人", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%99%BD%E3%81%84%E8%B2%B4%E5%A9%A6%E4%BA%BA"}, "ko": {"value": "흰 귀부인", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%99%94%EC%9D%B4%ED%8A%B8_%EB%A0%88%EC%9D%B4%EB%94%94"}}}
+{"key": "type:ogre_west-folklore", "names": {"en": {"value": "ogre", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ogre"}}}
+{"key": "type:golem_west-folklore", "names": {"en": {"value": "golem", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Golem"}, "zh": {"value": "魔像", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E9%AD%94%E5%83%8F"}, "ja": {"value": "ゴーレム", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E3%82%B4%E3%83%BC%E3%83%AC%E3%83%A0"}, "ko": {"value": "골렘", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A8%EB%A0%98"}}}
+{"key": "type:good_samaritan_west-folklore", "names": {"en": {"value": "Good Samaritan", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan"}}, "synonyms": {"en": [{"value": "Samaritan", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Parable_of_the_Good_Samaritan"}]}}
+{"key": "type:prodigal_son_west-folklore", "names": {"en": {"value": "prodigal son", "source": "web-page", "url": "https://en.wiktionary.org/wiki/prodigal_son"}}}
+{"key": "type:black_sheep_west-folklore", "names": {"en": {"value": "black sheep", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Black_sheep"}}}
+{"key": "type:straw_bear_west-folklore", "names": {"en": {"value": "straw bear", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Straw_bear"}}}
+{"key": "type:rollate_west-folklore", "names": {"en": {"value": "Rollate", "source": "web-page", "url": "https://it.wikipedia.org/wiki/Rollate"}}}
+{"key": "type:momotxorro_west-folklore", "names": {"en": {"value": "Momotxorro", "source": "web-page", "url": "https://es.wikipedia.org/wiki/Momotxorro"}}}
+{"key": "type:maskarita_west-folklore", "names": {"en": {"value": "Maskarita", "source": "web-page", "url": "https://eu.wikipedia.org/wiki/Maskarita"}}}
+{"key": "type:kautera_west-folklore", "names": {"en": {"value": "Kautera", "source": "web-page", "url": "https://fr.wikipedia.org/wiki/Kauterak"}}}
+{"key": "type:aintzindari_west-folklore", "names": {"en": {"value": "Aintzindariak", "source": "web-page", "url": "https://fr.wikipedia.org/wiki/Aintzindariak"}}}
+{"key": "type:akuma_folklore", "names": {"ja": {"value": "悪魔", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E6%82%AA%E9%AD%94"}}}
+{"key": "type:onryo_ja-folklore", "names": {"ja": {"value": "怨霊", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E6%80%A8%E9%9C%8A"}}}
+{"key": "type:yukijoro_ja-folklore", "names": {"ja": {"value": "雪女郎", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%9B%AA%E5%A5%B3"}}}
+{"key": "type:tennin_ja-folklore", "names": {"ja": {"value": "天人", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tennin"}, "en": {"value": "Tennin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tennin"}}}
+{"key": "type:okuriokami_ja-folklore", "names": {"ja": {"value": "送り狼", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E9%80%81%E3%82%8A%E7%8B%BC"}}}
+{"key": "type:pontianak_folklore", "names": {"en": {"value": "Pontianak", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pontianak_%28folklore%29"}, "zh": {"value": "龐蒂雅娜", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E9%BE%90%E8%92%82%E9%9B%85%E5%A8%9C"}, "ko": {"value": "쿤틸라낙", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EC%BF%A4%ED%8B%B8%EB%9D%BC%EB%82%99"}}, "synonyms": {"en": [{"value": "Kuntilanak", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pontianak_%28folklore%29"}]}}
+{"key": "type:xiannu_zh-folklore", "names": {"zh": {"value": "仙女", "source": "web-page", "url": "https://pdf.hanspub.org/wls_2931333.pdf"}}}
+{"key": "type:fangshi_zh-folklore", "names": {"zh": {"value": "方士", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%A3%AB"}}, "synonyms": {"zh": [{"value": "方術士", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%96%B9%E5%A3%AB"}]}}
+{"key": "type:sha_nuxu_zh-folklore", "names": {"zh": {"value": "傻女婿", "source": "web-page", "url": "https://www.airitilibrary.com/Publication/Index/18197469-201412-201503030010-201503030010-201-228"}}}
+{"key": "type:brat_general", "names": {"en": {"value": "brat", "source": "web-page", "url": "https://www.dictionary.com/browse/brat"}}}
+{"key": "type:prankster_general", "names": {"en": {"value": "prankster", "source": "web-page", "url": "https://www.dictionary.com/browse/prankster"}}}
+{"key": "type:bully_general", "names": {"en": {"value": "bully", "source": "web-page", "url": "https://www.dictionary.com/browse/bully"}}}
+{"key": "type:malcontent_general", "names": {"en": {"value": "malcontent", "source": "web-page", "url": "https://www.dictionary.com/browse/malcontent"}}}
+{"key": "type:misanthrope_general", "names": {"en": {"value": "misanthrope", "source": "web-page", "url": "https://www.dictionary.com/browse/misanthrope"}}}
+{"key": "type:occultist_general", "names": {"en": {"value": "occultist", "source": "web-page", "url": "https://www.dictionary.com/browse/occultist"}}}
+{"key": "type:flunky_general", "names": {"en": {"value": "flunky", "source": "web-page", "url": "https://www.dictionary.com/browse/flunky"}}}
+{"key": "type:gentle_giant_general", "names": {"en": {"value": "gentle giant", "source": "web-page", "url": "https://www.dictionary.com/browse/gentle-giant"}}}
+{"key": "type:glutton_general", "names": {"en": {"value": "glutton", "source": "web-page", "url": "https://www.dictionary.com/browse/glutton"}}}
+{"key": "type:guru_general", "names": {"en": {"value": "guru", "source": "web-page", "url": "https://www.dictionary.com/browse/guru"}}}
+{"key": "type:fakir_general", "names": {"en": {"value": "fakir", "source": "web-page", "url": "https://www.dictionary.com/browse/fakir"}}}
+{"key": "type:healer_general", "names": {"en": {"value": "healer", "source": "web-page", "url": "https://www.dictionary.com/browse/healer"}}}
+{"key": "type:hero_general", "names": {"en": {"value": "Hero", "source": "web-page", "url": "https://jerichowriters.com/12-character-archetypes-writers-guide/"}}}
+{"key": "type:heroine_general", "names": {"en": {"value": "heroine", "source": "web-page", "url": "https://www.dictionary.com/browse/heroine"}}}
+{"key": "type:loner_general", "names": {"en": {"value": "loner", "source": "web-page", "url": "https://www.dictionary.com/browse/loner"}}}
+{"key": "type:mamas_boy_general", "names": {"en": {"value": "mama's boy", "source": "web-page", "url": "https://www.dictionary.com/browse/mamas-boy"}}}
+{"key": "type:sorcerer_general", "names": {"en": {"value": "sorcerer", "source": "web-page", "url": "https://www.dictionary.com/browse/sorcerer"}}}
+{"key": "type:pessimist_general", "names": {"en": {"value": "pessimist", "source": "web-page", "url": "https://www.dictionary.com/browse/pessimist"}}}
+{"key": "type:bandit_general", "names": {"en": {"value": "bandit", "source": "web-page", "url": "https://www.dictionary.com/browse/bandit"}}}
+{"key": "type:philanderer_general", "names": {"en": {"value": "philanderer", "source": "web-page", "url": "https://www.dictionary.com/browse/philanderer"}}}
+{"key": "type:womanizer_general", "names": {"en": {"value": "womanizer", "source": "web-page", "url": "https://www.dictionary.com/browse/womanizer"}}}
+{"key": "type:adulterer_general", "names": {"en": {"value": "adulterer", "source": "web-page", "url": "https://www.dictionary.com/browse/adulterer"}}}
+{"key": "type:psychic_general", "names": {"en": {"value": "psychic", "source": "web-page", "url": "https://www.dictionary.com/browse/psychic"}}}
+{"key": "type:ronin_general", "names": {"en": {"value": "ronin", "source": "web-page", "url": "https://www.dictionary.com/browse/ronin"}}}
+{"key": "type:drifter_general", "names": {"en": {"value": "drifter", "source": "web-page", "url": "https://www.dictionary.com/browse/drifter"}}}
+{"key": "type:brute_general", "names": {"en": {"value": "brute", "source": "web-page", "url": "https://www.dictionary.com/browse/brute"}}}
+{"key": "type:thug_general", "names": {"en": {"value": "thug", "source": "web-page", "url": "https://www.dictionary.com/browse/thug"}}}
+{"key": "type:villain_general", "names": {"en": {"value": "villain", "source": "web-page", "url": "https://www.dictionary.com/browse/villain"}}}
+{"key": "type:zealot_general", "names": {"en": {"value": "zealot", "source": "web-page", "url": "https://www.dictionary.com/browse/zealot"}}}
+{"key": "type:fanatic_general", "names": {"en": {"value": "fanatic", "source": "web-page", "url": "https://www.dictionary.com/browse/fanatic"}}}
+{"key": "type:inquisitor_general", "names": {"en": {"value": "inquisitor", "source": "web-page", "url": "https://www.dictionary.com/browse/inquisitor"}}}
+{"key": "type:assassin_general", "names": {"en": {"value": "assassin", "source": "web-page", "url": "https://www.dictionary.com/browse/assassin"}}}
+{"key": "type:thief_general", "names": {"en": {"value": "thief", "source": "web-page", "url": "https://www.dictionary.com/browse/thief"}}}
+{"key": "type:alchemist_general", "names": {"en": {"value": "alchemist", "source": "web-page", "url": "https://www.dictionary.com/browse/alchemist"}}}
+{"key": "type:temptress_general", "names": {"en": {"value": "temptress", "source": "web-page", "url": "https://www.dictionary.com/browse/temptress"}}}
+{"key": "type:fool_general", "names": {"en": {"value": "fool", "source": "web-page", "url": "https://www.dictionary.com/browse/fool"}}}
+{"key": "type:wanderer_general", "names": {"en": {"value": "wanderer", "source": "web-page", "url": "https://www.dictionary.com/browse/wanderer"}}}
+{"key": "type:gossip_general", "names": {"en": {"value": "gossip", "source": "web-page", "url": "https://www.dictionary.com/browse/gossip"}}}
+{"key": "type:sycophant_general", "names": {"en": {"value": "sycophant", "source": "web-page", "url": "https://www.dictionary.com/browse/sycophant"}}}
+{"key": "type:hermit_general", "names": {"en": {"value": "hermit", "source": "web-page", "url": "https://www.dictionary.com/browse/hermit"}}}
+{"key": "type:oogui_ja_general", "names": {"ja": {"value": "大食い", "source": "web-page", "url": "https://kotobank.jp/word/大食い"}}}
+{"key": "type:mazakon_ja_general", "names": {"ja": {"value": "マザーコンプレックス", "source": "web-page", "url": "https://www.weblio.jp/content/マザーコンプレックス"}}}
+{"key": "type:shaman_ja_general", "names": {"ja": {"value": "シャーマン", "source": "web-page", "url": "https://www.weblio.jp/content/シャーマン"}}}
+{"key": "type:otenba_ja_general", "names": {"ja": {"value": "お転婆", "source": "web-page", "url": "https://kotobank.jp/word/御転婆"}}}
+{"key": "type:outlaw_ja_general", "names": {"ja": {"value": "アウトロー", "source": "web-page", "url": "https://www.weblio.jp/content/アウトロー"}}}
+{"key": "type:hero_ja_general", "names": {"ja": {"value": "ヒーロー", "source": "web-page", "url": "https://www.weblio.jp/content/ヒーロー"}}}
+{"key": "type:renkinjutsushi_ja_general", "names": {"ja": {"value": "錬金術師", "source": "web-page", "url": "https://kotobank.jp/word/錬金術師"}}}
+{"key": "type:akujo_ja_general", "names": {"ja": {"value": "悪女", "source": "web-page", "url": "https://kotobank.jp/word/悪女"}}}
+{"key": "type:muhoumono_ja_general", "names": {"ja": {"value": "無法者", "source": "web-page", "url": "https://kotobank.jp/word/無法者"}}}
+{"key": "type:douke_ja_general", "names": {"ja": {"value": "道化", "source": "web-page", "url": "https://kotobank.jp/word/道化"}}}
+{"key": "type:fanpai_zh_general", "names": {"zh": {"value": "反派", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=35030&q=1&word=%E5%8F%8D%E6%B4%BE"}}}
+{"key": "type:yingxiong_zh_general", "names": {"zh": {"value": "英雄", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=157887&q=1&word=%E8%8B%B1%E9%9B%84"}}}
+{"key": "type:shengren_zh_general", "names": {"zh": {"value": "聖人", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=132944&q=1&word=%E8%81%96%E4%BA%BA"}}}
+{"key": "type:daozei_zh_general", "names": {"zh": {"value": "盜賊", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=43044&q=1&word=%E7%9B%9C%E8%B3%8A"}}}
+{"key": "type:shagua_zh_general", "names": {"zh": {"value": "傻瓜", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=129218&q=1&word=%E5%82%BB%E7%93%9C"}}}
+{"key": "type:wulai_zh_general", "names": {"zh": {"value": "無賴", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=158985&q=1&word=%E7%84%A1%E8%B3%B4"}}}
+{"key": "type:hanfu_zh_general", "names": {"zh": {"value": "悍婦", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=82022&q=1&word=%E6%82%8D%E5%A9%A6"}}}
+{"key": "type:banxian_zh_general", "names": {"zh": {"value": "半仙", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=16789&q=1&word=%E5%8D%8A%E4%BB%99"}}}
+{"key": "type:shashou_zh_general", "names": {"zh": {"value": "殺手", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=129156&q=1&word=%E6%AE%BA%E6%89%8B"}}}
+{"key": "type:zuihan_zh_general", "names": {"zh": {"value": "醉漢", "source": "web-page", "url": "https://www.zdic.net/hans/醉汉"}}}
+{"key": "type:shudaizi_zh_general", "names": {"zh": {"value": "書呆子", "source": "web-page", "url": "https://www.zdic.net/hans/书呆子"}}}
+{"key": "type:yehaizi_zh_general", "names": {"zh": {"value": "野孩子", "source": "web-page", "url": "https://www.zdic.net/hans/野孩子"}}}
+{"key": "type:cike_zh_general", "names": {"zh": {"value": "刺客", "source": "web-page", "url": "https://www.zdic.net/hans/刺客"}}}
+{"key": "type:pofu_zh_general", "names": {"zh": {"value": "潑婦", "source": "web-page", "url": "https://www.zdic.net/hans/泼妇"}}}
+{"key": "type:changshefu_zh_general", "names": {"zh": {"value": "長舌婦", "source": "web-page", "url": "https://www.zdic.net/hans/长舌妇"}}}
+{"key": "type:haizei_zh_general", "names": {"zh": {"value": "海賊", "source": "web-page", "url": "https://www.zdic.net/hans/海贼"}}}
+{"key": "type:caokou_zh_general", "names": {"zh": {"value": "草寇", "source": "web-page", "url": "https://www.zdic.net/hans/草寇"}}}
+{"key": "type:doduk_ko_general", "names": {"ko": {"value": "도둑", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=도둑"}}}
+{"key": "type:hiller_ko_general", "names": {"ko": {"value": "힐러", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=힐러"}}}
+{"key": "type:mamaboi_ko_general", "names": {"ko": {"value": "마마보이", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=마마보이"}}}
+{"key": "type:akdang_ko_general", "names": {"ko": {"value": "악당", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=악당"}}}
+{"key": "type:billeon_ko_general", "names": {"ko": {"value": "빌런", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=빌런"}}}
+{"key": "type:tomboi_ko_general", "names": {"ko": {"value": "톰보이", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=톰보이"}}}
+{"key": "type:yeongung_ko_general", "names": {"ko": {"value": "영웅", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=영웅"}}}
+{"key": "type:gansin_ko_general", "names": {"ko": {"value": "간신", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=간신"}}}
+{"key": "type:jagaek_ko_general", "names": {"ko": {"value": "자객", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=자객"}}}
+{"key": "type:dojeok_ko_general", "names": {"ko": {"value": "도적", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=도적"}}}
+{"key": "type:majeok_ko_general", "names": {"ko": {"value": "마적", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=마적"}}}
+{"key": "type:sanjeok_ko_general", "names": {"ko": {"value": "산적", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=산적"}}}
+{"key": "type:seuseung_ko_general", "names": {"ko": {"value": "스승", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=스승"}}}
+{"key": "type:malgwallyangi_ko_general", "names": {"ko": {"value": "말괄량이", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=말괄량이"}}}
+{"key": "type:chaeksa_ko_general", "names": {"ko": {"value": "책사", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=책사"}}}
+{"key": "type:angnyeo_ko_general", "names": {"ko": {"value": "악녀", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=악녀"}}}
+{"key": "type:pokgun_ko_general", "names": {"ko": {"value": "폭군", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=폭군"}}}
+{"key": "type:yasaenga_ko_general", "names": {"ko": {"value": "야생아", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=야생아"}}}
+{"key": "type:iksalkkun_ko_general", "names": {"ko": {"value": "익살꾼", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=익살꾼"}}}
+{"key": "type:salinma_ko_general", "names": {"ko": {"value": "살인마", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=살인마"}}}
+{"key": "type:banhanga_ko_general", "names": {"ko": {"value": "반항아", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=반항아"}}}
+{"key": "type:baramdungi_ko_general", "names": {"ko": {"value": "바람둥이", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=바람둥이"}}}
+{"key": "type:amsalja_ko_general", "names": {"ko": {"value": "암살자", "source": "web-page", "url": "https://opendict.korean.go.kr/search/searchResult?query=암살자"}}}
+{"key": "type:chosen_one_general", "names": {"en": {"value": "Chosen One", "source": "web-page", "url": "https://www.studiobinder.com/blog/what-is-the-chosen-one-trope/"}}}
+{"key": "type:mentor_general", "names": {"en": {"value": "mentor", "source": "web-page", "url": "https://www.scribophile.com/academy/what-is-the-mentor-archetype"}}}
+{"key": "type:scapegoat_general", "names": {"en": {"value": "scapegoat", "source": "web-page", "url": "https://www.scribophile.com/academy/what-is-the-scapegoat-archetype"}}}
+{"key": "type:antagonist_general", "names": {"en": {"value": "antagonist", "source": "web-page", "url": "https://literaryterms.net/antagonist/"}}}
+{"key": "type:false_hero_general", "names": {"en": {"value": "false hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/False_hero"}}}
+{"key": "type:frenemy_general", "names": {"en": {"value": "frenemy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Frenemy"}}}
+{"key": "type:archenemy_general", "names": {"en": {"value": "archenemy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Archenemy"}}}
+{"key": "type:orphan_general", "names": {"en": {"value": "Orphan", "source": "web-page", "url": "https://reedsy.com/blog/12-common-character-archetypes/"}}}
+{"key": "type:tyrant_general", "names": {"en": {"value": "tyrant", "source": "web-page", "url": "https://www.novelcrafter.com/courses/character-archetypes/the-ruler"}}}
+{"key": "type:quanchen_general", "names": {"zh": {"value": "權臣", "source": "web-page", "url": "https://www.moedict.tw/a/權臣.json"}}}
+{"key": "type:kuli_general", "names": {"zh": {"value": "酷吏", "source": "web-page", "url": "https://www.moedict.tw/a/酷吏.json"}}}
+{"key": "type:ningxing_general", "names": {"zh": {"value": "佞幸", "source": "web-page", "url": "https://www.moedict.tw/a/佞幸.json"}}}
+{"key": "type:nizi_general", "names": {"zh": {"value": "逆子", "source": "web-page", "url": "https://www.moedict.tw/a/逆子.json"}}}
+{"key": "type:eren_zh_general", "names": {"zh": {"value": "惡人", "source": "web-page", "url": "https://www.moedict.tw/a/惡人.json"}}}
+{"key": "type:xianqi_general", "names": {"zh": {"value": "賢妻", "source": "web-page", "url": "https://www.moedict.tw/a/賢妻.json"}}}
+{"key": "type:qingdi_general", "names": {"zh": {"value": "情敵", "source": "web-page", "url": "https://www.moedict.tw/a/情敵.json"}}}
+{"key": "type:jianfu_general", "names": {"zh": {"value": "姦夫", "source": "web-page", "url": "https://www.moedict.tw/a/姦夫.json"}}}
+{"key": "type:onnajoubu_general", "names": {"ja": {"value": "女丈夫", "source": "web-page", "url": "https://kotobank.jp/word/女丈夫"}}}
+{"key": "type:joketsu_general", "names": {"ja": {"value": "女傑", "source": "web-page", "url": "https://www.weblio.jp/content/女傑"}}}
+{"key": "type:shukuteki_general", "names": {"ja": {"value": "宿敵", "source": "web-page", "url": "https://www.weblio.jp/content/宿敵"}}}
+{"key": "type:uragirimono_general", "names": {"ja": {"value": "裏切り者", "source": "web-page", "url": "https://www.weblio.jp/content/裏切り者"}}}
+{"key": "type:higeki_no_heroine_general", "names": {"ja": {"value": "悲劇のヒロイン", "source": "web-page", "url": "https://www.weblio.jp/content/悲劇のヒロイン"}}}
+{"key": "type:shuyaku_general", "names": {"ja": {"value": "主役", "source": "web-page", "url": "https://www.weblio.jp/content/主役"}}}
+{"key": "type:shujinkou_general", "names": {"ja": {"value": "主人公", "source": "web-page", "url": "https://kotobank.jp/word/主人公"}}}
+{"key": "type:wakiyaku_general", "names": {"ja": {"value": "脇役", "source": "web-page", "url": "https://kotobank.jp/word/脇役"}}}
+{"key": "type:hayaku_general", "names": {"ja": {"value": "端役", "source": "web-page", "url": "https://www.weblio.jp/content/端役"}}}
+{"key": "type:shinshi_general", "names": {"ja": {"value": "紳士", "source": "web-page", "url": "https://kotobank.jp/word/紳士"}}}
+{"key": "type:shukujo_general", "names": {"ja": {"value": "淑女", "source": "web-page", "url": "https://www.weblio.jp/content/淑女"}}}
+{"key": "type:osananajimi_ja-acg", "names": {"ja": {"value": "幼馴染", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/幼馴染"}, "zh": {"value": "青梅竹馬", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/青梅竹马"}}, "synonyms": {"ja": [{"value": "幼なじみ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/幼馴染"}, {"value": "幼馴染み", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/幼馴染"}]}}
+{"key": "type:kamaseinu_ja-acg", "names": {"ja": {"value": "かませ犬", "source": "web-page", "url": "https://www.weblio.jp/content/かませ犬"}}}
+{"key": "type:make_heroine_ja-acg", "names": {"ja": {"value": "負けヒロイン", "source": "web-page", "url": "https://www.weblio.jp/content/負けヒロイン"}}}
+{"key": "type:mob_character_ja-acg", "names": {"ja": {"value": "モブキャラクター", "source": "web-page", "url": "https://www.weblio.jp/content/モブキャラクター"}}, "synonyms": {"ja": [{"value": "モブキャラ", "source": "web-page", "url": "https://www.weblio.jp/content/モブキャラクター"}]}}
+{"key": "type:boku_shojo_ja-acg", "names": {"ja": {"value": "ボク少女", "source": "web-page", "url": "https://www.weblio.jp/content/ボク少女"}}}
+{"key": "type:kageban_ja-acg", "names": {"ja": {"value": "影番", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/番長"}}}
+{"key": "type:uraban_ja-acg", "names": {"ja": {"value": "裏番", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/番長"}}}
+{"key": "type:sunao_cool_ja-acg", "names": {"ja": {"value": "素直クール", "source": "web-page", "url": "https://www.weblio.jp/content/素直クール"}}}
+{"key": "type:bokukko_ja-acg", "names": {"ja": {"value": "ボクっ娘", "source": "web-page", "url": "https://www.weblio.jp/content/ボクっ娘"}}, "synonyms": {"ja": [{"value": "ボクっ子", "source": "web-page", "url": "https://www.weblio.jp/content/ボクっ娘"}, {"value": "僕っ娘", "source": "web-page", "url": "https://www.weblio.jp/content/ボクっ娘"}, {"value": "ボクッ娘", "source": "web-page", "url": "https://www.weblio.jp/content/ボクっ娘"}]}}
+{"key": "type:boku_onna_ja-acg", "names": {"ja": {"value": "僕女", "source": "web-page", "url": "https://www.weblio.jp/content/ボク少女"}}}
+{"key": "type:ore_onna_ja-acg", "names": {"ja": {"value": "俺女", "source": "web-page", "url": "https://www.weblio.jp/content/俺女"}}}
+{"key": "type:orekko_ja-acg", "names": {"ja": {"value": "オレっ娘", "source": "web-page", "url": "https://www.weblio.jp/content/ボク少女"}}}
+{"key": "type:haraguro_ja-acg", "names": {"ja": {"value": "腹黒", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腹黑"}, "zh": {"value": "腹黑", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腹黑"}, "en": {"value": "Haraguro", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腹黑"}}}
+{"key": "type:sanmu_ja-acg", "names": {"zh": {"value": "三無", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/三无"}}, "synonyms": {"zh": [{"value": "三無少女", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/三无"}, {"value": "三無娘", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/三无"}]}}
+{"key": "type:seme_ja-acg", "names": {"ja": {"value": "攻め", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/やおい"}, "zh": {"value": "攻", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腐女子"}}}
+{"key": "type:uke_ja-acg", "names": {"ja": {"value": "受け", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/やおい"}, "zh": {"value": "受", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腐女子"}}}
+{"key": "type:ateuma_ja-popular", "names": {"ja": {"value": "当て馬", "source": "web-page", "url": "https://www.weblio.jp/content/当て馬"}}}
+{"key": "type:sohei_ja-popular", "names": {"ja": {"value": "僧兵", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/僧兵"}}}
+{"key": "type:kensei_ja-popular", "names": {"ja": {"value": "剣聖", "source": "web-page", "url": "https://www.weblio.jp/content/剣聖"}}}
+{"key": "type:oyama_no_taisho_ja-popular", "names": {"ja": {"value": "お山の大将", "source": "web-page", "url": "https://www.weblio.jp/content/お山の大将"}}}
+{"key": "type:kotekishu_ja-popular", "names": {"ja": {"value": "好敵手", "source": "web-page", "url": "https://www.weblio.jp/content/好敵手"}}}
+{"key": "type:dame_otoko_ja-popular", "names": {"ja": {"value": "ダメ男", "source": "web-page", "url": "https://www.weblio.jp/content/ダメ男"}}}
+{"key": "type:damens_ja-popular", "names": {"ja": {"value": "ダメンズ", "source": "web-page", "url": "https://www.weblio.jp/content/だめんず"}}, "synonyms": {"ja": [{"value": "だめんず", "source": "web-page", "url": "https://www.weblio.jp/content/だめんず"}]}}
+{"key": "type:kamatte_chan_ja-popular", "names": {"ja": {"value": "かまってちゃん", "source": "web-page", "url": "https://www.weblio.jp/content/かまってちゃん"}}, "synonyms": {"ja": [{"value": "構ってちゃん", "source": "web-page", "url": "https://www.weblio.jp/content/かまってちゃん"}]}}
+{"key": "type:ippiki_okami_ja-popular", "names": {"ja": {"value": "一匹狼", "source": "web-page", "url": "https://www.weblio.jp/content/一匹狼"}}}
+{"key": "type:teppodama_ja-popular", "names": {"ja": {"value": "鉄砲玉", "source": "web-page", "url": "https://www.weblio.jp/content/鉄砲玉"}}}
+{"key": "type:koha_ja-popular", "names": {"ja": {"value": "硬派", "source": "web-page", "url": "https://www.weblio.jp/content/硬派"}}}
+{"key": "type:kaminari_zoku_ja-popular", "names": {"ja": {"value": "カミナリ族", "source": "web-page", "url": "https://www.weblio.jp/content/カミナリ族"}}, "synonyms": {"ja": [{"value": "雷族", "source": "web-page", "url": "https://www.weblio.jp/content/カミナリ族"}]}}
+{"key": "type:karasu_zoku_ja-popular", "names": {"ja": {"value": "カラス族", "source": "web-page", "url": "https://www.weblio.jp/content/カラス族"}}}
+{"key": "type:taiyo_zoku_ja-popular", "names": {"ja": {"value": "太陽族", "source": "web-page", "url": "https://www.weblio.jp/content/太陽族"}}}
+{"key": "type:futen_zoku_ja-popular", "names": {"ja": {"value": "フーテン族", "source": "web-page", "url": "https://www.weblio.jp/content/フーテン族"}}, "synonyms": {"ja": [{"value": "瘋癲族", "source": "web-page", "url": "https://www.weblio.jp/content/フーテン族"}]}}
+{"key": "type:haikara_ja-popular", "names": {"ja": {"value": "ハイカラ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ハイカラ"}}}
+{"key": "type:tetsu_ota_ja-popular", "names": {"ja": {"value": "鉄ヲタ", "source": "web-page", "url": "https://www.weblio.jp/content/鉄ヲタ"}}, "synonyms": {"ja": [{"value": "鉄オタ", "source": "web-page", "url": "https://www.weblio.jp/content/鉄ヲタ"}]}}
+{"key": "type:miliota_ja-popular", "names": {"ja": {"value": "ミリオタ", "source": "web-page", "url": "https://www.weblio.jp/content/ミリオタ"}}}
+{"key": "type:aniota_ja-popular", "names": {"ja": {"value": "アニヲタ", "source": "web-page", "url": "https://www.weblio.jp/content/アニヲタ"}}, "synonyms": {"ja": [{"value": "アニオタ", "source": "web-page", "url": "https://www.weblio.jp/content/アニヲタ"}]}}
+{"key": "type:tekiya_ja-popular", "names": {"ja": {"value": "テキヤ", "source": "web-page", "url": "https://www.weblio.jp/content/テキヤ"}}, "synonyms": {"ja": [{"value": "的屋", "source": "web-page", "url": "https://www.weblio.jp/content/テキヤ"}, {"value": "香具師", "source": "web-page", "url": "https://www.weblio.jp/content/テキヤ"}]}}
+{"key": "type:geisha_ja-popular", "names": {"ja": {"value": "芸者", "source": "web-page", "url": "https://www.weblio.jp/content/芸者"}}, "synonyms": {"ja": [{"value": "芸妓", "source": "web-page", "url": "https://www.weblio.jp/content/芸者"}]}}
+{"key": "type:maiko_ja-popular", "names": {"ja": {"value": "舞妓", "source": "web-page", "url": "https://www.weblio.jp/content/舞妓"}}, "synonyms": {"ja": [{"value": "舞子", "source": "web-page", "url": "https://www.weblio.jp/content/舞妓"}]}}
+{"key": "type:neet_ja-popular", "names": {"ja": {"value": "ニート", "source": "web-page", "url": "https://www.weblio.jp/content/ニート"}, "en": {"value": "NEET", "source": "web-page", "url": "https://www.weblio.jp/content/ニート"}}}
+{"key": "type:nikushokukei_ja-popular", "names": {"ja": {"value": "肉食系", "source": "web-page", "url": "https://www.weblio.jp/content/肉食系女子"}, "ko": {"value": "육식계", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/초식계"}}}
+{"key": "type:soft_rogai_ja-popular", "names": {"ja": {"value": "ソフト老害", "source": "web-page", "url": "https://www.weblio.jp/content/ソフト老害"}}}
+{"key": "type:dewa_no_kami_ja-popular", "names": {"ja": {"value": "出羽守", "source": "web-page", "url": "https://www.weblio.jp/content/出羽守"}}}
+{"key": "type:nure_ochiba_ja-popular", "names": {"ja": {"value": "濡れ落ち葉", "source": "web-page", "url": "https://www.weblio.jp/content/濡れ落ち葉"}}}
+{"key": "type:manual_ningen_ja-popular", "names": {"ja": {"value": "マニュアル人間", "source": "web-page", "url": "https://www.weblio.jp/content/マニュアル人間"}}}
+{"key": "type:riajuu_ja-popular", "names": {"ja": {"value": "リア充", "source": "web-page", "url": "https://www.weblio.jp/content/リア充"}}}
+{"key": "type:fudanshi_ja-popular", "names": {"ja": {"value": "腐男子", "source": "web-page", "url": "https://www.weblio.jp/content/腐男子"}, "zh": {"value": "腐男", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/腐男子"}}}
+{"key": "type:kimono_keisatsu_ja-popular", "names": {"ja": {"value": "着物警察", "source": "web-page", "url": "https://www.weblio.jp/content/着物警察"}}}
+{"key": "type:jishuku_keisatsu_ja-popular", "names": {"ja": {"value": "自粛警察", "source": "web-page", "url": "https://www.weblio.jp/content/自粛警察"}}}
+{"key": "type:sokubacky_ja-popular", "names": {"ja": {"value": "ソクバッキー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/束縛"}}}
+{"key": "type:sentai_black_ja-popular", "names": {"ja": {"value": "ブラック", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/スーパー戦隊シリーズ"}}}
+{"key": "type:sentai_white_ja-popular", "names": {"ja": {"value": "ホワイト", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/スーパー戦隊シリーズ"}}}
+{"key": "type:kagemusha_ja-popular", "names": {"ja": {"value": "影武者", "source": "web-page", "url": "https://www.weblio.jp/content/影武者"}}, "synonyms": {"ja": [{"value": "陰武者", "source": "web-page", "url": "https://www.weblio.jp/content/影武者"}]}}
+{"key": "type:soshokukei_ja-popular", "names": {"ja": {"value": "草食系", "source": "web-page", "url": "https://www.weblio.jp/content/肉食系女子"}, "ko": {"value": "초식계", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/초식계"}}}
+{"key": "type:gonsuke_ja-stage", "names": {"ja": {"value": "権助", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/権助"}}}
+{"key": "type:akai_gomonnokami_ja-stage", "names": {"ja": {"value": "赤井御門守", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/赤井御門守"}}}
+{"key": "type:hyottoko_ja-stage", "names": {"ja": {"value": "ひょっとこ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ひょっとこ"}}}
+{"key": "type:yotaro_ja-stage", "names": {"ja": {"value": "与太郎", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/与太郎"}}}
+{"key": "type:sadakichi_ja-stage", "names": {"ja": {"value": "定吉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/定吉"}}}
+{"key": "type:sugidaira_masamenosho_ja-stage", "names": {"ja": {"value": "杉平柾目正", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/杉平柾目正"}}}
+{"key": "type:hachigoro_ja-stage", "names": {"ja": {"value": "八五郎", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/八五郎"}}}
+{"key": "type:ippachi_ja-stage", "names": {"ja": {"value": "一八", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/一八"}}}
+{"key": "type:sandayu_ja-stage", "names": {"ja": {"value": "三太夫", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/三太夫_(落語)"}}, "synonyms": {"ja": [{"value": "田中三太夫", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/三太夫_(落語)"}]}}
+{"key": "type:okame_ja-stage", "names": {"ja": {"value": "おかめ", "source": "web-page", "url": "https://kotobank.jp/word/おかめ"}}, "synonyms": {"ja": [{"value": "お多福", "source": "web-page", "url": "https://kotobank.jp/word/おかめ"}]}}
+{"key": "type:tsukkomi_ja-stage", "names": {"ja": {"value": "ツッコミ", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/漫才"}, "en": {"value": "tsukkomi", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Glossary_of_owarai_terms"}}, "synonyms": {"ja": [{"value": "突っ込み", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/漫才"}]}}
+{"key": "type:kumagoro_ja-stage", "names": {"ja": {"value": "熊五郎", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/熊五郎"}}}
+{"key": "type:goinkyo_ja-stage", "names": {"ja": {"value": "ご隠居", "source": "web-page", "url": "https://serai.jp/?p=1012539"}}}
+{"key": "type:wakadanna_ja-stage", "names": {"ja": {"value": "若旦那", "source": "web-page", "url": "https://serai.jp/?p=1012539"}}}
+{"key": "type:zo_onna_ja-stage", "names": {"ja": {"value": "増女", "source": "web-page", "url": "https://kotobank.jp/word/増"}, "en": {"value": "zō-onna", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/57"}}}
+{"key": "type:irootoko_ja-stage", "names": {"ja": {"value": "色男", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/二枚目"}}}
+{"key": "type:jitsugataki_ja-stage", "names": {"ja": {"value": "実敵", "source": "web-page", "url": "https://kotobank.jp/word/実敵"}}}
+{"key": "type:tachiyaku_ja-stage", "names": {"ja": {"value": "立役", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/立役"}}}
+{"key": "type:dokeyaku_ja-stage", "names": {"ja": {"value": "道化役", "source": "web-page", "url": "https://kotobank.jp/word/道化役"}}}
+{"key": "type:fukeyaku_ja-stage", "names": {"ja": {"value": "老け役", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2772/"}}}
+{"key": "type:kashagata_ja-stage", "names": {"ja": {"value": "花車方", "source": "web-page", "url": "https://kotobank.jp/word/花車方"}}, "synonyms": {"ja": [{"value": "花車形", "source": "web-page", "url": "https://kotobank.jp/word/花車方"}]}}
+{"key": "type:fukeoyama_ja-stage", "names": {"ja": {"value": "老女形", "source": "web-page", "url": "https://kotobank.jp/word/老女形"}}}
+{"key": "type:kugeaku_ja-stage", "names": {"ja": {"value": "公家悪", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/公家悪"}}}
+{"key": "type:kunikuzushi_ja-stage", "names": {"ja": {"value": "国崩し", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2787/"}}}
+{"key": "type:tsukkorobashi_ja-stage", "names": {"ja": {"value": "つっころばし", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/つっころばし"}}}
+{"key": "type:dokegata_ja-stage", "names": {"ja": {"value": "道化方", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/道外方"}}}
+{"key": "type:chari_ja-stage", "names": {"ja": {"value": "チャリ", "source": "web-page", "url": "https://kotobank.jp/word/茶利"}}, "synonyms": {"ja": [{"value": "茶利", "source": "web-page", "url": "https://kotobank.jp/word/茶利"}]}}
+{"key": "type:pintokona_ja-stage", "names": {"ja": {"value": "ぴんとこな", "source": "web-page", "url": "https://kotobank.jp/word/ぴんとこな"}}}
+{"key": "type:tedaigataki_ja-stage", "names": {"ja": {"value": "手代敵", "source": "web-page", "url": "https://kotobank.jp/word/手代敵"}}}
+{"key": "type:handogataki_ja-stage", "names": {"ja": {"value": "半道敵", "source": "web-page", "url": "https://kotobank.jp/word/半道敵"}}, "synonyms": {"ja": [{"value": "茶利敵", "source": "web-page", "url": "https://kotobank.jp/word/半道敵"}]}}
+{"key": "type:yoten_ja-stage", "names": {"ja": {"value": "四天", "source": "web-page", "url": "https://kotobank.jp/word/四天"}}}
+{"key": "type:akattsura_ja-stage", "names": {"ja": {"value": "赤っ面", "source": "web-page", "url": "https://kotobank.jp/word/赤面"}}, "synonyms": {"ja": [{"value": "赤面", "source": "web-page", "url": "https://kotobank.jp/word/赤面"}]}}
+{"key": "type:otokodate_ja-stage", "names": {"ja": {"value": "男伊達", "source": "web-page", "url": "https://kotobank.jp/word/男伊達"}}}
+{"key": "type:keisei_ja-stage", "names": {"ja": {"value": "傾城", "source": "web-page", "url": "https://kotobank.jp/word/傾城"}}}
+{"key": "type:wakaonnagata_ja-stage", "names": {"ja": {"value": "若女形", "source": "web-page", "url": "https://kotobank.jp/word/若女形"}}}
+{"key": "type:musumegata_ja-stage", "names": {"ja": {"value": "娘方", "source": "web-page", "url": "https://allabout.co.jp/gm/gc/203056/"}}}
+{"key": "type:sewanyobo_ja-stage", "names": {"ja": {"value": "世話女房", "source": "web-page", "url": "https://kotobank.jp/word/世話女房"}}}
+{"key": "type:onnabudo_ja-stage", "names": {"ja": {"value": "女武道", "source": "web-page", "url": "https://kotobank.jp/word/女武道"}}}
+{"key": "type:wakashugata_ja-stage", "names": {"ja": {"value": "若衆方", "source": "web-page", "url": "https://kotobank.jp/word/若衆方"}}}
+{"key": "type:oyajigata_ja-stage", "names": {"ja": {"value": "親仁方", "source": "web-page", "url": "https://kotobank.jp/word/親仁方"}}, "synonyms": {"ja": [{"value": "親仁形", "source": "web-page", "url": "https://kotobank.jp/word/親仁方"}]}}
+{"key": "type:bunshichi_ja", "names": {"ja": {"value": "文七", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:kebiishi_ja", "names": {"ja": {"value": "検非違使", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:genta_ja", "names": {"ja": {"value": "源太", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:wakaotoko_ja", "names": {"ja": {"value": "若男", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:oniwaka_ja", "names": {"ja": {"value": "鬼若", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:komei_ja", "names": {"ja": {"value": "孔明", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:danshichi_ja", "names": {"ja": {"value": "団七", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:kintoki_ja", "names": {"ja": {"value": "金時", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:darasuke_ja", "names": {"ja": {"value": "陀羅助", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:yokanbei_ja", "names": {"ja": {"value": "与勘平", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:kiichi_ja", "names": {"ja": {"value": "鬼一", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:shiratayu_ja", "names": {"ja": {"value": "白太夫", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:matahei_ja", "names": {"ja": {"value": "又平", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:yusen_ja", "names": {"ja": {"value": "祐仙", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:yashio_ja", "names": {"ja": {"value": "八汐", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:obuku_ja", "names": {"ja": {"value": "お福", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:baba_ja", "names": {"ja": {"value": "婆", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:bakuya_ja", "names": {"ja": {"value": "莫耶", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:tsunodashi_no_gabu_ja", "names": {"ja": {"value": "角出しのガブ", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:kojo_ja", "names": {"ja": {"value": "小尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:koushijo_ja", "names": {"ja": {"value": "小牛尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:maijo_ja", "names": {"ja": {"value": "舞尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:sankojo_ja", "names": {"ja": {"value": "三光尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:asakurajo_ja", "names": {"ja": {"value": "朝倉尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:waraijo_ja", "names": {"ja": {"value": "笑尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:akobujo_ja", "names": {"ja": {"value": "阿古父尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}, "synonyms": {"ja": [{"value": "阿瘤尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}]}}
+{"key": "type:shiwajo_ja", "names": {"ja": {"value": "皺尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:jomen_ja", "names": {"ja": {"value": "尉面", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:wakaonna_ja", "names": {"ja": {"value": "若女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:sarame_ja", "names": {"ja": {"value": "更女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:zo_ja", "names": {"ja": {"value": "増", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}, "synonyms": {"ja": [{"value": "増女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}]}}
+{"key": "type:magojiro_ja", "names": {"ja": {"value": "孫次郎", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:koomote_ja", "names": {"ja": {"value": "小面", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:kasshiki_ja", "names": {"ja": {"value": "喝食", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:rojo_ja", "names": {"ja": {"value": "老女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:doji_ja", "names": {"ja": {"value": "童子", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:deigan_ja", "names": {"ja": {"value": "泥眼", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:hashihime_ja", "names": {"ja": {"value": "橋姫", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:yaseonna_ja", "names": {"ja": {"value": "痩女", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:ayakashi_ja", "names": {"ja": {"value": "怪士", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}, "en": {"value": "ayakashi", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/5140"}}}
+{"key": "type:yaseotoko_ja", "names": {"ja": {"value": "痩男", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}, "en": {"value": "yase-otoko", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/yaseotoko"}}}
+{"key": "type:akujo_ja", "names": {"ja": {"value": "悪尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:beshimi_akujo_ja", "names": {"ja": {"value": "癋見悪尉", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:ja_noh_mask_ja", "names": {"ja": {"value": "蛇", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:beshimi_ja", "names": {"ja": {"value": "癋見", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:tobide_ja", "names": {"ja": {"value": "飛出", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:shikami_ja", "names": {"ja": {"value": "顰", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:yakan_ja", "names": {"ja": {"value": "野干", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E8%83%BD%E9%9D%A2"}}}
+{"key": "type:charigataki_ja", "names": {"ja": {"value": "チャリ敵", "source": "web-page", "url": "https://kotobank.jp/word/%E6%95%B5%E5%BD%B9-44914"}}, "synonyms": {"ja": [{"value": "半道敵", "source": "web-page", "url": "https://kotobank.jp/word/%E6%95%B5%E5%BD%B9-44914"}]}}
+{"key": "type:manbi_ja-stage", "names": {"ja": {"value": "万媚", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/2624"}, "en": {"value": "manbi", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/2624"}}}
+{"key": "type:omionna_ja-stage", "names": {"ja": {"value": "近江女", "source": "web-page", "url": "https://kotobank.jp/word/近江女"}}}
+{"key": "type:fukai_ja-stage", "names": {"ja": {"value": "深井", "source": "web-page", "url": "https://kotobank.jp/word/深井"}}}
+{"key": "type:shakumi_ja-stage", "names": {"ja": {"value": "曲見", "source": "web-page", "url": "https://kotobank.jp/word/曲見"}}}
+{"key": "type:uba_ja-stage", "names": {"ja": {"value": "姥", "source": "web-page", "url": "https://kotobank.jp/word/姥"}}}
+{"key": "type:kantan_otoko_ja-stage", "names": {"ja": {"value": "邯鄲男", "source": "web-page", "url": "https://kotobank.jp/word/邯鄲男"}}}
+{"key": "type:imawaka_ja-stage", "names": {"ja": {"value": "今若", "source": "web-page", "url": "https://kotobank.jp/word/今若"}}}
+{"key": "type:juroku_ja-stage", "names": {"ja": {"value": "十六", "source": "web-page", "url": "https://kotobank.jp/word/十六"}}}
+{"key": "type:chujo_ja-stage", "names": {"ja": {"value": "中将", "source": "web-page", "url": "https://kotobank.jp/word/中将"}}}
+{"key": "type:heida_ja-stage", "names": {"ja": {"value": "平太", "source": "web-page", "url": "https://kotobank.jp/word/平太"}}}
+{"key": "type:mikazuki_ja-stage", "names": {"ja": {"value": "三日月", "source": "web-page", "url": "https://kotobank.jp/word/三日月"}, "en": {"value": "mikazuki", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/2471"}}}
+{"key": "type:shintai_ja-stage", "names": {"ja": {"value": "神体", "source": "web-page", "url": "https://jpsearch.go.jp/item/cobas-58991"}}}
+{"key": "type:kawazu_ja-stage", "names": {"ja": {"value": "蛙", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/3205"}, "en": {"value": "kawazu", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/3205"}}}
+{"key": "type:jido_ja-stage", "names": {"ja": {"value": "慈童", "source": "web-page", "url": "https://kotobank.jp/word/慈童"}}}
+{"key": "type:shojo_mask_ja-stage", "names": {"ja": {"value": "猩々", "source": "web-page", "url": "https://online.bunka.go.jp/heritages/detail/483430"}}}
+{"key": "type:yoroboshi_ja-stage", "names": {"ja": {"value": "弱法師", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/yoroboshi"}, "en": {"value": "yoroboshi", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/yoroboshi"}}}
+{"key": "type:o_akujo_ja-stage", "names": {"ja": {"value": "大悪尉", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/1891"}, "en": {"value": "ōakujō", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/1891"}}}
+{"key": "type:hanakobu_akujo_ja-stage", "names": {"ja": {"value": "鼻瘤悪尉", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/4266"}, "en": {"value": "hanakobu akujō", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/node/4266"}}}
+{"key": "type:myoga_akujo_ja-stage", "names": {"ja": {"value": "茗荷悪尉", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/myogaakujo"}, "en": {"value": "myōga akujō", "source": "web-page", "url": "https://projects.mcah.columbia.edu/jaanus/record/myogaakujo"}}}
+{"key": "type:shinja_ja-stage", "names": {"ja": {"value": "真蛇", "source": "web-page", "url": "http://yamazakinomen.mizutadojo.com/y04.html"}}}
+{"key": "type:hannya_mask_ja-stage", "names": {"ja": {"value": "般若", "source": "web-page", "url": "https://kotobank.jp/word/般若"}}}
+{"key": "type:namanari_ja-stage", "names": {"ja": {"value": "生成", "source": "web-page", "url": "https://kotobank.jp/word/生成"}}}
+{"key": "type:o_beshimi_ja-stage", "names": {"ja": {"value": "大癋見", "source": "web-page", "url": "https://kotobank.jp/word/大癋見"}}}
+{"key": "type:ko_beshimi_ja-stage", "names": {"ja": {"value": "小癋見", "source": "web-page", "url": "https://kotobank.jp/word/小癋見"}}}
+{"key": "type:chorei_beshimi_ja-stage", "names": {"ja": {"value": "長霊癋見", "source": "web-page", "url": "https://online.bunka.go.jp/heritages/detail/552603"}}}
+{"key": "type:o_tobide_ja-stage", "names": {"ja": {"value": "大飛出", "source": "web-page", "url": "http://yamazakinomen.mizutadojo.com/y03.html"}}}
+{"key": "type:ko_tobide_ja-stage", "names": {"ja": {"value": "小飛出", "source": "web-page", "url": "https://kotobank.jp/word/小飛出"}}}
+{"key": "type:saru_tobide_ja-stage", "names": {"ja": {"value": "猿飛出", "source": "web-page", "url": "https://bunka.nii.ac.jp/heritages/detail/527073"}}}
+{"key": "type:kurohige_ja-stage", "names": {"ja": {"value": "黒髭", "source": "web-page", "url": "https://kotobank.jp/word/黒髭"}}}
+{"key": "type:shishiguchi_ja-stage", "names": {"ja": {"value": "獅子口", "source": "web-page", "url": "https://kotobank.jp/word/獅子口"}}}
+{"key": "type:o_tenjin_ja-stage", "names": {"ja": {"value": "大天神", "source": "web-page", "url": "https://kotobank.jp/word/%E5%A4%A9%E7%A5%9E-578298"}}}
+{"key": "type:daimyo_kyogen_ja-stage", "names": {"ja": {"value": "大名", "source": "web-page", "url": "http://www5e.biglobe.ne.jp/~kyogen/characters.htm"}}}
+{"key": "type:yamabushi_kyogen_ja-stage", "names": {"ja": {"value": "山伏", "source": "web-page", "url": "http://www5e.biglobe.ne.jp/~kyogen/characters.htm"}}}
+{"key": "type:nusubito_kyogen_ja-stage", "names": {"ja": {"value": "盗人", "source": "web-page", "url": "https://ameblo.jp/kenskmikichan/entry-12416001220.html"}}}
+{"key": "type:otokoyaku_ja-stage", "names": {"ja": {"value": "男役", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%AE%9D%E5%A1%9A%E6%AD%8C%E5%8A%87%E5%9B%A3"}}}
+{"key": "type:musumeyaku_ja-stage", "names": {"ja": {"value": "娘役", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%AE%9D%E5%A1%9A%E6%AD%8C%E5%8A%87%E5%9B%A3"}}}
+{"key": "type:akuningata_ja-stage", "names": {"ja": {"value": "悪人形", "source": "web-page", "url": "https://kotobank.jp/word/悪人形"}}}
+{"key": "type:onnagata_ja-stage", "names": {"ja": {"value": "女形", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/phraseology_category/yakugara/onnagata/"}}}
+{"key": "type:katakiyaku_ja-stage", "names": {"ja": {"value": "敵役", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2811/"}}}
+{"key": "type:kyogen_mawashi_ja-stage", "names": {"ja": {"value": "狂言回し", "source": "web-page", "url": "https://kotobank.jp/word/狂言回し"}}}
+{"key": "type:kiroku_seihachi_ja-stage", "names": {"ja": {"value": "喜六と清八", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%96%9C%E5%85%AD%E3%81%A8%E6%B8%85%E5%85%AB"}}}
+{"key": "type:jinbei_san_ja-stage", "names": {"ja": {"value": "甚兵衛さん", "source": "web-page", "url": "https://serai.jp/?p=1012539"}}}
+{"key": "type:gomaime_ja-stage", "names": {"ja": {"value": "五枚目", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E6%9E%9A%E7%9B%AE"}}}
+{"key": "type:rokumaime_ja-stage", "names": {"ja": {"value": "六枚目", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E6%9E%9A%E7%9B%AE"}}}
+{"key": "type:nanamaime_ja-stage", "names": {"ja": {"value": "七枚目", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E4%BA%8C%E6%9E%9A%E7%9B%AE"}}}
+{"key": "type:sabakiyaku_ja-stage", "names": {"ja": {"value": "捌き役", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2790/"}}}
+{"key": "type:jitsugotoshi_ja-stage", "names": {"ja": {"value": "実事師", "source": "web-page", "url": "https://kotobank.jp/word/実事師"}}}
+{"key": "type:shinbo_tachiyaku_ja-stage", "names": {"ja": {"value": "辛抱立役", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2793/"}}}
+{"key": "type:onna_no_katakiyaku_ja-stage", "names": {"ja": {"value": "女の敵役", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E5%A5%B3%E5%BD%A2"}}}
+{"key": "type:oji_gataki_ja-stage", "names": {"ja": {"value": "叔父敵", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2811/"}}}
+{"key": "type:iyagata_ja-stage", "names": {"ja": {"value": "悪方", "source": "web-page", "url": "https://kotobank.jp/word/敵役"}}}
+{"key": "type:hagataki_ja-stage", "names": {"ja": {"value": "端敵", "source": "web-page", "url": "https://kotobank.jp/word/%E7%AB%AF%E6%95%B5"}}}
+{"key": "type:hiragataki_ja-stage", "names": {"ja": {"value": "平敵", "source": "web-page", "url": "https://kotobank.jp/word/%E5%B9%B3%E6%95%B5"}}}
+{"key": "type:sewagataki_ja-stage", "names": {"ja": {"value": "世話敵", "source": "web-page", "url": "https://kotobank.jp/word/%E4%B8%96%E8%A9%B1%E6%95%B5"}}}
+{"key": "type:akugata_ja-stage", "names": {"ja": {"value": "悪形", "source": "web-page", "url": "https://kotobank.jp/word/%E6%82%AA%E5%BD%A2"}}}
+{"key": "type:wagoto_ja-stage", "names": {"ja": {"value": "和事", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/%E7%AB%8B%E5%BD%B9"}}}
+{"key": "type:jitsugoto_ja-stage", "names": {"ja": {"value": "実事", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2752/"}}}
+{"key": "type:kioi_ja-stage", "names": {"ja": {"value": "勢い", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2760/"}}}
+{"key": "type:geisha_ja-stage", "names": {"ja": {"value": "芸者", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2853/"}}}
+{"key": "type:musume_ja-stage", "names": {"ja": {"value": "娘", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc26/ningyo/kashira1.html"}}}
+{"key": "type:nyobo_ja-stage", "names": {"ja": {"value": "女房", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2856/"}}}
+{"key": "type:shishi_ja-stage", "names": {"ja": {"value": "獅子", "source": "web-page", "url": "https://enmokudb.kabuki.ne.jp/phraseology/2831/"}}}
+{"key": "type:machiyakko_ja-stage", "names": {"ja": {"value": "町奴", "source": "web-page", "url": "https://kotobank.jp/word/%E7%94%BA%E5%A5%B4"}}}
+{"key": "type:hatamotoyakko_ja-stage", "names": {"ja": {"value": "旗本奴", "source": "web-page", "url": "https://kotobank.jp/word/%E6%97%97%E6%9C%AC%E5%A5%B4"}}}
+{"key": "type:kyogen_onna_ja-stage", "names": {"ja": {"value": "女", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/hayawakari/jinbutsu/h_jinbutsu_i_ph.html"}}}
+{"key": "type:shukke_ja-stage", "names": {"ja": {"value": "出家", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/hayawakari/jinbutsu/h_jinbutsu_e_ph.html"}}}
+{"key": "type:suppa_ja-stage", "names": {"ja": {"value": "すっぱ", "source": "web-page", "url": "https://db2.the-noh.com/jdic/2010/03/post_182.html"}}}
+{"key": "type:kyogen_muko_ja-stage", "names": {"ja": {"value": "聟", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/hayawakari/jinbutsu/h_jinbutsu_g_ph.html"}}}
+{"key": "type:kyogen_hyakusho_ja-stage", "names": {"ja": {"value": "百姓", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc12/hayawakari/jinbutsu/h_jinbutsu_f_ph.html"}}}
+{"key": "type:kahomono_ja-stage", "names": {"ja": {"value": "果報者", "source": "web-page", "url": "https://db2.the-noh.com/jdic/2019/03/post_473.html"}}}
+{"key": "type:shite_ja-stage", "names": {"ja": {"value": "シテ", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/stage/performer1.html"}}}
+{"key": "type:waki_ja-stage", "names": {"ja": {"value": "ワキ", "source": "web-page", "url": "https://db2.the-noh.com/jdic/2008/05/post_12.html"}}}
+{"key": "type:tsure_ja-stage", "names": {"ja": {"value": "ツレ", "source": "web-page", "url": "https://www.asahi-net.or.jp/~HF7N-TKD/explanationJ/Jyakumei.html"}}}
+{"key": "type:noh_ai_ja-stage", "names": {"ja": {"value": "アイ", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/unesco/noh/jp/stage/performer1.html"}}}
+{"key": "type:katariai_ja-stage", "names": {"ja": {"value": "語リアイ", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/kouzou/rols/kind04.html"}}}
+{"key": "type:ashiraiai_ja-stage", "names": {"ja": {"value": "アシライアイ", "source": "web-page", "url": "https://www2.ntj.jac.go.jp/dglib/contents/learn/edc9/kouzou/rols/kind04.html"}}}
+{"key": "type:tachishu_ja-stage", "names": {"ja": {"value": "立衆", "source": "web-page", "url": "https://kotobank.jp/word/%E7%AB%8B%E8%A1%86"}}}
+{"key": "type:seobeu_yeoju_ko-modern", "names": {"ko": {"value": "서브 여주", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_terms"}, "en": {"value": "second female lead", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_terms"}}}
+{"key": "type:saidapaeseu_ko-modern", "names": {"ko": {"value": "사이다패스", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_terms"}}}
+{"key": "type:hoegwihan_hwangnyeo_ko-modern", "names": {"ko": {"value": "회귀한 황녀", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_cliche"}}}
+{"key": "type:gajja_seongnyeo_ko-modern", "names": {"ko": {"value": "가짜 성녀", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_cliche"}}}
+{"key": "type:pyeongmin_teungnyesaeng_ko-modern", "names": {"ko": {"value": "평민 특례생", "source": "web-page", "url": "https://www.typetak.com/ko/blog/webnovel_cliche"}}}
+{"key": "type:sumeun_raengkeo_ko-modern", "names": {"ko": {"value": "숨은 랭커", "source": "web-page", "url": "https://storybench.kr/blog/%ED%97%8C%ED%84%B0%EB%AC%BC-%ED%98%84%EB%8C%80%ED%8C%90%ED%83%80%EC%A7%80-%EC%93%B0%EB%8A%94-%EB%B2%95"}}}
+{"key": "type:gakseongja_ko-modern", "names": {"ko": {"value": "각성자", "source": "web-page", "url": "https://storybench.kr/blog/%ED%97%8C%ED%84%B0%EB%AC%BC-%ED%98%84%EB%8C%80%ED%8C%90%ED%83%80%EC%A7%80-%EC%93%B0%EB%8A%94-%EB%B2%95"}}}
+{"key": "type:sarangkkun_ko-modern", "names": {"ko": {"value": "사랑꾼", "source": "web-page", "url": "https://bbs.ruliweb.com/community/board/300143/read/60190226"}}}
+{"key": "type:jipchangnam_ko-modern", "names": {"ko": {"value": "집착남", "source": "web-page", "url": "https://bbs.ruliweb.com/community/board/300143/read/60190226"}}}
+{"key": "type:jipchang_namju_ko-modern", "names": {"ko": {"value": "집착남주", "source": "web-page", "url": "https://platum.kr/archives/203785"}}}
+{"key": "type:yeonha_namju_ko-modern", "names": {"ko": {"value": "연하남주", "source": "web-page", "url": "https://platum.kr/archives/203785"}}}
+{"key": "type:sunjeongnam_ko-modern", "names": {"ko": {"value": "순정남", "source": "web-page", "url": "https://cine21.com/news/view/?mag_id=54692"}}}
+{"key": "type:boksuui_hwasin_ko-modern", "names": {"ko": {"value": "복수의 화신", "source": "web-page", "url": "https://cine21.com/news/view/?mag_id=54692"}}}
+{"key": "type:minpye_yeoju_ko-modern", "names": {"ko": {"value": "민폐 여주", "source": "web-page", "url": "https://bizhankook.com/articles/22740.html"}}}
+{"key": "type:egseuteura_ko-modern", "names": {"ko": {"value": "엑스트라", "source": "web-page", "url": "https://accesson.kr/daejung/assets/pdf/4973/journal-26-1-77.pdf"}}}
+{"key": "type:gwihwanja_ko-modern", "names": {"ko": {"value": "귀환자", "source": "web-page", "url": "https://accesson.kr/daejung/assets/pdf/4973/journal-26-1-77.pdf"}}}
+{"key": "type:sangcheonyeo_ko-modern", "names": {"ko": {"value": "상처녀", "source": "web-page", "url": "https://koreascience.kr/article/JAKO202005653789483.pdf"}}}
+{"key": "type:eomchina_ko-modern", "names": {"ko": {"value": "엄친아", "source": "web-page", "url": "https://mediahub.seoul.go.kr/archives/187167"}}}
+{"key": "type:wolgeup_rupang_ko-modern", "names": {"ko": {"value": "월급루팡", "source": "web-page", "url": "https://www.khan.co.kr/article/201107291215501"}}}
+{"key": "type:ppang_syeoteul_ko-modern", "names": {"ko": {"value": "빵셔틀", "source": "web-page", "url": "https://m.seoul.co.kr/news/2010/01/25/20100125006004"}}}
+{"key": "type:ajumma_ko-modern", "names": {"ko": {"value": "아줌마", "source": "web-page", "url": "https://www.allurekorea.com/?p=33819"}, "en": {"value": "Ajumma", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Ajumma"}, "zh": {"value": "阿珠媽", "source": "web-page", "url": "https://www.tatlerasia.com/lifestyle/entertainment/k-drama-ajumma-squads-zh-hans"}}, "synonyms": {"zh": [{"value": "阿珠妈", "source": "web-page", "url": "https://www.tatlerasia.com/lifestyle/entertainment/k-drama-ajumma-squads-zh-hans"}]}}
+{"key": "type:sangjwa_ko-stage", "names": {"ko": {"value": "상좌", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1338"}}}
+{"key": "type:meokjung_ko-stage", "names": {"ko": {"value": "먹중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1295"}}, "synonyms": {"ko": [{"value": "목중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1295"}, {"value": "묵승", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1295"}]}}
+{"key": "type:palmeokjung_ko-stage", "names": {"ko": {"value": "팔먹중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1429"}}}
+{"key": "type:geosa_ko-stage", "names": {"ko": {"value": "거사", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1319"}}}
+{"key": "type:holabi_geosa_ko-stage", "names": {"ko": {"value": "홀아비 거사", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1318"}}}
+{"key": "type:somu_ko-stage", "names": {"ko": {"value": "소무", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1349"}}}
+{"key": "type:sinjangsu_ko-stage", "names": {"ko": {"value": "신장수", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1355"}}}
+{"key": "type:mat_yangban_ko-stage", "names": {"ko": {"value": "맏양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:duljjae_yangban_ko-stage", "names": {"ko": {"value": "둘째양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:setjjae_yangban_ko-stage", "names": {"ko": {"value": "셋째양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:yeonggam_ko-stage", "names": {"ko": {"value": "영감", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1373"}}}
+{"key": "type:deolmeorijip_ko-stage", "names": {"ko": {"value": "덜머리집", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1276"}}, "synonyms": {"ko": [{"value": "용산삼개덜머리집", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1276"}, {"value": "용산삼개집", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1276"}]}}
+{"key": "type:namgang_noin_ko-stage", "names": {"ko": {"value": "남강노인", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1266"}}}
+{"key": "type:omjung_ko-stage", "names": {"ko": {"value": "옴중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1382"}}}
+{"key": "type:yeonip_ko-stage", "names": {"ko": {"value": "연잎", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1372"}}}
+{"key": "type:nunkkeumjeogi_ko-stage", "names": {"ko": {"value": "눈끔적이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1372"}}}
+{"key": "type:wanbo_ko-stage", "names": {"ko": {"value": "완보", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1384"}}}
+{"key": "type:soettugi_ko-stage", "names": {"ko": {"value": "쇠뚝이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:saennim_ko-stage", "names": {"ko": {"value": "샌님", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:seobangnim_ko-stage", "names": {"ko": {"value": "서방님", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:doryeonnim_ko-stage", "names": {"ko": {"value": "도련님", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:podobujang_ko-stage", "names": {"ko": {"value": "포도부장", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1431"}}}
+{"key": "type:sinharabi_ko-stage", "names": {"ko": {"value": "신할아비", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1279"}}}
+{"key": "type:sinhalmi_ko-stage", "names": {"ko": {"value": "신할미", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1439"}}}
+{"key": "type:dokki_ko-stage", "names": {"ko": {"value": "도끼", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1279"}}}
+{"key": "type:dokki_nui_ko-stage", "names": {"ko": {"value": "도끼 누이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1280"}}}
+{"key": "type:haesaneomeom_ko-stage", "names": {"ko": {"value": "해산어멈", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1351"}}}
+{"key": "type:sinjubu_ko-stage", "names": {"ko": {"value": "신주부", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1356"}}}
+{"key": "type:gaksi_ko-stage", "names": {"ko": {"value": "각시", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1233"}}}
+{"key": "type:jung_ko-stage", "names": {"ko": {"value": "중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1229"}}}
+{"key": "type:seonbi_ko-stage", "names": {"ko": {"value": "선비", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1393"}}}
+{"key": "type:imae_ko-stage", "names": {"ko": {"value": "이매", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1393"}}}
+{"key": "type:bune_ko-stage", "names": {"ko": {"value": "부네", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1438"}}}
+{"key": "type:baekjeong_ko-stage", "names": {"ko": {"value": "백정", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1307"}}}
+{"key": "type:mundungi_ko-stage", "names": {"ko": {"value": "문둥이", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1424"}}}
+{"key": "type:mundungi_yangban_ko-stage", "names": {"ko": {"value": "문둥이양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:hongsaek_yangban_ko-stage", "names": {"ko": {"value": "홍색양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:biteul_yangban_ko-stage", "names": {"ko": {"value": "비틀양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}, "synonyms": {"ko": [{"value": "비뚜르미양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}]}}
+{"key": "type:gombo_yangban_ko-stage", "names": {"ko": {"value": "곰보양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:geomjeong_yangban_ko-stage", "names": {"ko": {"value": "검정양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:jorijung_ko-stage", "names": {"ko": {"value": "조리중", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:wonyangban_ko-stage", "names": {"ko": {"value": "원양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:yeongno_ko-stage", "names": {"ko": {"value": "영노", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1376"}}}
+{"key": "type:bibi_ko-stage", "names": {"ko": {"value": "비비", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:bibi_yangban_ko-stage", "names": {"ko": {"value": "비비양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:halmi_yangban_ko-stage", "names": {"ko": {"value": "할미양반", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:halmi_gwangdae_ko-stage", "names": {"ko": {"value": "할미광대", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1416"}}}
+{"key": "type:jejagaksi_ko-stage", "names": {"ko": {"value": "제자각시", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:jageun_eomi_ko-stage", "names": {"ko": {"value": "작은어미", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:keun_eomi_ko-stage", "names": {"ko": {"value": "큰어미", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:somo_ko-stage", "names": {"ko": {"value": "소모", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:jeot_yangban_ko-stage", "names": {"ko": {"value": "젓양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:jeot_gwangdae_ko-stage", "names": {"ko": {"value": "젓광대", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%84%B1%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:chogadoryeong_ko-stage", "names": {"ko": {"value": "종가도령", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:suyangban_ko-stage", "names": {"ko": {"value": "수양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:netjjae_yangban_ko-stage", "names": {"ko": {"value": "넷째양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:keunyangban_ko-stage", "names": {"ko": {"value": "큰양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:jageun_yangban_ko-stage", "names": {"ko": {"value": "작은 양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:jaemul_daegam_ko-stage", "names": {"ko": {"value": "재물대감", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1234"}}}
+{"key": "type:doryeong_ko-stage", "names": {"ko": {"value": "도령", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:jinhan_yangban_ko-stage", "names": {"ko": {"value": "진한양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1234"}}}
+{"key": "type:mahan_yangban_ko-stage", "names": {"ko": {"value": "마한양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:byeonhan_yangban_ko-stage", "names": {"ko": {"value": "변한양반", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1234"}}}
+{"key": "type:pyeongan_gamsa_ko-stage", "names": {"ko": {"value": "평안 감사", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1430"}}, "synonyms": {"ko": [{"value": "평안감사", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1430"}]}}
+{"key": "type:bak_cheomji_ko-stage", "names": {"ko": {"value": "박첨지", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1302"}}}
+{"key": "type:hong_dongji_ko-stage", "names": {"ko": {"value": "홍동지", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1448"}}}
+{"key": "type:pijori_ko-stage", "names": {"ko": {"value": "피조리", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1435"}}}
+{"key": "type:sangjwajung_ko-stage", "names": {"ko": {"value": "상좌중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1435"}}}
+{"key": "type:hongbaekga_ko-stage", "names": {"ko": {"value": "홍백가", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1364"}}}
+{"key": "type:pyo_saengwon_ko-stage", "names": {"ko": {"value": "표생원", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1259"}}}
+{"key": "type:manseokjung_ko-stage", "names": {"ko": {"value": "만석중", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1288"}}}
+{"key": "type:seonnyeo_ko-stage", "names": {"ko": {"value": "선녀", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1345"}}}
+{"key": "type:noseung_ko-stage", "names": {"ko": {"value": "노승", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1234"}}}
+{"key": "type:palseonnyeo_ko-stage", "names": {"ko": {"value": "팔선녀", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:obang_sinjang_ko-stage", "names": {"ko": {"value": "오방신장", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1381"}}}
+{"key": "type:seoul_aegi_ko-stage", "names": {"ko": {"value": "서울애기", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1276"}}}
+{"key": "type:bak_bongsa_ko-stage", "names": {"ko": {"value": "박봉사", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%82%B0%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:ong_saengwon_ko-stage", "names": {"ko": {"value": "옹생원", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1365"}}}
+{"key": "type:bongsa_ko-stage", "names": {"ko": {"value": "봉사", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:mongdori_ko-stage", "names": {"ko": {"value": "몽돌이", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:posu_ko-stage", "names": {"ko": {"value": "포수", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%ED%86%B5%EC%98%81%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:kkeokssoe_ko-stage", "names": {"ko": {"value": "꺾쇠", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1365"}}, "synonyms": {"ko": [{"value": "꼭쇠", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1365"}]}}
+{"key": "type:kkopsae_ko-stage", "names": {"ko": {"value": "꼽새", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1262"}}}
+{"key": "type:yuramgaek_ko-stage", "names": {"ko": {"value": "유람객", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1390"}}}
+{"key": "type:eomuldoga_juin_ko-stage", "names": {"ko": {"value": "어물도가 주인", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1369"}}}
+{"key": "type:jedae_gaksi_ko-stage", "names": {"ko": {"value": "제대각시", "source": "web-page", "url": "https://folkency.nfm.go.kr/topic/detail/1276"}}}
+{"key": "type:yangban_cheop_ko-stage", "names": {"ko": {"value": "양반의 첩", "source": "web-page", "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%82%B0%EC%98%A4%EA%B4%91%EB%8C%80"}}}
+{"key": "type:antihero_west-modern", "names": {"en": {"value": "Antihero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Antihero"}}}
+{"key": "type:anti_villain_west-modern", "names": {"en": {"value": "Anti-Villain", "source": "web-page", "url": "https://allthetropes.org/wiki/Anti-Villain"}}}
+{"key": "type:author_surrogate_west-modern", "names": {"en": {"value": "Author surrogate", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Author_surrogate"}}}
+{"key": "type:black_best_friend_west-modern", "names": {"en": {"value": "Black Best Friend", "source": "web-page", "url": "https://allthetropes.org/wiki/Black_Best_Friend"}}}
+{"key": "type:fall_guy_west-modern", "names": {"en": {"value": "Fall guy", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Fall_guy"}}}
+{"key": "type:mary_sue_west-modern", "names": {"en": {"value": "Mary Sue", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Mary_Sue"}}}
+{"key": "type:hooker_with_a_heart_of_gold_west-modern", "names": {"en": {"value": "Hooker with a heart of gold", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hooker_with_a_heart_of_gold"}}}
+{"key": "type:sacrificial_lamb_west-modern", "names": {"en": {"value": "Sacrificial Lamb", "source": "web-page", "url": "https://allthetropes.org/wiki/Sacrificial_Lamb"}}}
+{"key": "type:fallen_hero_west-modern", "names": {"en": {"value": "Fallen Hero", "source": "web-page", "url": "https://allthetropes.org/wiki/Fallen_Hero"}}}
+{"key": "type:fixer_west-modern", "names": {"en": {"value": "The Fixer", "source": "web-page", "url": "https://allthetropes.org/wiki/Con_Crew"}}}
+{"key": "type:foil_west-modern", "names": {"en": {"value": "Foil", "source": "web-page", "url": "https://allthetropes.org/wiki/Foil"}}}
+{"key": "type:master_of_disguise_west-modern", "names": {"en": {"value": "Master of Disguise", "source": "web-page", "url": "https://allthetropes.org/wiki/Master_of_Disguise"}}}
+{"key": "type:mole_west-modern", "names": {"en": {"value": "The Mole", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Mole"}}}
+{"key": "type:big_bad_west-modern", "names": {"en": {"value": "Big Bad", "source": "web-page", "url": "https://allthetropes.org/wiki/Big_Bad"}}}
+{"key": "type:mr_exposition_west-modern", "names": {"en": {"value": "Mr. Exposition", "source": "web-page", "url": "https://allthetropes.org/wiki/Mr._Exposition"}}}
+{"key": "type:villain_of_the_week_west-modern", "names": {"en": {"value": "Villain of the Week", "source": "web-page", "url": "https://allthetropes.org/wiki/Monster_of_the_Week"}}}
+{"key": "type:butt_monkey_west-modern", "names": {"en": {"value": "Butt Monkey", "source": "web-page", "url": "https://allthetropes.org/wiki/Butt_Monkey"}}}
+{"key": "type:minion_west-modern", "names": {"en": {"value": "Minion", "source": "web-page", "url": "https://allthetropes.org/wiki/Mooks"}}}
+{"key": "type:everyman_west-modern", "names": {"en": {"value": "The Everyman", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Everyman"}}}
+{"key": "type:comic_relief_west-modern", "names": {"en": {"value": "Comic relief", "source": "web-page", "url": "https://www.videomaker.com/how-to/planning/writing/comic-relief-its-definition-and-why-its-necessary/"}}}
+{"key": "type:babyface_west-modern", "names": {"en": {"value": "Babyface", "source": "web-page", "url": "https://allthetropes.org/wiki/Face"}}}
+{"key": "type:antagonist_west-modern", "names": {"en": {"value": "The Antagonist", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Antagonist"}}}
+{"key": "type:nice_jewish_boy_west-modern", "names": {"en": {"value": "Nice Jewish Boy", "source": "web-page", "url": "https://allthetropes.org/wiki/Nice_Jewish_Boy"}}}
+{"key": "type:marty_stu_west-modern", "names": {"en": {"value": "Gary Stu", "source": "web-page", "url": "https://allthetropes.org/wiki/Marty_Stu"}}}
+{"key": "type:imaginary_friend_west-modern", "names": {"en": {"value": "Imaginary Friend", "source": "web-page", "url": "https://allthetropes.org/wiki/Imaginary_Friend"}}}
+{"key": "type:broken_bird_west-modern", "names": {"en": {"value": "Broken Bird", "source": "web-page", "url": "https://allthetropes.org/wiki/Broken_Bird"}}}
+{"key": "type:bromantic_foil_west-modern", "names": {"en": {"value": "Bromantic Foil", "source": "web-page", "url": "https://allthetropes.org/wiki/Bromantic_Foil"}}}
+{"key": "type:consummate_professional_west-modern", "names": {"en": {"value": "Consummate Professional", "source": "web-page", "url": "https://allthetropes.org/wiki/Consummate_Professional"}}}
+{"key": "type:extreme_doormat_west-modern", "names": {"en": {"value": "Extreme Doormat", "source": "web-page", "url": "https://allthetropes.org/wiki/Extreme_Doormat"}}}
+{"key": "type:father_to_his_men_west-modern", "names": {"en": {"value": "A Father to His Men", "source": "web-page", "url": "https://allthetropes.org/wiki/A_Father_to_His_Men"}}}
+{"key": "type:hitman_with_a_heart_west-modern", "names": {"en": {"value": "Hitman with a Heart", "source": "web-page", "url": "https://allthetropes.org/wiki/Hitman_with_a_Heart"}}}
+{"key": "type:loser_protagonist_west-modern", "names": {"en": {"value": "Loser Protagonist", "source": "web-page", "url": "https://allthetropes.org/wiki/Loser_Protagonist"}}}
+{"key": "type:retired_outlaw_west-modern", "names": {"en": {"value": "Retired Outlaw", "source": "web-page", "url": "https://allthetropes.org/wiki/Retired_Outlaw"}}}
+{"key": "type:romantic_runner_up_west-modern", "names": {"en": {"value": "Romantic Runner-Up", "source": "web-page", "url": "https://allthetropes.org/wiki/Romantic_Runner-Up"}}}
+{"key": "type:self_made_man_west-modern", "names": {"en": {"value": "Self-Made Man", "source": "web-page", "url": "https://allthetropes.org/wiki/Self-Made_Man"}}}
+{"key": "type:brain_in_a_jar_west-modern", "names": {"en": {"value": "Brain in a Jar", "source": "web-page", "url": "https://allthetropes.org/wiki/Brain_In_a_Jar"}}}
+{"key": "type:college_widow_west-modern", "names": {"en": {"value": "College widow", "source": "web-page", "url": "https://allthetropes.org/wiki/College_Widow"}}}
+{"key": "type:cousin_oliver_west-modern", "names": {"en": {"value": "Cousin Oliver", "source": "web-page", "url": "https://allthetropes.org/wiki/Cousin_Oliver"}}}
+{"key": "type:fagin_west-modern", "names": {"en": {"value": "The Fagin", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Fagin"}}}
+{"key": "type:grotesque_west-modern", "names": {"en": {"value": "The Grotesque", "source": "web-page", "url": "https://allthetropes.org/wiki/The_Grotesque"}}}
+{"key": "type:little_green_men_west-modern", "names": {"en": {"value": "Little Green Men", "source": "web-page", "url": "https://allthetropes.org/wiki/Little_Green_Men"}}}
+{"key": "type:killer_robot_west-modern", "names": {"en": {"value": "Killer Robot", "source": "web-page", "url": "https://allthetropes.org/wiki/Category:Killer_Robot"}}}
+{"key": "type:bodyguard_west-modern", "names": {"en": {"value": "Bodyguard", "source": "web-page", "url": "https://allthetropes.org/wiki/Bodyguard"}}}
+{"key": "type:lich_west-modern", "names": {"en": {"value": "Lich", "source": "web-page", "url": "https://allthetropes.org/wiki/Our_Liches_Are_Different"}}}
+{"key": "type:da_chief_west-modern", "names": {"en": {"value": "Da Chief", "source": "web-page", "url": "https://allthetropes.org/wiki/Da_Chief"}}}
+{"key": "type:da_editor_west-modern", "names": {"en": {"value": "Da Editor", "source": "web-page", "url": "https://allthetropes.org/wiki/Da_Editor"}}}
+{"key": "type:skinhead_west-modern", "names": {"en": {"value": "Skinheads", "source": "web-page", "url": "https://allthetropes.org/wiki/Skinheads"}}}
+{"key": "type:ubermensch_west-modern", "names": {"en": {"value": "Ubermensch", "source": "web-page", "url": "https://allthetropes.org/wiki/Ubermensch"}}}
+{"key": "type:white_savior_west-modern", "names": {"en": {"value": "White savior", "source": "web-page", "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/white-savior"}}}
+{"key": "type:scream_queen_west-modern", "names": {"en": {"value": "Scream queen", "source": "web-page", "url": "https://www.cheatsheet.com/entertainment/what-is-a-scream-queen.html"}}}
+{"key": "type:unseen_character_west-modern", "names": {"en": {"value": "Unseen character", "source": "web-page", "url": "https://www.tckpublishing.com/unseen-character/"}}}
+{"key": "type:schlemiel_west-modern", "names": {"en": {"value": "Schlemiel", "source": "web-page", "url": "https://www.myjewishlearning.com/article/schlemiels-schlemazels/"}}}
+{"key": "type:sugar_daddy_west-modern", "names": {"en": {"value": "Sugar daddy", "source": "web-page", "url": "https://www.dictionary.com/browse/sugar-daddy"}}}
+{"key": "type:walter_mitty_west-modern", "names": {"en": {"value": "Walter Mitty", "source": "web-page", "url": "https://www.dictionary.com/browse/walter-mitty"}}}
+{"key": "type:helicopter_parent_west-modern", "names": {"en": {"value": "Helicopter parent", "source": "web-page", "url": "https://www.dictionary.com/browse/helicopter-parent"}}}
+{"key": "type:fool_west", "names": {"en": {"value": "fool", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Fool_(stock_character)"}}}
+{"key": "type:shakespearean_fool_west", "names": {"en": {"value": "Shakespearean fool", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shakespearean_fool"}}}
+{"key": "type:gracioso_es", "names": {"en": {"value": "Gracioso", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gracioso"}}}
+{"key": "type:lovers_west", "names": {"en": {"value": "lovers", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Lovers_(stock_characters)"}}}
+{"key": "type:machiavel_west", "names": {"en": {"value": "Machiavel", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Machiavellianism_(politics)"}}}
+{"key": "type:petrushka_ru", "names": {"en": {"value": "Petrushka", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Petrushka"}}}
+{"key": "type:mr_punch_en", "names": {"en": {"value": "Mr. Punch", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Mr._Punch"}}}
+{"key": "type:senex_amans_west", "names": {"en": {"value": "senex amans", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Senex_amans"}}}
+{"key": "type:senex_iratus_west", "names": {"en": {"value": "senex iratus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Senex_iratus"}}, "synonyms": {"en": [{"value": "heavy father", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Senex_iratus"}]}}
+{"key": "type:shrew_west", "names": {"en": {"value": "shrew", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shrew_(stock_character)"}}, "synonyms": {"en": [{"value": "scold", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Shrew_(stock_character)"}]}}
+{"key": "type:sinnekins_nl", "names": {"en": {"value": "sinnekins", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sinnekins"}}, "synonyms": {"en": [{"value": "sinneken", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Sinnekins"}]}}
+{"key": "type:soubrette_west", "names": {"en": {"value": "soubrette", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Soubrette"}}}
+{"key": "type:spear_carrier_west", "names": {"en": {"value": "spear carrier", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Spear_carrier"}}}
+{"key": "type:vecchio_it", "names": {"en": {"value": "vecchio", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:vice_west", "names": {"en": {"value": "Vice", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Vice_(character)"}}}
+{"key": "type:wise_fool_west", "names": {"en": {"value": "wise fool", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Wise_fool"}}}
+{"key": "type:hanswurst_de", "names": {"en": {"value": "Hanswurst", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Hanswurst"}}}
+{"key": "type:alazon_grc", "names": {"en": {"value": "alazon", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Alazon"}}}
+{"key": "type:gianduja_it", "names": {"en": {"value": "Gianduja", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Gianduja_(commedia_dell'arte)"}}}
+{"key": "type:pedrolino_it", "names": {"en": {"value": "Pedrolino", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:thaddaedl_de", "names": {"en": {"value": "Thaddädl", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Anton_Hasenhut"}}}
+{"key": "type:sandrone_it", "names": {"en": {"value": "Sandrone", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:beltrame_it", "names": {"en": {"value": "Beltrame", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:tartaglia_it", "names": {"en": {"value": "Tartaglia", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:scapino_it", "names": {"en": {"value": "Scapino", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Commedia_dell'arte"}}}
+{"key": "type:mascarille_fr", "names": {"en": {"value": "Mascarille", "source": "web-page", "url": "https://en.wikipedia.org/wiki/L'%C3%89tourdi"}}}
+{"key": "type:everyman_west", "names": {"en": {"value": "everyman", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Everyman"}}}
+{"key": "type:parasite_rome", "names": {"en": {"value": "parasite", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Rome"}}, "synonyms": {"en": [{"value": "parasitus", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Rome"}]}}
+{"key": "type:tragic_hero_west", "names": {"en": {"value": "tragic hero", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Tragic_hero"}}}
+{"key": "type:star_crossed_lovers_west", "names": {"en": {"value": "star-crossed lovers", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Star-crossed"}}}
+{"key": "type:senex_rome", "names": {"en": {"value": "senex", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Rome"}}}
+{"key": "type:leno_rome", "names": {"en": {"value": "leno", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Rome"}}}
+{"key": "type:longaotian_zh-modern", "names": {"zh": {"value": "龍傲天", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/龙傲天"}}}
+{"key": "type:fengaotian_zh-modern", "names": {"zh": {"value": "鳳傲天", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/凤傲天"}}}
+{"key": "type:zha_nan_zh-modern", "names": {"zh": {"value": "渣男", "source": "web-page", "url": "https://tinrabi.pixnet.net/blog/posts/7119293522"}}}
+{"key": "type:zha_nu_zh-modern", "names": {"zh": {"value": "渣女", "source": "web-page", "url": "https://tinrabi.pixnet.net/blog/posts/7119293522"}}}
+{"key": "type:shengmu_zh-modern", "names": {"zh": {"value": "聖母", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/聖母"}}}
+{"key": "type:feichai_zh-modern", "names": {"zh": {"value": "廢柴", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/废柴"}}}
+{"key": "type:chuanyuezhe_zh-modern", "names": {"zh": {"value": "穿越者", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/穿越者"}}}
+{"key": "type:chongshengzhe_zh-modern", "names": {"zh": {"value": "重生者", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/重生者"}}}
+{"key": "type:gongjuren_zh-modern", "names": {"zh": {"value": "工具人", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/工具人"}}}
+{"key": "type:fenghuangnan_zh-modern", "names": {"zh": {"value": "鳳凰男", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/鳳凰男"}}}
+{"key": "type:lushe_zh-modern", "names": {"zh": {"value": "魯蛇", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/魯蛇"}}}
+{"key": "type:heijing_zh-modern", "names": {"zh": {"value": "黑警", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/黑警"}}}
+{"key": "type:wulin_mengzhu_zh-modern", "names": {"zh": {"value": "武林盟主", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/武林盟主"}}}
+{"key": "type:qunjiaozai_zh-modern", "names": {"zh": {"value": "裙腳仔", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/媽寶"}}}
+{"key": "type:ruanfannan_zh-modern", "names": {"zh": {"value": "軟飯男", "source": "web-page", "url": "https://en.wiktionary.org/wiki/軟飯男"}}}
+{"key": "type:zhuixu_zh-modern", "names": {"zh": {"value": "贅婿", "source": "web-page", "url": "https://m.thepaper.cn/baijiahao_11418953"}}}
+{"key": "type:zhongma_zh-modern", "names": {"zh": {"value": "種馬", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/种马"}}}
+{"key": "type:guinan_zh-modern", "names": {"zh": {"value": "龜男", "source": "web-page", "url": "https://en.wiktionary.org/wiki/龜男"}}}
+{"key": "type:lalipo_zh-modern", "names": {"zh": {"value": "辣厲婆", "source": "web-page", "url": "https://en.wiktionary.org/wiki/辣厲婆"}}}
+{"key": "type:paohui_zh-modern", "names": {"zh": {"value": "炮灰", "source": "web-page", "url": "https://tinrabi.pixnet.net/blog/posts/7119293522"}}}
+{"key": "type:xuezha_zh-modern", "names": {"zh": {"value": "學渣", "source": "web-page", "url": "https://tinrabi.pixnet.net/blog/posts/7119293522"}}}
+{"key": "type:jingji_shiyongnan_zh-modern", "names": {"zh": {"value": "經濟適用男", "source": "web-page", "url": "https://en.wiktionary.org/wiki/經濟適用男"}}}
+{"key": "type:zhuanjia_zh-modern", "names": {"zh": {"value": "磚家", "source": "web-page", "url": "https://en.wiktionary.org/wiki/磚家"}}}
+{"key": "type:jiaoshou_shou_zh-modern", "names": {"zh": {"value": "叫獸", "source": "web-page", "url": "https://en.wiktionary.org/wiki/叫獸"}}}
+{"key": "type:yingci_zh-modern", "names": {"zh": {"value": "英雌", "source": "web-page", "url": "https://m.thepaper.cn/newsDetail_forward_26861931"}}}
+{"key": "type:junfa_zh-modern", "names": {"zh": {"value": "軍閥", "source": "web-page", "url": "https://zh.moegirl.org.cn/zh-tw/軍閥"}}}
+{"key": "type:xiaozi_zh-modern", "names": {"zh": {"value": "小資", "source": "web-page", "url": "https://zh.wikipedia.org/zh-tw/小資"}}}
+{"key": "type:danjue_zh", "names": {"zh": {"value": "旦角", "source": "web-page", "url": "https://www.moedict.tw/uni/%E6%97%A6%E8%A7%92"}}}
+{"key": "type:sheng_zh", "names": {"zh": {"value": "生", "source": "web-page", "url": "https://www.sohu.com/a/448753178_120438050"}}}
+{"key": "type:shenghang_zh", "names": {"zh": {"value": "生行", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:chou_zh", "names": {"zh": {"value": "丑", "source": "web-page", "url": "https://www.moedict.tw/uni/%E4%B8%91"}}}
+{"key": "type:chouhang_zh", "names": {"zh": {"value": "丑行", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:mo_zh", "names": {"zh": {"value": "末", "source": "web-page", "url": "https://www.sohu.com/a/448753178_120438050"}}}
+{"key": "type:mohang_zh", "names": {"zh": {"value": "末行", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E4%BA%AC%E5%8A%87%E8%A1%8C%E7%95%B6"}}}
+{"key": "type:wenwusheng_zh", "names": {"zh": {"value": "文武生", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E6%96%87%E6%AD%A6%E7%94%9F"}}}
+{"key": "type:huashan_zh", "names": {"zh": {"value": "花衫", "source": "web-page", "url": "https://www.moedict.tw/uni/%E8%8A%B1%E8%A1%AB"}}}
+{"key": "type:wujing_zh", "names": {"zh": {"value": "武淨", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:duandawusheng_zh", "names": {"zh": {"value": "短打武生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:changkaowusheng_zh", "names": {"zh": {"value": "長靠武生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:shanzisheng_zh", "names": {"zh": {"value": "扇子生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:qiongsheng_zh", "names": {"zh": {"value": "窮生", "source": "web-page", "url": "https://www.ckarts.org/?post_type=kunqu&p=164"}}}
+{"key": "type:kaobalaosheng_zh", "names": {"zh": {"value": "靠把老生", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E4%BA%AC%E5%8A%87%E8%A1%8C%E7%95%B6"}}}
+{"key": "type:hongsheng_zh", "names": {"zh": {"value": "紅生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:wawasheng_zh", "names": {"zh": {"value": "娃娃生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:zhengdan_zh", "names": {"zh": {"value": "正旦", "source": "web-page", "url": "https://www.sohu.com/a/167596539_99913503"}}}
+{"key": "type:tiedan_zh", "names": {"zh": {"value": "貼旦", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}}
+{"key": "type:xiaodan_zh", "names": {"zh": {"value": "小旦", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%B0%8F%E6%97%A6"}}}
+{"key": "type:guimendan_zh", "names": {"zh": {"value": "閨門旦", "source": "web-page", "url": "https://www.sohu.com/a/167596539_99913503"}}}
+{"key": "type:zhengjing_zh", "names": {"zh": {"value": "正淨", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E6%AD%A3%E6%B7%A8"}}}
+{"key": "type:fujing_zh", "names": {"zh": {"value": "副淨", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E5%89%AF%E6%B7%A8"}}}
+{"key": "type:wuerhua_zh", "names": {"zh": {"value": "武二花", "source": "web-page", "url": "https://www.sohu.com/a/442915702_99958576"}}}
+{"key": "type:shuaidahua_zh", "names": {"zh": {"value": "摔打花", "source": "web-page", "url": "https://blog.sina.com.cn/s/blog_51e75a130102yr37.html"}}}
+{"key": "type:youhua_zh", "names": {"zh": {"value": "油花", "source": "web-page", "url": "https://www.sohu.com/a/442915702_99958576"}}}
+{"key": "type:fangjinchou_zh", "names": {"zh": {"value": "方巾丑", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:paodaichou_zh", "names": {"zh": {"value": "袍帶丑", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:chayichou_zh", "names": {"zh": {"value": "茶衣丑", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:laochou_zh", "names": {"zh": {"value": "老丑", "source": "web-page", "url": "https://www.ylbk.net/changshi/EZ6mgyvGVk.html"}}}
+{"key": "type:jinghang_zh", "names": {"zh": {"value": "淨行", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:liang_zh", "names": {"zh": {"value": "靚", "source": "web-page", "url": "https://daizhige.org/%E8%89%BA%E8%97%8F/%E9%9F%B3%E4%B9%90/%E5%A4%AA%E5%92%8C%E6%AD%A3%E9%9F%B3%E8%B0%B1.html"}}}
+{"key": "type:laowai_zh", "names": {"zh": {"value": "老外", "source": "web-page", "url": "https://www.moedict.tw/uni/%E8%80%81%E5%A4%96"}}}
+{"key": "type:damian_zh", "names": {"zh": {"value": "大面", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%A4%A7%E9%9D%A2"}}}
+{"key": "type:ermian_zh", "names": {"zh": {"value": "二面", "source": "web-page", "url": "https://blog.sina.com.cn/s/blog_72525f0e0102xlpg.html"}}}
+{"key": "type:daguansheng_zh", "names": {"zh": {"value": "大官生", "source": "web-page", "url": "https://www.ckarts.org/?post_type=kunqu&p=164"}}}
+{"key": "type:xiaoguansheng_zh", "names": {"zh": {"value": "小官生", "source": "web-page", "url": "https://www.ckarts.org/?post_type=kunqu&p=164"}}}
+{"key": "type:jinsheng_zh", "names": {"zh": {"value": "巾生", "source": "web-page", "url": "https://www.ckarts.org/?post_type=kunqu&p=164"}}}
+{"key": "type:zhiweisheng_zh", "names": {"zh": {"value": "雉尾生", "source": "web-page", "url": "https://www.ckarts.org/?post_type=kunqu&p=164"}}}
+{"key": "type:zuodan_zh", "names": {"zh": {"value": "作旦", "source": "web-page", "url": "https://www.11665.com/art/atisticthoery/136602.shtml"}}}
+{"key": "type:cishadan_zh", "names": {"zh": {"value": "刺殺旦", "source": "web-page", "url": "https://www.11665.com/art/atisticthoery/136602.shtml"}}}
+{"key": "type:wudan_five_zh", "names": {"zh": {"value": "五旦", "source": "web-page", "url": "https://www.11665.com/art/atisticthoery/136602.shtml"}}}
+{"key": "type:liudan_zh", "names": {"zh": {"value": "六旦", "source": "web-page", "url": "https://www.sohu.com/a/448753178_120438050"}}}
+{"key": "type:baimian_zh", "names": {"zh": {"value": "白面", "source": "web-page", "url": "https://blog.sina.com.cn/s/blog_72525f0e0102xlpg.html"}}}
+{"key": "type:latabaimian_zh", "names": {"zh": {"value": "邋遢白面", "source": "web-page", "url": "https://blog.sina.com.cn/s/blog_72525f0e0102xlpg.html"}}}
+{"key": "type:fuchou_zh", "names": {"zh": {"value": "副丑", "source": "web-page", "url": "https://www.sohu.com/a/448753178_120438050"}}}
+{"key": "type:dahualian_zh", "names": {"zh": {"value": "大花臉", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%A4%A7%E8%8A%B1%E8%87%89"}}}
+{"key": "type:erhualian_zh", "names": {"zh": {"value": "二花臉", "source": "web-page", "url": "https://www.sohu.com/a/442915702_99958576"}}}
+{"key": "type:xiaohualian_zh", "names": {"zh": {"value": "小花臉", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%B0%8F%E8%8A%B1%E8%87%89"}}}
+{"key": "type:xusheng_zh", "names": {"zh": {"value": "鬚生", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:huamian_zh", "names": {"zh": {"value": "花面", "source": "web-page", "url": "https://www.sohu.com/a/443943862_687846"}}}
+{"key": "type:wuxiaosheng_zh", "names": {"zh": {"value": "武小生", "source": "web-page", "url": "https://www.newton.com.tw/wiki/%E6%AD%A6%E5%B0%8F%E7%94%9F"}}}
+{"key": "type:changgong_laosheng_zh-stage", "names": {"zh": {"value": "唱功老生", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:shuaipai_laosheng_zh-stage", "names": {"zh": {"value": "衰派老生", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:wenwu_laosheng_zh-stage", "names": {"zh": {"value": "文武老生", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:shamao_sheng_zh-stage", "names": {"zh": {"value": "紗帽生", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:lingzi_sheng_zh-stage", "names": {"zh": {"value": "翎子生", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:changgong_hualian_zh-stage", "names": {"zh": {"value": "唱工花臉", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:tongchui_hualian_zh-stage", "names": {"zh": {"value": "銅錘花臉", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:jiazi_hualian_zh-stage", "names": {"zh": {"value": "架子花臉", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:shuaida_hualian_zh-stage", "names": {"zh": {"value": "摔打花臉", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:sanhua_lian_zh-stage", "names": {"zh": {"value": "三花臉", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:chou_pozi_zh-stage", "names": {"zh": {"value": "丑婆子", "source": "web-page", "url": "https://www.ncfta.gov.tw/cp.aspx?n=1774"}}}
+{"key": "type:qi_dan_zh-stage", "names": {"zh": {"value": "旗旦", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%89%A7"}}}
+{"key": "type:huatong_zh-stage", "names": {"zh": {"value": "花童", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Boy", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:huatong_sheng_zh-stage", "names": {"zh": {"value": "花童生", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Youth", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:wensheng_zh-stage", "names": {"zh": {"value": "文生", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Civilian Male", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:xu_wen_zh-stage", "names": {"zh": {"value": "鬚文", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Heavily-bearded Civilian", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:wu_xu_wen_zh-stage", "names": {"zh": {"value": "武鬚文", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Heavily-bearded Warrior", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:can_wen_zh-stage", "names": {"zh": {"value": "黲文", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Motley-bearded Civilian", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:cun_gong_zh-stage", "names": {"zh": {"value": "村公", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}, "en": {"value": "Squire", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:cailuoyi_dan_zh-stage", "names": {"zh": {"value": "彩羅衣旦", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:wumao_laodan_zh-stage", "names": {"zh": {"value": "烏毛老旦", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:baimao_laodan_zh-stage", "names": {"zh": {"value": "白毛老旦", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:nv_chou_zh-stage", "names": {"zh": {"value": "女丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:guanpao_chou_zh-stage", "names": {"zh": {"value": "官袍丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}, "en": {"value": "official-robe clown", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Teochew_Clown"}}}
+{"key": "type:xiangshan_chou_zh-stage", "names": {"zh": {"value": "項衫丑", "source": "web-page", "url": "https://m.sohu.com/a/157135610_410834"}, "en": {"value": "long-gown clown", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Teochew_Clown"}}}
+{"key": "type:changshan_chou_zh-stage", "names": {"zh": {"value": "長衫丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}, "en": {"value": "long-robe clown", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Teochew_Clown"}}}
+{"key": "type:qiutou_chou_zh-stage", "names": {"zh": {"value": "裘頭丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:louyi_chou_zh-stage", "names": {"zh": {"value": "褸衣丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:tixie_chou_zh-stage", "names": {"zh": {"value": "踢鞋丑", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%BD%AE%E5%89%A7"}}}
+{"key": "type:ku_dan_zh-stage", "names": {"zh": {"value": "苦旦", "source": "web-page", "url": "https://wlj.xm.gov.cn/whly/mnwh/201609/t20160913_1360809.htm"}}}
+{"key": "type:sanhua_zh-stage", "names": {"zh": {"value": "三花", "source": "web-page", "url": "https://wlj.xm.gov.cn/whly/mnwh/201609/t20160913_1360809.htm"}}}
+{"key": "type:dahua_zh-stage", "names": {"zh": {"value": "大花", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/%E6%AD%8C%E4%BB%94%E6%88%B2"}}}
+{"key": "type:shuai_dan_zh-stage", "names": {"zh": {"value": "帥旦", "source": "web-page", "url": "https://paper.people.com.cn/rmrbhwb/html/2013-09/11/content_1296998.htm"}}}
+{"key": "type:chou_dan_zh-stage", "names": {"zh": {"value": "丑旦", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E4%B8%91%E6%97%A6"}}}
+{"key": "type:cha_dan_zh-stage", "names": {"zh": {"value": "搽旦", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E6%90%BD%E6%97%A6"}}}
+{"key": "type:bo_lao_zh-stage", "names": {"zh": {"value": "孛老", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E5%AD%9B%E8%80%81"}}}
+{"key": "type:bu_er_zh-stage", "names": {"zh": {"value": "卜兒", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E5%8D%9C%E5%85%92"}}}
+{"key": "type:bang_lao_zh-stage", "names": {"zh": {"value": "邦老", "source": "web-page", "url": "https://dict.revised.moe.edu.tw/search.jsp?md=1&word=%E9%82%A6%E8%80%81"}}}
+{"key": "type:lai_zh-stage", "names": {"zh": {"value": "徠", "source": "web-page", "url": "https://zh.wikisource.org/wiki/%E5%8D%97%E8%A9%9E%E6%95%98%E9%8C%84"}}}
+{"key": "type:chungong_zh-stage", "names": {"zh": {"value": "春公", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}, "synonyms": {"zh": [{"value": "村公", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}]}}
+{"key": "type:wucungong_zh-stage", "names": {"zh": {"value": "武村公", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baikuo_zh-stage", "names": {"zh": {"value": "白闊", "source": "web-page", "url": "https://www.bodehi.com.tw/bodehikw/role_1.html"}}}
+{"key": "type:nutongdan_zh-stage", "names": {"zh": {"value": "女童旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:jiezongdan_zh-stage", "names": {"zh": {"value": "結鬃旦", "source": "web-page", "url": "https://teric.naer.edu.tw/wSite/PDFReader?xmlId=1986097&fileName=1503378034810&format=pdf"}}}
+{"key": "type:shuangjiezongdan_zh-stage", "names": {"zh": {"value": "雙結鬃旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:shaonudan_zh-stage", "names": {"zh": {"value": "少女旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:qimeidan_zh-stage", "names": {"zh": {"value": "齊眉旦", "source": "web-page", "url": "https://www.bodehi.com.tw/bodehikw/role_2.html"}}}
+{"key": "type:jiejidan_zh-stage", "names": {"zh": {"value": "結髻旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:kaimiandan_zh-stage", "names": {"zh": {"value": "開面旦", "source": "web-page", "url": "https://openmuseum.tw/muse/digi_object/ac06e25e10cf831a1dbdbc01f66de4f2"}}}
+{"key": "type:candan_zh-stage", "names": {"zh": {"value": "黲旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baifadan_zh-stage", "names": {"zh": {"value": "白髮旦", "source": "web-page", "url": "https://www.bodehi.com.tw/bodehikw/role_2.html"}}}
+{"key": "type:xiandan_zh-stage", "names": {"zh": {"value": "嫺旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}, "synonyms": {"zh": [{"value": "嫻旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}]}}
+{"key": "type:nuban_zh-stage", "names": {"zh": {"value": "女扮", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:huamiandan_zh-stage", "names": {"zh": {"value": "花面旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:dudan_zh-stage", "names": {"zh": {"value": "毒旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:sanfadan_zh-stage", "names": {"zh": {"value": "散髮旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:quelaodan_zh-stage", "names": {"zh": {"value": "卻老旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hantongdan_zh-stage", "names": {"zh": {"value": "憨童旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:datoudan_zh-stage", "names": {"zh": {"value": "大頭旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:kuozuidan_zh-stage", "names": {"zh": {"value": "闊嘴旦", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongguanzai_zh-stage", "names": {"zh": {"value": "紅關仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongguan_zh-stage", "names": {"zh": {"value": "紅關", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baixuhongguan_zh-stage", "names": {"zh": {"value": "白鬚紅關", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:heihuazai_zh-stage", "names": {"zh": {"value": "黑花仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:heiduanhu_zh-stage", "names": {"zh": {"value": "黑短鬍", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:heidahua_zh-stage", "names": {"zh": {"value": "黑大花", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baixuhei_zh-stage", "names": {"zh": {"value": "白鬚黑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:honghuazai_zh-stage", "names": {"zh": {"value": "紅花仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongduanhu_zh-stage", "names": {"zh": {"value": "紅短鬍", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongdahua_zh-stage", "names": {"zh": {"value": "紅大花", "source": "web-page", "url": "https://www.bodehi.com.tw/bodehikw/role_3.html"}}}
+{"key": "type:baixuhong_zh-stage", "names": {"zh": {"value": "白鬚紅", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:qinghuazai_zh-stage", "names": {"zh": {"value": "青花仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:qingduanhu_zh-stage", "names": {"zh": {"value": "青短鬍", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:qingdahua_zh-stage", "names": {"zh": {"value": "青大花", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baixuqingdahua_zh-stage", "names": {"zh": {"value": "白鬚青大花", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baijianzai_zh-stage", "names": {"zh": {"value": "白奸仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:duanhujian_zh-stage", "names": {"zh": {"value": "短鬍奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baijian_zh-stage", "names": {"zh": {"value": "白奸", "source": "web-page", "url": "https://www.bodehi.com.tw/bodehikw/role_3.html"}}}
+{"key": "type:canjian_zh-stage", "names": {"zh": {"value": "黲奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baixujian_zh-stage", "names": {"zh": {"value": "白鬚奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:wenjianzai_zh-stage", "names": {"zh": {"value": "文奸仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:wenjian_zh-stage", "names": {"zh": {"value": "文奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:canxuwenjian_zh-stage", "names": {"zh": {"value": "黲鬚文奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:baixuwenjian_zh-stage", "names": {"zh": {"value": "白鬚文奸", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:xiemu_zh-stage", "names": {"zh": {"value": "斜目", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongcanbei_zh-stage", "names": {"zh": {"value": "紅黲北", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:beizai_zh-stage", "names": {"zh": {"value": "北仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:dabei_zh-stage", "names": {"zh": {"value": "大北", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:jinmianbeizai_zh-stage", "names": {"zh": {"value": "金面北仔", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}, "synonyms": {"zh": [{"value": "金面北", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}]}}
+{"key": "type:xiaoxiao_zh-stage", "names": {"zh": {"value": "小笑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:xiaosheng_chou_zh-stage", "names": {"zh": {"value": "笑生", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:changxuxiao_zh-stage", "names": {"zh": {"value": "長鬚笑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:hongxuxiao_zh-stage", "names": {"zh": {"value": "紅鬚笑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:sanhuaxiao_zh-stage", "names": {"zh": {"value": "三花笑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}, "synonyms": {"zh": [{"value": "外江丑", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}]}}
+{"key": "type:honghou_zh-stage", "names": {"zh": {"value": "紅猴", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:heikuo_zh-stage", "names": {"zh": {"value": "黑闊", "source": "web-page", "url": "https://sites.google.com/view/yunlinpuppet/%E5%B8%83%E8%A2%8B%E6%88%B2%E7%9A%84%E6%BA%90%E6%B5%81-about-bodehi/%E5%B8%83%E8%A2%8B%E6%88%B2%E5%B0%8F%E7%99%BE%E7%A7%91-knowledge/%E5%82%B3%E7%B5%B1%E5%B8%83%E8%A2%8B%E6%88%B2%E4%B9%8B%E8%A7%92%E8%89%B2%E5%88%86%E9%A1%9E-dramatic-roles"}}}
+{"key": "type:yidan_zh-stage", "names": {"zh": {"value": "一旦", "source": "web-page", "url": "https://fobore.com/china-wind/3633"}}}
+{"key": "type:erdan_zh-stage", "names": {"zh": {"value": "二旦", "source": "web-page", "url": "https://fobore.com/china-wind/3633"}}}
+{"key": "type:sandan_zh-stage", "names": {"zh": {"value": "三旦", "source": "web-page", "url": "https://fobore.com/china-wind/3633"}}}
+{"key": "type:sidan_zh-stage", "names": {"zh": {"value": "四旦", "source": "web-page", "url": "https://fobore.com/china-wind/3633"}}, "synonyms": {"zh": [{"value": "刺殺旦", "source": "web-page", "url": "https://fobore.com/china-wind/3633"}]}}
+{"key": "type:xiaowu_zh-stage", "names": {"zh": {"value": "小武", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}}
+{"key": "type:yahuan_zh-stage", "names": {"zh": {"value": "丫鬟", "source": "web-page", "url": "https://mychistory.com/a001-2/2021-04-07-06-53-59"}}}
+{"key": "type:yanei_zh-stage", "names": {"zh": {"value": "衙內", "source": "web-page", "url": "https://botanwang.com/articles/202004/%E5%91%8A%E8%AF%89%E4%BD%A0%E7%9C%9F%E5%AE%9E%E7%9A%84%E5%AE%8B%E6%9C%9D%E8%A1%99%E5%86%85.html"}}}
+{"key": "type:qingguan_zh-stage", "names": {"zh": {"value": "清官", "source": "web-page", "url": "https://www.aisixiang.com/data/21657.html"}}}
+{"key": "type:meipo_zh-stage", "names": {"zh": {"value": "媒婆", "source": "web-page", "url": "https://www.sohu.com/a/346996814_654807"}}}
+{"key": "type:meiren_po_zh-stage", "names": {"zh": {"value": "媒人婆", "source": "web-page", "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=597998"}}}
+{"key": "type:dianxiaoer_zh-stage", "names": {"zh": {"value": "店小二", "source": "web-page", "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=601295"}}}
+{"key": "type:canjun_zh-stage", "names": {"zh": {"value": "參軍", "source": "web-page", "url": "https://www.newton.com.tw/wiki/參軍戲"}}}
+{"key": "type:canggu_zh-stage", "names": {"zh": {"value": "蒼鶻", "source": "web-page", "url": "https://www.newton.com.tw/wiki/參軍戲"}}}
+{"key": "type:fumo_zh-stage", "names": {"zh": {"value": "副末", "source": "web-page", "url": "https://www.newton.com.tw/wiki/副末"}}}
+{"key": "type:wai_zh-stage", "names": {"zh": {"value": "外", "source": "web-page", "url": "https://www.newton.com.tw/wiki/老外"}}, "synonyms": {"zh": [{"value": "老外", "source": "web-page", "url": "https://www.newton.com.tw/wiki/老外"}]}}
+{"key": "type:tie_zh-stage", "names": {"zh": {"value": "貼", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}, "synonyms": {"zh": [{"value": "貼旦", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}]}}
+{"key": "type:xiao_yueju_zh-stage", "names": {"zh": {"value": "小", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}}
+{"key": "type:fu_yueju_zh-stage", "names": {"zh": {"value": "夫", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}, "synonyms": {"zh": [{"value": "夫旦", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}]}}
+{"key": "type:za_zh-stage", "names": {"zh": {"value": "雜", "source": "web-page", "url": "https://www.sohu.com/a/288160336_779056"}}}
+{"key": "type:fuxinhan_zh-stage", "names": {"zh": {"value": "負心漢", "source": "web-page", "url": "https://www.newton.com.tw/wiki/負心漢"}}}
+{"key": "type:baoer_zh-stage", "names": {"zh": {"value": "鴇兒", "source": "web-page", "url": "https://m.sohu.com/a/901303286_121158207/"}}}
+{"key": "type:laobao_zh-stage", "names": {"zh": {"value": "老鴇", "source": "web-page", "url": "https://m.sohu.com/a/901303286_121158207/"}}}
