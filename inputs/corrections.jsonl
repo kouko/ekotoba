@@ -920,3 +920,4 @@
 {"id": "ek-011589", "field": "names", "language": "zh", "by": "ai", "value": "纏髮"}
 {"id": "ek-011602", "field": "names", "language": "zh", "by": "ai", "value": "單丫髻"}
 {"id": "ek-011610", "field": "tag_aliases", "language": null, "by": "ai", "add": "heart_hair"}
+{"id": "ek-011171", "field": "secondary_categories", "language": null, "by": "ai", "add": "colour-combination/cross-cultural"}

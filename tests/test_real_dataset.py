@@ -1291,7 +1291,7 @@ def test_every_listed_colour_is_held_left_out_or_reported_as_pending(dataset):
     rows = read_rows(COLOUR_RESEARCH / "word-list.jsonl")
     pending = [row for row in rows if row["outcome"] == "pending"]
 
-    assert {row["culture"] for row in rows} == {"chinese", "japanese", "korean", "european"}
+    assert {row["culture"] for row in rows} == {"chinese", "japanese", "korean", "european", "cross-cultural"}
     assert len({row["row"] for row in rows}) == len(rows)
     assert unsettled([row for row in rows if row not in pending], dataset) == []
     if pending:
