@@ -1,10 +1,10 @@
 # 擴充中日韓與歐洲的色名與配色組合：我試了什麼、結果如何
 
-Tried on 2026-12-31, in a clean copy of the project at 2e840d5.
+Tried on 2026-12-31, in a clean copy of the project at 7d01c4d.
 每一項怎麼試、得到什麼：`docs/loom/2026-12-26-expand-colour-culture/evidence/acceptance-test-evidence.md`。
 
-Reviewer model: colour-code-reviewer (a1d71d2e0e1c859e1)
-Reviewer model: colour-docs-reviewer (ae84782b1e2b4a0fd)
+Reviewer model: colour-code-reviewer (ada771a4883542170) — unconfirmed: no execution log that matches this review was found; reported as anthropic hyper-coding-group-200k, not checked
+Reviewer model: colour-docs-reviewer (a3a1cdff455d438db) — unconfirmed: no execution log that matches this review was found; reported as anthropic hyper-coding-group-200k, not checked
 
 以下為兩位審查員之審查意見與 verdict：繼續檢視下文各項驗收條件與實際情況。
 
