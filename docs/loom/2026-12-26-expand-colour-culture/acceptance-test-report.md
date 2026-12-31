@@ -49,6 +49,7 @@ Nothing — no step was skipped.
 - 沒有任何色碼，你可以接受就這樣發布嗎？
 - 789 列未研究的詞（含上述常見色）要在這次補，還是留到下一輪？
 - 日文假名讀音（あか、しろ）需要能查嗎？
+- **ID 衝突（已知）**：IDs `ek-016977`、`ek-016978` 在 trunk (main) 中對應韓國武俠詞（`type:sosyeop_ko-modern`、`type:daehyeop_ko-modern`），在本變更中對應色名（`colour:zhuhong_zh`、`colour:dianlan_zh`）。此衝突是 trunk 更新後的衝突（分支於 trunk 更新前切分），詳見 acceptance 之「 Problems that were there before this change 」一節。
 
 ---
 
