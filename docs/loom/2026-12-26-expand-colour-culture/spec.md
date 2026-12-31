@@ -1,5 +1,5 @@
 # Colour names and colour combinations — spec
-intent: 2026-12-26-expand-colour-culture@b77c516
+intent: 2026-12-26-expand-colour-culture@6f2418f
 pre-build-review: required — the record format and lookup output that other skills read are extended, a public contract
 confirmed-behavior: 2026-12-30 @b77c516
 
