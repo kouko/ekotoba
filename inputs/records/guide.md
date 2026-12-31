@@ -576,7 +576,9 @@ no Chinese name: leave `zh` empty. A romanised word that an English page uses as
 word, without explaining it as a foreign reading, is the English name. Any other romanisation
 that a page gives is a reading. Two entries of one culture never have the same main name, not
 even in different languages: when pages call two colours "beige", give the name to the closer
-one and leave it empty in the other.
+one and leave it empty in the other. This rule applies when both entries are colour names; for
+combinations, the admission table (admitted/not admitted) in part 4 governs whether same‑name
+entries are permitted.
 
 **How a word gets its rows.** A new word is first created with `pipeline.maintain add-words`;
 its row, with `subcategory`, `names`, `references` and a `visual_traits` text in at least one
