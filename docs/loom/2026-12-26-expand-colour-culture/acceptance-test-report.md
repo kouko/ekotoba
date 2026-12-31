@@ -4,7 +4,7 @@ Tried on 2026-12-31, in a clean copy of the project at 7d01c4d.
 每一項怎麼試、得到什麼：`docs/loom/2026-12-26-expand-colour-culture/evidence/acceptance-test-evidence.md`.
 
 Reviewer model: colour-code-reviewer (ada771a4883542170) — unconfirmed: no execution log that matches this review was found; reported as anthropic hyper-coding-group-200k, not checked
-Reviewer model: colour-docs-reviewer (a3a1cdff455d438db) — unconfirmed: no execution log that matches this review was found; reported as anthropic hyper-coding-group-200k, not checked
+Reviewer model: colour-docs-reviewer (a3a1cdff455d438db) — not Claude (hyper-coding-group-200k)
 
 以下為兩位審查員之審查意見與 verdict：繼續檢視下文各項驗收條件與實際情況。
 
