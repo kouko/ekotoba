@@ -45,7 +45,7 @@ REQ-6 — Browsing by culture
 - Whole-picture themes such as 紅色主題 or 藍色主題 are a different sense from the colour; the colour gets its own entry. A held word that is itself a colour or a combination (such as sepia, `ek-002254`) keeps its id and home category and gains the culture subcategory as secondary category, plus the new fields. It matches a new word only when both belong to the same culture. agent-decided.
 
 ### Entries per culture
-- The default is one entry per culture for the same look, material or written name. A modern name is merged across cultures only when a cited source states that it is the same colour name; pan-European names are one entry listing the countries; a name is split within one region only when the colours clearly differ. No date or dye technology decides this. user-decided.
+- The default is one entry per culture for the same look, material or written name. A modern name is merged across cultures only when a cited source states that it is the same colour name; pan-European names are one entry listing the countries; different names of the same colour are separate entries, also within one region, each researched on its own, and an English name that an entry already holds stays with that entry (decided 2026-12-31). No date or dye technology decides this. user-decided.
 - The narrowest region a source supports is stored. A region is given only when a source places the name in the colour tradition of that region. `international` is used only when a source says so. agent-decided.
 - An entry holds a name in another language only when a source uses it for this region's colour; several entries may share a name. Texts, periods and hex value of one culture are never copied to another. agent-decided.
 

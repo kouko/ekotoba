@@ -555,7 +555,11 @@ word stays `pending`.
 - A name that several European countries share is one entry in `european`, with a region row for
   each country. A name that only one place uses is an entry of its own.
 - Merge a modern name across cultures into `cross-cultural` only when a page says that it is the
-  same colour name. Within one region, split a name only when it means clearly different colours.
+  same colour name.
+- Different names of the same colour are separate entries, also within one region, and each is
+  researched on its own. For colour names this replaces the test of background and tone for two
+  names of the same thing. An English name that an entry already holds stays with that entry. The
+  user decided this on 2026-12-31.
 - Never copy a text, period or hex value from the entry of one culture to that of another.
 - A theme of a whole picture, such as 紅色主題, is another word than the colour. A word that is
   held and is itself the colour, such as sepia, keeps its id and gets no second entry in the
