@@ -1,0 +1,151 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-31-motif-expansion-integrated-tension",
+  "content_digest": "97aa17996a8cce896a2abd094a12e7b416e43c68",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "3388688266de84af606214cdb6f334d433f695c3",
+        "ran_at": "2026-12-31T13:43:26.416599+00:00",
+        "content_digest": "97aa17996a8cce896a2abd094a12e7b416e43c68"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "No behavior defect reproduced; retained no executable case because passing prose assertions would not establish model behavior."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "motif_skill_review",
+      "vendor": "codex",
+      "model": "inherited/unreported",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "052599e5efa99dc9e75dfd6c3925bd999b1fdb1b",
+      "review_target_sha": "53133230ad8828b0a37101ef8b67376d6be991d8",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Independently consulted the active engineering-quality public entry and its complete docs and code-design standards. Read the intent, spec, plan, acceptance report, complete changed skills and README, behavioral evidence, cumulative functional diff and base skill; checked changed polarity and searched active caller text for retired lane promises.",
+        "Independently ran the permitted focused motif and character test files: 60 passed. Ran no complete package suite or adversarial program and made no edits.",
+        "The shared contract, diagnostic repair selection and stop rules preserve requested grain, fixed choices, effective features, source honesty and optional amplification. Retained acceptance evidence supports sampled public textual behavior; it explicitly leaves internal reasoning, image recognition, installed-host activation and statistical quality improvement unverified. This is a same-family review, not an external-vendor review."
+      ]
+    },
+    {
+      "reviewer": "motif_spec_review",
+      "vendor": "codex",
+      "model": "inherited/unreported",
+      "lens": "spec+adversarial",
+      "verdict": "PASS",
+      "reviewed_sha": "052599e5efa99dc9e75dfd6c3925bd999b1fdb1b",
+      "review_target_sha": "53133230ad8828b0a37101ef8b67376d6be991d8",
+      "dimension_scores": {
+        "omission": "PASS",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "deletion-first": "PASS",
+        "spec-conformance": "PASS",
+        "design-conformance": "N/A — No DESIGN.md exists; the spec's applicable interaction flows were reconciled against the instructions and sampled acceptance outputs.",
+        "principles-conformance": "PASS",
+        "user-judgment-leak": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "inconsistency",
+          "anchor": "docs/loom/research/2026-12-31-exaggeration-as-motif-repair.md :: 本輪不重驗文化史與整套形狀心理語意，也不修改 skill 或待確認意圖。",
+          "text": "nitpick (non-blocking): The two new research records contain original Chinese analysis, whereas the reviewer contract requires internal research artifacts to use English; its exceptions cover quoted sources, intent, acceptance reports and PR bodies.",
+          "fix": "Translate the original analysis in this research record and docs/loom/research/2026-12-31-motif-dimensions-and-generation-order.md into English, retaining quoted source material in its original language."
+        }
+      ],
+      "notes": [
+        "Independently consulted engineering-quality through its public SKILL.md entry and read the complete docs and code-design standards. Focused motif/character tests executed successfully: 60 passed. No complete suite or adversarial program was run.",
+        "The shared contract, bounded local repairs, concrete diagnostic operations and fixed/plain/nonvisual/unavailable boundaries reconcile with REQ-1–5. Existing retrieval honesty remains, and the diagnostic map explicitly identifies itself as a heuristic rather than a validated theory.",
+        "Acceptance supports sampled public textual behavior. It does not establish hidden repair processes, image recognition, installed-host operation or statistical improvement; the retained evidence states these limitations and acknowledges that the old whole-character instructions already produced integrated alternatives."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "23ea95b8c6301c3e1a47ef92b7216bb1f6c47a80",
+  "tested_commit": "3388688",
+  "reviewed_commit": "249c5f6756d43a0f24e48f6f0bb262f305cff7d7",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-1",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-2",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-3",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-4",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-5",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-6",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-7",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-8",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-9",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-10",
+      "status": "works"
+    }
+  ]
+}
