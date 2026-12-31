@@ -1,6 +1,6 @@
 # Integrated motif proposals and diagnostic repair — plan
-intent: 2026-12-31-motif-expansion-integrated-tension@bdbf6d6
-spec: docs/loom/2026-12-31-motif-expansion-integrated-tension/spec.md@dc2f86c
+intent: 2026-12-31-motif-expansion-integrated-tension@0cb68eb
+spec: docs/loom/2026-12-31-motif-expansion-integrated-tension/spec.md@7c7ae0b
 charter: 1.1
 
 ## Task DAG
