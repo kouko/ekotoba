@@ -119,6 +119,11 @@ state which lookup or sampling did not run, and keep unverified words/tags
 ## Show, return or save
 
 Read fields and fill a copy of the template; leave the template unchanged.
+Keep optional, split or added rows inside the uninterrupted table of their
+section, with the same headers and column count; insert no blank line between
+its rows. Before showing or saving, check the final rendered tables: every
+row, including added make-up, mark and accessory rows, must remain under its
+section's header rather than render as a loose pipe-delimited paragraph.
 Write a feature in full once in its own section. Elsewhere use a short pointer,
 「{短名稱}（見「{項目}」）」, without repeating size, side, notes or tags.
 Keep the character's own left and right. Keep core and outfit rows explicitly
