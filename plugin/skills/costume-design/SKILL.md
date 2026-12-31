@@ -30,7 +30,7 @@ When invoked in character-linked mode, honor these four guardrails:
 
 ## Sibling skill delegation
 
-- **`motif-expansion`**: call by skill name when open visual ideas or fashion styles need grounded, symbolic, or contrast candidates.
+- **`motif-expansion`**: call by skill name when open visual ideas or fashion styles need integrated candidates combining grounding, recognition and expressive emphasis.
 - **`color-design`**: call by skill name for palette exploration, colourway comparisons, and colour checks (pass structural zones, approximate area shares, matte/sheen/metallic finishes, and exterior vs hidden lining constraints; never cross-read sibling files).
 - **`visual-lexicon`**: call by skill name to verify garment terms, fabrics, patterns, and Danbooru tags before finalizing rows.
 - **Fallback**: if `motif-expansion`, `color-design`, or `visual-lexicon` is unavailable, continue with archetype-varied options in plain words, mark lookup results `未確認`, and state plainly that lexicon lookup did not run without fabricating tags.
