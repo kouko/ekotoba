@@ -109,8 +109,8 @@ Before showing completed settings, check:
   user-fixed conditions. Rows agree. Imagine the four usual habits together in each outfit with its
   carried objects. Each hand does one thing at a time, or says when. Clothing
   does not hide what must show, or names the layering or deliberate hiding.
-- The six applicable design checks: retain the same-white-shirt, face-alone
-  and leading-line results returned by `appearance-design`; run the small-figure
+- The six applicable design checks: obtain or reuse the same-white-shirt,
+  face-alone and leading-line results under "Appearance delegation"; run the small-figure
   recognition check in `references/concept.md`; the outfit check returned
   by `costume-design` for each outfit made or redesigned now (and verified here
   in the bidirectional integration check); and the accent check in
@@ -187,7 +187,15 @@ hair length/drape, fixed accessories and must-show marks to costume design.
 
 Plain characters and local edits to saved characters keep their existing short
 paths without invoking `appearance-design`. Already fully-fixed looks need no
-new proposals or delegation. A whole-look redesign of a saved character invokes
+new proposals. Reuse existing applicable results for the unchanged supporting
+rows. Invoke `appearance-design` in `check-only` mode for missing applicable
+results before final assembly, including directly supplied fully-fixed non-plain
+looks. Pass immutable fixed rows and decision marks, the requested face-alone,
+same-white-shirt and leading-line checks, and any existing results. Skip this
+invocation for plain characters, local saved-character edits, checks with open
+supporting rows, and all checks after 「先這樣」. Retain fixed rows on failure
+and report the unmet point and suggestion under the existing repair limit.
+A whole-look redesign of a saved character invokes
 `appearance-design` here; show the revised settings and write only after agreement.
 If final integration reveals an appearance problem, reopen only that appearance
 decision through `appearance-design`, keeping unrelated choices and the existing

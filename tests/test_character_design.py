@@ -278,6 +278,38 @@ def test_plain_fixed_and_local_edit_exempt():
     assert "do not trigger whole-character motif expansion or sampling" in skill_text
 
 
+def test_fixed_appearance_check_ownership():
+    """Pin the missing-results boundary; conversational execution is tested separately."""
+    def affirmative(text, literal):
+        return any(
+            re.search(r"\b(?:invoke|reuse|preserve|return|skip)\b", sentence[:sentence.find(literal)])
+            and not re.search(r"\b(?:no|not|never|without|cannot|don't)\b", sentence)
+            for sentence in re.split(r"[.!?]\s+|\n\s*\n", _norm(text))
+            if literal in sentence
+        )
+
+    # Synthetic boundaries include negation after the required affirmative verb.
+    for text, literal, expected in (
+        ("Invoke `appearance-design` in `check-only` mode.", "`check-only`", True),
+        ("Never invoke `appearance-design` in `check-only` mode.", "`check-only`", False),
+        ("Invoke `check-only` mode without checking.", "`check-only`", False),
+        ("`check-only` mode exists.", "`check-only`", False),
+    ):
+        assert bool(affirmative(text, literal)) is expected
+
+    character = INSTRUCTIONS.read_text()
+    appearance = (APPEARANCE / "SKILL.md").read_text()
+    # One boundary table covers caller ownership and the public check-only return.
+    for text, literal in (
+        (character, "missing applicable results"),
+        (character, "`check-only`"),
+        (character, "existing applicable results"),
+        (appearance, "supplied rows word for word"),
+        (appearance, "check results only"),
+    ):
+        assert affirmative(text, literal), literal
+
+
 def test_motif_unavailable_fallback():
     skill_text = _norm((APPEARANCE / "SKILL.md").read_text(encoding="utf-8"))
     assert "if a delegated skill is unavailable" in skill_text

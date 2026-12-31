@@ -20,7 +20,9 @@ construction and clothing masses wait for Stage 3. `[own suggestion]`
 ## Progression and return
 
 Begin Stage 3 only after appearance is settled. Already fully-fixed looks pass
-onward without new alternatives; plain characters and saved local edits use
+onward without new alternatives; obtain missing applicable checks through the
+main entry's named `check-only` invocation and reuse existing applicable results.
+Plain characters and saved local edits use
 the main entry's short paths. A mix or adjustment stays at its appearance
 decision until settled. Return to Stage 1 only for an intent problem, retaining
 unrelated choices. Later appearance problems return through the named skill

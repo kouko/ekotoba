@@ -13,7 +13,16 @@ exploration and shared decisions; the cited design methods are retained below.
 
 ## Scope and starting point
 
-Start directly with about three integrated looks, even with no idea yet. Each
+For a caller's `check-only` request, preserve supplied rows word for word and
+their decision marks. Run only the requested applicable checks under "Methods
+and checks", and return check results only: carrier and comparison, or unmet
+point and a concrete suggestion. Keep fixed rows immutable even on failure.
+Offer no alternative looks, run no motif expansion, sampling or vocabulary
+lookup, repair no rows, and neither ask to save nor save. Reuse supplied
+applicable results; skip checks with open supporting rows and all checks after
+「先這樣」. This mode ends on return, before the design workflow below.
+
+Otherwise start directly with about three integrated looks, even with no idea yet. Each
 has a stable label, visual appeal, concrete differences and a trade-off. Cover
 face and features, hair, hair/eye/skin colours, make-up when wanted, body marks,
 build and head-to-body proportions, resting expression and fixed accessories.

@@ -101,8 +101,10 @@ the shared decision rules before advancing. `[own suggestion]`
 ## Is the character recognised?
 
 Run the Small check here after clothing. `appearance-design` owns and returns
-the other two checks described below; retain its results rather than repeating
-appearance design. `[own suggestion]`
+the other two checks described below; obtain missing applicable results through
+the main entry's named `check-only` invocation and retain existing applicable
+results for unchanged supporting rows rather than repeating appearance design.
+`[own suggestion]`
 
 Compare with several imagined others of the same age, role and world. For each check, name the feature that sets this character apart. If you can name none, or it would fit most of the others too, the check is not met. The comparison, the column "What must carry it" and judging from text are `[own suggestion]`.
 
