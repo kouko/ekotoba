@@ -1,6 +1,6 @@
 ---
 name: motif-expansion
-description: Expands a vague story, theme, or character/scene brief into a structured 3-lane shortlist of concrete visual elements (furniture, props, clothing, hair, lighting, colour) and non-visual traits (personality, behavioral principles, habits). Defines the core Japanese design vocabulary first (記号化, 掛け合わせ／ギャップ, ケレン味・嘘, リアリティ vs リアリズム, 引き算), uses visual-lexicon as its primary reference source (plus user input and web search when labelled), and returns grounded, symbolic, and single-axis contrast candidates with reality rationales.
+description: Expands vague themes or character/scene briefs into integrated visual or non-visual options for a category or whole character.
 ---
 
 # motif-expansion（モチーフ展開）
@@ -17,7 +17,7 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 |---|---|---|
 | **Symbolization（記号化）** | Distilling a complex personality, role, or mood into 1–2 visual or behavioral cues that read at a glance. | Makes an option immediately recognizable without long exposition. |
 | **Combination（掛け合わせ）** | Bringing elements together so their relationship expresses the intended character; they need not oppose each other. | Builds a coherent proposal rather than a collection of independently unusual parts. |
-| **Gap / Contrast（ギャップ）** | A difference between expectations and an element, or between related elements. | Can sharpen the intended impression when useful; combination does not require contrast. |
+| **Gap / Contrast（ギャップ）** | A difference between expectations and an element, or between related elements. | Can sharpen the intended impression when useful; combination/contrast（掛け合わせ／ギャップ）does not require every combination to oppose its parts. |
 | **Keren-mi & Deliberate Lie（ケレン味・嘘）** | Originating from Kabuki stagecraft; deliberately exaggerating silhouette, proportion, colour, or staging beyond strict realism for dramatic punch. | Prevents designs from feeling flat or overly cautious. |
 | **Reality vs Realism（リアリティ vs リアリズム）** | *Realism*（リアリズム）copies physical/historical facts faithfully. *Reality*（リアリティ）is psychological believability—making the audience trust that a thing truly belongs in that world via wear, material, light, and context. | Keeps deliberate breaks believable; realism is a tool, not always the goal. |
 | **Subtraction（引き算）** | Removing non-core cues so the main silhouette, colour palette, and focal point stay readable. | Prevents over-stacked "chimera" designs（キメラ・量産型）. |
@@ -27,7 +27,7 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 ### Two Entry Streams（兩種起手流派）
 
 - **Stream A — Character / Performance-first（キャラクター／演出優先派）**: Start from the core charm, silhouette, and memorable hook, then retrofit *reality*（リアリティ）details (wear, material, backstory) to make the hook believable. Typically used by `character-design`.
-- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then introduce 1–2 deliberate breaks (*keren-mi* / *gap*) on top of that grounded base. Typically used by `concept-design`.
+- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then explore expression from that grounded base; deliberate deviation (*keren-mi* / *gap*) is optional when it serves the brief. Typically used by `concept-design`.
 
 ## 2. Information Sources（資料來源優先序）
 
@@ -46,15 +46,89 @@ Apply these three rules **per item** (do not let batch size decide whether an it
 
 With no explicit whole-character request, use the category workflow below,
 including existing Stream A and Stream B calls. An explicit whole-character
-request instead uses the integrated proposal workflow; do not apply the
-category lane assignment, mandatory contrasting direction, fixed recall order
-or numeric focal-element quota to that scope.
+request instead uses the whole-character workflow. Both scopes use the shared
+contract and SELF-check below; scope determines grain and recall detail, not
+which qualities belong to an option.
 
 Callers can send a compact request: **scope** (whole-character or local
 categories), **stage** (the current decision), **fixed/open choices**, **goal**
 (the intended impression or problem), and **roughness** (how much detail is
 needed now). Use supplied context rather than requiring a field questionnaire;
 ask only if a missing choice would materially change the requested work.
+
+### Shared integrated proposal contract
+
+For every category or whole-character alternative, integrate these three
+qualities at the requested roughness, with a concise reality rationale:
+
+| Quality | Meaning at the requested grain |
+|---|---|
+| Grounding consistency | Fits the established era/world, role, function and fixed requirements. |
+| Recognition | Uses concrete distinguishing visual or non-visual cues; text alone does not prove audience recognition. |
+| Expressive emphasis | Communicates the intended impression with readable emphasis, without requiring strangeness or literal enlargement. |
+
+Keep alternatives comparable rather than assigning one quality to each option.
+Use combination, optional contrast, amplification or subtraction where useful;
+similar cues can reinforce a theme. Preserve user-fixed choices and leave
+later-stage choices open. A local category or personality request needs no
+invented body, outfit or complete palette. Return options without selecting a
+direction or advancing the caller's stage unless explicitly delegated.
+
+### Proposal-local SELF-check
+
+1. **Check** each draft privately against all three qualities at the requested
+   grain. Identify a concrete weakness rather than judging a universal score.
+   An already sufficient draft can be returned without forced revision.
+2. **Repair** relevant open choices locally while preserving effective features
+   and user-fixed conditions, using [Diagnostic repair selection](#diagnostic-repair-selection).
+   Choose the entry stream and exploration order to fit the brief; a fully
+   historical draft is not a prerequisite for exploring memorable forms.
+3. **Recheck** all three qualities, including side effects on the rest of the
+   proposal and whether later simplification retained its effective features.
+   Stop when sufficiently specified. If another repair brings no substantive
+   improvement, fixed choices conflict, or resolution needs construction/full
+   palette decisions beyond the request, return the retained proposal with the
+   specific unresolved point to the caller. Keep internal drafts private; return
+   concise proposal content rather than a transcript of attempts. Do not
+   silently relax constraints or repeat cosmetic paraphrases indefinitely.
+
+During open visual exploration that permits expressive variation, check the
+set for actual strength differences in form, relative proportions, color-block
+relationships or motif placement; renamed accessories on one role/era template
+are insufficient. When using amplification, keep the original for an internal
+comparison with a concretely stronger trial, not merely stronger adjectives.
+Briefly state useful differences in the returned proposal where helpful.
+Retreat only for a specific conflict (such as an obscured fixed cue, impaired
+use, competing focal features or a fixed-style mismatch), retaining still-effective
+features rather than normalizing every proportion. AI-provisional choices can
+be revised with reasons; changing user-fixed choices goes back to the caller.
+Use no fixed multiplier or permanently designated creative option. Plain,
+strict-realism and tightly fixed briefs keep their limits; vary only remaining
+open choices and do not force amplification.
+
+#### Diagnostic repair selection
+
+Name an observable weakness and its likely cause, rather than only labeling a
+quality "weak". Use this heuristic map to choose a relevant trial within open
+choices, not as a validated theory or a mandatory checklist:
+
+| Observed weakness / condition | Candidate repair |
+|---|---|
+| An intended cue is too small or visually buried. | Change its salient size, proportion, color-block relation or surrounding negative space so the intended emphasis reads. |
+| Recognition rests entirely on a removable prop, and the brief or intended use requires recognition without it. | Redistribute distinguishing relationships into an open intrinsic carrier (such as silhouette, hair or garment form), retaining the prop. Prop-led identities otherwise remain valid; there is no universal carrier hierarchy. |
+| Cues compete or clutter obscures the intended impression. | Subtract, group or reprioritize cues rather than amplifying all of them. |
+| Candidates collapse into one template with renamed accessories. | Recombine meaningful form relationships to vary the proposals within the brief. |
+| A concrete grounding or function conflict undermines the proposal. | Target the conflicting structure, material, use or relationship while retaining effective emphasis; invented backstory and blanket normalization do not resolve the conflict. |
+| User-fixed conditions are incompatible. | Return the specific blocker to the caller rather than silently relaxing a condition. |
+| A non-visual trait is generic. | Specify a distinguishable behavioral condition and consequence at the requested grain, without inventing a body or palette. |
+
+One integrated edit may address coupled defects; do not assign an operation to
+each quality or count repair steps. If the cause is uncertain, compare bounded
+alternative edits rather than claim exact causality. Compare the original and
+trial for the named weakness, preserved strengths and side effects, then return
+to **Recheck** for all three qualities. Keep enough concise rationale in the
+returned proposal to explain the useful change or unresolved point; keep hidden
+reasoning and attempt transcripts private. Existing stop and scope limits apply.
 
 ### Integrated whole-character proposals
 
@@ -96,20 +170,17 @@ The same 4 steps apply to both **visual elements**（物件、服裝、髮型、
 1. **Receive brief & target categories**: Take the compact context brief (era, region, tone, role/purpose, entry stream A or B, and any user-locked constraints) and the list of target categories (e.g. `objects/furniture`, `clothing/tops`, `hair`, `personality`).
 2. **Split two axes（雙軸拆詞）**:
    - **Grounding axis（底座軸）**: era, region, climate, social class, function, material.
-   - **Break axis（破格軸）**: desired emotional cue（記号化）and one contrasting direction（掛け合わせ／ギャップ）.
+   - **Expression axis（表現軸）**: desired emotional cue（記号化）and relationships that express it（掛け合わせ）, including contrast when useful.
 3. **Dual-track recall（雙軌召回）**:
-   - For **visual elements**: call `visual-lexicon` with `--subcategory <id>` using `--sort record` (grounded designs) and `--sort balanced` (high-recognition Danbooru 標籤 + designs). Read `visual_traits` / descriptions for promising candidates. For **option ③** (or when the user asks for fresh/different ideas), also run **`ekotoba find '<詞>' --subcategory <id> --sample 10`** or **`ekotoba pool --subcategory <id> --sample 10`** to draw genuinely random mid/back-catalogue entries (kept in shuffled order to counter position bias). Add user input or web search supplements only when needed and label their source.
-   - For **option ③ divergence (both visual and non-visual)**: run a quick **Mandala grid（マンダラート）** around the brief—exclude 3–5 obvious first-thought answers, fill distinct directions (era shift, borrowed region, material contrast, misplaced/repaired item, opposite expectation), and apply **Verbalized Sampling（機率標示法）** to label candidates `常見` / `少見`. Pick from the **`少見`** end that still fits the brief naturally, and collide it with the random `--sample` pool when visual. Keep the 9-cell map and rough probability numbers as **internal working notes**—do not print them to the user unless asked.
+   - For **visual elements**: call `visual-lexicon` with `--subcategory <id>` using `--sort record` (grounded designs) and `--sort balanced` (high-recognition Danbooru 標籤 + designs). Read `visual_traits` / descriptions for promising candidates. When freshness or candidate-set collapse calls for exploration, also run **`ekotoba find '<詞>' --subcategory <id> --sample 10`** or **`ekotoba pool --subcategory <id> --sample 10`** to draw genuinely random mid/back-catalogue entries (kept in shuffled order to counter position bias). Add user input or web search supplements only when needed and label their source.
+   - For **candidate divergence (both visual and non-visual)** when freshness or candidate-set collapse calls for exploration: run a quick **Mandala grid（マンダラート）** around the brief—exclude 3–5 obvious first-thought answers, fill distinct directions (era shift, borrowed region, material contrast, misplaced/repaired item, opposite expectation), and apply **Verbalized Sampling（機率標示法）** to label candidates `常見` / `少見`. Pick from the **`少見`** end that still fits the brief naturally, and collide it with the random `--sample` pool when visual. Keep the 9-cell map and rough probability numbers as **internal working notes**—do not print them to the user unless asked.
    - For **non-visual traits**（個性、行動原理、習慣）: apply the same Mandala + `常見` / `少見` check along the two axes without forcing irrelevant lexicon lookups; where helpful, note a visible cue (posture, action, prop) that expresses the trait.
-4. **Assemble the 3-lane shortlist（三方向備選清單）**: For each target category, return 3 concise options:
-   - **① Grounded（考據合理款）**: Best matches era, region, and function—anchors *reality*（リアリティ）.
-   - **② Symbolic（符號印象款／記号化）**: Maximizes instant readability of mood or role via silhouette, colour, or motif.
-   - **③ Contrast / Mashup（反差混搭款／掛け合わせ・ケレン味）**: Pick *one* approach as needed—either a controlled mashup/gap（掛け合わせ／ギャップ）or a dramatic exaggeration/lie（ケレン味・嘘）—do not force theatrical exaggeration onto everyday props. Break *one* axis for memorability, **paired with a mandatory 1-line reality rationale**（用什麼生活痕跡、磨損、機能或文脈撐住說服力）.
+4. **Assemble integrated category options**: For each target category, usually return 3 concise alternatives under the shared contract and SELF-check. Each names its concrete identity, intended emphasis and brief reality rationale（生活痕跡、磨損、機能或文脈）; vary the proposals within the brief rather than distributing qualities among them.
 
 ## 4. Guardrails & Scaling（防破綻護欄與大規模分流）
 
-- **Single-axis break only**: In category option ③, break at most *one* dimension at a time (e.g. era OR material OR temperament)—never stack unrelated breaks into a noisy chimera. In whole-character proposals, keep related cues coherent rather than imposing category lanes on the whole.
+- **Coherent breaks**: Keep related cues coherent; never stack unrelated breaks into a noisy chimera. When deliberately departing from grounding conditions (such as era or material), trial one incompatible departure at a time so its conflict can be assessed. Related silhouette, proportion and color-block changes serving the same idea can be tried together; this is not a focal-element quota.
 - **No forced anti-stereotype**: When the user explicitly asks for a realistic, historical, or specific option, fulfill that direction directly without forcing a contrast/mashup option.
-- **Subtraction check（引き算）**: Keep each option concise. For category shortlists, remind the calling skill that across a whole character or scene, only **1–2 focal elements** should use option ③ while the rest stay grounded (option ①) or clean symbolic (option ②). For whole-character proposals, remove cues that compete with the intended impression; use the requested roughness rather than a quota.
-- **Large category tasks (3+ categories)**: Callers such as `character-design` should dispatch parallel subagents per category (or small batch) with only the compact context brief, returning just the concise 3-lane shortlist so raw lookup output does not bloat the main conversation. Whole-character proposals remain integrated rather than being assembled from separately chosen category winners.
-- **Empty gaps**: If a subcategory lacks enough entries in `visual-lexicon` to fill all 3 lanes honestly, report the gap instead of fabricating entries or Danbooru 標籤.
+- **Subtraction check（引き算）**: Keep each option concise and remove cues that compete with the intended impression while preserving effective features; use the requested roughness rather than a focal-element quota.
+- **Large category tasks (3+ categories)**: Callers such as `character-design` should dispatch parallel subagents per category (or small batch) with only the compact context brief, returning just concise integrated alternatives so raw lookup output does not bloat the main conversation. Whole-character proposals remain integrated rather than being assembled from separately chosen category winners.
+- **Empty gaps**: If a subcategory lacks enough entries in `visual-lexicon` for the requested alternatives, report the gap instead of fabricating entries or Danbooru 標籤. If lookup or sampling is unavailable in category scope, state what did not run and keep terms/tags unconfirmed; useful plain-language proposals may still be returned.

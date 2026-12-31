@@ -5819,17 +5819,17 @@
 {"n": 5819, "source": "ko:folkency", "names": {"ko": "토끼"}, "kind": "named", "visible": false, "sure": false}
 {"n": 5820, "source": "ko:encykorea", "names": {"ko": "계모"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "folklore"}
 {"n": 5821, "source": "ko:encykorea", "names": {"ko": "간신"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
-{"n": 5822, "source": "ko:tooli", "names": {"ko": "소협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
-{"n": 5823, "source": "ko:tooli", "names": {"ko": "대협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
-{"n": 5824, "source": "ko:tooli", "names": {"ko": "걸개"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
+{"n": 5822, "source": "ko:tooli", "names": {"ko": "소협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
+{"n": 5823, "source": "ko:tooli", "names": {"ko": "대협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
+{"n": 5824, "source": "ko:tooli", "names": {"ko": "걸개"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
 {"n": 5825, "source": "ko:tooli", "names": {"ko": "상인"}, "kind": "occupation", "visible": true, "sure": false}
 {"n": 5826, "source": "ko:tooli", "names": {"ko": "화상"}, "kind": "occupation", "visible": true, "sure": false}
-{"n": 5827, "source": "ko:tooli", "names": {"ko": "점소이"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
+{"n": 5827, "source": "ko:tooli", "names": {"ko": "점소이"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
 {"n": 5828, "source": "ko:tooli", "names": {"ko": "선자"}, "kind": "other-person", "visible": true, "sure": false}
 {"n": 5829, "source": "ko:tooli", "names": {"ko": "노도"}, "kind": "occupation", "visible": true, "sure": false}
 {"n": 5830, "source": "ko:tooli", "names": {"ko": "노승"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-stage", "same_word_as": 5641}
-{"n": 5831, "source": "ko:tooli", "names": {"ko": "검객"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
-{"n": 5832, "source": "ko:tooli", "names": {"ko": "도객"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
+{"n": 5831, "source": "ko:tooli", "names": {"ko": "검객"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
+{"n": 5832, "source": "ko:tooli", "names": {"ko": "도객"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
 {"n": 5833, "source": "ko:tooli", "names": {"ko": "표사"}, "kind": "occupation", "visible": true, "sure": false}
 {"n": 5834, "source": "ko:tooli", "names": {"ko": "장문"}, "kind": "occupation", "visible": false, "sure": false}
 {"n": 5835, "source": "ko:tooli", "names": {"ko": "표파자"}, "kind": "occupation", "visible": false, "sure": false}
@@ -5850,27 +5850,27 @@
 {"n": 5850, "source": "ko:tooli", "names": {"ko": "낭자"}, "kind": "other-person", "visible": true, "sure": false}
 {"n": 5851, "source": "ko:tooli", "names": {"ko": "방장"}, "kind": "occupation", "visible": true, "sure": true}
 {"n": 5852, "source": "ko:tooli", "names": {"ko": "조사"}, "kind": "occupation", "visible": false, "sure": false}
-{"n": 5853, "source": "ko:yuldo", "names": {"ko": "검왕"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
-{"n": 5854, "source": "ko:yuldo", "names": {"ko": "검마"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
-{"n": 5855, "source": "ko:yuldo", "names": {"ko": "검후"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern"}
+{"n": 5853, "source": "ko:yuldo", "names": {"ko": "검왕"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
+{"n": 5854, "source": "ko:yuldo", "names": {"ko": "검마"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
+{"n": 5855, "source": "ko:yuldo", "names": {"ko": "검후"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
 {"n": 5856, "source": "ko:yuldo", "names": {"ko": "경비무사"}, "kind": "occupation", "visible": true, "sure": true}
-{"n": 5857, "source": "ko:yuldo", "names": {"ko": "고수"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "zh-modern"}
-{"n": 5858, "source": "ko:yuldo", "names": {"ko": "초고수"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "zh-modern"}
+{"n": 5857, "source": "ko:yuldo", "names": {"ko": "고수"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "ko-modern"}
+{"n": 5858, "source": "ko:yuldo", "names": {"ko": "초고수"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "ko-modern"}
 {"n": 5859, "source": "ko:yuldo", "names": {"ko": "고아"}, "kind": "other-person", "visible": false, "sure": false}
 {"n": 5860, "source": "ko:yuldo", "names": {"ko": "낭인"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "jp-popular"}
 {"n": 5861, "source": "ko:yuldo", "names": {"ko": "녹림"}, "kind": "other-person", "visible": true, "sure": false}
 {"n": 5862, "source": "ko:yuldo", "names": {"ko": "도적"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
-{"n": 5863, "source": "ko:yuldo", "names": {"ko": "마두"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
+{"n": 5863, "source": "ko:yuldo", "names": {"ko": "마두"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
 {"n": 5864, "source": "ko:yuldo", "names": {"ko": "마부"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-stage", "same_word_as": 5663}
 {"n": 5865, "source": "ko:yuldo", "names": {"ko": "마적"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
 {"n": 5866, "source": "ko:yuldo", "names": {"ko": "산적"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
-{"n": 5867, "source": "ko:yuldo", "names": {"ko": "수적"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
-{"n": 5868, "source": "ko:yuldo", "names": {"ko": "살수"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
+{"n": 5867, "source": "ko:yuldo", "names": {"ko": "수적"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
+{"n": 5868, "source": "ko:yuldo", "names": {"ko": "살수"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
 {"n": 5869, "source": "ko:yuldo", "names": {"ko": "표사"}, "kind": "occupation", "visible": true, "sure": false, "same_word_as": 5833}
 {"n": 5870, "source": "ko:yuldo", "names": {"ko": "쟁자수"}, "kind": "occupation", "visible": true, "sure": false}
-{"n": 5871, "source": "ko:yuldo", "names": {"ko": "점소이"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "zh-modern", "same_word_as": 5827}
+{"n": 5871, "source": "ko:yuldo", "names": {"ko": "점소이"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern", "same_word_as": 5827}
 {"n": 5872, "source": "ko:yuldo", "names": {"ko": "의원"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-stage", "same_word_as": 5679}
-{"n": 5873, "source": "ko:yuldo", "names": {"ko": "은거고인"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern"}
+{"n": 5873, "source": "ko:yuldo", "names": {"ko": "은거고인"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
 {"n": 5874, "source": "ko:yuldo", "names": {"ko": "후기지수"}, "kind": "other-person", "visible": false, "sure": false}
 {"n": 5875, "source": "ko:yuldo", "names": {"ko": "오룡삼봉"}, "kind": "named", "visible": false, "sure": false}
 {"n": 5876, "source": "ko:yuldo", "names": {"ko": "무림공적"}, "kind": "other-person", "visible": false, "sure": false}
@@ -5878,11 +5878,11 @@
 {"n": 5878, "source": "ko:yuldo", "names": {"ko": "흑의인"}, "kind": "other-person", "visible": true, "sure": false}
 {"n": 5879, "source": "ko:yuldo", "names": {"ko": "사부"}, "kind": "relation", "visible": false, "sure": false}
 {"n": 5880, "source": "ko:yuldo", "names": {"ko": "장문인"}, "kind": "occupation", "visible": false, "sure": false}
-{"n": 5881, "source": "ko:yuldo", "names": {"ko": "대협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "zh-modern", "same_word_as": 5823}
-{"n": 5882, "source": "ko:yuldo", "names": {"ko": "색마"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "zh-modern"}
+{"n": 5881, "source": "ko:yuldo", "names": {"ko": "대협"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern", "same_word_as": 5823}
+{"n": 5882, "source": "ko:yuldo", "names": {"ko": "색마"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "ko-modern"}
 {"n": 5883, "source": "ko:yuldo", "names": {"ko": "법왕"}, "kind": "occupation", "visible": true, "sure": false}
 {"n": 5884, "source": "ko:yuldo", "names": {"ko": "본좌"}, "kind": "other-person", "visible": false, "sure": false}
-{"n": 5885, "source": "ko:yuldo", "names": {"ko": "천하제일인"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "zh-modern"}
+{"n": 5885, "source": "ko:yuldo", "names": {"ko": "천하제일인"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "ko-modern"}
 {"n": 5886, "source": "ko:yuldo", "names": {"ko": "최종보스"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
 {"n": 5887, "source": "ko:yuldo", "names": {"ko": "남장여자"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "general"}
 {"n": 5888, "source": "ko:yuldo", "names": {"ko": "흉수"}, "kind": "other-person", "visible": false, "sure": false}
@@ -6717,7 +6717,7 @@
 {"n": 6717, "source": "ko-screen:ko:yugacrew", "names": {"ko": "뉴비"}, "kind": "other-person", "visible": false, "sure": false}
 {"n": 6718, "source": "ko-screen:ko:yugacrew", "names": {"ko": "트롤"}, "kind": "stock-character", "visible": false, "sure": false, "origin": "west-modern"}
 {"n": 6719, "source": "ko-screen:ko:yugacrew", "names": {"ko": "고인 물"}, "kind": "other-person", "visible": false, "sure": false}
-{"n": 6720, "source": "ko-screen:ko:yugacrew", "names": {"ko": "고수"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "zh-modern", "same_word_as": 5857}
+{"n": 6720, "source": "ko-screen:ko:yugacrew", "names": {"ko": "고수"}, "kind": "stock-character", "visible": false, "sure": true, "origin": "ko-modern", "same_word_as": 5857}
 {"n": 6721, "source": "ko-screen:ko:cine21", "names": {"ko": "조폭"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern"}
 {"n": 6722, "source": "ko-screen:ko:cine21", "names": {"ko": "형님"}, "kind": "stock-character", "visible": true, "sure": false, "origin": "ko-modern"}
 {"n": 6723, "source": "ko-screen:ko:cine21", "names": {"ko": "조폭"}, "kind": "stock-character", "visible": true, "sure": true, "origin": "ko-modern", "same_word_as": 6721}

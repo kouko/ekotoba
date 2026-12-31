@@ -1251,6 +1251,13 @@ jp-stage	no	no	no	ja:立頭	2767
 jp-stage	no	no	no	ja:聟	2770
 jp-stage	no	no	no	ja:舅	2778
 jp-stage	no	no	no	ja:果報者	2780
+ko-modern	yes	yes	no	ko:소협	5822
+ko-modern	yes	yes	no	ko:대협	5823
+ko-modern	yes	yes	no	ko:검객	5831
+ko-modern	yes	yes	no	ko:마두	5863
+ko-modern	yes	yes	no	ko:수적	5867
+ko-modern	yes	yes	no	ko:살수	5868
+ko-modern	yes	yes	no	ko:은거고인	5873
 ko-modern	yes	yes	no	ko:북부 대공	5913
 ko-modern	yes	yes	no	ko:냉혈 공작	5914
 ko-modern	yes	yes	no	ko:진짜 성녀	5917
@@ -1312,6 +1319,8 @@ ko-modern	yes	yes	no	ko:미인수 / en:Beautiful bottom	10576
 ko-modern	yes	yes	no	en:Strong top	10580
 ko-modern	yes	yes	no	en:Younger top	10581
 ko-modern	yes	yes	no	en:Innocent bottom	10582
+ko-modern	yes	no	no	ko:고수	5857
+ko-modern	yes	no	no	ko:색마	5882
 ko-modern	yes	no	yes	ko:서브 남주 / en:second lead	5895,5918
 ko-modern	yes	no	no	ko:섭남	5896
 ko-modern	yes	no	no	ko:서브 여주 / en:second female lead	5897,6691
@@ -1349,6 +1358,12 @@ ko-modern	yes	no	no	ko:집착남주	10563
 ko-modern	yes	no	no	ko:직진남주	10570
 ko-modern	yes	no	no	ko:집착공 / en:Obsessed top	10577
 ko-modern	no	yes	no	zh:阿珠妈 / zh:阿珠媽	5131,5132
+ko-modern	no	yes	no	ko:걸개	5824
+ko-modern	no	yes	no	ko:점소이	5827
+ko-modern	no	yes	no	ko:도객	5832
+ko-modern	no	yes	no	ko:검왕	5853
+ko-modern	no	yes	no	ko:검마	5854
+ko-modern	no	yes	no	ko:검후	5855
 ko-modern	no	yes	no	ko:황태자	5919
 ko-modern	no	yes	no	ko:빵셔틀	5969
 ko-modern	no	yes	no	ko:부드러운 남자	6643
@@ -1360,6 +1375,8 @@ ko-modern	no	yes	no	ko:강력반장	6753
 ko-modern	no	yes	no	ko:여성조폭	6756
 ko-modern	no	yes	no	ko:지식인	6782
 ko-modern	no	yes	no	ko:연하남주	10569
+ko-modern	no	no	no	ko:초고수	5858
+ko-modern	no	no	no	ko:천하제일인	5885
 ko-modern	no	no	no	ko:권력형	5927
 ko-modern	no	no	no	ko:집착형	5928
 ko-modern	no	no	no	ko:동맹형	5929
@@ -2266,13 +2283,6 @@ zh-modern	yes	yes	no	zh:扫地老太太	5452
 zh-modern	yes	yes	yes	zh:俠女	5456
 zh-modern	yes	yes	no	zh:訟師 / zh:讼师	5463,18227
 zh-modern	yes	yes	no	zh:奸角	5501
-zh-modern	yes	yes	no	ko:소협	5822
-zh-modern	yes	yes	no	ko:대협	5823
-zh-modern	yes	yes	no	ko:검객	5831
-zh-modern	yes	yes	no	ko:마두	5863
-zh-modern	yes	yes	no	ko:수적	5867
-zh-modern	yes	yes	no	ko:살수	5868
-zh-modern	yes	yes	no	ko:은거고인	5873
 zh-modern	yes	yes	yes	zh:扫地僧	6270
 zh-modern	yes	yes	no	zh:团宠	6273
 zh-modern	yes	yes	no	zh:冰山冷美人型	6357
@@ -2356,8 +2366,6 @@ zh-modern	yes	no	no	zh:废柴	5422
 zh-modern	yes	no	no	zh:凤凰男	5424
 zh-modern	yes	no	no	zh:经济适用男	5426
 zh-modern	yes	no	no	zh:魯蛇	5454
-zh-modern	yes	no	no	ko:고수	5857
-zh-modern	yes	no	no	ko:색마	5882
 zh-modern	yes	no	no	zh:凤傲天	6264
 zh-modern	yes	no	no	zh:穿越者	6271
 zh-modern	yes	no	no	zh:重生者	6272
@@ -2388,12 +2396,6 @@ zh-modern	no	yes	no	zh:學渣	5357
 zh-modern	no	yes	no	zh:农女	5389
 zh-modern	no	yes	no	zh:女神	5438
 zh-modern	no	yes	no	zh:小资	5449
-zh-modern	no	yes	no	ko:걸개	5824
-zh-modern	no	yes	no	ko:점소이	5827
-zh-modern	no	yes	no	ko:도객	5832
-zh-modern	no	yes	no	ko:검왕	5853
-zh-modern	no	yes	no	ko:검마	5854
-zh-modern	no	yes	no	ko:검후	5855
 zh-modern	no	yes	no	zh:憨婿	6382
 zh-modern	no	yes	no	zh:英雌	6389
 zh-modern	no	yes	no	zh:黑化的男二	6404
@@ -2421,8 +2423,6 @@ zh-modern	no	no	no	zh:龜男 / zh:龟男	5300,5301
 zh-modern	no	no	no	zh:种马	5338
 zh-modern	no	no	no	zh:小市民	5392
 zh-modern	no	no	no	zh:官二代	5433
-zh-modern	no	no	no	ko:초고수	5858
-zh-modern	no	no	no	ko:천하제일인	5885
 zh-modern	no	no	no	zh:神婿	6378
 zh-modern	no	no	no	zh:仙婿	6379
 zh-modern	no	no	no	zh:罪婿	6380

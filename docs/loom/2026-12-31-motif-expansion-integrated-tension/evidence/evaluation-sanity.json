@@ -1,0 +1,49 @@
+{
+  "scope": "Single-run text pilot; no timing/token comparison or statistical effect claim.",
+  "cases": [
+    {
+      "case": "category-furniture",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "eyepatch-retained",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "fixed-conflict",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "nonvisual",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "plain-limited",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "red-umbrella",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "repair-cases",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    },
+    {
+      "case": "unavailable",
+      "nonempty": true,
+      "output_has_crash_artifact": false
+    }
+  ],
+  "trigger_matches": 20,
+  "trigger_total": 20,
+  "trigger_scope": "Description-only routing, not installed-host dogfood.",
+  "rerun_required_for_empty_or_crash": false
+}
