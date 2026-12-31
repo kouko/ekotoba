@@ -1,5 +1,5 @@
 # Colour names and colour combinations — plan
-intent: 2026-12-26-expand-colour-culture@6f2418f
+intent: 2026-12-26-expand-colour-culture@958ea16
 spec: docs/loom/2026-12-26-expand-colour-culture/spec.md@7b36ba9
 charter: 1.1
 
