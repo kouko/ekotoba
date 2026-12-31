@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 MOTIF = ROOT / "plugin" / "skills" / "motif-expansion" / "SKILL.md"
 CHARACTER = ROOT / "plugin" / "skills" / "character-design" / "SKILL.md"
+APPEARANCE = ROOT / "plugin" / "skills" / "appearance-design" / "SKILL.md"
 COSTUME = ROOT / "plugin" / "skills" / "costume-design" / "SKILL.md"
 CONCEPT = ROOT / "plugin" / "skills" / "concept-design" / "SKILL.md"
 PLUGIN_JSON = ROOT / "plugin" / ".claude-plugin" / "plugin.json"
@@ -37,10 +38,15 @@ def test_motif_expansion_covers_sources_visual_non_visual_and_guardrails():
 
 def test_callers_delegate_to_motif_expansion_without_cross_reading():
     character_text = CHARACTER.read_text(encoding="utf-8")
+    appearance_text = APPEARANCE.read_text(encoding="utf-8")
     concept_text = CONCEPT.read_text(encoding="utf-8")
     assert "motif-expansion" in character_text
-    assert "Stream A" in character_text
+    assert "appearance-design" in character_text
     assert "../motif-expansion/" not in character_text
+
+    assert "motif-expansion" in appearance_text
+    assert "Stream A" in appearance_text
+    assert "../motif-expansion/" not in appearance_text
 
     assert "motif-expansion" in concept_text
     assert "Stream B" in concept_text

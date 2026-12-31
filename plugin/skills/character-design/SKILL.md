@@ -34,8 +34,8 @@ needed methods. Each stage owns its purpose, output, progression and return:
 | Stage | Module |
 |---|---|
 | Person and appeal | `references/stage-01-intent.md` |
-| Rough whole forms | `references/stage-02-exploration.md` |
-| Develop the selected direction | `references/stage-03-development.md` |
+| Settle appearance through `appearance-design` | `references/stage-02-exploration.md` |
+| Develop clothing after appearance | `references/stage-03-development.md` |
 | Refine and verify | `references/stage-04-refinement.md` |
 
 Keep a brief account in the conversation of user-fixed choices, AI-provisional
@@ -109,9 +109,9 @@ Before showing completed settings, check:
   user-fixed conditions. Rows agree. Imagine the four usual habits together in each outfit with its
   carried objects. Each hand does one thing at a time, or says when. Clothing
   does not hide what must show, or names the layering or deliberate hiding.
-- The six applicable design checks: the three recognition checks in
-  `references/concept.md` (small, same white shirt, face alone); the line check
-  in `references/body.md` if there is a leading line; the outfit check returned
+- The six applicable design checks: obtain or reuse the same-white-shirt,
+  face-alone and leading-line results under "Appearance delegation"; run the small-figure
+  recognition check in `references/concept.md`; the outfit check returned
   by `costume-design` for each outfit made or redesigned now (and verified here
   in the bidirectional integration check); and the accent check in
   `references/colour.md` if it has 重點色.
@@ -168,14 +168,38 @@ ask a separate field question only when its missing fact blocks the current deci
 |---|---|
 | Person, core, whole directions, background and impressions | `references/concept.md` |
 | A special colour, then the leading colour | `references/colour.md` |
-| Build, proportions, outline | `references/body.md` |
-| Face, eyes, brows, hair, make-up, moles, scars, glasses | `references/face-and-hair.md` |
-| Hair, eye and skin colour | `references/colour.md` |
+| Build, proportions, face, hair, make-up, marks, fixed accessories and hair/eye/skin colour | Invoke `appearance-design` by skill name (see "Appearance delegation") |
 | Unless plain: life and occasion, carried objects, style, outfit method, cut, details and wear; another outfit | Invoke `costume-design` by skill name (see "Costume delegation") |
 | 常用色, the colours of each outfit and their places | `references/colour.md` |
 | Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
 | Recognition checks, during final checks rather than as a question | `references/concept.md` |
 | A sheet for an illustrator, only when asked | `references/artist-sheet.md` |
+
+## Appearance delegation
+
+After the person and appeal are settled, invoke `appearance-design` by skill name
+for open appearance choices. Never cross-read its internal files. Pass the person,
+appeal, world, fixed and open choices, decision marks and desired roughness. It
+owns appearance proposals, motif expansion, palette exploration and the checks
+that need no outfit. Begin outfit design only after the appearance is settled.
+Keep returned appearance rows word for word with their decision marks; pass its
+hair length/drape, fixed accessories and must-show marks to costume design.
+
+Plain characters and local edits to saved characters keep their existing short
+paths without invoking `appearance-design`. Already fully-fixed looks need no
+new proposals. Reuse existing applicable results for the unchanged supporting
+rows. Invoke `appearance-design` in `check-only` mode for missing applicable
+results before final assembly, including directly supplied fully-fixed non-plain
+looks. Pass immutable fixed rows and decision marks, the requested face-alone,
+same-white-shirt and leading-line checks, and any existing results. Skip this
+invocation for plain characters, local saved-character edits, checks with open
+supporting rows, and all checks after 「先這樣」. Retain fixed rows on failure
+and report the unmet point and suggestion under the existing repair limit.
+A whole-look redesign of a saved character invokes
+`appearance-design` here; show the revised settings and write only after agreement.
+If final integration reveals an appearance problem, reopen only that appearance
+decision through `appearance-design`, keeping unrelated choices and the existing
+repair limit; a user-fixed change remains a suggestion until agreed.
 
 ## Costume delegation
 
@@ -198,22 +222,11 @@ All lookups go through the `visual-lexicon` skill. Call it by name, or read
 `../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or
 write a tag from memory.
 
-Whenever a non-plain character enters visual form exploration with open
-appearance choices — even when the brief already names a specific era, role, or
-premise — invoke `motif-expansion` by name (`scope: whole-character`, Stream A,
-character/performance-first) to vary from stock templates using real local
-lexicon vocabulary; do not cross-read its internal files. Pass the current
-stage, user-fixed and open choices, goal and roughness. For a local question,
-request only that scope and include the retained whole-character context. Plain
+Appearance exploration and its `motif-expansion` call belong to `appearance-design`;
+outfit variation belongs to `costume-design`. Keep raw lookup output out of the
+conversation and remove surplus competing cues during integration. Plain
 characters, already fully-fixed looks, and local edits to saved characters do
-not trigger whole-character motif expansion or sampling. Do not assemble a whole
-character by independently picking one unusual item per category. Combination,
-optional contrast and amplification serve the person's intent, recognition and
-coherence; no proposal must use contrast. Keep raw lookup output out of the
-conversation. After integration, remove surplus cues that compete. If
-`motif-expansion` or `visual-lexicon` cannot be used, still propose
-archetype-varied options yourself, state plainly that lexicon lookup and
-sampling did not run, and leave terms/tags unconfirmed without fabricating tags.
+not trigger whole-character motif expansion or sampling.
 
 Design proposals are not verified vocabulary. Early lookup is allowed only when
 it helps the current choice, such as understanding a fashion style; defer
@@ -304,6 +317,12 @@ Read the file. If the user has not said what to change, ask only that. Write the
 file at once, unless it is another outfit, a redesign or another direction, and show each changed
 item with its old and new value.
 For 「試試看」 or 「先不要改檔案」 show only the changed rows, and leave the file until the user agrees.
+
+For an unfinished appearance-only file, fill only the requested open story or
+outfit items marked 還沒決定. Preserve every settled appearance row word for word,
+including AI-added rows and decision marks. Build a compatible core from that
+look rather than changing it to fit a new story; raise a conflict as a suggestion.
+Use the first relevant open stage without repeating settled appearance choices.
 
 - Change what was asked and what it directly contradicts, such as the colour table of an outfit. The
   words of a pointer change only if its short name no longer fits. The request also wins over

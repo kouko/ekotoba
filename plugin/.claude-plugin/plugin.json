@@ -1,9 +1,9 @@
 {
   "name": "ekotoba",
-  "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks, with styles, composition, lighting, lenses, photography, colour schemes, hairstyles, architecture, interiors, furniture, products, fashion and their creators explained from sources. Also turns an idea for a character into a reusable character file through conversation. Also develops an idea for one picture into a complete written setting, with story, composition, light and colour.",
+  "description": "Visual vocabulary with Danbooru tags, looked up offline by a Chinese, Japanese or English name or by a description of how something looks, with styles, composition, lighting, lenses, photography, colour schemes, hairstyles, architecture, interiors, furniture, products, fashion and their creators explained from sources. Also turns an idea for a character into a reusable character file through conversation, or designs a person's appearance without a story or clothes. Also develops an idea for one picture into a complete written setting, with story, composition, light and colour.",
   "author": {
     "name": "kouko"
   },
   "repository": "https://github.com/kouko/ekotoba",
-  "keywords": ["danbooru", "image-prompt", "vocabulary", "character-design", "costume-design", "color-design", "concept-design", "motif-expansion", "zh", "ja"]
+  "keywords": ["danbooru", "image-prompt", "vocabulary", "character-design", "appearance-design", "costume-design", "color-design", "concept-design", "motif-expansion", "zh", "ja"]
 }
