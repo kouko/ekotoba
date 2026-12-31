@@ -31,7 +31,7 @@ def test_motif_expansion_covers_sources_visual_non_visual_and_guardrails():
     assert "non-visual" in text.lower()
     assert "動漫標籤" not in text
     assert "Danbooru 標籤" in text
-    assert "Single-axis break" in text
+    assert "Coherent breaks" in text
     assert "No forced anti-stereotype" in text
 
 
@@ -92,6 +92,39 @@ def test_motif_expansion_includes_mandala_and_random_sampling():
     assert "working notes" in text.lower()
     assert "詞庫未收；標籤未確認" in text
     assert "動漫標籤" not in text
+
+
+def test_integrated_contract_and_self_check_are_shared_sections():
+    text = MOTIF.read_text(encoding="utf-8")
+    shared = text.index("### Shared integrated proposal contract")
+    loop = text.index("### Proposal-local SELF-check")
+    whole = text.index("### Integrated whole-character proposals")
+    assert shared < loop < whole
+    table = text[shared:loop]
+    assert [line.split("|")[1].strip() for line in table.splitlines()
+            if line.startswith("| ")] == [
+                "Quality", "Grounding consistency", "Recognition", "Expressive emphasis"
+            ]
+
+
+def test_repair_links_to_diagnostic_selection_inside_shared_loop():
+    text = MOTIF.read_text(encoding="utf-8")
+    loop = text.index("### Proposal-local SELF-check")
+    diagnosis = text.index("#### Diagnostic repair selection")
+    whole = text.index("### Integrated whole-character proposals")
+    assert loop < diagnosis < whole
+    repair = text[text.index("2. **Repair**", loop):text.index("3. **Recheck**", loop)]
+    assert "[Diagnostic repair selection](#diagnostic-repair-selection)" in repair
+
+
+def test_retired_exclusive_lanes_are_absent_from_entry_and_callers():
+    text = MOTIF.read_text(encoding="utf-8")
+    description = text.split("description: ", 1)[1].splitlines()[0]
+    assert len(description) <= 150
+    assert "3-lane" not in text
+    assert "option ③" not in text
+    assert "合理款／符號款／反差混搭款" not in README.read_text(encoding="utf-8")
+    assert "grounded, symbolic, or contrast candidates" not in COSTUME.read_text(encoding="utf-8")
 
 
 def _whole_character_section(text: str) -> str:
