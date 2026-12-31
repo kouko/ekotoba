@@ -17899,3 +17899,5 @@
 {"key": "colour-combination:blue_train_shoku", "domain": "visual-basics", "category": "colour-combination", "subcategory": "colour-combination/japanese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "colour-combination:kansai_kyuden_shoku", "domain": "visual-basics", "category": "colour-combination", "subcategory": "colour-combination/japanese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
 {"key": "colour-combination:hong_kong_red_white_blue", "domain": "visual-basics", "category": "colour-combination", "subcategory": "colour-combination/chinese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:ja_navy", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/japanese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}
+{"key": "colour:ja_cream_iro", "domain": "visual-basics", "category": "colour-name", "subcategory": "colour-name/japanese", "secondary_categories": [], "source": "ekotoba", "origin": "ai", "derived_from": []}

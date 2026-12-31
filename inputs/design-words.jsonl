@@ -6376,3 +6376,5 @@
 {"key": "colour-combination:blue_train_shoku", "names": {"ja": {"value": "ブルートレイン色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ブルートレイン_(日本)"}}}
 {"key": "colour-combination:kansai_kyuden_shoku", "names": {"ja": {"value": "関西急電色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/国鉄色"}}}
 {"key": "colour-combination:hong_kong_red_white_blue", "names": {"zh": {"value": "紅白藍", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/紅白藍膠袋"}}}
+{"key": "colour:ja_navy", "names": {"ja": {"value": "ネイビー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}, "en": {"value": "navy", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}}}
+{"key": "colour:ja_cream_iro", "names": {"ja": {"value": "クリーム色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/クリーム色"}, "zh": {"value": "奶油色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/クリーム色"}}}

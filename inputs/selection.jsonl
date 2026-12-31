@@ -18505,3 +18505,5 @@
 {"id": "ek-017903", "key": "colour-combination:blue_train_shoku", "status": "selected", "reason": null, "core": false}
 {"id": "ek-017904", "key": "colour-combination:kansai_kyuden_shoku", "status": "selected", "reason": null, "core": false}
 {"id": "ek-017905", "key": "colour-combination:hong_kong_red_white_blue", "status": "selected", "reason": null, "core": false}
+{"id": "ek-017906", "key": "colour:ja_navy", "status": "selected", "reason": null, "core": false}
+{"id": "ek-017907", "key": "colour:ja_cream_iro", "status": "selected", "reason": null, "core": false}

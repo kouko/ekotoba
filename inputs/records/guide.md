@@ -556,6 +556,8 @@ word stays `pending`.
   each country. A name that only one place uses is an entry of its own.
 - Merge a modern name across cultures into `cross-cultural` only when a page says that it is the
   same colour name.
+- When one name stands for two colours within one region, split it into two entries only when the
+  colours are clearly different.
 - Different names of the same colour are separate entries, also within one region, and each is
   researched on its own. For colour names this replaces the test of background and tone for two
   names of the same thing. An English name that an entry already holds stays with that entry. The
