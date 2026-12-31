@@ -534,6 +534,19 @@ name of its own in general use, and a source states which colours belong to it. 
 one film or the trend colours of one year without such a name are no combination. When no
 source fixes the colours, return no combination and give the reason.
 
+What counts as a name of the set (user, 2026-12-31):
+
+| admitted | not admitted |
+|---|---|
+| the name of a flag, coat of arms, group, craft or movement whose colours are fixed, such as Dannebrog or Khokhloma | relations of colour theory, such as complementary colours |
+| a modern fixed set that a page names by its colours, such as "brown, red and green" | mood words |
+| the fixed set of an era | numbered codes |
+| a brand livery that has been in use for a long time | looks of social media that last a short time |
+| a safety set, only when it has a general name | themes of software |
+
+The name must still stand on a page: when none is found in Chinese, Japanese or English, the
+word stays `pending`.
+
 **Which entry.**
 
 - One entry for each culture: `chinese`, `japanese`, `korean`, `european` or `cross-cultural`.
@@ -587,7 +600,7 @@ the words to enter, with the pages that name them. The main agent sets `outcome`
 
 | `outcome` | when | `key_or_id` | `reason` |
 |---|---|---|---|
-| `pending` | nobody has researched it yet; the test counts these in a warning | null | why it waits |
+| `pending` | nobody has researched it yet, or a combination has no Chinese, Japanese or English name on any page; the test counts these in a warning | null | why it waits |
 | `added` | it has a new entry | the key of the entry | null |
 | `held` | an entry that was there before is this colour | the id of the entry | null |
 | `left-out` | it gets no entry | null | why, with what was searched. A dictionary page that does not exist is no search: without a web search the word stays `pending` |

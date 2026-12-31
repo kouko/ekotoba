@@ -6,8 +6,13 @@ confirmed-behavior: 2026-12-30 @b77c516
 Terms: a **colour name** is an entry whose main or secondary subcategory is under
 `colour-name/`; it names one colour. A **combination** is an entry under
 `colour-combination/`: a set of colours that has a name of its own in general use
-and whose member colours a source states. A film's palette or a year's trend
-pairing without such a name is not one. A **reference colour** is a sourced hex
+and whose member colours a source states. The name of a flag, coat of arms,
+group, craft or movement with fixed colours counts as such a name, and so do
+modern fixed sets: one named by its colours, the set of an era, a brand livery
+long in use, and a safety set that has a general name (user-decided,
+2026-12-31). A film's palette or a year's trend pairing without such a name is
+not one, nor is a colour-theory relation, a mood word, a numbered code, a
+short-lived social-media look or a software theme. A **reference colour** is a sourced hex
 value given as an approximation of a colour name. A **record value** is the
 existing sourced shape (value, origin, references, `verified_by`). **Verified**,
 **unverified**, **record**, **entry** and **lookup** mean what the specs of the
