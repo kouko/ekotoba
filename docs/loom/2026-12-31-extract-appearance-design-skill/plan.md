@@ -30,6 +30,13 @@ charter: 1.1
 - Test: A8 positive: registered_skill; negative: broken_local_link. Run uv run pytest after integration; preserve all existing cases and inspect every changed skill's internal links.
 - Risk: agent-decided — REQ-8: extend existing registration and README patterns; no new model service or image interface. Use repository version policy, avoiding unrelated release changes.
 
+### Wave 4 — Resume against the advanced trunk
+
+**W4-01 Integrate the advanced trunk**  after: W3-01  acceptance: 4, 8
+- Files: README.md, plugin/skills/costume-design/SKILL.md, tests/test_motif_expansion.py
+- Test: A4 positive: test_character_design_delegates_to_costume_design_with_guardrails; boundary: test_plain_and_local_edit_exempt_from_costume_delegation. A8 positive: test_registered_skill; negative: test_local_paths_exist. Re-run native full-character completion against the incoming motif caller contract.
+- Risk: agent-decided — origin/main advanced during the interruption; retain its integrated motif candidates and dataset changes, preserve appearance ownership, and resolve only the README conflict. Leave the concept-design quota contradiction already present on origin/main unchanged.
+
 ## Simplicity check
 
 - none found
