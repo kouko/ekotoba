@@ -1,6 +1,6 @@
 # Integrated motif proposals and bounded repair — spec
-intent: 2026-12-31-motif-expansion-integrated-tension@bdbf6d6
-confirmed-behavior: 2026-12-31 @1c0a6f4
+intent: 2026-12-31-motif-expansion-integrated-tension@0cb68eb
+confirmed-behavior: 2026-12-31 @37a0616
 pre-build-review: not-required — reversible skill instructions with behavior settled through dialogue; no saved-data migration, new provider, public file schema or cross-system architecture
 
 ## Requirements
