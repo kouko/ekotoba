@@ -1,0 +1,173 @@
+{
+  "lookup_evidence": [
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '和服|kimono' '髮帶|ribbon' '椅子|木椅|chair' --sort record --limit 2 --json",
+      "exit_code": 0,
+      "stdout": "{\"schema_version\": 3, \"results\": [{\"query\": \"和服|kimono\", \"total\": 110, \"creator_total\": 0, \"candidates\": [{\"id\": \"ek-000164\", \"names\": {\"zh\": \"和服\", \"ja\": \"着物\", \"en\": \"kimono\"}, \"danbooru_tag\": \"kimono\", \"usage_count\": 239690, \"confirmed\": true, \"has_record\": true, \"verified_by\": \"ai\", \"stock_character\": null, \"matched_field\": \"names.zh\", \"matched_text\": \"和服\", \"category\": {\"id\": \"clothing\", \"name\": \"服裝與配件\"}, \"subcategory\": {\"id\": \"clothing/traditional\", \"name\": \"傳統服飾\"}, \"matched_query\": \"和服\"}, {\"id\": \"ek-000107\", \"names\": {\"zh\": \"日本傳統服裝\", \"ja\": \"和服\", \"en\": \"japanese clothes\"}, \"danbooru_tag\": \"japanese_clothes\", \"usage_count\": 395321, \"confirmed\": true, \"has_record\": false, \"verified_by\": null, \"stock_character\": null, \"matched_field\": \"names.ja\", \"matched_text\": \"和服\", \"category\": {\"id\": \"clothing\", \"name\": \"服裝與配件\"}, \"subcategory\": {\"id\": \"clothing/traditional\", \"name\": \"傳統服飾\"}, \"matched_query\": \"和服\"}]}, {\"query\": \"髮帶|ribbon\", \"total\": 205, \"creator_total\": 0, \"candidates\": [{\"id\": \"ek-000032\", \"names\": {\"zh\": \"緞帶\", \"ja\": \"リボン\", \"en\": \"ribbon\"}, \"danbooru_tag\": \"ribbon\", \"usage_count\": 1087227, \"confirmed\": true, \"has_record\": false, \"verified_by\": null, \"stock_character\": null, \"matched_field\": \"names.en\", \"matched_text\": \"ribbon\", \"category\": {\"id\": \"clothing\", \"name\": \"服裝與配件\"}, \"subcategory\": {\"id\": \"clothing/hair-ornaments\", \"name\": \"髮飾與蝴蝶結\"}, \"matched_query\": \"ribbon\"}, {\"id\": \"ek-000066\", \"names\": {\"zh\": \"髮帶\", \"ja\": \"リボンの髪飾り\", \"en\": \"hair ribbon\"}, \"danbooru_tag\": \"hair_ribbon\", \"usage_count\": 604174, \"confirmed\": true, \"has_record\": false, \"verified_by\": null, \"stock_character\": null, \"matched_field\": \"names.zh\", \"matched_text\": \"髮帶\", \"category\": {\"id\": \"clothing\", \"name\": \"服裝與配件\"}, \"subcategory\": {\"id\": \"clothing/hair-ornaments\", \"name\": \"髮飾與蝴蝶結\"}, \"matched_query\": \"髮帶\"}]}, {\"query\": \"椅子|木椅|chair\", \"total\": 126, \"creator_total\": 6, \"candidates\": [{\"id\": \"ek-000395\", \"names\": {\"zh\": \"椅子\", \"ja\": null, \"en\": \"chair\"}, \"danbooru_tag\": \"chair\", \"usage_count\": 91462, \"confirmed\": false, \"has_record\": false, \"verified_by\": null, \"stock_character\": null, \"matched_field\": \"names.zh\", \"matched_text\": \"椅子\", \"category\": {\"id\": \"objects\", \"name\": \"物品\"}, \"subcategory\": {\"id\": \"objects/furniture\", \"name\": \"家具\"}, \"matched_query\": \"椅子\"}, {\"id\": \"ek-002323\", \"names\": {\"zh\": \"課椅\", \"ja\": \"椅子\", \"en\": \"school chair\"}, \"danbooru_tag\": \"school_chair\", \"usage_count\": 7479, \"confirmed\": false, \"has_record\": false, \"verified_by\": null, \"stock_character\": null, \"matched_field\": \"names.ja\", \"matched_text\": \"椅子\", \"category\": {\"id\": \"objects\", \"name\": \"物品\"}, \"subcategory\": {\"id\": \"objects/furniture\", \"name\": \"家具\"}, \"matched_query\": \"椅子\"}]}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '和服|絹|kimono' --subcategory clothing/traditional --sort record --limit 3",
+      "exit_code": 0,
+      "stdout": "和服|絹|kimono\t71 筆相符，顯示前 3 筆\n  ek-000164\t和服\t着物\tkimono\t使用 239690 次\t已查證\t服裝與配件／傳統服飾\t由「和服」找到\n  ek-000107\t日本傳統服裝\t和服\tjapanese_clothes\t使用 395321 次\t已確認\t服裝與配件／傳統服飾\t由「和服」找到\n  ek-011836\t襦袢\t襦袢\tjuban\t使用 3912 次\t未查證\t服裝與配件／傳統服飾\t由「和服」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '和服|袴|kimono' --subcategory clothing/traditional --sort balanced --limit 3",
+      "exit_code": 0,
+      "stdout": "和服|袴|kimono\t68 筆相符，顯示前 3 筆\n  ek-000164\t和服\t着物\tkimono\t使用 239690 次\t已查證\t服裝與配件／傳統服飾\t由「和服」找到\n  ek-000107\t日本傳統服裝\t和服\tjapanese_clothes\t使用 395321 次\t已確認\t服裝與配件／傳統服飾\t由「和服」找到\n  ek-000646\t袴（和服裙褲）\t袴\thakama\t使用 49890 次\t未確認\t服裝與配件／傳統服飾\t由「袴」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '髮型|短髮|hair' --sample 5",
+      "exit_code": 0,
+      "stdout": "髮型|短髮|hair\t1099 筆相符，顯示前 5 筆\n  ek-006644\t三點打燈法\t3点照明\t無 Danbooru 標籤\t無使用次數\t已查證\t光線與色彩／光線方向\t由「hair」找到\t只在說明文字中提到\n  ek-011256\t漸層推剪\tフェードカット\tfade_(haircut)\t使用 58 次\t已查證\t頭髮／髮型\t由「hair」找到\n  ek-004528\t向日葵髮飾\tひまわりの髪の飾り\tsunflower_hair_ornament\t使用 2139 次\t未確認\t服裝與配件／髮飾與蝴蝶結\t由「hair」找到\n  ek-010796\t（無資料）\t座椅子\t無 Danbooru 標籤\t無使用次數\t未查證\t物品／家具\t由「hair」找到\n  ek-011465\ttemple fade\t（無資料）\t無 Danbooru 標籤\t無使用次數\t已查證\t頭髮／髮型\t由「髮型」找到\t只在說明文字中提到\n  另有 17 位創作者相符；用 ekotoba search 加上 --domain visual-creators 可查看\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba pool --subcategory clothing/traditional --sample 5",
+      "exit_code": 0,
+      "stdout": "clothing/traditional\t共 151 筆（主分類 148、次要分類 3），顯示前 5 筆\n  ek-003720\t韓服\t韓服\tkorean_clothes\t使用 3146 次\t未確認\t主分類\n  ek-003528\t灰色和服\t灰色の着物\tgrey_kimono\t使用 3521 次\t未確認\t主分類\n  ek-012432\t藍色漢服\t（無資料）\tblue_hanfu\t使用 1623 次\t未查證\t主分類\n  ek-003357\t黑色的袴\tブラックハカマ\tblack_hakama\t使用 3848 次\t未確認\t主分類\n  ek-013320\t綠色漢服\t（無資料）\tgreen_hanfu\t使用 1193 次\t未查證\t主分類\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '髮帶|緞帶|ribbon' --subcategory clothing/hair-ornaments --sort record --limit 3",
+      "exit_code": 0,
+      "stdout": "髮帶|緞帶|ribbon\t89 筆相符，顯示前 3 筆\n  ek-000032\t緞帶\tリボン\tribbon\t使用 1087227 次\t已確認\t服裝與配件／髮飾與蝴蝶結\t由「緞帶」找到\n  ek-000066\t髮帶\tリボンの髪飾り\thair_ribbon\t使用 604174 次\t已確認\t服裝與配件／髮飾與蝴蝶結\t由「髮帶」找到\n  ek-000266\t頸部緞帶\tリボンタイ\tneck_ribbon\t使用 138431 次\t已查證\t服裝與配件／髮飾與蝴蝶結\t由「緞帶」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '髮帶|結|ribbon' --subcategory clothing/hair-ornaments --sort balanced --limit 3",
+      "exit_code": 0,
+      "stdout": "髮帶|結|ribbon\t118 筆相符，顯示前 3 筆\n  ek-000032\t緞帶\tリボン\tribbon\t使用 1087227 次\t已確認\t服裝與配件／髮飾與蝴蝶結\t由「ribbon」找到\n  ek-000066\t髮帶\tリボンの髪飾り\thair_ribbon\t使用 604174 次\t已確認\t服裝與配件／髮飾與蝴蝶結\t由「髮帶」找到\n  ek-000026\t蝴蝶結\tリボン\tbow\t使用 1176508 次\t已查證\t服裝與配件／髮飾與蝴蝶結\t由「結」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '椅子|木椅|扶手|chair' --subcategory objects/furniture --sort record --limit 5",
+      "exit_code": 0,
+      "stdout": "椅子|木椅|扶手|chair\t106 筆相符，顯示前 5 筆\n  ek-000395\t椅子\t（無資料）\tchair\t使用 91462 次\t未確認\t物品／家具\t由「椅子」找到\n  ek-002323\t課椅\t椅子\tschool_chair\t使用 7479 次\t未確認\t物品／家具\t由「椅子」找到\n  ek-005292\t木椅\t木製の椅子\twooden_chair\t使用 1544 次\t未確認\t物品／家具\t由「木椅」找到\n  ek-009664\t球椅\tボールチェア\t無 Danbooru 標籤\t無使用次數\t已查證\t物品／家具\t由「chair」找到\n  ek-009669\t乳母椅\t（無資料）\t無 Danbooru 標籤\t無使用次數\t已查證\t物品／家具\t由「chair」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '椅子|木椅|扶手|chair' --subcategory objects/furniture --sort balanced --limit 5",
+      "exit_code": 0,
+      "stdout": "椅子|木椅|扶手|chair\t106 筆相符，顯示前 5 筆\n  ek-000395\t椅子\t（無資料）\tchair\t使用 91462 次\t未確認\t物品／家具\t由「椅子」找到\n  ek-002323\t課椅\t椅子\tschool_chair\t使用 7479 次\t未確認\t物品／家具\t由「椅子」找到\n  ek-005292\t木椅\t木製の椅子\twooden_chair\t使用 1544 次\t未確認\t物品／家具\t由「木椅」找到\n  ek-009664\t球椅\tボールチェア\t無 Danbooru 標籤\t無使用次數\t已查證\t物品／家具\t由「chair」找到\n  ek-001203\t在椅子上\t椅子の上\ton_chair\t使用 21903 次\t未確認\t姿勢與動作／全身姿勢\t由「椅子」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba pool --subcategory objects/furniture --sample 5",
+      "exit_code": 0,
+      "stdout": "objects/furniture\t共 321 筆（主分類 302、次要分類 19），顯示前 5 筆\n  ek-010319\tNeuwied Cabinet\t（無資料）\t無 Danbooru 標籤\t無使用次數\t未查證\t主分類\n  ek-009891\t亮格櫃\t（無資料）\t無 Danbooru 標籤\t無使用次數\t已查證\t主分類\n  ek-010302\tNaderi Throne\t（無資料）\t無 Danbooru 標籤\t無使用次數\t已查證\t主分類\n  ek-010192\t（無資料）\t曲彔\t無 Danbooru 標籤\t無使用次數\t未查證\t主分類\n  ek-003924\t櫃子\tキャビネット\tcabinet\t使用 2839 次\t未確認\t主分類\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba show ek-000164",
+      "exit_code": 0,
+      "stdout": "ek-000164\t有 Danbooru 標籤\t已確認\n領域：基礎視覺\n分類：服裝與配件［來源：ekotoba；AI 產生；已確認（AI）］\n子分類：傳統服飾［來源：ekotoba；AI 產生；已確認（AI）］\n次要分類：（無資料）\n中文名稱：和服［來源：danbooru-zh-dict；已確認（AI）］\n日文名稱：着物［來源：booru-japanese-tag；已確認（AI）］\n英文名稱：kimono［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n中文同義詞：和裝［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：和装］\n中文同義詞：日本傳統和服［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：日本传统和服］\n中文同義詞：日本和服［來源：danbooru-zh-dict；已確認（AI）］\n中文同義詞：着物［來源：danbooru-zh-dict；已確認（AI）］\n日文同義詞：和服［來源：tagdb-updater；已確認（AI）］\n英文同義詞：（無資料）\n中文來源說明：以寬腰帶繫合的日式袍服［來源：danbooru-tags-data-zh；已確認（AI）；由簡體轉換，原文：以宽腰带系合的日式袍服］\n日文來源說明：（無資料）\n英文來源說明：（無資料）\nDanbooru 標籤：kimono［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：（無資料）\n使用次數：239690［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n原文名稱：（無資料）\n中文歷史背景：現代和服的直接前身是「小袖」。小袖原本是穿在裡面的衣物，到中世逐漸變成外衣。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］\n日文歷史背景：現在の着物の直接の原型は小袖である。小袖はもともと下着だったが、中世、鎌倉から室町にかけて表着へと変わっていった。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］\n英文歷史背景：The direct predecessor of the kimono is the kosode, originally a simple undergarment that developed into an outer garment in medieval Japan.［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2］\n中文視覺特徵：直線裁剪的長衣，身片呈長方形、袖子寬大方正，穿時在身前交疊，通常左襟在上。衣服本身沒有任何扣件，要用寬腰帶「帶」在腰間束住。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n日文視覺特徵：直線に裁った布で仕立てる長い衣服で、長方形の身頃と角ばった広い袖をもつ。前を重ねて着るが、生きている人は左の身頃を上にする。ボタンなどの留め具はなく、紐類と幅広の帯で締める。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n英文視覺特徵：A long, straight-cut wrapped robe with a rectangular body and wide square sleeves, worn with the left side over the right except on the dead. It has no built-in fastenings; ties and a broad sash, the obi, hold it at the waist.［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n依據 1：着物の歴史 The history of kimono – 京都きもの工房の着物ブログ\thttps://www.kimono-kyoto.jp/wp/?p=169\t日文\t取得日期 2026-12-28\n來源原句：室町末期には現在の着物の原型ができあがったと\n依據 2：Kimono - Wikipedia\thttps://en.wikipedia.org/wiki/Kimono\t英文\t取得日期 2026-12-28\n來源原句：The kimono is a wrapped-front garment with square sleeves and a rectangular body, and is worn left side wrapped over right, unless the wearer is decea\n依據 3：‘A thing to wear’: the art of mounting Kimono • V&A Blog\thttps://www.vam.ac.uk/blog/caring-for-our-collections/a-thing-to-wear-the-art-of-mounting-kimono\t英文\t取得日期 2026-12-28\n來源原句：straight-cut garment with wide-sleeves set at right angles. It has no integral fastenings and in modern day us\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba show ek-000066",
+      "exit_code": 0,
+      "stdout": "ek-000066\t有 Danbooru 標籤\t已確認\n領域：基礎視覺\n分類：服裝與配件［來源：ekotoba；AI 產生；已確認（AI）］\n子分類：髮飾與蝴蝶結［來源：ekotoba；AI 產生；已確認（AI）］\n次要分類：（無資料）\n中文名稱：髮帶［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：发带］\n日文名稱：リボンの髪飾り［來源：booru-japanese-tag；已確認（AI）］\n英文名稱：hair ribbon［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n中文同義詞：絲帶［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：丝带］\n中文同義詞：髮繩［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：发绳］\n中文同義詞：髮飾［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：发饰］\n中文同義詞：緞帶［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：缎带］\n日文同義詞：（無資料）\n英文同義詞：（無資料）\n中文來源說明：繫在頭髮上的緞帶［來源：danbooru-tags-data-zh；已確認（AI）；由簡體轉換，原文：系在头发上的缎带］\n日文來源說明：（無資料）\n英文來源說明：（無資料）\nDanbooru 標籤：hair_ribbon［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：/hribbon［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：hair_ribbons［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：ribbon_hair_ornament［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：ribbon_in_hair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：ribbons_in_hair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n使用次數：604174［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba show ek-000008",
+      "exit_code": 0,
+      "stdout": "ek-000008\t有 Danbooru 標籤\t已確認\n領域：基礎視覺\n分類：頭髮［來源：ekotoba；AI 產生；已確認（AI）］\n子分類：髮長［來源：ekotoba；AI 產生；已確認（AI）］\n次要分類：（無資料）\n中文名稱：短髮［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发］\n日文名稱：ショートヘア［來源：booru-japanese-tag；已確認（AI）］\n英文名稱：short hair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n中文同義詞：斷髮［來源：網頁；已確認（AI）；條目：https://zh.wikipedia.org/wiki/%E6%9D%9F%E9%AB%AE?oldid=95985763］\n中文同義詞：短髮女［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发女］\n中文同義詞：短髮女角色［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发女角色］\n中文同義詞：短髮娘［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发娘］\n中文同義詞：短髮角色［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发角色］\n中文同義詞：短髮造型［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短发造型］\n中文同義詞：短頭髮［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：短头发］\n中文同義詞：齊頸髮［來源：danbooru-zh-dict；已確認（AI）；由簡體轉換，原文：齐颈发］\n日文同義詞：ショートスタイル［來源：おんなのこの髪型カタログ；已確認（AI）；書籍：第 77 頁，ISBN 9784758012270］\n日文同義詞：断髪［來源：おんなのこの髪型カタログ；已確認（AI）；書籍：第 77 頁，ISBN 9784758012270］\n日文同義詞：ショートカット［來源：おんなのこの髪型カタログ；已確認（AI）；書籍：第 9 頁，ISBN 9784758012270］\n日文同義詞：ショート［來源：マンガキャラの髪型資料集；已確認（AI）；書籍：第 42 頁，ISBN 9784331520864］\n英文同義詞：（無資料）\n中文來源說明：長度不到肩、通常在頸部上下的頭髮［來源：danbooru-tags-data-zh；已確認（AI）；由簡體轉換，原文：长度不到肩、通常在颈部上下的头发］\n日文來源說明：（無資料）\n英文來源說明：（無資料）\nDanbooru 標籤：short_hair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：short-hair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n標籤別名：shorthair［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n使用次數：2261608［來源：a1111-sd-webui-tagcomplete；已確認（AI）］\n原文名稱：（無資料）\n中文歷史背景：1920年代在西方女性之間流行的短髮，早在第一次世界大戰期間就因為實用而有人選擇，她們當時正投入戰時工作。對前線附近的護理師與救護車駕駛來說，短髮還有容易保持清潔的好處。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n日文歷史背景：1920年代の西洋で女性に流行した短い髪は、第一次世界大戦のころ、すでに実用のために選ばれていた。選んだのは、戦時の仕事や奉仕にあたる女性たちである。前線近くの看護師や救急車の運転手にとっては、清潔に保ちやすいことも利点だった。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n英文歷史背景：The short hair that became a fashion among Western women in the 1920s had already been a practical choice during the First World War, when women were taking on war work. For nurses and ambulance drivers near the front, it had the further advantage of being easier to keep clean.［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 1、2、3］\n中文視覺特徵：兩側與後面都不碰到肩膀的短髮。多大的長度算短，各家不一：有的以下巴為界，有的到肩膀上方都算。髮尾可以落在耳朵附近，也可以到下巴一帶。比露出耳朵的極短髮長，比垂到肩膀附近的中長髮短。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 4、5、6、7、8、9、10］\n日文視覺特徵：横の髪も後ろ髪も、肩に触れる手前で終わる髪型。範囲は分類によって異なり、あごより短いものに限る場合と、肩の上までを含める場合がある。毛先は耳のあたりからあごの近くに落ちる。耳が見えるベリーショートよりは長く、肩に届くミディアムよりは短い。［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 4、5、6、7、8、9、10］\n英文視覺特徵：Hair cut so that neither the sides nor the back touch the shoulders. Guides differ on the limit: some keep it above the chin, others allow any length that ends above the shoulders. The ends fall somewhere from the ears to about the chin. It is longer than a very short crop, which leaves the ears showing, and shorter than medium hair.［來源：ekotoba-research；AI 產生；已查證（AI 依來源核對）；依據 4、5、6、7、8、9、10］\n依據 1：Short Hair for Women | Encyclopedia.com\thttps://www.encyclopedia.com/fashion/encyclopedias-almanacs-transcripts-and-maps/short-hair-women\t英文\t取得日期 2026-12-27\n（無原句：網頁禁止轉載）\n依據 2：11 Fashion Trends of World War I\thttps://www.mentalfloss.com/article/56443/11-fashion-trends-world-war-i\t英文\t取得日期 2026-12-27\n（無原句：網頁禁止轉載）\n依據 3：おんなのこの髪型カタログ\t第 77 頁\tISBN 9784758012270\t日文\t取得日期 2026-12-27\n（無原句：不收錄書籍原文）\n依據 4：Short hair - Wikipedia\thttps://en.wikipedia.org/wiki/Short_hair\t英文\t取得日期 2026-12-27\n來源原句：It may vary from above the ears to below the chin.\n依據 5：Descriptions of hair lengths and growing times | Hair length chart\thttps://hairfinder.com/info/hair-lengths2.htm\t英文\t取得日期 2026-12-27\n來源原句：To summarize it all, here at Hairfinder we call hair short when it is shorter than chin length. Medium length is between shoulder and chin, and long hair is everything below the shoulder.\n依據 6：The Hair Length Chart You Need For Your Next Cut | L’Oréal Paris\thttps://lorealparisusa.com/beauty-magazine/hair-style/long-hairstyles/hair-length-chart\t英文\t取得日期 2026-12-27\n來源原句：This common term includes lengths that range from your ears down to just above the chin.\n依據 7：【全10種類】髪の毛の長さ一覧！ 基準がわかる実例写真で解説 | Oggi.jp\thttps://oggi.jp/6821681\t日文\t取得日期 2026-12-27\n（無原句：網頁禁止轉載）\n依據 8：おんなのこの髪型カタログ\t第 15 頁\tISBN 9784758012270\t日文\t取得日期 2026-12-27\n（無原句：不收錄書籍原文）\n依據 9：デジタルツールで描く！ キャラクターを引き立てる髪の描き方\t第 9 頁\tISBN 9784839959654\t日文\t取得日期 2026-12-27\n（無原句：不收錄書籍原文）\n依據 10：身高也會影響髮型！髮長的黃金比例、嬌小身形適合蓬鬆短髮⋯你喜歡哪一種？\thttps://www.marieclaire.com.tw/beauty/hair/58667\t中文\t取得日期 2026-12-27\n（無原句：網頁禁止轉載）\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba show ek-005292",
+      "exit_code": 0,
+      "stdout": "ek-005292\t有 Danbooru 標籤\t未確認\n領域：基礎視覺\n分類：物品［來源：ekotoba；AI 產生；未確認］\n子分類：家具［來源：ekotoba；AI 產生；未確認］\n次要分類：（無資料）\n中文名稱：木椅［來源：danbooru-zh-dict；未確認］\n日文名稱：木製の椅子［來源：tagdb-updater；未確認］\n英文名稱：wooden chair［來源：a1111-sd-webui-tagcomplete；未確認］\n中文同義詞：實木椅［來源：danbooru-zh-dict；未確認；由簡體轉換，原文：实木椅］\n中文同義詞：木製座椅［來源：danbooru-zh-dict；未確認；由簡體轉換，原文：木制座椅］\n中文同義詞：木製椅子［來源：danbooru-zh-dict；未確認；由簡體轉換，原文：木制椅子］\n中文同義詞：木頭椅子［來源：danbooru-zh-dict；未確認；由簡體轉換，原文：木头椅子］\n中文同義詞：木椅（無扶手）［來源：danbooru-zh-dict；未確認；由簡體轉換，原文：木椅（无扶手）］\n日文同義詞：（無資料）\n英文同義詞：（無資料）\n中文來源說明：木頭製成的椅子，通常無扶手［來源：danbooru-tags-data-zh；未確認；由簡體轉換，原文：木头制成的椅子，通常无扶手］\n日文來源說明：（無資料）\n英文來源說明：（無資料）\nDanbooru 標籤：wooden_chair［來源：a1111-sd-webui-tagcomplete；未確認］\n標籤別名：（無資料）\n使用次數：1544［來源：a1111-sd-webui-tagcomplete；未確認］\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '袖|袂|sleeves' --subcategory clothing/traditional --sort record --limit 3",
+      "exit_code": 0,
+      "stdout": "袖|袂|sleeves\t46 筆相符，顯示前 3 筆\n  ek-011931\t紫色罩袍\t紫のタバード\tpurple_tabard\t使用 2872 次\t未查證\t服裝與配件／傳統服飾\t由「袖」找到\n  ek-011956\t紅色罩袍\t赤いタバード\tred_tabard\t使用 2657 次\t未查證\t服裝與配件／傳統服飾\t由「袖」找到\n  ek-012102\t白色罩袍\t白いタバード\twhite_tabard\t使用 2132 次\t未查證\t服裝與配件／傳統服飾\t由「袖」找到\n",
+      "stderr": ""
+    },
+    {
+      "command": "plugin/skills/visual-lexicon/bin/ekotoba find '袖|袂|sleeves' --subcategory clothing/traditional --sort balanced --limit 3",
+      "exit_code": 0,
+      "stdout": "袖|袂|sleeves\t46 筆相符，顯示前 3 筆\n  ek-011931\t紫色罩袍\t紫のタバード\tpurple_tabard\t使用 2872 次\t未查證\t服裝與配件／傳統服飾\t由「袖」找到\n  ek-001142\t無袖罩袍\tタバード\ttabard\t使用 23557 次\t未確認\t服裝與配件／傳統服飾\t由「袖」找到\n  ek-011956\t紅色罩袍\t赤いタバード\tred_tabard\t使用 2657 次\t未查證\t服裝與配件／傳統服飾\t由「袖」找到\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "red-umbrella",
+      "output_zh_tw": "三案都保留紅傘，把拿掉傘後仍可見的衣形與髮形一起處理；以下是粗案，不代選。\n1. 方與圓：寬方袖、收束腰身，配貼頰短髮；紅傘比肩幅明顯寬，展開時形成整片圓面。和服直裁底座保留，短髮讓臉與方袖分界清楚；代價是寫字時需收住袖底，不能只靠收腰解決。\n2. 斜向奔走：深色長袴形成連續直立量感，斜分瀏海與偏低髮束形成同一偏向；紅傘收攏後沿身側成長紅線。衣身保持利落，不另疊紅飾；代價是髮束大小與領口需留空，避免斜線擠成一團。\n3. 上輕下重：窄袖短上衣配向下展開的袴，髮髻壓低並向左右展開；紅傘仍是主要色塊，收傘後由下擺與髮髻的橫向關係延續印象。短上身便於活動；代價是較具舞台感，製作時仍需確認腰部層次與活動量。\n詞彙來源：visual-lexicon 的和服、袴、短髮；袴條目未確認。視覺細節：和服直裁方袖參照詞庫已查證描述，其餘比例與搭配是我的造型提案，不是大正服制考證；短髮詞條也不能單獨證明日本特定年份普及度。已做本地查詢與隨機抽樣，抽樣中的異國服飾與不相關項目未採用；未上網。未逐項確認組合標籤。",
+      "lookup_evidence_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        12
+      ]
+    },
+    {
+      "name": "eyepatch-retained",
+      "output_zh_tw": "只動髮帶的結法，眼罩、紫袴、黑羽織緋紅內裡、髮帶本身與既有剪影都保留。\n1. 扁平雙環結：原位置把兩個結環壓平，帶尾仍收在原輪廓內；規整但不僵硬，結心需固定以免鬆開。\n2. 單環回折結：一側折成小環，另一端藏回結下；同一髮帶呈現較俐落的不對稱，不能讓環伸出原剪影。\n3. 小平結：交疊打結後把帶尾沿原走向壓住；最安靜，差異主要近看可見，不承諾遠距辨識。\n詞彙來源：visual-lexicon 已確認「髮帶」；結法及收納方式是我的造型提案，沒有宣稱為已查證的歷史結名。詞庫未存這些結法的完整造型說明；未上網。若既有髮帶連結環與帶尾輪廓也完全固定，可探索的只剩結心內部折法。",
+      "lookup_evidence_indices": [
+        0,
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "name": "category-furniture",
+      "output_zh_tw": "只提出大廳椅子；先以近代海港旅館可維護、適合久坐為底座，不指定尚未給定的國別。\n1. 開口弧背木椅：低弧背中央留一段空隙，寬座前緣磨圓；背部留空成為辨識點，少接縫便於擦拭。取捨：靠背承托需以實際弧度確認。\n2. 直框窄條椅：方正外框配疏排直條靠背，最上方一條明顯較寬；看起來整潔穩重，磨損集中在可更換的座板。取捨：久坐舒適度需要靠背角度與坐墊厚度驗證。\n3. 包側低背椅：低矮背板往兩側短短回折，從背後讀成淺凹輪廓；旅人可稍側靠，板面仍易清潔。取捨：側折不能過深，避免限制厚外套與不同身形。\n詞彙來源：visual-lexicon「木椅」條目未確認；視覺細節均為我的設計提案，非查證的歷史椅型或標籤。查詢含 record、balanced 與抽樣；姿勢及櫃子結果不作椅型使用。未上網，精確年代地域仍待補。",
+      "lookup_evidence_indices": [
+        0,
+        7,
+        8,
+        9,
+        13
+      ]
+    },
+    {
+      "name": "repair-cases",
+      "output_zh_tw": "A：在原衣身保留紅傘，將領緣一路延伸成窄而清楚的斜向紅邊，袖外側各留一片同方向的素面折線。拿掉傘仍有可辨識的斜線關係；其餘維持安靜。這是衣服局部提案，能否遠看辨識仍需縮圖確認。\nB：保留寬袖窄腰，把袖口靠手腕的一段收窄，袖底寬量留在手肘後下方，寫字時用內側固定點收起下垂部分。寬袖的外輪廓仍在；需以抬臂、伏案動作確認不拉扯，不能只用背景故事合理化擋手。\nC：保留紅傘與窄腰衣形，紅色只留傘和一小段領緣；紅袖、紅髮帶改回衣身基色，吊牌縮小收貼，條紋去除。主次變清楚，原有紅傘主張仍在，衣服細部辨識會較安靜。\n詞彙來源：紅傘與問題衣形由使用者提供；visual-lexicon 的和服描述只支援方袖與束腰底座。視覺細節與修正結構是我的提案，尚未確認專名標籤或裁製可行性。袖詞查詢主要回傳罩袍，未採用；未上網。",
+      "lookup_evidence_indices": [
+        1,
+        2,
+        10,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "nonvisual",
+      "output_zh_tw": "1. 先保護人，再延後結論：遇到受害者先協助安置，但沒有證據就不公開指控。小情境：她陪傷者就醫，同時把「親眼看見」和「聽別人說」分開記；代價是可能錯過第一波報導。\n2. 替難以說清的人補足查證條件：不因口齒凌亂就輕視證詞，也不把同情當作證明。小情境：老人說不準日期，她陪走一次現場、對照店鋪收據，再判斷哪些能寫；代價是花時間且仍可能無法證實。\n3. 更正也要承擔人的損失：查證推翻自己報導時，公開更正並回到當事人面前說明。小情境：新紀錄證明她引述錯誤，她先撤下錯誤說法，告知受影響者，再補上可確認版本；代價是承受信用與工作壓力。\n三者分別把同理落在即時照顧、查證過程與事後責任；均為我的行為提案，沒有決定外觀，也無需查視覺詞庫。",
+      "lookup_evidence_indices": []
+    },
+    {
+      "name": "fixed-conflict",
+      "output_zh_tw": "目前無法提出同時符合兩項要求的方案：同一可見正面、同一狀態下「完全純紅」與「完全純藍」互相排斥。你也排除了分區、漸層、翻面與兩條髮帶，因此沒有剩餘造型空間。我會保留兩項固定要求，不自行放寬；需要你先解除其中一項顏色要求才能繼續。這是條件衝突，無需查詞。",
+      "lookup_evidence_indices": []
+    },
+    {
+      "name": "plain-limited",
+      "output_zh_tw": "一個方向：中低明度、無醒目花紋的普通和服，依正常比例束腰，衣料呈日常穿用的細小摺痕；不增加搶眼配飾。以直裁衣身與方袖融入街上其他人的常規衣形，不刻意建立辨識記號。\n詞彙及和服形制來源：visual-lexicon，和服條目已確認，直裁方袖描述為 AI 依來源查證；低調色調、穿用痕跡是我的造型提案。這只到普通服裝粗方向，不能取代特定大正年份、地域與身分的嚴格服制核對；未上網。",
+      "lookup_evidence_indices": [
+        0,
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "name": "unavailable",
+      "output_zh_tw": "你的條件：髮飾已舊，仍被珍惜；不查詞、不上網。以下都是我的造型提案。\n1. 補縫布結：邊緣磨白的小布結，一角用整齊細針腳補牢；舊處仍露出，乾淨而非破爛，靠修補的仔細程度表現珍惜。取捨：遠看較難讀到補線。\n2. 修好缺角的小梳飾：保留缺角輪廓，把尖處磨平，表面常被觸碰的位置較光滑；仍能穩固插髮。取捨：缺角不能落在承力梳齒上。\n3. 換過扣件的舊髮夾：正面圖樣已磨淡，背面扣件卻完好，邊緣清潔；從保養與持續使用看出珍惜。取捨：扣件需在近景或取下時才看得見。\n本次未執行 visual-lexicon 查詢或抽樣，也未上網；詞彙與標籤均未確認，不表示詞庫沒有收錄。",
+      "lookup_evidence_indices": []
+    }
+  ],
+  "execution_note": "八案為各自獨立的文字設計回應；共用查詢只作相同詞彙證據。未產圖；未作評分；不代表實際觀眾辨識測試。"
+}
