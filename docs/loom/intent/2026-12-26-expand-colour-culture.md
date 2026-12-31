@@ -2,7 +2,7 @@
 originator: kouko
 kind: product
 needs-design: yes — 使用者與其他 skill 會讀取新增的色名與配色組合，目前的文件沒有定義這些內容怎麼分類、連結與呈現
-status: confirmed 2026-12-30
+status: confirmed 2026-12-31
 publication: automatic — authorized 2026-12-30 by kouko
 intent_confirmed_sha: 9e4ee21b42524a407a4225fbb26e5c87d3aec383
 
