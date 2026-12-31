@@ -159,3 +159,7 @@ The kept helper groups consecutive pipe-prefixed lines into Markdown blocks, req
 ```
 
 `cmp /private/tmp/ekotoba-full-runtime/characters/松衡.md /private/tmp/ekotoba-full-runtime/characters/松衡-重測.md` returned exit 0 with no output. The retained pre-redesign snapshot SHA-256 exactly matched the pre/post-proposal hash `053e8835c2387f71d084082f626c84df5120e82e0e1771512073095bba68647b`; the subsequent consented diff changes appearance only and leaves the old outfit untouched.
+
+## Review round 1 fix verification, at 5013e9c
+
+Independent acceptance of the new check-only boundary is recorded in `fixed-check-evidence.md`, with actual prompts and responses in `fixed-check-runtime.md`. Rows 4, 7, UI-4, UI-14, UI-15 and UI-16 were re-tested; other outcomes are carried over against the bounded diff. Acceptance 8 remains not verified.
