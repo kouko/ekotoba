@@ -1,8 +1,8 @@
 # Colour names and colour combinations — acceptance test evidence
 
-Tried on 2026-12-31, in a clean copy of the project at 5ce66ab.
+Tried on 2026-12-31, in a clean copy of the project at 2e840d5.
 
-Setup: detached `git worktree` at 5ce66ab, `claude plugin marketplace add <copy>` and
+Setup: detached `git worktree` at 2e840d5, `claude plugin marketplace add <copy>` and
 `claude plugin install ekotoba@ekotoba` into an empty `CLAUDE_CONFIG_DIR` (both succeeded).
 The commands below ran the installed `skills/visual-lexicon/bin/ekotoba` with Python 3.12.11.
 The chat questions used `claude -p --plugin-dir <copy>/plugin --setting-sources project`,
@@ -225,3 +225,14 @@ Entries in the built data: 768 colour names (125 in the European subcategory, on
 - european combination Rothschild racing colours: One family's registered racing colours with variants per member; rothschildarchive.org pages returned 404; read tbheritage.com, searched 'Rothschild racing colours'; no page read names the set.
 - european combination Trois crayons: A drawing technique with black, red and white chalk, not a named colour combination (same ruling as red-figure pottery).
 - cross-cultural combination yellow-black hazard stripes: the pages 警戒色 (ja), Hazard symbol and Barricade tape (en) give the colours but no general name of the set
+
+## Re-run on 2026-12-31, at 2e840d5
+
+- 1: carried over — fix diff only docs, product unchanged
+- 2: carried over — fix diff only docs, product unchanged
+- 3: carried over — fix diff only docs, product unchanged
+- 4: carried over — fix diff only docs, product unchanged
+- 5: re-tested — entry-id probe re-ran against moved trunk (main=052599e), 0 clashes; full data comparison vs trunk 0 clashes, 0 renamed, 0 search-form losses
+- 6: carried over — fix diff only docs, product unchanged
+- 7: carried over — fix diff only docs, product unchanged
+- 8: carried over — fix diff only docs, product unchanged
