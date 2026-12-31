@@ -1,4 +1,5 @@
 """The entry ids that this change gives out must not already name another word on the trunk."""
+# concern: id-collision - this change hands an entry id to a word that the trunk already gives to a different word, so after the trunk merge one id opens two entries and no suite test fails
 
 import json
 import subprocess
