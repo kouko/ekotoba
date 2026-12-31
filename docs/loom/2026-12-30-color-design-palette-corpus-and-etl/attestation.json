@@ -1,0 +1,102 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-color-design-palette-corpus-and-etl",
+  "content_digest": "96234c79851b52a85df350f6f8942c25158b0117",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "cb7af41b05c7b6270e5e844f3a622fb885670d1d",
+        "ran_at": "2026-12-30T16:01:51.981167+00:00",
+        "content_digest": "96234c79851b52a85df350f6f8942c25158b0117"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Pure Python stdlib ETL, read-only offline CLI, and licensed static JSONL data; full package-tests suite passed cleanly with zero regressions."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "gemini-code",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "964f2d6734f1092bf8f0cb68961422f227599a71",
+      "review_target_sha": "c956dcff4ed11033f0495386c27e021a596a57da",
+      "dimension_scores": {
+        "security": "PASS — pure Python stdlib; no eval/exec, shell injection, secrets, or user-controlled URLs",
+        "architecture": "PASS — clean boundary between pipeline/palettes.py ETL, offline data/, and standalone bin/palette CLI",
+        "correctness": "PASS — 6 licensed sources normalized, 3-column separation enforced, exit codes 0/1/2 match spec",
+        "naming": "PASS — clear, consistent Python and CLI names",
+        "tests": "PASS — uv run pytest tests/test_palette_etl.py tests/test_color_design.py passed (9 passed in 1.21s)",
+        "refactoring": "PASS — color-math duplication between pipeline/palettes.py and bin/palette is intentional for standalone single-file CLI isolation",
+        "cross-task-coherence": "PASS — REQ-1 through REQ-4 align across ETL, data, CLI, SKILL.md, README.md, and tests",
+        "external-surface-grounding": "PASS — all 6 upstream GitHub raw URLs and licenses (MIT / CC-BY-4.0) are documented in sources.json",
+        "principles-conformance": "PASS — satisfies PRINCIPLES.md (clear sourcing, explicit basis for heuristic estimates, offline-first, Git-diffable JSONL)",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md exists in the repository",
+        "deliberate-simplification": "PASS — Ou & Luo approximation explicitly labelled with basis field; stdlib-only scope respected",
+        "deletion-first": "PASS — no speculative abstractions, unused flags, or extra nesting"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "tests",
+          "anchor": "tests/test_palette_etl.py:30-31",
+          "text": "nitpick (non-blocking): tests hardcode exact totals (1609 and 372) for the generated JSONL files; if the corpus grows in a later batch, these assertions will break even when sources.json counts remain consistent.",
+          "fix": "Assert len(pal_lines) == sum(s['count'] for s in sources['sources'] if s['kind'] == 'palettes') and similarly for colors."
+        }
+      ]
+    },
+    {
+      "reviewer": "gemini-spec",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "spec",
+      "verdict": "PASS",
+      "reviewed_sha": "964f2d6734f1092bf8f0cb68961422f227599a71",
+      "review_target_sha": "c956dcff4ed11033f0495386c27e021a596a57da",
+      "dimension_scores": {
+        "omission": "PASS — All 4 Acceptance items and REQ-1 through REQ-4 are implemented with offline data (`palettes.jsonl` 1,609 lines, `colors.jsonl` 372 lines, `sources.json` 6 verified sources), `pipeline/palettes.py`, `plugin/skills/color-design/bin/palette`, `SKILL.md` integration, `README.md` doc update, and tests.",
+        "ambiguity": "PASS — `computed_metrics`, `estimated_feel` (explicitly marked `basis: \"ou-luo-cielab-approx + spread-heuristic\"`), and `source_tags` are clearly separated and defined in spec and implementation.",
+        "inconsistency": "PASS — `sources.json` counts (348+169+992+100 = 1,609 palettes; 250+122 = 372 colors) match `palettes.jsonl`, `colors.jsonl`, `README.md`, `tests/test_palette_etl.py`, and `acceptance-test-report.md`.",
+        "incorrect-fact": "PASS — Source licenses (`MIT` / `MIT (code) / CC-BY-4.0 (data)`), URLs, and exit codes (0/1/2) match across spec, manifest, and test evidence.",
+        "missing-population": "PASS — Both 4 palette sources and 2 cultural colour-name sources (JP/ZH) are present; empty search, nonexistent ID, and invalid flag cases are covered.",
+        "deletion-first": "PASS — No unrequested scope creep; `plugin/skills/visual-lexicon/data/` is untouched and no nested folders or `__pycache__` were introduced in `plugin/skills/color-design/`.",
+        "spec-conformance": "PASS — Every requirement (`REQ-1`–`REQ-4`) and UI flow in `spec.md` is satisfied cleanly.",
+        "design-conformance": "PASS — Follows `PRINCIPLES.md` (offline, fast, clear attribution) and `tests/test_plugin.py` single-level skill folder rule.",
+        "principles-conformance": "PASS — Deterministic stdlib-only ETL with zero third-party dependencies and explicit heuristic labeling.",
+        "user-judgment-leak": "PASS — No subjective taste or heuristic estimates masquerade as ground truth."
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "348626a611412fec6533ccf66e2fa91dae0c211d",
+  "tested_commit": "cb7af41",
+  "reviewed_commit": "1e0cb3aa3bf1a3f53419f9aa90e50560885f670f",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}

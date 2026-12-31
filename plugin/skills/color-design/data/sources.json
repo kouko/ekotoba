@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_by": "pipeline/palettes.py",
+  "sources": [
+    {
+      "id": "sanzo-wada",
+      "name": "Sanzo Wada — A Dictionary of Colour Combinations (mattdesl)",
+      "kind": "palettes",
+      "url": "https://github.com/mattdesl/dictionary-of-colour-combinations",
+      "license": "MIT",
+      "retrieved_at": "2026-12-30",
+      "count": 348
+    },
+    {
+      "id": "chromotome",
+      "name": "chromotome (kgolid)",
+      "kind": "palettes",
+      "url": "https://github.com/kgolid/chromotome",
+      "license": "MIT",
+      "retrieved_at": "2026-12-30",
+      "count": 169
+    },
+    {
+      "id": "nice-color-palettes",
+      "name": "nice-color-palettes (Experience-Monks)",
+      "kind": "palettes",
+      "url": "https://github.com/Experience-Monks/nice-color-palettes",
+      "license": "MIT",
+      "retrieved_at": "2026-12-30",
+      "count": 992
+    },
+    {
+      "id": "primitives",
+      "name": "Primitives — 100 Human Emotions in Color (secondrealm)",
+      "kind": "palettes",
+      "url": "https://github.com/secondrealm/primitives",
+      "license": "MIT",
+      "retrieved_at": "2026-12-30",
+      "count": 100
+    },
+    {
+      "id": "nippon-colors",
+      "name": "Traditional Japanese Colors (xiaohk/nippon-colors)",
+      "kind": "colors",
+      "url": "https://github.com/xiaohk/nippon-colors",
+      "license": "MIT",
+      "retrieved_at": "2026-12-30",
+      "count": 250
+    },
+    {
+      "id": "traditional-chinese-colors",
+      "name": "Traditional Chinese Colors (SelinLee)",
+      "kind": "colors",
+      "url": "https://github.com/SelinLee/traditional-chinese-colors",
+      "license": "MIT (code) / CC-BY-4.0 (data)",
+      "retrieved_at": "2026-12-30",
+      "count": 122
+    }
+  ]
+}

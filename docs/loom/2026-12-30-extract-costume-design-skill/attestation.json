@@ -1,0 +1,93 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-extract-costume-design-skill",
+  "content_digest": "f86f8edf2472794936609a5c181ced7693eaa52e",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "0c00c3675325d8a82bc79e176b2d92e80e7b7b80",
+        "ran_at": "2026-12-30T10:28:10.153438+00:00",
+        "content_digest": "f86f8edf2472794936609a5c181ced7693eaa52e"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Read-only audit requested; no fatal or behaviour-breaking defects found that warrant a new regression test."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "gemini-skill",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "skill",
+      "verdict": "PASS",
+      "reviewed_sha": "adc7e39838bdd8bca7e39492f6f4cc336f880769",
+      "review_target_sha": "3a6ab75988d1d6edd809b2ae2a9bf44e4d11fcd4",
+      "dimension_scores": {
+        "omission": "PASS — costume-design entry modes, 4-layer stacking, 3 cultural archetypes, 3 visual zones, handoff guardrails, fallback, and save/no-overwrite rules are all present and executable.",
+        "ambiguity": "PASS — delegation boundary, simplified/local exemptions, and unavailable-lexicon fallback have a single clear reading.",
+        "inconsistency": "PASS — character-design SKILL.md and stage references delegate consistently by skill name; plugin.json and README.md both register costume-design; polarity clauses are preserved.",
+        "incorrect-fact": "PASS — all referenced paths in costume-design/SKILL.md exist, source-citation tests pass, and affected pytest suite (62 tests) passed in 0.81s.",
+        "missing-population": "PASS — no unpopulated measured claims appear in the changed skill files.",
+        "user-judgment-leak": "PASS — user prompts stay in outcome/preference and save-confirmation terms without leaking internal architecture or review judgments.",
+        "deletion-first": "PASS — outfit-styling.md and costume.md were moved (not duplicated) into costume-design/references/, keeping a single source of truth."
+      },
+      "findings": []
+    },
+    {
+      "reviewer": "gemini-spec",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "spec",
+      "verdict": "PASS",
+      "reviewed_sha": "adc7e39838bdd8bca7e39492f6f4cc336f880769",
+      "review_target_sha": "3a6ab75988d1d6edd809b2ae2a9bf44e4d11fcd4",
+      "dimension_scores": {
+        "omission": "PASS — all five requirements (REQ-1 to REQ-5) and Acceptance lines 1–5 are present in costume-design, character-design, templates, and tests",
+        "ambiguity": "PASS — entry modes, 4-layer stacking, 3 construction archetypes, per-part callout rules, and save/no-overwrite rules each have a single clear reading",
+        "inconsistency": "PASS — character-design SKILL.md, stage-03/04, costume-design SKILL.md, fields.md, template, plugin.json, and README.md agree on delegation, storage, and encapsulation boundaries",
+        "incorrect-fact": "PASS — referenced paths, citations, and test suite results (62 passed in tests/test_costume_design.py, test_character_design.py, test_motif_expansion.py) match the repository",
+        "missing-population": "N/A — no measured percentages or statistical claims without scope in the reviewed specification or skill delta",
+        "deletion-first": "PASS — no unrequested scope creep; Phase 2 (appearance-design) and visual-lexicon expansion remain excluded as specified",
+        "spec-conformance": "PASS — REQ-1 through REQ-5 and all UI flows in spec.md are satisfied faithfully",
+        "design-conformance": "N/A — no DESIGN.md exists in the repository",
+        "principles-conformance": "PASS — satisfies PRINCIPLES.md (no fabricated tags, explicit 未確認 fallback when lexicon lookup is unavailable, source citations preserved)",
+        "user-judgment-leak": "PASS — no technical questions leaked to the user; user-decided vs agent-decided provenance is cleanly separated in spec.md"
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "fba4485e1c46801bb37b3415cb2726434b32a2d3",
+  "tested_commit": "0c00c36",
+  "reviewed_commit": "3a6ab75988d1d6edd809b2ae2a9bf44e4d11fcd4",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}

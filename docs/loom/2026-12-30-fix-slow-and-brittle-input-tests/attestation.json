@@ -1,0 +1,72 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-30-fix-slow-and-brittle-input-tests",
+  "content_digest": "a8d6230f3023b611349de1e85885b5129877bacd",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "bd1d4583d34632b7669b0a5984e56854b0e43675",
+        "ran_at": "2026-12-30T09:42:37.035583+00:00",
+        "content_digest": "a8d6230f3023b611349de1e85885b5129877bacd"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Pure test optimization and brittle-assertion cleanup in tests/test_inputs.py; full package suite passed in 1m04s with zero production code or dataset changes."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "gemini-code",
+      "vendor": "gemini",
+      "model": "gemini",
+      "lens": "code",
+      "verdict": "PASS",
+      "reviewed_sha": "138ef242c30ce9da05e2dabf7127cc6028660607",
+      "review_target_sha": "98dacbceacb7705623b84d7cbbe06ca6a8b2420f",
+      "dimension_scores": {
+        "security": "PASS — test-only change; no new I/O, deserialization, or untrusted input paths.",
+        "architecture": "PASS — caches only `cli._load` (read-only CLI path) without touching `cli.load()` or production modules.",
+        "correctness": "PASS — `uv run pytest -q tests/test_inputs.py` passed (110 passed in 46.51s); all 4 checks in scope match the diff.",
+        "naming": "PASS — `_CLI_LOAD_CACHE` and `_cache_cli_load` follow existing test fixture conventions.",
+        "tests": "PASS — changed file `tests/test_inputs.py` ran and passed (110 passed, 0 skipped); Bucket 2 one-off doc-wording tests and their helpers are removed, and Bucket 3 historical-batch assertions keep structural/integrity invariants.",
+        "refactoring": "PASS — removes dead constants/helpers (`HIGHEST_COUNT`, `takes_the_highest_count`, `IMAGE_PROMPT_INTENT`, `IMAGE_PROMPT_ACCEPTANCE`) with the deleted tests.",
+        "cross-task-coherence": "PASS — single-file test cleanup aligns with intent and plan; zero changes in `plugin/`, `pipeline/`, or `inputs/`.",
+        "external-surface-grounding": "N/A — no external API, SDK, MCP tool, or CLI flag calls added.",
+        "principles-conformance": "PASS — no violation of ratified `PRINCIPLES.md`; production data/code and source-grounding rules are untouched.",
+        "architecture-conformance": "N/A — repository has no ARCHITECTURE.md.",
+        "deliberate-simplification": "PASS — minimal module-level dict cache keyed by `(root.resolve(), str(local_wiki))` for `cli._load`.",
+        "deletion-first": "PASS — only deletes the requested 6 one-off doc-wording tests, their dead helpers/constants, and the hardcoded designer test."
+      },
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "282158c18013be50d55c266d44d90f3485302b50",
+  "tested_commit": "bd1d458",
+  "reviewed_commit": "98dacbceacb7705623b84d7cbbe06ca6a8b2420f",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    }
+  ]
+}

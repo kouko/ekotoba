@@ -189,7 +189,7 @@ Colours that hold for the character whatever the outfit. No shares: they stand u
 
 ## 服裝
 
-For each outfit: one `###` heading, its table of garments and, directly below, its table of colours.
+For each outfit: one `###` heading, its table of garments and, directly below, its table of colours. Character-specific outfits stay embedded in `characters/<name>.md`. When a character wears a reusable uniform or standalone garment saved in `costumes/<name>.md`, link to that file under this heading and record only character-specific wear and styling overrides (`平常的穿法`, `這套的髮型、妝容與固定配件`, and any differing details) instead of duplicating the full table.
 
 The heading holds the outfit's own name, short and used only once, such as its use or season; while the clothes are open, its occasion or 平常服裝. A description of the clothes does not belong there but in the rows.
 
