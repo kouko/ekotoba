@@ -1,35 +1,27 @@
-# Stage 2 — Rough whole forms
+# Stage 2 — Settle appearance
 
 ## Entry and purpose
 
-Enter with a settled person/appeal and open overall form. Turn that person into
-different rough whole-character looks. The stage structure is `[own suggestion]`;
-use `concept.md` for whole-shape exploration, `body.md` for proportions and
-optional leading lines, and `expression-and-pose.md` for conduct made visible.
+Enter with a settled person and appeal. Invoke `appearance-design` by skill name
+under "Appearance delegation" in `../SKILL.md` for open appearance choices,
+including a specific era/role brief. It owns appearance exploration and its
+`motif-expansion` call (`scope: whole-character`); read none of its internals.
+The stage structure is `[own suggestion]`.
 
 ## Output
 
-Apply "Shared decisions" in `../SKILL.md`. Each rough package connects body
-proportions, hair/clothing masses, stance and important objects or motif
-relationships to the same person. Describe where it is wide or narrow, what
-leads the eye, and how that supports its appeal. Compare meaningful whole-form
-differences within the remaining freedom; do not force exaggeration or make
-silhouette the sole measure. A fixed outline may leave posture, distribution
-and motif relationships open. `[own suggestion]`
-
-Keep all user-fixed form. Colour, broad material behavior or a structural detail
-may be a cue when it affects this whole-form or motif decision, not a finished
-specification. Defer exact seams, material finishes, decoration and complete field tables.
-For open non-plain visual exploration — even with a specific era/role brief —
-invoke the main entry's `motif-expansion` caller (`scope: whole-character`) to
-vary from stock templates with real lexicon vocabulary. If the whole form is
-already settled, summarize it instead of manufacturing shapes.
+Apply "Shared decisions" in `../SKILL.md`. Pass existing looks as constraints,
+not material to replace for an invented story. Receive settled appearance rows,
+decision marks, check results and clothing boundary constraints. Keep those rows
+word for word. Use `expression-and-pose.md` only for story-led stance, gaze and
+hand habits; the resting expression comes back with the appearance. Garment
+construction and clothing masses wait for Stage 3. `[own suggestion]`
 
 ## Progression and return
 
-Pass one settled rough look, its appeal and remaining open points to Stage 3
-under the shared selection rule. Adjustments and mixes stay here. Return to
-Stage 1 only for an intent problem; return here from later stages for a form
-problem, keeping all unrelated decisions. AI-provisional shape is revisable
-under the main entry's ownership rules, not frozen by reaching this stage.
-`[own suggestion]`
+Begin Stage 3 only after appearance is settled. Already fully-fixed looks pass
+onward without new alternatives; plain characters and saved local edits use
+the main entry's short paths. A mix or adjustment stays at its appearance
+decision until settled. Return to Stage 1 only for an intent problem, retaining
+unrelated choices. Later appearance problems return through the named skill
+under the main entry's ownership rules and repair limit. `[own suggestion]`

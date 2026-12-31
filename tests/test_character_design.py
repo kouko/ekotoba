@@ -12,6 +12,7 @@ import pytest
 
 SKILL = Path(__file__).resolve().parent.parent / "plugin" / "skills" / "character-design"
 INSTRUCTIONS = SKILL / "SKILL.md"
+APPEARANCE = SKILL.parent / "appearance-design"
 TEMPLATE = SKILL / "templates" / "character-file.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
 MARKS = {"你決定的", "AI 補的", "還沒決定"}
@@ -104,7 +105,7 @@ def test_horns_under_face_and_hair():
     face_rows = {row["項目"]: row for row in tables(defs["臉與頭髮"])}
     assert "角" in face_rows
     assert "固定配件" in face_rows["角"]["Does not hold"]
-    face_guide = (SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8")
+    face_guide = (APPEARANCE / "references" / "face-and-hair.md").read_text(encoding="utf-8")
     assert "臉與頭髮" in face_guide
     assert "固定配件" in face_guide
 
@@ -133,7 +134,7 @@ def test_user_specified_mark_exempt_from_backstory():
 def test_anti_scar_and_face_only_rules():
     skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
     concept_text = _norm((SKILL / "references" / "concept.md").read_text(encoding="utf-8"))
-    face_guide = _norm((SKILL / "references" / "face-and-hair.md").read_text(encoding="utf-8"))
+    face_guide = _norm((APPEARANCE / "references" / "face-and-hair.md").read_text(encoding="utf-8"))
     assert "do not add a scar solely to make a character recognisable; prefer a distinctive form of an existing facial feature" in skill_text
     assert "glasses or other removable fixed accessories do not independently satisfy this check" in concept_text
     assert "do not add a scar solely to pass recognition" in concept_text
@@ -210,7 +211,8 @@ def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
     "concept.md", "body.md", "face-and-hair.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
 ])
 def test_every_section_of_a_method_file_has_a_source(name):
-    path = SKILL / "references" / name
+    owner = APPEARANCE if name in {"body.md", "face-and-hair.md"} else SKILL
+    path = owner / "references" / name
 
     assert path.is_file(), f"{name} does not exist"
     assert unsourced(path.read_text(encoding="utf-8")) == [], f"sections of {name} without a source"
@@ -248,11 +250,11 @@ def test_plugin_manifest_and_readme_mention_the_skill():
 
 
 def test_open_visual_exploration_requires_motif_expansion():
-    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    skill_text = _norm((APPEARANCE / "SKILL.md").read_text(encoding="utf-8"))
     stage2_text = _norm((SKILL / "references" / "stage-02-exploration.md").read_text(encoding="utf-8"))
     stage3_text = _norm((SKILL / "references" / "stage-03-development.md").read_text(encoding="utf-8"))
     assert "when an open or vague brief needs motif proposals" not in skill_text
-    assert "enters visual form exploration with open appearance choices" in skill_text
+    assert "for open visual exploration" in skill_text
     assert "motif-expansion" in skill_text and "scope: whole-character" in skill_text
     assert "stream a" in skill_text
     assert "../motif-expansion/" not in skill_text
@@ -262,9 +264,9 @@ def test_open_visual_exploration_requires_motif_expansion():
 
 
 def test_specific_brief_not_skipped():
-    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
+    skill_text = _norm((APPEARANCE / "SKILL.md").read_text(encoding="utf-8"))
     stage2_text = _norm((SKILL / "references" / "stage-02-exploration.md").read_text(encoding="utf-8"))
-    assert "even when the brief already names a specific era, role, or premise" in skill_text
+    assert "even a specific era, role or premise" in skill_text
     assert "specific era/role" in stage2_text or "specific era, role" in stage2_text
 
 
@@ -277,10 +279,10 @@ def test_plain_fixed_and_local_edit_exempt():
 
 
 def test_motif_unavailable_fallback():
-    skill_text = _norm(INSTRUCTIONS.read_text(encoding="utf-8"))
-    assert "if `motif-expansion` or `visual-lexicon` cannot be used" in skill_text
-    assert "archetype-varied options" in skill_text
-    assert "lexicon lookup and sampling did not run" in skill_text
+    skill_text = _norm((APPEARANCE / "SKILL.md").read_text(encoding="utf-8"))
+    assert "if a delegated skill is unavailable" in skill_text
+    assert "concrete varied proposals" in skill_text
+    assert "state which lookup or sampling did not run" in skill_text
     assert "without fabricating tags" in skill_text
 
 

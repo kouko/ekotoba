@@ -5,16 +5,17 @@
 Enter with the selected direction and structure settled. Complete only the
 remaining surface decisions and verify the selected character. The stage
 structure is `[own suggestion]`; use `colour.md` for palette and colour placement,
-`costume-design` (invoked by skill name) for garment material/detail/wear and `face-and-hair.md` or
-`expression-and-pose.md` for remaining lasting features.
+`costume-design` (invoked by skill name) for remaining outfit decisions and
+`expression-and-pose.md` for story-led habits. Appearance is already settled;
+reopen an affected appearance decision only through `appearance-design` by name.
 
 ## Output
 
 Apply "Shared decisions" in `../SKILL.md`. When meaningful choices remain,
-offer comparable combinations of palette, material and necessary detail that
-all retain the chosen core and form, with appeal, differences and tradeoffs.
-Include only open choices: if only palette remains, compare palettes; do not
-invent ornaments or materials to fill a menu. Special colour needs its existing
+offer comparable combinations of remaining whole-character decisions that
+retain the settled appearance and outfit, with appeal, differences and tradeoffs.
+Delegate any remaining outfit palette/material/detail decision to `costume-design`;
+do not invent ornaments or materials to fill a menu. Special colour needs its existing
 concrete reason. No remaining choice means no new menu. `[own suggestion]`
 
 A name, 印象 and a wanted 背景 that are still open are settled here: include

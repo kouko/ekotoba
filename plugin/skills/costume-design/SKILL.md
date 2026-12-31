@@ -15,6 +15,12 @@ Design clothing and single garments with visible structure, fabric, pattern scal
 
 ## Handoff inputs accepted from `character-design`
 
+For a full character, appearance is settled by `appearance-design` before this
+handoff. Retain its settled rows and decision marks; design garments and only
+outfit-specific accessories. Accessories worn in every outfit stay fixed
+appearance, wherever on the body. Return an appearance conflict to the caller
+as a suggestion rather than silently revising it.
+
 When invoked in character-linked mode, honor these four guardrails:
 1. **Visual hierarchy and density budget**: which focal point leads and the outfit's density cap (`簡潔` / `適中` / `繁複`).
 2. **World, realism, body, and palette alignment**: era/world, realism level, main line, build/proportions, and hair/eye/skin colours.
