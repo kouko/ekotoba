@@ -37,6 +37,13 @@ charter: 1.1
 - Test: A4 positive: test_character_design_delegates_to_costume_design_with_guardrails; boundary: test_plain_and_local_edit_exempt_from_costume_delegation. A8 positive: test_registered_skill; negative: test_local_paths_exist. Re-run native full-character completion against the incoming motif caller contract.
 - Risk: agent-decided — origin/main advanced during the interruption; retain its integrated motif candidates and dataset changes, preserve appearance ownership, and resolve only the README conflict. Leave the concept-design quota contradiction already present on origin/main unchanged.
 
+### Wave 5 — Restore checks for directly supplied fixed appearances
+
+**W5-01 Retain intrinsic checks without reopening fixed looks**  after: W4-01  acceptance: 4, 7
+- Files: plugin/skills/character-design/SKILL.md (public entry), plugin/skills/character-design/references/concept.md, plugin/skills/character-design/references/stage-02-exploration.md, plugin/skills/appearance-design/SKILL.md (public entry), tests/test_character_design.py
+- Test: A4 positive: fixed_appearance_missing_checks; boundary: existing_checks_not_repeated. A7 positive: fixed_rows_unchanged; boundary: plain_and_local_edit. Keep existing shortcut assertions; independently exercise the named check-only request without proposals, motif sampling or mutations.
+- Risk: agent-decided — Round 1 correctness finding: missing delegated results left fully fixed non-plain looks unchecked. Level 2 ownership repair delegates checks only when absent, preserving fixed choices and existing short paths; no new design rounds.
+
 ## Simplicity check
 
 - none found
@@ -44,7 +51,6 @@ charter: 1.1
 ## Questions asked
 
 ① — what — 以上是你要繼續的範圍與行為嗎？同意後我會接續完成規格、計畫、實作與審查，檢查通過後推送並開 PR；沿用你原先的選擇，合併前再給你驗收報告並詢問。
-①/② — behaviour — 可以先確認一下接下來要做的事項嗎（user requested read-back; the following scope and behavior list was accepted with ＯＫ）
 
 ## Risks
 
