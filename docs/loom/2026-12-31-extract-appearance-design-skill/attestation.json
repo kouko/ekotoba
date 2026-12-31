@@ -1,0 +1,193 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2026-12-31-extract-appearance-design-skill",
+  "content_digest": "cb98c81f8c3b7424368deadc64c69c48d41faf57",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8",
+      "reused_run": {
+        "head_sha": "5013e9cc1f6df27f582fd8cd5abca0a478fb9ab1",
+        "ran_at": "2026-12-31T16:36:10.725702+00:00",
+        "content_digest": "cb98c81f8c3b7424368deadc64c69c48d41faf57"
+      }
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Instruction attacks on the initial extraction, table-format fix, trunk integration and check-only fix found no executable behavior defect to retain; native acceptance failures were separately corrected and re-tested. No permanent adversarial prose-pin program was added."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "/root/skill_reviewer",
+      "vendor": "codex",
+      "model": "inherited",
+      "verdict": "PASS_WITH_NOTES",
+      "lens": "skill",
+      "reviewed_sha": "1c570059a53ddc31091734d5ab463d13241d41e4",
+      "review_target_sha": "14508ce5dc565c166dccb73c938432135677050b",
+      "dimension_scores": {
+        "omission": "PASS_WITH_NOTES — Missing intrinsic-check ownership for fully fixed non-plain appearances is now explicit; Acceptance 8 installed-host automatic selection remains unverified.",
+        "ambiguity": "PASS",
+        "inconsistency": "PASS",
+        "incorrect-fact": "PASS",
+        "missing-population": "PASS",
+        "user-judgment-leak": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "omission",
+          "anchor": "plugin/skills/appearance-design/references/body.md:17",
+          "text": "suggestion (non-blocking): The extracted references retain abbreviated book citations, including いずっち, 香川・馬越, 双木樹, カリマリカ and 360°, but their bibliographic definitions remain only inside character-design. Standalone appearance-design cannot resolve these shorthand references from its own files while obeying the prohibition on reading sibling internals.",
+          "fix": "Add the five applicable shorthand-to-book definitions to appearance-design itself, either in its public entry or a local sources reference linked from the entry. Retain the existing page citations and do not copy design methods back into character-design."
+        }
+      ],
+      "notes": [
+        "Reviewed the bounded 4904145..14508ce skill fix and independent fixed-check evidence, runtime transcript and report. The check-only entry supplies the three missing applicable results without redesign, repairs, lookup or saving; caller instructions cover reuse and plain, local-edit, open-row and stop exceptions. No fix-induced skill defect was found. The previous bibliography nit remains unresolved.",
+        "Independent regression evidence at 5013e9c records all three results, explicit failure suggestions without changing fixed choices, result reuse, and exception boundaries. Its 13 fixed input rows remained supplied state; no replacement table, character writes or source mutation occurred. This is bounded source-runtime evidence, not installed routing or image-quality verification.",
+        "Acceptance 8 remains not verified. No tests or probes were run and no files were written by this reviewer; the complete-suite result was supplied by the orchestrator."
+      ]
+    },
+    {
+      "reviewer": "/root/code_reviewer",
+      "vendor": "codex",
+      "model": "inherited",
+      "verdict": "PASS_WITH_NOTES",
+      "lens": "code",
+      "reviewed_sha": "1c570059a53ddc31091734d5ab463d13241d41e4",
+      "review_target_sha": "14508ce5dc565c166dccb73c938432135677050b",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS_WITH_NOTES — Previous missing-check ownership defect is fixed; installed automatic skill routing remains unverified.",
+        "naming": "PASS",
+        "tests": "PASS — All 45 tests in the sole changed test file passed, including the new affirmative and negated contract boundaries.",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — No ratified ARCHITECTURE.md exists.",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "notes": [
+        "Fixed: the previous fatal correctness finding at character-design/SKILL.md:188–190. Fully fixed non-plain looks now obtain missing intrinsic checks through named check-only delegation, reuse applicable existing results, and preserve fixed rows without alternatives, sampling, lookup, repairs or saving. Caller, concept and Stage 2 instructions agree.",
+        "Executed .venv/bin/python -m pytest tests/test_character_design.py -q: 45 passed; only pytest cache writing was denied. Reviewed the bounded fix delta and independent fixed-check evidence/report. No repository edits, full-suite execution or adversarial probes.",
+        "Independent source-runtime evidence supports the finite missing-result, reuse, failure-suggestion and exemption cases. A8 remains not verified; these results do not establish installed-host automatic routing."
+      ]
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": "03067afd67086883824e7c82ae375f317bf9d44e",
+  "tested_commit": "5013e9c",
+  "reviewed_commit": "14508ce5dc565c166dccb73c938432135677050b",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    },
+    {
+      "acceptance": 6,
+      "status": "works"
+    },
+    {
+      "acceptance": 7,
+      "status": "works"
+    },
+    {
+      "acceptance": 8,
+      "status": "not_verified"
+    },
+    {
+      "acceptance": "UI-1",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-2",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-3",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-4",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-5",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-6",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-7",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-8",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-9",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-10",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-11",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-12",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-13",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-14",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-15",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-16",
+      "status": "works"
+    },
+    {
+      "acceptance": "UI-17",
+      "status": "works"
+    }
+  ]
+}
