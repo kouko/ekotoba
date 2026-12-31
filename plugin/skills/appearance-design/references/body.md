@@ -1,6 +1,6 @@
 # Body: shape, build and proportions
 
-Use this file to describe the body in words that can be seen. Usual posture and gestures are in `expression-and-pose.md`.
+Use this file to describe the body in words that can be seen. Usual posture and gestures belong to character-design, invoked by skill name.
 
 ## Shape language
 

@@ -1,6 +1,6 @@
 # Face and hair
 
-Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. `[own suggestion]` The usual expression is in `expression-and-pose.md`.
+Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. `[own suggestion]` The resting expression is settled by this skill; other expressions belong to character-design.
 
 ## From personality to face and hair
 
@@ -85,7 +85,7 @@ Source: 双木樹 p.24–27. The book groups them by gender; any character can w
 | Female, short | Natural bob: pure, cute. Layered: light, energetic. Wolf bob: cool, androgynous. Bob longer at the front: sharp, stylish. Curly: warm, soft. Ends flipped out: natural, breezy |
 | Female, long | Straight: calm, mature. Loose waves: bright, romantic. Twin tails: youthful; their height changes the mood. Half-up: neat, dressy. Braided: warm, classic. 姫カット: distinctive, mysterious |
 
-Settle each point that 髮型 in `fields.md` names; the irregular detail comes from this person's day or habits. Colours are in `colour.md`. `[own suggestion]`
+Settle each point that 髮型 in `fields.md` names; the irregular detail may come from this person's established day or habits. For colours invoke color-design by skill name. `[own suggestion]`
 
 ## Make-up
 
