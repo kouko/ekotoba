@@ -3,7 +3,7 @@ title: What the 20,548 collected character words are
 type: loom-research
 status: concluded
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [loom/research]
 ---
 
@@ -42,11 +42,11 @@ simplified and traditional Chinese included.
 | zh-stage | 317 | 285 | 259 |
 | general | 314 | 240 | 163 |
 | jp-stage | 246 | 193 | 169 |
-| zh-modern | 243 | 178 | 138 |
+| zh-modern | 226 | 169 | 131 |
 | jp-acg | 200 | 157 | 126 |
 | jp-popular | 166 | 117 | 101 |
+| ko-modern | 147 | 106 | 68 |
 | ko-stage | 141 | 126 | 117 |
-| ko-modern | 130 | 97 | 61 |
 | west-stage | 119 | 111 | 89 |
 
 109 of the 2,760 words name types already in the dataset; 2,651 do not, of which 1,656
@@ -71,7 +71,9 @@ table (武術宗師, 奸臣, 惡毒女配, 惡婆婆, 文学少女, gunslinger).
   two readers gave the same kind for 91%.
 - Labels rest on the name, the note in the table and the model's knowledge; nothing was
   looked up. `sure: false` marks doubtful ones.
-- Origin was given once. Classical Chinese fiction, Korean words for wuxia types, and
-  Indian, Turkish or Sundanese types have no code of their own; they stand under
-  zh-stage or zh-modern, or under general.
+- Origin was given once. Classical Chinese fiction, and Indian, Turkish or Sundanese
+  types have no code of their own; they stand under zh-stage or zh-modern, or under
+  general. Korean words for wuxia types stood under zh-modern at first and were moved
+  to ko-modern by hand afterwards (17 words, 20 rows), because Korean wuxia fiction and
+  its web novels, webtoons and fan communities use them as Korean words of their own.
 - Three stock characters have no name in the table, only a note (rows 763, 766, 811).
