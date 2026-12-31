@@ -27,7 +27,7 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 ### Two Entry Streams（兩種起手流派）
 
 - **Stream A — Character / Performance-first（キャラクター／演出優先派）**: Start from the core charm, silhouette, and memorable hook, then retrofit *reality*（リアリティ）details (wear, material, backstory) to make the hook believable. Typically used by `character-design`.
-- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then introduce 1–2 deliberate breaks (*keren-mi* / *gap*) on top of that grounded base. Typically used by `concept-design`.
+- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then explore expression from that grounded base; deliberate deviation (*keren-mi* / *gap*) is optional when it serves the brief. Typically used by `concept-design`.
 
 ## 2. Information Sources（資料來源優先序）
 
@@ -80,9 +80,9 @@ direction or advancing the caller's stage unless explicitly delegated.
    grain. Identify a concrete weakness rather than judging a universal score.
    An already sufficient draft can be returned without forced revision.
 2. **Repair** relevant open choices locally while preserving effective features
-   and user-fixed conditions. Choose the entry stream and exploration order to
-   fit the brief; a fully historical draft is not a prerequisite for exploring
-   memorable forms.
+   and user-fixed conditions, using [Diagnostic repair selection](#diagnostic-repair-selection).
+   Choose the entry stream and exploration order to fit the brief; a fully
+   historical draft is not a prerequisite for exploring memorable forms.
 3. **Recheck** all three qualities, including side effects on the rest of the
    proposal and whether later simplification retained its effective features.
    Stop when sufficiently specified. If another repair brings no substantive
@@ -105,6 +105,30 @@ be revised with reasons; changing user-fixed choices goes back to the caller.
 Use no fixed multiplier or permanently designated creative option. Plain,
 strict-realism and tightly fixed briefs keep their limits; vary only remaining
 open choices and do not force amplification.
+
+#### Diagnostic repair selection
+
+Name an observable weakness and its likely cause, rather than only labeling a
+quality "weak". Use this heuristic map to choose a relevant trial within open
+choices, not as a validated theory or a mandatory checklist:
+
+| Observed weakness / condition | Candidate repair |
+|---|---|
+| An intended cue is too small or visually buried. | Change its salient size, proportion, color-block relation or surrounding negative space so the intended emphasis reads. |
+| Recognition rests entirely on a removable prop, and the brief or intended use requires recognition without it. | Redistribute distinguishing relationships into an open intrinsic carrier (such as silhouette, hair or garment form), retaining the prop. Prop-led identities otherwise remain valid; there is no universal carrier hierarchy. |
+| Cues compete or clutter obscures the intended impression. | Subtract, group or reprioritize cues rather than amplifying all of them. |
+| Candidates collapse into one template with renamed accessories. | Recombine meaningful form relationships to vary the proposals within the brief. |
+| A concrete grounding or function conflict undermines the proposal. | Target the conflicting structure, material, use or relationship while retaining effective emphasis; invented backstory and blanket normalization do not resolve the conflict. |
+| User-fixed conditions are incompatible. | Return the specific blocker to the caller rather than silently relaxing a condition. |
+| A non-visual trait is generic. | Specify a distinguishable behavioral condition and consequence at the requested grain, without inventing a body or palette. |
+
+One integrated edit may address coupled defects; do not assign an operation to
+each quality or count repair steps. If the cause is uncertain, compare bounded
+alternative edits rather than claim exact causality. Compare the original and
+trial for the named weakness, preserved strengths and side effects, then return
+to **Recheck** for all three qualities. Keep enough concise rationale in the
+returned proposal to explain the useful change or unresolved point; keep hidden
+reasoning and attempt transcripts private. Existing stop and scope limits apply.
 
 ### Integrated whole-character proposals
 
@@ -155,7 +179,7 @@ The same 4 steps apply to both **visual elements**（物件、服裝、髮型、
 
 ## 4. Guardrails & Scaling（防破綻護欄與大規模分流）
 
-- **Coherent breaks**: Keep related cues coherent; never stack unrelated breaks into a noisy chimera.
+- **Coherent breaks**: Keep related cues coherent; never stack unrelated breaks into a noisy chimera. When deliberately departing from grounding conditions (such as era or material), trial one incompatible departure at a time so its conflict can be assessed. Related silhouette, proportion and color-block changes serving the same idea can be tried together; this is not a focal-element quota.
 - **No forced anti-stereotype**: When the user explicitly asks for a realistic, historical, or specific option, fulfill that direction directly without forcing a contrast/mashup option.
 - **Subtraction check（引き算）**: Keep each option concise and remove cues that compete with the intended impression while preserving effective features; use the requested roughness rather than a focal-element quota.
 - **Large category tasks (3+ categories)**: Callers such as `character-design` should dispatch parallel subagents per category (or small batch) with only the compact context brief, returning just concise integrated alternatives so raw lookup output does not bloat the main conversation. Whole-character proposals remain integrated rather than being assembled from separately chosen category winners.

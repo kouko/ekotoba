@@ -107,6 +107,16 @@ def test_integrated_contract_and_self_check_are_shared_sections():
             ]
 
 
+def test_repair_links_to_diagnostic_selection_inside_shared_loop():
+    text = MOTIF.read_text(encoding="utf-8")
+    loop = text.index("### Proposal-local SELF-check")
+    diagnosis = text.index("#### Diagnostic repair selection")
+    whole = text.index("### Integrated whole-character proposals")
+    assert loop < diagnosis < whole
+    repair = text[text.index("2. **Repair**", loop):text.index("3. **Recheck**", loop)]
+    assert "[Diagnostic repair selection](#diagnostic-repair-selection)" in repair
+
+
 def test_retired_exclusive_lanes_are_absent_from_entry_and_callers():
     text = MOTIF.read_text(encoding="utf-8")
     description = text.split("description: ", 1)[1].splitlines()[0]
