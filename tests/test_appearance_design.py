@@ -1,5 +1,6 @@
 """File contracts only; conversational quality requires independent acceptance."""
 
+import json
 import re
 from pathlib import Path
 
@@ -42,3 +43,13 @@ def test_appearance_trigger():
     assert "name: appearance-design" in text
     for request in ("先設計長相", "先做素體", "先不要故事", "素体を作りたい"):
         assert request in text
+
+
+def test_registered_skill():
+    root = SKILL.parents[2]
+    manifest = json.loads((root / "plugin/.claude-plugin/plugin.json").read_text())
+    assert "appearance-design" in manifest["keywords"]
+    readme = (root / "README.md").read_text()
+    links = re.findall(r"\[`appearance-design`\]\(([^)]+)\)", readme)
+    assert links == ["plugin/skills/appearance-design/SKILL.md"]
+    assert (root / links[0]).is_file()

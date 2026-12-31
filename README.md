@@ -14,9 +14,12 @@
 - **查詢指令** `ekotoba`：只需要 Python 3.9 或更新版本，不需要網路。
 - **`visual-lexicon` skill**：讓 agent 用上面兩者回答問題。兩者都在它的資料夾 `plugin/skills/visual-lexicon/` 中，
   只複製這個資料夾也能查詢。
-- **`character-design` skill**：依人物與魅力、整體粗案、選案發展、細化驗證四階段設計角色；
+- **`character-design` skill**：先定人物與魅力，再由 `appearance-design` 定案外觀，接著由 `costume-design` 設計服裝，最後做整體檢查；
   每階段先提整合方案，等你選擇或調整後再前進，明確委託或要求快速完成時才自行推進。
   細化定案後用 `visual-lexicon` 查詢詞彙與標籤；你同意後才存檔，位置是目前資料夾的 `characters/<名字>.md`。
+- **[`appearance-design`](plugin/skills/appearance-design/SKILL.md) skill**：只設計人物的長相與體型，不需要故事，也不設計服裝；
+  涵蓋臉與五官、髮型與髮瞳膚色、妝容、身體印記、比例、平常的神情，以及每套衣服都會戴的固定配件。
+  只產出文字設定，你同意後存成一般角色檔 `characters/<名字>.md`，故事與服裝可之後補上；也供 `character-design` 呼叫。
 - **`costume-design` skill**：為角色或獨立想法設計與修改服裝（含追加新服裝、輪廓／細節層次與 `visual-lexicon` 詞彙與標籤查詢）；
   供 `character-design` 呼叫，也可單獨使用。
 - **`color-design` skill**：提供橫向配色設計與換色比較（支援純氣氛、初期概念、已鎖定單品／角色換色 Colorways 與多人小隊色票），內建 6 個專業參考模組、4 層可疊加策略、`1～N` 色彈性與四項檢查；附離線開源色票庫（1,609 組色票＋372 個日／中傳統色，`bin/palette` 支援條件篩選、`--sample` 機械隨機抽樣與色名／HEX 反查，由 `pipeline/palettes.py` 純標準庫 ETL 確定性貼標建置）；單檔存為 `palettes/<名稱>.md`（精簡 inline HTML 比例條＋灰階明度條＋純 Markdown 表格），也可由 `costume-design` 與 `character-design` 以技能名稱呼叫。
@@ -77,6 +80,8 @@ claude plugin update ekotoba@ekotoba
 - 「有哪些歐美犯罪片裡的反派典型？」
 - 「幫我替這些畫面找詞：留聲機、空椅子、起霧的玻璃」
 - 「幫我設計一個 30 歲左右的現代女偵探，個性很冷淡」
+- 「先設計長相，先不要故事」
+- 「素体を作りたい」
 - 「幫她加一套冬天的衣服」
 - 「我想畫一張圖：下雨的夜裡，一個人在快打烊的咖啡店」
 - 「光線再特別一點」
