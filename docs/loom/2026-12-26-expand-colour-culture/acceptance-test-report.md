@@ -3,7 +3,8 @@
 Tried on 2026-12-31, in a clean copy of the project at 2e840d5.
 每一項怎麼試、得到什麼：`docs/loom/2026-12-26-expand-colour-culture/evidence/acceptance-test-evidence.md`。
 
-以下為兩位審查員之審查意見與 verdict：繼續檢視下文各項驗收條件與實際情況。
+Reviewer model: colour-code-reviewer (a1d71d2e0e1c859e1)
+Reviewer model: colour-docs-reviewer (ae84782b1e2b4a0fd)
 
 ## 你要求的事，逐項
 
