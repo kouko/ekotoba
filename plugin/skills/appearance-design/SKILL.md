@@ -36,6 +36,17 @@ only supplied context; personality examples in the methods mean visible
 impressions here, not a reason to invent a personality. A missing story is not
 a blocker. Ask a separate question only when a fact blocks the current choice.
 
+When an impression or a relevant proposal choice is open, consult
+`references/impression-combinations.md` for applicable alternatives and their
+source limits. Compose the complete head at run time with the relational
+methods below; never return a catalogue row as the finished look. Distinguish
+the cited construction seed from your authored face/eye/hair combination.
+If there is no usable entry, say so and compose from relational methods,
+marking the proposed impression as an own suggestion or unverified hypothesis.
+With no impression supplied, propose varied coordinated looks directly; do
+not require an impression choice first. Fully fixed and check-only requests
+need no catalogue lookup or alternative proposals. `[own suggestion]`
+
 For each proposed or refined head, use the relevant relationships in
 `references/face-and-hair.md`: explain how the face outline, feature placement
 and complete hairstyle work together, what remains visible and what the change
@@ -99,6 +110,7 @@ Read only the needed methods:
 |---|---|
 | Build, proportions, outline and leading line | `references/body.md` |
 | Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md` |
+| Open impression or relevant proposal choice: sourced seeds, alternatives and gaps | `references/impression-combinations.md` |
 | Resting expression, optional basic expressions and representative pose | `references/expression-and-pose.md` |
 | Field meanings and shared character format | `references/fields.md` |
 | File to fill | `templates/appearance-file.md` |

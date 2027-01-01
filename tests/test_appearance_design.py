@@ -76,3 +76,29 @@ def test_registered_skill():
     links = re.findall(r"\[`appearance-design`\]\(([^)]+)\)", readme)
     assert links == ["plugin/skills/appearance-design/SKILL.md"]
     assert (root / links[0]).is_file()
+
+
+def test_catalogue_records_distinguish_impressions_from_construction_seeds():
+    guide = SKILL / "references/impression-combinations.md"
+    content = sections(guide.read_text())
+    impressions = tables(content["Supported impression routes"])
+    assert impressions
+    for target in {row["Target"] for row in impressions}:
+        routes = [row for row in impressions if row["Target"] == target]
+        assert len({row["Source family"] for row in routes}) >= 2, target
+    construction = tables(content["Construction seeds"])
+    assert {"locs", "age and face diversity", "hair texture"} <= {
+        row["Topic"] for row in construction
+    }
+    for row in impressions + construction:
+        assert {"Source family", "Source", "Supported seed", "Authored coordination", "Applies when", "Counterexample / limit"} <= row.keys()
+        assert all(row.values())
+        assert re.search(r"https?://", row["Source"]), row
+
+
+def test_all_appearance_local_links_resolve():
+    for path in SKILL.rglob("*.md"):
+        for target in re.findall(r"\]\(([^)]+\.md)(?:#[^)]*)?\)", path.read_text()):
+            if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("//"):
+                continue
+            assert (path.parent / target).is_file(), (path, target)
