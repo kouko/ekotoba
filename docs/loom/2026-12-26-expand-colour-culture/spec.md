@@ -1,8 +1,8 @@
 # Colour names and colour combinations — spec
-intent: 2026-12-26-expand-colour-culture@d31db70
+intent: 2026-12-26-expand-colour-culture@85a0d46
 pre-build-review: required — the record format and lookup output that other skills read are extended, a public contract
-confirmed-behavior: 2026-12-31 @6eafd7a
-requirements-change: 2027-01-01 — intent confirmed at d31db70 adds three obligations (below, "Verification completeness"); the episode reopens on them
+confirmed-behavior: 2027-01-01 @b2b1259
+requirements-change: 2027-01-01 — intent confirmed at 85a0d46 adds three obligations (below, "Verification completeness"); the episode reopens on them
 
 Terms: a **colour name** is an entry whose main or secondary subcategory is under
 `colour-name/`; it names one colour. A **combination** is an entry under
@@ -91,6 +91,11 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 - `cultural_meaning`, `regions` and `periods` may carry a supporting quote or paraphrase; hex values need none.
 - `inputs/records/guide.md` gains a row format and check rule for every new field.
 
+- Reference colour: a source is usable only when its origin and licence are stated; values from JIS Z 8102 tables, NIPPON COLORS copies and unlicensed repositories are not taken. user-decided. The source must give the value for this entry's own culture and colour, else the field is null. Only among regions of one shared entry, differing values are settled by the region with the earliest sourced use, and the difference is noted. agent-decided. A checker compares hex and description; on contradiction an unverified word loses the hex.
+- Coverage: before collecting, a word list per culture is made from published reference lists, existing datasets first; the acceptance test report gives the counts and every listed word left out, with the reason. No quantity target. user-decided.
+- Research searches each word together with its country or culture, origin language first. user-decided.
+- `SKILL.md`, `README.md`, `NOTICES.md` and the guide are updated.
+
 ### Verification completeness (requirements change, 2027-01-01)
 The round-3 review found the first batch fell short of three obligations the intent
 now states, and the change re-opens to meet them:
@@ -100,7 +105,7 @@ now states, and the change re-opens to meet them:
   `periods`, one `regions` row of `ek-017536`) and 4 orphan checks; Build fixes both
   as part of this change.
 - The colour-field maintenance behaviour — structured lists `periods` and
-  `colour_sets` refuse `--add`/`--set` and accept `--empty`, `readings` filters by
+  `colour_sets` refuse `--add`/`--set`/`--remove` and accept `--empty`, `readings` filters by
   `--language`, structured values render as JSON — is covered by automated tests in
   `tests/test_maintain.py`.
 - The guide's Names rule states the boundary the tests enforce: two entries of one
@@ -110,10 +115,6 @@ now states, and the change re-opens to meet them:
 Evidence that tested the earlier state still holds for what it tested; the 10
 missing checks and 4 orphans are new obligations, not regressions the earlier
 evidence missed.
-- Reference colour: a source is usable only when its origin and licence are stated; values from JIS Z 8102 tables, NIPPON COLORS copies and unlicensed repositories are not taken. user-decided. The source must give the value for this entry's own culture and colour, else the field is null. Only among regions of one shared entry, differing values are settled by the region with the earliest sourced use, and the difference is noted. agent-decided. A checker compares hex and description; on contradiction an unverified word loses the hex.
-- Coverage: before collecting, a word list per culture is made from published reference lists, existing datasets first; the acceptance test report gives the counts and every listed word left out, with the reason. No quantity target. user-decided.
-- Research searches each word together with its country or culture, origin language first. user-decided.
-- `SKILL.md`, `README.md`, `NOTICES.md` and the guide are updated.
 
 ## Alternatives considered
 - Era as a subcategory level — one colour would sit under several dynasties, and undated names under none.

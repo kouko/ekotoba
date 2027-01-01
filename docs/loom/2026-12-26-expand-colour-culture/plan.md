@@ -1,5 +1,5 @@
 # Colour names and colour combinations — plan
-intent: 2026-12-26-expand-colour-culture@d31db70
+intent: 2026-12-26-expand-colour-culture@85a0d46
 spec: docs/loom/2026-12-26-expand-colour-culture/spec.md@7b36ba9
 charter: 1.1
 
@@ -73,4 +73,4 @@ Wave 3 — the reopened episode's fix round.
 3. Spec wording "uses and origin" of a combination means its history; the name origin goes in name_origin.
 4. user-decided — field design principles go into guide.md (W1-03): one meaning one field and format; kind-only fields only where meaningful; links stored one way.
 5. user-decided — one checked reliable source verifies a colour name's four texts (2026-12-30). W2-02 adds `inputs/records/reliable-sites.jsonl` and judges imported batches again. Rows also citing an unlisted site stay unverified.
-6. Episode restart, 2027-01-01: the first review episode closed NON_CONVERGENT in Round 3. Reopened by the three obligations confirmed in the intent at d31db70. Fresh reviewers, Round 1; acceptance re-made at the fix commit.
+6. Episode restart, 2027-01-01: the first review episode closed NON_CONVERGENT in Round 3. Reopened by the three obligations confirmed in the intent at 85a0d46. Fresh reviewers, Round 1; acceptance re-made at the fix commit.
