@@ -102,7 +102,7 @@ verdict token, unmet tests if any, and the record entry to file. It does
 not select directions, edit designs, or advance the caller's stage unless
 the user explicitly delegated that decision.
 
-## Execution rules (loom re-run fixes)
+## Execution rules
 
 - **Light vs skip**: a one-off image with no reuse, handoff, or later revision
   does not engage this skill at all. Light scope is for a single picture whose
