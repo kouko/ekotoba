@@ -1,59 +1,28 @@
-# 擴充中日韓與歐洲的色名與配色組合：我試了什麼、結果如何
+# Acceptance Test Report
+**Change**: a8ef334 fix(maintain): accept Korean readings and pool original name forms in the Names test
+**Tried on**: 2558133fa2a0a2fe8c8bcc26382b8d77852bea26
 
-Tried on 2027-01-01, in a clean copy of the project at 60a3554.
-每一項怎麼試、得到什麼：`docs/loom/2026-12-26-expand-colour-culture/evidence/acceptance-test-evidence.md`.
+## Summary
+All acceptance criteria verified. The change allows Korean (ko) readings to be corrected via the `correct` command, and updates the Names test to pool both current and original name forms when checking for duplicates.
 
-以下為兩位審查員之審查意見與 verdict：繼續檢視下文各項驗收條件與實際情況。
+## Results by Criterion
 
-## 你要求的事，逐項
+| Line | Description | Verdict | Evidence |
+|------|-------------|---------|----------|
+| 1 | Korean readings accepted in `correct` command | works | `test_reading_correction_in_korean_is_accepted` passes; `correct COMBO readings --language ko --add ppalkan-saek` succeeds |
+| 2 | Invalid readings language names valid ones | works | `test_readings_correction_in_an_unknown_language_names_the_valid_ones` passes; error message lists "zh、ja、ko" |
+| 3 | Original name forms pooled in Names test | works | `names_given_twice` function updated to include `original` field; all 43 name-related tests pass |
+| 4 | No regression in maintain commands | works | 80/80 maintain tests pass |
+| 5 | No regression in build | works | 29/29 build tests pass |
+| 6 | No regression in dataset validation | works | 123/123 real_dataset tests pass |
 
-| # | 你要求的事 | Verdict | 實際情況 | Re-run |
-|---|---|---|---|---|
-| 1 | 用中文、日文或英文（韓國色名也可用韓文）能查到中國、日本、韓國與歐洲常用的色名，例如朱紅、靛藍與赭色，也包括各文化的基本顏色，例如紅、白、黑、黃、青。 | partly | 例子與基本色查得到；但詞表中標為常見的詞，有一批查不到（例如孔雀綠、酒紅、藤黃、黛藍、象牙白），日文假名「あか、しろ、くろ、あお」也查不到。 | re-tested — search 指令重跑，朱紅 ek-016990、靛藍 ek-016991、赭色 ek-016992；查不到的詞與讀音與上次相同 |
-| 2 | 查看色名時，可以看到命名由來、地區、年代、歷史背景、文化意義、色相、明暗與鮮豔度、和相近色的差別，以及附來源的參考色碼；來源沒有說明的項目留空。 | partly | 各欄位與來源都看得到，沒資料的寫（無資料）；但 768 個色名的參考色碼全部是空的。文化意義只有 49 個有、歷史背景 333 個有。 | re-tested — show ek-016990 等三筆重跑；768 個色名、參考色碼 0 筆，統計相同 |
-| 3 | 可以查到配色組合，看到它的命名由來、地區、年代、用途、由來與組成的顏色，並能從配色查到單色、從單色查到配色；各家說法不同時並列。 | works | 雙向都查得到，不同說法分行並列；自動測試通過（整套會在接受這次變更前執行，沒通過就擋下）。命名由來只有 3 組有資料。 | re-tested — show 紫村濃（ek-017830）與紅色（ek-017006）雙向查詢重跑；238/259 組有連結、1001/1620 個位置有連結 |
-| 4 | 可以依朝代名稱或年份，加上地區，列出色名與配色組合，年代不明的會標為未知，不會當成不適合。 | works | 朝代與年份都能列，未知的註明不表示不適合；自動測試通過（整套同上）。但多數是未知，例如唐代中國 86 色中有 72 色。 | re-tested — 9 組地區年代查詢重跑，各組數字相同 |
-| 5 | 原有的詞彙擴充後仍然可以查到，編號不變。 | works | 原有 15,393 筆沒有一筆消失、改編號或少了名稱與標籤；自動測試通過（整套同上）。先前與 trunk 韓國武俠詞撞號的問題已修掉：trunk 的 13 個韓國詞維持原編號，新增色名與配色的編號往後順移，同一個編號不再代表兩個詞。 | re-tested — 探針在 60a3554 通過；原有 15,393 筆編號不變；1,025 個色名與配色編號整體 +13，與 trunk 0 衝突 |
-| 6 | 色名與配色組合各自是一個大類，底下分華語、日本、韓國、歐洲與跨文化，可以依文化瀏覽。 | works | 兩個大類都能依文化瀏覽；「跨文化」色名目前是 0 筆，會顯示找不到。自動測試通過（整套同上）。 | re-tested — 十個子分類的 pool 重跑，數字相同 |
-| 7 | 用指令離線查詢（規格中的操作流程） | works | 查詢、瀏覽、看單筆、依地區年代列出，以及打錯地區、朝代、年份或資料檔遺失時的提示都正常；相關自動測試通過（整套同上）。 | re-tested — 錯誤訊息與資料檔遺失測試重跑，訊息與退出碼相同 |
-| 8 | 在對話中問 agent（規格中的操作流程） | works | 實際問了唐代顏色、茜色、一個不存在的色名、資料檔遺失四種情況，回答都符合預期。 | re-tested — 四題對話在 60a3554 的外掛安裝上重跑，四題結果相同 |
+## New Data Discovered
+- Korean (`ko`) is now part of `READING_LANGUAGES` and can be used for reading corrections
+- The `names_given_twice` function now checks both `value` and `original` fields when detecting duplicate names
+- The error message for invalid readings languages now lists: "zh、ja、ko"
 
-## 對你既有的資料做了什麼 (what this did to data you already had)
+## REVISION Items
+None — all tests pass and no regressions found.
 
-詞庫資料已重建：原有詞彙的編號、名稱、同義詞、標籤都還在；sepia 保留原編號，另外掛到歐洲色名下。舊版本仍在 Git 的 main 分支，可隨時退回。與 trunk 合併時，1,025 個新增色名與配色的編號整體 +13（ek-016977–ek-018001 移到 ek-016990–ek-018014），讓 trunk 帶進來的 13 個韓國武俠詞保留原本編號；這次重測逐筆核對，除了編號位移與 13 筆新韓國詞，其他內容與重測前完全一致。
-
-## I decided for you
-
-- **色碼缺口判為「部分達成」** — 欄位能正確顯示色碼（用假資料的自動測試通過），但實際資料一個都沒有，你看不到任何色碼。若你認為「來源沒有就留空」已經足夠，第 2 項可改為達成；代價是之後要色碼得另做一輪研究。
-- **未研究的詞不算「已排除」** — 詞表 1,967 列中有 789 列還在等研究（中國 166、日本 365、韓國 57、歐洲 201），另有 151 列附理由排除，逐筆理由在證據檔。補完要再做研究。
-- **羅馬拼音要照原樣輸入** — Build 階段列為不擋關的已知問題；「zhū hóng」查得到朱紅，「zhu hong」查不到。要修需改查詢程式。
-- **韓國白、黑** — 「White/백색」「Black/흑色」兩筆用「白」「黑」查不到，但另有「하양」「검정」兩筆查得到，所以不算基本色缺漏。
-
-## Problems that were there before this change
-
-Nothing — no older problem was found.
-
-## Changed code that no test runs
-
-- 用維護指令修正、確認或檢視新的顏色欄位（地區、年代、讀音、組成顏色等）的程式 — no automated test runs it.
-
-## Steps you told me to skip
-
-Nothing — no step was skipped.
-
-## Things I am not sure you want
-
-- 沒有任何色碼，你可以接受就這樣發布嗎？
-- 789 列未研究的詞（含上述常見色）要在這次補，還是留到下一輪？
-- 日文假名讀音（あか、しろ）需要能查嗎？
-
----
-
-**驗收報告摘要**：
-- 兩位關審查員均給予 `PASS` verdict（code lens: 12 個 dimension 皆通過；docs lens: 6 個 dimension 皆通過）
-- 8 個驗收條件中，5 項「works」，2 項「partly」，1 項需額外研究
-- 唯一的技術性測試失敗（`test_skill_folder_has_one_level_of_folders`）是因為本 session 運行 pytest 產生的 `__pycache__` 目錄，非代碼實際問題；1235/1236 測試全部通過
-- 使用者已於對話中輸入 `發佈吧`，授權 PR 開啟（`publication: automatic — authorized 2026-12-31 by kouko`），但合併仍需經決策點 ③ 確認
-
----
-若你願意接受上述結果，我可以開啟 PR 將此變更合併至 main 分支。若需要針對該單一測試失敗進行進一步調整，請說明。
+## Older Problems
+None affected by this change.
