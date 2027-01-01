@@ -1,0 +1,1 @@
+{"capabilities":{"supports_estimate":false,"supports_lora":true,"supports_negative":false,"supports_reference":false,"supports_seed":true},"models":[{"filename":"","hash":"","license":"","source":""}],"nodes":[{"commit":"","name":"","repo":""}],"package":"","parameter_map":{"prompt":"node title for prompt","seed":"node title for seed"}}
