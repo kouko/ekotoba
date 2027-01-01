@@ -266,13 +266,18 @@ Carried over from the first run: nothing — every row was re-run at 60a3554.
 ## Requirements change 2027-01-01 (episode reopen)
 
 The round-3 review closed the first episode NON_CONVERGENT. On 2027-01-01 the user
-confirmed three new obligations in the intent (commit 85a0d46): every research row
-carries its own check row; the colour-field maintenance behaviour is tested; the
-guide's Names rule states the per-place boundary. This reopens the review episode
+confirmed three new obligations in the intent (commit 85a0d46): check rows align
+with research rows one by one wherever a key is partly verified (a wholly
+unverified batch that honestly publishes 未查證 stays); the colour-field maintenance
+behaviour is tested; the guide's Names rule states the per-place boundary. This
+reopens the review episode
 with fresh reviewers (Round 1 of a new episode); the plan records it as W3-01 and
 plan Risk 6. Evidence above still holds for the requirements it tested: word lists,
 entry ids, user-visible lookup output and the entry-id probe are unchanged by the
 fix; the acceptance test is run again at the fix commit because the 已查證 mark
-changes for the 10 rows that gain checks. The spec's `confirmed-behavior` line is
+changes for the rows that gain checks. The spec's `confirmed-behavior` line is
 re-pinned to the confirmed text (`2027-01-01 @b2b1259`), as a changed requirement
-recomputes it.
+recomputes it. The adversary of the reopened Build round found two further defects
+in the fix round (ko readings refused at the CLI parse gate; the Names rule's
+enforcing test blind to original name forms), fixed by a later commit; the
+acceptance test runs again on that content.
