@@ -1,6 +1,6 @@
 # Ready-made datasets for visual-style vocabulary
 
-Checked 2026-12-24. Data and samples: `/private/tmp/claude-501/s/516558173366/scratchpad/style-research/datasets/`. Scripts: `.../style-research/myscripts/`.
+Checked 2026-12-24. Data and samples: `{scratchpad}/style-research/datasets/`. Scripts: `.../style-research/myscripts/`.
 
 Test set: the 128 "missing" rows of the three research files (photography 48, film-tv 48, animation-print-cg 32).
 Two numbers are given. **Raw** = a label or alias matches after normalisation. **Right sense** = raw minus wrong matches I found by eye.

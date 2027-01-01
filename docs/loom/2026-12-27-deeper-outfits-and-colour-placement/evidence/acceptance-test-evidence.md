@@ -56,7 +56,7 @@ Paths under `/private/tmp/` in the reports below point to temporary files that a
 
 ### Tester A evidence
 
-Tried on ab355d6, own clone at `/private/tmp/claude-501/s/516558173366/scratchpad/acc11/A/copy`.
+Tried on ab355d6, own clone at `{scratchpad}/acc11/A/copy`.
 Setup: `claude plugin validate plugin` passed with warnings; the bundled `ekotoba` command ran without install steps; `tests/test_character_design.py` 29 passed (field structure and sources only; it covers none of the behaviour rows). The full suite was not run.
 
 Method: messages fixed first (`messages.md`), skill and named files read, lookups run with `find`, `show`, `check`, both conversations saved, only then intent and spec read. One tester played the AI and judged it, so this is not an independent judgement of the design quality. No picture tool: all visual judgements are from text.
@@ -225,7 +225,7 @@ No important defect found in this part.
 
 ### Tester D evidence, commit ab355d6
 
-Folder: /private/tmp/claude-501/s/516558173366/scratchpad/acc11/D
+Folder: {scratchpad}/acc11/D
 
 Setup: `git clone` of the work tree, checked out at ab355d6; `copy/` stayed clean. The lookup command ran from the copy without installation. The plugin was not installed through `claude plugin install`.
 Method: user messages were fixed in `messages.md` before play; SKILL.md and the files it names were read; one agent played the AI and judged the result. Intent and spec were read after all conversations were written. Judged from text only; no picture was made. Every tag used in new or changed rows was run through `check` and is in the dataset.
@@ -274,7 +274,7 @@ Tester's own slips, not defects of the skill: in D1 the hair and outline rows of
 
 ### Tester E: row 15 and cold read, commit ab355d6
 
-Clean copy: /private/tmp/claude-501/s/516558173366/scratchpad/acc11/E/copy (git clone, HEAD ab355d6). Loaded and read there.
+Clean copy: {scratchpad}/acc11/E/copy (git clone, HEAD ab355d6). Loaded and read there.
 
 #### Row 15: partly
 
@@ -333,7 +333,7 @@ UI flow cases: none reached, no character was made.
 
 ### Tester F evidence
 
-Tried on commit efb60ff (efb60ff0ce2e1c6b4d13d89f4ca9db3296f0c46f), own clean clone at `/private/tmp/claude-501/s/516558173366/scratchpad/acc11/F/copy`, clean at the end.
+Tried on commit efb60ff (efb60ff0ce2e1c6b4d13d89f4ca9db3296f0c46f), own clean clone at `{scratchpad}/acc11/F/copy`, clean at the end.
 Setup: `claude plugin validate plugin` passed with warnings; the bundled `ekotoba` command ran without installation. No test was run: the full suite is not this tester's, and no behaviour row was checked against the test file.
 
 #### Method and limits
@@ -504,7 +504,7 @@ No fatal or important defect found.
 
 ### Tester I: row 15 and cold read, commit efb60ff
 
-Clean copy: /private/tmp/claude-501/s/516558173366/scratchpad/acc11/I/copy (git clone, HEAD efb60ff). Some files were read from the work tree `outfits`, also at efb60ff with a clean status.
+Clean copy: {scratchpad}/acc11/I/copy (git clone, HEAD efb60ff). Some files were read from the work tree `outfits`, also at efb60ff with a clean status.
 Setup check: `uv run pytest -q tests/test_character_design.py` in the copy: 29 passed. The complete suite was not run.
 Order note: the skill was read before the intent and spec. The packet, tester E's evidence and the diff were read before or beside the skill. No conversation was played, so nothing could be biased by that except the cold read, which is not fully blind.
 

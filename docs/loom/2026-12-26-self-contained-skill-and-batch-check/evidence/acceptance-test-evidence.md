@@ -68,7 +68,7 @@ different: only the last 5, all wrong use with exit 2 ([], search, show, show a 
 
 ## 3. 可以一次檢查多個標籤，每個標籤都有自己的結果。
 
-Setup: `git clone /Users/kouko/GitHub/ekotoba clone`. The old version is a second clone, `base`, at d0cc7f1.
+Setup: `git clone {repo} clone`. The old version is a second clone, `base`, at d0cc7f1.
 `ekotoba` below is `clone/plugin/skills/visual-lexicon/bin/ekotoba`. The complete output of the first
 round is in `out1.txt` in this folder (its `$` lines show the arguments without their quotes).
 
@@ -280,14 +280,14 @@ the usage and exit 2. Without quotes, `ekotoba check cat ears` gives two results
 ## 9. 不能執行程式的 AI 環境，仍可照 skill 的說明直接讀檔查詞。
 
 #### How I tried it
-1. Copied `plugin/skills/visual-lexicon` to `/private/tmp/claude-501/s/516558173366/scratchpad/accept/c/skill`. Read `SKILL.md`, `data/catalogue.json` (its start, and all `file` lines) and `references/styles-and-authors.md`.
-2. Used only `grep`, `cut`, `sort`, `head` and `cat` on `data/`. The main searches are in `/private/tmp/claude-501/s/516558173366/scratchpad/accept/c/greps.sh`. Neither the command nor Python was run before step 5.
+1. Copied `plugin/skills/visual-lexicon` to `{scratchpad}/accept/c/skill`. Read `SKILL.md`, `data/catalogue.json` (its start, and all `file` lines) and `references/styles-and-authors.md`.
+2. Used only `grep`, `cut`, `sort`, `head` and `cat` on `data/`. The main searches are in `{scratchpad}/accept/c/greps.sh`. Neither the command nor Python was run before step 5.
 3. Lookups:
    - `貓耳` in the category files: ek-000137, tag `cat_ears`, aliases `/cat`, `catears`, `nekomimi`.
    - `ジト目`: one line, `visual-basics-face.jsonl`, ek-000852, tag `jitome`, alias `flat_gaze`.
    - Look, words 木漏れ日, 斑駁, 光斑, 樹蔭, dappled: ek-001882 matched all five. `descriptions-amenorira.jsonl` for that id: 「陽光穿過樹葉落下的斑駁光斑」, `confirmed_by` null, so unconfirmed.
    - Style 浮世繪: ek-006463 in `visual-basics-style.jsonl`; same id in `records-styles.jsonl` gave background, traits, `conditions` (empty list = none), techniques ek-000670, ek-006547, ek-006651, and quotes, `verified_by` "ai". Separate descriptions found by id. `show ek-006463`, run afterwards, printed the same values in the parts compared.
-4. Tag check by hand, saved in `/private/tmp/claude-501/s/516558173366/scratchpad/accept/c/predictions.txt` at 21:50:40.
+4. Tag check by hand, saved in `{scratchpad}/accept/c/predictions.txt` at 21:50:40.
 5. At 21:50:42 ran `skill/bin/ekotoba check` with the same 12 tags, each in single quotes. Exit code 1, as documented when some tag is not confirmed.
 
 #### What came back

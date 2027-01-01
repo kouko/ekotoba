@@ -322,10 +322,10 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
         for text in (record[field] or {"not researched": None}).values()
     ) for record in records["styles"])
     for text in (
-        f"共 {words:,} 筆詞彙，分成 {len(categories)} 類", f"共 {creators:,} 位創作者", f"{len(records['styles'])} 筆畫風紀錄",
-        f"其中 {common} 種常用畫風", f"還有 {verified['styles'] - common} 種畫風只查證了特徵",
-        f"{verified['terms']} 個構圖、打光", f"{verified['creators']} 位創作者已查證",
-        f"共 {len(dataset.types)} 筆典型", f"{len(checked)} 項內容中有 {sum(checked)} 項已查證",
+        f"{words:,} vocabulary entries in {len(categories)} categories", f"{creators:,} creators", f"{len(records['styles'])} style records",
+        f"{common} common styles", f"a further {verified['styles'] - common} styles have only their traits verified",
+        f"{verified['terms']} verified composition, lighting", f"{verified['creators']} verified creators",
+        f"{len(dataset.types):,} character types", f"{sum(checked)} of all {len(checked)} items of stock characters are verified",
     ):
         assert text in readme, text
 

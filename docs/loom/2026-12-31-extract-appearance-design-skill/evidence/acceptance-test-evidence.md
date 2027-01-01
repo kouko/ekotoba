@@ -3,9 +3,9 @@
 Tried on 2026-12-31, in a clean copy of the project at b031f41.
 
 ## Environment and method
-- Clean copy: `git clone --shared --no-checkout /Users/kouko/.herdr/worktrees/ekotoba/appearance-design /private/tmp/ekotoba-appearance-acceptance`, followed by detached checkout of b031f4175daa0420be69c8266739ba4f3efd0933. Initial and post-checkout status were clean.
+- Clean copy: `git clone --shared --no-checkout {worktree}/appearance-design /private/tmp/ekotoba-appearance-acceptance`, followed by detached checkout of b031f4175daa0420be69c8266739ba4f3efd0933. Initial and post-checkout status were clean.
 - Existing source-worktree virtual environment was used without modifying it; Python/pytest ran against the detached copy. No dependency installation, external model provider, image generation, installed-plugin update or user vault access occurred.
-- Focused command: `/Users/kouko/.herdr/worktrees/ekotoba/appearance-design/.venv/bin/python -m pytest -q tests/test_appearance_design.py tests/test_character_design.py tests/test_costume_design.py tests/test_color_design.py tests/test_motif_expansion.py`.
+- Focused command: `{worktree}/appearance-design/.venv/bin/python -m pytest -q tests/test_appearance_design.py tests/test_character_design.py tests/test_costume_design.py tests/test_color_design.py tests/test_motif_expansion.py`.
 - Raw completion: `76 passed in 2.20s`. This is a focused subset, not the full suite. File-contract tests establish structural properties only.
 - Actual native source-skill dialogue trials are recorded separately in `appearance-runtime.md` and `character-runtime.md`. They apply the drafted source instructions in isolated directories; they do not establish installed-plugin automatic discovery/routing.
 - The source skill loaded as readable instructions in a fresh native agent, yielded three integrated looks and continued dialogue. This is the loading/usability check, not installation in a host marketplace.

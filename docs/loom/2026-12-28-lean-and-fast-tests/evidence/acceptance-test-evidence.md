@@ -26,7 +26,7 @@ Setup of the tester for lines 2 and 3:
 - Fresh clone, no source snapshots: 78 passed, 3 skipped, 1 failed (`test_a_dropped_minor_text_is_present_in_its_entry`, `FileNotFoundError` under `.cache/`). The README has these files fetched over the network. That was not allowed here, so the worktree's `.cache` (60 MB) was copied in instead; the fetch command itself was not tried.
 - With the snapshots, dataset unchanged: `pytest tests/test_real_dataset.py -n 4 -q` -> `82 passed in 39.46s`.
 - The full suite was not run; another tester owns it.
-- Probe scripts: `/private/tmp/claude-501/s/716787569993/scratchpad/acc-lean-b-scripts/` (`mem.py`, `wrong.py`, `miss.py`, `plant.py`, `lose.py`).
+- Probe scripts: `{scratchpad}/acc-lean-b-scripts/` (`mem.py`, `wrong.py`, `miss.py`, `plant.py`, `lose.py`).
 
 **In memory (`mem.py`).** Each kind of defect was planted in every entry where it can occur, all entries of a kind in one pass, and the ids returned by `changed` (the comparison inside the snapshot test) were compared with the planted ids. The unchanged dataset gave `[]`.
 

@@ -42,35 +42,35 @@
         {
           "severity": "nit",
           "dimension": "deletion-first",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/SKILL.md:26-27",
+          "anchor": "plugin/skills/character-design/SKILL.md:26-27",
           "text": "suggestion (non-blocking): The whole of fields.md (5,952 words) must be read before any field is changed, so a request such as 「把她的頭髮改短」 loads definitions for sections it never touches. The full read is justified for a new character, not for a one-row edit.",
           "fix": "Keep the full read for a new character. For a change or another outfit, require only the opening rules, 'Columns of all tables', and the sections of the rows that change or point to them."
         },
         {
           "severity": "nit",
           "dimension": "inconsistency",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:37",
+          "anchor": "plugin/skills/character-design/references/fields.md:37",
           "text": "nitpick (non-blocking): 'One or two sentences per cell' covers all of 背景, and SKILL.md:67 checks for it, but line 43 says that 在外觀上留下什麼 holds only pointers. Both cannot be met literally; the specific row makes the intent clear.",
           "fix": "Write 'One or two sentences per cell, except 在外觀上留下什麼, which holds pointers' here, and add the same exception to the check in SKILL.md:67."
         },
         {
           "severity": "nit",
           "dimension": "ambiguity",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/SKILL.md:87-91",
+          "anchor": "plugin/skills/character-design/SKILL.md:87-91",
           "text": "issue (non-blocking, if-minor): Two mark cases stay open. A 個性 row with one trait from the user and others from the AI could be one row with a note or two rows. The 印象 row that repeats a word the user called 個性 has no stated mark. Testers chose differently on the first case (one row versus two).",
           "fix": "Add: 'Traits under 個性 with different marks get a row each. A user's 個性 word repeated under 印象 is 你決定的 there too.'"
         },
         {
           "severity": "nit",
           "dimension": "omission",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:177",
+          "anchor": "plugin/skills/character-design/references/fields.md:177",
           "text": "suggestion (non-blocking): SKILL.md:71-72 requires the four habits to be possible in every outfit, but no outfit row may hold a habit that the outfit prevents. The tester had to stretch this row to record a substitute gesture.",
           "fix": "Add to 'Holds': 'and a usual habit that this outfit makes impossible, with what the character does instead'. Leave 手的習慣動作 itself unchanged."
         },
         {
           "severity": "nit",
           "dimension": "ambiguity",
-          "anchor": "/Users/kouko/GitHub/ekotoba/plugin/skills/character-design/references/fields.md:189",
+          "anchor": "plugin/skills/character-design/references/fields.md:189",
           "text": "nitpick (non-blocking): 'if a picture shrinks its area, it looks like another outfit' states an effect on the viewer as certain and has no source. Most other purposes are worded as intent or with 'may' or 'can'. No executor would act wrongly on it.",
           "fix": "Change it to 'if a picture shrinks its area, it can look like another outfit'."
         }

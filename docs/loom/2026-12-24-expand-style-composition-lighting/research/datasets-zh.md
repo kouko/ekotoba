@@ -1,6 +1,6 @@
 # Chinese-original visual style lists: what can be reused
 
-Checked 2026-12-24. "Opened" = file or page fetched and read. "Snippet" = seen only in a search result. Downloads are in `/private/tmp/claude-501/s/516558173366/scratchpad/style-research/datasets-cjk/zh/`. Nothing downloaded was executed.
+Checked 2026-12-24. "Opened" = file or page fetched and read. "Snippet" = seen only in a search result. Downloads are in `{scratchpad}/style-research/datasets-cjk/zh/`. Nothing downloaded was executed.
 
 ## Candidate table
 

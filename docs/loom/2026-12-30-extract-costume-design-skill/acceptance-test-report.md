@@ -1,7 +1,7 @@
 # 拆分獨立服裝與單品設計技能並建立跨技能交接契約 — 驗收報告
 
 Tried on feat/2026-12-30-extract-costume-design-skill at 0c00c36.
-每項如何實測與輸出紀錄：`/Users/kouko/.gemini/antigravity-cli/brain/94f561ed-495f-48b9-a34a-62bf7c9531e0/scratch/acceptance-test-evidence.md`。
+每項如何實測與輸出紀錄：`~/.gemini/antigravity-cli/brain/94f561ed-495f-48b9-a34a-62bf7c9531e0/scratch/acceptance-test-evidence.md`。
 
 ## 你要求的每一條
 

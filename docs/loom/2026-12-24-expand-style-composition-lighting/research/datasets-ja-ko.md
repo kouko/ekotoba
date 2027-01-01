@@ -1,6 +1,6 @@
 # Japanese / Korean native sources for the visual-style vocabulary
 
-Surveyed 2026-12-24. Downloads: `/private/tmp/claude-501/s/516558173366/scratchpad/style-research/datasets-cjk/ja-ko/`.
+Surveyed 2026-12-24. Downloads: `{scratchpad}/style-research/datasets-cjk/ja-ko/`.
 
 **Bottom line.** No Japanese or Korean counterpart to comfyui-stylebook was found (a large, openly licensed style list with descriptions of visible traits). What exists: one tiny Korean CC BY style set, two Korean government term dictionaries (mostly traditional art), and Japanese/Korean Wikipedia. No anime-by-decade or showa-print source was found.
 

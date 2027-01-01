@@ -1,6 +1,6 @@
 # RIKUNO source check
 
-Source: `/Volumes/WD_BLACK P40 1TB/PDF/人物/PDF/[RIKUNO] 日本动漫绘画中的人物设计.pdf`
+Source: RIKUNO 《日本动漫绘画中的人物设计》 (local PDF copy, not in repo).
 
 Read-only inspection on 2026-12-27. 226 PDF pages, image-only. Printed page = PDF page minus 8 for the inspected numbered body pages. Read the front matter and contents, and selected relevant printed pages 2, 6, 9, 18, 38, 50, 54, 68–71, 82–86. This is a targeted chapter inspection, not a complete reading of the book. Pages were rendered with pdftoppm and visually inspected; no text extraction claims.
 
@@ -25,6 +25,6 @@ Our desired outcome is memorable identity across image scales and outfits, not s
 
 ## Applied experiment
 
-See `2026-12-27-motif-trial/notes.md`, `image-prompt.txt`, and `comparison.png`. Three proposals share the narrative core, with different motif systems. Their modern setting constrains exaggeration qualitatively. Neither the F numbers nor the popularity-element percentages were used.
+See `2026-12-27-motif-trial/notes.md` and `image-prompt.txt` (`comparison.png` was a local trial output and is not included in the repo). Three proposals share the narrative core, with different motif systems. Their modern setting constrains exaggeration qualitatively. Neither the F numbers nor the popularity-element percentages were used.
 
 Visual inspection of the generated sheet: A has the intended long narrow outline, repair masses, stepped cropped hair and ring folio; B repeats folded planes at collar, pocket and wallet; C has a broad rust vest, braid and rigid case. All feet and separate face studies are visible. Deviations: A's folio is portrait rather than the requested landscape format; C holds both handles rather than leaving one free, losing the handover signal. Faces share substantial construction despite eyebrow/hair differences. The three mouths remain similarly flat, so facial differentiation is still weak. No pure silhouette, grayscale, timed recognition, outfit-transfer or repeat-generation test has been performed. The concepts differ visibly; superiority over prior workflows remains unestablished.

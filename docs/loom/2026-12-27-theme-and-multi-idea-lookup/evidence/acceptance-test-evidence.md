@@ -153,7 +153,7 @@ E show ek-010026   → ek-010026	無動漫標籤	已確認 / 中文名稱：玻�
 
 ## 10. 一次查 40 個想法，比逐一查詢明顯更快完成。
 
-- How I tried it: `python3 -B /private/tmp/claude-501/s/516558173366/scratchpad/accept-theme/b/try.py`: one `find` with 40 different ideas, all 40 separate `search` calls, then the same `find` again, back to back. No sampling or scaling.
+- How I tried it: `python3 -B {scratchpad}/accept-theme/b/try.py`: one `find` with 40 different ideas, all 40 separate `search` calls, then the same `find` again, back to back. No sampling or scaling.
 
 ```
 load (14.91, 8.27, 6.19)
@@ -169,8 +169,8 @@ load (17.17, 10.23, 7.05)
 
 ## 11. 只複製查詞 skill 的資料夾到別的位置，也能離線查詞。
 
-- How I tried it: copied only `plugin/skills/visual-lexicon`; working directory `/`; `sandbox-exec` profile `(version 1)(allow default)(deny network*)(deny file-read* (subpath "/Users/kouko/GitHub/ekotoba"))`.
-- Controls under the same profile: `curl https://example.com` gave `Could not resolve host`, exit 6; `ls /Users/kouko/GitHub/ekotoba` gave `Operation not permitted`, exit 1.
+- How I tried it: copied only `plugin/skills/visual-lexicon`; working directory `/`; `sandbox-exec` profile `(version 1)(allow default)(deny network*)(deny file-read* (subpath "{repo}"))`.
+- Controls under the same profile: `curl https://example.com` gave `Could not resolve host`, exit 6; `ls {repo}` gave `Operation not permitted`, exit 1.
 - Input: `<copy>/bin/ekotoba find '雨傘|umbrella' '路燈|街灯|lamppost' 'zzqx不存在'`
 - Output (first line of each idea's results; the rest is trimmed), exit 1 as documented when an idea finds nothing, 1.408 s total:
 

@@ -3,13 +3,13 @@
 - Branch: `feat/2026-12-30-extract-color-design-skill`
 - HEAD: `4cacad812840c5c1f0a38687ade2a58a24053811` (`4cacad8`)
 - Base: `f3ea165294cb4a5dd970a92e9ebb945fd4c9fc09`
-- Working directory: `/Users/kouko/GitHub/ekotoba`
+- Working directory: `{repo}`
 
 ## Targeted Test Execution
 
 Command:
 ```bash
-cd /Users/kouko/GitHub/ekotoba && uv run pytest -q tests/test_color_design.py tests/test_costume_design.py tests/test_character_design.py tests/test_motif_expansion.py tests/test_plugin.py
+cd {repo} && uv run pytest -q tests/test_color_design.py tests/test_costume_design.py tests/test_character_design.py tests/test_motif_expansion.py tests/test_plugin.py
 ```
 
 Result:

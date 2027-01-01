@@ -1,6 +1,6 @@
 # Ready-made vocabularies: industrial/product design and fashion design
 
-Checked 2026-12-25. Downloads: `/private/tmp/claude-501/s/516558173366/scratchpad/next-round/product-fashion/` (nothing executed). "Counted" = I counted the file or query; "claimed" = the source's own figure.
+Checked 2026-12-25. Downloads: `{scratchpad}/next-round/product-fashion/` (nothing executed). "Counted" = I counted the file or query; "claimed" = the source's own figure.
 
 ## Conclusion
 - **Getty changed its licence.** data.getty.edu/vocabularies/docs (dated 2026-12-03) says the data is CC0, with full CSV downloads. The repo's earlier research records ODC-By. AAT + ULAN are now the backbone for zh-Hant terms and designer names.
