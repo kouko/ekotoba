@@ -1,6 +1,6 @@
 ---
 name: design-flow
-description: Thin orchestration for design work - brief with success criteria, stage gates with verdicts, decision records, and change discipline - called by domain skills (character-design, concept-design, costume-design, environment/prop when they exist) or directly for project-level work spanning multiple assets. Owns when decisions lock and how they are recorded; never designs the asset itself. Use when a design task will be reused, handed off, or revised across sessions; skip for one-off casual images.
+description: Decision discipline for design work that will be reused, handed off, or revised across sessions - opens a brief with checkable success criteria and constraint lanes （必須／狙い／余地）, runs stage gates G0-G4 with PASS/CONCERNS/FAIL verdicts, records decisions with rejected alternatives, and governs change-after-lock. Domain skills (character-design, appearance-design, concept-design, costume-design) call it at open, direction choice, lock, and change; users invoke it directly for project-level work spanning multiple assets, or with requests such as 「先開 brief」「過閘門」「記錄決策」「方向鎖定」「改方向會波及什麼」「brief を作って」「ゲートを通して」「design brief first」「lock the direction」. It never designs the asset itself and never selects a direction unless delegated. Skip for one-off casual images and single-session work with no reuse or handoff.
 ---
 
 # design-flow
