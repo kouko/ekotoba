@@ -1,6 +1,6 @@
 ---
 name: appearance-design
-description: Design only how a person looks, without needing a story, and optionally save an ordinary character file. Use for 「先設計長相」「先做素體」「先不要故事」「素体を作りたい」, face, build or avatar design in words. Not for figurines, garments, full characters with stories, or editing saved characters; those go to character-design or costume-design as appropriate. Produces text settings, not pictures or image prompts.
+description: Design how a person looks without needing a story, including optional basic expressions and a representative pose, and optionally save an ordinary character file. Use for 「先設計長相」「先做素體」「先不要故事」「素体を作りたい」, face, build or avatar design in words. Not for figurines, garments, full characters with stories, or editing saved characters; those go to character-design or costume-design as appropriate. Produces text settings, not pictures or image prompts.
 ---
 
 # Appearance design
@@ -22,7 +22,12 @@ lookup, repair no rows, and neither ask to save nor save. Reuse supplied
 applicable results; skip checks with open supporting rows and all checks after
 「先這樣」. This mode ends on return, before the design workflow below.
 
-Otherwise start directly with about three integrated looks, even with no idea yet. Each
+For a request limited to basic expressions or a representative pose with
+settled appearance supplied, keep that appearance immutable and propose only
+the requested visible variations under "Choose and refine". Invent no new
+whole-look alternatives and require no variant count. `[own suggestion]`
+
+For other design requests, start directly with about three integrated looks, even with no idea yet. Each
 has a stable label, visual appeal, concrete differences and a trade-off. Cover
 face and features, hair, hair/eye/skin colours, make-up when wanted, body marks,
 build and head-to-body proportions, resting expression and fixed accessories.
@@ -72,6 +77,16 @@ raise conflicts as concrete suggestions and retain unrelated choices.
 「其他都你決定」 delegates the remainder, retaining fixed choices. Neither
 permits saving. Skipped choices stay 還沒決定.
 
+When basic expressions or a representative pose are wanted, offer visible
+alternatives within this same propose/select/refine flow, without a new
+mandatory stage or count. Describe expressions by brow/eye/mouth changes and
+the pose by weight, shoulders, neck and silhouette; retain fixed construction
+and decision marks. The user can choose, adjust or skip either; skipped items
+stay 還沒決定. Ask no biography questions and add no identifying mark to fill
+an expression or pose. Preserve any supplied marks unchanged. Reusable variants
+are choices for later use, not states every picture must show simultaneously.
+`[own suggestion]`
+
 「先這樣」 stops proposals and lookup; show current settings with open items.
 「先存」 follows saving below before more lookup. Resume at the first open
 decision with prior choices intact; store no menus or stage logs.
@@ -84,6 +99,7 @@ Read only the needed methods:
 |---|---|
 | Build, proportions, outline and leading line | `references/body.md` |
 | Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md` |
+| Resting expression, optional basic expressions and representative pose | `references/expression-and-pose.md` |
 | Field meanings and shared character format | `references/fields.md` |
 | File to fill | `templates/appearance-file.md` |
 
@@ -91,7 +107,9 @@ The methods retain full-character examples for later callers. In this skill,
 choose a leading line from the selected visual direction or supplied context,
 or choose none; apply it only to the person's own parts, leaving clothes open.
 Describe resting expression by brows, lids and mouth under 平常的習慣 / 表情;
-leave stance, gaze and hand habits open. Do not add a scar solely for
+keep it distinct from the optional expression repertoire and representative
+pose. Leave gaze and hand habits open unless supplied; story-led habits belong
+to character-design. Do not add a scar solely for
 recognition; prefer an existing facial feature's distinctive form. User-given
 and existing marks need no invented cause; AI-added acquired marks require
 established circumstances. Never sexualise a minor.
@@ -153,7 +171,8 @@ and drawing style. Make-up and optional features may be absent; add no default
 scar or mole. Show open rows honestly, not alternatives disguised as settled.
 
 When called by character-design, return settled rows word for word, their
-decision marks, check results, hair length and shoulder drape, fixed head/ear/
+decision marks (including selected expressions and representative pose), check
+results, hair length and shoulder drape, fixed head/ear/
 neck accessories, and marks that must stay visible. Return without a separate
 save question; the caller continues to costume-design and owns final saving.
 

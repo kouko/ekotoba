@@ -24,7 +24,7 @@ def test_compatible_file():
             assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
 
 
-@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md"])
+@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md", "expression-and-pose.md"])
 def test_single_home_with_sources(name):
     assert not (CHARACTER / "references" / name).exists()
     assert unsourced((SKILL / "references" / name).read_text()) == []

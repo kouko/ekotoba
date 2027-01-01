@@ -106,7 +106,8 @@ Before showing completed settings, check:
 - No decided value remains "A or B"; every row needing lookup has a result and
   every 找不到 had a second search.
 - The finished description supports the selected main appeal and retains all
-  user-fixed conditions. Rows agree. Imagine the four usual habits together in each outfit with its
+  user-fixed conditions. Rows agree. Compare the usual habits and each selected
+  expression/pose variant separately in each outfit with its
   carried objects. Each hand does one thing at a time, or says when. Clothing
   does not hide what must show, or names the layering or deliberate hiding.
 - The six applicable design checks: obtain or reuse the same-white-shirt,
@@ -145,7 +146,10 @@ Selecting refinement is not consent to save.
 - A row of pointers has the mark of the features it names; under 印象, that of the impression. If a
   row would join items with different marks, make two; under 背景 they still count as one field.
 
-**What stays out.** The file holds only what lasts from picture to picture. If the user mentions
+**What stays out.** The file holds lasting settings and an explicitly selected
+reusable expression/pose repertoire. Variants are alternatives for later use,
+not states required in every picture or all at once; preserve the resting
+expression separately. If the user mentions
 the mood, camera, light, weather or place of one picture, leave it out and say that it is for
 planning that picture. Leave out a drawing style too: say that it is chosen when the prompt
 is written. If a mood is how the character usually is, it belongs in the file.
@@ -171,7 +175,8 @@ ask a separate field question only when its missing fact blocks the current deci
 | Build, proportions, face, hair, make-up, marks, fixed accessories and hair/eye/skin colour | Invoke `appearance-design` by skill name (see "Appearance delegation") |
 | Unless plain: life and occasion, carried objects, style, outfit method, cut, details and wear; another outfit | Invoke `costume-design` by skill name (see "Costume delegation") |
 | 常用色, the colours of each outfit and their places | `references/colour.md` |
-| Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
+| Basic expressions, mixed expressions and representative pose | Invoke `appearance-design` by skill name (see "Appearance delegation") |
+| Story-led gaze and hand habits | Apply the settled person and "Shared decisions"; preserve returned appearance choices |
 | Recognition checks, during final checks rather than as a question | `references/concept.md` |
 | A sheet for an illustrator, only when asked | `references/artist-sheet.md` |
 
@@ -180,10 +185,17 @@ ask a separate field question only when its missing fact blocks the current deci
 After the person and appeal are settled, invoke `appearance-design` by skill name
 for open appearance choices. Never cross-read its internal files. Pass the person,
 appeal, world, fixed and open choices, decision marks and desired roughness. It
-owns appearance proposals, motif expansion, palette exploration and the checks
+owns appearance proposals, optional basic expressions and representative pose,
+motif expansion, palette exploration and the checks
 that need no outfit. Begin outfit design only after the appearance is settled.
 Keep returned appearance rows word for word with their decision marks; pass its
 hair length/drape, fixed accessories and must-show marks to costume design.
+This includes returned expression/pose rows and their decision marks: reuse
+them without asking the same choice again. If only expressions or pose remain
+open, delegate that bounded choice with the settled appearance immutable;
+request no new whole-look alternatives. Preserve open/skipped rows too.
+Character-design retains story-led gaze/hand habits and narrative acting;
+one-picture states stay in that picture's planning, not this reusable file.
 
 Plain characters and local edits to saved characters keep their existing short
 paths without invoking `appearance-design`. Already fully-fixed looks need no

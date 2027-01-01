@@ -5,8 +5,10 @@
 Enter with the selected direction and structure settled. Complete only the
 remaining surface decisions and verify the selected character. The stage
 structure is `[own suggestion]`; use `colour.md` for palette and colour placement,
-`costume-design` (invoked by skill name) for remaining outfit decisions and
-`expression-and-pose.md` for story-led habits. Appearance is already settled;
+`costume-design` (invoked by skill name) for remaining outfit decisions; derive
+story-led gaze/hand habits from the settled person under shared decisions.
+Basic expressions and representative pose belong to `appearance-design`,
+invoked by name for a remaining open choice only. Appearance is already settled;
 reopen an affected appearance decision only through `appearance-design` by name.
 
 ## Output

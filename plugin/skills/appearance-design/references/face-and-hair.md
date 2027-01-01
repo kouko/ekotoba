@@ -1,6 +1,6 @@
 # Face and hair
 
-Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; the reason comes from the person. `[own suggestion]` The resting expression is settled by this skill; other expressions belong to character-design.
+Use this file to choose the fixed features of the face and the hair. Every impression here is a tendency, not a rule; use the supplied visual goal without inventing a personality. `[own suggestion]` This skill also owns optional basic expressions through `expression-and-pose.md`; keep their changes separate from the fixed face.
 
 ## From personality to face and hair
 

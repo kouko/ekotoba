@@ -26,19 +26,14 @@ charter: 1.1
 - Risk: method content duplication with face-and-hair.md; agent-decided to enrich existing files
 
 **W1-02 Adapt expression and pose ownership without story requirements**  after: W1-01  acceptance: 3,4
-- Files: plugin/skills/appearance-design/SKILL.md (entry), plugin/skills/character-design/SKILL.md, plugin/skills/character-design/references/expression-and-pose.md → plugin/skills/appearance-design/references/expression-and-pose.md, tests/test_appearance_design.py, tests/test_character_design.py
+- Files: plugin/skills/appearance-design/SKILL.md (entry), plugin/skills/character-design/SKILL.md, plugin/skills/character-design/references/stage-02-exploration.md, plugin/skills/character-design/references/stage-03-development.md, plugin/skills/character-design/references/stage-04-refinement.md, plugin/skills/character-design/references/expression-and-pose.md → plugin/skills/appearance-design/references/expression-and-pose.md, tests/test_appearance_design.py, tests/test_character_design.py
 - Test: A3 positive: pointer-row; boundary: no-duplicate. A4 positive: marks-preserved; negative: no-overwrite.
 - Risk: adapt inherited biography prompts to visible optional choices; fix moved relative links and define book source short-titles; keep one method owner, delegate through its public entry
 
-**W2-01 Update template with expression and pose rows**  after: W1-01,W1-02  acceptance: 5,6
-- Files: plugin/skills/appearance-design/templates/appearance-file.md, plugin/skills/character-design/templates/character-file.md, tests/test_appearance_design.py
-- Test: A5 positive: template-rows; boundary: old-file-read. A6 positive: text-base; negative: no-scope-creep.
-- Risk: template format change could break existing files; insert rows in existing sections
-
-**W2-02 Update fields.md to document new rows**  after: W2-01  acceptance: 5
-- Files: plugin/skills/appearance-design/references/fields.md, plugin/skills/character-design/references/fields.md, tests/test_appearance_design.py
-- Test: A5 positive: fields-doc; boundary: old-format-doc.
-- Risk: none; documentation update only
+**W2-01 Save optional expressions and pose in the ordinary-file contract**  after: W1-01,W1-02  acceptance: 5,6
+- Files: plugin/skills/appearance-design/templates/appearance-file.md, plugin/skills/character-design/templates/character-file.md, plugin/skills/appearance-design/references/fields.md, plugin/skills/character-design/references/fields.md, tests/test_appearance_design.py
+- Test: A5 positive: template-and-field-rows; boundary: old-file-read. A6 positive: text-base; negative: no-scope-creep.
+- Risk: agent-decided: templates and their field definitions are one ordinary-file contract; insert optional rows in existing sections, preserving old files and distinguishing reusable variants from defaults
 
 **W3-01 Create standalone impression-combinations.md catalogue**  after: W1-01,W3-02  acceptance: 7
 - Files: plugin/skills/appearance-design/references/impression-combinations.md, plugin/skills/appearance-design/references/face-and-hair.md, plugin/skills/appearance-design/SKILL.md (entry), tests/test_appearance_design.py
@@ -50,8 +45,8 @@ charter: 1.1
 - Test: A8 positive: research-entries; boundary: no-unverified-rules.
 - Risk: research may not produce usable rules; agent-decided: explicit no-source record acceptable
 
-**W4-01 Publish matching skill documentation and release metadata**  after: W1-02,W2-01,W2-02,W3-01,W3-02  acceptance: 6
-- Files: README.md, plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json
+**W4-01 Publish matching skill documentation and release metadata**  after: W1-02,W2-01,W3-01,W3-02  acceptance: 6
+- Files: README.md, README.zh-TW.md, README.ja.md, plugin/.claude-plugin/plugin.json, .claude-plugin/marketplace.json
 - Test: A6 positive: documented-text-base; boundary: no-image-promise.
 - Risk: agent-decided: follow existing release/version conventions only; installed caches remain untouched
 
@@ -71,3 +66,6 @@ charter: 1.1
 - Exercise three complete candidates and compare concrete face/feature/full-hair relations; check every supplied fixed value and decision mark through refinement, stop, early save and character-design continuation. Include plain, dense and no-impression briefs; reports distinguish text assessment from image evidence.
 - Validate every local source target introduced or rewritten by this change. Independently inspect three method-to-source mappings covering face, hair and makeup; catalogue entries expose sourced construction separately from authored impression interpretations and counterexamples.
 - Exercise expression and pose selection, skip, pause, ordinary-file save, existing-name refusal, older file continuation and variant-not-default behavior. Use the existing focused test files for structural contracts; cold acceptance owns conversation quality, not string tests.
+
+- W1-02 caller discovery: three character stage references directly read the moved method. Migrate those callers to the same public appearance entry, preserving their story/outfit/one-picture boundaries; retaining a duplicate or crossing sibling internals would defeat the single-owner decision.
+- Agent-decided: merged template rows and matching field definitions into W2-01 because they form one ordinary-file contract and must agree; removed the duplicate W2-02 task rather than temporarily publishing contradictory field guidance. Release documentation follows the existing three-language README set; plugin metadata has no version field, so no new versioning scheme is introduced.

@@ -211,7 +211,7 @@ def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
     "concept.md", "body.md", "face-and-hair.md", "colour.md", "expression-and-pose.md", "artist-sheet.md",
 ])
 def test_every_section_of_a_method_file_has_a_source(name):
-    owner = APPEARANCE if name in {"body.md", "face-and-hair.md"} else SKILL
+    owner = APPEARANCE if name in {"body.md", "face-and-hair.md", "expression-and-pose.md"} else SKILL
     path = owner / "references" / name
 
     assert path.is_file(), f"{name} does not exist"
