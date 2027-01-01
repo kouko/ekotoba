@@ -10,10 +10,20 @@ def test_gates_and_verdicts_present():
         assert token in SKILL
 
 
-def test_execution_rules_close_review_gaps():
-    for token in ["Light vs skip", "File locations", "Gate judge",
-                  "CONCERNS vs FAIL", "Waive", "Small changes after lock"]:
+def test_execution_rules_distributed_not_appendix():
+    assert "## Execution rules" not in SKILL
+    for token in ["Light vs skip", "Gate judge", "CONCERNS vs FAIL",
+                  "Waive", "Small changes after lock", "measurement method"]:
         assert token in SKILL
+
+
+def test_caller_contract_before_brief():
+    assert SKILL.index("## Caller contract") < SKILL.index("## The brief")
+
+
+def test_brief_criteria_have_measurement_method():
+    assert "Measurement method" in BRIEF
+    assert "never must" in BRIEF
 
 
 def test_templates_cover_ownership_and_all_gates():

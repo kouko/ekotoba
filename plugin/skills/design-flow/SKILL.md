@@ -23,6 +23,20 @@ If the caller cannot reach this skill, it proceeds with its own flow and
 notes that gates did not run; this skill is an enhancement layer, never a
 dependency that blocks design work.
 
+Light vs skip: a one-off image with no reuse, handoff, or later revision
+does not engage this skill at all. Light scope is for a single picture
+whose direction choice still matters (will be shown, compared, or revised
+once): 3-line brief plus G0+G1.
+
+## Caller contract
+
+Domain skills call at four moments: open (brief), direction choice (G1),
+lock (G2/G3), and change-after-lock. The caller passes: asset type, scope,
+fixed/open choices, and the current proposal summary. This skill returns:
+verdict token, unmet tests if any, and the record entry to file. It does
+not select directions, edit designs, or advance the caller's stage unless
+the user explicitly delegated that decision.
+
 ## The brief
 
 Open every engagement by fixing the brief (`templates/brief.md`):
@@ -49,6 +63,17 @@ Constraints go in three lanes, kept separate from ownership marks
 Plus a ban list: known cliches and reflex answers for this brief, named
 before divergence starts.
 
+Brief and record files: standard/project briefs and decision records live
+beside the asset file as `<asset>-brief.md` and
+`<asset>-decision-record.md` in the caller's working folder; the caller
+writes them, this skill supplies content. Light scope writes the G1
+rejected-direction note into the same brief file - light has no separate
+decision record, not no record.
+
+Each success criterion states its measurement method (how it will be
+checked: at what size, against what, by whom). A criterion with no
+measurement method is recorded in the aim lane, never as must.
+
 ## Gates
 
 Each gate asks exactly one question. Between gates the domain skill works
@@ -68,6 +93,23 @@ if the user does not respond to a gate summary within the agreed window,
 treat as reviewed only when that was agreed at G0; otherwise
 wait. Never invent approval.
 
+- Gate judge: the user judges gates, or the agent when explicitly
+  delegated; the verdict and judge are recorded together.
+- CONCERNS vs FAIL: FAIL when a must-lane constraint or a success
+  criterion is unmet; CONCERNS only when all musts and criteria pass but a
+  named aim-lane or quality concern remains.
+- G0 completeness: purpose, receiver, delivery spec, criteria with
+  measurement methods, lanes, and ban list are all required; missing any
+  is FAIL.
+- G1 completeness: PASS requires the full five-field record (decision,
+  criterion-linked reason, rejected with reasons, decider, revisit-if),
+  not only the choice.
+- Waive: a criterion may be waived only by the user (or explicit
+  delegation) with reason recorded; a must-lane constraint cannot be
+  waived at a gate - changing it reopens G0.
+- Silence: without an agreed silence rule, remind once, then wait; never
+  treat silence as approval.
+
 ## Decision record
 
 At G1 and later, append to the asset's decision record
@@ -82,6 +124,8 @@ At G1 and later, append to the asset's decision record
 Rejected alternatives stay rejected in later rounds unless revisit-if
 fires. Do not re-propose them under a new name.
 
+The record entry includes the gate verdict and who judged it.
+
 ## Revision discipline
 
 - About two revision rounds per stage: round one fixes direction-level
@@ -93,40 +137,6 @@ fires. Do not re-propose them under a new name.
   adjective feedback ("more elegant") into contrast options or a ranking
   task before acting on it.
 
-## Caller contract
-
-Domain skills call at four moments: open (brief), direction choice (G1),
-lock (G2/G3), and change-after-lock. The caller passes: asset type, scope,
-fixed/open choices, and the current proposal summary. This skill returns:
-verdict token, unmet tests if any, and the record entry to file. It does
-not select directions, edit designs, or advance the caller's stage unless
-the user explicitly delegated that decision.
-
-## Execution rules
-
-- **Light vs skip**: a one-off image with no reuse, handoff, or later revision
-  does not engage this skill at all. Light scope is for a single picture whose
-  direction choice still matters (will be shown, compared, or revised once):
-  3-line brief plus G0+G1, and the G1 rejected-direction note is written into
-  that same brief file - light has no separate decision record, not no record.
-- **File locations**: standard/project briefs and decision records live beside
-  the asset file as `<asset>-brief.md` and `<asset>-decision-record.md` in the
-  caller's working folder; the caller writes them, this skill supplies content.
-- **Gate judge**: the user judges gates, or the agent when explicitly
-  delegated; the verdict and judge are recorded together.
-- **CONCERNS vs FAIL**: FAIL when a must-lane constraint or a success
-  criterion is unmet; CONCERNS only when all musts and criteria pass but a
-  named aim-lane or quality concern remains.
-- **G0 completeness**: purpose, receiver, delivery spec, criteria, lanes, and
-  ban list are all required; missing any is FAIL.
-- **G1 completeness**: PASS requires the full five-field record (decision,
-  criterion-linked reason, rejected with reasons, decider, revisit-if), not
-  only the choice.
-- **Waive**: a criterion may be waived only by the user (or explicit
-  delegation) with reason recorded; a must-lane constraint cannot be waived
-  at a gate - changing it reopens G0.
-- **Small changes after lock**: a change that alters no success criterion,
-  must-lane item, or locked direction is execution detail, no gate; anything
-  else is change-after-lock with ripple cost first.
-- **Silence**: without an agreed silence rule, remind once, then wait; never
-  treat silence as approval.
+- Small changes after lock: a change that alters no success criterion,
+  must-lane item, or locked direction is execution detail, no gate;
+  anything else is change-after-lock with ripple cost first.
