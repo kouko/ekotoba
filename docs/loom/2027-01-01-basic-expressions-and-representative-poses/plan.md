@@ -54,10 +54,10 @@ charter: 1.1
 - one task per module boundary — taken
 
 ## Risks
-1. Method content duplication between appearance-design and face-and-hair.md — resolved by enriching existing files, not creating a compatibility matrix (agent-decided per design decision #37).
+1. Method content duplication between appearance-design and face-and-hair.md — resolved by enriching existing files, not creating a compatibility matrix (agent-decided per spec REQ-1/REQ-2).
 2. Expression/pose mark ambiguity — clarified in REQ-3: no identifying mark (痣/傷疤/刺青) added to expression/pose rows; 誰決定's marks follow REQ-4/REQ-5 normally (spec fix applied).
 3. Research may not produce usable catalogue entries — accepted: explicit no-source record satisfies Acceptance #8.
-4. Impression catalogue could expand unboundedly — guarded by research authorization constraint (Constraint #53): only locs, age/face diversity, hair-texture cases are in scope for catalogue expansion this round.
+4. Impression catalogue could expand unboundedly — guarded by research authorization constraint (the intent Constraints and spec REQ-8): only locs, age/face diversity, hair-texture cases are in scope for catalogue expansion this round.
 
 ## Handoff repair
 - Agent-decided: corrected missing and shortened paths to existing plugin locations; W1-01 owns relational method content, not duplicated entry prose. No user-visible requirement changed. W3-02 research precedes final W3-01 catalogue population; research and unrelated expression work may run independently, producer/consumer edits stay sequential. Existing protected tests: tests/test_appearance_design.py and tests/test_character_design.py; preserve all exercised stop, ownership, save and handoff cases, extending expression ownership coverage only for the confirmed change.

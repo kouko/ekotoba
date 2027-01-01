@@ -22,6 +22,19 @@ def test_compatible_file():
         expected = tables(character[heading])
         for row in tables(body):
             assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
+    for owner, template in ((SKILL, appearance), (CHARACTER, character)):
+        definitions = sections((owner / "references/fields.md").read_text())
+        for heading, required in {
+            "平常的習慣": {"代表姿態（可省略）"},
+            "表情（可省略）": {"單一表情（可省略）", "混合表情（可省略）"},
+        }.items():
+            rows = {row["項目"]: row for row in tables(template[heading])}
+            defined = {row["項目"]: row for row in tables(definitions[heading]) if "項目" in row}
+            assert required <= rows.keys()
+            for name in required:
+                assert rows[name]["誰決定的"] == "還沒決定"
+                assert rows[name]["詞彙庫的詞：標籤（結果）"] == "—"
+                assert all(defined[name].values())
 
 
 @pytest.mark.parametrize("name", ["face-and-hair.md", "body.md", "expression-and-pose.md"])

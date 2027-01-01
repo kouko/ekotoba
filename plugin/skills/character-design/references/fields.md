@@ -7,6 +7,7 @@ What each field of `../templates/character-file.md` is for, what it holds, what 
 - "What it is for" says what the field changes in a picture or in later work. Use it to judge what is worth writing and how exact it must be. *Guides only* means that the field shapes other fields or decisions and is not itself written into the description of a picture.
 - If two rows that hold features would have the same name, each adds what it is, 「固定配件（眼鏡）」, and a pointer uses that whole name.
 - Words in `{ }` show a form. Fill them from this character; never copy them.
+- Older files without optional expression/pose rows remain usable unchanged. Preserve explicitly skipped requested rows as 還沒決定; otherwise unused optional rows may be absent. Add no migration or automatic rewrite.
 
 ## Columns of all tables
 
@@ -15,7 +16,7 @@ A column that only one section has, or that means something else there, is defin
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
 | 內容 | Gives the other sections and later skills one fact to build on instead of guesses | The fact that the row asks for | A look in full → the section of that part; here only a pointer to it | A plain fact, in a few words unless the row says otherwise |
-| 看得見的特徵 | What a picture is drawn from. Left vague, every picture fills the gap in another way | What a viewer can see in a picture. In every section above 服裝, only what is true in every outfit | A bare impression or trait → 印象, 個性. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline → that outfit, also when the user named it. If it is always worn or carried → 固定配件 | The part and its form, exact enough to draw it the same way twice. Name a colour, not only "calm colours" |
+| 看得見的特徵 | What a picture is drawn from. Left vague, every picture fills the gap in another way | A visible lasting feature applicable across outfits, or an explicitly selected reusable expression/pose variant used only when chosen | A bare impression or trait → 印象, 個性. What one outfit alone has, such as a collar, a tool, a colour or a shape in the outline → that outfit, also when the user named it. If it is always worn or carried → 固定配件 | The part and its form, exact enough to draw it the same way twice. Name a colour, not only "calm colours" |
 | 誰決定的 | Tells the AI what it may not change by itself, and the user what was invented. Guides only | Who decided the content of the row | How well a word fits → the last column | Exactly one of the three marks in the template's note |
 | 詞彙庫的詞：標籤（結果） | Makes the wording more exact, and gives the skill that writes a prompt a checked tag instead of a guessed one. The word may enter a picture description, the tag and the result do not | The dataset's word for the content, its tag and one result | Your own description → the content of the row | As "Look words up" says; — if there is nothing to look up, or the row only points or is 還沒決定 |
 
@@ -147,11 +148,16 @@ Things worn or carried in every outfit, including worn horn accessories (or unde
 
 ## 平常的習慣
 
-What the character does when nothing special happens, each as something that can be seen. Fill the first four rows; they must be possible at the same time.
+The usual stance, gaze, resting expression and hand habits describe what happens
+when nothing special happens and, when settled, must be possible together.
+The representative pose is an optional reusable alternative, assessed
+separately rather than required together with the usual stance or in every
+picture. Preserve open/skipped choices and their decision marks.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
 | 站姿 | Gives a full-body picture this person's stance, and other poses a base | How the body is held while standing: weight, back, shoulders, feet, arms at rest | What the hands do → 手的習慣動作. The build → 體型. A pose of one picture → stays out | Body parts and where they are, in plain words |
+| 代表姿態（可省略） | Preserves an optional reusable pose without replacing the usual stance | A selected weight, shoulder, neck/head and silhouette arrangement; feet/arms where relevant | The usual default → 站姿. A scene-specific action or sequence → stays out. Body proportions → 體型 | Visible relationships, one row per chosen variation with its own decision mark; not required in every picture. Keep skipped requested choices 還沒決定; omit if unused |
 | 視線 | Decides where head and eyes turn when a picture says nothing about it, and how the character meets other people | Where the character usually looks when someone is there, and the angle of the head | The shape of the eyes → 眼型. The feeling in the face → 表情 below | Direction, then head. How far the lids are open stands here or in 表情, not in both |
 | 表情 | The face to use when a picture names no emotion; without it a default smile may appear | The usual face, when nothing happens | The shape of the brows → 平常的眉型. Any other expression → the section 表情 | What brows, lids and mouth do, not only the name of a feeling. If it is a mix, also the emotions, which one leads and which part shows each, in the forms of 混合表情 and 情緒 |
 | 手的習慣動作 | Gives idle hands something of this person's to do, and shows which hand must be free | What the hands do again and again when idle or nervous, or as a usual action, such as a streamer's wave | How the arms rest → 站姿. An action of one picture → stays out. The object they touch, in full → its own row | Which hand, what it touches and how; also when, if it is not always. One row per action |
@@ -159,12 +165,16 @@ What the character does when nothing special happens, each as something that can
 
 ## 表情（可省略）
 
-Expressions typical of the character, or asked for by the user. The usual one stands under 平常的習慣, and one that the user asks for does not replace it. An emotion of one picture stays out. Leave the section out if there are none.
+Explicitly selected reusable expressions, each used when that variant is wanted.
+The usual face stays under 平常的習慣; variants do not replace it and are not
+required together or in every picture. A scene's passing emotion stays out
+unless the user selects it for reuse. No set or number is mandatory. Preserve
+skipped requested rows as 還沒決定; omit unused rows/section when none are wanted.
 
 | 項目 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|
-| 單一表情（可省略） | Lets a picture that calls for this emotion show it in this person's way, not in the common one | An expression of one emotion | A mix → 混合表情 | One row per expression. Leave out if there is none |
-| 混合表情（可省略） | Keeps an intended contradiction in the face from being corrected as a mistake | An expression that mixes emotions on purpose; it is not a mistake | Two expressions at different times → a row each | One row per expression. In each part of the face write which emotion it shows, 「{看得見的樣子}（{情緒}）」. Leave out if there is none |
+| 單一表情（可省略） | Lets a picture that calls for this emotion show it in this person's way, not in the common one | An expression of one emotion | A mix → 混合表情 | One row per expression. Leave out if unused; keep a skipped requested choice 還沒決定 |
+| 混合表情（可省略） | Keeps an intended contradiction in the face from being corrected as a mistake | An expression that mixes emotions on purpose; it is not a mistake | Two expressions at different times → a row each | One row per expression. In each part of the face write which emotion it shows, 「{看得見的樣子}（{情緒}）」. Leave out if unused; keep a skipped requested choice 還沒決定 |
 
 | 欄 | What it is for | Holds | Does not hold | How to write |
 |---|---|---|---|---|

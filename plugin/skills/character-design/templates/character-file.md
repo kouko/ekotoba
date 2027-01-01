@@ -5,6 +5,7 @@ For the AI. Remove every comment from the finished file.
 - What each field holds, and how it is written, stands in `../references/fields.md`. Read it first.
 - Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
 - Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
+- Keep explicitly skipped requested expression/pose rows as 還沒決定. Selected variants are alternatives for reuse, not a replacement for the resting expression or a requirement in every picture.
 - 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
 - A result in the last column is one of: 已確認, 只是相近, 找不到, 未確認.
 - Keep the two sentences that stand outside the comments, about left and right and about 印象.
@@ -95,6 +96,7 @@ For the AI. Remove every comment from the finished file.
 | 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
 |---|---|---|---|
 | 站姿 | | 還沒決定 | — |
+| 代表姿態（可省略） | | 還沒決定 | — |
 | 視線 | | 還沒決定 | — |
 | 表情 | | 還沒決定 | — |
 | 手的習慣動作 | | 還沒決定 | — |
