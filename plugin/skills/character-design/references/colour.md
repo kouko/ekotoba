@@ -4,21 +4,21 @@ Choose the character's own colours, those that stay the same from picture to pic
 
 ## When to decide
 
-1. Note a leading colour early, once motifs and personality are known (双木樹 p.48), as a provisional cue when it affects the whole form; settle it in the refinement package. It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under 常用色. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under 常用色. If people should also recognise the character by it, treat it as an identifying colour, as 辨識特徵 in `fields.md` says. `[own suggestion]`
-2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Delegate hue-scheme/colourway exploration, value-hierarchy checks, and exterior-visible accent checks to `color-design` by skill name (pass hair/eye/skin colours, special/identifying colours, and face-dominance priority; never cross-read sibling files). For plain characters or single-garment/colour local edits, stay on the simplified local path instead of invoking full multi-colourway exploration. Settle 常用色 and the pattern and shares of each outfit then. `[own suggestion]`
+1. Note a leading colour early, once motifs and personality are known (双木樹 p.48), as a provisional cue when it affects the whole form; settle it in the refinement package. It is the one that the other colours are chosen around, and has no field of its own: until the clothes are decided, it stands under Common Colours. A special colour, see below, may be the leading colour; one that the character hides is neither that nor listed under Common Colours. If people should also recognise the character by it, treat it as an identifying colour, as Recognition Features in `fields.md` says. `[own suggestion]`
+2. After the clothes are written, check the colours again and try other schemes if needed (双木樹 p.58, 60). Delegate hue-scheme/colourway exploration, value-hierarchy checks, and exterior-visible accent checks to `color-design` by skill name (pass hair/eye/skin colours, special/identifying colours, and face-dominance priority; never cross-read sibling files). For plain characters or single-garment/colour local edits, stay on the simplified local path instead of invoking full multi-colourway exploration. Settle Common Colours and the pattern and shares of each outfit then. `[own suggestion]`
 
 ## A special colour
 
 A *special colour* means something to this character for a concrete reason: something in their work, daily life, past, theme or core ties them to this colour and not to another. All of this section is `[own suggestion]`.
 
-- Look for the reason in what is already settled. If there is none, there is no special colour: leave 顏色的由來 out, and choose colours from personality and theme. That a colour suits the personality or comes with the job is not a reason; what this person did or lived through with it is. Never make up a liking, or an event to explain a colour.
-- What the user says that a colour means to the character is a reason, a stated liking too; write it as they said it and add no cause. If they only give a garment a colour, use it there and leave 顏色的由來 out.
-- Settle whether the character wants the colour to be seen, hides it or does not care. If the user has not said, derive it from the core or, without one, from 個性 and 背景; if these do not tell, the character does not care.
+- Look for the reason in what is already settled. If there is none, there is no special colour: leave Colour Origin out, and choose colours from personality and theme. That a colour suits the personality or comes with the job is not a reason; what this person did or lived through with it is. Never make up a liking, or an event to explain a colour.
+- What the user says that a colour means to the character is a reason, a stated liking too; write it as they said it and add no cause. If they only give a garment a colour, use it there and leave Colour Origin out.
+- Settle whether the character wants the colour to be seen, hides it or does not care. If the user has not said, derive it from the core or, without one, from Personality and Background; if these do not tell, the character does not care.
 - A plain character has a special colour only if the user gave both the colour and its reason.
 
 ## Hair, eye and skin colour
 
-Decide all three. A hue alone, such as "brown", leaves too much open; 臉與頭髮 in `fields.md` gives the form, which garment colours use too. The reason for each colour comes from this person. `[own suggestion]`
+Decide all three. A hue alone, such as "brown", leaves too much open; Face and Hair in `fields.md` gives the form, which garment colours use too. The reason for each colour comes from this person. `[own suggestion]`
 
 ## Impressions of hues
 
@@ -37,7 +37,7 @@ Common impressions (双木樹 p.48). They are tendencies, not rules, and one hue
 
 ## Shares of the area
 
-Each outfit has its own pattern (配色組合) and shares, in the table below its garments. Choose the pattern by the impression that the outfit should give, vary it between characters, and do not always take three roles. `[own suggestion]`
+Each outfit has its own pattern (Colour Combination) and shares, in the table below its garments. Choose the pattern by the impression that the outfit should give, vary it between characters, and do not always take three roles. `[own suggestion]`
 
 | Pattern | Share | Effect | Evidence |
 |---|---|---|---|
@@ -50,11 +50,11 @@ Each outfit has its own pattern (配色組合) and shares, in the table below it
 The patterns are starting points to judge by eye, never a check that fails. `[own suggestion]` The numbers are a craft rule of thumb: no study or author was found behind them. Strong, saturated colours usually balance better in small areas (https://palmerlab.berkeley.edu/Schloss&Palmer.PrefAsym.pdf, p.1063–1064).
 
 - Adjust the shares freely when there is a reason. The user's own shares win, even when no pattern fits. `[own suggestion]`
-- The shares of an outfit add up to about 100. Any hue can take any role; in two halves, both colours are 主色. `[own suggestion]`
+- The shares of an outfit add up to about 100. Any hue can take any role; in two halves, both colours are Main Colour. `[own suggestion]`
 - For three roles, plan 3 or 4 core hues; with 4, divide the secondary share between two of them (双木樹 p.48).
-- Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in 「白色系：{衣物}（約 50%）、{衣物}（約 20%）」 with 約 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
-- Garments, hair and visible accessories count in the shares, 固定配件 included. Everyday skin does not, unless it is 重點色; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair or an accessory, keep them and add 「{頭髮或配件}不計入」 under 配色組合. `[own suggestion]`
-- An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, 配色組合 says why. `[own suggestion]`
+- Near colours that still read as one when the figure is small are one group: one row and one share, which may be divided inside it, as in "white group: {garment} (about 50%), {garment} (about 20%)" with about 70% as its share. Colours that read as two areas when small are counted apart, also when the hue is the same but the lightness differs much. Light and shadow are not colours. `[own suggestion]`
+- Garments, hair and visible accessories count in the shares, Fixed Accessories included. Everyday skin does not, unless it is Accent Colour; unusual skin, such as blue, does. If the user's own shares total 100 without a colour for the hair or an accessory, keep them and add "{hair or accessory} excluded" under Colour Combination. `[own suggestion]`
+- An identifying colour stays visible in every outfit, though its share may differ. If an outfit hides it on purpose, Colour Combination says why. `[own suggestion]`
 
 ## Place of the colours
 
@@ -62,20 +62,20 @@ Decide this for each outfit, once its garments and the carried objects are settl
 
 | The character | Place | Role in this outfit |
 |---|---|---|
-| Wants the special colour to be seen | A conspicuous part | 重點色, so choose a pattern that has this role; also if the user gave the colour a large area |
-| Hides the special colour | An inconspicuous part: inside or under something, or small and turned away | None, and no share. It stands only in the row of its garment or accessory; 重點色 is another colour, away from the hiding place, or absent |
-| Does not care, or has no special colour | First decide what should be noticed, usually the most visible item of the outfit. Put an accent there only if it needs one | 重點色 if there is an accent |
+| Wants the special colour to be seen | A conspicuous part | Accent Colour, so choose a pattern that has this role; also if the user gave the colour a large area |
+| Hides the special colour | An inconspicuous part: inside or under something, or small and turned away | None, and no share. It stands only in the row of its garment or accessory; Accent Colour is another colour, away from the hiding place, or absent |
+| Does not care, or has no special colour | First decide what should be noticed, usually the most visible item of the outfit. Put an accent there only if it needs one | Accent Colour if there is an accent |
 
 Write the exact part of the body or garment, a garment under its outfit. `[own suggestion]`
 
-- A special colour of the hair, eyes or skin stays in its own row under 臉與頭髮. Shown on hair or skin: it is itself 重點色, whatever its area, and needs no second place on the clothes. Shown in the eyes: they are too small to be seen in a small picture, so repeat the colour as 重點色 on a conspicuous garment or item; if the user forbids that or has fixed another accent, keep to theirs and remark on it. Hidden: the row of the garment or accessory that covers it says so, and only the part still visible counts in the shares, never as 重點色. For a plain character it only stays in its row. `[own suggestion]`
+- A special colour of the hair, eyes or skin stays in its own row under Face and Hair. Shown on hair or skin: it is itself Accent Colour, whatever its area, and needs no second place on the clothes. Shown in the eyes: they are too small to be seen in a small picture, so repeat the colour as Accent Colour on a conspicuous garment or item; if the user forbids that or has fixed another accent, keep to theirs and remark on it. Hidden: the row of the garment or accessory that covers it says so, and only the part still visible counts in the shares, never as Accent Colour. For a plain character it only stays in its row. `[own suggestion]`
 - A small area on a conspicuous part, such as hat, shoes, bag, accessory or weapon, tightens the whole (松岡 p.52). Ribbons are small but easily noticed (配色アイデア帳 p.57). An accent can also be spread over the body (seen in the drawings, 双木樹 p.36–39).
 - One place or a few is a choice. A scattered accent makes the figure look unfocused, and grouping it works well (松岡 p.52); an accent in one place only can leave the other areas empty, and can be spread without much more area (めめんち p.47). Take one place for a single clear point, a few to tie the figure together. `[own suggestion]`
 - Make the colour contrast strongest where the eye should go (双木樹 p.86, on illustrations).
 
-**The accent check**, for an outfit with 重點色. Imagine the whole figure from the front, small, in the usual stance. The check is met only if the rows show both; if you are in doubt, it is not met, so revise. `[own suggestion]`
+**The accent check**, for an outfit with Accent Colour. Imagine the whole figure from the front, small, in the usual stance. The check is met only if the rows show both; if you are in doubt, it is not met, so revise. `[own suggestion]`
 
-- **It is seen.** The row of what carries it gives its width and length against a part of the body, and at that size it still shows from the front, not covered by hair, an arm, a garment or an object. For hair, 髮型 gives the size; for skin, what the clothes leave bare. Of an accent in several places, at least one must be seen so. If a fixed accessory in an earlier file has no size, judge by what its row says and remark on it in the reply; add no other accent for the sake of the check. `[own suggestion]`
+- **It is seen.** The row of what carries it gives its width and length against a part of the body, and at that size it still shows from the front, not covered by hair, an arm, a garment or an object. For hair, Hairstyle gives the size; for skin, what the clothes leave bare. Of an accent in several places, at least one must be seen so. If a fixed accessory in an earlier file has no size, judge by what its row says and remark on it in the reply; add no other accent for the sake of the check. `[own suggestion]`
 - **The face leads.** If the accent is the most vivid colour or lies next to the face, name what still makes the face lead: stronger contrast at the face, or an accent that is farther away, smaller or duller. If you can name nothing, the check is not met. Hair in the accent colour frames the face and passes, unless it covers the face or a garment beside it is equally vivid; if it is both large and vivid, also name what keeps the face leading. Skin in the accent colour passes if you can name features of the face that stand out against it.
 
 A special colour that the character hides is not an unmet check. `[own suggestion]`
@@ -97,7 +97,7 @@ Based on 双木樹 p.49–50, 60–61. The effects are tendencies.
 Use these to build integrated current-stage packages. Ask a separate question
 only when a missing fact blocks that decision. `[own suggestion]`
 
-- Not for a plain character: is there a colour that means something special to this character, and why? For 「你決定」, look for one as "A special colour" says; there may be none.
+- Not for a plain character: is there a colour that means something special to this character, and why? For "you decide", look for one as "A special colour" says; there may be none.
 - Should people recognise this character by a colour, or by something else, such as hair shape, an accessory or build?
 - Should the colours feel close and calm, or in strong contrast?
 - After the face, what should the eye go to: a garment, or an object the character always carries?

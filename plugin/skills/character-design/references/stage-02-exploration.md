@@ -13,8 +13,10 @@ The stage structure is `[own suggestion]`.
 Apply "Shared decisions" in `../SKILL.md`. Pass existing looks as constraints,
 not material to replace for an invented story. Receive settled appearance rows,
 decision marks, check results and clothing boundary constraints. Keep those rows
-word for word. Use `expression-and-pose.md` only for story-led stance, gaze and
-hand habits; the resting expression comes back with the appearance. Garment
+word for word, including chosen basic expressions and representative pose.
+Delegate any open expression/pose choice through `appearance-design` by name;
+keep story-led gaze and hand habits here under the settled person and shared
+decisions, without replacing returned appearance choices. Garment
 construction and clothing masses wait for Stage 3. `[own suggestion]`
 
 ## Progression and return
