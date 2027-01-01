@@ -85,3 +85,13 @@ failure has yet been established for that concern.
 
 Integration, adversarial and acceptance results are recorded separately once
 they actually run. This document alone does not certify delivery.
+
+## Preserved incoming review evidence
+
+The initial integration sync stopped because root `review_output.yaml` was
+untracked. That change-specific pre-build review was moved unchanged to
+`prebuild-spec-review.yaml` beside this record; SHA-256 before and after was
+`578bd59292d018cb32d014494e59ca845fce2a56c57b1b6d12ec3a29c13075f6`. It remains the original review of its named older revision,
+not a branch-end verdict. Its missing-Acceptance and mark-ambiguity findings
+were corrected in the retained intent/spec; fresh fix verification found no
+important remaining spec blocker. No untracked data was discarded.

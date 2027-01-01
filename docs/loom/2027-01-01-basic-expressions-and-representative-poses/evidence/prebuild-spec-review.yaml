@@ -1,0 +1,31 @@
+verdict: PASS_WITH_NOTES
+lens: spec+adversarial
+reviewed_sha: 006d2e5
+review_target_sha: f3c4c53
+dimension_scores:
+  omission: PASS
+  ambiguity: PASS
+  inconsistency: PASS
+  incorrect-fact: NEEDS_REVISION — contains important finding REQ-8 maps to nonexistent Acceptance #8 and unresolvable intent confirmed sha ff7b643
+  missing-population: PASS
+  spec-conformance: PASS
+  design-conformance: N/A — no DESIGN.md exists
+  principles-conformance: PASS
+  user-judgment-leak: PASS
+findings:
+  - severity: important
+    dimension: incorrect-fact
+    anchor: "spec.md:8"
+    text: "praise: REQ-8 maps → Acceptance #8, but the intent only has Acceptance lines #1–#7; the mapping is broken and would fail acceptance-criterion #1 check."
+    fix: "Remove the → Acceptance #8 label from REQ-8, or relabel it → Acceptance #7 with a note that it covers the resumed research half of the former acceptance #7."
+  - severity: nit
+    dimension: ambiguity
+    anchor: "spec.md:14"
+    text: "suggestion: REQ-3 states 'no mark is added' which is ambiguous between identifying marks (痣/傷疤/刺青) and the spec's 誰決定's marks; clarify the scope."
+    fix: "Add qualifier: 'no identifying mark (痣/傷疤/刺青) is added to expression/pose rows; 誰決定's marks follow REQ-4/REQ-5 as normal.'"
+  - severity: nit
+    dimension: incorrect-fact
+    anchor: "spec.md:2"
+    text: "issue: The spec's header cites intent confirmed sha ff7b643, which does not resolve to any object in the repository; the intent file at the same path carries the same sha and is readable."
+    fix: "Replace @ff7b643 with the intent's current committed blob sha b08d333, or drop the sha line entirely since the intent path itself confirms the linkage."
+notes: []
