@@ -574,11 +574,11 @@ of another culture. Research each word before you judge that two are the same.
 **Names.** Follow **Names** in part 3. Chinese characters that only copy the Japanese name are
 no Chinese name: leave `zh` empty. A romanised word that an English page uses as an English
 word, without explaining it as a foreign reading, is the English name. Any other romanisation
-that a page gives is a reading. Two entries of one culture never have the same main name, not
-even in different languages: when pages call two colours "beige", give the name to the closer
-one and leave it empty in the other. This rule applies when both entries are colour names; for
-combinations, the admission table (admitted/not admitted) in part 4 governs whether same‑name
-entries are permitted.
+that a page gives is a reading. Two colour names of one culture never have the same main name,
+and two combinations of one culture never have the same main name either, not even in
+different languages: when pages call two colours "beige", give the name to the closer one and
+leave it empty in the other. A colour name and a combination may share a name.
+`tests/test_real_dataset.py::test_no_colour_stands_twice_in_one_culture` enforces this rule.
 
 **How a word gets its rows.** A new word is first created with `pipeline.maintain add-words`;
 its row, with `subcategory`, `names`, `references` and a `visual_traits` text in at least one

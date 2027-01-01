@@ -11,7 +11,7 @@ from urllib.error import URLError
 import pytest
 
 from ekotoba.dataset import load
-from pipeline.maintain import main
+from pipeline.maintain import _record_values, main
 from test_build import contents
 from test_records import banned_page, book, check, page, research, source_paraphrase, source_quote
 from test_sources import cache, edit_rows, inputs, rows_in, write  # noqa: F401 (cache and inputs are fixtures)
@@ -797,6 +797,120 @@ def test_correction_of_a_whole_style_and_its_lists(run, recorded, inputs, out, t
     region = run("correct", "ek-000003", "regional_form_of", "--add", "ek-000005", "--by", "user")
     assert "新：ek-000005（人工修正）" in region[1]
     assert data.entries[CATS]["names"]["ja"]["value"] == "ねこみみ"
+
+
+COMBO = "ek-000007"
+PERIOD = {"name": "平安", "from": 794, "to": 1185, "region": "japan", "kind": "in-use", "years_from": "period-table"}
+MEMBER = [{"colour": None, "wording": "蘇芳", "role": None}]
+
+
+@pytest.fixture
+def colour(run, inputs):
+    """`run` with one colour combination whose period, region, readings and set are researched; the period unchecked."""
+    register = json.loads((inputs / "sources.json").read_text(encoding="utf-8"))
+    register["sources"]["ekotoba-research"] = {**register["sources"]["ekotoba"], "name": "ekotoba-research"}
+    (inputs / "sources.json").write_text(json.dumps(register), encoding="utf-8")
+    categories = json.loads((inputs / "categories.json").read_text(encoding="utf-8"))
+    cultures = ("chinese", "japanese", "korean", "european", "cross-cultural")
+    categories["domains"][0]["categories"].append({
+        "id": "colour-combination", "name": {}, "holds": "colours",
+        "subcategories": [{"id": f"colour-combination/{culture}", "name": {}} for culture in cultures],
+    })
+    write(inputs / "categories.json", categories)
+    write(inputs / "colour-tables.json", {
+        "regions": [
+            {"id": "japan", "name": {"zh": "日本", "en": "Japan"}, "within": None},
+            {"id": "korea", "name": {"zh": "韓國", "en": "Korea"}, "within": None},
+        ],
+        "periods": [{
+            "id": "japan-heian", "name": {"zh": "平安"}, "region": "japan", "from": 794, "to": 1185,
+            "source": "https://ja.example.org/heian",
+        }],
+    })
+    add_rows(inputs / "selection.jsonl", {"id": COMBO, "key": "red over sappan", "status": "selected", "reason": None, "core": False})
+    add_rows(inputs / "decisions.jsonl", {
+        "key": "red over sappan", "domain": "visual-basics", "category": "colour-combination",
+        "subcategory": "colour-combination/japanese", "source": "ekotoba", "origin": "ai", "derived_from": [],
+    })
+    name = {"id": COMBO, "field": "names", "language": "en", "by": "user", "value": "red over sappan"}
+    add_rows(inputs / "corrections.jsonl", name)
+    (inputs / "records").mkdir()
+    period, region, ja, zh, account = (
+        research(COMBO, "periods", None, PERIOD),
+        research(COMBO, "regions", None, "japan"),
+        research(COMBO, "readings", "ja", "すいさい"),
+        research(COMBO, "readings", "zh", "水彩"),
+        research(COMBO, "colour_sets", None, MEMBER),
+    )
+    write(inputs / "records" / "research.jsonl", period, region, ja, zh, account)
+    write(inputs / "records" / "checks.jsonl", check(region), check(ja), check(zh), check(account))
+
+
+@pytest.mark.parametrize(
+    ("field", "action"),
+    [
+        ("periods", "--add"), ("periods", "--set"), ("periods", "--remove"),
+        ("colour_sets", "--add"), ("colour_sets", "--set"), ("colour_sets", "--remove"),
+    ],
+)
+def test_structured_colour_list_refuses_item_changes(run, colour, inputs, field, action):
+    before = contents(inputs)
+
+    code, text = run("correct", COMBO, field, action, "x", "--by", "user")
+
+    assert code == 1
+    assert f"{field} 的項目有好幾個部分，指令只能用 --empty；其他修正要寫入 records/corrections.jsonl" in text
+    assert contents(inputs) == before
+
+
+def test_structured_colour_list_empties_only_by_the_user(run, colour, inputs, out):
+    before = contents(inputs)
+    code, text = run("correct", COMBO, "periods", "--empty", "--by", "ai")
+    assert code == 1 and "periods 是紀錄的內容，只有使用者能修正或撤回" in text
+    assert contents(inputs) == before
+
+    code, text = run("correct", COMBO, "periods", "--empty", "--by", "user")
+    assert code == 0
+    assert f"舊：{json.dumps(PERIOD, ensure_ascii=False)}（未查證）" in text and "新：（無資料）" in text
+    code, text = run("correct", COMBO, "colour_sets", "--empty", "--by", "user")
+    assert code == 0
+    assert f"舊：{json.dumps(MEMBER[0], ensure_ascii=False)}（已查證，AI 依來源核對）" in text
+    assert "新：（無資料）" in text
+    assert rows_in(inputs / "records" / "corrections.jsonl") == [
+        {"id": COMBO, "field": "colour_sets", "language": None, "value": []},
+        {"id": COMBO, "field": "periods", "language": None, "value": []},
+    ]
+    assert run("rebuild")[0] == 0
+    record = load(out).records[COMBO]
+    assert record["periods"] == [] and record["colour_sets"] == []
+
+
+def test_region_list_correction_of_a_colour(run, colour, inputs, out):
+    regions = ("correct", COMBO, "regions", "--by", "user")
+    code, text = run(*regions, "--add", "korea")
+    assert code == 0 and "舊：japan（已查證，AI 依來源核對）" in text
+    assert "新：japan（人工修正）、korea（人工修正）" in text
+    code, text = run(*regions, "--remove", "korea")
+    assert code == 0 and "舊：japan（人工修正）、korea（人工修正）" in text and "新：japan（人工修正）" in text
+    code, text = run(*regions, "--remove", "france")
+    assert code == 1 and "清單中沒有這個項目：france" in text
+    assert run("rebuild")[0] == 0
+    record = load(out).records[COMBO]
+    assert [(region["value"], region["verified_by"]) for region in record["regions"]] == [("japan", "user")]
+
+
+def test_reading_correction_touches_its_language_only(run, colour, inputs, out):
+    readings = ("correct", COMBO, "readings", "--by", "user", "--language")
+    code, text = run(*readings, "ja", "--add", "あか")
+    assert code == 0 and "舊：すいさい（已查證，AI 依來源核對）" in text
+    assert "新：あか（人工修正）、すいさい（人工修正）" in text
+    assert run("rebuild")[0] == 0
+    record = load(out).records[COMBO]
+    assert [(reading["language"], reading["value"], reading["verified_by"]) for reading in record["readings"]] == [
+        ("zh", "水彩", "ai"), ("ja", "あか", "user"), ("ja", "すいさい", "user"),
+    ]
+    assert [reading["value"] for reading in _record_values(record, "readings", "ja")] == ["あか", "すいさい"]
+    assert _record_values(record, "readings", "ko") == []
 
 
 @pytest.mark.parametrize(
