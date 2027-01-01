@@ -5,7 +5,7 @@ needs-design: yes — 頭部協調、可選表情姿態、印象目錄與語言�
 evidence: [docs/loom/research/2027-01-01-appearance-base-priorities.md, docs/loom/research/2027-01-01-appearance-expression-pose-boundary.md, docs/loom/research/2027-01-01-project-knowledge-cross-validation.md, docs/loom/research/2027-01-01-design-flow-boundary-revalidation.md]
 status: confirmed 2027-01-02
 publication: automatic, then merge — authorized 2027-01-02 by kouko
-intent_confirmed_sha: 32ec733bc83698a40a461a81f0070ce767d0974f
+intent_confirmed_sha: 3cdaa66278e59c64b02e97ba99bbf0a2818d15bf
 
 ## Problem
 
@@ -49,7 +49,7 @@ kouko 要先完成人物的外觀素體，以頭部、五官與完整髮型的�
 7. 印象→特徵對照存在獨立的半查表方法檔中：同一印象至少收錄來源互不相同的兩組以上可成立組合，每筆標明出處、適用條件與反例；本輪恢復的研究（locs、年齡與臉部多樣性、髮質案例）至少各有一筆新條目或明確標記為查證後仍無來源支持。
 8. 研究輪次結束時，每個主題（locs 建構、年齡與臉部多樣性、髮質案例）各產生一個新的查表條目，或明確標記為查證後仍無來源支持可用規則 → Acceptance #8
 
-9. skill 指令與基準模板採英文，專有名詞與 know-how 概念保留英／日文；角色檔跟隨對話語言，必要日文原詞與資料庫標籤原樣保存且分欄，既有資料不自動翻譯，完整欄位與有效測試情境保留。
+9. skill 指令與基準模板採英文，專有名詞與 know-how 概念保留英／日文；角色檔跟隨對話語言，必要日文原詞與資料庫標籤原樣保存並明確區分（沿用現有詞彙欄即可），既有資料不自動翻譯，完整欄位與有效測試情境保留。
 
 ## Constraints
 
