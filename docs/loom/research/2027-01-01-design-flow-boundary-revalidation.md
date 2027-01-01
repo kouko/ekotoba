@@ -91,3 +91,7 @@ Still to specify: when appearance-design engages design-flow; how current first-
 This record used current source and saved research; no new external study, prototype, participant work, installed-skill run, image generation or behavioral trial was performed. Sources define intended behavior, not past execution. The paper mapping is illustrative and untested.
 
 Verification performed: read back this saved record in full and inspected the affected architecture conclusions plus both appended pointers; changed local Markdown targets resolved, git diff --check passed, and git diff --stat -- plugin showed no skill-file edits. This source-boundary reassessment does not claim a completed integration, full evidence audit or validated head-design skill.
+
+## Follow-up on the previously outline-only studies
+
+All three studies previously described as outline-only have now been read in full; see the [full-reading and applicability review](2027-01-01-incoming-head-research-applicability-review.md). That review corrects specific claims and narrows reuse, but is not a full external-source audit. The responsibility recommendation remains research: design-flow for shared decisions, motif-expansion for integrated alternatives, appearance-design for applicable domain knowledge and existing output ownership. No caller integration or new module boundaries were implemented or ratified.

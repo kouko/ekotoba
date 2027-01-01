@@ -16,6 +16,10 @@ While single-character workflows solve one portrait at a time, real **Film/TV, A
 2. **Styling arcs & state transitions (`LOOK-vXX` evolving while `ID-vXX` stays locked)**: Managing multi-act film aging/weathering continuity, time-skip motif threading, game cosmetic skin clarity budgets ("Filling Up Buckets"), and narrative hair-state shifts (*髪を下ろす* / *断髪* / runtime sweat & dishevelment).
 3. **Cross-medium stylization-tier translation**: Translating skin micro-texture (pores/wrinkles/lip lines), blush/comic overlays, and hair-strand density across **Photoreal Film/AAA Games**, **Stylized 3D**, and **2D Anime/Manga** without triggering uncanny aging, clownish makeup, or distance visual noise.
 
+## Review conditions
+
+All ten records were read in the [full-reading and applicability review](2027-01-01-incoming-head-research-applicability-review.md). `text-checked` is an inherited author label; source support, author inference and local execution are not equivalent. These are conditional production references, not requirements for every story-free appearance base. The query log below omits KO. Generalization of studio practices, numerical thresholds and guarantees still needs claim-level evidence.
+
 ## 1. Five-language query log & source-family deduplication
 
 ### Query log
@@ -37,7 +41,7 @@ While single-character workflows solve one portrait at a time, real **Film/TV, A
 #### DR-T3-01 | Cast-wide blackout silhouette & "hair-down" collision test
 1. **Record ID & Topic**: `DR-T3-01` — Ensemble blackout silhouette and stripped-down ("bath/hair-down") collision test.
 2. **Claim Kind**: `representation/production` (Documented Studio Practice — Anime/Manga & Games)
-3. **Construction / Visual Mechanism**: Fill every cast member in solid black and verify identity without color or interior linework. Explicitly test stripped-down states (e.g., female characters with hair down in a bath scene) so leads do not collapse into identical heads once signature hair ties or accessories come off. Lock silhouette first, then layer interior anatomy and styling details.
+3. **Construction / Visual Mechanism**: Fill every cast member in solid black and verify identity without color or interior linework. Explicitly test stripped-down states (e.g., female characters with hair down in a bath scene) so leads do not collapse into identical heads once signature hair ties or accessories come off. The interview supports considering silhouettes and hair-down distinctions, but does not establish a mandatory silhouette-first creation order or numerical recognition deadline.
 4. **Conditions & Scope**: 4–8+ lead casts, shared uniforms (school/military), or high-speed scenes needing <1–3 second recognition.
 5. **Design Operation & Side Effects**: Separates head/hair/body outlines across the lineup before color allocation, breaking over-reliance on hair color. Side effect: heavy black-fill shadows (*kuro-beta*) increase cel/animation cleanup costs and must be negotiated with animators.
 6. **Reversal Conditions, Counterexamples & Guardrails**: When large anime productions standardize base facial *settei* templates for outsourcing consistency, differentiation must be pushed harder into hair mass, eye angle/brow shape, and posture. Viewer-projection protagonists sometimes keep intentionally neutral proportions.
@@ -125,7 +129,7 @@ While single-character workflows solve one portrait at a time, real **Film/TV, A
 3. **Construction / Visual Mechanism**:
    - **Photoreal Film / Western AAA**: Hard-edged bone structure, high lighting contrast, full pores/wrinkles/grime validate objective realism ("invisible makeup" in film, Natali Tabareau).
    - **Idealized Semi-Real 3D (*Justice Online* / 《逆水寒》)**: Selectively retain micro-texture (cheek pores, lip lines) at **heavily attenuated intensity**, soften facial bone-shadow complexity, reduce wrinkles, and elevate eye/pupil/eye-makeup resolution.
-   - **Stylized Anime 3D (*Gakuen Idolmaster*)**: Omit ambient pores/micro-wrinkles; switch nose representation dynamically via `Side90` morph target (2D black dot *鼻ポチ* front-on → 3D mesh depth in profile).
+   - **Stylized Anime 3D (*Gakuen Idolmaster*)**: Omit ambient pores/micro-wrinkles; use a frontal black-dot nose representation (*鼻ポチ*) and a camera-dependent `Side90` correction moving the nose mesh backward for side views. This is not a generic rule to increase profile depth.
 4. **Conditions & Scope**: 2D-to-3D adaptations and East/West AAA-to-stylized pipelines.
 5. **Design Operation & Side Effects**: Prevents full-strength photoreal pores/wrinkles from reading as sick, dirty, or prematurely aged on stylized proportions. **Role-clarity warning**: NetEase Thunderfire UX testing on 《倩女幽魂》 found over-softening an **Attack/DPS** female face into a sweeter idealized look caused players to misclassify her as a **Healer**, forcing a sharper, more heroic face.
 6. **Reversal Conditions, Counterexamples & Guardrails**: Re-introduce intentional grime/wrinkles when narrative grit demands it (*A Foggy Tale* dirtying teeth/skin; *TF2* cinematics using up-rezzed wrinkle maps strictly for close-ups). Match micro-detail frequency to **camera distance** (Valve Dota 2: sub-pixel detail turns to noise).
@@ -135,7 +139,7 @@ While single-character workflows solve one portrait at a time, real **Film/TV, A
 #### DR-T3-09 | Blush, cheek color & graphic emotion markers in 3D
 1. **Record ID & Topic**: `DR-T3-09` — Translating 2D blush, pale-face washes, and comic overlays without clownish static albedo.
 2. **Claim Kind**: `representation/production` (Documented Studio Practice — *Gakuen Idolmaster*, Valve, Film)
-3. **Construction / Visual Mechanism**: Never bake heavy saturated 2D anime blush permanently into base 3D skin albedo (breaks under shifting scene light). Project blush and pale-face washes as **animated decal layers** (`URPDecalProjector` in *Gakuen Idolmaster*) plus texture-swap prefabs for extreme comic marks. In semi-stylized PBR games, add subtle warm subsurface hints on cheeks/elbows and **redden shadow terminators** (Valve *TF2* Leyendecker rule).
+3. **Construction / Visual Mechanism**: *Gakuen Idolmaster* reports using modified `URPDecalProjector` effects for cheek color and pale expressions, with texture/Prefab changes for other effects. This is a documented production choice, not evidence that static blush albedo is universally invalid. In semi-stylized PBR games, add subtle warm subsurface hints on cheeks/elbows and **redden shadow terminators** (Valve *TF2* Leyendecker rule).
 4. **Conditions & Scope**: Stylized 3D games and animated features requiring neutral-to-heightened emotion shifts.
 5. **Design Operation & Side Effects**: Decouples clean `ID-vXX` skin from transient emotional/makeup states.
 6. **Reversal Conditions, Counterexamples & Guardrails**: Translating flat saturated 2D cheek blocks directly into 4K film or PBR 3D reads as clownish costume paint or sunburn (*The Eyes of Tammy Faye* deliberately held back period heavy blush to avoid parody).
@@ -163,6 +167,8 @@ While single-character workflows solve one portrait at a time, real **Film/TV, A
 - ***Team Fortress 2* (Valve, GDC 2008)**: Abandoned realistic military look due to slow class/team reads; shifted to Leyendecker warm/cool lighting, reddened terminators, dark-feet-to-light-chest gradients, and rim highlights.
 
 ## 4. Remaining honest gaps (logged, not guessed)
+
+The La Fémis attribution names Natali Tabareau, but its linked filename names Juliette Barrat; the endpoint could not be read during this review. Treat the author/work match as unresolved, not a verified source for the makeup claim.
 
 - **Specific cross-tier translation specs still lacking primary studio postmortems**: (a) **coily/curly hair** volume simplification across Pixar/Fortiche/Riot/2D anime, (b) **facial stubble/beards** across 4K film vs. stylized 3D vs. 2D anime, (c) **lip liner/color** failure thresholds under 4K cinema light, and (d) **scars/freckles** density rules across tiers.
 - **Quantitative macro-feature cast matrices**: Studios qualitatively vary eye/brow/nose/jaw/spacing, but no public studio bible with exact numerical cast-matrix ranges was retrieved.

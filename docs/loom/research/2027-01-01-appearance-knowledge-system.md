@@ -367,3 +367,11 @@ All source rechecks were on 2027-01-01. No images were generated or judged, no l
 ## Revalidation after design-flow reached main
 
 See the [source-boundary revalidation](2027-01-01-design-flow-boundary-revalidation.md) for shared decision ownership, actual caller-reference checks, overlap with motif-expansion, and limits on adopting community-project rules. Recommendations in this record do not establish user acceptance or integration. Source-reading, attributed test reports and actual local execution remain distinct evidence states.
+
+## Complete reading of the three incoming detailed studies
+
+The [full-reading and applicability review](2027-01-01-incoming-head-research-applicability-review.md) covers structural/fit, cultural, and cast/cross-medium records in full. It records specific source corrections, distinguishes head-design relationships from optional context and production references, and carries remaining integration questions forward without changing skill behavior. It does not certify every cited claim or complete six-language coverage.
+
+## Project-knowledge cross-validation and broader vault context
+
+See [claim-by-claim external corroboration](2027-01-01-project-knowledge-cross-validation.md) for head/feature/hair, makeup and identity-preservation premises, six-language searches, original-source conditions and unverified numerical prescriptions. The separate [2026-12-31 vault-batch review](2027-01-01-vault-research-batch-review.md) covers broader design/research methods: 14 notes inventoried, 10 fully read by a delegated reader and 4 bodies unread. Neither record ratifies a new workflow, expands appearance scope or demonstrates agent execution.
