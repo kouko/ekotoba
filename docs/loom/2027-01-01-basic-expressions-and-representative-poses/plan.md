@@ -1,7 +1,7 @@
 # Plan: 2027-01-01-basic-expressions-and-representative-poses
 
-intent: 2027-01-01-basic-expressions-and-representative-poses@2caa86d
-spec: docs/loom/2027-01-01-basic-expressions-and-representative-poses/spec.md@53aa758
+intent: 2027-01-01-basic-expressions-and-representative-poses@1e8b168
+spec: docs/loom/2027-01-01-basic-expressions-and-representative-poses/spec.md@4718172
 charter: 1.1
 
 ## Questions asked
@@ -9,6 +9,9 @@ charter: 1.1
 - ② — behaviour — 拆檔＋這次一併擴充 (split impression tables into standalone half-lookup file with multiple combinations per impression; resume research to expand catalogue this round)
 - ② — consequence — Resumed research round (locs construction, age/face diversity, hair-texture cases) authorized; results become catalogue entries or explicit no-source records
 - ② — behaviour — expression-and-pose.md moves from character-design references to appearance-design references; character-design keeps pointer row
+
+- ①/② — language — skill 原始檔用英文（除了專有名詞跟knowhow概念可以用英文或日文）；角色檔跟隨對話語言＋必要的日文原詞＋原始標籤
+- ③ — close-out — go 如果沒有問題就直接合併
 
 ## Current State Evidence
 
@@ -50,6 +53,11 @@ charter: 1.1
 - Test: A6 positive: documented-text-base; boundary: no-image-promise.
 - Risk: agent-decided: follow existing release/version conventions only; installed caches remain untouched
 
+**W5-01 Repair English source and localized shared-file contract**  after: W4-01  acceptance: 4,5,9
+- Files: plugin/skills/appearance-design/ (entry SKILL.md), plugin/skills/character-design/SKILL.md (entry), their directly affected references/templates, tests/test_appearance_design.py, tests/test_character_design.py
+- Test: A4 positive: fixed-localized-rows; negative: no-migration. A5 positive: complete-template-definitions; boundary: older-localized-file. A9 positive: English-source-localized-output; negative: exact-Japanese-term-and-tag.
+- Risk: agent-decided: restore complete committed field semantics before canonical translation; preserve every applicable HEAD case, use semantic legacy compatibility without rewriting saved data, and re-run language-affected evidence
+
 ## Simplicity check
 - one task per module boundary — taken
 
@@ -72,3 +80,9 @@ charter: 1.1
 
 - Handoff confirmation continuity: 2caa86d restores the canonical confirmation record and the previously answered PR-opening authorization; no Acceptance outcome changed, merge still requires a later answer, and no task retry or review episode is reset. The spec identity @53aa758 hashes the spec excluding its own confirmation line; it is a content fingerprint, not a promise that git cat-file can resolve an object.
 - Shared-method clarification: current motif-expansion whole-character exploration permits early targeted vocabulary lookup and sampling; its category Mandala recipe is not a mandatory whole-character stage. The present change preserves that public contract rather than implementing the earlier session explanation literally.
+
+## Language scope continuity
+- The user directly settled source English versus conversation-language files on 2027-01-02. The earlier fixed-English-output proposal was rejected and was not written to the intent. This task implements the direct clarification, not that rejected proposal.
+- The user separately authorized merge after verification; that later decision supersedes the historical ask-before-merge entry above. No review, acceptance or package-test step is skipped.
+- Incoming translation patch was preserved outside the repository before repair. The 11 focused failures / 44 passes expose malformed definition tables, lost fields, inconsistent labels and test-translation errors. These defects are construction-level changes within the shared-file contract, not grounds to reduce coverage.
+- The previous acceptance attempt ended at a host usage limit before returning any report. It establishes no passing rows. New language obligations require fresh acceptance of the new content; the prior source-only adversarial reading is retained only for unchanged behavior.
