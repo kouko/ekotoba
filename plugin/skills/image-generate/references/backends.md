@@ -1,22 +1,23 @@
 # Backend declarations
 
 Agent built-in backends are the image tools inside coding/chat agents.
+Use only the current host's declaration; never borrow another host's
+capabilities. A request naming a different host than the current one is
+refused or rerouted with that statement.
 Capabilities below follow public documentation where available; anything not
 verified against a live host is marked unverified and declared false until
 checked on that host.
 
 ## agent-builtin: Gemini
 
-supports_seed: false. supports_lora: false. supports_reference: true
-(image input for editing/composition). supports_negative: false (no
+supports_seed: false. supports_lora: false. supports_reference: false (unverified on live host; public API accepts image input, identity carriage unchecked). supports_negative: false (no
 negative field in the public API). supports_estimate: false in-agent;
 state unknown. charge_unit: host subscription or API per-image.
 Prompt may be revised by the tool; record revised_prompt.
 
 ## agent-builtin: Codex / OpenAI
 
-supports_seed: false. supports_lora: false. supports_reference: true
-(image input/edit). supports_negative: false (no negative field in the
+supports_seed: false. supports_lora: false. supports_reference: false (unverified on live host; public API accepts image input, identity carriage unchecked). supports_negative: false (no negative field in the
 public API). supports_estimate: false in-agent; state unknown.
 charge_unit: host subscription or API per-image. Record revised_prompt
 when the tool returns one.

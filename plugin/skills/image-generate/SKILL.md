@@ -19,6 +19,11 @@ back to prompt-compile.
 
 ## Step 1 - GenerationRequest and capability check
 
+Only two backend kinds are connected: the current host's agent-builtin tool
+and comfyui-package. Any other backend name (cloud services, direct APIs,
+other hosts) is refused here, before capability check or estimate, with the
+connected options offered.
+
 Build the request (`references/request-and-capability.md`): prompt, negative,
 backend, model, seed, reference images, LoRA list, size, count. Check every
 requested capability against the backend declaration
@@ -48,12 +53,10 @@ hardcoded in this skill; they are read at runtime or stated unknown.
 - `comfyui-package`: emit the portable package
   (`references/comfyui-package.md`) for the user's machine; do not claim an
   image exists until outputs return.
-- Cloud backends (Replicate, fal, Scenario, Layer): interface-only in this
-  version. Refuse with that statement and offer the two connected backends;
-  never improvise an API call.
 
-Submit is idempotent per request id: retrying the same request must not
-double-charge or double-generate. Download and archive outputs immediately;
+Request id is recorded for audit; neither connected backend accepts an
+idempotency key, so a retry after an uncertain timeout may double-generate.
+State that risk before retrying instead of promising idempotency. Download and archive outputs immediately;
 a remote URL is not delivery.
 
 ## Step 4 - Sidecar and delivery
@@ -61,7 +64,9 @@ a remote URL is not delivery.
 Every delivered image gets a sidecar (`templates/sidecar.json`) beside it:
 request id, actual prompt sent, revised prompt if any, backend, model and
 version, seed or null, reference/LoRA used, degradations, estimate, actual
-cost or local note, timestamp, output file. An image without a complete
+cost, local note, timestamp, output file. Unknown values are the string
+"unknown", never null or empty; null means not applicable. One sidecar per
+image, including count above one. An image without a complete
 sidecar is not delivered; state what is missing instead.
 
 ## Failure routing
