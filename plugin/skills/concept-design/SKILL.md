@@ -1,7 +1,3 @@
----
-name: concept-design
-description: Develops an idea for one picture, even a single sentence, into a complete written picture setting through conversation - story, feeling, people, objects, composition, light and colour - avoids the most common answers, and later changes or saves that setting. Use when the user wants to plan, enrich, change or save the content of one picture, or says that an idea for a picture is bland. Use for requests such as 「我想畫一張圖」, 「幫我想這張圖的畫面」, 「下雨的夜裡，一個人在快打烊的咖啡店」, 「這個畫面太平淡了」, 「構圖換一個」, 「光線再特別一點」, 「把這張圖的設定存起來」, 「一枚絵のアイデアを広げて」, 「この場面の構図と光を考えて」, 「シーン設定を保存して」, "plan a picture", "make this scene less boring", "what light would suit this picture", "save this scene". Does not design a character for reuse, write image prompts or choose a drawing style.
----
 
 # Concept design
 
@@ -262,3 +258,15 @@ e-book file. Short names:
 | hikari | ゾウノセ『デジタルイラストの「光と影」描き方事典』, SBクリエイティブ, 2024 |
 | gurney | James Gurney, *Color and Light*, Andrews McMeel, 2010 |
 | rikuno | RIKUNO（上村雅春）《日本动漫绘画中的人物设计 2》, 武晨晓 译, 电子工业出版社, 2018; Chinese edition of a book by Film Art, 2016 |
+
+## design-flow hooks
+
+When this work will be reused, handed off, or revised across sessions, call
+`design-flow` by name at four moments: open (brief and G0), direction choice
+(G1, record rejected alternatives), lock (G2/G3), and change-after-lock
+(state ripple cost before unlocking). Pass asset type, scope
+(light/standard/project), fixed/open choices, and the current proposal
+summary; apply the returned verdict (PASS/CONCERNS/FAIL) before advancing.
+For one-off casual work, the light scope (3-line brief, G0+G1) is enough.
+If `design-flow` is unavailable, proceed with this skill's own flow and
+state plainly that gates did not run; never block design work on it.

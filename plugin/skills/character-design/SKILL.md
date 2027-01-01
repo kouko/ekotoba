@@ -1,7 +1,3 @@
----
-name: character-design
-description: Turns an idea for a character into a reusable character file through conversation - build, face, hair, clothes, colours and habits, each written as something that can be seen - and later changes that file or adds an outfit. Use when the user wants to design, complete, save, change or dress a character, even from one sentence, or to see or hand over a character designed this way. Use for requests such as 「幫我設計一個角色」, 「我想做一個冷淡的女偵探」, 「把這個角色存起來」, 「把她的頭髮改短」, 「幫她加一套冬天的衣服」, 「キャラクターを作りたい」, 「キャラ設定を保存して」, 「この子の髪型を変えて」, 「冬服を追加して」, "design a character", "save this character", "change her hair", "give him another outfit". Does not write image prompts, and does not design the scene, mood, camera or light of one picture.
----
 
 # Character design
 
@@ -448,3 +444,15 @@ The method files give each method's page or URL and mark the plugin's own advice
 | miya | miya『FASHION GIRLS miya ファッションイラストブック』, 2016 |
 | 現代ファッション | ともわか 絵, よしかわかなめ 監修『イラストレーターのための現代ファッション大図鑑』, KADOKAWA, 2023 |
 | メンズ萌え | カネダ工房・角丸つぶら『メンズ萌えキャラクターの描き方 顔・からだ編』, ホビージャパン, 2012, ISBN 978-4-7986-0375-9 |
+
+## design-flow hooks
+
+When this work will be reused, handed off, or revised across sessions, call
+`design-flow` by name at four moments: open (brief and G0), direction choice
+(G1, record rejected alternatives), lock (G2/G3), and change-after-lock
+(state ripple cost before unlocking). Pass asset type, scope
+(light/standard/project), fixed/open choices, and the current proposal
+summary; apply the returned verdict (PASS/CONCERNS/FAIL) before advancing.
+For one-off casual work, the light scope (3-line brief, G0+G1) is enough.
+If `design-flow` is unavailable, proceed with this skill's own flow and
+state plainly that gates did not run; never block design work on it.

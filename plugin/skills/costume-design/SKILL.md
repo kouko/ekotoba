@@ -1,7 +1,3 @@
----
-name: costume-design
-description: Designs standalone outfits, reusable uniforms, single garments, or character-linked outfits through conversation using 4-layer stacking, 3 cross-cultural construction archetypes, and per-part material/pattern callouts. Saves standalone files to `costumes/<name>.md` or returns character-linked outfits to `character-design`.
----
 
 # costume-design
 
@@ -46,3 +42,15 @@ When invoked in character-linked mode, honor these four guardrails:
 - Standalone full outfits, uniforms, and single garments are saved to `costumes/<name>.md` only after user confirmation (or earlier on 「先存」).
 - Do not overwrite an existing `costumes/<name>.md` that belongs to another item; report the conflict and ask for another name.
 - Character-linked outfits are returned to `character-design` rather than written directly to `costumes/` unless the user explicitly asks for a reusable shared file.
+
+## design-flow hooks
+
+When this work will be reused, handed off, or revised across sessions, call
+`design-flow` by name at four moments: open (brief and G0), direction choice
+(G1, record rejected alternatives), lock (G2/G3), and change-after-lock
+(state ripple cost before unlocking). Pass asset type, scope
+(light/standard/project), fixed/open choices, and the current proposal
+summary; apply the returned verdict (PASS/CONCERNS/FAIL) before advancing.
+For one-off casual work, the light scope (3-line brief, G0+G1) is enough.
+If `design-flow` is unavailable, proceed with this skill's own flow and
+state plainly that gates did not run; never block design work on it.

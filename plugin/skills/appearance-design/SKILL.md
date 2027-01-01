@@ -1,7 +1,3 @@
----
-name: appearance-design
-description: Design only how a person looks, without needing a story, and optionally save an ordinary character file. Use for 「先設計長相」「先做素體」「先不要故事」「素体を作りたい」, face, build or avatar design in words. Not for figurines, garments, full characters with stories, or editing saved characters; those go to character-design or costume-design as appropriate. Produces text settings, not pictures or image prompts.
----
 
 # Appearance design
 
@@ -157,3 +153,15 @@ character-design while preserving settled appearance rows word for word.
 For a picture request, explain that this skill writes text settings only;
 point to character-design once an outfit exists, where clothed full-body
 pictures omit open items. Generate no picture and write no image prompt here.
+
+## design-flow hooks
+
+When this work will be reused, handed off, or revised across sessions, call
+`design-flow` by name at four moments: open (brief and G0), direction choice
+(G1, record rejected alternatives), lock (G2/G3), and change-after-lock
+(state ripple cost before unlocking). Pass asset type, scope
+(light/standard/project), fixed/open choices, and the current proposal
+summary; apply the returned verdict (PASS/CONCERNS/FAIL) before advancing.
+For one-off casual work, the light scope (3-line brief, G0+G1) is enough.
+If `design-flow` is unavailable, proceed with this skill's own flow and
+state plainly that gates did not run; never block design work on it.
