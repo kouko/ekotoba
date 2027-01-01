@@ -1364,6 +1364,9 @@ def _check_record_slot(field, language, by):
     if record_slot_of(field, language) is None:
         if field == "original_name":
             raise Refused(f"{field} 需要 --language，而且是中文、日文、英文以外的語言代碼，例如 ko")
+        if language is not None and field == "readings":
+            languages = "、".join(slot[1] for slot in RECORD_SLOTS if slot[0] == field)
+            raise Refused(f"{field} 的語言代碼只能是：{languages}")
         raise Refused(f"{field} {'不能有' if (field, None) in RECORD_SLOTS else '需要'} --language")
     if by != "user":
         raise Refused(

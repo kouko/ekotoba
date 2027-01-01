@@ -154,7 +154,7 @@ from pathlib import Path
 from opencc import OpenCC
 
 import ekotoba.dataset as lexicon
-from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, load, normalise
+from ekotoba.dataset import LANGUAGES, READING_LANGUAGES, TYPE_DOMAIN, load, normalise
 from pipeline.colour_records import read_tables
 from pipeline.files import read_rows
 from pipeline.records import FAMILIES, BuildError, read_records
@@ -420,8 +420,10 @@ def _read_decisions(path, sources, removed):
 
 
 def text_languages(field):
-    """Return the languages of a text field. The list of name languages is read at each call."""
-    return lexicon.NAME_LANGUAGES if field in ("names", "synonyms") else LANGUAGES
+    """Return the languages that a field may take. The list of name languages is read at each call."""
+    if field in ("names", "synonyms"):
+        return lexicon.NAME_LANGUAGES
+    return READING_LANGUAGES if field == "readings" else LANGUAGES
 
 
 def _check_slot(row, what):

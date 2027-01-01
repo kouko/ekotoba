@@ -1278,11 +1278,15 @@ def misplaced(rows, dataset):
 
 
 def names_given_twice(dataset):
-    """Return {(place, main name): ids} of the names that two entries of one culture share."""
+    """Return {(place, main name): ids} of the names that two entries of one culture share, in either form."""
     owners = {}
     for key, entry in dataset.entries.items():
         for place in colour_places(entry):
-            for name in {normalise(name["value"]) for name in entry["names"].values() if name}:
+            for name in {
+                normalise(text)
+                for name in entry["names"].values() if name
+                for text in (name["value"], name.get("original", name["value"]))
+            }:
                 owners.setdefault((place, name), []).append(key)
     return {place: ids for place, ids in owners.items() if len(ids) > 1}
 

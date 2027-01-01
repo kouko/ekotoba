@@ -913,6 +913,23 @@ def test_reading_correction_touches_its_language_only(run, colour, inputs, out):
     assert _record_values(record, "readings", "ko") == []
 
 
+def test_reading_correction_in_korean_is_accepted(run, colour, inputs, out):
+    """A ko reading can be corrected on the command line: ko is one of the readings languages (READING_LANGUAGES)."""
+    code, text = run("correct", COMBO, "readings", "--by", "user", "--language", "ko", "--add", "ppalkan-saek")
+    assert code == 0, text
+    assert run("rebuild")[0] == 0
+    record = load(out).records[COMBO]
+    assert [reading["value"] for reading in _record_values(record, "readings", "ko")] == ["ppalkan-saek"]
+
+
+def test_readings_correction_in_an_unknown_language_names_the_valid_ones(run, colour, tmp_path):
+    """A readings correction in a language outside the readings languages names them instead of asking for --language."""
+    batch = tmp_path / "batch.jsonl"
+    write(batch, {"id": COMBO, "field": "readings", "language": "en", "value": "watercolour"})
+    code, text = run("correct", "--file", str(batch), "--by", "user")
+    assert code == 1 and "readings 的語言代碼只能是：zh、ja、ko" in text
+
+
 @pytest.mark.parametrize(
     ("arguments", "named"),
     [
