@@ -64,7 +64,7 @@ tags: [loom/research]
 
 只讀到圖像可確認的差異；沒有跨角度、換裝、移除道具後的重新生成測試，也沒有實際縮圖辨識受試者資料。三案臉部並非一樣，但還不能證明人物核心與主題已成為鮮明的個人設計。使用者偏好尚未取得。
 
-原始資料：[共用核心](2026-12-27-character-core-trial/common.md)、[試驗條件](2026-12-27-character-core-trial/protocol.md)、[24案匿名文字](2026-12-27-character-core-trial/blind-candidates.json)、[匿名審閱](2026-12-27-character-core-trial/blind-review.json)、[精確生圖提示](2026-12-27-character-core-trial/image-prompts.json)。代表圖：[A](2026-12-27-character-core-trial/comparison-A.png)、[B](2026-12-27-character-core-trial/comparison-B.png)、[C](2026-12-27-character-core-trial/comparison-C.png)。方法原始輸出與標籤對照另存同資料夾，未刪除。
+原始資料：[共用核心](2026-12-27-character-core-trial/common.md)、[試驗條件](2026-12-27-character-core-trial/protocol.md)、[24案匿名文字](2026-12-27-character-core-trial/blind-candidates.json)、[匿名審閱](2026-12-27-character-core-trial/blind-review.json)、[精確生圖提示](2026-12-27-character-core-trial/image-prompts.json)。代表圖（comparison-A/B/C.png）是本機試驗產物，未隨 repo 附上。方法原始輸出與標籤對照另存同資料夾，未刪除。
 
 ## 結論
 

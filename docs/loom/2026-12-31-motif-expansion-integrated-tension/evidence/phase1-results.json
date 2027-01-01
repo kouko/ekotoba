@@ -4,7 +4,7 @@
     "lookup_evidence": [
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "和服|kimono|袴|hakama",
           "--subcategory",
@@ -20,7 +20,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "和服|kimono|袴|hakama",
           "--subcategory",
@@ -36,7 +36,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髷|bob|短髮",
           "--subcategory",
@@ -52,7 +52,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "pool",
           "--subcategory",
           "hair/hairstyle",
@@ -65,7 +65,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "pool",
           "--subcategory",
           "clothing/traditional",
@@ -78,7 +78,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -94,7 +94,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -110,7 +110,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "pool",
           "--subcategory",
           "clothing/hair-accessories",
@@ -123,7 +123,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "袖|sleeve|襷",
           "--subcategory",
@@ -139,7 +139,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "袖|sleeve|襷",
           "--subcategory",
@@ -155,7 +155,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000066",
           "--json"
@@ -166,7 +166,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -182,7 +182,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -198,7 +198,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "pool",
           "--subcategory",
           "clothing/hair-ornaments",
@@ -211,7 +211,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "外套|coat|羽織|haori",
           "--sort",
@@ -225,7 +225,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000164"
         ],
@@ -235,7 +235,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000646"
         ],
@@ -245,7 +245,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000387"
         ],
@@ -255,7 +255,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-011351"
         ],
@@ -265,7 +265,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-001773"
         ],
@@ -280,7 +280,7 @@
     "lookup_evidence": [
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -296,7 +296,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -312,7 +312,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000066",
           "--json"
@@ -323,7 +323,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -339,7 +339,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "髮帶|ribbon|布帶",
           "--subcategory",
@@ -360,7 +360,7 @@
     "lookup_evidence": [
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "袖|sleeve|襷",
           "--subcategory",
@@ -376,7 +376,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "find",
           "袖|sleeve|襷",
           "--subcategory",
@@ -392,7 +392,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-000164"
         ],
@@ -402,7 +402,7 @@
       },
       {
         "argv": [
-          "/Users/kouko/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
+          "~/.codex/plugins/cache/ekotoba/ekotoba/local/skills/visual-lexicon/bin/ekotoba",
           "show",
           "ek-001773"
         ],

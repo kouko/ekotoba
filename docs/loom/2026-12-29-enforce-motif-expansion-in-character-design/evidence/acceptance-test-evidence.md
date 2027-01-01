@@ -3,7 +3,7 @@
 Tried on 2026-12-30, in a clean copy of the project at a56a02e.
 
 ## Shared test run
-- Command: `cd /Users/kouko/.herdr/worktrees/ekotoba/enforce-motif-expansion-in-character-design && git rev-parse --short HEAD && uv run pytest tests/test_character_design.py tests/test_motif_expansion.py`
+- Command: `cd {worktree}/enforce-motif-expansion-in-character-design && git rev-parse --short HEAD && uv run pytest tests/test_character_design.py tests/test_motif_expansion.py`
 - Output:
   ```
   a56a02e

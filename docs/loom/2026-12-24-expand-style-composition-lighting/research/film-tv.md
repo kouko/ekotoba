@@ -124,7 +124,7 @@ Motion traits (frame rate, gate weave, rolling wobble, flicker) mostly do not su
 
 Dataset status method: script, exact match after NFKC, lower-casing and treating _ and - as spaces, over names, synonyms,
 search_forms, anime_tag and subcategory in all visual-basics/*.jsonl, using each row's names plus listed aliases
-(script: /private/tmp/claude-501/s/516558173366/scratchpad/style-research/ft_build.py). "related only" = a component or
+(script: {scratchpad}/style-research/ft_build.py). "related only" = a component or
 generic term exists but not the look. The existing "vhs artifacts", "scan line", 1920s-2000s decade terms are the closest neighbours.
 
 Orthochromatic detail source also: blue-sensitive stock gives pale skies (snippet only, https://filmphotographyproject.com/panchromatic-orthochromatic-film/).

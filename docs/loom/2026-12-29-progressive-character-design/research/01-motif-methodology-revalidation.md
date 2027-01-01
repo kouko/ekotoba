@@ -26,7 +26,7 @@ agent-decided：將「來源是否支持該說法」與「該說法是否適合 
 
 ### 1. 原筆記本身混合了三種不同層次
 
-原始筆記：[記号化・掛け合わせ・ケレン味——日本視覺設計理論框架深度研究](</Users/kouko/kouko-obsidian-vault/research/2026-12-28 記号化・掛け合わせ・ケレン味——日本視覺設計理論框架深度研究.md>)。
+原始筆記：個人 Obsidian vault 筆記〈記号化・掛け合わせ・ケレン味——日本視覺設計理論框架深度研究〉（2026-12-28，未隨 repo 公開）。
 
 | 層次 | 筆記實際內容 | 本輪判斷 |
 |---|---|---|
@@ -86,9 +86,9 @@ agent-decided：將「來源是否支持該說法」與「該說法是否適合 
 
 下列均為實際閱讀的正文／書頁；不是把搜尋摘要當完整來源。網頁於 2026-12-29 查閱。
 
-- **N1 原始 vault 筆記**：上列絕對路徑。重讀摘要、第一節兩種流程、具名方法、第六節、限制與 19 筆來源；筆記是待檢核的作者綜合，不是獨立製作案例。
+- **N1 原始 vault 筆記**：上述個人 Obsidian vault 筆記。重讀摘要、第一節兩種流程、具名方法、第六節、限制與 19 筆來源；筆記是待檢核的作者綜合，不是獨立製作案例。
 - **S1 現行規則**：[motif-expansion](../../../../plugin/skills/motif-expansion/SKILL.md)，尤其 terminology、Two Entry Streams、Four-Step Workflow 和 Guardrails。明文每分類三款、第三款才特別發散、單軸破格與全體 1–2 焦點；尚未以本研究修改。
-- **B1 双木樹**：[原書](</Volumes/WD_BLACK P40 1TB/PDF/キャラクター/PDF/[双木樹] 双木樹のキャラクターデザイン流技 世界観と個性が伝わる唯一無二のキャラづくり [200MB以下].pdf>)。新增印刷 p.44–47（PDF 46–49）完整頁視讀；p.52–55、59–60 沿用前輪。以 pdftoppm 產生暫存 PNG，再 view_image 檢視，非只讀縮圖／OCR。教學建議不是比較實驗。
+- **B1 双木樹**：原書：双木樹『双木樹のキャラクターデザイン流技』。新增印刷 p.44–47（PDF 46–49）完整頁視讀；p.52–55、59–60 沿用前輪。以 pdftoppm 產生暫存 PNG，再 view_image 檢視，非只讀縮圖／OCR。教學建議不是比較實驗。
 - **W1 Riot／Riot Cashmiir，2021-03-31**：[Champion Insights: Gwen](https://www.leagueoflegends.com/en-us/news/dev/champion-insights-gwen/)。官方開發回顧與團隊具名敘述；採用外觀、文化、機構與玩法相互調整的內容。未播放或擷取影音。
 - **W2 Paul Kwon／Zeronis**：[Gwen 官方概念設計作品集](https://zeronis-pk.artstation.com/projects/xJbkZR)。設計師第一人稱圖說；本輪讀圖說，未把未檢視的圖像當視覺觀察證據。與 W1 為同一專案，互補而非兩個獨立成功樣本。
 - **W3 CGWORLD，2020-12-18**：[《ドラマヂロ》第一回](https://cgworld.jp/feature/202012-drumadillo-01.html)。迪士尼日本／白組製作訪談，企畫、母題功能與模型調整，尤其第一、二節。媒體報導含具名製作者說明。

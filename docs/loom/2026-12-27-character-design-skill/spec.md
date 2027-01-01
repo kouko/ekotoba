@@ -98,7 +98,7 @@ REQ-26 — Every field is defined
 - Forward: N/A — no character skill exists; `plugin/skills/` holds only `visual-lexicon`
 - Reverse: `plugin/skills/visual-lexicon/SKILL.md` "Find a word" and "Several ideas, themes and variants" — the lookup steps that the new skill uses; `concept-design` and `image-prompt` do not exist yet
 - Error: `plugin/skills/visual-lexicon/SKILL.md` "Commands" and "When you cannot run the command" — how a lookup fails and the fallback without programs
-- Data: v7 draft `/Users/kouko/Downloads/skills 3/character-design/templates/character-bible.md` — no fields for hair, eye and skin colour, marks or habits, and one field for the whole outfit
+- Data: v7 draft `~/Downloads/skills 3/character-design/templates/character-bible.md` — no fields for hair, eye and skin colour, marks or habits, and one field for the whole outfit
 - Boundary: `plugin/skills/visual-lexicon/` is not changed; `plugin/.claude-plugin/plugin.json`, `README.md` and `tests/test_plugin.py` are the existing files that describe or check the plugin
 
 ## UI flows

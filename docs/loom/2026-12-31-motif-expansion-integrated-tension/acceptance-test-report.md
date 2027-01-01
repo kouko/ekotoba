@@ -1,7 +1,7 @@
 # 整合母題提案與局部修正 — 驗收結果
 
 Tried on 2026-12-31, in a clean copy of the project at 3388688.
-逐項操作與結果：/Users/kouko/.herdr/worktrees/ekotoba/motif-fix/docs/loom/2026-12-31-motif-expansion-integrated-tension/evidence/acceptance-test-evidence.md。
+逐項操作與結果：[acceptance-test-evidence.md](evidence/acceptance-test-evidence.md)。
 
 本次 5 項驗收與 10 條互動流程均符合文字契約及所抽查公開輸出；focused 測試 60 項通過。舊版整體角色原本也能提出整合案，本次不能據此宣稱創作品質提高或新增圖像辨識能力。
 

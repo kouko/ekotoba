@@ -11,7 +11,7 @@ Left out as told: rows 6, 7, 8 (rule texts, earlier entries, candidate table). T
 
 Shared checks:
 
-- `python3 ../acceptance/check_types.py` (`/private/tmp/claude-501/s/005473981381/scratchpad/acceptance/check_types.py`) calls only the shipped command and compares its answers. Output:
+- `python3 ../acceptance/check_types.py` (`{scratchpad}/acceptance/check_types.py`) calls only the shipped command and compares its answers. Output:
 
 ```
 overview total 96 | collected over origins 96 | unmarked 13

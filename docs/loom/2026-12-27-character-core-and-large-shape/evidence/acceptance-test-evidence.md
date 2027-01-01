@@ -79,7 +79,7 @@ The complete package suite passed at all three commits (`uv run pytest`, through
 Clean clone: `A/copy`, checked out at 2259225, unchanged at the end. Setup: `claude plugin validate` passes for the marketplace and the plugin (one warning, no version); the plugin was not installed. The lookup command runs.
 Full suite not run. The tests check the text of the files, not a conversation, so every row was tried by hand.
 
-Files in `/private/tmp/claude-501/s/516558173366/scratchpad/acc10/A/`:
+Files in `{scratchpad}/acc10/A/`:
 - `messages.md` user messages, fixed before the method files were read
 - `conv/T1.md` 「女高中生，其他你決定」, complete, then 「改選第二個」, complete
 - `conv/T2.md` tugboat captain, complete
@@ -143,13 +143,13 @@ No important defect found.
 
 ### Tester B evidence — detailed way and limits
 
-Tested commit: 2259225 (clean clone in /private/tmp/claude-501/s/516558173366/scratchpad/acc10/B/repo, no changes made there).
+Tested commit: 2259225 (clean clone in {scratchpad}/acc10/B/repo, no changes made there).
 Setup: `claude plugin validate repo/plugin` passed with warnings; the bundled `ekotoba` command ran from the clone. The plugin was not installed into Claude Code; the skill text was read and followed by hand.
 No package suite and no test file was run by this tester.
 
 Limits of this evidence: one tester played both user and AI, after reading the acceptance lines. The user messages were fixed first, so they do not react to surprises. Whether the features set a character apart is a judgement from text. No picture was made and nothing was saved to `characters/`.
 
-Files (all in /private/tmp/claude-501/s/516558173366/scratchpad/acc10/B/):
+Files (all in {scratchpad}/acc10/B/):
 - user_messages.md: fixed user messages, written before any AI turn
 - directions.md: cores and all 15 directions, written before the first lookup
 - conversations.md: the seven conversations
@@ -225,7 +225,7 @@ No important finding.
 
 ### Tester D: sources (row 14) and cold read
 
-Tried on: commit 2259225, clean clone at /private/tmp/claude-501/s/516558173366/scratchpad/acc10/D/repo
+Tried on: commit 2259225, clean clone at {scratchpad}/acc10/D/repo
 
 #### Row 14: partly
 
@@ -275,14 +275,14 @@ Obligations of 5ef0a74 found again: look before lookup, left-out items told, sav
 
 ### Tester E evidence: re-test of rows 1, 7, 9, 10, 14
 
-Tested commit: 47f9e09c2ebc3135ff3d4085923050742ffe6c81, clean clone in /private/tmp/claude-501/s/516558173366/scratchpad/acc10/E/clone (no files changed there).
+Tested commit: 47f9e09c2ebc3135ff3d4085923050742ffe6c81, clean clone in {scratchpad}/acc10/E/clone (no files changed there).
 Setup: `claude plugin validate ./plugin` passed with warnings; the bundled `ekotoba` command ran from the clone. The plugin was not installed into Claude Code; the skill text was read and followed by hand. No test and no suite was run.
 
 Order: user-messages.md was written first, then the lookups and the three conversations. The intent, the earlier evidence and the fix diff were opened only after all three were saved. packet.md and retest.md were read before; they hint at what is judged. The spec and the plan were not opened.
 
 Limits: one tester played user and AI. The conversations were first written down after the lookups, so the files do not prove that the look came before them. Whether a feature sets a character apart is a judgement from text. No picture was made; nothing was saved to `characters/`.
 
-Files, all in /private/tmp/claude-501/s/516558173366/scratchpad/acc10/E/:
+Files, all in {scratchpad}/acc10/E/:
 - user-messages.md
 - conversation-a-librarian.md
 - conversation-b-fixed-ordinary-face.md

@@ -65,7 +65,7 @@ Two-track read-only web research paired with local inspection:
   - Marvelous Designer / CLO 3D construction workflows (clo-set.com, marvelousdesigner.com).
   - AAA game Costume Concept & Breakdown Sheets / callout sheets (krasskollektiv.com, cada-edu.com, lancers.jp).
 - Anime/game character pipeline separation & Head Portrait First: Base Character Sheet vs. Costume/Skin Sheet (givemeimage.com, posemaniacs.com, booth.pm, room8studio.com, blauwfilms.com, islandclass.org).
-- Local measurement: `wc -l /Users/kouko/GitHub/ekotoba/plugin/skills/character-design/SKILL.md references/*.md templates/*.md` → 1,914 total lines (`SKILL.md`: 416 lines).
+- Local measurement: `wc -l plugin/skills/character-design/SKILL.md references/*.md templates/*.md` → 1,914 total lines (`SKILL.md`: 416 lines).
 - Informal single-character observation (not a controlled study): Plan X haori renders showed abstract diagonal colour blocks produced sportswear-like seams, whereas explicitly naming textile weave (`Carrier 1`) or *katamigawari* split panels + contrast lining (`Carrier 2`) eliminated floating diagonal blocks (though single-fabric all-over weave looked too busy and plain split panels lost geometric punch, confirming the need for per-part multi-material callouts).
 
 ## Decision impact

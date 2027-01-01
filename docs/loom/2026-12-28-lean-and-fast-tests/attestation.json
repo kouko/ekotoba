@@ -70,14 +70,14 @@
           "dimension": "inconsistency",
           "anchor": "docs/loom/2026-12-28-lean-and-fast-tests/evidence/acceptance-test-evidence.md:199-208",
           "text": "nitpick (non-blocking): At this commit, this part of the evidence and the sentence column of the table above it are still the tester's own text in Chinese, although the file is an internal artifact.",
-          "fix": "Commit the prepared /private/tmp/claude-501/s/716787569993/scratchpad/lean-report/acceptance-test-evidence.md; its English text closes this."
+          "fix": "Commit the prepared {scratchpad}/lean-report/acceptance-test-evidence.md; its English text closes this."
         },
         {
           "severity": "nit",
           "dimension": "incorrect-fact",
           "anchor": "docs/loom/2026-12-28-lean-and-fast-tests/acceptance-test-report.md:41",
           "text": "suggestion (non-blocking): At this commit, the line still suggests that the diff of the comparison file reveals a wrong name. That file holds only hashes, so the text shows only in the diff of the dataset.",
-          "fix": "Commit the prepared /private/tmp/claude-501/s/716787569993/scratchpad/lean-report/acceptance-test-report.md; its line 41 says this correctly."
+          "fix": "Commit the prepared {scratchpad}/lean-report/acceptance-test-report.md; its line 41 says this correctly."
         }
       ]
     }

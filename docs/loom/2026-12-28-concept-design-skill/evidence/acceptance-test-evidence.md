@@ -4,7 +4,7 @@
 - Clean clone path: `/private/tmp/ekotoba-accept-final`
 - `git rev-parse HEAD` in clean clone: `fbbd7ee0d1c1ea63ee3c5ab6409b07ddae072f87`
 - `git status --short` in clean clone: clean (empty)
-- `package-tests`: PASSED (`/Users/kouko/GitHub/ekotoba/.git/loom/suite-runs/2acf48eced5d802603c517356ed5b4643a1957bd.json`)
+- `package-tests`: PASSED (`.git/loom/suite-runs/2acf48eced5d802603c517356ed5b4643a1957bd.json`)
 
 ## Prior verified evidence incorporated
 1. `/private/tmp/ekotoba-takeover-acceptance/acceptance-test-report.md` (at `c0a8deb50e5596642d96455193b5a7a03d2394af`):

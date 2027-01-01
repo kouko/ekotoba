@@ -1,10 +1,10 @@
 # Extract Standalone Costume and Garment Design Skill — acceptance test evidence
 
 Tried on feat/2026-12-30-extract-costume-design-skill at 0c00c36 (2026-12-30).
-Note: Tested read-only against `/Users/kouko/GitHub/ekotoba` without writing inside the repo or moving HEAD, as instructed (`package-tests` was running concurrently).
+Note: Tested read-only against `{repo}` without writing inside the repo or moving HEAD, as instructed (`package-tests` was running concurrently).
 
 ## Automated test run (shared across rows 1–5)
-- Command: `cd /Users/kouko/GitHub/ekotoba && uv run pytest tests/test_costume_design.py tests/test_character_design.py tests/test_motif_expansion.py tests/test_plugin.py`
+- Command: `cd {repo} && uv run pytest tests/test_costume_design.py tests/test_character_design.py tests/test_motif_expansion.py tests/test_plugin.py`
 - Output:
   ```
   16 workers [94 items]
