@@ -13,7 +13,7 @@ The six elements: 双木樹 p.15, 44. The two right-hand columns are `[own sugge
 | Goal (目的) | What the character wants: 想要什麼 of the core, see below | Usual posture, what they always carry |
 | Theme (モチーフ) | A few themes, see below | Repeated shapes, colours, ornaments |
 | Personality (性格) | A few short traits; one contradiction can help | Face, hair, habits |
-| Gender and build (性別・体格) | Gender, age band, frame | Body, see `body.md` |
+| Gender and build (性別・体格) | Gender, age band, frame | Body, delegated to `appearance-design` by skill name |
 
 Age, gender and era must be known before completed settings are written. Use
 the stage packages to settle open choices; ask only if a missing fact blocks
@@ -83,31 +83,28 @@ A short background gives the details of the look a reason. `[own suggestion]` A 
 
 Either side can come first. A character designer drew first, the person in charge of the settings then decided the personality from the drawing, and the story followed. The designer calls this unusual, since the settings normally come first, but says that the order does not matter if the work turns out well: https://realsound.jp/book/2023/01/post-1234744_2.html. If the look is there first, find compatible life or past where wanted. Keep user-fixed appearance; revise an AI-provisional part only under the main entry's ownership rules, never to excuse an invented story. `[own suggestion]`
 
-## Three directions by large shape
+## Clothing and the settled shape
 
-Explore basic shape before details: 双木樹 p.52. Clothes and large ornaments can strengthen an outline, which is reconsidered during design: 双木樹 p.54–55. 双木樹 p.106 asks alternatives to differ in overall impression rather than colour or hairstyle alone. The following outline exercise is one tool for open whole forms, not a universal test for every stage's alternatives. The number three and the steps are `[own suggestion]`; use the main entry's proposal and fixed-choice rules.
+Explore basic shape before details: 双木樹 p.52. Clothes and large ornaments
+can strengthen an outline: 双木樹 p.54–55. Alternatives can differ in overall
+impression rather than colour or hairstyle alone: 双木樹 p.106.
 
-1. Keep the core and all that the user decided the same in all three. If the user fixed a large weapon or other carried object, or the character is known by one, settle its size and how it is carried now: it is part of the shape. Start each direction from a different way in which this person could live out the core.
-2. Imagine the figure small and filled in black. Settle which part is largest, where the outline is wide and where narrow, how much room the hair takes, how long the clothes are and where they slant. Only then think of garments that make this shape.
-3. For alternatives exploring outline, compare the figure small and black: width, hair mass, length and slant should make the open form differences clear. Colour, tiny details or expression alone do not demonstrate an outline difference. When the outline is fixed, compare other meaningful open relationships, such as stance, object placement or visual emphasis; do not replace fixed shape just to pass this exercise.
-4. Work from this person, not from a fixed set of shapes. For an everyday character a clear difference is enough; neither exaggeration nor a number of ornaments is required.
-5. For each direction, look for a reason for a different leading line on a different side of this person: what they do, want, love or hide. Where you find none, give it no line; never invent a reason. If the user, the work or the faction fixed a line, or the user wants none, all three keep to that.
-
-Say for each direction: `[own suggestion]`
-
-| Part | Content |
-|---|---|
-| What stays | The points that the user has already decided |
-| Large shape | Where it is wide and where narrow, the shape and mass of the hair, the shape that the clothes make. For a minor, the body only as 剪影 in `fields.md` allows |
-| Leading line | Which line, why and in which parts, or none, as in "Shape language" in `body.md` |
-| How it feels | One short phrase, tied to that shape |
-
-If the choice is delegated, weigh how the whole look conveys the person, recognition
-and coherence together; outline alone and leading line alone do not decide it.
-That a look is usual for this kind of person is no reason by itself. Integrate a mix
-under the shared decision rules before advancing. `[own suggestion]`
+Pass this guidance to `costume-design` by name after appearance is settled.
+It owns clothing-mass alternatives, garment construction and carried-object
+placement. Retain the settled body, hair and leading line from `appearance-design`;
+do not run another whole-character exploration here. Judge the clothed result
+by person, recognition and coherence together, not outline alone. Keep fixed
+shape and compare other open relationships when appropriate; neither
+exaggeration nor a number of ornaments is required. Integrate a mix under
+the shared decision rules before advancing. `[own suggestion]`
 
 ## Is the character recognised?
+
+Run the Small check here after clothing. `appearance-design` owns and returns
+the other two checks described below; obtain missing applicable results through
+the main entry's named `check-only` invocation and retain existing applicable
+results for unchanged supporting rows rather than repeating appearance design.
+`[own suggestion]`
 
 Compare with several imagined others of the same age, role and world. For each check, name the feature that sets this character apart. If you can name none, or it would fit most of the others too, the check is not met. The comparison, the column "What must carry it" and judging from text are `[own suggestion]`.
 

@@ -1,0 +1,105 @@
+{
+  "method": "僅以目前 motif-expansion 的公開 description 作文字路由判斷；不是 installed-host trigger dogfood，未測宿主實際啟動行為。",
+  "results": [
+    {
+      "prompt": "幫我把紅傘女記者的概念展開成幾個造型方向",
+      "should_trigger": true,
+      "reason": "要求從概念展開多個造型方向。"
+    },
+    {
+      "prompt": "給我近代海港旅館椅子的不同設計候選",
+      "should_trigger": true,
+      "reason": "要求同類家具的不同設計候選。"
+    },
+    {
+      "prompt": "這個角色太模板，幫我想幾個整體母題變化",
+      "should_trigger": true,
+      "reason": "要求整體角色母題變化。"
+    },
+    {
+      "prompt": "女記者重視查證，可以有哪些行動原理？",
+      "should_trigger": true,
+      "reason": "要求非視覺行動原理候選。"
+    },
+    {
+      "prompt": "我想要舊了仍被珍惜的髮飾，展開幾個具體方向",
+      "should_trigger": true,
+      "reason": "要求抽象感受轉成具體髮飾候選。"
+    },
+    {
+      "prompt": "幫我的森林學者找幾個符號與服裝關係的靈感",
+      "should_trigger": true,
+      "reason": "要求符號與服裝關係的多方向靈感。"
+    },
+    {
+      "prompt": "給三個不同的魔法郵差整體粗案，先不要定案",
+      "should_trigger": true,
+      "reason": "明確要求整體角色的多個粗案。"
+    },
+    {
+      "prompt": "只有帽子未定，幫我展開幾種不同的帽型方向",
+      "should_trigger": true,
+      "reason": "要求局部帽型的不同方案。"
+    },
+    {
+      "prompt": "把「守護與疏離」轉成幾個可以畫出的視覺元素",
+      "should_trigger": true,
+      "reason": "要求抽象主題轉成可畫視覺元素。"
+    },
+    {
+      "prompt": "請為這個場景的家具提供有依據又鮮明的候選",
+      "should_trigger": true,
+      "reason": "要求場景家具的具體候選。"
+    },
+    {
+      "prompt": "查一下眼罩對應的 Danbooru 標籤",
+      "should_trigger": false,
+      "reason": "只查既有詞彙與標籤，適合 visual-lexicon。"
+    },
+    {
+      "prompt": "把已選角色設定存成檔案",
+      "should_trigger": false,
+      "reason": "只保存已選設定，沒有展開需求。"
+    },
+    {
+      "prompt": "請只把這段文字翻成日文",
+      "should_trigger": false,
+      "reason": "只要求翻譯。"
+    },
+    {
+      "prompt": "幫我產生這個角色的圖片",
+      "should_trigger": false,
+      "reason": "要求產圖，沒有要求展開方案。"
+    },
+    {
+      "prompt": "計算這三種顏色的明度差",
+      "should_trigger": false,
+      "reason": "要求顏色數值計算。"
+    },
+    {
+      "prompt": "把外套裁片和袖口固定方式詳細定稿",
+      "should_trigger": false,
+      "reason": "要求裁製結構詳細定稿，超出候選展開階段。"
+    },
+    {
+      "prompt": "這一段程式有錯，幫我修 Python",
+      "should_trigger": false,
+      "reason": "要求修正程式。"
+    },
+    {
+      "prompt": "幫我寫一首背景音樂",
+      "should_trigger": false,
+      "reason": "要求音樂創作。"
+    },
+    {
+      "prompt": "幫我把這張照片背景去掉",
+      "should_trigger": false,
+      "reason": "要求圖片去背。"
+    },
+    {
+      "prompt": "我已全部定案，請校對設定中的錯字",
+      "should_trigger": false,
+      "reason": "已定案，只需文字校對。"
+    }
+  ]
+}

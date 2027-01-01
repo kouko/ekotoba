@@ -1,0 +1,55 @@
+"""File contracts only; conversational quality requires independent acceptance."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from test_character_design import sections, tables, unsourced
+
+SKILL = Path(__file__).resolve().parent.parent / "plugin/skills/appearance-design"
+CHARACTER = SKILL.parent / "character-design"
+
+
+def test_compatible_file():
+    appearance = sections((SKILL / "templates/appearance-file.md").read_text())
+    character = sections((CHARACTER / "templates/character-file.md").read_text())
+    assert "背景（可省略）" not in appearance
+    assert {"人物核心（可省略）", "服裝", "平常的習慣"} <= appearance.keys()
+    for heading, body in appearance.items():
+        assert heading in character
+        expected = tables(character[heading])
+        for row in tables(body):
+            assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
+
+
+@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md"])
+def test_single_home_with_sources(name):
+    assert not (CHARACTER / "references" / name).exists()
+    assert unsourced((SKILL / "references" / name).read_text()) == []
+
+
+def test_local_paths_exist():
+    text = (SKILL / "SKILL.md").read_text()
+    named = set(re.findall(r"`((?:references|templates)/[\w./-]+)`", text))
+    held = {str(path.relative_to(SKILL)) for path in SKILL.rglob("*.md") if path.name != "SKILL.md"}
+    assert named == held
+    assert all((SKILL / path).is_file() for path in named)
+
+
+def test_appearance_trigger():
+    text = (SKILL / "SKILL.md").read_text().split("---")[1]
+    assert "name: appearance-design" in text
+    for request in ("先設計長相", "先做素體", "先不要故事", "素体を作りたい"):
+        assert request in text
+
+
+def test_registered_skill():
+    root = SKILL.parents[2]
+    manifest = json.loads((root / "plugin/.claude-plugin/plugin.json").read_text())
+    assert "appearance-design" in manifest["keywords"]
+    readme = (root / "README.md").read_text()
+    links = re.findall(r"\[`appearance-design`\]\(([^)]+)\)", readme)
+    assert links == ["plugin/skills/appearance-design/SKILL.md"]
+    assert (root / links[0]).is_file()
