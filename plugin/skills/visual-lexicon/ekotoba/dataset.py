@@ -10,8 +10,15 @@ manifest.json     {"schema_version": 3, "files": {path: sha256 hex}}, covering
 catalogue.json    {"domains": [domain], "description_files": [path],
                   "record_files": {"styles": path, "terms": path, "creators": path
                   and optionally "types": path},
-                  "families": [{"id", "name": {"zh", "en"}}]}
-    domain        {"id", "name": {"zh", "en"}, "categories": [category]}
+                  "families": [{"id", "name": {"zh", "en"}}],
+                  "regions": [region], "periods": [period]}
+    region        {"id", "name": {"zh", "en"}, "within": id of the wide region
+                  around it, which is in none itself, or null}: every region that
+                  a colour may have
+    period        {"id", "name": {"zh"}, "region": id, "from", "to", "source": url}: a
+                  dynasty or era and its years, whole numbers, negative before the
+                  common era and never 0; "source" is the page that gives them
+    domain       {"id", "name": {"zh", "en"}, "categories": [category]}
     category      {"id", "name", "holds", "serves", "file",
                   "subcategories": [{"id", "name"} and optionally "holds"]}
                   a subcategory id is qualified: "scene/nature"
@@ -76,8 +83,7 @@ entries of other domains. All fields of its kind are present:
                                   language of the place of origin, with one more
                                   field "language": its code, such as "ko", never
                                   Chinese, Japanese or English
-    source_quotes                 list of {"field": "visual_traits",
-                                  "historical_background" or "conditions", "url",
+    source_quotes                 list of {"field": one of QUOTED_FIELDS, "url",
                                   "language", "quote", "reason"}: the passage of a
                                   page that supports the field, word for word in the
                                   language of the page, at most 300 characters, or
@@ -118,6 +124,32 @@ and in the kind "terms" only:
                                   "verified_by" is never null here. The generic word
                                   has a record of the kind "terms" too, and is itself
                                   no regional form. The other direction is not stored
+    regions                       list of record values, each holding the id of a region
+    periods                       list of record values, each holding {"name": text or
+                                  null, "from", "to": year or null, "region": id,
+                                  "kind", "years_from"}, with years as in the catalogue.
+                                  "name" is the dynasty or era, null when the source
+                                  gives only years. "kind" is "in-use", the time in
+                                  which the colour came into use, not how long it was
+                                  used, which needs "to"; or "fashion", the time it was
+                                  in vogue, which needs "from". "years_from" is
+                                  "source", or "period-table" for years that only bound
+                                  the true ones, those of a century included
+    cultural_meaning, name_origin {"zh", "ja", "en"}: record value holding what the colour
+                                  stands for, or where its name comes from; null in all
+                                  languages or in none
+    reference_colour              record value holding an approximate "#RRGGBB", or null.
+                                  Only a colour name that is no combination has one
+    readings                      list of record values, each holding a romanised reading,
+                                  with one more field "language", that of the name it
+                                  reads: one of READING_LANGUAGES
+    colour_sets                   list of record values, one for each account of the
+                                  colours in a combination, each holding an ordered list
+                                  of {"colour": id of a colour name or null, "wording":
+                                  what the source calls it, "role": text or null}. Only
+                                  a combination has any
+A colour name is an entry in COLOUR_CATEGORY, a combination one in COMBINATION_CATEGORY,
+by its own subcategory or by a secondary one.
 The traits of a creator may be null in every language when "created" or "role" is
 not empty. Without traits and creations, one of MAKER_ROLES leaves it unverified.
 
@@ -129,7 +161,8 @@ is an empty list. The note says why no source in the language of the subject's
 place of origin was usable. A reference is {"title", "url", "language",
 "retrieved"}, all texts: a language code such as "ja", and a date. The "url" of a
 printed book has the form of BOOK_ADDRESS, and its "title" is that of the book. The
-references of an unverified value name only the books that it rests on.
+references of an unverified value name only the books that it rests on, except in the
+fields of COLOUR_FIELDS, where they name every page.
 
 A type record holds what makes an entry a stock character. It is no record in the
 sense above: it is kept apart, and may stand beside the record that the entry has.
@@ -195,7 +228,15 @@ TYPE_GENRES = {
     "fantasy": "奇幻神怪", "scifi": "科幻與超級英雄", "history": "歷史與戰爭",
 }
 TYPE_TEXTS = ("personality", "variations", "expectation")
-QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions")
+COLOUR_CATEGORY = "colour-name"
+COMBINATION_CATEGORY = "colour-combination"
+READING_LANGUAGES = ("zh", "ja", "ko")
+COLOUR_TEXTS = ("cultural_meaning", "name_origin")
+COLOUR_LISTS = ("regions", "periods", "readings", "colour_sets")
+COLOUR_FIELDS = (*COLOUR_LISTS, *COLOUR_TEXTS, "reference_colour")  # of a term
+PERIOD_FIELDS = {"name", "from", "to", "region", "kind", "years_from"}
+MEMBER_FIELDS = {"colour", "wording", "role"}
+QUOTED_FIELDS = ("visual_traits", "historical_background", "conditions", *COLOUR_TEXTS, "regions", "periods")
 QUOTE_LIMIT = 300  # characters, also of a paraphrase
 # A page of a printed book: its ISBN-13 and the printed page number.
 BOOK_ADDRESS = re.compile("urn:isbn:(97[89][0-9]{10})#page=([1-9][0-9]*)")
@@ -224,6 +265,8 @@ class Dataset:
     families: dict  # family id -> its name, in catalogue order
     groups: dict  # id of each subcategory of a category "style" -> its group; empty when the dataset has none
     types: dict  # entry id -> its type record; an entry that is no type is absent
+    regions: dict  # region id -> region, in catalogue order
+    periods: dict  # period id -> period, in catalogue order
 
 
 def normalise(text):
@@ -235,6 +278,66 @@ def entry_groups(entry, groups):
     """Return the set of groups `entry` is in; `groups` is that of its Dataset."""
     places = [entry["subcategory"], *entry["secondary_categories"]]
     return {groups[place["value"]] for place in places if place["value"] in groups}
+
+
+def is_within(entry, category):
+    """Return whether the subcategory of `entry`, or a secondary one, is in the category with this id."""
+    places = [entry["subcategory"], *entry["secondary_categories"]]
+    return any(place["value"].split("/")[0] == category for place in places)
+
+
+def quoted_values(record, field):
+    """Return the record values that `record` has in `field`, one of QUOTED_FIELDS that its kind may lack."""
+    content = record.get(field) or []
+    return [value for value in (content.values() if type(content) is dict else content) if value]
+
+
+def check_colour_value(field, content, entry, regions):
+    """Raise ValueError unless `content` can be a value of `field`, one of COLOUR_FIELDS, for `entry`.
+
+    `regions` holds the known region ids. Whether the members of a combination
+    are entries is for the caller to check.
+    """
+    is_combination = is_within(entry, COMBINATION_CATEGORY)
+    if field == "regions":
+        _check(content in regions, f"unknown region {content!r}")
+    elif field == "periods":
+        _check_period(content, regions)
+    elif field == "reference_colour":
+        _check(re.fullmatch("#[0-9A-F]{6}", content), f"{content!r} is not of the form #RRGGBB")
+        is_colour = is_within(entry, COLOUR_CATEGORY) and not is_combination
+        _check(is_colour, f"{entry['id']} is a combination or no colour name, so it has no reference colour")
+    elif field == "colour_sets":
+        _check(is_combination, f"{entry['id']} is not in {COMBINATION_CATEGORY}, so it has no member colours")
+        _check_content(content, list)
+        _check(content, "a combination without colours")
+        for member in content:
+            _check(member.keys() == MEMBER_FIELDS, f"a member colour needs exactly {sorted(MEMBER_FIELDS)}")
+            _check_content(member["wording"])
+            for name in ("colour", "role"):
+                if member[name] is not None:
+                    _check_content(member[name])
+    else:
+        _check_content(content)
+
+
+def _check_period(period, regions):
+    _check(period.keys() == PERIOD_FIELDS, f"a period needs exactly {sorted(PERIOD_FIELDS)}")
+    if period["name"] is not None:
+        _check_content(period["name"])
+    _check(period["region"] in regions, f"unknown region {period['region']!r}")
+    _check(period["years_from"] in ("source", "period-table"), f"unknown years_from {period['years_from']!r}")
+    _check_years(period["from"], period["to"])
+    needed = {"in-use": "to", "fashion": "from"}
+    _check(period["kind"] in needed, f"unknown kind {period['kind']!r}")
+    end = needed[period["kind"]]
+    _check(period[end] is not None, f"a period of the kind {period['kind']} needs {end!r}")
+
+
+def _check_years(first, last):
+    for year in (first, last):
+        _check(year is None or (type(year) is int and year != 0), f"{year!r} is no year")
+    _check(first is None or last is None or first <= last, f"the year {first} is after {last}")
 
 
 def name_languages(keyed):
@@ -279,13 +382,14 @@ def load(root, local_wiki=None):
         }
         category_ids = {domain["id"]: _category_ids(domain) | origins for domain in catalogue["domains"]}
         groups = _groups(catalogue)
-        record_files, families, types_file = {}, {}, None
+        record_files, families, types_file, regions, periods = {}, {}, None, {}, {}
         if version > 1:
             record_files = {kind: catalogue["record_files"][kind] for kind in ("styles", "terms", "creators")}
             record_texts = {kind: files[path] for kind, path in record_files.items()}
             families = {family["id"]: family["name"] for family in catalogue["families"]}
             types_file = catalogue["record_files"].get("types")
             types_text = files[types_file] if types_file else ""
+            regions, periods = _colour_tables(catalogue)
 
     entries = {}
     domain_entries = {domain: set() for domain in reference_files}
@@ -321,6 +425,8 @@ def load(root, local_wiki=None):
             for record in _rows(record_texts[kind]):
                 _check(record["id"] not in records, f"{record['id']} has two records")
                 _check_record(record, kind, entries, families, groups, sources)
+                if kind == "terms":
+                    _check_colour_fields(record, entries, regions, sources)
                 records[record["id"]] = record
             if kind == "terms":
                 _check_regional_forms(records)
@@ -350,7 +456,7 @@ def load(root, local_wiki=None):
             _check(successor in entries, f"{entry_id} was merged into {successor}, which is no entry")
     return Dataset(
         entries, domain_entries, catalogue, sources, excluded, held, retired, successors, records, families, groups,
-        types,
+        types, regions, periods,
     )
 
 
@@ -410,6 +516,26 @@ def _groups(catalogue):
     for subcategory_id, group in groups.items():
         _check(group in GROUPS, f"{subcategory_id} has an unknown group {group!r}")
     return groups
+
+
+def _colour_tables(catalogue):
+    """Return the regions and the periods of the catalogue, each by id."""
+    regions, periods = ({row["id"]: row for row in catalogue[table]} for table in ("regions", "periods"))
+    _check(len(regions) == len(catalogue["regions"]), "a region occurs twice")
+    _check(len(periods) == len(catalogue["periods"]), "a period occurs twice")
+    for region in regions.values():
+        _check_content(region["name"]["zh"])
+        _check_content(region["name"]["en"])
+        wide = region["within"]
+        _check(wide is None or regions[wide]["within"] is None, f"{region['id']} is within {wide!r}, no wide region")
+    for period in periods.values():
+        _check_content(period["name"]["zh"])
+        _check_content(period["source"])
+        _check(period["region"] in regions, f"{period['id']} has the unknown region {period['region']!r}")
+        _check_content(period["from"], int)
+        _check_content(period["to"], int)
+        _check_years(period["from"], period["to"])
+    return regions, periods
 
 
 def _check_source(source):
@@ -524,6 +650,32 @@ def _check_record(record, kind, entries, families, groups, sources):
         _check(entries[creator["value"]]["domain"] == CREATOR_DOMAIN, f"{creator['value']} is no creator entry")
 
 
+def _check_colour_fields(record, entries, regions, sources):
+    record_id, entry = record["id"], entries[record["id"]]
+
+    def check(field, value):
+        check_colour_value(field, value["value"], entry, regions)
+        _check_support(value, sources)
+
+    for field in COLOUR_LISTS:
+        _check_content(record[field], list)
+        for value in record[field]:
+            check(field, value)
+    for field in COLOUR_TEXTS:
+        texts = [record[field][language] for language in LANGUAGES]
+        _check(all(texts) or not any(texts), f"{record_id} has a {field} in some languages only")
+        for value in filter(None, texts):
+            check(field, value)
+    if record["reference_colour"] is not None:
+        check("reference_colour", record["reference_colour"])
+    for reading in record["readings"]:
+        _check(reading["language"] in READING_LANGUAGES, f"{record_id} has a reading in {reading['language']!r}")
+    for member in (member for account in record["colour_sets"] for member in account["value"] if member["colour"]):
+        colour = member["colour"]
+        _check(colour in entries, f"{record_id} has the unknown member colour {colour}")
+        _check(is_within(entries[colour], COLOUR_CATEGORY), f"{colour}, a member colour of {record_id}, is no colour name")
+
+
 def _check_creations(record, entries, sources):
     """Check the roles of a creator and the links to what it created."""
     for field in ("role", "created"):
@@ -604,8 +756,7 @@ def _check_type_links(types):
 def _check_source_quote(item, record):
     field, url, quote, reason = item["field"], item["url"], item["quote"], item["reason"]
     _check(field in QUOTED_FIELDS, f"a quote for the field {field!r}")
-    values = (record.get(field) or {}).values()  # a term or creator has no conditions
-    cited = {page["url"] for value in values if value for page in value["references"]}
+    cited = {page["url"] for value in quoted_values(record, field) for page in value["references"]}
     _check(url in cited, f"{record['id']} has a quote from {url}, which its {field} does not cite")
     _check_content(item["language"])
     _check((quote is None) != (reason is None), f"{record['id']} needs either a quote or a reason for {url}")
@@ -627,11 +778,17 @@ def _check_paraphrases(record):
 
 def _check_record_value(value, sources, kind=str):
     """`kind` is str, or list for a list of texts."""
-    content, references = value["value"], value["references"]
+    content = value["value"]
     _check_content(content, kind)
     if kind is list:
         for text in content:
             _check_content(text)
+    _check_support(value, sources)
+
+
+def _check_support(value, sources):
+    """Check everything in a record value but its content."""
+    content, references = value["value"], value["references"]
     _check_origin(value, sources)
     _check(value["verified_by"] in ("ai", "user", None), "unknown verified_by")
     _check_content(references, list)

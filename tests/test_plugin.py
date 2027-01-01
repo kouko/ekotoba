@@ -55,10 +55,27 @@ def test_every_example_command_in_the_skill_finds_something(tmp_path):
     [block] = re.findall(r"```sh\n(.*?)```", SKILL.read_text(encoding="utf-8"), re.DOTALL)
     commands = [shlex.split(line, comments=True) for line in block.splitlines()]
 
-    assert {arguments[1] for arguments in commands} == {"search", "find", "pool", "show", "styles", "design", "types", "check", "sources"}
+    assert {arguments[1] for arguments in commands} == {
+        "search", "find", "pool", "show", "styles", "design", "types", "colours", "check", "sources",
+    }
+    has_colours = any(record.get("regions") for record in load(DATA).records.values())
     for program, *arguments in commands:
         assert Path(program.replace("${CLAUDE_SKILL_DIR}", str(SKILL.parent))) == SKILL.parent / "bin" / "ekotoba"
-        assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == 0, arguments
+        expected = 1 if arguments[0] == "colours" and not has_colours else 0
+        assert main(arguments, local_wiki=tmp_path / "absent.jsonl") == expected, arguments
+
+
+def test_skill_names_every_culture_of_colour_names_and_combinations():
+    text = SKILL.read_text(encoding="utf-8")
+    colours = [
+        category for domain in read_json(DATA / "catalogue.json")["domains"] for category in domain["categories"]
+        if category["id"] in ("colour-name", "colour-combination")
+    ]
+
+    assert len(colours) == 2
+    assert [category["id"] for category in colours if f"`{category['id']}/" not in text] == []
+    cultures = {place["id"].partition("/")[2] for category in colours for place in category["subcategories"]}
+    assert [culture for culture in sorted(cultures) if f"`{culture}`" not in text] == []
 
 
 def test_pool_and_find_limit(capsys, tmp_path):
@@ -281,6 +298,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
     dataset = load(DATA)
     records = {kind: rows_in(DATA / f"records-{kind}.jsonl") for kind in ("styles", "terms", "creators")}
     words, creators = (len(dataset.domain_entries[domain]) for domain in ("visual-basics", "visual-creators"))
+    [categories] = [domain["categories"] for domain in read_json(DATA / "catalogue.json")["domains"] if domain["id"] == "visual-basics"]
     common = sum(record["common"] for record in records["styles"])
     verified = {
         kind: sum(record["visual_traits"]["zh"] is not None and all(
@@ -304,7 +322,7 @@ def test_readme_counts_are_those_of_the_dataset(run):  # noqa: F811
         for text in (record[field] or {"not researched": None}).values()
     ) for record in records["styles"])
     for text in (
-        f"{words:,} vocabulary entries", f"{creators:,} creators", f"{len(records['styles'])} style records",
+        f"{words:,} vocabulary entries in {len(categories)} categories", f"{creators:,} creators", f"{len(records['styles'])} style records",
         f"{common} common styles", f"a further {verified['styles'] - common} styles have only their traits verified",
         f"{verified['terms']} verified composition, lighting", f"{verified['creators']} verified creators",
         f"{len(dataset.types):,} character types", f"{sum(checked)} of all {len(checked)} items of stock characters are verified",

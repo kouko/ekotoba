@@ -20756,3 +20756,5 @@
 {"id": "ek-015053", "field": "names", "language": "zh", "hash": "71f4f046e9c378699118a791629ab8c02a0bf955a5b22486ce3810d2a37426d0", "confirmed_by": "ai"}
 {"id": "ek-015053", "field": "subcategory", "language": null, "hash": "ec68a4486a3e6571fbea4593126a1f0b514b021d87bd89fbb8ad78a4050bfdbb", "confirmed_by": "ai"}
 {"id": "ek-015053", "field": "synonyms", "language": "zh", "hash": "ae9d7df84997538cb364c950410d33399a8e6d16f324a9f72f28d12b64e8d8a7", "confirmed_by": "ai"}
+{"id": "ek-002254", "field": "secondary_categories", "language": null, "hash": "eb0764b003e9b93b309349ad485b73adeca8327d671075afa7a3a9c04b991570", "confirmed_by": "ai"}
+{"id": "ek-011171", "field": "secondary_categories", "language": null, "hash": "c1a80ab3d186526dfca0a478f06e0bca9a06a5d65ba2fe211ce10e1f7b60fff7", "confirmed_by": "ai"}

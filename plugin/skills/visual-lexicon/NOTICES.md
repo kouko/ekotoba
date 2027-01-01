@@ -355,6 +355,13 @@ For a page whose site does not allow reprinting, a record can hold a paraphrase
 instead, in `source_paraphrase`, with the address of the page. It was written by AI in
 the language of the page and is shown as 來源改寫（非原文）, never as a quote.
 
+The records of colour names and colour combinations also hold regions, periods, readings,
+member colours and reference colours. A reference colour is one hex value that a page gives
+for that colour, where the page states the origin and the licence of the value. It is shown as
+an approximation with the address of the page, and the rights in the page stay with its owner.
+No value from the tables of JIS Z 8102 or from copies of NIPPON COLORS is taken, and no Pantone
+number is held.
+
 ## fashionpedia
 
 - Name: Fashionpedia

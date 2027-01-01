@@ -64,6 +64,8 @@ corrections.jsonl {"id", "field", "language", "by": "ai" | "user"} and one chang
                   accepts only null, which drops everything the sources gave
     "add", "remove"   one item of a list field
 confirmations.jsonl {"id", "field", "language", "hash", "confirmed_by": "ai" | "user"}
+colour-tables.json   optional: the regions and periods that the records of colours may
+                  name, as `pipeline.colour_records` describes them
 records/          optional, with stylebook.jsonl: the records of styles, terms and
                   creators. `pipeline.records` describes the files, and
                   `pipeline.type_records` types.jsonl, the types of the domain
@@ -152,7 +154,8 @@ from pathlib import Path
 from opencc import OpenCC
 
 import ekotoba.dataset as lexicon
-from ekotoba.dataset import LANGUAGES, TYPE_DOMAIN, load, normalise
+from ekotoba.dataset import LANGUAGES, READING_LANGUAGES, TYPE_DOMAIN, load, normalise
+from pipeline.colour_records import read_tables
 from pipeline.files import read_rows
 from pipeline.records import FAMILIES, BuildError, read_records
 from pipeline.type_records import read_types
@@ -309,6 +312,7 @@ def build(inputs, claims, out):
         "description_files": sorted(description_files),
         "record_files": RECORD_FILES,
         "families": FAMILIES,
+        **read_tables(inputs),
     })
 
     unconfirmed = _unconfirmed(entries, core, records.verdicts, _origins(catalogue))
@@ -416,8 +420,10 @@ def _read_decisions(path, sources, removed):
 
 
 def text_languages(field):
-    """Return the languages of a text field. The list of name languages is read at each call."""
-    return lexicon.NAME_LANGUAGES if field in ("names", "synonyms") else LANGUAGES
+    """Return the languages that a field may take. The list of name languages is read at each call."""
+    if field in ("names", "synonyms"):
+        return lexicon.NAME_LANGUAGES
+    return READING_LANGUAGES if field == "readings" else LANGUAGES
 
 
 def _check_slot(row, what):
