@@ -1,8 +1,9 @@
 # Colour names and colour combinations — acceptance test evidence
 
-Tried on 2026-12-31, in a clean copy of the project at 2e840d5.
+Tried on 2027-01-01, in a clean copy of the project at 60a3554.
 
-Setup: detached `git worktree` at 2e840d5, `claude plugin marketplace add <copy>` and
+Setup: clean clone checked out at 2e840d5 (first run), later re-cloned at 60a3554
+for the 2027-01-01 re-run below; `claude plugin marketplace add <copy>` and
 `claude plugin install ekotoba@ekotoba` into an empty `CLAUDE_CONFIG_DIR` (both succeeded).
 The commands below ran the installed `skills/visual-lexicon/bin/ekotoba` with Python 3.12.11.
 The chat questions used `claude -p --plugin-dir <copy>/plugin --setting-sources project`,
@@ -236,3 +237,28 @@ Entries in the built data: 768 colour names (125 in the European subcategory, on
 - 6: carried over — fix diff only docs, product unchanged
 - 7: carried over — fix diff only docs, product unchanged
 - 8: carried over — fix diff only docs, product unchanged
+
+## Re-run on 2027-01-01, at 60a3554
+
+Why: trunk (`origin/main`) merged PR #51 (13 Korean wuxia stock characters, ids
+ek-016977–ek-016989), which this branch had also used for its colour entries.
+The fix merged trunk and renumbered all 1,025 new colour ids by +13
+(ek-016977–ek-018001 -> ek-016990–ek-018014). Everything below ran in a fresh
+clone checked out at 60a3554 (`/private/tmp/claude-501/s/722786487150/scratchpad/retest-60a3554`),
+with `main` set to trunk 3379a90. Scripts and raw outputs for this run are in
+the session scratchpad (`verify_shift_total.py`, `verify_checks_ms.py`,
+`retest_check3.py`, `run_row1.py`, `run_groups.py`, `run_row7.py`,
+`run_chat.py`, `run_chat_q4.py`, `check_korean.py` and their `*.txt` outputs).
+
+- 1: re-tested — `search` via `run_row1.py`: 朱紅 -> ek-016990, 靛藍 -> ek-016991, 赭色 -> ek-016992 (first hit); every culture's basic colours still found first (紅 ek-016993, 赤 ek-017011, 빨강 ek-017395, White ek-017127, red ek-017138, ...); earlier gaps unchanged: kana あか/しろ/くろ/あお 0 hits, 흰색/빨간색/검은색 0 hits, `zhu hong` finds only ek-009929, `akaneiro` nothing. The "search every listed word" script of the first run was not re-run; its gaps are data (word list), not ids.
+- 2: re-tested — `show ek-016990/016991/016992` print every field line with sources, 參考色碼：（無資料）; counts over 768 colour names (incl. sepia secondary): name_origin 421, regions 621, periods 323, history 333, readings 257, cultural meaning 49, visual traits 768, reference_colour 0 — identical to the first run.
+- 3: re-tested — `show ek-017830` (紫村濃, was ek-017817) shows two 組成顏色 accounts with members 紅色（ek-017006）、紫（ek-017282）; `show ek-017006` (紅色, was ek-016993) lists 用於配色 including 紫村濃（ek-017830）; script recount: 238 of 258 new combinations have a linked member, 1001 of 1620 member places linked, 0 dangling — identical to the first run.
+- 4: re-tested — the nine `colours --region/--period/--year` queries re-ran (`cli-groups.txt`, `cli-rows-4-6.txt`); group counts identical to the first run (Tang China 86 = 0/11/0/72/3, Japan 1780 290 names, Japan 江戶 128 combos, Korea 朝鮮 7 combos, Europe 1500 60, France 1780 19 = 0/8/2/7/2 plus 「另有 26 個色名屬於整個歐洲…」 line re-captured in full (`france-1780-full.txt`), China -500 86, Japan no period 290).
+- 5: re-tested — probe `test_ids_against_trunk.py` passed at 60a3554 (main=3379a90). Full renumber audit `verify_shift_total.py` + `verify_checks_ms.py`: selection.jsonl old colour id +13 -> same key for 1025/1025; new ids ek-016990–ek-018014; ids ek-016977–ek-016989 are now the 13 `type:*_ko-modern` keys; vs trunk 16987 shared ids, 0 key clashes, trunk's 13 keys unchanged; research.jsonl (26,667 rows), source-quotes (16,721), source-paraphrases (547), word-list.jsonl and the four built colour files all equal to the pre-fix tree after shifting ids (+ nested member ids); records-types and stock-characters gained exactly the 13 Korean rows, identical to trunk; snapshot.json: 0 lost, 0 changed, exactly the 13 Korean ids added; manifest hashes changed only for the 5 renumbered data files; entry ids unique across 18 name-bearing files (18,010 ids, 0 duplicates), ids ek-016977–016989 exist only as stock characters. checks.jsonl has the same 21,224 keys after the shift, 0 missing/extra, and identical result/independent/reason; hashes are unchanged except on 236 colour_sets keys whose value carries member colour ids (414 rows, 424 checks) — the hash covers the value, so shifting member ids changes it; each new hash recomputes from its research row (`pipeline/records.py` research_hash), 0 mismatches (21,595 of 21,599 match, the same 4 stale rows before and after the fix).
+- 6: re-tested — `pool --subcategory` for all ten subcategories: colour names 155/295/193/125/0 (cross-cultural exit 1 找不到相符的子分類詞彙), combinations 24/154/7/69/5 — identical to the first run.
+- 7: re-tested — the error flows re-ran (`cli-row-7.txt`): unknown word exit 1; no region, --region mars, wrong dynasty, ambiguous 攝政, --year abc, --year 0, year+period exit 2 with the same messages; international exit 1; --json same content; missing data file names visual-basics-colour-name.jsonl and asks to reinstall, exit 2 — all identical to the first run.
+- 8: re-tested — plugin installed from the 60a3554 clean copy into an empty CLAUDE_CONFIG_DIR (marketplace add + install succeeded, version 60a355422d21); four fresh `claude -p` sessions answered as before: Tang China 86 names with 11 當時已有 + 3 combos + 72 unknown; 茜色 Japan/China side by side with sources; 量子極光紫 「沒有，資料集中找不到」; with the colour-name data file removed the session names the missing file and suggests reinstalling. (In `-p` mode the agent read the data files directly because the CLI was not approved; same pattern as the first run.)
+
+Korean wuxia words from trunk: `show ek-016977..ek-016989` all exit 0, each a 角色典型 with subcategory 韓國現代作品與大眾文化; searching each of the 13 Korean names returns its id first (고수 total 2, others total 1), stock_character origins ['ko-modern'].
+
+Carried over from the first run: nothing — every row was re-run at 60a3554.
