@@ -1,9 +1,9 @@
 # 畫面設定功能（concept-design）— 完整驗收測試報告
 
 Tried on 2026-12-28, in a clean copy of the project at fbbd7ee0d1c1ea63ee3c5ab6409b07ddae072f87.
-完整證據、查詢紀錄、對照與規則檢查見 [acceptance-test-evidence.md](file:///private/tmp/claude-501/s/516558173366/scratchpad/concept/docs/loom/2026-12-28-concept-design-skill/evidence/acceptance-test-evidence.md)。
+完整證據、查詢紀錄、對照與規則檢查見 [acceptance-test-evidence.md](evidence/acceptance-test-evidence.md)。
 
-`concept-design` 已可在乾淨副本中正常載入與使用，原有 `visual-lexicon` 查詢 CLI 與 `character-design` 檔案未被更動且可照常執行。`package-tests` 已通過（紀錄：`/Users/kouko/GitHub/ekotoba/.git/loom/suite-runs/2acf48eced5d802603c517356ed5b4643a1957bd.json`）。以下逐條列出 20 項驗收條件的實際核對結果與驗證範圍。
+`concept-design` 已可在乾淨副本中正常載入與使用，原有 `visual-lexicon` 查詢 CLI 與 `character-design` 檔案未被更動且可照常執行。`package-tests` 已通過（紀錄：`.git/loom/suite-runs/2acf48eced5d802603c517356ed5b4643a1957bd.json`）。以下逐條列出 20 項驗收條件的實際核對結果與驗證範圍。
 
 ## 你要求的事項，逐條核對
 

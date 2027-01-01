@@ -24,7 +24,7 @@
 - `git status --short` before fetch: exit 0, `?? characters/`; fixtures retained.
 - Initial `git fetch <local-root> 8ca9d2b`: exit 128, `fatal: couldn't find remote ref 8ca9d2b`. This was one ref-resolution failure, not a guard rejection; resolved by fetching the local root's HEAD rather than a short object ref.
 - Root `git rev-parse HEAD`: `8ca9d2b78c693184c1a22ac7481b50c6d108d63f`.
-- `git fetch /Users/kouko/.herdr/worktrees/ekotoba/motife-expension-in-charactor HEAD`: exit 0, HEAD -> FETCH_HEAD.
+- `git fetch {worktree}/motife-expension-in-charactor HEAD`: exit 0, HEAD -> FETCH_HEAD.
 - `git checkout --detach 8ca9d2b78c693184c1a22ac7481b50c6d108d63f`: exit 0, `HEAD is now at 8ca9d2b chore(character-design): integrate inherited body-mark squash`.
 - `git diff --exit-code 1664964e69a6fa4871f0564d471ed3c1cf036496 8ca9d2b78c693184c1a22ac7481b50c6d108d63f -- plugin/skills/character-design plugin/skills/motif-expansion tests/test_character_design.py tests/test_plugin.py`: exit 0, no output. This independently verifies the entire scoped source trees and focused-test files are unchanged.
 - Read README.md, character-design/SKILL.md, all four stage modules and motif-expansion/SKILL.md at the checked-out target; source load/read command exit 0. Large combined display was output-truncated; byte identity against previously fully loaded sources was separately established by Git.

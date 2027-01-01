@@ -1,6 +1,6 @@
 # Architecture / interior design vocabulary sources
 
-Checked 2026-12-25. Work files: /private/tmp/claude-501/s/516558173366/scratchpad/next-round/arch/ (scripts arch_*.py one level up).
+Checked 2026-12-25. Work files: {scratchpad}/next-round/arch/ (scripts arch_*.py one level up).
 "Counted" = I queried or parsed it. "Claimed" = the source's figure. "NV" = not verified.
 
 ## Main findings

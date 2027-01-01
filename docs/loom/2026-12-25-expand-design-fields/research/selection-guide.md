@@ -2,7 +2,7 @@
 
 Goal: the candidate list for the next vocabulary expansion (about 1,000 NEW design words, about 200 marked for priority checking). The user reads the list before any checking begins, so it must be clean, free of duplicates and honest about where each name comes from.
 
-Read first: `/Users/kouko/GitHub/ekotoba/docs/loom/intent/2026-12-25-expand-design-fields.md`, `../arch-datasets.md`, `../product-fashion-datasets.md`, `../ja-datasets.md`, `../inventory.md` (all in `/private/tmp/claude-501/s/516558173366/scratchpad/next-round/`).
+Read first: `docs/loom/intent/2026-12-25-expand-design-fields.md`, `../arch-datasets.md`, `../product-fashion-datasets.md`, `../ja-datasets.md`, `../inventory.md` (all in `{scratchpad}/next-round/`).
 
 ## Which words
 - Only what can be SEEN in a picture and what a person might plausibly ask for. No theory, processes without a visible result, or legal/engineering terms.

@@ -1273,7 +1273,7 @@ Four other testers then tried all rows again at 9acd349, and only that run count
 
 ### Evidence, Tester A
 
-Tried on: 9acd3497a65210a6c6ac1837f95b72e1c0ec466f, own clone at `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/copy`. Clone stayed clean; the repository was not written to.
+Tried on: 9acd3497a65210a6c6ac1837f95b72e1c0ec466f, own clone at `{scratchpad}/acc9/a/copy`. Clone stayed clean; the repository was not written to.
 
 #### Setup
 
@@ -1285,18 +1285,18 @@ Tried on: 9acd3497a65210a6c6ac1837f95b72e1c0ec466f, own clone at `/private/tmp/c
 
 Four invented characters, all by the quick way. One person played the user and the AI.
 
-| Trial | File in `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/characters/` | Covers |
+| Trial | File in `{scratchpad}/acc9/a/work/characters/` | Covers |
 |---|---|---|
 | T1 | 溫以岡.md | colour combination; waistcoat; two fixed accessories whose colours count in the shares; eye colour left open by the user; second outfit; copyable description |
 | T2 | 朗希爾・維克.md | shape and accessories, no colour; notched ear; two things always carried; lasting wrinkles |
 | T3 | 鴨居凪.md | own shares 40:40:20; 「個性很冷淡」; one-piece; 不要背景 |
 | T4 | 林向洋.md | look first; freckles; tan line; barefoot |
 
-Messages: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/user-messages.md`. Conversations: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/conversations.md`. Lookup output: `find-*.txt` in the same folder. Check script: `/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/work/verify.py`.
+Messages: `{scratchpad}/acc9/a/work/user-messages.md`. Conversations: `{scratchpad}/acc9/a/work/conversations.md`. Lookup output: `find-*.txt` in the same folder. Check script: `{scratchpad}/acc9/a/work/verify.py`.
 
 Last run of the check script: 173 rows, each with one of the three marks; no pointer without a target; shares 100 in each of the five outfits; 90 tags, all 確認; none of 代表色, 標示色, 可省略, 畫風, comments left.
 
-Limits of the trial: the files were written to disk once, not first shown and then saved, and both T1 outfits were written together. So the question before saving and "earlier outfit untouched" were not observed as separate steps. The user messages were written before the lookups (`/private/tmp/claude-501/s/516558173366/scratchpad/acc9/a/user-messages.md`; the file in `work/` is a later copy). One large shell command that should have written the character files was denied once, because the safety hook timed out; the files were then written with the Write tool.
+Limits of the trial: the files were written to disk once, not first shown and then saved, and both T1 outfits were written together. So the question before saving and "earlier outfit untouched" were not observed as separate steps. The user messages were written before the lookups (`{scratchpad}/acc9/a/user-messages.md`; the file in `work/` is a later copy). One large shell command that should have written the character files was denied once, because the safety hook timed out; the files were then written with the Write tool.
 
 #### Per row
 
