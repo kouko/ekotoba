@@ -17,6 +17,6 @@ def test_execution_rules_close_review_gaps():
 
 
 def test_templates_cover_ownership_and_all_gates():
-    assert "決策歸屬" in BRIEF
+    assert "Decision ownership" in BRIEF
     for gate in ["G1", "G2", "G3", "G4"]:
         assert gate in RECORD
