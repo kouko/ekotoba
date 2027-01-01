@@ -1,32 +1,36 @@
 # Brief: <asset name>
 
-- 資產類型： character / costume / concept / environment / prop / other
-- 規模： light / standard / project
-- 目的與接手者：
-- 受眾與使用情境：
-- 在整體中的角色： hero / supporting / background
-- 交付規格： 檔案、視圖、格式、命名
+- Asset type: character / costume / concept / environment / prop / other
+- Scope: light / standard / project
+- Purpose and receiver:
+- Audience and use context:
+- Role in the set: hero / supporting / background
+- Delivery spec: files, views, format, naming
 
-## 成功判準（2–3 條，可查核）
-1.
-2.
-3.
+## Success criteria (2-3, checkable; each with measurement method)
+| Criterion | Measurement method (how checked, at what size, against what) | Lane |
+|---|---|---|
+| 1. | | must / aim |
+| 2. | | must / aim |
+| 3. | | must / aim |
 
-## 約束三欄
-- 必須：
-- 狙い：
-- 余地：
+A criterion with no measurement method goes in the aim lane, never must.
 
-## 禁區（reflex／陳腔）
+## Constraint lanes
+- must:
+- aim:
+- room:
+
+## Ban list (reflex / cliche)
 -
 
-## 參考（每張寫 take / ignore）
-| 參考 | 取什麼 | 不取什麼 |
+## References (take / ignore per item)
+| Reference | Take | Ignore |
 |---|---|---|
+
+## Decision ownership (per item)
+| Item | user-decided / AI-filled / undecided |
+|---|---|
 
 ## Non-goals
 -
-
-## 決策歸屬（逐項）
-| 項目 | 你決定的／AI 補的／還沒決定 |
-|---|---|
