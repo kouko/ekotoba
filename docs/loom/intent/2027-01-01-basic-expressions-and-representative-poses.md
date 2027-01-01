@@ -4,7 +4,7 @@ kind: product
 needs-design: yes — 頭部設計方法、表情姿態選擇、對話接續與可保存設定改變，既有規格未涵蓋這次整合
 evidence: [docs/loom/research/2027-01-01-appearance-base-priorities.md, docs/loom/research/2027-01-01-appearance-expression-pose-boundary.md, docs/loom/research/2027-01-01-project-knowledge-cross-validation.md, docs/loom/research/2027-01-01-design-flow-boundary-revalidation.md]
 status: confirmed 2027-01-01
-intent_confirmed_sha: ff7b643
+intent_confirmed_sha: 02393e9
 
 ## Problem
 

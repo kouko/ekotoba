@@ -1,7 +1,7 @@
 # Integrated head coordination, expressions, pose and impression catalogue — spec
-intent: 2027-01-01-basic-expressions-and-representative-poses@ff7b643
+intent: 2027-01-01-basic-expressions-and-representative-poses@b08d333
 pre-build-review: required — changes a public skill contract (appearance-design entry, delegation in character-design, ordinary character-file template), and the intent materially rewrote the acceptance list from the codex session's earlier draft
-confirmed-behavior: 2027-01-01 @456a7f0
+confirmed-behavior: 2027-01-01 @53aa758
 
 ## Requirements
 
@@ -12,7 +12,7 @@ REQ-2 — Sourced methods with conditions
   WHERE new or rewritten method content exists in appearance-design's reference files, the skill shall attribute every method to a local research document or book short-title with its applicability condition and limitation, and no method shall state an unverified number as an industry rule → Acceptance #2
 
 REQ-3 — Optional basic expressions and representative pose
-  WHEN the user wants expressions or a representative pose, the skill shall offer them inside the existing propose→select→refine flow without a new mandatory stage: expressions describe visible brow/eye/mouth changes, the pose describes weight, shoulders and silhouette; the user may choose, adjust, skip (rows stay 還沒決定) or pause, and no count is forced and no mark is added → Acceptance #3
+  WHEN the user wants expressions or a representative pose, the skill shall offer them inside the existing propose→select→refine flow without a new mandatory stage: expressions describe visible brow/eye/mouth changes, the pose describes weight, shoulders and silhouette; the user may choose, adjust, skip (rows stay 還沒決定) or pause; no identifying mark (痣/傷疤/刺青) is added to expression/pose rows; 誰決定's marks follow REQ-4/REQ-5 as normal; no count is forced → Acceptance #3
 
 REQ-4 — Choices and marks preserved
   WHEN the user refines, says 「先這樣」, says 「先存」, or continues into character-design, every user-settled value and its 你決定的/AI 補的/還沒決定 mark shall carry forward unchanged, no question repeats a settled choice, and no existing file is overwritten without agreement → Acceptance #4
