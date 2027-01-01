@@ -144,9 +144,8 @@ they give.
 
 ## Look words up
 
-All lookups go through the `visual-lexicon` skill. Call it by name, or read
-`../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or write a
-tag from memory.
+All lookups go through the `visual-lexicon` skill by name, following its instructions; never
+cross-read its internal files, read its data directly, or write a tag from memory.
 
 When expanding vague objects, spaces, lighting, or colour choices into concrete candidate
 shortlists, delegate to the **`motif-expansion`** skill by name using **Stream B

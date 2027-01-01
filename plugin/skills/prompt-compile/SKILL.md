@@ -16,9 +16,9 @@ Accept: a character file (`characters/<name>.md` shape), a scene file
 (`scenes/<title>.md` shape), an appearance or costume file, or a compact
 brief with fixed/open choices. Read only the given file; never cross-read sibling skill internals. Fields marked
 undecided are not compiled: list them as open, do not invent values.
-Guides-only fields (personality, character core, background, impression) never enter the prompt,
-directly or as mood words. A visible feature they caused is compiled
-from its own appearance row, not from the guides-only field.
+Guides-only fields (non-visual intent, rationale, abstract mood, or off-frame backstory — such as
+personality, character core, background, or impression) never enter the prompt, directly or as
+mood words. Compile only the visible feature they caused, from its own visible row.
 
 ## Step 1 - Intermediate representation (IR)
 
@@ -39,7 +39,7 @@ Build the IR before any dialect text (`references/intermediate-representation.md
 - **Scene segment**: variable per image - pose, expression, composition,
   setting, light, outfit choice. Supplied by the request or marked open.
 - **Forbidden drift**: what must not change or appear - negated anchors,
-  era/world violations, ban-list items from the brief if present.
+  era/world violations, unwanted readings to avoid, or ban-list items from the brief if present.
 
 ## Step 2 - Dialect emission
 

@@ -9,8 +9,8 @@ reused; only the scene segment changes between compilations.
 | Identity anchors | identifying features (in order), face and hair,  build,  fixed accessories,  signature colours | Frozen verbatim; coverage gate 100% |
 | Outfit (chosen) | The selected outfit section, layer by layer | Rewritable per dialect; layer order loss listed in tags |
 | Scene | Request: pose, expression, composition, setting, light | Variable; unspecified parts stay open, never invented silently |
-| Forbidden drift | Negated anchors, era/world limits, brief ban list | Checked against emitted text before delivery |
-| Guides only | personality, character core, background, impression | Never compiled directly; may justify a recorded rewrite |
+| Forbidden drift | Negated anchors, era/world limits, unwanted readings, brief ban list | Checked against emitted text before delivery |
+| Guides only | Non-visual intent, rationale, abstract mood, off-frame backstory (e.g. personality, character core, background, impression) | Never compiled directly; may justify a recorded rewrite |
 
 Anchor wording: one short visible phrase per anchor, colour as
 name + hex. When the character file changes an anchor, the IR is rebuilt
