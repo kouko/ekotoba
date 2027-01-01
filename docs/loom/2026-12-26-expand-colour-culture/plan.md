@@ -1,5 +1,5 @@
 # Colour names and colour combinations — plan
-intent: 2026-12-26-expand-colour-culture@958ea16
+intent: 2026-12-26-expand-colour-culture@d31db70
 spec: docs/loom/2026-12-26-expand-colour-culture/spec.md@7b36ba9
 charter: 1.1
 
@@ -49,6 +49,13 @@ Wave 2 — the words.
 - Scope, 2026-12-31: all 221 combinations in the word list are researched: 195 added, 21 left out, 5 pending because no page read gives them a usable Chinese, Japanese or English name (Bergischer Dreiklang, Delft blue and white, the Zorn palette, Falu red and white, Cycladic white and blue). Candidates beyond the list are still to do.
 - Beyond the list, 2026-12-31: of 42 Japanese candidates 23 are added and 19 left out. 玄纁 stays pending, because no cited page writes that name. Six CJK craft types are left out: 淺絳山水, 三藍繡, 虎皮三彩, 遼三彩, 釉裡三色, 青花釉裡紅. Of 38 European candidates 34 are added and 4 left out. Of the modern sets found later, 6 more are added (two Pan-African sets, Pan-Arab, Rastafari, the Martini stripes, 紅白藍); orange and teal is the held `ek-011171`, which gains its colours and the combination category; the yellow and black of hazard stripes has no set name and is left out; 番茄炒蛋 waits for a search.
 
+Wave 3 — the reopened episode's fix round.
+
+**W3-01 Verification completeness, maintenance tests and Names rule**  after: W2-03  acceptance: 1, 2, 3, 4, 5, 6
+- Files: inputs/records/checks.jsonl, tests/test_maintain.py, inputs/records/guide.md, plugin/skills/visual-lexicon/data
+- Test: A2/A3/A4 positive: each periods and regions row has a check by hash (10 added), no orphan checks (4 removed); negative: missing check publishes 未查證. A1–A6: structured refusal, readings language filter, JSON display tested.
+- Risk: REQ-2, REQ-3, REQ-4 marks; REQ-1–6 rule text. Round-3 findings: 2 important from code (10 unchecked rows, 4 orphans; untested maintenance behaviour), 1 important from docs (Names rule). 2027-01-01 obligations; acceptance re-made at fix commit.
+
 ## Simplicity check
 - Delete the add-words task; append new fields as research and check rows — taken
 - Drop single-word and repeated tests — taken
@@ -66,3 +73,4 @@ Wave 2 — the words.
 3. Spec wording "uses and origin" of a combination means its history; the name origin goes in name_origin.
 4. user-decided — field design principles go into guide.md (W1-03): one meaning one field and format; kind-only fields only where meaningful; links stored one way.
 5. user-decided — one checked reliable source verifies a colour name's four texts (2026-12-30). W2-02 adds `inputs/records/reliable-sites.jsonl` and judges imported batches again. Rows also citing an unlisted site stay unverified.
+6. Episode restart, 2027-01-01: the first review episode closed NON_CONVERGENT in Round 3. Reopened by the three obligations confirmed in the intent at d31db70. Fresh reviewers, Round 1; acceptance re-made at the fix commit.
