@@ -1,6 +1,7 @@
 # Integrated head coordination, expressions, pose and impression catalogue — spec
 intent: 2027-01-01-basic-expressions-and-representative-poses@ff7b643
 pre-build-review: required — changes a public skill contract (appearance-design entry, delegation in character-design, ordinary character-file template), and the intent materially rewrote the acceptance list from the codex session's earlier draft
+confirmed-behavior: 2027-01-01 @456a7f0
 
 ## Requirements
 
