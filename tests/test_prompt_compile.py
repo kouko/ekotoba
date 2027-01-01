@@ -12,3 +12,11 @@ def test_skill_declares_coverage_gate_and_dialects():
 def test_skill_does_not_generate():
     text = SKILL.read_text(encoding="utf-8")
     assert "never generates images" in text
+
+def test_lexicon_lookup_rules():
+    text = SKILL.read_text(encoding="utf-8")
+    assert "Quality tags are exempt" in text
+    assert "Batch the check" in text
+    assert "Second round for candidates" in text
+    assert "Compound tags split or downgrade" in text
+    assert "Alias meaning check" in text

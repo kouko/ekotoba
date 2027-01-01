@@ -77,6 +77,28 @@ and stopped if it still fails.
 Other families (Pony, Midjourney) are out of scope for this version:
 say so and offer the two supported dialects instead of improvising.
 
+### Lexicon lookup rules (danbooru-tag)
+
+- **Quality tags are exempt**: family quality tags (`masterpiece` line)
+  are emitted by family rule and are not lexicon vocabulary. Never send
+  them to lookup and never list them as unverified.
+- **Batch the check**: verify all tags in one batched check call. An
+  exit code signalling unconfirmed tags is information, not failure;
+  never abort the compile on it.
+- **Second round for candidates**: a candidate or not-found result is
+  not final. Re-check with alternative phrasings (plural, synonym,
+  narrower or broader form) in a second round before marking a tag
+  unverified or dropping it.
+- **Compound tags split or downgrade**: colour+garment and
+  shade+feature compounds are not stored as single tags. Split into
+  stored parts, or downgrade to the stored form that keeps the anchor
+  core; the mapping table row records which half was kept and which
+  was lost.
+- **Alias meaning check**: a confirmed alias is not automatically
+  correct. Verify the resolved tag means the same visible thing (same
+  colour, same garment, same strength); reject aliases that drift in
+  meaning even when lookup confirms them, and record the rejection.
+
 ## Step 3 - Mapping table and coverage gate
 
 Every source field gets one row (`templates/mapping-table.md`):
