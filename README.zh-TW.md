@@ -9,7 +9,7 @@
 ekotoba 是一個支援 Claude Code、Codex 以及 Antigravity (agy) 的視覺詞彙查找與角色/服裝設計 plugin。提供：
 
 - 語彙標籤查找（畫風、構圖、打光、髮型等）支援多語言名稱
-- 對話式角色設計（四個階段：人物與魅力 → 整體粗案 → 案的選擇和發展 → 細化驗證）；也可以不帶故事、只設計一個人的外觀
+- 對話式角色設計（四個階段：人物與魅力 → 整體粗案 → 案的選擇和發展 → 細化驗證）；也可以不帶故事，以頭部與完整髮型的協調為優先設計文字外觀素體，可選基本表情與代表姿態
 - 角色服裝的設計與修正，支援配色設計
 - 把一句畫面想法，發展成一張圖的完整文字設定（故事、構圖、光、顏色）
 - 用視覺與非視覺設定展開母題
@@ -64,7 +64,7 @@ agy plugin install https://github.com/kouko/ekotoba
 |---|---|
 | `visual-lexicon` | 語彙標籤查找（畫風、構圖、打光、設計、服裝、髮型）；用名稱/ID/條件搜尋；檢查標籤是否存在；列出行畫風、類型、創作者 |
 | `character-design` | 四階段設計角色：人物與魅力 → 整體粗案 → 選擇和發展方案 → 細化驗證；儲存至 `characters/<名字>.md`；用 visual-lexicon 查標籤 |
-| `appearance-design` | 不需要故事，只設計一個人的外觀（臉、髮、體型、膚色眼色等）；需要時可另存為一般角色檔。含故事的完整角色與服裝請改用 character-design 或 costume-design |
+| `appearance-design` | 不帶故事，以文字協調臉部、五官與完整髮型；參考附來源、條件與限制的精選組合起點目錄；可選基本表情與代表姿態，需要時另存為一般角色檔；不產生圖片或圖像提示詞；故事與服裝交給 character-design 或 costume-design |
 | `costume-design` | 為角色或獨立想法設計/修改服裝；追加新服裝、輪廓/細節層；使用 visual-lexicon 的詞彙與標籤查找；由 character-design 呼叫 |
 | `color-design` | 橫向配色設計與換色比較；6 個專業參考模組、4 層疊加策略、1〜N 色彈性、4 項檢查；離線配色庫（1,609 組色票＋372 個日/中傳統色）；儲存為 `palettes/<名稱>.md`；由 costume-design 與 character-design 呼叫 |
 | `concept-design` | 把一句畫面想法發展成一張圖的文字設定：故事、感受、物件、構圖、光線、顏色；標明 AI 補完與使用者決定的部分；儲存至 `scenes/<標題>.md`；用 visual-lexicon 查標籤 |

@@ -1,6 +1,6 @@
 # Plan: 2027-01-01-basic-expressions-and-representative-poses
 
-intent: 2027-01-01-basic-expressions-and-representative-poses@22e85ac
+intent: 2027-01-01-basic-expressions-and-representative-poses@2caa86d
 spec: docs/loom/2027-01-01-basic-expressions-and-representative-poses/spec.md@53aa758
 charter: 1.1
 
@@ -69,3 +69,6 @@ charter: 1.1
 
 - W1-02 caller discovery: three character stage references directly read the moved method. Migrate those callers to the same public appearance entry, preserving their story/outfit/one-picture boundaries; retaining a duplicate or crossing sibling internals would defeat the single-owner decision.
 - Agent-decided: merged template rows and matching field definitions into W2-01 because they form one ordinary-file contract and must agree; removed the duplicate W2-02 task rather than temporarily publishing contradictory field guidance. Release documentation follows the existing three-language README set; plugin metadata has no version field, so no new versioning scheme is introduced.
+
+- Handoff confirmation continuity: 2caa86d restores the canonical confirmation record and the previously answered PR-opening authorization; no Acceptance outcome changed, merge still requires a later answer, and no task retry or review episode is reset. The spec identity @53aa758 hashes the spec excluding its own confirmation line; it is a content fingerprint, not a promise that git cat-file can resolve an object.
+- Shared-method clarification: current motif-expansion whole-character exploration permits early targeted vocabulary lookup and sampling; its category Mandala recipe is not a mandatory whole-character stage. The present change preserves that public contract rather than implementing the earlier session explanation literally.
