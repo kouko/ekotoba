@@ -7,6 +7,8 @@
     ekotoba design [place] [--all] [--json]
     ekotoba types [--origin ORIGIN] [--role ROLE] [--genre GENRE] [--unmarked]
                   [--sample N] [--json]
+    ekotoba colours --region REGION [--year YEAR | --period PERIOD]
+                    [--combinations] [--json]
     ekotoba sources [--json]
     ekotoba check <tag...> [--json]
 
@@ -34,6 +36,8 @@ search:
                   "stock_character":            null when the word is no type, else
                       {"origins": [origin id],  such as "west-modern", the main one first
                        "verified_by"},          of the type record, see below
+                  "regions": [{"id", "name",    a key only for a colour name or combination;
+                               "verified_by"}], the name is Chinese
                   "matched_field", "matched_text",
                   "local_only": true}]}         only when "matched_text" is not
                                                 part of the dataset
@@ -41,13 +45,15 @@ search:
 `results` holds the first 10 matches, or all with --all. `matched_field` is
 "names.<language>", "synonyms.<language>", "danbooru_tag", "tag_aliases",
 "descriptions.<language>" or, for a text of the record, "original_name",
-"visual_traits.<language>" or "historical_background.<language>" or, for a text of the
+"visual_traits.<language>", "historical_background.<language>" or "readings.<language>",
+the romanised reading of a name in "zh", "ja" or "ko", or, for a text of the
 type record, "personality.<language>", "looks.<language>", "variations.<language>" or
 "expectation.<language>"; <language> is "zh", "ja" or "en", and for "names" and
 "synonyms" also a further language of names, such as "ko". "looks" stands for the period
 of a look too. It is "role", with the id of the role, when the search is limited to the
 domain of the creators and the query is the id or Chinese label of a role: then the
-matches are exactly the creators with that role, those with a "verified_by" first. An original name counts like a synonym, the other texts of the
+matches are exactly the creators with that role, those with a "verified_by" first.
+An original name or a reading counts like a synonym, the other texts of the
 record and those of the type record like descriptions. `matched_text` is the text stored there, also when the
 query matched its Simplified form, writes the dot inside a name differently, or is a
 whole name or synonym apart from its dots and spaces. It
@@ -64,8 +70,9 @@ language is unverified; otherwise it is that of the first text there is, in the
 order Chinese, Japanese, English. That of a creator without trait texts is null when
 a role, a link to what it created or its background is unverified, or when it makes
 pictures or objects and none of its creations is recorded; otherwise it is
-that of the first of these. It is independent of "confirmed", which covers
-the fields of the entry only.
+that of the first of these. That of a colour name or combination, by its main or a
+secondary subcategory, is null also when its background is empty or unverified in a
+language. It is independent of "confirmed", which covers the fields of the entry only.
 
 The "verified_by" of a type record is that of its first text, or null when any text,
 look, role, genre, broader or similar type of it is unverified. A similar type counts
@@ -111,6 +118,9 @@ show:
                          "verified_by"}],       generic word, and the mark of each word
      "regional_form_of": [{"id", "names",       the generic words that this is a regional
                            "verified_by"}],     form of, and the mark of each word
+     "used_in": [{"id", "names",                a key only for a colour name: the combinations
+                  "verified_by"}],              with this member colour, and the mark of an
+                                                account that says so, a verified one if any
      "merged_into": {"id", "names"}}            the entry that replaced a retired one;
                                                 null when there is none
 
@@ -125,7 +135,9 @@ each item of "creators" and "techniques" also has the "names" of that entry, as 
 a search result. It also has the "verified_by" of the word, as in a search result. In
 the record of a creator, each item of "role" also has its Chinese "label", and each of
 "created" the "names" of that entry and its "visual_traits", null in every language when
-it has none. "used_by", "originators" and "regional_forms" are computed from all records;
+it has none. In that of a colour name or combination, each item of "regions" also has its
+Chinese "name", and each member in "colour_sets" the "names" of its entry, null without
+one. "used_by", "used_in", "originators" and "regional_forms" are computed from all records;
 a technique that names another is left out of "used_by". A link between a regional form
 and its generic word is always verified, so both lists give the "verified_by" of the
 listed word, as in a search result; the link itself, with its references, is in the
@@ -204,6 +216,35 @@ types, with conditions, each given by its Chinese name or its id:
 type meets all conditions. Each option is given once at most; --unmarked excludes
 --role and --genre, and --sample needs a condition.
 
+colours, the colour names or, with --combinations, the combinations of a region:
+
+    {"schema_version": 3,
+     "region": its id,
+     "time": {"period": id or null,             null without --year and --period;
+              "from", "to"},                    the first and last year asked about
+     "total": number of words,
+     "results": [{"id", "names",                as in a search result
+                  "regions",                    as in a search result
+                  "periods": [{...,             the fields of a period of the record that
+                               "verified_by"}], counts for this region
+                  "group": "fashionable" | "existing" | "possible" | "unknown" | "later",
+                                                null without a time
+                  "has_record", "verified_by"}],   as in a search result
+     "elsewhere": [{"id", "name", "total"}]}    the wide region around this one and
+                                                "international", each with its number of
+                                                words that are not listed here
+
+A region or period is given by its id or its Chinese name, a year as a whole number,
+negative before the common era. A wide region, such as Europe, lists the words of its
+countries too. The periods that count are those of the region, of the wide region around
+it and of the countries inside it. The same regions are searched for a period, and one of
+the region itself comes before others of the same name.
+
+`results` is sorted by group in the order above, then the verified words, then by id.
+"fashionable" was in vogue then, "existing" was in use by then, "possible" may have been,
+"later" is only recorded from a later time, and "unknown" says that the periods do not
+tell, never that the word does not suit. The exit code is 1 when nothing is listed.
+
 sources:
 
     {"schema_version": 3,
@@ -250,6 +291,10 @@ When the command could not be carried out (exit code 2):
     error "unknown_origin"      adds "origins": [{"id", "name"}]
     error "unknown_role"        adds "roles": [{"id", "name"}]
     error "unknown_genre"       adds "genres": [{"id", "name"}]
+    error "unknown_region"      adds "regions": [{"id", "name"}], also without a region
+    error "unknown_period"      adds "periods": [{"id", "name"}], those that count for
+                                the region
+    error "ambiguous_period"    adds "periods": [{"id", "name"}], those with this name
     error "dataset_unusable"    adds "file" and
                                 "recovery": "rebuild" | "reinstall_or_update",
                                 or "fetch" for the local wiki file
@@ -262,8 +307,11 @@ import random
 import re
 from pathlib import Path
 
+from ekotoba.colours import GROUPS, bears_on, grouped
 from ekotoba.dataset import (
     BOOK_ADDRESS,
+    COLOUR_CATEGORY,
+    COMBINATION_CATEGORY,
     CREATOR_DOMAIN,
     LANGUAGES,
     REUSE_BANNED,
@@ -273,6 +321,7 @@ from ekotoba.dataset import (
     TYPE_ROLES,
     DatasetError,
     entry_groups,
+    is_within,
     load,
     may_lack_traits,
     name_languages,
@@ -297,6 +346,7 @@ USAGE = """\
       ekotoba styles [<畫風大類>] [--group <技法、風格或概念>] [--all] [--json]
       ekotoba design [<設計分類>] [--all] [--json]
       ekotoba types [--origin <文化來源>] [--role <故事作用>] [--genre <常見題材>] [--unmarked] [--sample <筆數>] [--json]
+      ekotoba colours --region <地區> [--year <年份> | --period <朝代或時代>] [--combinations] [--json]
       ekotoba sources [--json]
       ekotoba check <標籤...> [--json]
 每個想法都用單引號括住，同一個想法的幾種說法用 | 隔開，例如 ekotoba find '留聲機' '空椅子|椅子|chair'
@@ -431,6 +481,10 @@ def _parse(argv):
         types.add_argument(option, type=_tag, action=_Once)
     types.add_argument("--unmarked", nargs=0, action=_Once)
     types.add_argument("--sample", type=int, action=_Once)
+    colours = add_command("colours", _colours)
+    for option in ("--region", "--year", "--period"):
+        colours.add_argument(option, action=_Once)
+    colours.add_argument("--combinations", action="store_true")
     add_command("sources", _sources)
     add_command("check", _check).add_argument("tags", nargs="+", type=_tag)
     if argv[:1] in (["styles"], ["design"]):
@@ -524,7 +578,7 @@ def _search(arguments, dataset):
             continue
         record, type_record = dataset.records.get(entry_id), types.get(entry_id)
         if role:
-            match = _role_match(record, role)
+            match = _role_match(entry, record, role)
         else:
             match = _match(_searched_texts(entry, record, type_record), arguments.words)
         if match and arguments.domain is None and entry["domain"] == CREATOR_DOMAIN:
@@ -532,7 +586,7 @@ def _search(arguments, dataset):
         elif match:
             level, field, text = match
             judged = _judged(entry, dataset, types)
-            ranked.append((level, entry, judged, _result(entry, judged, type_record, field, text)))
+            ranked.append((level, entry, judged, _result(entry, judged, type_record, field, text, dataset.regions)))
     ranked = _rank_items(ranked, arguments.sort)
 
     total = len(ranked)
@@ -593,7 +647,7 @@ def _rank_items(items, mode="balanced"):
             items,
             key=lambda item: (
                 item[0],
-                _verifier(item[2]) is None,
+                _verifier(item[1], item[2]) is None,
                 item[2] is None,
                 (count := _content(item[1]["usage_count"])) is None,
                 -(count or 0),
@@ -609,7 +663,7 @@ def _rank_items(items, mode="balanced"):
         with_rec = sorted(
             [item for item in bucket if item[2] is not None],
             key=lambda item: (
-                _verifier(item[2]) is None,
+                _verifier(item[1], item[2]) is None,
                 (count := _content(item[1]["usage_count"])) is None,
                 -(count or 0),
                 item[1]["id"],
@@ -649,7 +703,10 @@ def _find(arguments, dataset):
         raise CommandError("usage", USAGE)
     limit = arguments.limit if arguments.limit is not None else CANDIDATES_SHOWN
     results = [
-        _found(query, phrasings, searched, types, names, limit, arguments.sort, arguments.sample, arguments.seed)
+        _found(
+            query, phrasings, searched, types, names, dataset.regions, limit, arguments.sort, arguments.sample,
+            arguments.seed,
+        )
         for query, phrasings in arguments.ideas
     ]
     code = 0 if all(result["total"] for result in results) else 1
@@ -657,7 +714,8 @@ def _find(arguments, dataset):
 
 
 def _found(
-    query, phrasings, searched, types, names, limit=CANDIDATES_SHOWN, sort_mode="balanced", sample=None, seed=None,
+    query, phrasings, searched, types, names, regions, limit=CANDIDATES_SHOWN, sort_mode="balanced", sample=None,
+    seed=None,
 ):
     """Return the result of the find report for one idea."""
     ranked = []
@@ -680,7 +738,7 @@ def _found(
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
         }
-        result = _result(entry, record, types.get(entry["id"]), field, text)
+        result = _result(entry, record, types.get(entry["id"]), field, text, regions)
         candidates.append({**result, **places, "matched_query": phrasing})
     return {"query": query, "total": len(ranked), "creator_total": creator_total, "candidates": candidates}
 
@@ -745,7 +803,7 @@ def _pool(arguments, dataset):
             part: {"id": entry[part]["value"], "name": names[entry["domain"]][entry[part]["value"]]}
             for part in ("category", "subcategory")
         }
-        result = _result(entry, record, types.get(entry["id"]), "subcategory", subcategory)
+        result = _result(entry, record, types.get(entry["id"]), "subcategory", subcategory, dataset.regions)
         items.append({**result, **places, "membership": membership})
     primary_total = sum(1 for _, _, m in found if m == "primary")
     secondary_total = total - primary_total
@@ -779,10 +837,10 @@ def _joined(form):
     return INITIAL_DOT.sub("", MIDDLE_DOT.sub("", form.replace(" ", "")).replace("・", ""))
 
 
-def _role_match(record, role):
+def _role_match(entry, record, role):
     """Return what `_match` does for a creator with this role, or None. A verified creator has the better level."""
     if any(value["value"] == role for value in (record or {}).get("role", [])):
-        return 0 if _verifier(record) else 1, "role", role
+        return 0 if _verifier(entry, record) else 1, "role", role
     return None
 
 
@@ -877,6 +935,8 @@ def _searched_record_values(record):
     if record:
         if record["original_name"]:
             yield EXACT_SYNONYM, "original_name", record["original_name"]
+        for reading in record.get("readings", []):
+            yield EXACT_SYNONYM, f"readings.{reading['language']}", reading
         yield from _trait_values(record)
         for language in LANGUAGES:
             if record["historical_background"][language]:
@@ -911,11 +971,17 @@ def _trait_values(record):
                 yield DESCRIPTION, f"visual_traits.{language}", record["visual_traits"][language]
 
 
-def _verifier(record):
+def _is_colour_word(entry):
+    """Return whether `entry` is a colour name or a colour combination."""
+    return is_within(entry, COLOUR_CATEGORY) or is_within(entry, COMBINATION_CATEGORY)
+
+
+def _verifier(entry, record):
     """Return the "verified_by" of the word: one for the trait texts; one unverified text makes it null.
 
     For a creator without them the roles, creations and background count instead,
-    unless it is one that `may_lack_traits` says needs them. `record` may be a type record.
+    unless it is one that `may_lack_traits` says needs them. A colour name or combination
+    needs both traits and background. `record` may be a type record.
     """
     if record is not None and "looks" in record:
         return _type_verifier(record)
@@ -924,6 +990,9 @@ def _verifier(record):
     if not values and is_creator and may_lack_traits([role["value"] for role in record["role"]], record["created"]):
         background = filter(None, record["historical_background"].values())
         values = [*record["role"], *record["created"], *background]
+    if values and _is_colour_word(entry):
+        background = [value for value in record["historical_background"].values() if value]
+        values = [*values, *background] if background else []
     verifiers = [value["verified_by"] for value in values]
     return verifiers[0] if verifiers and all(verifiers) else None
 
@@ -980,8 +1049,11 @@ def _linked_types(dataset):
     return types
 
 
-def _result(entry, record, type_record, field, text):
-    """Return a search result; `record` is that of `_judged`, `type_record` that of `_linked_types` or None."""
+def _result(entry, record, type_record, field, text, regions):
+    """Return a search result; `record` is that of `_judged`, `type_record` that of `_linked_types` or None.
+
+    `regions` is that of the Dataset.
+    """
     name, _, language = field.partition(".")
     is_local = name == "descriptions" and entry[name][language].get("local_only")
     return {
@@ -991,12 +1063,29 @@ def _result(entry, record, type_record, field, text):
         "usage_count": _content(entry["usage_count"]),
         "confirmed": _is_confirmed(entry),
         "has_record": record is not None,
-        "verified_by": _verifier(record),
+        "verified_by": _verifier(entry, record),
         "stock_character": type_record and {"origins": _origins(entry), "verified_by": _type_verifier(type_record)},
+        **({"regions": _named_regions(record, regions)} if _is_colour_word(entry) else {}),
         "matched_field": field,
         "matched_text": text,
         **({"local_only": True} if is_local else {}),
     }
+
+
+def _named_regions(record, regions):
+    """Return the regions of a colour word, each with its Chinese name and its mark."""
+    return [
+        {"id": region["value"], "name": regions[region["value"]]["name"]["zh"], "verified_by": region["verified_by"]}
+        for region in (record or {}).get("regions", [])
+    ]
+
+
+def _regions_suffix(regions):
+    """Return `_named_regions` as shown behind a name, the unverified ones last, or an empty text without any."""
+    verified = "、".join(region["name"] for region in regions if region["verified_by"])
+    unverified = "、".join(region["name"] for region in regions if not region["verified_by"])
+    parts = [verified, unverified and f"{unverified}，{VERIFICATIONS[None]}"]
+    return f"（{'；'.join(filter(None, parts))}）" if regions else ""
 
 
 def _line(result):
@@ -1007,12 +1096,14 @@ def _line(result):
         mark = _verification_mark(result)
     else:
         mark = "已確認" if result["confirmed"] else "未確認"
-    first_name = names["zh"] or (NO_DATA if names["ja"] else names["en"] or next(filter(None, names.values())))
+    suffix = _regions_suffix(result.get("regions", []))
+    first_name = names["zh"] or (None if names["ja"] else names["en"] or next(filter(None, names.values())))
+    japanese = names["ja"] or NO_DATA
     return "\t".join(
         [
             result["id"],
-            first_name,
-            names["ja"] or NO_DATA,
+            f"{first_name}{suffix}" if first_name else NO_DATA,
+            japanese if first_name else f"{japanese}{suffix}",
             result["danbooru_tag"] or "無 Danbooru 標籤",
             "無使用次數" if count is None else f"使用 {count} 次",
             mark,
@@ -1136,6 +1227,122 @@ def _origin_names(catalogue):
     }
 
 
+def _colours(arguments, dataset):
+    asked = _asked_region(arguments.region, dataset.regions)
+    time = _asked_time(arguments, asked, dataset)
+    category, noun = (COMBINATION_CATEGORY, "配色組合") if arguments.combinations else (COLOUR_CATEGORY, "色名")
+
+    wide = dataset.regions[asked]["within"]
+    listed = []
+    elsewhere_totals = {region: 0 for region in (wide, "international") if region in dataset.regions and region != asked}
+    for entry_id, entry in dataset.entries.items():
+        if not is_within(entry, category):
+            continue
+        word = _colour_word(entry, dataset.records.get(entry_id), asked, dataset.regions)
+        places = {region["id"] for region in word["regions"]}
+        if any(place == asked or dataset.regions[place]["within"] == asked for place in places):
+            listed.append(word)
+        else:
+            for region in places & elsewhere_totals.keys():
+                elsewhere_totals[region] += 1
+    verified, unverified = _by_mark(listed)
+    words = {word["id"]: word for word in [*verified, *unverified]}
+    if time:
+        periods = {entry_id: word["periods"] for entry_id, word in words.items()}
+        groups = grouped(periods, asked, dataset.regions, time["from"], time["to"])
+        words = {entry_id: {**words[entry_id], "group": group} for group, ids in groups.items() for entry_id in ids}
+
+    results = list(words.values())
+    others = [
+        {"id": region, "name": dataset.regions[region]["name"]["zh"], "total": total}
+        for region, total in elsewhere_totals.items() if total
+    ]
+    report = {"region": asked, "time": time, "total": len(results), "results": results, "elsewhere": others}
+    lines = [
+        f"另有 {other['total']} 個{noun}屬於{'整個' if other['id'] == wide else ''}{other['name']}，沒有列在這裡；"
+        f"用 --region {other['id']} 可查看" for other in others
+    ]
+    if not results:
+        return 1, report, "\n".join(["找不到相符的詞\n可以換一個地區，或改查色名或配色組合（--combinations）", *lines])
+    title = dataset.regions[asked]["name"]["zh"] + (f"，{_time_text(time, dataset.periods)}" if time else "")
+    return 0, report, "\n".join([f"{title}：共 {len(results)} 個{noun}", *_colour_word_lines(results, time, dataset), *lines])
+
+
+def _asked_region(query, regions):
+    names = {region_id: region["name"]["zh"] for region_id, region in regions.items()}
+    asked = None if query is None else _id_named(normalise(query), names)
+    if asked is None:
+        problem = "請用 --region 指定地區" if query is None else f"沒有這個地區：{query}"
+        known = "、".join(f"{name}（{region_id}）" for region_id, name in names.items()) or NO_DATA
+        raise CommandError("unknown_region", f"{problem}\n可用的地區：{known}", regions=_named_ids(names))
+    return asked
+
+
+def _asked_time(arguments, asked, dataset):
+    """Return the "time" of the report of `colours`; raise CommandError when the year or period cannot be used."""
+    if arguments.year is not None:
+        try:
+            year = int(arguments.year)
+        except ValueError:
+            year = 0
+        if year == 0 or arguments.period is not None:
+            raise CommandError(
+                "usage", "年份寫成不是 0 的整數，西元前寫成負數，例如 --year 1780 或 --year -200\n--year 和 --period 只能用其中一個"
+            )
+        return {"period": None, "from": year, "to": year}
+    if arguments.period is None:
+        return None
+    query = normalise(arguments.period)
+    known = [period for period in dataset.periods.values() if bears_on(period["region"], asked, dataset.regions)]
+    matches = [period for period in known if query in (normalise(period["id"]), normalise(period["name"]["zh"]))]
+    matches = [period for period in matches if period["region"] == asked] or matches
+    if len(matches) == 1:
+        return {"period": matches[0]["id"], "from": matches[0]["from"], "to": matches[0]["to"]}
+    error, listed = ("ambiguous_period", matches) if matches else ("unknown_period", known)
+    if matches:
+        rows = [f"  {period['id']}\t{dataset.regions[period['region']]['name']['zh']}" for period in matches]
+        message = "\n".join([f"不只一個時代叫做「{arguments.period}」，請把編號寫在 --period 後面：", *rows])
+    else:
+        names = "、".join(dict.fromkeys(period["name"]["zh"] for period in known)) or f"{NO_DATA}，請改用 --year"
+        message = f"{dataset.regions[asked]['name']['zh']}沒有這個朝代或時代：{arguments.period}\n可用的朝代或時代：{names}"
+    raise CommandError(error, message, periods=_named_ids({period["id"]: period["name"]["zh"] for period in listed}))
+
+
+def _colour_word(entry, record, asked, regions):
+    """Return a result of `colours` without its group."""
+    periods = [
+        {**period["value"], "verified_by": period["verified_by"]} for period in (record or {}).get("periods", [])
+        if bears_on(period["value"]["region"], asked, regions)
+    ]
+    return {**_listed_word(entry, record), "regions": _named_regions(record, regions), "periods": periods, "group": None}
+
+
+def _colour_word_lines(words, time, dataset):
+    """Return a line for each of the listed `words`, with a time below the lines of all groups."""
+    def line(word):
+        periods = [
+            _period_text(period, dataset.regions) + ("" if period["verified_by"] else f"，{VERIFICATIONS[None]}")
+            for period in word["periods"]
+        ]
+        columns = [word["id"], *_name_columns(word["names"]), _regions_suffix(word["regions"]), _verification_mark(word)]
+        return "\t".join([*columns, f"年代：{'；'.join(periods) or NO_DATA}"])
+
+    if not time:
+        return [line(word) for word in words]
+    lines = []
+    for group, name in GROUPS.items():
+        members = [line(word) for word in words if word["group"] == group]
+        note = "（只表示年代資料不足以判斷，不表示不適合）" if group == "unknown" else ""
+        lines += [f"{name}：{len(members)} 個{note}", *members]
+    return lines
+
+
+def _time_text(time, periods):
+    if time["period"] is None:
+        return _year_text(time["from"])
+    return f"{periods[time['period']]['name']['zh']}（{_year_text(time['from'])}～{_year_text(time['to'])}）"
+
+
 def _listing(verified, unverified, with_unverified, counter, empty):
     """Return the exit code, the totals and results of the report, and the lines; `empty` is the line without words."""
     listed = [*verified, *unverified] if with_unverified else verified
@@ -1193,7 +1400,7 @@ def _words_in(place, dataset):
 
 def _listed_word(entry, record):
     return {
-        "id": entry["id"], "names": _names(entry), "has_record": record is not None, "verified_by": _verifier(record),
+        "id": entry["id"], "names": _names(entry), "has_record": record is not None, "verified_by": _verifier(entry, record),
     }
 
 
@@ -1237,11 +1444,12 @@ def _show(arguments, dataset):
         status, text = "found" if entry else "not_found", "找不到這筆詞彙"
     record = used_by = type_record = None
     originators, regional_forms, regional_form_of = [], [], []
+    colour_report = {}
     if entry:
         groups = entry_groups(entry, dataset.groups)
         types = _linked_types(dataset)
         type_record = types.get(entry["id"])
-        record = _record_details(dataset.records.get(entry["id"]), _verifier(_judged(entry, dataset, types)), dataset)
+        record = _record_details(dataset.records.get(entry["id"]), _verifier(entry, _judged(entry, dataset, types)), dataset)
         originators = _linking_to(entry["id"], "created", dataset)
         forms = _linking_to(entry["id"], "regional_form_of", dataset)
         regional_forms = _linked_words((form["id"] for form in forms), types, dataset)
@@ -1252,6 +1460,10 @@ def _show(arguments, dataset):
             *(_marked_line("地區版本", word) for word in regional_forms),
             *(_marked_line("通用詞", word) for word in regional_form_of),
         ]
+        if is_within(entry, COLOUR_CATEGORY):
+            used_in = _combinations_with(entry["id"], dataset)
+            colour_report = {"used_in": used_in}
+            link_lines[:0] = [_marked_line("用於配色", word) for word in used_in] or [f"用於配色：{NO_DATA}"]
         if "technique" in groups:
             used_by = _users_of(entry["id"], dataset)
         entry = _details(entry, dataset.catalogue)
@@ -1268,7 +1480,7 @@ def _show(arguments, dataset):
         "status": status, "reason": reason, "entry": entry, "record": record, "type": type_record,
         "used_by": used_by,
         "originators": originators, "regional_forms": regional_forms, "regional_form_of": regional_form_of,
-        "merged_into": merged_into,
+        **colour_report, "merged_into": merged_into,
     }
     return 0 if entry else 1, report, text
 
@@ -1295,10 +1507,24 @@ def _linking_to(linked_id, field, dataset):
     ]
 
 
+def _combinations_with(colour_id, dataset):
+    """Return the combinations with this member colour, each once with the best mark of its accounts, sorted by id."""
+    found = []
+    for entry_id, record in sorted(dataset.records.items()):
+        marks = [
+            account["verified_by"] for account in record.get("colour_sets", [])
+            if any(member["colour"] == colour_id for member in account["value"])
+        ]
+        if marks:
+            verified_by = next(filter(None, marks), None)
+            found.append({"id": entry_id, "names": _names(dataset.entries[entry_id]), "verified_by": verified_by})
+    return found
+
+
 def _linked_words(entry_ids, types, dataset):
     """Return these entries, each with the mark of the word itself, in the given order."""
     return [
-        {"id": entry["id"], "names": _names(entry), "verified_by": _verifier(_judged(entry, dataset, types))}
+        {"id": entry["id"], "names": _names(entry), "verified_by": _verifier(entry, _judged(entry, dataset, types))}
         for entry in map(dataset.entries.get, entry_ids)
     ]
 
@@ -1416,6 +1642,17 @@ def _record_details(record, verified_by, dataset):
     for field in ("techniques", "creators", "created"):
         if field in record:
             details[field] = [{**link, "names": _names(dataset.entries[link["value"]])} for link in record[field]]
+    if "regions" in record and _is_colour_word(dataset.entries[record["id"]]):
+        details["regions"] = [
+            {**region, "name": dataset.regions[region["value"]]["name"]["zh"]} for region in record["regions"]
+        ]
+        details["colour_sets"] = [
+            {**account, "value": [
+                {**member, "names": _names(dataset.entries[member["colour"]]) if member["colour"] else None}
+                for member in account["value"]
+            ]}
+            for account in record["colour_sets"]
+        ]
     if "role" in record:
         details["role"] = [{**role, "label": ROLES[role["value"]]} for role in record["role"]]
         for link in details["created"]:
@@ -1484,9 +1721,16 @@ def _record_text(record, groups, link_lines, dataset):
     def line(label, text, value):
         return _judged_line(label, text, value, references, dataset.sources)
 
+    def text_lines(field, title):
+        for language in LANGUAGES:
+            label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
+            yield line(label, value["value"], value) if value else f"{label}：{NO_DATA}"
+
+    entry = dataset.entries[record["id"]]
     is_style, is_creator = "families" in record, "role" in record
+    is_colour = "regions" in record and _is_colour_word(entry)
     has_text = any([*record["historical_background"].values(), *record["visual_traits"].values()])
-    lines = [] if has_text or record["verified_by"] else [VERIFICATIONS[None]]
+    lines = [] if has_text or record["verified_by"] or is_colour else [VERIFICATIONS[None]]
     if is_creator:
         lines += [line("角色", role["label"], role) for role in record["role"]] or [f"角色：{NO_DATA}"]
     original_name = record["original_name"]
@@ -1498,10 +1742,10 @@ def _record_text(record, groups, link_lines, dataset):
     if is_style:
         families = "、".join(dataset.families[family_id]["zh"] for family_id in record["families"]["value"])
         lines.append(line("畫風大類", families, record["families"]))
-    for field, title in (("historical_background", "歷史背景"), ("visual_traits", "視覺特徵")):
-        for language in LANGUAGES:
-            label, value = f"{LANGUAGE_NAMES[language]}{title}", record[field][language]
-            lines.append(line(label, value["value"], value) if value else f"{label}：{NO_DATA}")
+    if is_colour:
+        lines += _colour_lines(record, entry, line, text_lines, dataset.regions)
+    else:
+        lines += [*text_lines("historical_background", "歷史背景"), *text_lines("visual_traits", "視覺特徵")]
     if is_style:
         conditions = record["conditions"]
         if conditions is None:
@@ -1544,7 +1788,62 @@ def _record_text(record, groups, link_lines, dataset):
     for number, page in enumerate(references.values(), 1):
         lines.append(_page_line(number, page))
         lines.extend(passages.pop(page["url"], ()))
+    if is_colour:
+        lines.append(f"整筆詞彙：{_verification_mark(record)}")
     return "\n".join(lines)
+
+
+def _colour_lines(record, entry, line, text_lines, regions):
+    """Return the lines of the texts and colour fields of a colour name or combination, in the order of display.
+
+    `line` and `text_lines` are those of `_record_text`; `record` has the names that `_record_details` adds.
+    """
+    def value_lines(label, values, text_of):
+        return [line(label, text_of(value), value) for value in values] or [f"{label}：{NO_DATA}"]
+
+    is_combination = is_within(entry, COMBINATION_CATEGORY)
+    lines = [*text_lines("name_origin", "命名由來")]
+    if record["readings"] or not is_combination:
+        lines += value_lines(
+            "讀音", record["readings"], lambda reading: f"{reading['value']}（{LANGUAGE_NAMES[reading['language']]}）"
+        )
+    lines += value_lines("地區", record["regions"], lambda region: region["name"])
+    lines += value_lines("年代", record["periods"], lambda period: _period_text(period["value"], regions))
+    lines += text_lines("historical_background", "歷史背景")
+    lines += text_lines("cultural_meaning", "文化意義")
+    lines += text_lines("visual_traits", "視覺特徵")
+    if is_combination:
+        return lines + value_lines(
+            "組成顏色", record["colour_sets"], lambda account: "、".join(map(_member_text, account["value"]))
+        )
+    colour = record["reference_colour"]
+    return lines + value_lines("參考色碼", [colour] if colour else [], lambda colour: f"{colour['value']}（參考值）")
+
+
+def _period_text(period, regions):
+    """Return the region, era, years and kind of a period of a colour word, and whether the years are only bounds."""
+    first, last = period["from"], period["to"]
+    if first is None:
+        years = f"最晚 {_year_text(last)}"
+    elif last is None:
+        years = f"{_year_text(first)}起"
+    else:
+        years = _year_text(first) if first == last else f"{_year_text(first)}～{_year_text(last)}"
+    kind = "流行" if period["kind"] == "fashion" else "已在使用" if first is None else "開始使用"
+    parts = [regions[period["region"]]["name"]["zh"], f"{period['name']}（{years}）" if period["name"] else years, kind]
+    if period["years_from"] == "period-table":
+        parts.append("年份為朝代或世紀的起訖")
+    return "，".join(parts)
+
+
+def _year_text(year):
+    return f"西元前 {-year} 年" if year < 0 else f"{year} 年"
+
+
+def _member_text(member):
+    """Return a member colour of a combination: its role, and its name with its id, or else the words of the source."""
+    name = _linked_name(member, member["colour"]) if member["colour"] else member["wording"]
+    return f"{member['role']}：{name}" if member["role"] else name
 
 
 def _judged_line(label, text, value, references, sources):

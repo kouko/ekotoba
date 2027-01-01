@@ -348,6 +348,120 @@
           ]
         },
         {
+          "file": "visual-basics-colour-combination.jsonl",
+          "holds": "Named sets of colours that a culture wears or uses together, such as the layers of a court robe. A rule for choosing colours, such as triadic, belongs to light-colour/tone.",
+          "id": "colour-combination",
+          "name": {
+            "en": "Colour combinations",
+            "ja": "配色",
+            "zh": "配色組合"
+          },
+          "serves": {
+            "image-prompt": "which traditional set of colours the things in the picture have"
+          },
+          "subcategories": [
+            {
+              "id": "colour-combination/chinese",
+              "name": {
+                "en": "Chinese",
+                "ja": "中国語圏",
+                "zh": "華語"
+              }
+            },
+            {
+              "holds": "combinations that no single one of the other cultures owns",
+              "id": "colour-combination/cross-cultural",
+              "name": {
+                "en": "Cross-cultural",
+                "ja": "文化横断",
+                "zh": "跨文化"
+              }
+            },
+            {
+              "id": "colour-combination/european",
+              "name": {
+                "en": "European",
+                "ja": "ヨーロッパ",
+                "zh": "歐洲"
+              }
+            },
+            {
+              "holds": "such as the layered colours of the Heian court",
+              "id": "colour-combination/japanese",
+              "name": {
+                "en": "Japanese",
+                "ja": "日本",
+                "zh": "日本"
+              }
+            },
+            {
+              "id": "colour-combination/korean",
+              "name": {
+                "en": "Korean",
+                "ja": "韓国",
+                "zh": "韓國"
+              }
+            }
+          ]
+        },
+        {
+          "file": "visual-basics-colour-name.jsonl",
+          "holds": "Traditional and historical names of single colours, by the culture that uses them. Plain colours, tones and schemes such as triadic belong to light-colour/tone.",
+          "id": "colour-name",
+          "name": {
+            "en": "Colour names",
+            "ja": "色名",
+            "zh": "色名"
+          },
+          "serves": {
+            "image-prompt": "which named colour of a culture or period the things in the picture have"
+          },
+          "subcategories": [
+            {
+              "holds": "names used in the Chinese-speaking world, such as cinnabar",
+              "id": "colour-name/chinese",
+              "name": {
+                "en": "Chinese",
+                "ja": "中国語圏",
+                "zh": "華語"
+              }
+            },
+            {
+              "holds": "names that no single one of the other cultures owns",
+              "id": "colour-name/cross-cultural",
+              "name": {
+                "en": "Cross-cultural",
+                "ja": "文化横断",
+                "zh": "跨文化"
+              }
+            },
+            {
+              "id": "colour-name/european",
+              "name": {
+                "en": "European",
+                "ja": "ヨーロッパ",
+                "zh": "歐洲"
+              }
+            },
+            {
+              "id": "colour-name/japanese",
+              "name": {
+                "en": "Japanese",
+                "ja": "日本",
+                "zh": "日本"
+              }
+            },
+            {
+              "id": "colour-name/korean",
+              "name": {
+                "en": "Korean",
+                "ja": "韓国",
+                "zh": "韓國"
+              }
+            }
+          ]
+        },
+        {
           "file": "visual-basics-composition.jsonl",
           "holds": "What the frame includes and from where it is seen: framing, angle, lens and focus; also how the picture is arranged and what form of work it is.",
           "id": "composition",
@@ -1398,10 +1512,944 @@
       }
     }
   ],
+  "periods": [
+    {
+      "from": -1046,
+      "id": "china-western-zhou",
+      "name": {
+        "zh": "西周"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/西周",
+      "to": -771
+    },
+    {
+      "from": -1046,
+      "id": "china-zhou",
+      "name": {
+        "zh": "周"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/周朝",
+      "to": -256
+    },
+    {
+      "from": -770,
+      "id": "china-eastern-zhou",
+      "name": {
+        "zh": "東周"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/东周",
+      "to": -256
+    },
+    {
+      "from": -770,
+      "id": "china-spring-autumn",
+      "name": {
+        "zh": "春秋"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/春秋時代",
+      "to": -476
+    },
+    {
+      "from": -475,
+      "id": "china-warring-states",
+      "name": {
+        "zh": "戰國"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/战国_(中国)",
+      "to": -221
+    },
+    {
+      "from": -221,
+      "id": "china-qin",
+      "name": {
+        "zh": "秦"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/秦朝",
+      "to": -207
+    },
+    {
+      "from": -202,
+      "id": "china-han",
+      "name": {
+        "zh": "漢"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/汉朝",
+      "to": 220
+    },
+    {
+      "from": -202,
+      "id": "china-western-han",
+      "name": {
+        "zh": "西漢"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/西汉",
+      "to": 9
+    },
+    {
+      "from": 9,
+      "id": "china-xin",
+      "name": {
+        "zh": "新"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/新朝",
+      "to": 23
+    },
+    {
+      "from": 25,
+      "id": "china-eastern-han",
+      "name": {
+        "zh": "東漢"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/东汉",
+      "to": 220
+    },
+    {
+      "from": 220,
+      "id": "china-three-kingdoms",
+      "name": {
+        "zh": "三國"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/三国",
+      "to": 280
+    },
+    {
+      "from": 266,
+      "id": "china-jin",
+      "name": {
+        "zh": "晉"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/晋朝",
+      "to": 420
+    },
+    {
+      "from": 266,
+      "id": "china-western-jin",
+      "name": {
+        "zh": "西晉"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/西晋",
+      "to": 316
+    },
+    {
+      "from": 317,
+      "id": "china-eastern-jin",
+      "name": {
+        "zh": "東晉"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/东晋",
+      "to": 420
+    },
+    {
+      "from": 420,
+      "id": "china-northern-southern",
+      "name": {
+        "zh": "南北朝"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/南北朝",
+      "to": 589
+    },
+    {
+      "from": 581,
+      "id": "china-sui",
+      "name": {
+        "zh": "隋"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/隋朝",
+      "to": 619
+    },
+    {
+      "from": 618,
+      "id": "china-tang",
+      "name": {
+        "zh": "唐"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/唐朝",
+      "to": 907
+    },
+    {
+      "from": 907,
+      "id": "china-five-dynasties",
+      "name": {
+        "zh": "五代十國"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/五代十国",
+      "to": 960
+    },
+    {
+      "from": 916,
+      "id": "china-liao",
+      "name": {
+        "zh": "遼"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/辽朝",
+      "to": 1125
+    },
+    {
+      "from": 960,
+      "id": "china-song",
+      "name": {
+        "zh": "宋"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/宋朝",
+      "to": 1279
+    },
+    {
+      "from": 960,
+      "id": "china-northern-song",
+      "name": {
+        "zh": "北宋"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/北宋",
+      "to": 1127
+    },
+    {
+      "from": 1038,
+      "id": "china-western-xia",
+      "name": {
+        "zh": "西夏"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/西夏",
+      "to": 1227
+    },
+    {
+      "from": 1115,
+      "id": "china-jurchen-jin",
+      "name": {
+        "zh": "金"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/金朝",
+      "to": 1234
+    },
+    {
+      "from": 1127,
+      "id": "china-southern-song",
+      "name": {
+        "zh": "南宋"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/南宋",
+      "to": 1279
+    },
+    {
+      "from": 1271,
+      "id": "china-yuan",
+      "name": {
+        "zh": "元"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/元朝",
+      "to": 1368
+    },
+    {
+      "from": 1368,
+      "id": "china-ming",
+      "name": {
+        "zh": "明"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/明朝",
+      "to": 1644
+    },
+    {
+      "from": 1644,
+      "id": "china-qing",
+      "name": {
+        "zh": "清"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/清朝",
+      "to": 1912
+    },
+    {
+      "from": 1912,
+      "id": "china-republic",
+      "name": {
+        "zh": "民國"
+      },
+      "region": "china",
+      "source": "https://zh.wikipedia.org/wiki/中華民國大陸時期",
+      "to": 1949
+    },
+    {
+      "from": 592,
+      "id": "japan-asuka",
+      "name": {
+        "zh": "飛鳥"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/飛鳥時代",
+      "to": 710
+    },
+    {
+      "from": 710,
+      "id": "japan-nara",
+      "name": {
+        "zh": "奈良"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/奈良時代",
+      "to": 794
+    },
+    {
+      "from": 794,
+      "id": "japan-heian",
+      "name": {
+        "zh": "平安"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/平安時代",
+      "to": 1185
+    },
+    {
+      "from": 1185,
+      "id": "japan-kamakura",
+      "name": {
+        "zh": "鎌倉"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/鎌倉時代",
+      "to": 1333
+    },
+    {
+      "from": 1336,
+      "id": "japan-muromachi",
+      "name": {
+        "zh": "室町"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/室町時代",
+      "to": 1573
+    },
+    {
+      "from": 1573,
+      "id": "japan-azuchi-momoyama",
+      "name": {
+        "zh": "安土桃山"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/安土桃山時代",
+      "to": 1603
+    },
+    {
+      "from": 1603,
+      "id": "japan-edo",
+      "name": {
+        "zh": "江戶"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/江戸時代",
+      "to": 1868
+    },
+    {
+      "from": 1688,
+      "id": "japan-genroku",
+      "name": {
+        "zh": "元祿"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/元禄",
+      "to": 1704
+    },
+    {
+      "from": 1868,
+      "id": "japan-meiji",
+      "name": {
+        "zh": "明治"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/明治",
+      "to": 1912
+    },
+    {
+      "from": 1912,
+      "id": "japan-taisho",
+      "name": {
+        "zh": "大正"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/大正",
+      "to": 1926
+    },
+    {
+      "from": 1926,
+      "id": "japan-showa",
+      "name": {
+        "zh": "昭和"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/昭和",
+      "to": 1989
+    },
+    {
+      "from": 1989,
+      "id": "japan-heisei",
+      "name": {
+        "zh": "平成"
+      },
+      "region": "japan",
+      "source": "https://ja.wikipedia.org/wiki/平成",
+      "to": 2019
+    },
+    {
+      "from": -57,
+      "id": "korea-silla",
+      "name": {
+        "zh": "新羅"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/신라",
+      "to": 935
+    },
+    {
+      "from": -37,
+      "id": "korea-goguryeo",
+      "name": {
+        "zh": "高句麗"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/고구려",
+      "to": 668
+    },
+    {
+      "from": -18,
+      "id": "korea-baekje",
+      "name": {
+        "zh": "百濟"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/백제",
+      "to": 660
+    },
+    {
+      "from": 676,
+      "id": "korea-unified-silla",
+      "name": {
+        "zh": "統一新羅"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/통일신라",
+      "to": 935
+    },
+    {
+      "from": 698,
+      "id": "korea-balhae",
+      "name": {
+        "zh": "渤海"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/발해",
+      "to": 926
+    },
+    {
+      "from": 918,
+      "id": "korea-goryeo",
+      "name": {
+        "zh": "高麗"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/고려",
+      "to": 1392
+    },
+    {
+      "from": 1392,
+      "id": "korea-joseon",
+      "name": {
+        "zh": "朝鮮"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/조선",
+      "to": 1897
+    },
+    {
+      "from": 1897,
+      "id": "korea-empire",
+      "name": {
+        "zh": "大韓帝國"
+      },
+      "region": "korea",
+      "source": "https://ko.wikipedia.org/wiki/대한제국",
+      "to": 1910
+    },
+    {
+      "from": 1910,
+      "id": "korea-japanese-rule",
+      "name": {
+        "zh": "日治時期"
+      },
+      "region": "korea",
+      "source": "https://zh.wikipedia.org/wiki/朝鮮日治時期",
+      "to": 1945
+    },
+    {
+      "from": -27,
+      "id": "europe-roman-empire",
+      "name": {
+        "zh": "羅馬帝國"
+      },
+      "region": "europe",
+      "source": "https://en.wikipedia.org/wiki/Roman_Empire",
+      "to": 476
+    },
+    {
+      "from": 500,
+      "id": "europe-middle-ages",
+      "name": {
+        "zh": "中世紀"
+      },
+      "region": "europe",
+      "source": "https://en.wikipedia.org/wiki/Middle_Ages",
+      "to": 1500
+    },
+    {
+      "from": 1301,
+      "id": "europe-renaissance",
+      "name": {
+        "zh": "文藝復興"
+      },
+      "region": "europe",
+      "source": "https://en.wikipedia.org/wiki/Renaissance",
+      "to": 1700
+    },
+    {
+      "from": 1600,
+      "id": "europe-baroque",
+      "name": {
+        "zh": "巴洛克"
+      },
+      "region": "europe",
+      "source": "https://en.wikipedia.org/wiki/Baroque",
+      "to": 1759
+    },
+    {
+      "from": 1871,
+      "id": "europe-belle-epoque",
+      "name": {
+        "zh": "美好年代"
+      },
+      "region": "europe",
+      "source": "https://en.wikipedia.org/wiki/Belle_Époque",
+      "to": 1914
+    },
+    {
+      "from": 1485,
+      "id": "britain-tudor",
+      "name": {
+        "zh": "都鐸"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Tudor_period",
+      "to": 1603
+    },
+    {
+      "from": 1558,
+      "id": "britain-elizabethan",
+      "name": {
+        "zh": "伊莉莎白"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Elizabethan_era",
+      "to": 1603
+    },
+    {
+      "from": 1603,
+      "id": "britain-stuart",
+      "name": {
+        "zh": "斯圖亞特"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Stuart_period",
+      "to": 1714
+    },
+    {
+      "from": 1714,
+      "id": "britain-georgian",
+      "name": {
+        "zh": "喬治"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Georgian_era",
+      "to": 1830
+    },
+    {
+      "from": 1811,
+      "id": "britain-regency",
+      "name": {
+        "zh": "攝政"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Regency_era",
+      "to": 1820
+    },
+    {
+      "from": 1837,
+      "id": "britain-victorian",
+      "name": {
+        "zh": "維多利亞"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Victorian_era",
+      "to": 1901
+    },
+    {
+      "from": 1901,
+      "id": "britain-edwardian",
+      "name": {
+        "zh": "愛德華"
+      },
+      "region": "britain",
+      "source": "https://en.wikipedia.org/wiki/Edwardian_era",
+      "to": 1910
+    },
+    {
+      "from": 1643,
+      "id": "france-louis-xiv",
+      "name": {
+        "zh": "路易十四"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Louis_XIV",
+      "to": 1715
+    },
+    {
+      "from": 1715,
+      "id": "france-regence",
+      "name": {
+        "zh": "攝政"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Régence_(1715-1723)",
+      "to": 1723
+    },
+    {
+      "from": 1715,
+      "id": "france-louis-xv",
+      "name": {
+        "zh": "路易十五"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Louis_XV",
+      "to": 1774
+    },
+    {
+      "from": 1774,
+      "id": "france-louis-xvi",
+      "name": {
+        "zh": "路易十六"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Louis_XVI",
+      "to": 1792
+    },
+    {
+      "from": 1795,
+      "id": "france-directory",
+      "name": {
+        "zh": "督政府"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Directoire",
+      "to": 1799
+    },
+    {
+      "from": 1804,
+      "id": "france-first-empire",
+      "name": {
+        "zh": "第一帝國"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Premier_Empire",
+      "to": 1815
+    },
+    {
+      "from": 1852,
+      "id": "france-second-empire",
+      "name": {
+        "zh": "第二帝國"
+      },
+      "region": "france",
+      "source": "https://fr.wikipedia.org/wiki/Second_Empire",
+      "to": 1870
+    },
+    {
+      "from": 1815,
+      "id": "germany-biedermeier",
+      "name": {
+        "zh": "畢德邁爾"
+      },
+      "region": "germany",
+      "source": "https://de.wikipedia.org/wiki/Biedermeier",
+      "to": 1848
+    },
+    {
+      "from": 1871,
+      "id": "germany-empire",
+      "name": {
+        "zh": "德意志帝國"
+      },
+      "region": "germany",
+      "source": "https://de.wikipedia.org/wiki/Deutsches_Kaiserreich",
+      "to": 1918
+    },
+    {
+      "from": 1918,
+      "id": "germany-weimar",
+      "name": {
+        "zh": "威瑪共和"
+      },
+      "region": "germany",
+      "source": "https://de.wikipedia.org/wiki/Weimarer_Republik",
+      "to": 1933
+    },
+    {
+      "from": 1588,
+      "id": "netherlands-golden-age",
+      "name": {
+        "zh": "荷蘭黃金時代"
+      },
+      "region": "netherlands",
+      "source": "https://en.wikipedia.org/wiki/Dutch_Golden_Age",
+      "to": 1672
+    },
+    {
+      "from": 1922,
+      "id": "italy-fascist",
+      "name": {
+        "zh": "法西斯時期"
+      },
+      "region": "italy",
+      "source": "https://it.wikipedia.org/wiki/Storia_del_Regno_d'Italia_(1922-1943)",
+      "to": 1943
+    }
+  ],
   "record_files": {
     "creators": "records-creators.jsonl",
     "styles": "records-styles.jsonl",
     "terms": "records-terms.jsonl",
     "types": "records-types.jsonl"
-  }
+  },
+  "regions": [
+    {
+      "id": "china",
+      "name": {
+        "en": "China",
+        "zh": "中國"
+      },
+      "within": null
+    },
+    {
+      "id": "japan",
+      "name": {
+        "en": "Japan",
+        "zh": "日本"
+      },
+      "within": null
+    },
+    {
+      "id": "korea",
+      "name": {
+        "en": "Korea",
+        "zh": "韓國"
+      },
+      "within": null
+    },
+    {
+      "id": "europe",
+      "name": {
+        "en": "Europe",
+        "zh": "歐洲"
+      },
+      "within": null
+    },
+    {
+      "id": "britain",
+      "name": {
+        "en": "Britain",
+        "zh": "英國"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "france",
+      "name": {
+        "en": "France",
+        "zh": "法國"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "germany",
+      "name": {
+        "en": "Germany",
+        "zh": "德國"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "italy",
+      "name": {
+        "en": "Italy",
+        "zh": "義大利"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "spain",
+      "name": {
+        "en": "Spain",
+        "zh": "西班牙"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "portugal",
+      "name": {
+        "en": "Portugal",
+        "zh": "葡萄牙"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "netherlands",
+      "name": {
+        "en": "Netherlands",
+        "zh": "荷蘭"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "belgium",
+      "name": {
+        "en": "Belgium",
+        "zh": "比利時"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "switzerland",
+      "name": {
+        "en": "Switzerland",
+        "zh": "瑞士"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "austria",
+      "name": {
+        "en": "Austria",
+        "zh": "奧地利"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "hungary",
+      "name": {
+        "en": "Hungary",
+        "zh": "匈牙利"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "czechia",
+      "name": {
+        "en": "Czechia",
+        "zh": "捷克"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "poland",
+      "name": {
+        "en": "Poland",
+        "zh": "波蘭"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "russia",
+      "name": {
+        "en": "Russia",
+        "zh": "俄羅斯"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "greece",
+      "name": {
+        "en": "Greece",
+        "zh": "希臘"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "ireland",
+      "name": {
+        "en": "Ireland",
+        "zh": "愛爾蘭"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "denmark",
+      "name": {
+        "en": "Denmark",
+        "zh": "丹麥"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "norway",
+      "name": {
+        "en": "Norway",
+        "zh": "挪威"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "sweden",
+      "name": {
+        "en": "Sweden",
+        "zh": "瑞典"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "finland",
+      "name": {
+        "en": "Finland",
+        "zh": "芬蘭"
+      },
+      "within": "europe"
+    },
+    {
+      "id": "international",
+      "name": {
+        "en": "International",
+        "zh": "國際"
+      },
+      "within": null
+    }
+  ]
 }

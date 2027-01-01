@@ -235,6 +235,32 @@
             {"id": "design/material", "name": {"zh": "材質", "ja": "素材", "en": "Material"}, "holds": "what a thing is made of, such as terrazzo; fabrics belong to clothing/pattern-fabric"},
             {"id": "design/finish", "name": {"zh": "表面處理", "ja": "表面仕上げ", "en": "Finish"}, "holds": "how the surface of a thing is treated, such as anodising, and the marks of its making; the surface of the picture itself belongs to style/finish"}
           ]
+        },
+        {
+          "id": "colour-name",
+          "name": {"zh": "色名", "ja": "色名", "en": "Colour names"},
+          "holds": "Traditional and historical names of single colours, by the culture that uses them. Plain colours, tones and schemes such as triadic belong to light-colour/tone.",
+          "serves": {"image-prompt": "which named colour of a culture or period the things in the picture have"},
+          "subcategories": [
+            {"id": "colour-name/chinese", "name": {"zh": "華語", "ja": "中国語圏", "en": "Chinese"}, "holds": "names used in the Chinese-speaking world, such as cinnabar"},
+            {"id": "colour-name/japanese", "name": {"zh": "日本", "ja": "日本", "en": "Japanese"}},
+            {"id": "colour-name/korean", "name": {"zh": "韓國", "ja": "韓国", "en": "Korean"}},
+            {"id": "colour-name/european", "name": {"zh": "歐洲", "ja": "ヨーロッパ", "en": "European"}},
+            {"id": "colour-name/cross-cultural", "name": {"zh": "跨文化", "ja": "文化横断", "en": "Cross-cultural"}, "holds": "names that no single one of the other cultures owns"}
+          ]
+        },
+        {
+          "id": "colour-combination",
+          "name": {"zh": "配色組合", "ja": "配色", "en": "Colour combinations"},
+          "holds": "Named sets of colours that a culture wears or uses together, such as the layers of a court robe. A rule for choosing colours, such as triadic, belongs to light-colour/tone.",
+          "serves": {"image-prompt": "which traditional set of colours the things in the picture have"},
+          "subcategories": [
+            {"id": "colour-combination/chinese", "name": {"zh": "華語", "ja": "中国語圏", "en": "Chinese"}},
+            {"id": "colour-combination/japanese", "name": {"zh": "日本", "ja": "日本", "en": "Japanese"}, "holds": "such as the layered colours of the Heian court"},
+            {"id": "colour-combination/korean", "name": {"zh": "韓國", "ja": "韓国", "en": "Korean"}},
+            {"id": "colour-combination/european", "name": {"zh": "歐洲", "ja": "ヨーロッパ", "en": "European"}},
+            {"id": "colour-combination/cross-cultural", "name": {"zh": "跨文化", "ja": "文化横断", "en": "Cross-cultural"}, "holds": "combinations that no single one of the other cultures owns"}
+          ]
         }
       ]
     },

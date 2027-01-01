@@ -20,7 +20,7 @@ How far a statement can be trusted:
   page was read for it. Use it as a search lead, never as a fact.
 
 Words used below: an **item** is one style, term, author or stock character. A **term** is a word of
-composition, lighting, photography, colour schemes or design. An **author** is any creator, companies and groups
+composition, lighting, photography, colour schemes, design, or a colour name or colour combination. An **author** is any creator, companies and groups
 included. An **entry** is the item's word in the dataset, with an id such as
 `ek-000856`. A **value** is one researched fact about it, such as its Japanese trait text. A **reference** is a
 page you opened and read.
@@ -236,7 +236,8 @@ that says it, **at the same scope**:
   unless its title plainly concerns only the last of them. In the edition of the
   origin language, a passage without a footnote counts as one source, as if it had
   one, unless it is marked "citation needed" (user, 2026-12-25). In other editions it
-  supports nothing alone, and two such passages together support nothing either. Two
+  supports nothing alone, and two such passages together support nothing either; it
+  does not supply the second language of the rule. Two
   Wikipedia editions are never independent of each other.
 - When you use Wikipedia, read and cite the edition of the origin language wherever it
   has the page; other editions are often shortened. Cite another edition only for what
@@ -247,6 +248,9 @@ that says it, **at the same scope**:
   supports nothing.
 - A contrast, such as "bold in the south, fine in the north", needs a page that makes
   it. One page for each half is not enough.
+- A short explanation of a foreign word, such as what 五節 is, is a statement too: it
+  needs a page and stands in all three languages. Without a page, leave the word
+  unexplained.
 
 In the evidence file, mark every statement that rests on a single page with
 `single page`, so that the checker looks there first.
@@ -267,8 +271,15 @@ and check sources. It needs one page in that language that uses it for this very
 item. Copy it as the page writes it; never translate a name back into that language.
 If you find none, return no row and say what you searched.
 
+**Five fields of colours** need one source instead: `regions`, `periods`, `readings`,
+`reference_colour` and `colour_sets`, as "Colour names and colour combinations" in part 4 says.
+
+**The four texts of a colour name** can also be verified by one reliable source, as "One
+reliable source" in part 4 says. This does not hold for a combination or any other word.
+
 If you cannot meet the rule, do not lower it. Return no row for that value and say
-what you searched; the main agent then takes a spare from part 7.
+what you searched; the main agent then takes a spare from part 7. The texts of colours are an
+exception, which "Colour names and colour combinations" in part 4 gives.
 
 ### Independent
 
@@ -351,6 +362,8 @@ another page.
   personal data in a request.
 - Give the date you opened the page in `retrieved`. Never cite a page you did not
   open.
+- For a page in two languages, such as AAT-Taiwan, `language` of the reference is that of
+  the passage you use.
 - A web tool may return a digest instead of the page. Ask it for the exact wording of
   the passage, and distrust a digest that repeats your question. Prefer pages that
   open without refusal, because the checker must open them too.
@@ -513,14 +526,229 @@ background" and "Traits" above do not apply to these texts. The rules of part 3 
   contradict it, say so in your answer.
 - The checker judges every text, look, role, genre and link as a row of its own.
 
+### Colour names and colour combinations
+
+A **colour name** is a word for one colour, in a subcategory of `colour-name/`. A
+**combination** is a set of colours in a subcategory of `colour-combination/`: the set has a
+name of its own in general use, and a source states which colours belong to it. The palette of
+one film or the trend colours of one year without such a name are no combination. When no
+source fixes the colours, return no combination and give the reason.
+
+What counts as a name of the set (user, 2026-12-31):
+
+| admitted | not admitted |
+|---|---|
+| the name of a flag, coat of arms, group, craft or movement whose colours are fixed, such as Dannebrog or Khokhloma | relations of colour theory, such as complementary colours |
+| a modern fixed set that a page names by its colours, such as "brown, red and green" | mood words |
+| the fixed set of an era | numbered codes |
+| a brand livery that has been in use for a long time | looks of social media that last a short time |
+| a safety set, only when it has a general name | themes of software |
+
+The name must still stand on a page: when none is found in Chinese, Japanese or English, the
+word stays `pending`.
+
+**Which entry.**
+
+- One entry for each culture: `chinese`, `japanese`, `korean`, `european` or `cross-cultural`.
+  朱紅 of China and 朱色 of Japan are two entries, even if they look the same. Say in the
+  background which culture took the name or dye from which, when a source says so.
+- A name that several European countries share is one entry in `european`, with a region row for
+  each country. A name that only one place uses is an entry of its own.
+- Merge a modern name across cultures into `cross-cultural` only when a page says that it is the
+  same colour name.
+- When one name stands for two colours within one region, split it into two entries only when the
+  colours are clearly different.
+- Different names of the same colour are separate entries, also within one region, and each is
+  researched on its own. For colour names this replaces the test of background and tone for two
+  names of the same thing. An English name that an entry already holds stays with that entry. The
+  user decided this on 2026-12-31.
+- Never copy a text, period or hex value from the entry of one culture to that of another.
+- A theme of a whole picture, such as 紅色主題, is another word than the colour. A word that is
+  held and is itself the colour, such as sepia, keeps its id and gets no second entry in the
+  same culture. Search the dataset first: `plugin/skills/visual-lexicon/bin/ekotoba search 朱紅`.
+
+**Search.** Put the culture and the kind of word into every query, in the language of origin
+first: `朱紅 中國傳統色`, `桜襲 襲の色目 平安`, `오방색 한국 전통색`. A bare word returns the colour
+of another culture. Research each word before you judge that two are the same.
+
+**Names.** Follow **Names** in part 3. Chinese characters that only copy the Japanese name are
+no Chinese name: leave `zh` empty. A romanised word that an English page uses as an English
+word, without explaining it as a foreign reading, is the English name. Any other romanisation
+that a page gives is a reading. Two colour names of one culture never have the same main name,
+and two combinations of one culture never have the same main name either, not even in
+different languages: when pages call two colours "beige", give the name to the closer one and
+leave it empty in the other. A colour name and a combination may share a name.
+`tests/test_real_dataset.py::test_no_colour_stands_twice_in_one_culture` enforces this rule.
+
+**How a word gets its rows.** A new word is first created with `pipeline.maintain add-words`;
+its row, with `subcategory`, `names`, `references` and a `visual_traits` text in at least one
+language, is described in `.agents/skills/enrich-lexicon/SKILL.md`. Then the rows below name it
+by the id it got. `add-words` also stores the trait and background texts of its row in
+`research.jsonl`, with the language of each text as `origin_language`. Your full row for the
+same id, field and language takes the place of that stored row; the main agent deletes the old
+one, because the build refuses two. Return a full row for every text of the new word, the
+`visual_traits` included, because a checker sees only full rows. For a word that
+is held, the main agent adds the culture:
+`uv run python -m pipeline.maintain correct ek-999001 secondary_categories --add colour-name/european --by ai`,
+then confirms it after a check with `confirm ek-999001 secondary_categories --by ai`, which
+prints the hash to repeat as `--hash`. For a core word, such as one of
+`required.jsonl`, the rebuild refuses the place until this is done; for a word outside the core
+skip the confirmation, because the build refuses one by the AI. The place has no row of its
+own to check: the checker says in its answer whether the pages show the word as a colour name of that culture. `correct` also sorts the whole of
+`inputs/corrections.jsonl`; keep only the new line in the change. Until the
+word has a place in one of the two categories, the build refuses its hex value or its member
+colours.
+
+When the texts of a held word describe another sense, such as sepia as the tone of a
+photograph, leave them as they are. Add only the rows for the colour that do not contradict
+them, and tell the main agent.
+
+**The word list.** `docs/loom/2026-12-26-expand-colour-culture/research/word-list.jsonl` holds
+the words to enter, with the pages that name them. The main agent sets `outcome` in the row of a word:
+
+| `outcome` | when | `key_or_id` | `reason` |
+|---|---|---|---|
+| `pending` | nobody has researched it yet, or a combination has no Chinese, Japanese or English name on any page; the test counts these in a warning | null | why it waits |
+| `added` | it has a new entry | the key of the entry | null |
+| `held` | an entry that was there before is this colour | the id of the entry | null |
+| `left-out` | it gets no entry | null | why, with what was searched. A dictionary page that does not exist is no search: without a web search the word stays `pending` |
+
+`row` names the row. Two rows of one culture with the same name are told apart there, as in
+`korean/colour/감색 (first variant)`; research decides whether they are two colours.
+
+**The texts.** The rules of "Historical background" and "Traits" above are for pictures. For
+colours the table replaces what they say about content. Their rules on evidence still hold:
+every statement stands on a page, a cause is joined to a result only where a page joins them,
+and no word stands that shows nothing. All four texts follow the rule of part 3 on two sources
+and two languages; for a colour name, "One reliable source" below gives a second way. When, after
+a search in both languages, the pages do support a text but meet neither, return the row with
+those pages: it is published as 未查證.
+Cite no page that supports nothing in the row. A page about the pigment or dye supports an entry only
+when a page connects that material with this colour name.
+
+| field | what it says |
+|---|---|
+| `visual_traits` of a colour | hue, then lightness, then vividness, then the difference from a close colour that the text names, if a page makes that comparison. No history, no meaning, no hex value |
+| `visual_traits` of a combination | how the set looks as a whole and where each colour lies |
+| `historical_background` | what the colour was made from, who used it for what and when, and how it came from or went to another culture. For a combination, its uses and history |
+| `name_origin` | where the word itself comes from, such as a mineral, plant, place or person. Accounts that differ stand side by side, each with who tells it. An account without evidence is called one: 俗說, 俗説, "a folk account". How a colour was used is background, not name origin. A page must say that the name comes from the thing or name what the word means; "a brown like coffee" only compares, so it gives no row |
+| `cultural_meaning` | what the colour stood for, with the time, the region and the occasion of each meaning. A meaning without these is left out or gets the limit that the page gives |
+
+`name_origin`, `cultural_meaning` and `historical_background` each need `zh`, `ja` and `en`, or
+none. A text may be shorter than the table under "Languages" says when the sources say little.
+
+**One reliable source** (user, 2026-12-30). Only for `visual_traits`, `historical_background`,
+`name_origin` and `cultural_meaning` of a colour name, not of a combination.
+
+1. For every word, search the origin language and a second language first. Say in your answer
+   what you searched. Two sources in two languages that meet the rule of part 3 come first.
+2. When you do not find them, one reliable source that supports the whole text is enough, once
+   a separate checker confirms it. The checker sets `supported` when the page supports every
+   statement; that there is only one source is then no reason for `unsupported`.
+3. Reliable is only a site in `inputs/records/reliable-sites.jsonl`. Its `kind` is `dictionary`,
+   `encyclopedia`, `institution` (academic or museum) or `publisher` (a named specialist
+   publisher). Of Wikipedia only the edition in the `origin_language` of the row counts, so write
+   there the language in which the colour name arose, not that of your text.
+4. In this way every page in `references` must be on such a site, because the check does not
+   tell which page supports which statement. When a listed page supports the whole text, leave
+   an unlisted one out; when a statement stands only on the unlisted page, leave the statement
+   out or return the row as it is, as 未查證.
+
+The list is also how a new site gets added. Open the page that shows who runs the site, then
+add one row with `site`, `kind`, `reason` and `about`, that page. Limit `site` to a part of the
+host when other parts are a shop, a blog or course work. The build refuses a row that is
+incomplete. A site whose operator or author you cannot establish, a page that may be written by
+AI, a shop and a repost get no row. Refused on 2026-12-30:
+
+| sites | why |
+|---|---|
+| `zdic.net` | its about page names nobody who runs it |
+| `en.wiktionary.org`, `zh.wikisource.org` | written or copied by volunteers without named authors; the user's exception is for Wikipedia only |
+| `i-iro.com` | also a shop; its author's books are on colour therapy and colouring, and the site says that older articles are still being checked |
+| `colors.japanesewithanime.com` | by a learner of Japanese, as the site says |
+| `jiemian.com`, `thepaper.cn`, `m.gmw.cn`, `chinanews.com.cn` | news sites; the pages cited are reposts or guest posts |
+| `ourchinastory.com` | a popular media site of a cultural body, not an academic institution |
+| `epson.jp`, `fujifilm-x.com`, `printing-glossary.com` | makers and a printing company, none of the four kinds |
+| `pmc.ncbi.nlm.nih.gov` | an archive of many publishers, so the site says nothing about one page |
+| `hpu.edu` | the page about its working papers could not be opened |
+
+**One-source fields.** `regions`, `periods`, `readings`, `reference_colour` and `colour_sets`
+need one page, in any language, that states the value for the colour of this culture. A second
+page is welcome. A value that a page supports stays published as 未查證 until a check confirms
+it. No page: no row, never a guess. Give the same value once, with all its pages in one row.
+
+- **`regions`**: the id of a region of `inputs/colour-tables.json`, a row for each. Take the
+  narrowest that the page supports: `france`, not `europe`. A wider region stands beside it only
+  when a page shows the name in more of that region than the country. The page must place the name in
+  the colour tradition of that region; the nationality of its author shows nothing.
+  `international` needs a page that says so. A region without an id: tell the main agent.
+- **`periods`**: a row for each statement about time.
+
+  | part | content |
+  |---|---|
+  | `name` | the dynasty or era in Chinese, as `name.zh` in `inputs/colour-tables.json`; for one that the table lacks, the Chinese name that a page gives, when a page also gives its years; null when the page gives only years or a century |
+  | `from`, `to` | whole years; negative before the common era; never 0. One known year stands in both |
+  | `region` | the region that the statement is about |
+  | `kind` | `in-use`: the time in which the name, dye, pigment or combination **came into use**, not how long it was used. `fashion`: the time in which it was in vogue |
+  | `years_from` | `source` when the page gives the years; `period-table` when it gives only a dynasty, era or century, and the years are those of the table or the century |
+
+  `in-use` needs `to`, the year by which it existed. When a page only proves that it existed by
+  a year, such as a book of 927 that names it, `from` is null and `to` is 927. Of several times
+  that a page proves, take the earliest. "Since the beginning of the 18th century" gives the
+  whole century, 1701 to 1800. `fashion` needs
+  `from`; `to` is null when the end is unknown. "In use under the Ming" proves only that it
+  existed by the end of the Ming: `from` null, `to` 1644. "First made under the Ming" gives
+  1368 to 1644, and so does a name "since the Ming" or "seen from the Ming on". When the page
+  also dates a book or a law that has the name, `from` is null and `to` is that year. A page
+  that names only an undated book or a treasure house gives no row, even if you know its age.
+  "Since ancient times" gives no row. For an era that the table lacks and whose
+  years the page does not give, write no row and tell the main agent, with a page for its years.
+- **`readings`**: a romanised reading of the name, as the page spells it, for this word. The
+  `language` of the row is that of the name it reads: `zh`, `ja` or `ko`. Never romanise a
+  name yourself.
+- **`reference_colour`**: `#RRGGBB` with capital letters, only for a colour name, never for a
+  combination. Take it only from a page that (1) gives it for this name **in this culture**,
+  (2) says where the value comes from, such as its own measurement of a dyed cloth, and
+  (3) states its licence. Follow a copied value to its origin and judge that. Never use a
+  table of JIS Z 8102, NIPPON COLORS or a copy of it, or a repository without a licence, and
+  never store a Pantone number. Do not measure a picture or average values. When no page meets
+  all three, write no row. When the countries of one shared entry have different values, take
+  that of the country with the earliest sourced use, and name the difference in your answer.
+- **`colour_sets`**: a row for each account, only for a combination. Its value lists all the
+  colours that this account gives, in the order of the source:
+
+  | part | content |
+  |---|---|
+  | `colour` | the id of the entry of that colour **in the same culture**, in the sense that the source means; null when there is none or you doubt it. 青 of the Heian court is a green |
+  | `wording` | what the page calls the colour, in its own words |
+  | `role` | the place of the colour, short and in Chinese: `表`, `裏`, `第一層表`, or a direction such as `東`; null when the page gives none |
+
+  In layered clothes every layer is a member, and its lining is one more member after it.
+  Write a repeated layer again, with the colour's name in place of "same" (同). Pages that
+  differ in a colour, and an alternative that a page allows, are accounts of their own. Pages
+  that agree share one row. The link stands only here: never write into a colour's texts or rows
+  that a combination uses it, because the lookup works that out.
+
+### Principles for a new field
+
+For whoever adds a field to the records (decided by the user):
+
+- One meaning has one field and one format, in every kind of entry. Look for a field that already
+  holds the meaning before you add one.
+- A field that only one kind of entry has is added only where it means something there, as
+  `reference_colour` for a colour name but not for a combination.
+- A link is stored on one side only. The lookup works out the other direction.
+
 ### Source quotes
 
-For each page behind the traits, the historical background or the conditions, the file
+For each page behind the traits, the historical background, the conditions, the cultural
+meaning, the name origin, a region or a period, the file
 `source-quotes.jsonl` keeps one or two sentences that support the text, so that a reader can
 compare it with the source. The texts themselves stay in our own words.
 
 - Copy the passage word for word in the language of the page. Never translate, shorten, join
-  or correct it. Only runs of white space may become one space.
+  or correct it. Only runs of white space may become one space. Two cells of a table are not
+  one passage.
 - At most 300 characters. Choose the passage that carries the most of our text, at its true
   scope: from a page about one work, take no sentence that sounds general.
 - A quote counts only when a program finds it in the text of the downloaded page, because a
@@ -530,7 +758,8 @@ compare it with the source. The texts themselves stay in our own words.
   and so is a notice that reprinting needs permission, unless the terms allow lawful
   quotation. The user decided this on 2026-12-24.
 - A ban on a page holds in every row that cites the page, whatever the entry or field. A ban
-  in the terms of a site holds for all its pages.
+  in the terms of a site holds for all its pages. Found so far among the colour pages:
+  `irocore.com` and `chinanews.com.cn`.
 - No quote from pixiv, Danbooru or 《画风图鉴》.
 - Without a quote, `quote` is null and `reason` says why, in one of these texts, copied exactly:
 
@@ -567,7 +796,7 @@ paraphrase, never as a quote.
 
 ### Languages
 
-For both texts:
+For every text that is written in three languages:
 
 | | zh | ja | en |
 |---|---|---|---|
@@ -605,13 +834,27 @@ For each row:
    `regional_form_of`, check the rules in part 4. A `credit_note` is a statement too: if the
    pages do not support it, or if they dispute the credit and it is missing, the row is
    `unsupported`.
+   For the fields of colours, check the rules of "Colour names and colour combinations" in
+   part 4, and that the page speaks of the colour of this culture. For `periods`, check `name`,
+   `from`, `to`, `kind` and `years_from` one by one, the years of a dynasty against
+   `inputs/colour-tables.json`. For `reference_colour`, check origin and licence, and compare
+   the hex value with the trait text and the page: when they contradict one another, the row is
+   `unsupported`, and the main agent deletes it, because the build would still publish it as
+   未查證. For `colour_sets`, check that no colour is missing and that each id is that colour
+   (`plugin/skills/visual-lexicon/bin/ekotoba show <id>`). For `name_origin`, check that
+   accounts that differ stand side by side and that a folk account is called one.
 6. Judge independence with part 3. Put into `independent` the addresses of the
    pages that you could read, that support the value, and that do not copy or
    translate one another. Of a group that copies, keep the original, or the page in
-   the origin language if the original is unclear. For a rejected row, list the
+   the origin language if the original is unclear. Of several Wikipedia editions list
+   one: the one that the rule on languages needs. For a rejected row, list the
    independent pages that you could read.
-7. Check that the independent pages still meet the rule in part 3. If not, the
-   result is not `supported`.
+7. Check that the independent pages still meet the rule in part 3, which for the
+   one-source fields of colours is one page. If not, the result is not `supported`.
+   For a text of a colour, begin the `reason` with `rule:` when this is the only fault, and with
+   `content:` when a statement fails too. After `rule:` alone the main agent keeps the row with
+   the pages in `independent` and stores the check as `supported`; the build still shows the
+   value as 未查證, because it counts hosts and languages itself.
 
 | `result` | When | `reason` |
 |---|---|---|
@@ -657,6 +900,15 @@ traits and the pages ending in `.example` do not exist. Never copy their content
 | `role` | `null` | id of one role, only for a creator; a row for each role |
 | `created` | `null` | id of one technique, material or piece, only for a creator; a row for each |
 | `regional_form_of` | `null` | id of one generic word, only for a term; a row for each generic word |
+| `name_origin` | `zh`, `ja`, `en`: one row each, all three or none | text |
+| `cultural_meaning` | `zh`, `ja`, `en`: one row each, all three or none | text |
+| `regions` | `null` | id of one region; a row for each region |
+| `periods` | `null` | `{"name", "from", "to", "region", "kind", "years_from"}`; a row for each period |
+| `readings` | `zh`, `ja` or `ko`: the language of the name | one romanised reading; a row for each reading |
+| `reference_colour` | `null` | `"#RRGGBB"`, only for a colour name; one row |
+| `colour_sets` | `null` | list of `{"colour", "wording", "role"}`, only for a combination; a row for each account |
+
+The last seven are for colour names and combinations only; part 4 tells what each part holds.
 
 A `created` row may have one more field, `credit_note`: a text in Chinese. The ids of the
 roles are `artist`, `architect`, `interior-designer`, `product-designer`,
@@ -685,6 +937,16 @@ occur only once in `references`.
 The second row is a value without a page in the origin language, which is Korean
 here, so it has a note.
 
+The fields of colours. The text fields look like the first row above:
+
+```jsonl
+{"id": "ek-999004", "field": "regions", "language": null, "value": "china", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "periods", "language": null, "value": {"name": "明", "from": null, "to": 1644, "region": "china", "kind": "in-use", "years_from": "period-table"}, "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "readings", "language": "zh", "value": "fanli hong", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999004", "field": "reference_colour", "language": null, "value": "#A1B2C3", "derived_from": [], "origin_language": "zh-CN", "references": [{"title": "（虛構）範例紅", "url": "https://museum.example/zh/sample-red", "language": "zh-CN", "retrieved": "2026-12-30"}], "origin_language_note": null}
+{"id": "ek-999005", "field": "colour_sets", "language": null, "value": [{"colour": "ek-999006", "wording": "見本白", "role": "表"}, {"colour": null, "wording": "見本青", "role": "裏"}], "derived_from": [], "origin_language": "ja", "references": [{"title": "見本の襲", "url": "https://museum.example/ja/sample-layers", "language": "ja", "retrieved": "2026-12-30"}], "origin_language_note": null}
+```
+
 ### `checks.jsonl`, by the checker
 
 One row for each research row. `hash` ties the check to the exact row. Never make it
@@ -704,6 +966,16 @@ for row in map(json.loads, sys.stdin):
 {"id": "ek-999001", "field": "visual_traits", "language": "zh", "hash": "7de935e07127c78f562edf89245d941e994f3cb578a297191f7da4934e821401", "result": "supported", "independent": ["https://museum.example/ja/sample-film", "https://archive.example/sample-film"], "reason": null}
 {"id": "ek-999002", "field": "conditions", "language": "en", "hash": "47206f9cf052c277f533e2494264cc1166b3199dca0ba259be2be2e830c2f67b", "result": "unsupported", "independent": ["https://archive.example/lantern"], "reason": "(invented) museum.example shows the same look without a lantern, so the condition is not necessary"}
 ```
+
+One field of colours, with its one page:
+
+```jsonl
+{"id": "ek-999004", "field": "regions", "language": null, "hash": "f92c6c37f2b8a13ab9790df6a9d3cf3ba15f840b83060a0df7671d934be7e8ce", "result": "supported", "independent": ["https://museum.example/zh/sample-red"], "reason": null}
+{"id": "ek-999004", "field": "readings", "language": "zh", "hash": "b490eb1d7f1bc22f64846971dbd5840ba7fd46051a2bb2868d7f3349cfba7fe0", "result": "supported", "independent": ["https://museum.example/zh/sample-red"], "reason": null}
+```
+
+A field with several rows, such as `periods`, needs a check for each row; the hash tells which
+row it is for.
 
 ### `stylebook-decisions.jsonl`, by whoever sorts the stylebook
 
@@ -773,6 +1045,8 @@ unverified.
 
 No agent writes a row here on its own. The value replaces the researched one. For
 `techniques`, `creators`, `role`, `created` and `regional_form_of` it is the list of all ids.
+For `regions`, `periods`, `readings` and `colour_sets` it is the list of all values, for
+`readings` those of the one language.
 
 ```jsonl
 {"id": "ek-999001", "field": "families", "language": null, "value": ["photography"]}
