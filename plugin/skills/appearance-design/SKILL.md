@@ -31,6 +31,17 @@ only supplied context; personality examples in the methods mean visible
 impressions here, not a reason to invent a personality. A missing story is not
 a blocker. Ask a separate question only when a fact blocks the current choice.
 
+For each proposed or refined head, use the relevant relationships in
+`references/face-and-hair.md`: explain how the face outline, feature placement
+and complete hairstyle work together, what remains visible and what the change
+would emphasize or soften. Compare distinct arrangements for the same intended
+impression, rather than one default face with renamed hair. Name the method's
+source status (sourced craft guidance, own suggestion or unverified hypothesis)
+and its relevant limit; the proposed combination remains a proposal. Keep
+user-fixed forms intact when changing their framing or make-up. This adds no
+anatomy questionnaire, mandatory drawing or separate selection stage.
+`[own suggestion]`
+
 All accessories worn in every outfit belong here, wherever on the body:
 glasses, hair ornaments, earrings, wedding rings, necklaces and watches.
 An accessory tied to one outfit belongs to `costume-design`. With no outfit

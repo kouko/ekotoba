@@ -63,16 +63,38 @@ Usual brows are part of the face; the brows of a moment belong to an expression.
 
 Read brows, eyes and mouth together; the mouth alone does not decide the emotion: カリマリカ p.133, 135; 360° p.155.
 
-## Fringe and spacing of the eyes
+## Coordinating the whole head
 
-The whole table is a guess to start from, not a finding. `[own suggestion]`
+Use relationships to compose a head, not an eye-type × fringe × personality
+recipe. The operations below are `[own suggestion]` adaptations of the cited
+craft guidance; they are not measured guarantees about impressions, beauty or
+recognition. Describe the actual forms before their intended impression, and
+keep user-settled anatomy, hair and accessories unchanged unless the user
+changes them. An open framing choice may change what is exposed without
+changing the underlying face. A conflict between fixed choices is reported,
+not repaired by silently replacing either choice.
 
-| Eyes | Fringe | Set close (求心) | Set wide (遠心) |
-|---|---|---|---|
-| Drooping (たれ目) | Covers part of the face | Shy, fragile | Dreamy, innocent |
-| Drooping (たれ目) | Leaves the face clear | Gentle, earnest | Open, relaxed |
-| Upturned (つり目) | Covers part of the face | Brooding, intense | Aloof |
-| Upturned (つり目) | Leaves the face clear | Competitive | Confident, bold |
+Development provenance: `2027-01-01-appearance-knowledge-system.md` records
+R8–R10; `2027-01-01-project-knowledge-cross-validation.md` records K1–K5 and
+their source boundaries. These repository research records are not runtime
+dependencies: the operations, conditions, limits and original public sources
+needed for use are included here. The evidence supports bounded construction
+choices, not an exhaustive compatibility system. `[own suggestion]`
+
+| Method | Operation | Applies when | Limits | Source |
+|---|---|---|---|---|
+| Facial relationships | Relate face length and width, cheek/jaw/chin contour, and the placement of brows, eyes, nose and mouth; say which relationship distinguishes the proposal. | Independent labels such as "round face, narrow eyes" leave their arrangement unclear. | Use relevant relationships, not compulsory measurements or beauty ratios; shape does not determine real personality, morality or ability. | [Humiston, Head Construction Tutorial, steps 2–5](https://www.redpencilentertainment.com/school/head_tutorial/); cross-validation K1. |
+| R8 — Preserve, emphasize or soften | Compare exposed cheek/jaw contour with side-hair framing, or top fullness with lateral fullness, naming the intended visible consequence. | The desired emphasis or an open hair choice needs comparison. | A broad jaw or long face is not a defect; unchanged exposure is valid. Hair density, styled volume and outline are different. Preserve fixed face and hair values. | [Éduscol, 2025 coiffure practical paper, Document 3 and Annex 1](https://eduscol.education.gouv.fr/sites/default/files/document/25-cgm-coif-p-pratiquev1pdf-116517.pdf); knowledge-system R8. |
+| R9 — Coverage and focal cues | Describe where fringe ends relative to brows and lids, what side hair covers, and how fixed glasses or ornaments meet those forms; compare coverage or scale only where open. | A selected brow/eye cue must remain visible, or cues compete in the description. | Covered eyes and ornate designs remain valid; an ornament can be the intended focus. Do not require every brow to show or simplify every design. Text cannot prove audience attention. | [Jugun, character design, sections 5–6](https://www.clipstudio.net/drawing/archives/176087); knowledge-system R9. |
+| R10 — Reinforce or offset | Compare hair forms that repeat the selected facial line rhythm with hair forms that deliberately differ; explain the concrete difference and trade-off. | Open proposals need distinct ways to support the same impression. | Contrast is optional and does not guarantee depth or originality; repetition is not automatically coherent. The source's personality/eye classifications are not facts about people. | [nukegara, face/hair alignment and offset](https://tips.clip-studio.com/ja-jp/articles/15752); knowledge-system R10. |
+| Full hairstyle construction | Relate hairline and part to grouped crown, side and back forms; specify relevant length, texture, fringe, tied sections and fall around ears, jaw, neck or shoulders. | A hairstyle name or a change to the front leaves the full outline ambiguous. | Clarify only what matters; no fixed strand count, compulsory new hair detail or requirement to fill every zone. A drawn mass is not biological density. | [Humiston, steps 6–7](https://www.redpencilentertainment.com/school/head_tutorial/); cross-validation K4. |
+| Natural form and make-up effect | Keep natural lids, eye corners and lip boundary in their own descriptions; describe the added line/colour and whether it remains visible with relaxed, open eyes. | Make-up is wanted, especially when a fold hides a selected line or colour. | Make-up is optional; hooded eyes are not a problem to correct. An apparent extension does not change anatomy or authorize replacing fixed eye/lip shapes. | [Lisa Eldridge interview, questions 5–9](https://sheerluxe.com/beauty/make-up/my-most-asked-beauty-questions-lisa-eldridge); cross-validation K2. |
+| Cross-angle text consistency | Where front, oblique or profile descriptions are supplied, check whether the same jaw/chin projection, feature placement, hairline and hair masses can coexist under changed occlusion. | A proposed change affects more than one described view. | Preserve construction, not identical flat coordinates. This is text consistency only, not a request to generate views or proof of visual identity. | [Larry Lauria, Character Model Sheets](https://www.awn.com/tooninstitute/lessonplan/model.htm); cross-validation K5. |
+
+During a local change, name the affected relationship and its visible side
+effect, retain unrelated choices and their decision marks, then show the
+integrated revision through the existing selection flow. No operation here
+adds a mandatory interview, extra checkpoint or all-pairs search. `[own suggestion]`
 
 ## Hairstyles
 

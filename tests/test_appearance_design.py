@@ -38,6 +38,16 @@ def test_local_paths_exist():
     assert all((SKILL / path).is_file() for path in named)
 
 
+def test_head_coordination_methods_have_conditions_and_sources():
+    guide = SKILL / "references/face-and-hair.md"
+    methods = tables(sections(guide.read_text())["Coordinating the whole head"])
+    assert methods
+    for method in methods:
+        assert {"Method", "Operation", "Applies when", "Limits", "Source"} == method.keys()
+        assert all(method.values())
+        assert re.search(r"https?://", method["Source"]), method
+
+
 def test_appearance_trigger():
     text = (SKILL / "SKILL.md").read_text().split("---")[1]
     assert "name: appearance-design" in text
