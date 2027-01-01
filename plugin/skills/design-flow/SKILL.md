@@ -1,6 +1,6 @@
 ---
 name: design-flow
-description: Thin orchestration for design work - brief with success criteria, stage gates with verdicts, decision records, and change discipline - called by domain skills (character-design, concept-design, costume-design, environment/prop when they exist) or directly for project-level work spanning multiple assets. Owns when decisions lock and how they are recorded; never designs the asset itself. Use when a design task will be reused, handed off, or revised across sessions; skip for one-off casual images.
+description: Decision discipline for design work that will be reused, handed off, or revised across sessions - opens a brief with checkable success criteria and constraint lanes （必須／狙い／余地）, runs stage gates G0-G4 with PASS/CONCERNS/FAIL verdicts, records decisions with rejected alternatives, and governs change-after-lock. Domain skills (character-design, appearance-design, concept-design, costume-design) call it at open, direction choice, lock, and change; users invoke it directly for project-level work spanning multiple assets, or with requests such as 「先開 brief」「過閘門」「記錄決策」「方向鎖定」「改方向會波及什麼」「brief を作って」「ゲートを通して」「design brief first」「lock the direction」. It never designs the asset itself and never selects a direction unless delegated. Skip for one-off casual images and single-session work with no reuse or handoff.
 ---
 
 # design-flow
@@ -101,3 +101,32 @@ fixed/open choices, and the current proposal summary. This skill returns:
 verdict token, unmet tests if any, and the record entry to file. It does
 not select directions, edit designs, or advance the caller's stage unless
 the user explicitly delegated that decision.
+
+## Execution rules (loom re-run fixes)
+
+- **Light vs skip**: a one-off image with no reuse, handoff, or later revision
+  does not engage this skill at all. Light scope is for a single picture whose
+  direction choice still matters (will be shown, compared, or revised once):
+  3-line brief plus G0+G1, and the G1 rejected-direction note is written into
+  that same brief file — light has no separate decision record, not no record.
+- **File locations**: standard/project briefs and decision records live beside
+  the asset file as `<asset>-brief.md` and `<asset>-decision-record.md` in the
+  caller's working folder; the caller writes them, this skill supplies content.
+- **Gate judge**: the user judges gates, or the agent when explicitly
+  delegated; the verdict and judge are recorded together.
+- **CONCERNS vs FAIL**: FAIL when a must-lane constraint or a success
+  criterion is unmet; CONCERNS only when all musts and criteria pass but a
+  named aim-lane or quality concern remains.
+- **G0 completeness**: purpose, receiver, delivery spec, criteria, lanes, and
+  ban list are all required; missing any is FAIL.
+- **G1 completeness**: PASS requires the full five-field record (decision,
+  criterion-linked reason, rejected with reasons, decider, revisit-if), not
+  only the choice.
+- **Waive**: a criterion may be waived only by the user (or explicit
+  delegation) with reason recorded; a must-lane constraint cannot be waived
+  at a gate — changing it reopens G0.
+- **Small changes after lock**: a change that alters no success criterion,
+  must-lane item, or locked direction is execution detail, no gate; anything
+  else is change-after-lock with ripple cost first.
+- **Silence**: without an agreed silence rule, remind once, then wait; never
+  treat silence as approval.
