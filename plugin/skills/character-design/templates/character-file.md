@@ -1,154 +1,154 @@
-# 角色設定：{名字}
+# Character Settings: {name}
 
 <!--
 For the AI. Remove every comment from the finished file.
 - What each field holds, and how it is written, stands in `../references/fields.md`. Read it first.
-- Write the file in the language of the conversation: translate headings, labels, marks and results too. Tags stay as stored.
-- Keep the order of the sections. Delete unused rows and sections marked 可省略, and the word 可省略 where you keep one.
-- Keep explicitly skipped requested expression/pose rows as 還沒決定. Selected variants are alternatives for reuse, not a replacement for the resting expression or a requirement in every picture.
-- 誰決定的 is exactly one of: 你決定的, AI 補的, 還沒決定.
-- A result in the last column is one of: 已確認, 只是相近, 找不到, 未確認.
-- Keep the two sentences that stand outside the comments, about left and right and about 印象.
+- This is the English canonical template. For a new file, localize headings, descriptions, labels, marks and results to the conversation language. Retain necessary Japanese original terms as words and exact dataset tags as distinct values in the existing lexicon cell; never translate or invent tags. When continuing an existing file, preserve its labels, values and ownership marks verbatim; apply no automatic migration.
+- Keep the order of the sections. Delete unused rows and sections marked optional, and the word optional where you keep one.
+- Keep explicitly skipped requested expression/pose rows as undecided. Selected variants are alternatives for reuse, not a replacement for the resting expression or a requirement in every picture.
+- Who Decided has exactly three semantic states. Their English reference values are user-decided, AI-added and undecided; use consistent localized equivalents in a new file, and preserve existing marks verbatim.
+- Lookup results have four semantic states. Their English reference values are confirmed, partial match, not found and unconfirmed; localize them consistently in a new file. The no tag value means a fitting dataset word has no stored tag; it is not another lookup state.
+- Keep the two sentences that stand outside the comments, about left and right and about Impression.
 -->
 
-左右一律以角色自己為準，不是看圖的人的左右。
+Left and right are always the character's own, not the viewer's.
 
-## 基本資料
+## Basic Data
 
-| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Content | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 名字 | | 還沒決定 | — |
-| 年齡 | | 還沒決定 | — |
-| 性別 | | 還沒決定 | — |
-| 年代與世界 | | 還沒決定 | — |
-| 身分 | | 還沒決定 | — |
-| 個性 | | 還沒決定 | — |
+| Name | | undecided | — |
+| Age | | undecided | — |
+| Gender | | undecided | — |
+| Era and World | | undecided | — |
+| Identity | | undecided | — |
+| Personality | | undecided | — |
 
-## 人物核心（可省略）
+## Character Core (optional)
 
-| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Content | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 想要什麼 | | 還沒決定 | — |
-| 堅持什麼 | | 還沒決定 | — |
-| 遇到衝突怎麼做 | | 還沒決定 | — |
+| Wants | | undecided | — |
+| Principles | | undecided | — |
+| Response to Conflict | | undecided | — |
 
-## 背景（可省略）
+## Background (optional)
 
-| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Content | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 現在的生活 | | 還沒決定 | — |
-| 一件往事 | | 還沒決定 | — |
-| 在外觀上留下什麼 | | 還沒決定 | — |
-| 缺點（可省略） | | 還沒決定 | — |
+| Current Life | | undecided | — |
+| A Past Event | | undecided | — |
+| What Stays in Appearance | | undecided | — |
+| Flaws (optional) | | undecided | — |
 
-## 印象
+## Impression
 
-這裡的「誰決定的」只指印象本身；每個特徵是誰決定的，看它自己的段落。
+Here, Who Decided refers only to the impression; each feature has its own mark in its own section.
 
-| 項目 | 印象 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Impression | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|
-| 印象 | | | 還沒決定 | — |
+| Impression | | | undecided | — |
 
-## 辨識特徵
+## Recognition Features
 
-| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 特徵 1 | | 還沒決定 | — |
-| 特徵 2（可省略） | | 還沒決定 | — |
-| 圖案主題（可省略） | | 還沒決定 | — |
-| 主要線條（可省略） | | 還沒決定 | — |
+| Feature 1 | | undecided | — |
+| Feature 2 (optional) | | undecided | — |
+| Pattern Theme (optional) | | undecided | — |
+| Leading Line (optional) | | undecided | — |
 
-## 身體
+## Body
 
-| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 體型 | | 還沒決定 | — |
-| 頭身比例（可省略） | | 還沒決定 | — |
-| 剪影 | | 還沒決定 | — |
+| Build | | undecided | — |
+| Head-to-Body Ratio (optional) | | undecided | — |
+| Silhouette | | undecided | — |
 
-## 臉與頭髮
+## Face and Hair
 
-| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 臉型 | | 還沒決定 | — |
-| 眼型 | | 還沒決定 | — |
-| 平常的眉型 | | 還沒決定 | — |
-| 髮型 | | 還沒決定 | — |
-| 髮色 | | 還沒決定 | — |
-| 瞳色 | | 還沒決定 | — |
-| 膚色 | | 還沒決定 | — |
-| 妝容（可省略） | | 還沒決定 | — |
+| Face Shape | | undecided | — |
+| Eye Shape | | undecided | — |
+| Usual Brow Shape | | undecided | — |
+| Hairstyle | | undecided | — |
+| Hair Colour | | undecided | — |
+| Eye Colour | | undecided | — |
+| Skin Colour | | undecided | — |
+| Makeup (optional) | | undecided | — |
 
-## 身體印記
+## Body Marks
 
-| 項目 | 看得見的特徵 | 位置 | 左右 | 數量 | 目前狀態 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Location | Left/Right | Quantity | Current State | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|---|---|---|
-| 身體印記 | 沒有 | — | — | — | — | 還沒決定 | — |
+| Body Marks | none | — | — | — | — | undecided | — |
 
-## 固定配件
+## Fixed Accessories
 
-| 項目 | 看得見的特徵 | 位置 | 左右 | 數量 | 目前狀態 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Location | Left/Right | Quantity | Current State | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|---|---|---|
-| 固定配件 | 沒有 | — | — | — | — | 還沒決定 | — |
+| Fixed Accessories | none | — | — | — | — | undecided | — |
 
-## 平常的習慣
+## Usual Habits
 
-| 項目 | 看得見的特徵 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 站姿 | | 還沒決定 | — |
-| 代表姿態（可省略） | | 還沒決定 | — |
-| 視線 | | 還沒決定 | — |
-| 表情 | | 還沒決定 | — |
-| 手的習慣動作 | | 還沒決定 | — |
-| 不適合的姿勢和原因（可省略） | | 還沒決定 | — |
+| Stance | | undecided | — |
+| Representative Pose (optional) | | undecided | — |
+| Gaze | | undecided | — |
+| Expression | | undecided | — |
+| Hand Habit | | undecided | — |
+| Unsuitable Poses and Reasons (optional) | | undecided | — |
 
-## 表情（可省略）
+## Expression (optional)
 
-| 項目 | 情緒 | 眉毛 | 眼睛 | 嘴巴 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Emotion | Brows | Eyes | Mouth | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|---|---|
-| 單一表情（可省略） | | | | | 還沒決定 | — |
-| 混合表情（可省略） | | | | | 還沒決定 | — |
+| Single Expression (optional) | | | | | undecided | — |
+| Mixed Expression (optional) | | | | | undecided | — |
 
-## 配色
+## Colour
 
-| 項目 | 顏色和用在哪裡 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Colour and Placement | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 常用色 | | 還沒決定 | — |
-| 顏色的由來（可省略） | | 還沒決定 | — |
-| 角色標示色（可省略） | {顏色}（用於名字、介面和周邊，不一定在身上） | 還沒決定 | — |
+| Common Colours | | undecided | — |
+| Colour Origin (optional) | | undecided | — |
+| Character Colour (optional) | {colour} (for names, interfaces and merchandise; not necessarily worn) | undecided | — |
 
-## 服裝
+## Outfit
 
-### {這套服裝的名稱}
+### {outfit name}
 
-| 項目 | 看得見的特徵 | 版型 | 材質 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Visible Feature | Fit | Material | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|---|
-| 整套輪廓 | | — | — | 還沒決定 | — |
-| 設計重點（可省略） | | — | — | 還沒決定 | — |
-| 上半身 | | | | 還沒決定 | — |
-| 下半身 | | | | 還沒決定 | — |
-| 連身 | | | | 還沒決定 | — |
-| 外套（可省略） | | | | 還沒決定 | — |
-| 鞋子 | | | | 還沒決定 | — |
-| 配件（可省略） | | | | 還沒決定 | — |
-| 平常的穿法（可省略） | | — | — | 還沒決定 | — |
-| 這套的髮型、妝容與固定配件（可省略） | | — | — | 還沒決定 | — |
+| Whole Outline | | — | — | undecided | — |
+| Design Focus (optional) | | — | — | undecided | — |
+| Upper Body | | | | undecided | — |
+| Lower Body | | | | undecided | — |
+| One-Piece | | | | undecided | — |
+| Outerwear (optional) | | | | undecided | — |
+| Shoes | | | | undecided | — |
+| Accessory (optional) | | | | undecided | — |
+| Usual Wear (optional) | | — | — | undecided | — |
+| This Outfit's Hairstyle, Makeup and Fixed Accessories (optional) | | — | — | undecided | — |
 
-| 項目 | 顏色和用在哪裡 | 比例 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Colour and Placement | Proportion | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|---|
-| 配色組合 | | — | 還沒決定 | — |
-| 主色（面積最大） | | | 還沒決定 | — |
-| 副色（可省略） | | | 還沒決定 | — |
-| 重點色（可省略） | | | 還沒決定 | — |
+| Colour Combination | | — | undecided | — |
+| Main Colour (largest area) | | | undecided | — |
+| Sub Colour (optional) | | | undecided | — |
+| Accent Colour (optional) | | | undecided | — |
 
-## 可以改和不能改的（可省略）
+## Can Change and Cannot Change (optional)
 
-| 項目 | 內容 | 誰決定的 | 詞彙庫的詞：標籤（結果） |
+| Item | Content | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
-| 可以改 | | 還沒決定 | — |
-| 不能改 | | 還沒決定 | — |
+| Can Change | | undecided | — |
+| Cannot Change | | undecided | — |
 
-## 參考圖（可省略）
+## Reference Image (optional)
 
-- 圖片位置：
-- 圖中的服裝：
+- Image Location:
+- Outfit in Image:

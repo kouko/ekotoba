@@ -1,6 +1,6 @@
 # Expression and pose
 
-Choose a visible resting expression, optional basic expressions and a representative pose without requiring a story. The results fill 平常的習慣 and 表情 in the ordinary character file under `fields.md`. Use the existing proposal/selection/refinement flow in `../SKILL.md`; the user may adjust, skip or pause, with no required count or extra stage. Preserve settled construction, supplied marks and decision marks; add no identifying mark for an expression or pose. `[own suggestion]`
+Choose a visible resting expression, optional basic expressions and a representative pose without requiring a story. The results fill Usual Habits and Expression in the ordinary character file under `fields.md`. Use the existing proposal/selection/refinement flow in `../SKILL.md`; the user may adjust, skip or pause, with no required count or extra stage. Preserve settled construction, supplied marks and decision marks; add no identifying mark for an expression or pose. `[own suggestion]`
 
 ## Reusable choice or one picture's state
 
@@ -15,7 +15,7 @@ An explicitly selected variant can be reused without being the resting default. 
 
 ## Resting expression and representative pose
 
-平常的習慣 in `fields.md` defines the usual stance and resting expression. A representative pose is an optional reusable variation, not a replacement for the neutral body or an action sequence. Describe relevant visible relationships rather than asking what life event caused them. `[own suggestion]`
+Usual Habits in `fields.md` defines the usual stance and resting expression. A representative pose is an optional reusable variation, not a replacement for the neutral body or an action sequence. Describe relevant visible relationships rather than asking what life event caused them. `[own suggestion]`
 
 | Choice | Describe visibly |
 |---|---|
@@ -43,7 +43,7 @@ For a deliberately timid-looking option, turned-in feet (カリマリカ p.99), 
 
 ## Expressions
 
-The book's examples are sad, neutral, smile, shy, surprised and angry (双木樹 p.30–31), not a compulsory set. Offer or record only the expressions wanted; skipping leaves open items 還沒決定. `[own suggestion]`
+The book's examples are sad, neutral, smile, shy, surprised and angry (双木樹 p.30–31), not a compulsory set. Offer or record only the expressions wanted; skipping leaves open items undecided. `[own suggestion]`
 
 - Describe each expression by brows, eyes, pupils and highlights, mouth, and extras such as a blush (双木樹 p.30–31, 132).
 - Read brows, eyes and mouth together; the mouth alone does not decide the emotion (カリマリカ p.133, 135; 360° p.155).
@@ -63,7 +63,7 @@ Start from one basic expression and replace only one part: brows, eyes or mouth 
 | 静かな怒り | happy | brows, now angry | eyes and mouth smile, outer brows raised |
 | 感動 | happy | eyes, now crying | a smile with flowing tears |
 
-Settle which emotions are mixed, which one leads, and which part of the face shows each; 混合表情 in `fields.md` gives the form, also for a usual expression that is a mix. Example of the content [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
+Settle which emotions are mixed, which one leads, and which part of the face shows each; Mixed Expression in `fields.md` gives the form, also for a usual expression that is a mix. Example of the content [own suggestion]: "calm anger: anger in the raised outer brows, happiness in the smiling eyes and mouth; anger leads".
 
 Opposite parts can be combined on purpose to show a mixed emotion (カリマリカ p.134, 139–140; 360° p.154–155). Treat a mismatch as an error only when nobody intended it, and name the emotions of an intended mix. Take what the user asked for as intended, and name the mix in your reply. [own suggestion]
 
@@ -83,9 +83,9 @@ Use visible alternatives to resolve these choices, not a biography interview. Re
 
 ## Poses that do not fit
 
-Optional: name a pose that would break the character, as 不適合的姿勢和原因 in `fields.md` says. For example, a floating angel does not stand with both feet flat and firm on the ground (双木樹 p.66). Naming a replacement is an [own suggestion].
+Optional: name a pose that would break the character, as Unsuitable Poses and Reasons in `fields.md` says. For example, a floating angel does not stand with both feet flat and firm on the ground (双木樹 p.66). Naming a replacement is an [own suggestion].
 
-When supplied context includes a repeated action such as waving or holding a microphone or controller (双木樹 p.111), retain it rather than inventing another habit. A repeated hand habit belongs under 手的習慣動作 and is continued by character-design; an action for one picture stays out. [own suggestion]
+When supplied context includes a repeated action such as waving or holding a microphone or controller (双木樹 p.111), retain it rather than inventing another habit. A repeated hand habit belongs under Hand Habit and is continued by character-design; an action for one picture stays out. [own suggestion]
 
 ## Book short names
 

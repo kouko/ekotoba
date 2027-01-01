@@ -15,25 +15,25 @@ CHARACTER = SKILL.parent / "character-design"
 def test_compatible_file():
     appearance = sections((SKILL / "templates/appearance-file.md").read_text())
     character = sections((CHARACTER / "templates/character-file.md").read_text())
-    assert "背景（可省略）" not in appearance
-    assert {"人物核心（可省略）", "服裝", "平常的習慣"} <= appearance.keys()
+    assert "Background (optional)" not in appearance
+    assert {"Character Core (optional)", "Outfit", "Usual Habits"} <= appearance.keys()
     for heading, body in appearance.items():
         assert heading in character
         expected = tables(character[heading])
         for row in tables(body):
-            assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
+            assert row.keys() == next(item.keys() for item in expected if item["Item"] == row["Item"])
     for owner, template in ((SKILL, appearance), (CHARACTER, character)):
         definitions = sections((owner / "references/fields.md").read_text())
         for heading, required in {
-            "平常的習慣": {"代表姿態（可省略）"},
-            "表情（可省略）": {"單一表情（可省略）", "混合表情（可省略）"},
+            "Usual Habits": {"Representative Pose (optional)"},
+            "Expression (optional)": {"Single Expression (optional)", "Mixed Expression (optional)"},
         }.items():
-            rows = {row["項目"]: row for row in tables(template[heading])}
-            defined = {row["項目"]: row for row in tables(definitions[heading]) if "項目" in row}
+            rows = {row["Item"]: row for row in tables(template[heading])}
+            defined = {row["Item"]: row for row in tables(definitions[heading]) if "Item" in row}
             assert required <= rows.keys()
             for name in required:
-                assert rows[name]["誰決定的"] == "還沒決定"
-                assert rows[name]["詞彙庫的詞：標籤（結果）"] == "—"
+                assert rows[name]["Who Decided"] == "undecided"
+                assert rows[name]["Lexicon Word: Tag (Result)"] == "—"
                 assert all(defined[name].values())
 
 
@@ -64,7 +64,7 @@ def test_head_coordination_methods_have_conditions_and_sources():
 def test_appearance_trigger():
     text = (SKILL / "SKILL.md").read_text().split("---")[1]
     assert "name: appearance-design" in text
-    for request in ("先設計長相", "先做素體", "先不要故事", "素体を作りたい"):
+    for request in ("design the appearance first", "make a base character", "no story yet", "design an avatar"):
         assert request in text
 
 

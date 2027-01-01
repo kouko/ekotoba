@@ -15,8 +15,8 @@ INSTRUCTIONS = SKILL / "SKILL.md"
 APPEARANCE = SKILL.parent / "appearance-design"
 TEMPLATE = SKILL / "templates" / "character-file.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
-MARKS = {"你決定的", "AI 補的", "還沒決定"}
-RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
+MARKS = {"user-decided", "AI-added", "undecided"}
+RESULTS = {"confirmed", "partial match", "not found", "unconfirmed"}
 SOURCE = re.compile(r"(?:双木樹|カリマリカ|360°|ポーズの定理|めめんち|松岡|配色アイデア帳|鷹氏シミ|いずっち|香川・馬越|くるみつ|もくり|佐倉おりこ|紅木春|えびも|tia|miya|現代ファッション|メンズ萌え) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
 
 
@@ -54,67 +54,67 @@ def template():
 
 
 @pytest.mark.parametrize(("section", "fields"), [
-    ("基本資料", ["名字", "年齡", "性別", "年代與世界", "身分", "個性"]),
-    ("人物核心", ["想要什麼", "堅持什麼", "遇到衝突怎麼做"]),
-    ("背景", ["現在的生活", "一件往事", "在外觀上留下什麼", "缺點"]),
-    ("印象", ["印象"]),
-    ("辨識特徵", ["特徵 1", "主要線條"]),
-    ("身體", ["體型", "頭身比例", "剪影"]),
-    ("臉與頭髮", ["臉型", "眼型", "平常的眉型", "髮型", "髮色", "瞳色", "膚色"]),
-    ("身體印記", ["身體印記"]),
-    ("固定配件", ["固定配件"]),
-    ("平常的習慣", ["站姿", "視線", "表情", "手的習慣動作"]),
-    ("表情", ["混合表情"]),
-    ("配色", ["常用色", "顏色的由來", "角色標示色"]),
-    ("服裝", ["整套輪廓", "設計重點", "上半身", "下半身", "連身", "鞋子"]),
-    ("可以改和不能改的", ["可以改", "不能改"]),
+    ("Basic Data", ["Name", "Age", "Gender", "Era and World", "Identity", "Personality"]),
+    ("Character Core", ["Wants", "Principles", "Response to Conflict"]),
+    ("Background", ["Current Life", "A Past Event", "What Stays in Appearance", "Flaws"]),
+    ("Impression", ["Impression"]),
+    ("Recognition Features", ["Feature 1", "Leading Line"]),
+    ("Body", ["Build", "Head-to-Body Ratio", "Silhouette"]),
+    ("Face and Hair", ["Face Shape", "Eye Shape", "Usual Brow Shape", "Hairstyle", "Hair Colour", "Eye Colour", "Skin Colour"]),
+    ("Body Marks", ["Body Marks"]),
+    ("Fixed Accessories", ["Fixed Accessories"]),
+    ("Usual Habits", ["Stance", "Gaze", "Expression", "Hand Habit"]),
+    ("Expression", ["Mixed Expression"]),
+    ("Colour", ["Common Colours", "Colour Origin", "Character Colour"]),
+    ("Outfit", ["Whole Outline", "Design Focus", "Upper Body", "Lower Body", "One-Piece", "Shoes"]),
+    ("Can Change and Cannot Change", ["Can Change", "Cannot Change"]),
 ])
 def test_template_has_the_fields(template, section, fields):
-    [body] = [body for heading, body in sections(template).items() if heading.removesuffix("（可省略）") == section]
-    labels = [row["項目"].removesuffix("（可省略）") for row in tables(body)]
+    [body] = [body for heading, body in sections(template).items() if heading.removesuffix(" (optional)") == section]
+    labels = [row["Item"].removesuffix(" (optional)") for row in tables(body)]
 
     assert [field for field in fields if field not in labels] == []
 
 
 def test_what_the_character_wants_stands_only_in_the_core(template):
-    labels = [row["項目"] for text in (template, DEFINITIONS.read_text(encoding="utf-8")) for row in tables(text) if "項目" in row]
+    labels = [row["Item"] for text in (template, DEFINITIONS.read_text(encoding="utf-8")) for row in tables(text) if "Item" in row]
 
-    assert [label for label in labels if "想要" in label] == ["想要什麼", "想要什麼"]
+    assert [label for label in labels if "Wants" in label] == ["Wants", "Wants"]
 
 
 def test_template_asks_for_the_details_of_a_mark_or_fixed_accessory(template):
     held = sections(template)
-    for section in ("身體印記", "固定配件"):
+    for section in ("Body Marks", "Fixed Accessories"):
         for row in tables(held[section]):
-            assert {"位置", "左右", "數量", "目前狀態"} <= row.keys(), row
+            assert {"Location", "Left/Right", "Quantity", "Current State"} <= row.keys(), row
 
 
 def test_no_prepopulated_scar_or_mole_rows(template):
     held = sections(template)
-    assert "痣、傷疤與固定配件" not in held
-    for section in ("身體印記", "固定配件"):
+    assert "Mole, Scar and Fixed Accessory" not in held
+    for section in ("Body Marks", "Fixed Accessories"):
         rows = tables(held[section])
-        assert [row["項目"] for row in rows] == [section]
-        assert rows[0]["看得見的特徵"] == "沒有"
-        for col in ("位置", "左右", "數量", "目前狀態"):
+        assert [row["Item"] for row in rows] == [section]
+        assert rows[0]["Visible Feature"] == "none"
+        for col in ("Location", "Left/Right", "Quantity", "Current State"):
             assert rows[0][col] == "—"
 
 
 def test_horns_under_face_and_hair():
     defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
-    face_rows = {row["項目"]: row for row in tables(defs["臉與頭髮"])}
-    assert "角" in face_rows
-    assert "固定配件" in face_rows["角"]["Does not hold"]
+    face_rows = {row["Item"]: row for row in tables(defs["Face and Hair"])}
+    assert "Horns" in face_rows
+    assert "Fixed Accessories" in face_rows["Horns"]["Does not hold"]
     face_guide = (APPEARANCE / "references" / "face-and-hair.md").read_text(encoding="utf-8")
-    assert "臉與頭髮" in face_guide
-    assert "固定配件" in face_guide
+    assert "Face and Hair" in face_guide
+    assert "Fixed Accessories" in face_guide
 
 
 def test_body_marks_origin_and_trace_rules():
     defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
-    body_marks_text = defs["身體印記"]
+    body_marks_text = defs["Body Marks"]
     assert "colour" in body_marks_text and "edge" in body_marks_text and "surface" in body_marks_text
-    assert "現在的生活" in body_marks_text and "一件往事" in body_marks_text and "身分" in body_marks_text
+    assert "Current Life" in body_marks_text and "A Past Event" in body_marks_text and "Identity" in body_marks_text
     assert "do not guess" in body_marks_text.lower() or "unspecified" in body_marks_text.lower()
 
 
@@ -125,8 +125,8 @@ def _norm(text):
 
 def test_user_specified_mark_exempt_from_backstory():
     defs = sections(DEFINITIONS.read_text(encoding="utf-8"))
-    body_marks_text = _norm(defs["身體印記"])
-    assert "only ai-added acquired marks must trace to `現在的生活`, `一件往事` or `身分`" in body_marks_text
+    body_marks_text = _norm(defs["Body Marks"])
+    assert "only ai-added acquired marks must trace to `current life`, `a past event` or `identity`" in body_marks_text
     assert "user-specified and pre-existing marks are exempt" in body_marks_text
     assert not re.search(r"\bnot exempt\b|\ball marks must trace\b", body_marks_text)
 
@@ -153,12 +153,12 @@ def test_legacy_combined_section_preserved():
 
 def test_only_an_outfit_gives_colours_a_share(template):
     held = sections(template)
-    garments = [row["項目"] for row in tables(held["服裝"]) if {"版型", "材質"} <= row.keys()]
-    colours = [row["項目"].split("（")[0] for row in tables(held["服裝"]) if {"顏色和用在哪裡", "比例"} <= row.keys()]
+    garments = [row["Item"] for row in tables(held["Outfit"]) if {"Fit", "Material"} <= row.keys()]
+    colours = [row["Item"].split("(")[0].strip() for row in tables(held["Outfit"]) if {"Colour and Placement", "Proportion"} <= row.keys()]
 
-    assert {"上半身", "下半身", "連身", "鞋子"} <= set(garments)
-    assert colours == ["配色組合", "主色", "副色", "重點色"]
-    assert [row for row in tables(held["配色"]) if "比例" in row] == []
+    assert {"Upper Body", "Lower Body", "One-Piece", "Shoes"} <= set(garments)
+    assert colours == ["Colour Combination", "Main Colour", "Sub Colour", "Accent Colour"]
+    assert [row for row in tables(held["Colour"]) if "Proportion" in row] == []
 
 
 # Acceptance 26
@@ -168,14 +168,14 @@ def test_every_field_of_the_template_has_a_complete_definition(template):
     """A row label, a column or a list item is defined, purpose included, in its own section; a column can also be defined in the first one, for all tables."""
     held = {heading: tables(body) for heading, body in sections(DEFINITIONS.read_text(encoding="utf-8")).items()}
     shared = next(iter(held))
-    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("項目", "欄") if kind in row and row.get("What it is for") and all(row.values())}
+    defined = {(heading, kind, row[kind]) for heading, rows in held.items() for row in rows for kind in ("Item", "Column") if kind in row and row.get("What it is for") and all(row.values())}
     undefined = []
     for heading, body in sections(template).items():
         rows = tables(body)
-        items = [row["項目"] for row in rows] + re.findall(r"^- (.+)：$", body, re.MULTILINE)
-        columns = {column for row in rows for column in row} - {"項目"}
-        undefined += [(heading, item) for item in items if (heading, "項目", item) not in defined]
-        undefined += [(heading, column) for column in sorted(columns) if not {(heading, "欄", column), (shared, "欄", column)} & defined]
+        items = [row["Item"] for row in rows] + re.findall(r"^- (.+):$", body, re.MULTILINE)
+        columns = {column for row in rows for column in row} - {"Item"}
+        undefined += [(heading, item) for item in items if (heading, "Item", item) not in defined]
+        undefined += [(heading, column) for column in sorted(columns) if not {(heading, "Column", column), (shared, "Column", column)} & defined]
 
     assert undefined == []
     assert list(held)[1:] == list(sections(template))
@@ -189,9 +189,9 @@ def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
 
     assert rows
     for row in rows:
-        assert row["誰決定的"] in MARKS, row
-        result = row["詞彙庫的詞：標籤（結果）"]
-        assert result == "—" or (row["誰決定的"] != "還沒決定" and "未確認" in result), row
+        assert row["Who Decided"] in MARKS, row
+        result = row["Lexicon Word: Tag (Result)"]
+        assert result == "—" or (row["Who Decided"] != "undecided" and "unconfirmed" in result), row
     assert [word for word in MARKS | RESULTS if word not in template] == []
 
 
@@ -199,9 +199,9 @@ def test_every_item_shows_who_decided_it_and_its_lookup_result(template):
 
 
 def test_template_has_no_field_for_one_picture_or_a_drawing_style(template):
-    names = [*sections(template), *(row["項目"] for row in tables(template))]
+    names = [*sections(template), *(row["Item"] for row in tables(template))]
 
-    assert [name for name in names if re.search("畫風|風格|心情|氣氛|鏡頭|光線|打光", name)] == []
+    assert [name for name in names if re.search(r"\b(?:style|mood|atmosphere|camera|lens|lighting)\b", name, re.IGNORECASE)] == []
 
 
 # Acceptance 12

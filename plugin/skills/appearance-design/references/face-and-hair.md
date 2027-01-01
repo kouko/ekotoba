@@ -4,7 +4,7 @@ Use this file to construct and coordinate fixed face and hair features. Consult 
 
 ## Shape of the face
 
-Settle the outline of face and jaw under 臉型; "Shape language" in `body.md` gives shapes to start from. Add 耳朵 or 鼻子 only if this person's are distinctive. `[own suggestion]`
+Settle the outline of face and jaw under Face Shape; "Shape language" in `body.md` gives shapes to start from. Add Ears or Nose only if this person's are distinctive. `[own suggestion]`
 
 ## Eyes and usual brows
 
@@ -45,7 +45,7 @@ adds a mandatory interview, extra checkpoint or all-pairs search. `[own suggesti
 
 ## Hairstyles
 
-Construct the selected style using the full-hairstyle operation above; its name alone does not settle the crown, sides, back or face coverage. The retained style examples and their limited impression conventions are in [impression combinations](impression-combinations.md), attributed to 双木樹 pp.24–27. Any character can wear those styles. Settle relevant points that 髮型 in `fields.md` names without inventing habits or a story. For colours invoke color-design by skill name. `[own suggestion]`
+Construct the selected style using the full-hairstyle operation above; its name alone does not settle the crown, sides, back or face coverage. The retained style examples and their limited impression conventions are in [impression combinations](impression-combinations.md), attributed to 双木樹 pp.24–27. Any character can wear those styles. Settle relevant points that Hairstyle in `fields.md` names without inventing habits or a story. For colours invoke color-design by skill name. `[own suggestion]`
 
 ## Make-up
 
@@ -67,7 +67,7 @@ Optional. Add it when the character usually wears it, or when the user asks. `[o
 | Beard | Outline, length, density and grooming; describe their relation to the jaw | `[own suggestion]` |
 | Mole | Under an eye or beside the mouth: draws the look to that place | `[own suggestion]` |
 | Scar | Shape and length; hints at a past event. Do not add a scar solely for recognition — prefer a distinctive form of an existing facial feature unless the user specifies a scar or established circumstances justify it | `[own suggestion]` |
-| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species. Congenital horns go under 臉與頭髮; worn horn ornaments go under 固定配件 or outfit 配件 | 双木樹 p.33 |
+| Horns | Demon, oni, single, curling outward, curling inward, asymmetric, mechanical, plant, crystal: show species. Congenital horns go under Face and Hair; worn horn ornaments go under Fixed Accessories or outfit Accessory | 双木樹 p.33 |
 
 `fields.md` says in which section each stands, and how its place, side, count and present state are written. `[own suggestion]`
 

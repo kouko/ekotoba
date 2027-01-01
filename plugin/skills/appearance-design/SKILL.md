@@ -1,12 +1,13 @@
 ---
 name: appearance-design
-description: Design how a person looks without needing a story, including optional basic expressions and a representative pose, and optionally save an ordinary character file. Use for 「先設計長相」「先做素體」「先不要故事」「素体を作りたい」, face, build or avatar design in words. Not for figurines, garments, full characters with stories, or editing saved characters; those go to character-design or costume-design as appropriate. Produces text settings, not pictures or image prompts.
+description: Design how a person looks without needing a story, including optional basic expressions and a representative pose, and optionally save an ordinary character file. Use for "design the appearance first", "make a base character", "no story yet", "design an avatar", face, build or avatar design in words. Not for figurines, garments, full characters with stories, or editing saved characters; those go to character-design or costume-design as appropriate. Produces text settings, not pictures or image prompts.
 ---
 
 # Appearance design
 
-Turn an idea, or no idea yet, into a person's settled appearance. Translate all
-conversation and file labels into the user's language; tags stay as stored.
+Turn an idea, or no idea yet, into a person's settled appearance.
+Use the conversation language for dialogue and recognize equivalent requests in that language; English pause/save and other quoted requests below are source examples.
+Source instructions and canonical field names are English; proper names and domain know-how concepts may stay English or Japanese. For new character files, write headings, descriptions, labels, decision marks and lookup results in the conversation language. Retain necessary Japanese original terms as words, separately from exact stored dataset tags in the existing lexicon cell; never translate or invent tags. When reading, editing or continuing an existing file, preserve its labels, fixed values and ownership marks verbatim, with no automatic language migration.
 Paths below are relative to this skill; `characters/` is in the working folder.
 The workflow is `[own suggestion]`, extracted from character-design's visual
 exploration and shared decisions; the cited design methods are retained below.
@@ -20,7 +21,7 @@ point and a concrete suggestion. Keep fixed rows immutable even on failure.
 Offer no alternative looks, run no motif expansion, sampling or vocabulary
 lookup, repair no rows, and neither ask to save nor save. Reuse supplied
 applicable results; skip checks with open supporting rows and all checks after
-「先這樣」. This mode ends on return, before the design workflow below.
+"pause here". This mode ends on return, before the design workflow below.
 
 For a request limited to basic expressions or a representative pose with
 settled appearance supplied, keep that appearance immutable and propose only
@@ -75,31 +76,31 @@ skill's short path. Full story-led characters also start there.
 Keep a brief account of user-fixed, AI-provisional and open choices. Retain
 already settled choices; a hairstyle name alone does not settle its shape.
 Wait for selection, adjustment, rejection or delegation. Selection settles
-only the values stated in that package. A generic 「好」 selects no package;
-ask which. 「不知道」 brings new concrete looks and grants no delegation.
+only the values stated in that package. A generic "good" selects no package;
+ask which. "I do not know" brings new concrete looks and grants no delegation.
 Reject-all brings new looks based on feedback.
 
 Integrate a mix or adjustment into one revised look, identify retained and
-changed parts, and wait for its selection. User-picked parts are 你決定的;
-joins, inferences and exact AI-added values are AI 補的. A later whole-look
+changed parts, and wait for its selection. User-picked parts are user-decided;
+joins, inferences and exact AI-added values are AI-added. A later whole-look
 approval changes no marks. Only the user may change a user-fixed value;
 raise conflicts as concrete suggestions and retain unrelated choices.
-「你決定」 delegates this decision only; explicit quick completion or
-「其他都你決定」 delegates the remainder, retaining fixed choices. Neither
-permits saving. Skipped choices stay 還沒決定.
+"you decide" delegates this decision only; explicit quick completion or
+"you decide everything else" delegates the remainder, retaining fixed choices. Neither
+permits saving. Skipped choices stay undecided.
 
 When basic expressions or a representative pose are wanted, offer visible
 alternatives within this same propose/select/refine flow, without a new
 mandatory stage or count. Describe expressions by brow/eye/mouth changes and
 the pose by weight, shoulders, neck and silhouette; retain fixed construction
 and decision marks. The user can choose, adjust or skip either; skipped items
-stay 還沒決定. Ask no biography questions and add no identifying mark to fill
+stay undecided. Ask no biography questions and add no identifying mark to fill
 an expression or pose. Preserve any supplied marks unchanged. Reusable variants
 are choices for later use, not states every picture must show simultaneously.
 `[own suggestion]`
 
-「先這樣」 stops proposals and lookup; show current settings with open items.
-「先存」 follows saving below before more lookup. Resume at the first open
+"pause here" stops proposals and lookup; show current settings with open items.
+"save now" follows saving below before more lookup. Resume at the first open
 decision with prior choices intact; store no menus or stage logs.
 
 ## Methods and checks
@@ -118,7 +119,7 @@ Read only the needed methods:
 The methods retain full-character examples for later callers. In this skill,
 choose a leading line from the selected visual direction or supplied context,
 or choose none; apply it only to the person's own parts, leaving clothes open.
-Describe resting expression by brows, lids and mouth under 平常的習慣 / 表情;
+Describe resting expression by brows, lids and mouth under Usual Habits / Expression;
 keep it distinct from the optional expression repertoire and representative
 pose. Leave gaze and hand habits open unless supplied; story-led habits belong
 to character-design. Do not add a scar solely for
@@ -135,7 +136,7 @@ image recognition or aesthetic quality. Report the carrier and why it differs
 from others of the same kind, or the unmet point and a concrete suggestion.
 Repair only AI-added choices, at most twice per unresolved issue across
 returns; after that, or if a fixed choice needs changing, stop and report it.
-Skip checks whose supporting rows are open, and all after 「先這樣」.
+Skip checks whose supporting rows are open, and all after "pause here".
 The clothed small-figure and final whole-character checks stay with the caller.
 
 ## Other skills and honest lookup
@@ -157,14 +158,14 @@ refinement is settled, except early lookup that helps the current decision.
 
 Look up decided visible details and age/gender when known, splitting compound
 details and checking every stored tag. Write word, tag and result in the last
-column: 已確認 for a fitting checked word, 只是相近 with the partial fit,
-找不到 after a second search, or 未確認 if lookup did not run. A fitting
-word without a tag says 無標籤. Open rows, pointers, names and guiding leading
+column: confirmed for a fitting checked word, partial match with the partial fit,
+not found after a second search, or unconfirmed if lookup did not run. A fitting
+word without a tag says no tag. Open rows, pointers, names and guiding leading
 lines have —. Escape a table tag's pipe as `\|` and explain the stored tag
 has no backslash. Dataset source marks are not word-fit results.
 If a delegated skill is unavailable, finish with concrete varied proposals,
 state which lookup or sampling did not run, and keep unverified words/tags
-未確認 without fabricating tags. Colour choices may be proposed in plain words.
+unconfirmed without fabricating tags. Colour choices may be proposed in plain words.
 
 ## Show, return or save
 
@@ -175,9 +176,9 @@ its rows. Before showing or saving, check the final rendered tables: every
 row, including added make-up, mark and accessory rows, must remain under its
 section's header rather than render as a loose pipe-delimited paragraph.
 Write a feature in full once in its own section. Elsewhere use a short pointer,
-「{短名稱}（見「{項目}」）」, without repeating size, side, notes or tags.
+"{short name} (see {item})", without repeating size, side, notes or tags.
 Keep the character's own left and right. Keep core and outfit rows explicitly
-還沒決定, omit 背景, and leave undecided habits open. Existing supplied facts
+undecided, omit Background, and leave undecided habits open. Existing supplied facts
 may stay; infer no story. Exclude one-picture camera, lighting, place, mood
 and drawing style. Make-up and optional features may be absent; add no default
 scar or mole. Show open rows honestly, not alternatives disguised as settled.
@@ -189,8 +190,8 @@ neck accessories, and marks that must stay visible. Return without a separate
 save question; the caller continues to costume-design and owns final saving.
 
 When standalone, show complete settings, check results and any omitted items,
-then ask 「要存成檔案嗎？」 with `characters/<name>.md`. Save only after
-agreement, or immediately on 「先存」. Obtain a name if missing; check the
+then ask "Save to a file?" with `characters/<name>.md`. Save only after
+agreement, or immediately on "save now". Obtain a name if missing; check the
 destination first. If it exists, overwrite nothing and ask for another name.
 Create the directory when needed. Save an ordinary character file, without
 comments, menus or process logs. Story and outfits can be completed later by

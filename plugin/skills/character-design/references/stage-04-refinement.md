@@ -20,9 +20,9 @@ Delegate any remaining outfit palette/material/detail decision to `costume-desig
 do not invent ornaments or materials to fill a menu. Special colour needs its existing
 concrete reason. No remaining choice means no new menu. `[own suggestion]`
 
-A name, 印象 and a wanted 背景 that are still open are settled here: include
+A name, Impression and a wanted Background that are still open are settled here: include
 them in the packages when they are a meaningful choice, otherwise fill them
-consistently with the settled person as AI 補的. `[own suggestion]`
+consistently with the settled person as AI-added. `[own suggestion]`
 
 ## Progression and return
 
