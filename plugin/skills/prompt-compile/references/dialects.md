@@ -1,8 +1,5 @@
 # Dialects
 
-Basis: `docs/research/2027-01-01-prompt-compile-dialects.md` and
-`docs/research/2027-01-01-official-spec-sources.md` on this branch.
-
 ## natural (Flux / GPT Image / Gemini)
 
 - English sentences; order Scene -> Subject -> Details -> Constraints.
