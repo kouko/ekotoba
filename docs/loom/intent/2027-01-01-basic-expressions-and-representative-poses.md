@@ -4,8 +4,8 @@ kind: product
 needs-design: yes — 頭部協調方法、可選表情姿態、獨立印象組合目錄及有限研究擴充改變公開設計與保存約定，既有規格未涵蓋此次整合
 evidence: [docs/loom/research/2027-01-01-appearance-base-priorities.md, docs/loom/research/2027-01-01-appearance-expression-pose-boundary.md, docs/loom/research/2027-01-01-project-knowledge-cross-validation.md, docs/loom/research/2027-01-01-design-flow-boundary-revalidation.md]
 status: confirmed 2027-01-01
-publication: automatic — authorized 2027-01-01 by kouko
-intent_confirmed_sha: f5ed62c82c5a1b1c40097f658cb2a1131270f7d4
+publication: automatic, then merge — authorized 2027-01-02 by kouko
+intent_confirmed_sha: 3a8864a20db4fb43904d02cb7d914c198ed10ab0
 
 ## Problem
 
