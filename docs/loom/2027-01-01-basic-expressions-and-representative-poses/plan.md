@@ -58,6 +58,11 @@ charter: 1.1
 - Test: A4 positive: fixed-localized-rows; negative: no-migration. A5 positive: complete-template-definitions; boundary: older-localized-file. A9 positive: English-source-localized-output; negative: exact-Japanese-term-and-tag.
 - Risk: agent-decided: restore complete committed field semantics before canonical translation; preserve every applicable HEAD case, use semantic legacy compatibility without rewriting saved data, and re-run language-affected evidence
 
+**W6-01 Keep concept-template fixtures owned by their unchanged language**  after: W5-01  acceptance: 9
+- Files: tests/test_concept_design.py (test entry and fixture inputs)
+- Test: A9 positive: unchanged-concept-template-states; negative: foreign-canonical-enum-coupling.
+- Risk: construction-level integration fix: concept tests borrow language-specific MARKS/RESULTS from character tests; use literals independently defined by the unchanged concept template, retain every assertion and generic parsing helper
+
 ## Simplicity check
 - one task per module boundary — taken
 
@@ -86,3 +91,7 @@ charter: 1.1
 - The user separately authorized merge after verification; that later decision supersedes the historical ask-before-merge entry above. No review, acceptance or package-test step is skipped.
 - Incoming translation patch was preserved outside the repository before repair. The 11 focused failures / 44 passes expose malformed definition tables, lost fields, inconsistent labels and test-translation errors. These defects are construction-level changes within the shared-file contract, not grounds to reduce coverage.
 - The previous acceptance attempt ended at a host usage limit before returning any report. It establishes no passing rows. New language obligations require fresh acceptance of the new content; the prior source-only adversarial reading is retained only for unchanged behavior.
+
+## Integration fixture boundary
+- New integration observation on 9e74d2a: full suite returned 1 failed / 1268 passed because the unchanged Chinese concept template imported the now-English character-template MARKS/RESULTS fixtures. W5 source-contract behavior and its 55 focused cases passed. W6 owns only concept-test fixture inputs at its existing test entry; it changes no product source, language outcome or W5 case and resets no earlier retry count.
+- The defect class is cross-template language-specific fixture coupling. Search covered all test_character_design imports in tests plus the changed character fixture definitions; only tests/test_concept_design.py imports MARKS/RESULTS. Generic parsers remain shared because their behavior is language-neutral. The original concept commit said marks and lookup results equal the character file. Their semantic states still agree; canonical source languages now differ, so sharing literal fixture words no longer serves that reason. Preserve each subject's exact expected data while retaining the language-neutral helpers.
