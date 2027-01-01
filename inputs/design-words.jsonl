@@ -5447,6 +5447,19 @@
 {"key": "type:onimusume_ja_popular", "names": {"ja": {"value": "鬼娘", "source": "web-page", "url": "https://kotobank.jp/word/%E9%AC%BC%E5%A8%98-0"}}}
 {"key": "type:wushi_zh_folklore", "names": {"zh": {"value": "巫師", "source": "web-page", "url": "https://www.moedict.tw/uni/%E5%B7%AB%E5%B8%AB"}}}
 {"key": "type:tategataki_ja-stage", "names": {"ja": {"value": "立敵", "source": "web-page", "url": "https://kotobank.jp/word/立敵"}}}
+{"key": "type:sosyeop_ko-modern", "names": {"ko": {"value": "소협", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
+{"key": "type:daehyeop_ko-modern", "names": {"ko": {"value": "대협", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
+{"key": "type:geomgaek_ko-modern", "names": {"ko": {"value": "검객", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
+{"key": "type:madu_ko-modern", "names": {"ko": {"value": "마두", "source": "web-page", "url": "https://tanma.kr/china/dic_ma.html"}}}
+{"key": "type:sujeok_ko-modern", "names": {"ko": {"value": "수적", "source": "web-page", "url": "https://m.blog.naver.com/k-murim/224286228444"}}}
+{"key": "type:salsu_ko-modern", "names": {"ko": {"value": "살수", "source": "web-page", "url": "https://tanma.kr/china/dic_sa.html"}}}
+{"key": "type:eungeogoin_ko-modern", "names": {"ko": {"value": "은거고인", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}, "synonyms": {"ko": [{"value": "은거고수", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}]}}
+{"key": "type:gosu_ko-modern", "names": {"ko": {"value": "고수", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
+{"key": "type:saekma_ko-modern", "names": {"ko": {"value": "색마", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
+{"key": "type:jeomsoi_ko-modern", "names": {"ko": {"value": "점소이", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
+{"key": "type:geomwang_ko-modern", "names": {"ko": {"value": "검왕", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
+{"key": "type:geomma_ko-modern", "names": {"ko": {"value": "검마", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
+{"key": "type:geomhu_ko-modern", "names": {"ko": {"value": "검후", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
 {"key": "colour:zhuhong_zh", "names": {"zh": {"value": "朱紅", "source": "web-page", "url": "https://www.moedict.tw/朱紅"}}}
 {"key": "colour:dianlan_zh", "names": {"zh": {"value": "靛藍", "source": "web-page", "url": "https://www.moedict.tw/靛藍"}}}
 {"key": "colour:zhese_zh", "names": {"zh": {"value": "赭色", "source": "web-page", "url": "https://aat.teldap.tw/AATFullDisplay/300266261"}}}
@@ -6472,16 +6485,3 @@
 {"key": "colour-combination:hong_kong_red_white_blue", "names": {"zh": {"value": "紅白藍", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/紅白藍膠袋"}}}
 {"key": "colour:ja_navy", "names": {"ja": {"value": "ネイビー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}, "en": {"value": "navy", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}}}
 {"key": "colour:ja_cream_iro", "names": {"ja": {"value": "クリーム色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/クリーム色"}, "zh": {"value": "奶油色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/クリーム色"}}}
-{"key": "type:sosyeop_ko-modern", "names": {"ko": {"value": "소협", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
-{"key": "type:daehyeop_ko-modern", "names": {"ko": {"value": "대협", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
-{"key": "type:geomgaek_ko-modern", "names": {"ko": {"value": "검객", "source": "web-page", "url": "https://tanma.kr/china/callname_normal.html"}}}
-{"key": "type:madu_ko-modern", "names": {"ko": {"value": "마두", "source": "web-page", "url": "https://tanma.kr/china/dic_ma.html"}}}
-{"key": "type:sujeok_ko-modern", "names": {"ko": {"value": "수적", "source": "web-page", "url": "https://m.blog.naver.com/k-murim/224286228444"}}}
-{"key": "type:salsu_ko-modern", "names": {"ko": {"value": "살수", "source": "web-page", "url": "https://tanma.kr/china/dic_sa.html"}}}
-{"key": "type:eungeogoin_ko-modern", "names": {"ko": {"value": "은거고인", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}, "synonyms": {"ko": [{"value": "은거고수", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}]}}
-{"key": "type:gosu_ko-modern", "names": {"ko": {"value": "고수", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
-{"key": "type:saekma_ko-modern", "names": {"ko": {"value": "색마", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
-{"key": "type:jeomsoi_ko-modern", "names": {"ko": {"value": "점소이", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
-{"key": "type:geomwang_ko-modern", "names": {"ko": {"value": "검왕", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
-{"key": "type:geomma_ko-modern", "names": {"ko": {"value": "검마", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
-{"key": "type:geomhu_ko-modern", "names": {"ko": {"value": "검후", "source": "web-page", "url": "https://blog.naver.com/PostView.naver?blogId=dlwnsok3&logNo=30117058104"}}}
