@@ -1,4 +1,4 @@
-"""The concept-design skill's files: what a picture setting can hold, and where each method comes from.
+"""The picture-design skill's files: what a picture setting can hold, and where each method comes from.
 
 Whether a conversation leads to a good picture is a question of meaning, so
 fresh agents check that. Here the fields and the sources are really there.
@@ -11,7 +11,7 @@ import pytest
 from test_character_design import MARKS, RESULTS, named_paths, sections, tables
 from test_character_design import SKILL as CHARACTER_DESIGN
 
-SKILL = CHARACTER_DESIGN.parent / "concept-design"
+SKILL = CHARACTER_DESIGN.parent / "picture-design"
 INSTRUCTIONS = SKILL / "SKILL.md"
 TEMPLATE = SKILL / "templates" / "picture-setting.md"
 DEFINITIONS = SKILL / "references" / "fields.md"
@@ -34,7 +34,7 @@ def bare(name):
 
 
 @pytest.mark.parametrize(("section", "fields"), [
-    ("這張圖", ["標題", "用途", "想要的感受"]),
+    ("這張圖", ["標題", "用途", "想要的感受", "避免誤讀"]),
     ("故事", ["這一刻", "之前", "之後", "只屬於這個故事的東西"]),
     ("和現實不同的地方", ["不同的地方"]),
     ("人物", ["外觀", "表情", "動作"]),

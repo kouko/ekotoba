@@ -12,9 +12,9 @@ of what the translation lost. It calls no generation backend
 
 ## Input contract
 
-Accept: a character file (`characters/<name>.md` shape), an appearance or
-costume file, or a compact brief with fixed/open choices. Read only the
-given file; never cross-read sibling skill internals. Fields marked
+Accept: a character file (`characters/<name>.md` shape), a scene file
+(`scenes/<title>.md` shape), an appearance or costume file, or a compact
+brief with fixed/open choices. Read only the given file; never cross-read sibling skill internals. Fields marked
 undecided are not compiled: list them as open, do not invent values.
 Guides-only fields (personality, character core, background, impression) never enter the prompt,
 directly or as mood words. A visible feature they caused is compiled

@@ -30,6 +30,7 @@ What the picture should achieve. Everything below is judged against it.
 | 標題 | Lets the user call the picture up again and names the saved file. It also tests the picture: a viewer should feel at least a hint of it. Guides only | A title that carries the feeling | A list of what is in the picture. Words to be painted into it | A few words. No lookup |
 | 用途（可省略） | Decides what must be clear at once and how much room is needed, as on a cover. Guides only | Where the picture will be used, and for whom | The feeling → 想要的感受. The shape of the frame → 從哪裡看 | One line. No lookup. Leave out if the user named no use; do not invent one |
 | 想要的感受 | The aim of every other choice; if it is vague, the rest turns common. Guides only | What someone who looks at the picture should feel | What a person in the picture feels, if that differs → 感受 1 and on. What shows it → 看得見的東西 | One sentence about a situation that people know from life, not only a mood word. No lookup |
+| 避免誤讀（可省略） | Guards against the nearest wrong mood, genre or cliché reading, and gives downstream prompt compilation an explicit ban list. Guides only | One or two specific readings, moods or tropes this picture must not slip into (\"X, but not Y\", such as gloomy without a sunset feel) | Rules that break this world on purpose → 刻意不合理的地方. A drawing style → leave out | Short phrases naming the unwanted reading and, when helpful, what could trigger it. No lookup. Leave out if no likely misreading applies |
 
 ## 故事（可省略）
 

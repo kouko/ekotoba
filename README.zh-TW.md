@@ -68,9 +68,9 @@ agy plugin install https://github.com/kouko/ekotoba
 | `character-design` | 四階段設計角色：人物與魅力 → 整體粗案 → 選擇和發展方案 → 細化驗證；儲存至 `characters/<名字>.md`；用 visual-lexicon 查標籤 |
 | `appearance-design` | 不需要故事，只設計一個人的外觀（臉、髮、體型、膚色眼色等）；需要時可另存為一般角色檔。含故事的完整角色與服裝請改用 character-design 或 costume-design |
 | `costume-design` | 為角色或獨立想法設計/修改服裝；追加新服裝、輪廓/細節層；使用 visual-lexicon 的詞彙與標籤查找；由 character-design 呼叫 |
-| `color-design` | 橫向配色設計與換色比較；6 個專業參考模組、4 層疊加策略、1〜N 色彈性、4 項檢查；離線配色庫（1,609 組色票＋372 個日/中傳統色）；儲存為 `palettes/<名稱>.md`；由 costume-design 與 character-design 呼叫 |
-| `concept-design` | 把一句畫面想法發展成一張圖的文字設定：故事、感受、物件、構圖、光線、顏色；標明 AI 補完與使用者決定的部分；儲存至 `scenes/<標題>.md`；用 visual-lexicon 查標籤 |
-| `motif-expansion` | 獨立、嚴格封裝的備選展開層：視覺元素（以 visual-lexicon 為第一參考來源，可加上使用者輸入與網路搜尋）與非視覺設定（個性、行動原理、習慣）；先定義核心名詞；每個類別預設 3 個方向；由 appearance-design、costume-design 與 concept-design 呼叫 |
+| `color-design` | 橫向配色設計與換色比較；6 個專業參考模組、4 層疊加策略、1〜N 色彈性、4 項檢查；離線配色庫（1,609 組色票＋372 個日/中傳統色）；儲存為 `palettes/<名稱>.md`；由 costume-design、character-design 與 picture-design 呼叫 |
+| `picture-design` | 把一句畫面想法發展成一張圖的文字設定：故事、感受、物件、構圖、光線、顏色；標明 AI 補完與使用者決定的部分；儲存至 `scenes/<標題>.md`；用 visual-lexicon 查標籤 |
+| `motif-expansion` | 獨立、嚴格封裝的備選展開層：視覺元素（以 visual-lexicon 為第一參考來源，可加上使用者輸入與網路搜尋）與非視覺設定（個性、行動原理、習慣）；先定義核心名詞；每個類別預設 3 個方向；由 appearance-design、costume-design 與 picture-design 呼叫 |
 | `design-flow` | 設計類 skill 共用的薄型編排：帶成功標準的簡報、附判定結果的階段關卡、決策紀錄、變更紀律；可由各領域 skill 呼叫，也可直接用於跨多個成品的專案；本身不設計成品 |
 
 ## 三種語言版本

@@ -46,12 +46,13 @@ Light is possible by default. If it hides what the story needs, first move the l
 
 ## Colour, after composition and light
 
-Colour comes last because the light changes it: decide the colour of the light and the dark parts, then the objects' own colours (hikari p.48).
+Colour comes last because the light changes it: decide the colour of the light and the dark parts, then the objects' own colours (hikari p.48). Check the value hierarchy first — which mass is brightest, which sits in the middle, and which stays darkest — so the subject separates cleanly even in greyscale (gurney p.194; https://theasc.com/articles/onward-quest-for-magic).
 
 1. **One relation for the whole picture.** Say in one sentence how the large colours stand to each other: all near each other, two groups against each other, or nearly grey with one colour. Two groups should be two things in the story, such as inside and outside. `[own suggestion]`
 2. **What is left out.** A good scheme comes from knowing which colours to leave out (gurney p.210). Settle this for yourself; in the file write only the colours that are there. `[own suggestion]`
 3. **An exception colour, if needed.** A small area that clearly differs from the rest draws the eye (gurney p.118). Put it on 先看到什麼 or 再看到什麼, or on the thing that belongs only to this story. Do not use it if light or size already leads there, nor on something that merely happens to be colourful. `[own suggestion]`
 4. **With or against the feeling.** Both are possible; calm, light colours can stand around a heavy moment. Say which it is and what the viewer gets from it. `[own suggestion]`
+5. **Delegate when deeper palette work is needed.** For multi-direction colour exploration, value-hierarchy or contrast checks, or period/cultural colour names, delegate to `color-design` by skill name (Mode 4 Context Lock: pass the settled light colour, mood, focal priority, and any saved character's fixed colours; never cross-read sibling files). For plain or single-colour edits, keep it local here. `[own suggestion]`
 
 **A saved character's own colours stay.** Hair, eyes, skin and clothes keep the colours in the character's file, or those that the user stated for this picture, and the light only makes them warmer, cooler, lighter or darker. Fit the surroundings to them: change the wall, the lamp or the other objects. If the character's strongest colour draws the eye to the wrong place, use less light there, or make that colour the exception colour. `[own suggestion]`
 

@@ -8,7 +8,7 @@ MOTIF = ROOT / "plugin" / "skills" / "motif-expansion" / "SKILL.md"
 CHARACTER = ROOT / "plugin" / "skills" / "character-design" / "SKILL.md"
 APPEARANCE = ROOT / "plugin" / "skills" / "appearance-design" / "SKILL.md"
 COSTUME = ROOT / "plugin" / "skills" / "costume-design" / "SKILL.md"
-CONCEPT = ROOT / "plugin" / "skills" / "concept-design" / "SKILL.md"
+PICTURE = ROOT / "plugin" / "skills" / "picture-design" / "SKILL.md"
 PLUGIN_JSON = ROOT / "plugin" / ".claude-plugin" / "plugin.json"
 README = ROOT / "README.md"
 
@@ -39,7 +39,7 @@ def test_motif_expansion_covers_sources_visual_non_visual_and_guardrails():
 def test_callers_delegate_to_motif_expansion_without_cross_reading():
     character_text = CHARACTER.read_text(encoding="utf-8")
     appearance_text = APPEARANCE.read_text(encoding="utf-8")
-    concept_text = CONCEPT.read_text(encoding="utf-8")
+    picture_text = PICTURE.read_text(encoding="utf-8")
     assert "motif-expansion" in character_text
     assert "appearance-design" in character_text
     assert "../motif-expansion/" not in character_text
@@ -48,9 +48,9 @@ def test_callers_delegate_to_motif_expansion_without_cross_reading():
     assert "Stream A" in appearance_text
     assert "../motif-expansion/" not in appearance_text
 
-    assert "motif-expansion" in concept_text
-    assert "Stream B" in concept_text
-    assert "../motif-expansion/" not in concept_text
+    assert "motif-expansion" in picture_text
+    assert "Stream B" in picture_text
+    assert "../motif-expansion/" not in picture_text
 
 
 def test_plugin_json_and_readme_list_motif_expansion():
@@ -87,6 +87,9 @@ def test_color_design_delegation_without_cross_reading():
     char_colour = (ROOT / "plugin" / "skills" / "character-design" / "references" / "colour.md").read_text(encoding="utf-8")
     assert "color-design" in char_colour
     assert "../color-design/" not in char_colour
+    picture_colour = (ROOT / "plugin" / "skills" / "picture-design" / "references" / "light-and-colour.md").read_text(encoding="utf-8")
+    assert "color-design" in picture_colour
+    assert "../color-design/" not in picture_colour
 
 
 def test_motif_expansion_includes_mandala_and_random_sampling():
