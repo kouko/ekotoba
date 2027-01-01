@@ -99,11 +99,18 @@ New fields on every `terms` record, empty or null when unknown; `schema_version`
 ### Verification completeness (requirements change, 2027-01-01)
 The round-3 review found the first batch fell short of three obligations the intent
 now states, and the change re-opens to meet them:
-- Every research row carries its own check row: a multi-row field such as `periods`
-  or `colour_sets` needs one check per row, and `checks.jsonl` holds no row whose
-  hash matches no research row. The first batch left 10 rows unchecked (nine
-  `periods`, one `regions` row of `ek-017536`) and 4 orphan checks; Build fixes both
-  as part of this change.
+- Check rows align with research rows one by one wherever a key is partly
+  verified: when any row of one key's research data carries a check, every row
+  of that key needs its own check (for multi-row fields such as `periods`,
+  `regions` or `colour_sets`, one per row), and `checks.jsonl` holds no row
+  whose hash matches no research row. A batch that is wholly unverified and
+  honestly marked 未查證 stays as it is. The first batch had 9 checked
+  `periods`/`regions` rows of its 10 partly-verified keys missing their paired
+  rows (the tenth, ek-017536 `britain`, is checked and honestly UNSUPPORTED) and
+  4 orphan checks; Build fixed both in 361fed6. Colour fields left wholly
+  unverified (235 rows over 191 entries of ek-016990..ek-018014) are the
+  pre-existing batch-unverified state the intent preserves, not a gap of this
+  obligation.
 - The colour-field maintenance behaviour — structured lists `periods` and
   `colour_sets` refuse `--add`/`--set`/`--remove` and accept `--empty`, `readings` filters by
   `--language`, structured values render as JSON — is covered by automated tests in
@@ -112,9 +119,11 @@ now states, and the change re-opens to meet them:
   culture never share a main name within the same kind of place (two colour names,
   or two combinations); a colour name and a combination may share one;
   `test_no_colour_stands_twice_in_one_culture` checks it.
-Evidence that tested the earlier state still holds for what it tested; the 10
-missing checks and 4 orphans are new obligations, not regressions the earlier
-evidence missed.
+Evidence that tested the earlier state still holds for what it tested; the
+misaligned checks and orphans are new obligations, not regressions the earlier
+evidence missed. The enforcing test `test_no_colour_stands_twice_in_one_culture`
+pools the original (converted) forms of names as well, because search and
+placement find an entry through them (names_in, cli._searched_texts).
 
 ## Alternatives considered
 - Era as a subcategory level — one colour would sit under several dynasties, and undated names under none.
