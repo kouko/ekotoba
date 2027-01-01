@@ -13,7 +13,7 @@ tags: [loom/research, appearance-design, workflow, film, anime, games]
 
 How do character designers, art directors, film hair/makeup department heads (*chef maquilleur* / *chef coiffeur*), and concept artists **make styling decisions** for **face, hairstyle, and makeup/styling** across **Film/TV, Anime/Manga, and Games**?
 
-This document closes the "target medium open" gap from earlier `2027-01-01` research by anchoring the knowledge system to **styling design and decision-making** (not 3D shader/rigging implementation or everyday salon maintenance). It preserves the complete-base/head-and-hair priority, story-free baseline compatibility, Identity (`ID`) vs. Look (`LOOK`) separation, and explicit evidence-tier labeling.
+This document compares three research-selected media; it does not close the user's target-medium question. Its focus is **styling design and decision-making** (not 3D shader/rigging implementation or everyday salon maintenance). It preserves the complete-base/head-and-hair priority, story-free baseline compatibility, Identity (`ID`) vs. Look (`LOOK`) separation, and explicit evidence-tier labeling.
 
 ## Method and five-language query log
 
@@ -98,3 +98,12 @@ From [ナカシマ723ラボ / Clip Studio TIPS 2252](https://tips.clip-studio.co
 - Quantitative heuristics (e.g., 60:30:10, 20% silhouette area gap, 3-second recall test) are teaching rubrics, not audited cross-industry mandates.
 - Conceptual formulas such as $D_v = N \times R$ ([note](https://note.com/alert_plover8357/n/n4564acd95794)) are explicitly unvalidated author models.
 - No live A/B playtest or local `appearance-design` session has yet tested whether these gates reduce iteration turns.
+
+## Source recheck: bounded transferable findings (2027-01-01)
+
+This follow-up inspected two original pages directly. It does not independently verify every citation above or the five-language search log.
+
+- [ナカシマ723ラボ, CLIP STUDIO TIPS](https://tips.clip-studio.com/ja-jp/articles/2252), sections on eye/brow concealment: bangs can preserve gaze visibility while obscuring brow expression; drawing brows through hair changes that tradeoff. The author explicitly acknowledges subjective interpretation. Reusable operation: vary fringe coverage while keeping face geometry fixed, and describe which expression cues remain visible. Counterexample: transparent manga brows can preserve expression despite nominal hair coverage. Personality readings remain the author's manga-design interpretations, not reliable judgments of real people or universal effects across media. No local recognition test was performed.
+- [CPNEF-AV, Chef maquilleur](https://www.cpnef-av.fr/metiers/fiches/chef-maquilleur), preparation and activity descriptions: film makeup preparation includes script breakdown and trials with costume, photography and hair departments. This supports coordination in that production context. It does not establish a universal face-first creation order, silhouette quantity, fixed identity-trait count, or required reviewer count for a story-free text skill. Transferable inference: compare interacting appearance choices together when a change affects their fit; omit script analysis when no story is supplied.
+
+Decision impact: retain conditional face/hair coordination and cue-visibility checks as candidate methods. Do not promote this synthesis's fixed quantities or all six review gates to mandatory skill behavior. Broader impression, history and six-language coverage still require claim-level verification.

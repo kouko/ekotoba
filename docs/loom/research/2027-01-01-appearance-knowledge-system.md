@@ -325,3 +325,45 @@ The narrower extraction burden is justified by the already confirmed head/full-h
 - Exact file/module boundaries, any structured schema, retrieval feasibility and cross-skill payload changes remain later design/engineering decisions. This report supplies no implementation proof.
 - The target medium remains open; preserve a flexible text-first base and ask only when a concrete decision depends on medium. No image workflow or compulsory extra checkpoint is authorized.
 - The prior expression/pose intent remains a separate pending change. This research does not confirm publication/merge choices or silently enlarge its scope.
+
+## Relational-method revalidation and operational planning status (2027-01-01)
+
+### Question and method
+
+Which face/feature/hair relationships can support useful coordinated proposals, and how much of the skill's operation is actually planned? Re-read the current appearance entry and this research's worked records. Issued targeted searches in EN, FR, JA, KO, zh-CN and zh-TW for face/feature/hair coordination, then inspected the selected original pages below. This is a targeted follow-up, not exhaustive coverage or six independent confirmations of each method.
+
+### Inspected evidence and limits
+
+- **EN, Erin Humiston, [Head Construction Tutorial](https://www.redpencilentertainment.com/school/head_tutorial/), steps 6–7:** the lesson places an individual hairline with forehead room and groups hair into forms. It supports describing hairline and hair masses relative to the head. The author explicitly presents a starting method, not a universal construction standard. Ratios elsewhere in the example are not adopted.
+- **FR, French education ministry / Éduscol, [Concours général des métiers, coiffure, session 2025](https://eduscol.education.gouv.fr/sites/default/files/document/25-cgm-coif-p-pratiquev1pdf-116517.pdf), Document 3, PDF-index p.4; Annex 1, p.6:** the morphology table has separate harmony and contrast columns. A rectangular-face example offers lateral fullness versus top fullness; a diamond-face example includes exposing cheekbones. The annex asks candidates to explain the chosen approach. This establishes choices within this competition's professional-hairdressing task, not universal perceptual efficacy or character-design rules. The PDF text and headings were inspected; web screenshot retrieval failed, so its graphical table layout was not independently visually checked.
+- **JA, nukegara, [hair impression coordination](https://tips.clip-studio.com/ja-jp/articles/15752), face/hair alignment and offset section:** the author proposes reinforcing or deliberately offsetting the face's impression through hair. Retain that comparison operation as a personal craft method. Do not adopt its eye/personality mappings or chart exclusions as factual limits on possible characters. Its own caveat identifies the method as the author's approach.
+- **KO, Jugun, [character design](https://www.clipstudio.net/drawing/archives/176087), sections 5–6 and worked-design section:** hair, projecting accessories and posture can carry silhouette; density and ornament scale can distribute emphasis. This supports comparing their combined effect, not a Korean face-type/hair compatibility system. The tutorial allows dense designs too; subtraction is not a universal obligation. Narrative examples do not create a biography prerequisite here.
+- **zh-CN, [Tsinghua publisher excerpt](https://www.tup.tsinghua.edu.cn/upload/books/yz/044542-01.pdf), section 1.2, PDF-index p.9:** different brow/eye combinations are explicitly used as alternatives. Earlier contour examples also carry gender/personality/beauty conventions; those are not adopted as laws. This recheck inspected selected extracted text, not all illustrations or the full book.
+- **zh-TW, ASA, [face shape and hairstyle proposals](https://asa-alliance.com/face_hairstyle/), face-type and fringe sections:** practical suggestions concern facial exposure, lateral framing and apparent length. Its prohibitions and language about correcting defects assume a salon beautification objective. That objective is not inherent to a character brief; no controlled visual comparison is reported here. Use the page as situated advice, not a mandatory repair table.
+
+### Candidate methods and counterconditions
+
+**R8 — Choose whether to preserve, emphasize or soften a visible feature.** Source basis: the French task explicitly provides alternative intentions; the salon page illustrates a narrower beautification goal. Proposed operation: keep selected head anatomy fixed, compare exposed cheek/jaw contours with partial side-hair framing, or compare lateral versus top hair fullness. State the intended visible consequence before choosing a method. Countercondition: broad jaws, long faces or prominent cheekbones may be exactly what the user wants; a method must not automatically conceal them. These controls concern shape/exposure, not necessarily biological hair density. An unchanged visible contour is also a valid outcome.
+
+**R9 — Coordinate focal cues without mandatory simplification.** Source basis: Jugun's silhouette and density guidance. Proposed operation: when a fringe, glasses or head ornament competes with a selected brow/eye cue, compare changing coverage, scale or emphasis while retaining fixed choices. Countercondition: the ornament may be the intended primary cue, or a deliberately ornate design may remain appropriate. Text can identify competing descriptions; it cannot prove where an audience will look.
+
+**R10 — Compare reinforcement with deliberate offset.** Source basis: nukegara's personal method. Proposed operation: keep selected face values fixed and propose hair directions that either repeat the selected visible shape rhythm or introduce a deliberate difference. Describe the actual form before any impression adjective. Countercondition: offset does not guarantee depth or originality, and agreement does not guarantee coherence. No inferred morality, intelligence or real personality follows from a shape.
+
+### What is already operational, proposed, or still undecided
+
+The current [appearance entry](../../../plugin/skills/appearance-design/SKILL.md) already starts with approximately three integrated looks, waits for selection, preserves user-fixed choices and invokes motif-expansion for open exploration. It already has text checks and vocabulary verification. This follow-up does not implement a new sequence.
+
+The planned extension is to supply bounded head-design methods to that existing proposal/refinement process: coordinated head form, feature layout, complete hair, relevant surface features, basic expressions and representative posture. Research records propose conditions, adjustable relationships, side effects and exceptions; they do not yet specify deterministic retrieval or prove reliable behavior.
+
+Still undecided: exact method-file boundaries, how the caller selects relevant methods, how conflicts are returned, the concrete information passed through the motif-expansion public call, and acceptance scenarios for identity under expression/posture changes. The current entry still leaves stance/gaze/hand habits open and does not implement the accepted expression/posture extension. No new mandatory user stages, fixed proposal quotas beyond current wording, or architecture are ratified by this research.
+
+### Notes and verification limits
+
+A read-only note search returned 19 matching paths across the two supplied locations. A delegated reader inspected relevant passages in at most 10 notes selected by keyword counts; this is not a complete vault review. The reported useful context concerns hidden face structure for Live2D handoff and preserving fixed features during local edits, not direct face/hair compatibility evidence. No private note content was submitted to external searches. The underlying external claims in those notes were not independently rechecked and are not used to establish the methods above.
+
+All source rechecks were on 2027-01-01. No images were generated or judged, no local skill trial was performed, and no cross-cultural reception result was established. These findings narrow the remaining design work; they do not finish the full research program or authorize implementation.
+
+
+## Revalidation after design-flow reached main
+
+See the [source-boundary revalidation](2027-01-01-design-flow-boundary-revalidation.md) for shared decision ownership, actual caller-reference checks, overlap with motif-expansion, and limits on adopting community-project rules. Recommendations in this record do not establish user acceptance or integration. Source-reading, attributed test reports and actual local execution remain distinct evidence states.
