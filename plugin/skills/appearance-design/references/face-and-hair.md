@@ -4,7 +4,7 @@ Use this file to construct and coordinate fixed face and hair features. Consult 
 
 ## Shape of the face
 
-Settle the outline of face and jaw under Face Shape; "Shape language" in `body.md` gives shapes to start from. Add Ears or Nose only if this person's are distinctive. `[own suggestion]`
+Settle the outline of face and jaw under Face Shape; "Shape language" in `body.md` gives shapes to start from. The five face dimensions and the two hair groups are structured in `face-hair-structure.md`. Add Ears only if this person's are distinctive. `[own suggestion]`
 
 ## Eyes and usual brows
 
@@ -57,7 +57,7 @@ Optional. Add it when the character usually wears it, or when the user asks. `[o
 | Lashes | Length, density, upper or lower |
 | Eyeshadow | Colour, matte or shiny, how far it spreads |
 | Blush | Colour, strength, place: cheeks, under the eyes, nose |
-| Lips | Colour, matte or glossy, full or blurred edge |
+| Lip colour | Colour, matte or glossy, full or blurred edge |
 
 ## Glasses, beard, moles, scars and horns
 

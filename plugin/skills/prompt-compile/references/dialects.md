@@ -8,6 +8,8 @@
 - Colour name primary, hex auxiliary; exact colour is a check value.
 - Body axes use the fixed mapping sentences in SKILL.md; exclusions
   stay positive-only, with no "not X" supplement.
+- Face and hair use the fixed mapping sentences in SKILL.md, hair
+  colour group before styling group; bangs none is positive-only.
 
 ## danbooru-tag (Illustrious/NoobAI family)
 
@@ -21,6 +23,9 @@
   `not in lexicon; tag unconfirmed`.
 - Body-axis tags follow the same lookup rule; no axis negative tag
   without a confirmed lookup for that exact tag.
+- Face and hair tags follow the same lookup rule; no carrier is
+  claimed confirmed in the skill, and a settled core without one
+  fails the coverage gate.
 
 ## Out of scope in this version
 
