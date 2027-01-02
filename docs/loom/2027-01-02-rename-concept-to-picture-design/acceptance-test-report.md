@@ -1,6 +1,6 @@
 # 將 concept-design 更名為 picture-design — 實測與結果
 
-Tried on 2027-01-02, in a clean copy of the project at cf0a15d. How I tried each line and what came back: `docs/loom/2027-01-02-rename-concept-to-picture-design/evidence/acceptance-test-evidence.md`.
+Tried on 2027-01-02, in a clean copy of the project at cd6012f. How I tried each line and what came back: `docs/loom/2027-01-02-rename-concept-to-picture-design/evidence/acceptance-test-evidence.md`.
 
 這次審查的模型未能從本機日誌確認，如果你希望再補跑一次額外審查，請告訴我。
 
