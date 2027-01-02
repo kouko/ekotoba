@@ -114,7 +114,7 @@ choices, not as a validated theory or a mandatory checklist:
 
 | Observed weakness / condition | Candidate repair |
 |---|---|
-| An intended cue is too small or visually buried. | Change its salient size, proportion, color-block relation or surrounding negative space so the intended emphasis reads. |
+| An intended effect does not read yet (the cue is buried, or reads as a plain larger object). | Name the observable effect first, then change one carrier dimension, relation, reduction or depth tier so the effect reads; enlarge only the sub-part or dimension that carries it. |
 | Recognition rests entirely on a removable prop, and the brief or intended use requires recognition without it. | Redistribute distinguishing relationships into an open intrinsic carrier (such as silhouette, hair or garment form), retaining the prop. Prop-led identities otherwise remain valid; there is no universal carrier hierarchy. |
 | Cues compete or clutter obscures the intended impression. | Subtract, group or reprioritize cues rather than amplifying all of them. |
 | Candidates collapse into one template with renamed accessories. | Recombine meaningful form relationships to vary the proposals within the brief. |
@@ -129,6 +129,87 @@ trial for the named weakness, preserved strengths and side effects, then return
 to **Recheck** for all three qualities. Keep enough concise rationale in the
 returned proposal to explain the useful change or unresolved point; keep hidden
 reasoning and attempt transcripts private. Existing stop and scope limits apply.
+
+#### Selective transformation: effect first
+
+Exaggeration usually transforms one sub-part or one dimension while the rest
+stays normal: a bow exaggerates tail length, not loop size; a hat exaggerates
+brim diameter while the crown keeps head size; a skirt exaggerates volume
+while length stays normal. Uniform scaling only yields a larger normal object.
+Operate effect-first:
+
+1. **Name the observable effect** before touching size: recognition, gaze
+   hierarchy, character impression, tension or contrast, identity readability,
+   or motion implied by a static design. The effect must be an observable
+   reading ("recognizable by the ribbon tails at thumbnail size"), not a vague
+   adjective.
+2. **Choose a carrier**: a sub-part, a single dimension, a relation, a
+   reduction, or a depth tier (below). Enlargement is one means among these,
+   not the operation itself. A dimension may be amplified, normal or reduced;
+   reduction is itself contrast (more skirt volume with a shorter length, a
+   comically small hat). Uniform scaling is allowed only as a deliberate,
+   stated choice (for example the borrowed-clothes meaning of an oversized
+   sweater).
+3. **Record restraint where required** (below), in the same sentence.
+4. **Check**: remove the transformation — does the effect disappear? If the
+   effect already reads, do not enlarge.
+
+Choose between carriers with two comparison questions, not a score table:
+
+- **Semantic fit**: does the carrier's everyday function or association
+  already point at the effect? A wide brim already shades the face, so it
+  carries mystery before any enlargement.
+- **Reading distance**: silhouette and color-block carriers read from far;
+  detail carriers read up close. Match the carrier to the distance at which
+  the effect must read.
+
+**Carrier depth tiers.** The same motif can sit at three depth tiers, in any
+domain (pattern, emblem, hair, face marking, trim, prop decoration):
+
+1. **Flat marking** — the motif is in the surface itself: print, dye, woven
+   pattern, tattoo, paint, a hair streak.
+2. **Flat construction or layering** — the motif is an added material layer
+   that does not change the outline: lace, fabric layering, applique,
+   embroidery, semi-relief ornaments such as brooches, hair ornaments.
+3. **Volumetric construction** — the motif has volume and changes the
+   silhouette or front-back depth landmarks: pleated construction, sculptural
+   ornaments, horns, wings.
+
+Tier is decided by depth, not by technique name; the boundary between flat
+construction and volumetric construction is whether silhouette or depth
+landmarks change, and the recording point follows the depth (flat tiers in
+material or appearance prose, volumetric also in silhouette depth landmarks).
+Depth is a hierarchy tool (a depth budget): give the main motif high depth
+and keep secondary motifs flatter — restraint applied to the depth dimension. Detachable
+ornaments keep the existing ownership boundary (fixed accessories belong to
+appearance, outfit-specific ones to costume). [own suggestion] A focal
+pattern defaults to a constructed form (lace, applique, embroidery, pleats);
+flat marking is a deliberate choice, as in casual graphic prints or dyed
+patterns.
+
+**Restraint.** A focal selective transformation is recorded with its
+restraint in the same sentence only when the restrained part has no natural
+anchor. Natural anchors include body fit (a hat crown fits the head, a collar
+fits the neck) and garment-zone boundaries (a pattern named on the skirt
+panel does not spill onto the bodice). Without an anchor, size drifts: "long
+ribbon tails reaching the knees, loops staying normal size" needs the second
+clause, or the whole bow scales up. Name only the one or two dimensions a
+reader would otherwise scale along; apply the deletion test — remove the
+restraint clause, and if the whole object would plausibly scale, keep it.
+Secondary details need no restraint statement, uniform scaling states itself
+instead, and user-fixed wording ("a giant bow") is recorded literally without
+invented restraint.
+
+**Recording.** Record a selective transformation once, in three parts —
+carrier dimension, anchor, and restraint where required: identity-level in
+appearance prose, outfit-level in silhouette landmark prose. [own suggestion]
+Pattern transformations use the same three parts in material or trim prose
+(pattern scale or coverage, anchor, restraint such as the rest staying
+plain), since a pattern usually does not change the outline; a volumetric
+pattern also enters the silhouette depth landmarks. When carrier candidates
+stall or collapse into one template, read
+[references/dimension-semantics.md](references/dimension-semantics.md) to
+widen the search; it is not a per-item checklist.
 
 ### Integrated whole-character proposals
 
