@@ -27,7 +27,7 @@ Flat colour (単色平塗). Use the same straight, unturned standing pose for al
 |---|---|
 | Recognition Features (names only; full details in their own rows) | |
 | Build, Head-to-Body Ratio, Silhouette | |
-| Face Shape, Eye Shape, Usual Brow Shape, Ears, Nose, Beard, Wrinkles | |
+| Face Shape, Eye Shape, Usual Brow Shape, Nose Shape, Lips, Ears, Beard, Wrinkles | |
 | Hairstyle | |
 | Makeup | |
 | Moles, scars and other marks, Fixed Accessories (Location, Left/Right, Quantity, Current State) | |

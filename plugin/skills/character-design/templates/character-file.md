@@ -76,6 +76,8 @@ Here, Who Decided refers only to the impression; each feature has its own mark i
 | Face Shape | | undecided | — |
 | Eye Shape | | undecided | — |
 | Usual Brow Shape | | undecided | — |
+| Nose Shape | | undecided | — |
+| Lips | | undecided | — |
 | Hairstyle | | undecided | — |
 | Hair Colour | | undecided | — |
 | Eye Colour | | undecided | — |

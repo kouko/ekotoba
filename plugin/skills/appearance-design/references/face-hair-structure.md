@@ -1,0 +1,139 @@
+# Face and hair structure
+
+Five face dimensions, a hairstyle styling group and a hairstyle
+colour group, recorded in the Face and Hair section. Write the enum
+token first, then an optional prose supplement after an em dash for
+individual detail. Supplement text splits in two: visible detail
+compiles as an attribute; meta notes guide the design only and never
+enter a prompt. Only dimensions an image model reliably carries get
+an enum; everything finer stays in the supplement. Leave a dimension
+undecided until it is settled; a missing dimension is information,
+not a gap to fill by guessing, and no dimension is inferred from
+another. Construction relationships between features stay in
+`face-and-hair.md`; this file fixes the coarse classes a compiler
+can map.
+
+## face_shape
+
+The outline class of the face. A naming convention for description,
+not a drawing-construction system; jaw and chin detail goes in the
+supplement.
+
+| Value | Outline |
+|---|---|
+| oval | balanced length and width, softly curved jaw |
+| round | width near length, full cheeks, soft chin |
+| square | strong jaw about as wide as the forehead |
+| oblong | clearly longer than wide, even width top to jaw |
+| heart | wide forehead tapering to a narrow chin |
+| diamond | narrow forehead and jaw, widest at the cheekbones |
+| triangle | jaw wider than the forehead |
+
+## eye_shape
+
+The resting outline of the eyes. Tilt, lids, spacing, iris size and
+placement go in the supplement.
+
+| Value | Outline |
+|---|---|
+| almond | tapered at both corners, wider than tall |
+| round | open, near-circular outline |
+| narrow | low height against width, elongated line |
+
+## brow
+
+Two values together: shape, then weight — "arched, thin". A brow settled in only one of the two records that one and leaves the other open; neither is inferred from the other. Resting
+angle, length and distance to the lid go in the supplement. A usual
+brow form is fixed construction, not a standing emotion.
+
+| Shape | Line |
+|---|---|
+| straight | near-horizontal, little arch |
+| arched | clear curve, peak toward the outer third |
+| angled | straight runs meeting at a peak |
+
+| Weight | Reads as |
+|---|---|
+| thin | fine line |
+| thick | strong, dense line |
+
+## nose
+
+The coarse form. Bridge height, length and tip detail go in the
+supplement.
+
+| Value | Form |
+|---|---|
+| small | short and low against the face |
+| straight | even bridge line, defined tip |
+| aquiline | high bridge with a downward curve |
+| button | short, upturned tip |
+
+## lips
+
+The coarse form. Lip colour and edge belong to Makeup; corner shape
+and asymmetry go in the supplement.
+
+| Value | Form |
+|---|---|
+| thin | narrow lip band |
+| full | thick, pronounced lip band |
+| small | narrow mouth width |
+| wide | broad mouth width |
+
+## Hairstyle styling group
+
+Hairstyle has mature vocabulary, so the name leads and variant
+elements fix the specification. The Hairstyle row holds, separated
+by semicolons:
+
+`{hairstyle name}; length: {length_delta}; bangs: {bangs}; tie: {tie} — {marks}`
+
+- Hairstyle name: a visual-lexicon term where one exists (look it up
+  by skill name; never invent a term). The name denotes a family;
+  the variants below settle which member. With no term, describe the
+  form in the supplement instead and leave the name out.
+- length_delta: shorter / as-is / longer, relative to the name's
+  usual form. Omit the segment for as-is. A length_delta with no
+  name is relative to nothing and stays open.
+- bangs: keep / straight / side / parted / none. Omit the segment
+  for keep, meaning the name's usual fringe.
+- tie: loose / ponytail / twintails / braid / bun / side-ponytail.
+- marks: prose after an em dash, with or without a tie segment, for what the enum cannot carry — ahoge, asymmetry
+  (the character's own left and right), texture, volume, an
+  irregular detail. Hair ornaments worn always belong to Fixed
+  Accessories, not marks.
+
+If a variant contradicts the name's defining form, the variant wins:
+the name stays in the file as a label but stays out of the prompt,
+and the rewrite is recorded. Changing the styling group never
+rewrites the colour group, and the reverse.
+
+## Hairstyle colour group
+
+The Hair Colour row holds a base colour plus any number of stacked
+patterns, separated by semicolons:
+
+`base {colour}; {pattern}: {colour} at {placement}; …`
+
+Two patterns write placement in their own form instead: gradient
+takes no placement (`gradient: {colour}`, the colour the base fades
+into toward the tips) and split names the side (`split: {colour} on
+the {side}`, the character's own left or right). Every other
+pattern uses `at {placement}`. A pattern with no base colour is
+incomplete: the base stays open and is never guessed from the
+pattern.
+
+| Pattern | Placement means |
+|---|---|
+| streak | where the coloured strands run (fringe, one side, scattered) |
+| inner | the inner layer, seen under the outer hair or at the ears |
+| gradient | no placement; the colour the base fades into toward the tips |
+| split | `on the {side}`: which side carries the second colour (character's own left/right) |
+| tips | the coloured ends; placement states how far up they reach |
+
+Write each colour as a hue plus how light, dark or muted it is.
+Patterns stack: base black with an inner layer and a fringe streak
+is three cores, each kept in every picture. Palette choice belongs
+to color-design by skill name; this row records where each colour
+sits. A single-colour design is base alone, with no pattern segment.

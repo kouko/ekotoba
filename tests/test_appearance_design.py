@@ -131,3 +131,29 @@ def test_baseline_bands_and_facial_adjustment():
     assert "never across the" in text
     assert "not a measurement formula" in text
     assert "not a calculation" in text
+
+
+def test_face_hair_structure_rows():
+    for owner, template_name in ((SKILL, "appearance-file.md"), (CHARACTER, "character-file.md")):
+        template = sections((owner / "templates" / template_name).read_text())
+        rows = {row["Item"]: row for row in tables(template["Face and Hair"])}
+        definitions = sections((owner / "references/fields.md").read_text())
+        defined = {row["Item"]: row for row in tables(definitions["Face and Hair"]) if "Item" in row}
+        for name in ("Face Shape", "Eye Shape", "Usual Brow Shape", "Nose Shape", "Lips", "Hairstyle", "Hair Colour"):
+            assert rows[name]["Who Decided"] == "undecided"
+            assert all(defined[name].values())
+        assert "oval, round, square, oblong, heart, diamond, triangle" in defined["Face Shape"]["Holds"]
+        assert "almond, round, narrow" in defined["Eye Shape"]["Holds"]
+        assert "straight, arched, angled" in defined["Usual Brow Shape"]["Holds"]
+        assert "thin, thick" in defined["Usual Brow Shape"]["Holds"]
+        assert "small, straight, aquiline, button" in defined["Nose Shape"]["Holds"]
+        assert "thin, full, small, wide" in defined["Lips"]["Holds"]
+        for token in ("length_delta", "shorter/as-is/longer", "keep/straight/side/parted/none",
+                      "loose/ponytail/twintails/braid/bun/side-ponytail"):
+            assert token in defined["Hairstyle"]["Holds"]
+        assert "streak/inner/gradient/split/tips" in defined["Hair Colour"]["Holds"]
+    structure = (SKILL / "references/face-hair-structure.md").read_text()
+    for token in ("face_shape", "eye_shape", "brow", "nose", "lips",
+                  "length_delta", "color", "streak", "inner", "gradient",
+                  "split", "tips", "variant wins", "Changing the styling group never"):
+        assert token in structure

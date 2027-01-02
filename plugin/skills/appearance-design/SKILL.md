@@ -110,7 +110,7 @@ Read only the needed methods:
 | Need | Method |
 |---|---|
 | Build, proportions, outline and leading line | `references/body.md`, `references/body-axes.md` |
-| Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md` |
+| Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md`, `references/face-hair-structure.md` |
 | Open impression or relevant proposal choice: sourced seeds, alternatives and gaps | `references/impression-combinations.md` |
 | Resting expression, optional basic expressions and representative pose | `references/expression-and-pose.md` |
 | Field meanings and shared character format | `references/fields.md` |
