@@ -157,3 +157,118 @@ def test_face_hair_structure_rows():
                   "length_delta", "color", "streak", "inner", "gradient",
                   "split", "tips", "variant wins", "Changing the styling group never"):
         assert token in structure
+
+
+def _vocabulary(name):
+    return sections((SKILL / "references" / name).read_text())
+
+
+def test_face_vocabulary_covers_every_enum_value():
+    face = _vocabulary("vocabulary-face.md")
+    expected = {
+        "face_shape": ["oval", "round", "square", "oblong", "heart",
+                       "diamond", "triangle"],
+        "eye_shape": ["almond", "round", "narrow"],
+        "brow": ["straight", "arched", "angled", "thin", "thick"],
+        "nose": ["small", "straight", "aquiline", "button"],
+        "lips": ["thin", "full", "small", "wide"],
+    }
+    for section, values in expected.items():
+        mappings = [row["Maps to"] for row in tables(face[section])]
+        for value in values:
+            assert any(m.endswith(f": {value}") or f": {value} " in m
+                       or f", {value} " in m for m in mappings), (section, value)
+    # Added terms carry no invented id or tag, and are exactly the
+    # enum values with no mother-lexicon term in any language.
+    added = {row["Term (en)"] for section in face.values()
+             for row in tables(section) if row["Lexicon id"] == "added here"}
+    assert added == {"narrow eyes", "angled eyebrows", "small nose"}
+    for section in face.values():
+        for row in tables(section):
+            if row["Lexicon id"] == "added here":
+                assert row["danbooru_tag"] == "—"
+
+
+def test_hairstyle_vocabulary_roles_and_defaults():
+    hair = _vocabulary("vocabulary-hair.md")
+    rows = tables(hair["hairstyle"])
+    assert len(rows) == 185
+    roles = {row["Role"] for row in rows}
+    assert roles == {"family", "tie", "mark", "compound", "other"}
+    for row in rows:
+        assert row["danbooru_tag"] != "—"
+        if row["Role"] in ("family", "compound"):
+            assert row["Usual length"] in {
+                "ear", "chin", "shoulder", "chest", "waist", "hip"}
+            assert row["Usual bangs"] in {
+                "straight", "side", "parted", "none", "any"}
+            assert row["Usual tie"] in {
+                "loose", "ponytail", "twintails", "braid", "bun",
+                "side-ponytail"}
+        else:
+            assert row["Usual length"] == "—"
+            assert row["Usual bangs"] == "—"
+            assert row["Usual tie"] == "—"
+    by_tag = {row["danbooru_tag"]: row for row in rows}
+    assert by_tag["bob_cut"]["Role"] == "family"
+    assert by_tag["bob_cut"]["Usual length"] == "chin"
+    assert by_tag["ponytail"]["Role"] == "tie"
+    assert by_tag["ahoge"]["Role"] == "mark"
+    assert by_tag["hime_cut"]["Usual bangs"] == "straight"
+
+
+def test_colour_vocabulary_groups():
+    hair = _vocabulary("vocabulary-hair.md")
+    rows = tables(hair["color_pattern"])
+    mappings = [row["Maps to"] for row in rows]
+    for pattern in ("streak", "inner", "gradient", "split", "tips"):
+        assert f"pattern: {pattern}" in mappings
+    assert any(m == "base colour" for m in mappings)
+    assert any(m.startswith("placement:") for m in mappings)
+    assert any(m.startswith("umbrella") for m in mappings)
+
+
+def test_vocabulary_ids_exist_in_mother_lexicon():
+    data = SKILL.parent / "visual-lexicon" / "data"
+    mother = {}
+    for name in ("visual-basics-face.jsonl", "visual-basics-hair.jsonl"):
+        for line in (data / name).open():
+            record = json.loads(line)
+            mother[record["id"]] = record
+    seen = []
+    for name in ("vocabulary-face.md", "vocabulary-hair.md"):
+        for section in _vocabulary(name).values():
+            for row in tables(section):
+                if row["Lexicon id"] == "added here":
+                    continue
+                seen.append(row["Lexicon id"])
+                record = mother[row["Lexicon id"]]
+                # Names and tag are copied byte-identical, never invented.
+                for lang, column in (("en", "Term (en)"), ("zh", "zh"),
+                                     ("ja", "ja")):
+                    value = record["names"].get(lang)
+                    expected = value["value"] if value else "—"
+                    assert row[column] == expected, (row, lang)
+                tag = record.get("danbooru_tag")
+                expected = tag["value"] if tag and tag.get("value") else "—"
+                assert row["danbooru_tag"] == expected, row
+    assert len(seen) == len(set(seen)), "duplicate lexicon id in copy"
+    # Hairstyle rows are exactly the mother lexicon's tagged set.
+    tagged = {record["id"] for record in mother.values()
+              if record["subcategory"]["value"] == "hair/hairstyle"
+              and record.get("danbooru_tag")
+              and record["danbooru_tag"].get("value")}
+    hair = _vocabulary("vocabulary-hair.md")
+    assert {row["Lexicon id"] for row in tables(hair["hairstyle"])} == tagged
+
+
+def test_vocabulary_sync_rule_stated():
+    text = (SKILL / "SKILL.md").read_text()
+    assert "authoritative for appearance" in text
+    assert "do not flow in automatically" in text
+    assert "compares by lexicon id" in text
+    assert "tag verification" in text
+    assert "cross-category" in text
+    assert "skill copy wins" in text
+    assert "recorded when re-copied" in text
+    assert "added here" in text

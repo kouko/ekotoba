@@ -89,10 +89,13 @@ by semicolons:
 
 `{hairstyle name}; length: {length_delta}; bangs: {bangs}; tie: {tie} — {marks}`
 
-- Hairstyle name: a visual-lexicon term where one exists (look it up
-  by skill name; never invent a term). The name denotes a family;
-  the variants below settle which member. With no term, describe the
-  form in the supplement instead and leave the name out.
+- Hairstyle name: a term from `vocabulary-hair.md` whose role is
+  family or compound, where one exists (never invent a term; terms
+  outside the table go through visual-lexicon by skill name). The
+  name denotes a family; the variants below settle which member.
+  The table's defaults state the name's usual length, bangs and tie,
+  which length_delta and bangs keep are relative to. With no term,
+  describe the form in the supplement instead and leave the name out.
 - length_delta: shorter / as-is / longer, relative to the name's
   usual form. Omit the segment for as-is. A length_delta with no
   name is relative to nothing and stays open.
@@ -132,7 +135,9 @@ pattern.
 | split | `on the {side}`: which side carries the second colour (character's own left/right) |
 | tips | the coloured ends; placement states how far up they reach |
 
-Write each colour as a hue plus how light, dark or muted it is.
+Pattern carrier, base-colour and placement vocabulary is in
+`vocabulary-hair.md` under color_pattern. Write each colour as a hue
+plus how light, dark or muted it is.
 Patterns stack: base black with an inner layer and a fringe streak
 is three cores, each kept in every picture. Palette choice belongs
 to color-design by skill name; this row records where each colour
