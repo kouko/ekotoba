@@ -5,12 +5,17 @@ for head-part rows of the layer matrix: headwear, hair ornaments, glasses and ma
 work; the mother lexicon keeps tag verification and cross-category
 lookup (sync rule in SKILL.md).
 
-Copy rule: tagged clothing terms only. Wearing-state terms are not
-copied, wherever the mother lexicon filed them (state stays prose;
+Copy rule: tagged clothing terms only, plus the enumerated
+overskirt-family exception in the family guide (vocabulary-lower.md):
+those construction, operation, whole-gown and inner-structure
+names are held even where the mother lexicon has
+no tag, and their tag cell reads `unconfirmed` — no tag is invented.
+Wearing-state terms are not copied,
+wherever the mother lexicon filed them (state stays prose;
 `toggle` owns switching), and colour
 variants whose base entry exists are not copied (colour belongs to
-color-design; the base entry stands here). Untagged terms stay in
-the mother lexicon.
+color-design; the base entry stands here). Other untagged terms stay
+in the mother lexicon.
 
 Part is the item's primary matrix part, with `spans` for secondary
 parts a cross-part item covers; never split or duplicate the item to

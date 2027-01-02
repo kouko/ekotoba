@@ -112,3 +112,4 @@
 {"name": "短版", "language": "zh", "ids": ["ek-014338", "ek-014573"], "reason": "Cropped is a length that looks cut off, on trousers too; short length is the short end of the lengths of coats and jackets."}
 {"name": "窄管褲", "language": "zh", "ids": ["ek-014586", "ek-014910"], "reason": "Skinny pants cling to the leg; slim-fit pants leave a little more ease."}
 {"name": "カシュクール", "language": "ja", "ids": ["ek-014612", "ek-014672"], "reason": "One is a crossed neckline on any garment; the other is the top that wraps across."}
+{"name": "キルト", "language": "ja", "ids": ["ek-014874", "ek-018015"], "reason": "One is quilt, the padded fabric; the other is the kilt, the pleated wrap skirt. Japanese writes both キルト."}
