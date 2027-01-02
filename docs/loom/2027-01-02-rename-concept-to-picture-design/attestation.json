@@ -1,7 +1,7 @@
 {
   "schema": "loom-attestation/v2",
   "change_id": "2027-01-02-rename-concept-to-picture-design",
-  "content_digest": "e32db109159a86d8db1912d3ce6e303a2f7687c1",
+  "content_digest": "b8493634649e45f659c15108837c0924b8af9d1a",
   "executions": [
     {
       "kind": "package-tests",
@@ -22,24 +22,31 @@
       "model": "gemini",
       "lens": "skill",
       "verdict": "PASS_WITH_NOTES",
-      "reviewed_sha": "4b982d737bd0f0608db6aa224b3af724c0431351",
-      "review_target_sha": "cf0a15dca283ffb4623dd9c0913f732717a4e928",
+      "reviewed_sha": "f920dc913608b334414c511fb726b00b995d2b20",
+      "review_target_sha": "cd6012f0c7eaf942069e61fd52fe966ce7b581c7",
       "dimension_scores": {
-        "omission": "PASS — All intent Acceptance items (rename, 避免誤讀 with 4-column fields.md row, greyscale value-hierarchy check + color-design Mode 4 delegation by name, scenes/<title>.md in prompt-compile, bottom-up promotion to character-design) are present with concrete inputs; no Loom gate-registration marker applies to ekotoba plugin skills.",
-        "ambiguity": "PASS — New clauses are operationally clear; one minor wording tension between 'Guides only' and 'explicit ban list' for 避免誤讀 in fields.md is logged as a nit because prompt-compile unambiguously routes unwanted readings to Forbidden drift.",
-        "inconsistency": "PASS — Active cross-skill references (plugin.json, color-design, design-flow, motif-expansion, READMEs) align on picture-design. Polarity check against base on picture-design/SKILL.md (removing the ../visual-lexicon/SKILL.md cross-read fallback) tightens rather than reverses the rule and aligns with ratified PRINCIPLES.md #5 and Won't do.",
-        "incorrect-fact": "PASS_WITH_NOTES — Paths and skill names in the diff match the intent packet; however, the bundled packet omits the primary citation targets (gurney p.194, https://theasc.com/articles/onward-quest-for-magic) and full untouched file contents (spec.md, plan.md, acceptance-test-report.md, README*.md, and full bodies of renamed files), so those spans and full-file counts could not be independently opened and verified.",
-        "missing-population": "PASS — No measured rates, percentages, or aggregate counts without denominator/scope are introduced in the diff.",
-        "user-judgment-leak": "PASS — Changed skill prose delegates palette work, bottom-up character promotion, and misreading guards cleanly without asking the user technical or process questions.",
-        "deletion-first": "PASS — Every addition maps directly to confirmed intent or ratified PRINCIPLES.md #5, and the ../visual-lexicon/SKILL.md fallback was removed rather than preserved; no new skill or forwarding wrapper was introduced."
+        "omission": "PASS — All confirmed intent items are addressed: rename to picture-design with 0 remaining concept-design/scene-design matches, optional 避免誤讀（可省略） field and 4-column definition, association.md kept field-name-free, grayscale value-hierarchy check and color-design Mode 4 Context Lock delegation, scenes/<title>.md input contract in prompt-compile, bottom-up character promotion note, and PRINCIPLES.md Non-negotiable #5 alignment.",
+        "ambiguity": "PASS — Step 1 ('X, but not Y'), 'Guides only', 'Forbidden drift', and delegation by skill name rather than relative path are clear and unambiguous.",
+        "inconsistency": "PASS_WITH_NOTES — Renames and caller updates are consistent across READMEs, plugin.json, sibling skills, and tests. One minor placement note: the picture-design color-design delegation and no-../color-design/ assertion was added in tests/test_motif_expansion.py rather than tests/test_picture_design.py.",
+        "incorrect-fact": "PASS_WITH_NOTES — No factual contradictions inside the diff summary. External citation 'gurney p.194; https://theasc.com/articles/onward-quest-for-magic' could not be independently verified under diff-only, no-tool review constraints.",
+        "missing-population": "PASS — All 4 columns of 避免誤讀（可省略） are defined in references/fields.md, default template row is populated with '還沒決定' and '—', and all three README locales plus plugin.json and sibling skills are updated.",
+        "user-judgment-leak": "PASS — 避免誤讀 is optional (可省略) and 'Guides only'; bottom-up promotion to character-design is optional/later; PRINCIPLES.md records explicit owner ratification (owner 2027-01-02).",
+        "deletion-first": "PASS — Unchanged reference files are pure renames, the ../visual-lexicon/SKILL.md cross-read is removed, prompt-compile stays principle-based rather than hardcoding per-field schemas, and legacy naming is fully removed."
       },
       "findings": [
         {
           "severity": "nit",
-          "dimension": "ambiguity",
-          "anchor": "plugin/skills/picture-design/references/fields.md:33",
-          "text": "suggestion (clarity): The row says both 'gives downstream prompt compilation an explicit ban list' and 'Guides only'. Under prompt-compile/SKILL.md, guides-only fields never enter the prompt, while unwanted readings feed Forbidden drift checks against emitted text. A reader following prompt-compile still acts correctly, so this is a nit.",
-          "fix": "Replace 'Guides only' in the 避免誤讀（可省略） row with 'Guides only (checks Forbidden drift; never enters the prompt directly)' to match prompt-compile/SKILL.md verbatim."
+          "dimension": "inconsistency",
+          "anchor": "tests/test_motif_expansion.py:1",
+          "text": "The assertion verifying picture-design/references/light-and-colour.md delegates to color-design without ../color-design/ lives in test_motif_expansion.py, while the ../visual-lexicon/SKILL.md cross-read removal in picture-design/SKILL.md has no corresponding assertion noted in test_picture_design.py.",
+          "fix": "Optionally move or mirror the picture-design loose-coupling assertions in tests/test_picture_design.py (and cover the removed ../visual-lexicon/ cross-read) so all picture-design contract checks stay co-located."
+        },
+        {
+          "severity": "nit",
+          "dimension": "incorrect-fact",
+          "anchor": "plugin/skills/picture-design/references/light-and-colour.md:1",
+          "text": "Diff-only review without file or web access cannot independently verify page number 'gurney p.194' or the live contents of 'https://theasc.com/articles/onward-quest-for-magic'.",
+          "fix": "Confirm the exact page number and article link during normal source verification if not already checked."
         }
       ],
       "model_check": {
@@ -54,23 +61,38 @@
       "model": "gemini",
       "lens": "code",
       "verdict": "PASS_WITH_NOTES",
-      "reviewed_sha": "4b982d737bd0f0608db6aa224b3af724c0431351",
-      "review_target_sha": "cf0a15dca283ffb4623dd9c0913f732717a4e928",
+      "reviewed_sha": "f920dc913608b334414c511fb726b00b995d2b20",
+      "review_target_sha": "cd6012f0c7eaf942069e61fd52fe966ce7b581c7",
       "dimension_scores": {
-        "security": "PASS",
-        "architecture": "PASS",
-        "correctness": "PASS",
-        "naming": "PASS",
-        "tests": "PASS_WITH_NOTES — observed host pytest output via packet (41 passed in 2.15s for tests/test_picture_design.py and tests/test_motif_expansion.py; 0 skipped, 0 failed); sandbox cannot mount /Users/kouko/GitHub/ekotoba to run pytest independently or inspect full untouched test bodies",
-        "refactoring": "PASS",
-        "cross-task-coherence": "PASS",
-        "external-surface-grounding": "PASS",
-        "principles-conformance": "PASS",
+        "security": "PASS — documentation/skill rename and test updates only; no new runtime attack surface, credentials, or external I/O introduced per summary.",
+        "architecture": "PASS — aligns cleanly with loose-coupling direction by removing cross-skill ../visual-lexicon/SKILL.md read and enforcing no ../color-design/ reference.",
+        "correctness": "PASS_WITH_NOTES — trunk sync merged f920dc9 cleanly with 0 conflicts preserving local fixtures (RESULT, MARKS, RESULTS) and picture-design updates; full verification relies on finalize-review running uv run pytest.",
+        "naming": "PASS — concept-design and scene-design removed with 0 grep matches across plugin/, tests/, and README*.md; CONCEPT updated to PICTURE in tests/test_motif_expansion.py.",
+        "tests": "PASS_WITH_NOTES — tests/test_picture_design.py preserves trunk's local fixture constants plus rename and 避免誤讀 check; tests/test_motif_expansion.py verifies color-design delegation and no ../color-design/ path. Host uv run pytest still pending finalize-review.",
+        "refactoring": "PASS — focused rename and coupling cleanup without unrelated churn reported.",
+        "cross-task-coherence": "PASS — rename, PRINCIPLES.md Non-negotiable #5, picture-design/SKILL.md decoupling, prompt-compile update, and test updates form a cohesive change set.",
+        "external-surface-grounding": "PASS_WITH_NOTES — review conducted from summary facts only (no raw diff or tool inspection permitted); verify no stale external docs/references remain outside plugin/, tests/, and README*.md.",
+        "principles-conformance": "PASS — conforms to ratified PRINCIPLES.md Non-negotiable #5 (loose coupling) and Won't do (no ../other-skill/ cross-reads or hardcoded per-field tables).",
         "architecture-conformance": "N/A — no ARCHITECTURE.md in repository",
-        "deliberate-simplification": "PASS",
-        "deletion-first": "PASS"
+        "deliberate-simplification": "PASS — replaces hardcoded per-field coupling with principle-based Guides only / Forbidden drift in prompt-compile.",
+        "deletion-first": "PASS — removed obsolete concept-design directory/test names and cross-skill ../visual-lexicon/SKILL.md read."
       },
-      "findings": [],
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "correctness",
+          "anchor": "tests/test_picture_design.py:1",
+          "text": "This review was constrained to the provided summary without raw diff inspection or tool execution; confirm full uv run pytest passes in finalize-review before issuing attestation.json.",
+          "fix": "Run uv run pytest on cd6012f0c7eaf942069e61fd52fe966ce7b581c7 during finalize-review and confirm green status."
+        },
+        {
+          "severity": "nit",
+          "dimension": "naming",
+          "anchor": "plugin/skills/prompt-compile/SKILL.md:1",
+          "text": "prompt-compile accepts scenes/<title>.md while the skill was renamed to picture-design; this is fine if scenes/ is the intentional artifact directory name, though worth confirming consistency with picture-design documentation.",
+          "fix": "No change required if scenes/ is the intended user-facing output folder; otherwise note the mapping explicitly in prompt-compile."
+        }
+      ],
       "model_check": {
         "status": "unconfirmed",
         "names": [],
@@ -81,8 +103,8 @@
   "findings": [],
   "selection": null,
   "intent_confirmed_sha": null,
-  "tested_commit": "cf0a15d",
-  "reviewed_commit": "51c717ef4beb49c7c4ff5ebe49c02216db5e28b8",
+  "tested_commit": "cd6012f",
+  "reviewed_commit": "8424881426f6251302d3a2569976b0c2b2d673a0",
   "acceptance_status": [
     {
       "acceptance": 1,
