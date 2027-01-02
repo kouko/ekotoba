@@ -67,8 +67,32 @@ deliberate, one axis was filled in wrong and must be corrected.
 |---|---|
 | child | about 4-5 heads (compact) |
 | teen | about 6-6.5 heads (stylized) |
-| young-adult / adult / middle-aged | about 7-7.5 heads (realistic-adult) |
+| young-adult | about 7-7.5 heads (realistic-adult) |
+| adult | about 7.5-8 heads (realistic-adult upper end to elongated) |
+| middle-aged | about 7-7.5 heads (realistic-adult) |
 | elder | about 6.5-7 heads (realistic-adult, shortened by posture) |
+
+Head count itself carries age: below about seven heads a figure
+reads young whatever the face says, and a mature face needs the
+upper bands to sit comfortably. These bands are a guardrail from
+industry convention, not a measurement formula; position inside a
+band is a design choice.
+
+### Facial-style adjustment
+
+Within the baseline band, facial style positions the chosen count
+across the band (about half a head end to end), never across the
+band edge:
+
+| Facial style | Position in band |
+|---|---|
+| mature features (high eye line, defined nose bridge, pointed chin) | upper end |
+| neutral | centre |
+| youthful features (low eye line, large eyes, round chin) | lower end |
+
+Record the chosen exact count under Head-to-Body Ratio. The
+adjustment is a direction hint, not a calculation; deviating from
+it needs a recorded reason, not a correction.
 
 Combinations that only work when all three axes are written:
 

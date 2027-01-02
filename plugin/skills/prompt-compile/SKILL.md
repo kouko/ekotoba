@@ -95,7 +95,7 @@ supplement is rewritten positive-only like every natural sentence.
 | Proportion | chibi | "chibi proportions, about two to three heads tall" |
 | Proportion | compact | "compact proportions, about four to five and a half heads tall" |
 | Proportion | stylized | "stylized proportions, about five and a half to six and a half heads tall" |
-| Proportion | realistic-adult | "realistic proportions, about seven heads tall" |
+| Proportion | realistic-adult | "realistic proportions, about six and a half to seven and a half heads tall" |
 | Proportion | elongated | "elongated proportions, about eight heads tall" |
 | Body Shape | trapezoid | "trapezoid build, shoulders slightly wider than the waist" |
 | Body Shape | inverted-triangle | "inverted-triangle build, broad shoulders and chest over a narrow waist" |

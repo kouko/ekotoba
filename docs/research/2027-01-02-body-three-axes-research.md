@@ -158,3 +158,18 @@ rectangle / triangle / oval / hourglass). Rendering is style, not
 body data, and is excluded. Mass and muscle stay in the prose
 supplement. Age baseline bands: child 4-5, teen 6-6.5, adult 7-7.5,
 elder 6.5-7 heads; deviations recorded as deliberate or corrected.
+
+## Addendum: baseline revision and facial adjustment (2027-01-02)
+
+Dogfood: mature face at 7 heads read cramped, 8 heads read right.
+Teaching/community sources (no studio standard found): head count
+carries age, below 7 reads young regardless of face, mature adult
+7.5-8, idealized 8, heroic 8-8.5; age ladder child 4-5.5, teen
+6-6.5, adult 7-8, elder 6.5-7; face and head count adjusted
+together (high count with smaller eyes and pointed chin, low count
+with large eyes and round chin); teachers differ by half a head.
+Sources: pixeli.pebbly.space proportions-by-size,
+animeartacademy.com anime proportions, seedream.cc heads-tall chart,
+multic.com character proportions guide, superprof.jp anime drawing.
+Decision: adult baseline 7.5-8; facial adjustment +-0.5 within
+band, labelled convention guardrail.
