@@ -19,7 +19,7 @@ A **leading line** is one of these lines, or a mix of them, that several parts o
 1. **Choose it.** If the user, the work or the character's faction already has a line style, follow it; one game studio sets the lines for each faction: https://www.warframe.com/en/steamworkshop/content-creator-art-style-guide. Otherwise take it from the personality and the story: いずっち p.106, 130. The reason is something this person does, wants, loves or hides, not one trait word. Without directions to compare, look for reasons for two different lines before you decide. If nothing gives a reason for a line, or the user wants none, choose none. `[own suggestion]`
 2. **Give it to a few parts** that really have a choice, such as hair, brows, collar, cut, shoes, an accessory or a weapon, and leave the others ordinary. For a realistic modern person use only forms that such people really wear, and no odd outline. `[own suggestion]`
 3. **Add an opposite line only for a reason**: to show another side of the person (いずっち p.184), or to keep the leading line from getting too strong (香川・馬越 p.20, 66). Give it to fewer parts than the leading line. `[own suggestion]`
-4. **Write the feature, not the line alone**: the part and its form, not "square design", in the row of that part, such as 臉型, 髮型 or a garment. 主要線條 holds the choice, the reason and pointers. `[own suggestion]`
+4. **Write the feature, not the line alone**: the part and its form, not "square design", in the row of that part, such as Face Shape, Hairstyle or a garment. Leading Line holds the choice, the reason and pointers. `[own suggestion]`
 
 Another outfit may have another line, for an occasion or a disguise. `[own suggestion]` The features that identify the character stay; a game studio keeps the main one in every skin: https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/.
 
@@ -38,7 +38,7 @@ Examples from 双木樹 p.18–23, shortened. They show possible builds, not a s
 
 The late-20s row shows two body types, muscular and full-figured: 双木樹 p.19, 21. It does not mean that people of that age look so. `[own suggestion]`
 
-For a child or teenager, describe only height, shoulders, face and limbs, in neutral words; the face stands under 臉型. Never sexualise a minor. `[own suggestion]`
+For a child or teenager, describe only height, shoulders, face and limbs, in neutral words; the face stands under Face Shape. Never sexualise a minor. `[own suggestion]`
 
 ## Words for a build
 
@@ -59,12 +59,23 @@ Choose what matters for this character and leave the rest out. `[own suggestion]
 
 The ratio (頭身) is the total height counted in heads. The whole table is a rough guide without a reliable source. `[own suggestion]`
 
-| Heads | Often used for | Proportions |
+| Heads | Proportion class | Proportions |
 |---|---|---|
-| 2.0–3.5 | Miniature figures (ミニキャラ, SD) | Very large head, short limbs; legs about half of the length from neck to toe, so that they do not look too long |
-| 4.0–5.5 | Children, small or cute characters | Large head, fairly short legs |
-| 6.0–7.0 | Teenagers and many adults | Legs about half of the total height |
-| 7.5–9.0 | Tall, heroic or model-like adults | Small head, long legs |
+| 2-3 | chibi | Very large head, short limbs |
+| 4-5.5 | compact | Large head, fairly short legs |
+| 5.5-6.5 | stylized | Legs about half of the total height |
+| 6.5-7.5 | realistic-adult | Realistic adult figure |
+| 8+ | elongated | Small head, long legs |
 
-- 頭身比例 in `fields.md` says when to record a ratio.
+Age baselines and the combination check are in `body-axes.md`; the
+class alone never implies an age.
+
+- Head-to-Body Ratio in `fields.md` says when to record a ratio.
 - With a beginner, ask for the visible result, such as "large head and short legs, or tall with long legs?", not for a number.
+
+## Three body axes: apparent age, proportion, body shape
+
+Enum definitions, baseline bands and the combination check live in
+`body-axes.md`. Settle each axis on its own; never infer one from
+another, from real age, or from build prose. Rendering simplification
+is a style choice, not body data, and is not recorded here. `[own suggestion]`

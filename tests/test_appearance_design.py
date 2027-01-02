@@ -15,16 +15,29 @@ CHARACTER = SKILL.parent / "character-design"
 def test_compatible_file():
     appearance = sections((SKILL / "templates/appearance-file.md").read_text())
     character = sections((CHARACTER / "templates/character-file.md").read_text())
-    assert "背景（可省略）" not in appearance
-    assert {"人物核心（可省略）", "服裝", "平常的習慣"} <= appearance.keys()
+    assert "Background (optional)" not in appearance
+    assert {"Character Core (optional)", "Outfit", "Usual Habits"} <= appearance.keys()
     for heading, body in appearance.items():
         assert heading in character
         expected = tables(character[heading])
         for row in tables(body):
-            assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
+            assert row.keys() == next(item.keys() for item in expected if item["Item"] == row["Item"])
+    for owner, template in ((SKILL, appearance), (CHARACTER, character)):
+        definitions = sections((owner / "references/fields.md").read_text())
+        for heading, required in {
+            "Usual Habits": {"Representative Pose (optional)"},
+            "Expression (optional)": {"Single Expression (optional)", "Mixed Expression (optional)"},
+        }.items():
+            rows = {row["Item"]: row for row in tables(template[heading])}
+            defined = {row["Item"]: row for row in tables(definitions[heading]) if "Item" in row}
+            assert required <= rows.keys()
+            for name in required:
+                assert rows[name]["Who Decided"] == "undecided"
+                assert rows[name]["Lexicon Word: Tag (Result)"] == "—"
+                assert all(defined[name].values())
 
 
-@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md"])
+@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md", "expression-and-pose.md"])
 def test_single_home_with_sources(name):
     assert not (CHARACTER / "references" / name).exists()
     assert unsourced((SKILL / "references" / name).read_text()) == []
@@ -38,10 +51,20 @@ def test_local_paths_exist():
     assert all((SKILL / path).is_file() for path in named)
 
 
+def test_head_coordination_methods_have_conditions_and_sources():
+    guide = SKILL / "references/face-and-hair.md"
+    methods = tables(sections(guide.read_text())["Coordinating the whole head"])
+    assert methods
+    for method in methods:
+        assert {"Method", "Operation", "Applies when", "Limits", "Source"} == method.keys()
+        assert all(method.values())
+        assert re.search(r"https?://", method["Source"]), method
+
+
 def test_appearance_trigger():
     text = (SKILL / "SKILL.md").read_text().split("---")[1]
     assert "name: appearance-design" in text
-    for request in ("先設計長相", "先做素體", "先不要故事", "素体を作りたい"):
+    for request in ("design the appearance first", "make a base character", "no story yet", "design an avatar"):
         assert request in text
 
 
@@ -53,3 +76,84 @@ def test_registered_skill():
     links = re.findall(r"\[`appearance-design`\]\(([^)]+)\)", readme)
     assert links == ["plugin/skills/appearance-design/SKILL.md"]
     assert (root / links[0]).is_file()
+
+
+def test_catalogue_records_distinguish_impressions_from_construction_seeds():
+    guide = SKILL / "references/impression-combinations.md"
+    content = sections(guide.read_text())
+    impressions = tables(content["Supported impression routes"])
+    assert impressions
+    for target in {row["Target"] for row in impressions}:
+        routes = [row for row in impressions if row["Target"] == target]
+        assert len({row["Source family"] for row in routes}) >= 2, target
+    construction = tables(content["Construction seeds"])
+    assert {"locs", "age and face diversity", "hair texture"} <= {
+        row["Topic"] for row in construction
+    }
+    for row in impressions + construction:
+        assert {"Source family", "Source", "Supported seed", "Authored coordination", "Applies when", "Counterexample / limit"} <= row.keys()
+        assert all(row.values())
+        assert re.search(r"https?://", row["Source"]), row
+
+
+def test_all_appearance_local_links_resolve():
+    for path in SKILL.rglob("*.md"):
+        for target in re.findall(r"\]\(([^)]+\.md)(?:#[^)]*)?\)", path.read_text()):
+            if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("//"):
+                continue
+            assert (path.parent / target).is_file(), (path, target)
+
+
+def test_body_three_axes_rows():
+    for owner, template_name in ((SKILL, "appearance-file.md"), (CHARACTER, "character-file.md")):
+        template = sections((owner / "templates" / template_name).read_text())
+        rows = {row["Item"]: row for row in tables(template["Body"])}
+        definitions = sections((owner / "references/fields.md").read_text())
+        defined = {row["Item"]: row for row in tables(definitions["Body"]) if "Item" in row}
+        for name in ("Apparent Age", "Proportion", "Body Shape"):
+            assert rows[name]["Who Decided"] == "undecided"
+            assert all(defined[name].values())
+        assert "child, teen, young-adult, adult, middle-aged, elder" in defined["Apparent Age"]["Holds"]
+        for v in ("chibi","compact","stylized","realistic-adult","elongated"):
+            assert v in defined["Proportion"]["Holds"]
+        assert "trapezoid, inverted-triangle, rectangle, triangle, oval, hourglass" in defined["Body Shape"]["Holds"]
+        axes = (SKILL / "references/body-axes.md").read_text()
+        for token in ("apparent_age", "proportion", "body_shape", "baseline", "deliberate", "Facial-style", "7.5-8", "guardrail"):
+            assert token in axes
+
+
+def test_baseline_bands_and_facial_adjustment():
+    text = (SKILL / "references" / "body-axes.md").read_text()
+    for band in ("4-5 heads", "6-6.5 heads", "7-7.5 heads", "7.5-8 heads", "6.5-7 heads"):
+        assert band in text
+    assert "mature features" in text and "upper end" in text
+    assert "youthful features" in text and "lower end" in text
+    assert "never across the" in text
+    assert "not a measurement formula" in text
+    assert "not a calculation" in text
+
+
+def test_face_hair_structure_rows():
+    for owner, template_name in ((SKILL, "appearance-file.md"), (CHARACTER, "character-file.md")):
+        template = sections((owner / "templates" / template_name).read_text())
+        rows = {row["Item"]: row for row in tables(template["Face and Hair"])}
+        definitions = sections((owner / "references/fields.md").read_text())
+        defined = {row["Item"]: row for row in tables(definitions["Face and Hair"]) if "Item" in row}
+        for name in ("Face Shape", "Eye Shape", "Usual Brow Shape", "Nose Shape", "Lips", "Hairstyle", "Hair Colour"):
+            assert rows[name]["Who Decided"] == "undecided"
+            assert all(defined[name].values())
+        assert "oval, round, square, oblong, heart, diamond, triangle" in defined["Face Shape"]["Holds"]
+        assert "almond, round, narrow" in defined["Eye Shape"]["Holds"]
+        assert "straight, arched, angled" in defined["Usual Brow Shape"]["Holds"]
+        assert "thin, thick" in defined["Usual Brow Shape"]["Holds"]
+        assert "small, straight, aquiline, button" in defined["Nose Shape"]["Holds"]
+        assert "thin, full, small, wide" in defined["Lips"]["Holds"]
+        for token in ("length_delta", "shorter/as-is/longer", "keep/straight/side/parted/none",
+                      "loose/ponytail/twintails/braid/bun/side-ponytail"):
+            assert token in defined["Hairstyle"]["Holds"]
+        assert "streak/inner/gradient/split/tips" in defined["Hair Colour"]["Holds"]
+    structure = (SKILL / "references/face-hair-structure.md").read_text()
+    for token in ("face_shape", "eye_shape", "brow", "nose", "lips",
+                  "length_delta", "color", "streak", "inner", "gradient",
+                  "split", "tips", "variant wins", "Changing the styling group never"):
+        assert token in structure

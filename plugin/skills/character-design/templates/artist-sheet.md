@@ -1,83 +1,83 @@
-<!-- Fill in from the character file, only when the user asks for a sheet. Methods and sources: references/artist-sheet.md. Delete the parts that do not apply, and this comment. Write open items as 還沒決定. -->
-# 〈角色名字〉繪製規格
+<!-- Fill in from the character file, only when the user asks for a sheet. Methods and sources: references/artist-sheet.md. Delete unused parts and this comment. This is the English canonical template; localize headings and descriptions to the conversation language, retaining necessary Japanese concepts and original character-file values. Mark open items undecided in the file language. -->
+# {character name}: drawing specification
 
-- 角色檔：〈路徑〉
-- 文件種類：設定図／提案資料
-- 服裝：〈角色檔裡的服裝名稱〉
-- 左右：一律以角色自己為準。正面圖上，角色的左邊在畫面右邊；背面圖上，角色的左邊在畫面左邊。
+- Character file: {path}
+- Document type: 設定図 / 提案資料
+- Outfit: {outfit name from the character file}
+- Left/Right: always the character's own. In front views their left is on the picture's right; in back views their left is on the picture's left.
 
-## 版面
+## Layout
 
-〈設定図：三面図放左邊，較大的主圖放右邊〉
-〈提案資料：主要站姿放左邊，文字放右邊；依序寫委託內容、提案、備註〉
+{設定図: three views on the left, larger key visual on the right}
+{提案資料: main standing figure on the left, text on the right; request, proposal, then notes}
 
-## 三面図
+## Three-view (三面図)
 
-單色平塗（単色平塗）。三面用同一個身體不轉向的站姿；平常的站姿畫在主圖。
+Flat colour (単色平塗). Use the same straight, unturned standing pose for all three views; the usual stance goes in the key visual.
 
-| 視角 | 要不要畫 | 這一面要看得到 |
+| View | Draw? | Must be visible in this view |
 |---|---|---|
-| 正面 | | |
-| 側面（角色的左側或右側） | | |
-| 背面 | | |
+| Front | | |
+| Side (character's left or right) | | |
+| Back | | |
 
-## 固定不變的外觀
+## Fixed appearance
 
-| 項目 | 內容 |
+| Item | Content |
 |---|---|
-| 辨識特徵（只寫名稱，細節寫在各自的項目） | |
-| 體型、頭身比例、剪影 | |
-| 臉型、眼型、平常的眉型、耳朵、鼻子、鬍子、皺紋 | |
-| 髮型 | |
-| 妝容 | |
-| 痣、傷疤和其他記號、固定配件（位置、左右、數量、目前狀態） | |
-| 不能改的地方 | |
+| Recognition Features (names only; full details in their own rows) | |
+| Build, Head-to-Body Ratio, Silhouette | |
+| Face Shape, Eye Shape, Usual Brow Shape, Nose Shape, Lips, Ears, Beard, Wrinkles | |
+| Hairstyle | |
+| Makeup | |
+| Moles, scars and other marks, Fixed Accessories (Location, Left/Right, Quantity, Current State) | |
+| Cannot Change | |
 
-## 配色
+## Colour
 
-| 部位 | 顏色（色相和明暗濃淡） | 比例 |
+| Part | Colour (hue, lightness and saturation) | Proportion |
 |---|---|---|
-| 髮色 | | — |
-| 瞳色 | | — |
-| 膚色 | | — |
-| 用來辨識角色的顏色（辨識特徵有寫才填；只寫名稱和部位） | | — |
-| 配色組合 | | — |
-| 主色 | | |
-| 副色 | | |
-| 重點色 | | |
+| Hair Colour | | — |
+| Eye Colour | | — |
+| Skin Colour | | — |
+| Identifying colour (only when recorded in Recognition Features; name and part only) | | — |
+| Colour Combination | | — |
+| Main Colour | | |
+| Sub Colour | | |
+| Accent Colour | | |
 
-## 服裝
+## Outfit
 
-| 部位 | 款式、顏色和細節 | 版型 | 材質 |
+| Part | Kind, colour and details | Fit | Material |
 |---|---|---|---|
-| 上半身 | | | |
-| 下半身 | | | |
-| 連身 | | | |
-| 外套 | | | |
-| 鞋子 | | | |
-| 配件 | | | |
-| 平常的穿法 | | — | — |
-| 這套的髮型、妝容與固定配件（只寫和上面不同的地方） | | — | — |
+| Upper Body | | | |
+| Lower Body | | | |
+| One-Piece | | | |
+| Outerwear | | | |
+| Shoes | | | |
+| Accessory | | | |
+| Usual Wear | | — | — |
+| This Outfit's Hairstyle, Makeup and Fixed Accessories (differences from above only) | | — | — |
 
-## 表情與姿勢
+## Expressions and poses
 
-| 項目 | 看得見的特徵 |
+| Item | Visible Feature |
 |---|---|
-| 平常的站姿 | |
-| 平常的視線 | |
-| 平常的表情 | |
-| 手的習慣動作 | |
-| 表情差分 | |
-| 不適合的姿勢和原因 | |
+| Usual Stance | |
+| Usual Gaze | |
+| Resting Expression | |
+| Hand Habit | |
+| Expression variants (差分) | |
+| Unsuitable Poses and Reasons | |
 
-## 需要另外畫的細節
+## Details needing separate drawings
 
-| 細節 | 位置 | 原因 |
+| Detail | Location | Reason |
 |---|---|---|
 | | | |
 
-## Live2D（需要時）
+## Live2D (when needed)
 
-- [ ] 脖子往上補畫到接近鼻子的高度
-- [ ] 圖層名稱讓任何人都看得懂；模型師有自己的規則時照做：〈規則〉
-- [ ] 每個差分各附一張合併圖層的參考圖，另附各表情的臉部截圖
+- [ ] Draw the neck upward to near nose height
+- [ ] Use layer names anyone can understand; follow the rigger's own convention when provided: {convention}
+- [ ] Attach a flattened reference image for each variant (差分), plus a face crop of each expression

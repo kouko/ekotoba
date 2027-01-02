@@ -28,6 +28,8 @@ import hashlib
 import json
 import re
 import shutil
+import warnings
+from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -104,6 +106,7 @@ SNAPSHOT_FIELDS = (
 LAST_BEFORE_CAMERA, LAST_BEFORE_HAIR, LAST_BEFORE_CLOTHING = "ek-010997", "ek-011187", "ek-014212"
 LAST_BEFORE_MAKEUP = "ek-015171"
 MAKEUP_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-30-expand-makeup-words" / "research"
+COLOUR_RESEARCH = INPUTS.parent / "docs" / "loom" / "2026-12-26-expand-colour-culture" / "research"
 COUNTED = {  # source -> the columns of a tag, its category and its count
     "tagcomplete": (0, 1, 2), "tagdb-updater": (0, 1, 2), "amenorira": (0, 1, 4), "wangjue520": (0, 2, 3),
 }
@@ -761,14 +764,6 @@ def test_the_angle_family_uses_one_group_label(dataset):
     assert {row["group"] for row in rows if row["group"] not in CAMERA_GROUPS} == {"angles"}
 
 
-# Stays: the snapshot is made again whenever words are added, so a colour name among them would pass.
-@pytest.mark.parametrize("name", ["胭脂色", "鴇色", "襲の色目", "vermilion"])
-def test_colour_names_wait_for_their_own_change(lookup, name):
-    results = lookup("search", name, "--all")[1]["results"]
-
-    assert [row["id"] for row in results if row["matched_field"].split(".")[0] in ("names", "synonyms")] == []
-
-
 def unsettled(rows, dataset):
     """Return the rows that are neither in the dataset as they say nor left out with a reason."""
     ids = selected_ids()
@@ -1260,3 +1255,70 @@ def test_no_passage_of_the_make_up_book_is_stored():
     assert quoted
     assert [row["id"] for row in quoted if row["quote"]] == []
     assert [row["id"] for row in stored("records/source-paraphrases") if row["url"].startswith(MAKEUP_BOOK)] == []
+
+
+def colour_places(entry):
+    """Return the subcategories for colour names and colour combinations that `entry` is in."""
+    places = [entry["subcategory"], *entry["secondary_categories"]]
+    return {place["value"] for place in places if place["value"].startswith(("colour-name/", "colour-combination/"))}
+
+
+def misplaced(rows, dataset):
+    """Return the rows whose entry lacks the culture or the name of the row."""
+    ids = selected_ids()
+    found = []
+    for row in rows:
+        entry = dataset.entries[ids.get(row["key_or_id"], row["key_or_id"])]
+        place = {"colour": "colour-name/", "combination": "colour-combination/"}[row["kind"]] + row["culture"]
+        listed = {normalise(name) for name in (row["name"], *row["variants"])}
+        held = {name for language in entry["names"] for name in names_in(entry, language)}
+        if place not in colour_places(entry) or not listed & held:
+            found.append(row["row"])
+    return found
+
+
+def names_given_twice(dataset):
+    """Return {(place, main name): ids} of the names that two entries of one culture share, in either form."""
+    owners = {}
+    for key, entry in dataset.entries.items():
+        for place in colour_places(entry):
+            for name in {
+                normalise(text)
+                for name in entry["names"].values() if name
+                for text in (name["value"], name.get("original", name["value"]))
+            }:
+                owners.setdefault((place, name), []).append(key)
+    return {place: ids for place, ids in owners.items() if len(ids) > 1}
+
+
+def test_every_listed_colour_is_held_left_out_or_reported_as_pending(dataset):
+    rows = read_rows(COLOUR_RESEARCH / "word-list.jsonl")
+    pending = [row for row in rows if row["outcome"] == "pending"]
+
+    assert {row["culture"] for row in rows} == {"chinese", "japanese", "korean", "european", "cross-cultural"}
+    assert len({row["row"] for row in rows}) == len(rows)
+    assert unsettled([row for row in rows if row not in pending], dataset) == []
+    if pending:
+        waiting = Counter(f"{row['culture']} {row['kind']}" for row in pending)
+        warnings.warn(f"{len(pending)} of {len(rows)} listed colours wait for research: {dict(waiting)}", stacklevel=1)
+
+
+def test_listed_colour_that_is_missing_needs_a_reason(dataset):
+    row = {"row": "invented", "key_or_id": "colour:invented", "reason": ""}
+
+    assert unsettled([{**row, "outcome": outcome} for outcome in ("added", "held", "left-out", "")], dataset) == ["invented"] * 4
+    assert unsettled([{**row, "outcome": "left-out", "reason": "(invented) no page"}], dataset) == []
+
+
+def test_listed_colour_stands_under_its_culture_and_a_held_one_keeps_its_id(dataset):
+    rows = [row for row in read_rows(COLOUR_RESEARCH / "word-list.jsonl") if row["outcome"] in ("added", "held")]
+
+    assert ("sepia", "ek-002254") in {(row["name"], row["key_or_id"]) for row in rows if row["outcome"] == "held"}
+    assert misplaced(rows, dataset) == []
+
+
+def test_no_colour_stands_twice_in_one_culture(dataset):
+    assert names_given_twice(dataset) == {}
+    first = next(entry for entry in dataset.entries.values() if colour_places(entry))
+    doubled = replace(dataset, entries={**dataset.entries, "ek-999001": {**first, "id": "ek-999001"}})
+    assert {key for ids in names_given_twice(doubled).values() for key in ids} == {first["id"], "ek-999001"}

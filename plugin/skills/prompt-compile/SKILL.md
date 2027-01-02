@@ -12,13 +12,13 @@ of what the translation lost. It calls no generation backend
 
 ## Input contract
 
-Accept: a character file (`characters/<name>.md` shape), an appearance or
-costume file, or a compact brief with fixed/open choices. Read only the
-given file; never cross-read sibling skill internals. Fields marked
+Accept: a character file (`characters/<name>.md` shape), a scene file
+(`scenes/<title>.md` shape), an appearance or costume file, or a compact
+brief with fixed/open choices. Read only the given file; never cross-read sibling skill internals. Fields marked
 undecided are not compiled: list them as open, do not invent values.
-Guides-only fields (personality, character core, background, impression) never enter the prompt,
-directly or as mood words. A visible feature they caused is compiled
-from its own appearance row, not from the guides-only field.
+Guides-only fields (non-visual intent, rationale, abstract mood, or off-frame backstory — such as
+personality, character core, background, or impression) never enter the prompt, directly or as
+mood words. Compile only the visible feature they caused, from its own visible row.
 
 ## Step 1 - Intermediate representation (IR)
 
@@ -36,10 +36,40 @@ Build the IR before any dialect text (`references/intermediate-representation.md
   denominator. Duplicate features (identifying features repeating face and hair) merge
   into one anchor. The IR anchor list is part of the output, so the
   next compilation can reuse it verbatim.
+- **Body axes**: Apparent Age, Proportion and Body Shape rows, when
+  settled, are identity anchors - the enum token is the core, the prose
+  supplement and any exact Head-to-Body Ratio are attributes. The three
+  axes are independent: never infer one from another, from real age, or
+  from build prose. A missing or undecided axis is listed as open and
+  no value is invented for it; settled axes still compile.
+- **Face and hair structure**: settled Face Shape, Eye Shape, Usual
+  Brow Shape, Nose Shape and Lips rows are identity anchors - the
+  enum token (brow: shape and weight together) is the core, the prose
+  supplement an attribute. The Hairstyle row splits into a styling
+  group (hairstyle name plus length_delta, bangs, tie, marks) and
+  the Hair Colour row into a colour group (base colour plus each
+  stacked pattern - streak, inner, gradient, split, tips - with its
+  colour and placement); the name, the base colour and each pattern
+  are separate cores, and so is each settled variant element
+  (length_delta, bangs, tie); marks and supplements are attributes.
+  With no hairstyle term, the prose form in the supplement is the
+  styling core instead. A missing row, an undecided dimension, or an
+  old file's free-prose face/hair leaves that dimension open: the
+  prose still compiles as an attribute, no enum value is invented,
+  and no dimension is inferred from another. A length_delta with no
+  hairstyle name stays open. If a variant contradicts the name's
+  defining form, the variant wins, the name stays out of the prompt,
+  and the mapping table records the rewrite; length_delta and bangs
+  keep are defined relative to the name, so both turn open in the
+  same conflict, and the length and fringe the name implied are
+  recorded as lost, never silently dropped. A legacy distinctive
+  Nose row from an older file compiles as a nose attribute with the
+  Nose Shape dimension open; it is never dropped and never promoted
+  to an enum value.
 - **Scene segment**: variable per image - pose, expression, composition,
   setting, light, outfit choice. Supplied by the request or marked open.
 - **Forbidden drift**: what must not change or appear - negated anchors,
-  era/world violations, ban-list items from the brief if present.
+  era/world violations, unwanted readings to avoid, or ban-list items from the brief if present.
 
 ## Step 2 - Dialect emission
 
@@ -74,8 +104,107 @@ and stopped if it still fails.
   rows; multi-character files compile one anchor set per character,
   labelled, never merged.
 
+### Body-axis mapping (both dialects)
+
+Fixed sentences for `natural`, placed in the Subject segment; an exact
+ratio replaces the band's head count. Only the visible part of a
+prose supplement compiles, as an attribute after its axis sentence;
+meta notes (deliberate-deviation records, relations to real age)
+are guides only, never compiled, and are listed as such. A visible
+supplement is rewritten positive-only like every natural sentence.
+
+| Axis | Value | natural sentence |
+|---|---|---|
+| Apparent Age | child / teen / young-adult / adult / middle-aged / elder | "a child" / "a teenager" / "a young adult" / "an adult" / "a middle-aged adult" / "an elderly person" |
+| Proportion | chibi | "chibi proportions, about two to three heads tall" |
+| Proportion | compact | "compact proportions, about four to five and a half heads tall" |
+| Proportion | stylized | "stylized proportions, about five and a half to six and a half heads tall" |
+| Proportion | realistic-adult | "realistic proportions, about six and a half to seven and a half heads tall" |
+| Proportion | elongated | "elongated proportions, about eight heads tall" |
+| Body Shape | trapezoid | "trapezoid build, shoulders slightly wider than the waist" |
+| Body Shape | inverted-triangle | "inverted-triangle build, broad shoulders and chest over a narrow waist" |
+| Body Shape | rectangle | "rectangle build, shoulders, waist and hips about the same width" |
+| Body Shape | triangle | "triangle build, waist and hips wider than the shoulders" |
+| Body Shape | oval | "oval build, widest through the midsection" |
+| Body Shape | hourglass | "hourglass build, chest and hips balanced over a narrow waist" |
+
+Exclusions stay positive-only in `natural`: never emit "not chibi" or
+any "not X" form. A short adult is carried by the positive sentences
+alone - apparent age plus proportion plus body shape. Example: adult +
+compact at about 5.5 heads + inverted-triangle compiles to "an adult,
+compact proportions, about five and a half heads tall,
+inverted-triangle build, broad shoulders and chest over a narrow
+waist". An unsettled axis contributes no sentence and is listed open;
+in particular no chibi wording is added or negated for an unsettled
+proportion.
+
+For `danbooru-tag`, axis tags follow the same lookup rules as every
+tag: batch-check candidate tags in the lexicon and emit only
+confirmed tags whose meaning matches the axis value. Confirmed
+carriers known at writing time: chibi proportion -> `chibi`;
+elongated -> `tall`; inverted-triangle -> `broad shoulders` plus
+`narrow waist`; hourglass (adult apparent age only) -> `wide hips`
+plus `narrow waist`; middle-aged -> `mature female` (it means
+middle-aged, never merely adult). Every other axis value has no
+confirmed carrier: its core is lost in this dialect, the coverage
+gate fails, and compilation stops and reports instead of delivering
+a prompt silently missing the axis. Never substitute `petite` for
+compact: it drags apparent age down. No negative axis tag without a
+confirmed lookup for that exact tag. Count-tag derivation uses
+Apparent Age when settled, but a minor real Age never yields an
+adult count tag.
+
 Other families (Pony, Midjourney) are out of scope for this version:
 say so and offer the two supported dialects instead of improvising.
+
+### Face and hair mapping (both dialects)
+
+Fixed sentences for `natural`, placed in the Subject segment, hair
+colour group before styling group. Only the visible part of a prose
+supplement or marks compiles, as an attribute after its sentence;
+meta notes are guides only, never compiled. Exclusions stay
+positive-only: bangs none compiles as hair worn off the forehead,
+never as a negation.
+
+| Dimension | Value | natural sentence |
+|---|---|---|
+| Face Shape | oval / round / square / oblong / heart / diamond / triangle | "an oval face" / "a round face" / "a square face" / "an oblong face" / "a heart-shaped face" / "a diamond face" / "a triangular face" |
+| Eye Shape | almond / round / narrow | "almond-shaped eyes" / "round eyes" / "narrow eyes" |
+| Usual Brow Shape | straight / arched / angled, thin or thick | "{shape}, {weight} brows" |
+| Nose Shape | small / straight / aquiline / button | "a small nose" / "a straight nose" / "an aquiline nose" / "a button nose" |
+| Lips | thin / full / small / wide | "thin lips" / "full lips" / "a small mouth" / "a wide mouth" |
+| Hair Colour | base {colour} | "{colour} hair" |
+| Hair Colour | streak: {colour} at {placement} | "{colour} streaks at {placement}" |
+| Hair Colour | inner: {colour} at {placement} | "inner layer dyed {colour} at {placement}" |
+| Hair Colour | gradient: {colour} | "fading from the base colour at the roots to {colour} at the tips" |
+| Hair Colour | split: {colour} on the {side} | "split-coloured hair, {colour} on the character's {side}" |
+| Hair Colour | tips: {colour} at {placement} | "{colour} tips reaching {placement}" |
+| Hairstyle | {name}, length shorter / longer | "a shorter {name}" / "a longer {name}" (as-is: the name alone) |
+| Hairstyle | bangs straight / side / parted / none | "straight bangs" / "side-swept bangs" / "parted bangs" / "hair worn off the forehead" (keep: no sentence) |
+| Hairstyle | tie loose / ponytail / twintails / braid / bun / side-ponytail | "worn loose" / "tied in a ponytail" / "tied in twintails" / "tied in a braid" / "tied in a bun" / "tied in a side ponytail" |
+
+Example: base black with inner deep red and a white fringe streak,
+bob cut worn longer with straight bangs, compiles to "black hair,
+inner layer dyed deep red at the nape, white streaks at the fringe,
+a longer bob cut, straight bangs, worn loose". An unsettled
+dimension contributes no sentence and is listed open.
+
+For `danbooru-tag`, face and hair tags follow the same lookup rules
+as every tag: batch-check candidate tags in the lexicon and emit
+only confirmed tags whose meaning matches the settled value. No
+carrier is claimed confirmed in this skill; the lookup at compile
+time decides. A settled core with no confirmed carrier is lost, the
+coverage gate fails, and compilation stops and reports instead of
+delivering a prompt silently missing the dimension. The same gate
+covers settled variant elements: a tie, bangs or length_delta with
+no confirmed carrier is a lost core, not an attribute loss.
+Compound colour-pattern tags split or downgrade by the lookup rules
+below: a downgrade that keeps the pattern type is rewritten and
+covered, with the lost colour or placement half recorded as an
+attribute loss; a downgrade that loses the pattern type is a lost
+core and fails the gate. Left/right placement of a
+split or streak is an attribute: its loss in tags is listed, never
+silently dropped.
 
 ### Lexicon lookup rules (danbooru-tag)
 
