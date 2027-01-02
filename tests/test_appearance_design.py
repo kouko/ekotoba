@@ -148,8 +148,8 @@ def test_face_hair_structure_rows():
         assert "thin, thick" in defined["Usual Brow Shape"]["Holds"]
         assert "small, straight, aquiline, button" in defined["Nose Shape"]["Holds"]
         assert "thin, full, small, wide" in defined["Lips"]["Holds"]
-        for token in ("length_delta", "shorter/as-is/longer", "keep/straight/side/parted/none",
-                      "loose/ponytail/twintails/braid/bun/side-ponytail"):
+        for token in ("length_delta", "shorter/as-is/longer", "bangs (a bangs term, or keep/none)",
+                      "tie (a tie term, or loose)", "marks (mark terms"):
             assert token in defined["Hairstyle"]["Holds"]
         assert "streak/inner/gradient/split/tips" in defined["Hair Colour"]["Holds"]
     structure = (SKILL / "references/face-hair-structure.md").read_text()
@@ -225,6 +225,20 @@ def test_colour_vocabulary_groups():
         assert f"pattern: {pattern}" in mappings
     assert any(m == "base colour" for m in mappings)
     assert any(m.startswith("placement:") for m in mappings)
+    # Placement terms cover the common placements as term selections,
+    # skill-local where the mother lexicon has no term, no invented tag.
+    placement = {row["Term (en)"] for row in rows
+                 if row["Maps to"].startswith("placement:")}
+    assert {"fringe", "nape", "ear-side inner layer",
+            "face-framing streaks", "one side", "scattered"} <= placement
+    # No duplicate added-here row for a term the mother lexicon has.
+    added = {row["Term (en)"] for row in rows
+             if row["Lexicon id"] == "added here"}
+    assert added == {"fringe", "nape", "ear-side inner layer",
+                     "face-framing streaks", "one side", "scattered"}
+    for row in rows:
+        if row["Lexicon id"] == "added here":
+            assert row["danbooru_tag"] == "—"
     assert any(m.startswith("umbrella") for m in mappings)
 
 
@@ -272,3 +286,31 @@ def test_vocabulary_sync_rule_stated():
     assert "skill copy wins" in text
     assert "recorded when re-copied" in text
     assert "added here" in text
+
+
+def test_hair_term_fields_and_legacy_compile_rule():
+    structure = (SKILL / "references/face-hair-structure.md").read_text()
+    for token in ("bangs: {bangs term}", "tie: {tie term}",
+                  "marks: {mark term}", "at {placement term}",
+                  "Selectable terms are those with",
+                  "Omitting the segment leaves tie open",
+                  "marks: one or more terms", "or none (settled:",
+                  "at one side"):
+        assert token in structure, token
+    compile_skill = (SKILL.parent / "prompt-compile" / "SKILL.md").read_text()
+    for token in ("bangs: {term} / none", "tie: {term} / loose",
+                  "marks: {term}, …", "Placement phrases:",
+                  "legacy bangs straight", "never promoted",
+                  "bangs none or tie loose"):
+        assert token in compile_skill, token
+    # The two fields mirrors carry identical Hairstyle/Hair Colour rows.
+    def rows(path):
+        out = {}
+        for line in path.read_text().splitlines():
+            if line.startswith(("| Hairstyle |", "| Hair Colour |")):
+                out[line.split("|")[1].strip()] = line
+        return out
+    appearance = rows(SKILL / "references/fields.md")
+    character = rows(SKILL.parent / "character-design" /
+                     "references/fields.md")
+    assert appearance == character and len(appearance) == 2

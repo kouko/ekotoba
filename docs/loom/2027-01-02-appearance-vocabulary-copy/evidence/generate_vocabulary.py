@@ -526,6 +526,16 @@ COLOUR_GROUPS = [
 ]
 
 
+PLACEMENT_ADDED = [
+    ("fringe", "placement: fringe"),
+    ("nape", "placement: nape"),
+    ("ear-side inner layer", "placement: ear-side inner layer"),
+    ("face-framing streaks", "placement: face-framing streaks"),
+    ("one side", "placement: one side (side stated in the segment)"),
+    ("scattered", "placement: scattered through the hair"),
+]
+
+
 def colour_group(row):
     t, en = tag(row), name(row, "en")
     for group, mapping in COLOUR_GROUPS:
@@ -598,8 +608,8 @@ def main():
         "",
         "Hairstyle role: `family` fixes a whole-head form and is a",
         "hairstyle name; `tie` is a pure tie form",
-        "form and must not be recorded as the name (it belongs in the",
-        "tie variant); `mark` belongs in marks prose; `compound` fixes",
+        "and must not be recorded as the name (it is recorded as the tie",
+        "term); `mark` is recorded as a mark term; `compound` fixes",
         "name and tie together; `other` is state, placement or volume",
         "vocabulary for the supplement. Defaults give the name's usual",
         "form — usual_length landmark (ear/chin/shoulder/chest/waist/",
@@ -632,7 +642,13 @@ def main():
                 cell(name(row, "en")), cell(name(row, "zh")),
                 cell(name(row, "ja")), cell(tag(row)), row["id"], role,
                 length, bangs, tie))
-    hair_lines += ["", "## bangs", "", HEADER.rstrip("\n")]
+    hair_lines += ["", "## bangs", "",
+                   "The bangs segment holds one of these terms (or keep/none):",
+                   "selectable terms have an English term and a class or supplement",
+                   "(bangs form) mapping. Sidelocks rows and rows with no English",
+                   "term are supplement vocabulary. The Maps to class compares",
+                   "against a name's usual bangs; it is not the field value.",
+                   "", HEADER.rstrip("\n")]
     bangs = [r for r in HAIR.values()
              if r["subcategory"]["value"] == "hair/bangs"]
     counts["hair/bangs"] = (len(bangs), len(bangs))
@@ -660,6 +676,10 @@ def main():
         for row, label in sorted(grouped.get(group, []),
                                  key=lambda pair: pair[1]):
             hair_lines.append(term_row(row, label))
+        if group == "Placement vocabulary":
+            for term, label in PLACEMENT_ADDED:
+                hair_lines.append(
+                    f"| {term} | — | — | — | added here | {label} |")
         hair_lines.append("")
     (OUT / "vocabulary-hair.md").write_text("\n".join(hair_lines))
 

@@ -158,8 +158,11 @@ this decision, not an outfit or story. For face and hair vocabulary, consult
 this skill's own tables first (`references/vocabulary-face.md`,
 `references/vocabulary-hair.md`): dimension terms, hairstyle names with
 their role and defaults, and colour-pattern carriers. A hairstyle term
-whose role is tie or mark is not a hairstyle name; record it in the tie
-variant or marks instead. Invoke `visual-lexicon` for tag verification, cross-category
+whose role is tie or mark is not a hairstyle name; record it as the
+tie term or a mark term instead. Bangs, tie and marks are term
+selections from these tables (keep/none and loose are the special
+values); length_delta and the face dimensions stay enum.
+Invoke `visual-lexicon` for tag verification, cross-category
 lookup, and vocabulary outside those tables; never invent a tag from memory. Keep
 raw lookup output out of conversation.
 

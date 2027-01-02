@@ -9,8 +9,8 @@ SKILL.md).
 
 Hairstyle role: `family` fixes a whole-head form and is a
 hairstyle name; `tie` is a pure tie form
-form and must not be recorded as the name (it belongs in the
-tie variant); `mark` belongs in marks prose; `compound` fixes
+and must not be recorded as the name (it is recorded as the tie
+term); `mark` is recorded as a mark term; `compound` fixes
 name and tie together; `other` is state, placement or volume
 vocabulary for the supplement. Defaults give the name's usual
 form — usual_length landmark (ear/chin/shoulder/chest/waist/
@@ -213,6 +213,12 @@ copied; untagged terms stay in the mother lexicon.
 
 ## bangs
 
+The bangs segment holds one of these terms (or keep/none):
+selectable terms have an English term and a class or supplement
+(bangs form) mapping. Sidelocks rows and rows with no English
+term are supplement vocabulary. The Maps to class compares
+against a name's usual bangs; it is not the field value.
+
 | Term (en) | zh | ja | danbooru_tag | Lexicon id | Maps to |
 |---|---|---|---|---|---|
 | No bangs | 無瀏海 | 前髪なし | — | ek-011378 | bangs: none |
@@ -360,6 +366,12 @@ copied; untagged terms stay in the mother lexicon.
 | dyed bangs | — | バングカラー | dyed_bangs | ek-004307 | placement: fringe |
 | colored sidelocks | — | — | colored_sidelocks | ek-011590 | placement: sidelocks |
 | single hair streak | 單縷挑染 | — | single_hair_streak | ek-011561 | placement: single streak |
+| fringe | — | — | — | added here | placement: fringe |
+| nape | — | — | — | added here | placement: nape |
+| ear-side inner layer | — | — | — | added here | placement: ear-side inner layer |
+| face-framing streaks | — | — | — | added here | placement: face-framing streaks |
+| one side | — | — | — | added here | placement: one side (side stated in the segment) |
+| scattered | — | — | — | added here | placement: scattered through the hair |
 
 ### Umbrella terms
 

@@ -46,12 +46,14 @@ Build the IR before any dialect text (`references/intermediate-representation.md
   Brow Shape, Nose Shape and Lips rows are identity anchors - the
   enum token (brow: shape and weight together) is the core, the prose
   supplement an attribute. The Hairstyle row splits into a styling
-  group (hairstyle name plus length_delta, bangs, tie, marks) and
-  the Hair Colour row into a colour group (base colour plus each
-  stacked pattern - streak, inner, gradient, split, tips - with its
-  colour and placement); the name, the base colour and each pattern
-  are separate cores, and so is each settled variant element
-  (length_delta, bangs, tie); marks and supplements are attributes.
+  group (hairstyle name plus length_delta and the bangs, tie and
+  mark terms) and the Hair Colour row into a colour group (base
+  colour plus each stacked pattern - streak, inner, gradient,
+  split, tips - with its colour and placement term); the name, the
+  base colour and each pattern are separate cores, and so is each
+  settled variant element (length_delta, bangs term or none, tie
+  term or loose, each mark term); prose supplements are
+  attributes.
   With no hairstyle term, the prose form in the supplement is the
   styling core instead. A missing row, an undecided dimension, or an
   old file's free-prose face/hair leaves that dimension open: the
@@ -65,7 +67,12 @@ Build the IR before any dialect text (`references/intermediate-representation.md
   recorded as lost, never silently dropped. A legacy distinctive
   Nose row from an older file compiles as a nose attribute with the
   Nose Shape dimension open; it is never dropped and never promoted
-  to an enum value.
+  to an enum value. Legacy hair values compile as they did: bangs
+  or tie enum values by their fixed sentences, prose marks or
+  placement as attributes; none is silently promoted to a term.
+  A legacy prose placement compiles after "at" as written, the
+  pattern type and colour stay core, and the placement half is
+  recorded as an attribute.
 - **Scene segment**: variable per image - pose, expression, composition,
   setting, light, outfit choice. Supplied by the request or marked open.
 - **Forbidden drift**: what must not change or appear - negated anchors,
@@ -174,19 +181,29 @@ never as a negation.
 | Nose Shape | small / straight / aquiline / button | "a small nose" / "a straight nose" / "an aquiline nose" / "a button nose" |
 | Lips | thin / full / small / wide | "thin lips" / "full lips" / "a small mouth" / "a wide mouth" |
 | Hair Colour | base {colour} | "{colour} hair" |
-| Hair Colour | streak: {colour} at {placement} | "{colour} streaks at {placement}" |
-| Hair Colour | inner: {colour} at {placement} | "inner layer dyed {colour} at {placement}" |
+| Hair Colour | streak: {colour} at {placement term} | "{colour} streaks {placement phrase}" |
+| Hair Colour | inner: {colour} at {placement term} | "inner layer dyed {colour} {placement phrase}" |
 | Hair Colour | gradient: {colour} | "fading from the base colour at the roots to {colour} at the tips" |
 | Hair Colour | split: {colour} on the {side} | "split-coloured hair, {colour} on the character's {side}" |
-| Hair Colour | tips: {colour} at {placement} | "{colour} tips reaching {placement}" |
-| Hairstyle | {name}, length shorter / longer | "a shorter {name}" / "a longer {name}" (as-is: the name alone) |
-| Hairstyle | bangs straight / side / parted / none | "straight bangs" / "side-swept bangs" / "parted bangs" / "hair worn off the forehead" (keep: no sentence) |
-| Hairstyle | tie loose / ponytail / twintails / braid / bun / side-ponytail | "worn loose" / "tied in a ponytail" / "tied in twintails" / "tied in a braid" / "tied in a bun" / "tied in a side ponytail" |
+| Hair Colour | tips: {colour} at {landmark term} | "{colour} tips reaching the {landmark term}" |
 
-Example: base black with inner deep red and a white fringe streak,
-bob cut worn longer with straight bangs, compiles to "black hair,
-inner layer dyed deep red at the nape, white streaks at the fringe,
-a longer bob cut, straight bangs, worn loose". An unsettled
+Placement phrases: fringe "at the fringe", sidelocks "in the
+sidelocks", nape "at the nape", ear-side inner layer "in the
+ear-side inner layer", face-framing streaks "as face-framing
+streaks", one side (left/right) "on the character's left/right
+side", scattered "scattered through the hair", ahoge "in the
+ahoge".
+| Hairstyle | {name}, length shorter / longer | "a shorter {name}" / "a longer {name}" (as-is: the name alone) |
+| Hairstyle | bangs: {term} / none | the term itself ("blunt bangs", "curtained hair") / "hair worn off the forehead" (keep: no sentence) |
+| Hairstyle | tie: {term} / loose | the term itself ("high ponytail", "twin braids"); the bare terms ponytail / braid / twintails compile "tied in a ponytail" / "tied in a braid" / "tied in twintails", the same sentence legacy enum values take, so old and new files read alike / "worn loose" |
+| Hairstyle | marks: {term}, … | each term itself ("ahoge", "hair intakes") |
+| Hairstyle | legacy bangs straight / side / parted; legacy tie ponytail / twintails / braid / bun / side-ponytail | "straight bangs" / "side-swept bangs" / "parted bangs"; "tied in a ponytail" / "tied in twintails" / "tied in a braid" / "tied in a bun" / "tied in a side ponytail" |
+
+Example: base black with inner deep red at nape and a white streak
+at fringe, bob cut worn longer with blunt bangs, loose, ahoge mark,
+compiles to "black hair, inner layer dyed deep red at the nape,
+white streaks at the fringe, a longer bob cut, blunt bangs, worn
+loose, ahoge". An unsettled
 dimension contributes no sentence and is listed open.
 
 For `danbooru-tag`, face and hair tags follow the same lookup rules
@@ -196,8 +213,17 @@ carrier is claimed confirmed in this skill; the lookup at compile
 time decides. A settled core with no confirmed carrier is lost, the
 coverage gate fails, and compilation stops and reports instead of
 delivering a prompt silently missing the dimension. The same gate
-covers settled variant elements: a tie, bangs or length_delta with
-no confirmed carrier is a lost core, not an attribute loss.
+covers settled variant elements: a tie term, bangs term, mark
+term, length_delta, bangs none or tie loose with no confirmed
+carrier is a lost core, not an attribute loss. Bangs keep is
+carried by the hairstyle name; with no name it stays open. A
+term's copied danbooru_tag in the appearance vocabulary table is
+a candidate for lookup, never a confirmed carrier by itself; a
+placement term's candidates are the carrier rows mapped to that
+placement. Placement is part of the pattern core in natural; in
+danbooru-tag a downgrade losing only placement is the one
+recorded attribute-loss exception, because pattern type and
+colour are the identity half.
 Compound colour-pattern tags split or downgrade by the lookup rules
 below: a downgrade that keeps the pattern type is rewritten and
 covered, with the lost colour or placement half recorded as an
