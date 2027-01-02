@@ -90,3 +90,140 @@ def test_instructions_name_every_reference_and_template():
 
     assert held - named == set()
     assert [path for path in sorted(named) if not (SKILL / path).exists()] == []
+
+
+VOCABULARY_FILES = [
+    "vocabulary-head.md", "vocabulary-torso.md",
+    "vocabulary-whole-outfit.md", "vocabulary-lower.md",
+    "vocabulary-accessories.md", "vocabulary-details-material.md",
+]
+COLOURS = (
+    "black white red blue green pink yellow purple brown grey gray orange "
+    "silver gold aqua teal beige navy lavender mint turquoise blonde cream "
+    "ivory maroon burgundy multicolored two-tone gradient"
+).split()
+
+
+def vocabulary_rows():
+    rows = {}
+    for name in VOCABULARY_FILES:
+        text = (REFERENCES / name).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 8 and cells[4].startswith("ek-"):
+                assert cells[4] not in rows, f"duplicate id {cells[4]}"
+                rows[cells[4]] = cells
+    return rows
+
+
+def mother_clothing():
+    import json
+    path = (SKILL.parent / "visual-lexicon" / "data"
+            / "visual-basics-clothing.jsonl")
+    return [json.loads(line) for line in path.open(encoding="utf-8")]
+
+
+def mother_tag(row):
+    value = row.get("danbooru_tag")
+    return value["value"] if value and value.get("value") else ""
+
+
+def test_vocabulary_copy_set_matches_rule():
+    mother = mother_clothing()
+    tagged = [r for r in mother if mother_tag(r)]
+    tags = {mother_tag(r) for r in tagged}
+
+    def colour_variant(row):
+        t = mother_tag(row)
+        return any(t.startswith(c + "_") and t[len(c) + 1:] in tags
+                   for c in COLOURS)
+
+    state_markers = ("open_", "partially_open", "torn_", "wet_",
+                     "unbuttoned", "unzipped", "rolled_up", "hood_down",
+                     "hood_up", "ripped_", "unworn_", "_aside",
+                     "partially_removed", "untied_", "undone_",
+                     "pushed_up", "tucked", "_under_", "_over_")
+    expected = {r["id"] for r in tagged
+                if r["subcategory"]["value"] != "clothing/wearing-state"
+                and not any(m in mother_tag(r) for m in state_markers)
+                and not mother_tag(r).startswith("no_")
+                and not colour_variant(r)}
+    rows = vocabulary_rows()
+    assert set(rows) == expected
+    assert len(rows) == 2234
+
+
+def test_vocabulary_rows_match_mother_lexicon():
+    mother = {r["id"]: r for r in mother_clothing()}
+    for lexicon_id, cells in vocabulary_rows().items():
+        row = mother[lexicon_id]
+        for cell, lang in zip(cells[:3], ("en", "zh", "ja")):
+            value = row["names"].get(lang)
+            expected = value["value"] if value else "—"
+            assert cell == expected.replace("|", "\\|"), lexicon_id
+        assert cells[3] == mother_tag(row).replace("|", "\\|"), lexicon_id
+
+
+def test_vocabulary_classification_values():
+    parts = {"head", "neck", "torso", "arms", "hands", "waist", "legs",
+             "feet", "back", "any"}
+    layers = {"L0", "L1", "L2", "L3", "—"}
+    roles = {"item", "variant", "whole outfit", "accessory", "detail",
+             "material-pattern"}
+    for lexicon_id, cells in vocabulary_rows().items():
+        assert cells[5].split(" (")[0] in parts, lexicon_id
+        assert cells[6] in layers, lexicon_id
+        assert cells[7] in roles, lexicon_id
+        if cells[7] == "material-pattern":
+            assert cells[5] == "any" and cells[6] == "—", lexicon_id
+
+
+def test_vocabulary_excludes_state_and_colour_variants():
+    tags = {cells[3] for cells in vocabulary_rows().values()}
+    # Independently maintained examples: state and colour variants are
+    # absent, their base entries stand, shape variants are entries.
+    for absent in ("open_clothes", "open_jacket", "torn_skirt",
+                   "hood_down", "hood_up", "sleeves_rolled_up",
+                   "unworn_shirt", "panties_aside",
+                   "jacket_partially_removed", "shirt_tucked_in",
+                   "no_gloves", "no_shoes", "shirt_under_sweater",
+                   "white_shirt", "black_gloves", "multicolored_shirt",
+                   "two-tone_dress", "gradient_clothes"):
+        assert absent not in tags, absent
+    for present in ("jacket", "skirt", "shirt", "gloves", "dress",
+                    "cropped_jacket", "oversized_shirt", "striped_shirt"):
+        assert present in tags, present
+
+
+def test_vocabulary_sync_rule_and_lookup_order():
+    text = INSTRUCTIONS.read_text(encoding="utf-8")
+    assert "authoritative for costume classification" in text
+    assert "do not flow in automatically" in text
+    assert "consult this skill's own tables first" in text
+    for name in VOCABULARY_FILES:
+        assert f"references/{name}" in text
+        preamble = (REFERENCES / name).read_text(encoding="utf-8")
+        assert "origin: manual" in preamble
+        assert "Wearing-state terms are not" in preamble
+
+
+def test_vocabulary_spot_classification_and_files():
+    by_tag = {}
+    for name in VOCABULARY_FILES:
+        text = (REFERENCES / name).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 8 and cells[4].startswith("ek-"):
+                by_tag[cells[3]] = (name, cells[5], cells[6], cells[7])
+    assert by_tag["cropped_jacket"] == (
+        "vocabulary-torso.md", "torso (spans arms)", "L1", "variant")
+    assert by_tag["thighhighs"] == (
+        "vocabulary-lower.md", "legs (spans feet)", "L0", "item")
+    assert by_tag["apron"] == (
+        "vocabulary-whole-outfit.md", "torso (spans legs)", "L3", "item")
+    assert by_tag["gauntlets"] == (
+        "vocabulary-torso.md", "hands (spans arms)", "L2", "item")
+    assert by_tag["serafuku"][3] == "whole outfit"
+    assert by_tag["plaid_clothes"] == (
+        "vocabulary-details-material.md", "any", "—", "material-pattern")
+    assert by_tag["earrings"][1] == "head"
