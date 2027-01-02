@@ -118,5 +118,16 @@ def test_body_three_axes_rows():
             assert v in defined["Proportion"]["Holds"]
         assert "trapezoid, inverted-triangle, rectangle, triangle, oval, hourglass" in defined["Body Shape"]["Holds"]
         axes = (SKILL / "references/body-axes.md").read_text()
-        for token in ("apparent_age", "proportion", "body_shape", "baseline", "deliberate"):
+        for token in ("apparent_age", "proportion", "body_shape", "baseline", "deliberate", "Facial-style", "7.5-8", "guardrail"):
             assert token in axes
+
+
+def test_baseline_bands_and_facial_adjustment():
+    text = (SKILL / "references" / "body-axes.md").read_text()
+    for band in ("4-5 heads", "6-6.5 heads", "7-7.5 heads", "7.5-8 heads", "6.5-7 heads"):
+        assert band in text
+    assert "mature features" in text and "upper end" in text
+    assert "youthful features" in text and "lower end" in text
+    assert "never across the" in text
+    assert "not a measurement formula" in text
+    assert "not a calculation" in text

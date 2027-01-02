@@ -33,3 +33,8 @@ def test_body_axis_mapping():
                   "trapezoid build","hourglass build","gate fails",
                   "Never substitute `petite`","guides only, never compiled"):
         assert token in text
+
+
+def test_realistic_adult_phrase_matches_class_band():
+    text = SKILL.read_text()
+    assert "about six and a half to seven and a half heads tall" in text
