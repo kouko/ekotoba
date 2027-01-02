@@ -171,3 +171,25 @@ def test_no_fabricated_tags():
     section = _whole_character_section(MOTIF.read_text(encoding="utf-8"))
     assert "distinct" in section.lower() or "separate" in section.lower() or "distinguish" in section.lower()
     assert "fabricat" in section.lower() or "invent" in section.lower()
+
+
+def test_selective_transformation_effect_first_and_restraint():
+    text = MOTIF.read_text(encoding="utf-8")
+    assert "Selective transformation: effect first" in text
+    assert "Semantic fit" in text and "Reading distance" in text
+    assert "no natural" in text and "anchor" in text
+    assert "Uniform scaling is allowed only as a deliberate" in text
+    assert "Change its salient size" not in text
+
+
+def test_carrier_depth_tiers_and_dimension_reference():
+    text = MOTIF.read_text(encoding="utf-8")
+    for tier in ("Flat marking", "Flat construction or layering",
+                 "Volumetric construction", "depth budget"):
+        assert tier in text, tier
+    ref = (ROOT / "plugin" / "skills" / "motif-expansion" / "references"
+           / "dimension-semantics.md")
+    ref_text = ref.read_text(encoding="utf-8")
+    assert "own suggestion" in ref_text
+    assert "not a per-item" in ref_text
+    assert "references/dimension-semantics.md" in text

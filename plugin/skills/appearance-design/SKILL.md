@@ -150,7 +150,11 @@ with `scope: whole-character`, Stream A, character/performance-first, limited
 to the person's appearance. Pass fixed/open choices, stage, goal and roughness;
 keep existing whole-character context for local questions. Fully fixed looks
 need no expansion. Vary complete looks, not one unrelated unusual item per
-category; contrast is optional and remove surplus competing cues.
+category; contrast is optional and remove surplus competing cues. Record an
+identity-level selective transformation once in appearance prose, in three
+parts: carrier dimension, anchor, and restraint where the restrained part has
+no natural anchor (for example long ribbon tails with loops staying normal
+size).
 
 Invoke `color-design` for hair/eye/skin palette exploration with the settled
 forms, desired visual impression and fixed colours. It returns choices for
