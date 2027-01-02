@@ -11,7 +11,7 @@ Every step is the same for male, female and neutral characters. Rule out no line
 ## What to settle first
 
 1. **Life and occasion.** Where is the outfit worn, and what does the character do there? What can they afford, and how did they get their clothes? What do they carry? Take this from the settings and infer the rest. Every garment must fit these answers. `[own suggestion]`
-2. **The accepted large shape and leading line.** Work within them; a layer, cut or ornament can clarify the outline. If an AI-provisional form obstructs the intent, use the main entry's relevant return and ownership rules; do not silently replace a user-fixed form. Shape does not choose the method. `[own suggestion]`
+2. **The silhouette target.** Mandatory in every method, before garment selection: `silhouette_shape`, `balance`, `volume_distribution` and landmark prose, as `costume.md` defines them, plus the overall line decided against the identity line handed over from appearance. If an AI-provisional form obstructs the intent, use the main entry's relevant return and ownership rules; do not silently replace a user-fixed form. Shape does not choose the method. `[own suggestion]`
 3. **Density**, as in `costume.md`.
 4. **The fashion style**, for a modern character. Clothes show what a person is like, so imagine what this one would wear (a manga artist: https://www.fashionsnap.com/article/2022-11-28/fashion-manga/).
    - Unless the user fixed a style, use the main entry's `motif-expansion` caller when useful. Integrate suitable styles in current-stage packages and retain the selected reason; on delegation choose a suitable one or a mix of two. `[own suggestion]`
@@ -61,7 +61,7 @@ packages. On delegation, choose the best fit for the character's intent and
 working structure. Randomness may inspire candidates, but never mandates the
 method or item and never overrides the selected purpose.
 
-If the user switches large shape, keep the method and item where still compatible;
+If the user switches the silhouette target, keep the method and item where still compatible;
 apply the main entry's ownership rules to any needed change.
 
 ## Wardrobe
@@ -91,7 +91,7 @@ Hands over: the most visible item.
 
 ## Silhouette
 
-1. Inside the large shape, settle where the upper and the lower half are full or fitted and whether the waist is drawn in (現代ファッション p.7), and whether the weight sits high or low (めめんち p.26).
+1. The silhouette target from "What to settle first" is the starting outline; this method explores it further. Settle where the upper and the lower half are full or fitted and whether the waist is drawn in (現代ファッション p.7), and whether the weight sits high or low (めめんち p.26), then update `volume_distribution` and the landmark prose to the chosen outline.
 2. Rough out several such outlines before any detail: いずっち p.108–109. Compare two or three in words. `[own suggestion]`
 3. Only then name garments that make the chosen outline (an illustrator: https://magazine.genseki.me/entry/itv_reo_20241114).
 4. Settle hems, waist and shoes. A wide top, narrow trousers, heavy soles and a little bare ankle give contrast to an even outfit: えびも p.99.
@@ -204,7 +204,7 @@ Do these after every method.
 1. **Take what the method hands over.**
    - The most visible item, by "Three candidates" if it is still open: build outward from it, neighbour by neighbour, small things last (現代ファッション p.6). Keep the rest plain: miya p.23.
    - A whole set: unless the method settled the most visible item, mark the one that says most about the person. Do not rebuild the set around it. `[own suggestion]`
-2. **Layers.** Decide whether the outer or the inner layer leads. Both may lead if they point the same way: 佐倉おりこ p.120.
+2. **Layer by layer.** Build L0→L1→L2→L3 as `costume.md` orders it: each layer answers its purpose across the whole body, an empty layer states `none` with its reason. The method's most visible item and the silhouette target constrain every layer; where the method fixed a whole set, question each layer around the set instead of rebuilding it. `[own suggestion]`
 3. **Carried objects**, for every method. Settle how each is held, and where it stays and what holds it when it is not in use; a large blade needs a harness on the back: 紅木春 p.83. Change sleeves, straps and hems that would catch; string players choose fitted or short sleeves: https://www.hebeos.com/dressing-for-the-stage-a-style-and-gear-guide-for-string-players-who-perform-live.html `[convention]`. Look at the outline with and without the object. Write how it is held and where it stays in its own row, or under 平常的穿法. `[own suggestion]`
 4. **Adjust only if something is off.** Change one thing and compare, instead of starting again: https://autumlove.squarespace.com/blog/how-to-style-an-outfit. You can:
    - change a width (現代ファッション p.7), a length, a colour (佐倉おりこ p.15) or a material (https://oggi.jp/6518956 `[convention]`);
@@ -217,7 +217,8 @@ Do these after every method.
    purpose; remove unrelated competing contrasts rather than enforcing a universal
    count. `[own suggestion]`
 6. **Cut, details and wear**: "From outfit to details" in `costume.md`.
-7. **Take away the surplus**: what competes with the most visible item, and what nobody would miss. Enlarge what matters and simplify the rest: いずっち p.110. Small accessories are optional. `[own suggestion]`
-8. **The outfit check** in `costume.md`.
+7. **Interface compatibility and column scan** as `costume.md` defines them: interface pairs agree (socks × shoes, underlayer × neckline/hem, glove liner × cuff, hat liner × hairstyle), and every interface cell holds an item or a reasoned `none`. `[own suggestion]`
+8. **Take away the surplus**: what competes with the most visible item, and what nobody would miss. Enlarge what matters and simplify the rest: いずっち p.110. Small accessories are optional. `[own suggestion]` This is the deletion test: an item whose removal does not worsen the design stays removed, and every remaining item answers warmth, protection, silhouette, identity or carrying.
+9. **The outfit check** in `costume.md`.
 
 Numbers such as 7:3 or "three colours at most" never decide whether an outfit passes. `[own suggestion]`
