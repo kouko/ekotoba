@@ -111,6 +111,7 @@ Read only the needed methods:
 |---|---|
 | Build, proportions, outline and leading line | `references/body.md`, `references/body-axes.md` |
 | Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md`, `references/face-hair-structure.md` |
+| Face and hair terms by dimension, hairstyle role and defaults, colour patterns | `references/vocabulary-face.md`, `references/vocabulary-hair.md` |
 | Open impression or relevant proposal choice: sourced seeds, alternatives and gaps | `references/impression-combinations.md` |
 | Resting expression, optional basic expressions and representative pose | `references/expression-and-pose.md` |
 | Field meanings and shared character format | `references/fields.md` |
@@ -153,8 +154,32 @@ category; contrast is optional and remove surplus competing cues.
 
 Invoke `color-design` for hair/eye/skin palette exploration with the settled
 forms, desired visual impression and fixed colours. It returns choices for
-this decision, not an outfit or story. Invoke `visual-lexicon` for vocabulary;
-never invent a tag from memory. Keep raw lookup output out of conversation.
+this decision, not an outfit or story. For face and hair vocabulary, consult
+this skill's own tables first (`references/vocabulary-face.md`,
+`references/vocabulary-hair.md`): dimension terms, hairstyle names with
+their role and defaults, and colour-pattern carriers. A hairstyle term
+whose role is tie or mark is not a hairstyle name; record it as the
+tie term or a mark term instead. Bangs, tie and marks are term
+selections from these tables (keep/none and loose are the special
+values); length_delta and the face dimensions stay enum.
+Invoke `visual-lexicon` for tag verification, cross-category
+lookup, and vocabulary outside those tables; never invent a tag from memory. Keep
+raw lookup output out of conversation.
+
+The vocabulary tables are a copy of visual-lexicon terms, reorganized by
+dimension, and the copy in this skill is authoritative for appearance
+work. Mother-lexicon updates do not flow in automatically; re-copying
+compares by lexicon id, the skill copy wins any conflict, and the
+difference is recorded when re-copied. Corrections to roles, defaults
+or mappings are made in the generator's classification tables (kept
+with the change record in docs/loom) and the tables regenerated, so a
+re-copy never silently overwrites them; a mother term with no
+classification yet is reported by the generator, never silently
+treated as a hairstyle name. Rows marked `added here` are skill-local
+terms with no lexicon id; their tag stays unconfirmed until lexicon
+lookup. A term absent from both the tables and visual-lexicon stays
+unconfirmed. Hairstyle defaults are design convention recorded in the
+table, not lexicon facts.
 Proposals are not verified vocabulary: defer exhaustive row lookup until
 refinement is settled, except early lookup that helps the current decision.
 
