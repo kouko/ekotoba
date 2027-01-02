@@ -5,12 +5,17 @@ for torso-part rows: tops, traditional garments and armour. The copy in this ski
 work; the mother lexicon keeps tag verification and cross-category
 lookup (sync rule in SKILL.md).
 
-Copy rule: tagged clothing terms only. Wearing-state terms are not
-copied, wherever the mother lexicon filed them (state stays prose;
+Copy rule: tagged clothing terms only, plus the enumerated
+overskirt-family exception in the family guide (vocabulary-lower.md):
+those construction, operation, whole-gown and inner-structure
+names are held even where the mother lexicon has
+no tag, and their tag cell reads `unconfirmed` — no tag is invented.
+Wearing-state terms are not copied,
+wherever the mother lexicon filed them (state stays prose;
 `toggle` owns switching), and colour
 variants whose base entry exists are not copied (colour belongs to
-color-design; the base entry stands here). Untagged terms stay in
-the mother lexicon.
+color-design; the base entry stands here). Other untagged terms stay
+in the mother lexicon.
 
 Part is the item's primary matrix part, with `spans` for secondary
 parts a cross-part item covers; never split or duplicate the item to
@@ -54,8 +59,10 @@ color-design).
 | camouflage shirt | 迷彩襯衫 | カモフラージュシャツ | camouflage_shirt | ek-013493 | torso | L1 | item |
 | cape | 披風 | ケープ | cape | ek-000186 | back (spans torso) | L3 | item |
 | capelet | 短斗篷 | ケープレット | capelet | ek-000307 | torso | L3 | item |
+| caraco | — | カラコ | unconfirmed | ek-014109 | torso (spans legs) | L2 | item |
 | cardigan | 開衫 | カーディガン | cardigan | ek-000435 | torso (spans arms) | L1 | item |
 | cardigan around waist | 開衫繫腰間 | 腰の周りのカーディガン | cardigan_around_waist | ek-005087 | torso (spans arms) | L1 | item |
+| casaquin | — | — | unconfirmed | ek-018027 | torso (spans legs) | L2 | item |
 | champion's tunic (zelda) | 英傑服（塞爾達傳說） | 英傑の服 | champion's_tunic_(zelda) | ek-003969 | torso | L1 | item |
 | cloak | 斗篷 | マント | cloak | ek-000651 | back (spans torso) | L3 | item |
 | coat | 大衣 | コート | coat | ek-000181 | torso (spans arms) | L2 | item |
@@ -111,6 +118,7 @@ color-design).
 | overcoat | 大衣 | オーバーコート | overcoat | ek-004886 | torso (spans arms) | L2 | item |
 | parka | 派克大衣 | パーカ | parka | ek-006054 | torso (spans arms) | L2 | item |
 | pasties | 乳貼 | ニプレス | pasties | ek-006798 | torso | L1 | item |
+| pet-en-l'air | — | — | unconfirmed | ek-018028 | torso (spans legs) | L2 | item |
 | pinstripe jacket | 細條紋夾克 | ピンストライプジャケット | pinstripe_jacket | ek-005047 | torso (spans arms) | L1 | item |
 | pinstripe shirt | 細條紋襯衫 | ピンストライプシャツ | pinstripe_shirt | ek-004804 | torso | L1 | item |
 | pinstripe vest | 細條紋背心 | ピンストライプベスト | pinstripe_vest | ek-013234 | torso | L1 | item |
@@ -258,6 +266,7 @@ color-design).
 | vertical-striped jacket | 豎條紋夾克 | 垂直縞模様のジャケット | vertical-striped_jacket | ek-004826 | torso (spans arms) | L1 | variant |
 | vertical-striped shirt | 豎條紋襯衫 | 縦縞シャツ | vertical-striped_shirt | ek-002143 | torso | L1 | variant |
 | vertical-striped vest | 豎條紋背心 | 垂直ストライプベスト | vertical-striped_vest | ek-013353 | torso | L1 | variant |
+| redingote | 騎馬長外套 | ルダンゴト | unconfirmed | ek-014054 | torso (spans arms, legs) | L2 | whole outfit |
 
 ## Traditional garments
 
@@ -310,12 +319,13 @@ color-design).
 | print sarong | 印花紗籠 | — | print_sarong | ek-013636 | legs | L1 | item |
 | qixiong ruqun | 齊胸襦裙 | — | qixiong_ruqun | ek-012772 | torso | L1 | item |
 | right-over-left kimono | 左前和服（右襟壓左襟） | 左前 | right-over-left_kimono | ek-013808 | torso (spans arms, legs) | L1 | item |
+| safeguard | — | — | unconfirmed | ek-018030 | legs | L3 | item |
 | sarashi | 裹胸布 | さらし | sarashi | ek-006790 | torso | L1 | item |
 | sarong | 紗籠裙 | パレオ | sarong | ek-001570 | legs | L1 | item |
 | shihakusho | 死霸裝 | 死覇装 | shihakusho | ek-012286 | torso | L1 | item |
 | shiromuku | 白無垢 | 白無垢 | shiromuku | ek-013875 | torso | L1 | item |
 | sideless kimono | 側鏤空和服 | — | sideless_kimono | ek-007240 | torso (spans arms, legs) | L1 | item |
-| surcoat | 罩袍 | サーコート | surcoat | ek-006139 | torso | L1 | item |
+| surcoat | 罩袍 | サーコート | surcoat | ek-006139 | torso (spans legs) | L3 | item |
 | tabard | 無袖罩袍 | タバード | tabard | ek-001142 | torso | L1 | item |
 | taichou haori | 隊長羽織 | — | taichou_haori | ek-012773 | torso | L1 | item |
 | tangzhuang | 唐裝 | 唐装 | tangzhuang | ek-004040 | torso | L1 | item |
@@ -330,6 +340,7 @@ color-design).
 | hakama short skirt | 短款袴裙 | ハカマショートスカート | hakama_short_skirt | ek-001682 | legs | L1 | variant |
 | see-through sarong | 透視紗籠 | — | see-through_sarong | ek-012201 | legs | L1 | variant |
 | short kimono | 短和服 | ミニ着物 | short_kimono | ek-001599 | torso (spans arms, legs) | L1 | variant |
+| sideless surcoat | — | — | unconfirmed | ek-018029 | torso (spans legs) | L3 | variant |
 | sleeveless kimono | 無袖和服 | ノースリーブの着物 | sleeveless_kimono | ek-002565 | torso (spans arms, legs) | L1 | variant |
 | striped kimono | 條紋和服 | 縞模様の着物 | striped_kimono | ek-004329 | torso (spans arms, legs) | L1 | variant |
 | vertical-striped kimono | 豎條紋和服 | 垂直縞模様の着物 | vertical-striped_kimono | ek-006433 | torso (spans arms, legs) | L1 | variant |
@@ -394,6 +405,7 @@ color-design).
 | power armor | 動力裝甲 | パワードスーツ | power_armor | ek-002560 | torso | L2 | item |
 | power suit (metroid) | 動力服（銀河戰士） | パワースーツ（メトロイド） | power_suit_(metroid) | ek-012007 | torso | L2 | item |
 | practical female armor | 實用女性盔甲 | — | practical_female_armor | ek-012283 | torso | L2 | item |
+| pteruges | — | — | unconfirmed | ek-018017 | legs | L2 | item |
 | rerebrace | 上臂護甲 | リアブレイス | rerebrace | ek-012688 | torso | L2 | item |
 | sabaton | 腳甲 | サバトン | sabaton | ek-012488 | torso | L2 | item |
 | saiyan armor | 賽亞人戰鬥服 | 戦闘ジャケット | saiyan_armor | ek-005363 | torso | L2 | item |
@@ -406,6 +418,7 @@ color-design).
 | sode | 當世袖 | 袖 | sode | ek-003049 | arms | L2 | item |
 | spiked armor | 尖刺盔甲 | スパイクアーマー | spiked_armor | ek-013124 | torso | L2 | item |
 | spiked pauldrons | 尖刺護肩 | スパイクポールドロン | spiked_pauldrons | ek-012159 | arms | L2 | item |
+| tassets | — | — | unconfirmed | ek-018016 | legs | L2 | item |
 | vambraces | 前臂甲 | ヴァンブレイス | vambraces | ek-001366 | hands (spans arms) | L2 | item |
 | wrist guards | 護腕 | リストガード | wrist_guards | ek-004555 | hands (spans arms) | L2 | item |
 | single elbow pad | 單側護肘 | シングルエルボパッド | single_elbow_pad | ek-013548 | torso | L2 | variant |

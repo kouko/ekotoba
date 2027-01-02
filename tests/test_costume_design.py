@@ -149,8 +149,11 @@ def test_vocabulary_copy_set_matches_rule():
                 and not mother_tag(r).startswith("no_")
                 and not colour_variant(r)}
     rows = vocabulary_rows()
-    assert set(rows) == expected
-    assert len(rows) == 2234
+    # Overskirt-family exception (Chang 2027-01-02): enumerated ids
+    # copied even where the mother lexicon holds no tag.
+    exception = {i for i in OVERSKIRT_FAMILY if i not in expected}
+    assert set(rows) == expected | exception
+    assert len(rows) == 2234 + len(exception)
 
 
 def test_vocabulary_rows_match_mother_lexicon():
@@ -161,7 +164,9 @@ def test_vocabulary_rows_match_mother_lexicon():
             value = row["names"].get(lang)
             expected = value["value"] if value else "—"
             assert cell == expected.replace("|", "\\|"), lexicon_id
-        assert cells[3] == mother_tag(row).replace("|", "\\|"), lexicon_id
+        tag = mother_tag(row)
+        assert cells[3] == (tag.replace("|", "\\|") if tag
+                            else "unconfirmed"), lexicon_id
 
 
 def test_vocabulary_classification_values():
@@ -227,3 +232,94 @@ def test_vocabulary_spot_classification_and_files():
     assert by_tag["plaid_clothes"] == (
         "vocabulary-details-material.md", "any", "—", "material-pattern")
     assert by_tag["earrings"][1] == "head"
+
+
+# P0+P1+P2 of the 2027-01-02 overskirt-variants research, by lexicon
+# id; independently maintained here so a generator edit cannot quietly
+# drop a family term.
+OVERSKIRT_FAMILY = {
+    "ek-018015", "ek-002057", "ek-000636", "ek-004458", "ek-018016",
+    "ek-018017", "ek-014210", "ek-001570", "ek-018018", "ek-014068",
+    "ek-014075", "ek-014044", "ek-018019", "ek-018020", "ek-018021",
+    "ek-014517", "ek-014049", "ek-014221", "ek-018022", "ek-018023",
+    "ek-018024", "ek-018025", "ek-018026", "ek-014043", "ek-014045",
+    "ek-014047", "ek-018027", "ek-018028", "ek-014109", "ek-014054",
+    "ek-006139", "ek-018029", "ek-018030", "ek-018031",
+}
+
+
+def test_overskirt_family_in_both_skills_with_aligned_ids():
+    mother = {r["id"]: r for r in mother_clothing()}
+    rows = vocabulary_rows()
+    for lexicon_id in OVERSKIRT_FAMILY:
+        assert lexicon_id in mother, lexicon_id
+        assert lexicon_id in rows, lexicon_id
+        # No invented tags: unconfirmed exactly where mother has none.
+        if not mother_tag(mother[lexicon_id]):
+            assert rows[lexicon_id][3] == "unconfirmed", lexicon_id
+
+
+def test_overskirt_family_guide_levels_and_cautions():
+    text = (REFERENCES / "vocabulary-lower.md").read_text(encoding="utf-8")
+    guide = text.split("## Overskirt family guide", 1)[1]
+    for level in ("construction", "operation", "whole gown",
+                  "inner structure"):
+        assert level in guide, level
+    for caution in ("never front slit", "never call it polonaise",
+                    "silhouette only", "bring their bodice",
+                    "mutually exclusive"):
+        assert caution in guide, caution
+    # Every family term is named in the guide.
+    mother = {r["id"]: r for r in mother_clothing()}
+    for lexicon_id in OVERSKIRT_FAMILY:
+        en = mother[lexicon_id]["names"]["en"]["value"]
+        assert f"| {en} |" in guide, en
+
+
+def test_overskirt_do_not_collect_absent():
+    mother = mother_clothing()
+    en_names = {(r["names"].get("en") or {}).get("value", "").lower()
+                for r in mother}
+    for absent in ("surjupe", "jupon", "jupe", "robe ouverte",
+                   "irish polonaise", "french polonaise",
+                   "italian polonaise", "turkish polonaise",
+                   "piedmont gown", "milkmaid skirt", "pentes"):
+        assert absent not in en_names, absent
+    rows = vocabulary_rows()
+    terms = {cells[0].lower() for cells in rows.values()}
+    for absent in ("surjupe", "jupon", "jupe", "robe ouverte",
+                   "irish polonaise", "milkmaid skirt", "pentes"):
+        assert absent not in terms, absent
+    ja_names = {(r["names"].get("ja") or {}).get("value", "")
+                for r in mother}
+    assert "裾" not in ja_names
+    ko_names = {(r["names"].get("ko") or {}).get("value", "")
+                for r in mother}
+    assert "겉치마" not in ko_names
+
+
+def test_overskirt_family_levels_and_classification_pinned():
+    # Level per term and classification per row, independently
+    # maintained: a generator edit cannot silently re-level or
+    # re-classify a family term (classification is the skill copy's,
+    # and survives the mother gaining a tag).
+    guide = (REFERENCES / "vocabulary-lower.md").read_text(
+        encoding="utf-8").split("## Overskirt family guide", 1)[1]
+    levels = {}
+    for line in guide.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and cells[1].startswith("ek-"):
+            levels[cells[1]] = cells[3]
+    assert set(levels) == OVERSKIRT_FAMILY
+    for lexicon_id in ("ek-018019", "ek-018020", "ek-018025"):
+        assert levels[lexicon_id] == "operation", lexicon_id
+    for lexicon_id in ("ek-014049", "ek-014068", "ek-014075"):
+        assert levels[lexicon_id] == "inner structure", lexicon_id
+    for lexicon_id in ("ek-014044", "ek-018026", "ek-014054"):
+        assert levels[lexicon_id] == "whole gown", lexicon_id
+    rows = vocabulary_rows()
+    assert rows["ek-006139"][5:] == ["torso (spans legs)", "L3", "item"]
+    assert rows["ek-000636"][5:] == ["waist", "L3", "item"]
+    assert rows["ek-002057"][6] == "L3"
+    assert rows["ek-014517"][5:] == ["waist", "L3", "detail"]
+    assert rows["ek-018021"][5:] == ["legs", "L3", "variant"]

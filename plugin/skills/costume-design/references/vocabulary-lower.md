@@ -5,12 +5,17 @@ for waist, legs and feet rows: bottoms, dresses, footwear and hosiery. The copy 
 work; the mother lexicon keeps tag verification and cross-category
 lookup (sync rule in SKILL.md).
 
-Copy rule: tagged clothing terms only. Wearing-state terms are not
-copied, wherever the mother lexicon filed them (state stays prose;
+Copy rule: tagged clothing terms only, plus the enumerated
+overskirt-family exception in the family guide (vocabulary-lower.md):
+those construction, operation, whole-gown and inner-structure
+names are held even where the mother lexicon has
+no tag, and their tag cell reads `unconfirmed` — no tag is invented.
+Wearing-state terms are not copied,
+wherever the mother lexicon filed them (state stays prose;
 `toggle` owns switching), and colour
 variants whose base entry exists are not copied (colour belongs to
-color-design; the base entry stands here). Untagged terms stay in
-the mother lexicon.
+color-design; the base entry stands here). Other untagged terms stay
+in the mother lexicon.
 
 Part is the item's primary matrix part, with `spans` for secondary
 parts a cross-part item covers; never split or duplicate the item to
@@ -33,7 +38,12 @@ color-design).
 
 | Term (en) | zh | ja | danbooru_tag | Lexicon id | Part | Usual layer | Role |
 |---|---|---|---|---|---|---|---|
+| bustle | 巴斯爾裙墊 | バッスル | unconfirmed | ek-014075 | legs | L0 | detail |
+| crinoline | 克里諾林裙撐 | クリノリン | unconfirmed | ek-014068 | legs | L0 | detail |
+| pannier | 裙撐筐 | パニエ | unconfirmed | ek-014049 | legs | L0 | detail |
+| tablier front panel | — | — | unconfirmed | ek-018022 | legs | L3 | detail |
 | american flag dress | 美國國旗連衣裙 | — | american_flag_dress | ek-003381 | torso (spans legs) | L1 | item |
+| apron skirt | — | エプロンスカート | unconfirmed | ek-014221 | legs | L3 | item |
 | armored dress | 鎧甲連衣裙 | — | armored_dress | ek-001502 | torso (spans legs) | L1 | item |
 | armored skirt | 裝甲裙 | — | armored_skirt | ek-013469 | legs | L1 | item |
 | back-print panties | 背面印花內褲 | バックプリント | back-print_panties | ek-007458 | legs | L0 | item |
@@ -79,6 +89,7 @@ color-design).
 | impossible dress | 不可能的連衣裙 | 不可能なドレス | impossible_dress | ek-007188 | torso (spans legs) | L1 | item |
 | jeans | 牛仔褲 | ジーンズ | jeans | ek-000939 | legs | L1 | item |
 | jockstrap | 護襠 | ジョックストラップ | jockstrap | ek-007390 | legs | L1 | item |
+| kilt | 蘇格蘭裙 | キルト | unconfirmed | ek-018015 | legs | L1 | item |
 | lace panties | 蕾絲內褲 | レースパンティー | lace_panties | ek-007086 | legs | L0 | item |
 | layered dress | 多層連衣裙 | レイヤードドレス | layered_dress | ek-001552 | torso (spans legs) | L1 | item |
 | layered skirt | 層疊裙 | — | layered_skirt | ek-001594 | legs | L1 | item |
@@ -121,7 +132,7 @@ color-design).
 | satin panties | 緞面內褲 | サテンパンティー | satin_panties | ek-012740 | legs | L0 | item |
 | shorts | 短褲 | ショートパンツ | shorts | ek-000095 | legs | L1 | item |
 | shorts around one leg | 短褲褪到一條腿上 | 片足の周りのショーツ | shorts_around_one_leg | ek-007436 | legs | L1 | item |
-| showgirl skirt | 歌舞女郎裙 | ショーガールスカート | showgirl_skirt | ek-002057 | legs | L1 | item |
+| showgirl skirt | 歌舞女郎裙 | ショーガールスカート | showgirl_skirt | ek-002057 | legs | L3 | item |
 | side slit shorts | 側開叉短褲 | サイドスリットショーツ | side_slit_shorts | ek-005433 | legs | L1 | item |
 | sideless dress | 側鏤空連衣裙 | サイドオープンチャイナドレス | sideless_dress | ek-007442 | torso (spans legs) | L1 | item |
 | single-shoulder dress | 單肩連衣裙 | — | single-shoulder_dress | ek-012360 | torso (spans legs) | L1 | item |
@@ -141,10 +152,12 @@ color-design).
 | thong | 丁字褲 | Tバック | thong | ek-006767 | legs | L1 | item |
 | track pants | 田徑運動褲 | トラックパンツ | track_pants | ek-002439 | legs | L1 | item |
 | tube dress | 無肩帶連衣裙 | チューブドレス | tube_dress | ek-005170 | torso (spans legs) | L1 | item |
+| tunic skirt | — | — | unconfirmed | ek-018031 | legs | L3 | item |
 | tutu | 芭蕾舞短裙 | チュチュ | tutu | ek-005220 | legs | L1 | item |
 | two-sided dress | 雙面連衣裙 | — | two-sided_dress | ek-005309 | torso (spans legs) | L1 | item |
 | two-sided skirt | 雙面裙 | — | two-sided_skirt | ek-006076 | legs | L1 | item |
 | wedding dress | 婚紗 | ウェディングドレス | wedding_dress | ek-001175 | torso (spans legs) | L1 | item |
+| wrap skirt | 裹裙 | ラップスカート | unconfirmed | ek-014210 | legs | L1 | item |
 | yoga pants | 瑜伽褲 | ヨガウェア | yoga_pants | ek-003055 | legs | L1 | item |
 | zipper dress | 拉鏈連衣裙 | — | zipper_dress | ek-013135 | torso (spans legs) | L1 | item |
 | asymmetrical dress | 不對稱連衣裙 | — | asymmetrical_dress | ek-013986 | torso (spans legs) | L1 | variant |
@@ -176,6 +189,7 @@ color-design).
 | lace-trimmed skirt | 蕾絲邊短裙 | レーストリムスカート | lace-trimmed_skirt | ek-004763 | legs | L1 | variant |
 | long dress | 長連衣裙 | ロングドレス | long_dress | ek-000962 | torso (spans legs) | L1 | variant |
 | long skirt | 長裙 | ロングスカート | long_skirt | ek-000827 | legs | L1 | variant |
+| looped-up overskirt | — | — | unconfirmed | ek-018020 | legs | L3 | variant |
 | lowleg panties | 低腰內褲 | ローライズパンツ | lowleg_panties | ek-006968 | legs | L0 | variant |
 | lowleg pants | 低腰褲 | ローライズパンツ | lowleg_pants | ek-005520 | legs | L1 | variant |
 | lowleg skirt | 低腰裙 | — | lowleg_skirt | ek-012511 | legs | L1 | variant |
@@ -185,6 +199,8 @@ color-design).
 | microskirt | 微型裙 | マイクロミニスカート | microskirt | ek-006818 | legs | L1 | variant |
 | miniskirt | 迷你裙 | ミニスカート | miniskirt | ek-000151 | legs | L1 | variant |
 | off-shoulder dress | 露肩連衣裙 | オフショルダードレス | off-shoulder_dress | ek-001023 | torso (spans legs) | L1 | variant |
+| open-front overskirt | — | — | unconfirmed | ek-018021 | legs | L3 | variant |
+| panelled overskirt | — | — | unconfirmed | ek-018023 | legs | L3 | variant |
 | plaid dress | 格紋連衣裙 | — | plaid_dress | ek-002775 | torso (spans legs) | L1 | variant |
 | plaid panties | 格子內褲 | 格子縞のパンティー | plaid_panties | ek-007378 | legs | L0 | variant |
 | plaid pants | 格子褲 | 格子縞のズボン | plaid_pants | ek-004044 | legs | L1 | variant |
@@ -200,8 +216,10 @@ color-design).
 | see-through dress | 透明連衣裙 | — | see-through_dress | ek-007046 | torso (spans legs) | L1 | variant |
 | see-through panties | 透視內褲 | — | see-through_panties | ek-012373 | legs | L0 | variant |
 | see-through skirt | 透明裙子 | — | see-through_skirt | ek-007125 | legs | L1 | variant |
+| separate hanging panels | — | — | unconfirmed | ek-018024 | legs | L3 | variant |
 | short dress | 短連衣裙 | ミニドレス | short_dress | ek-000394 | torso (spans legs) | L1 | variant |
 | short shorts | 超短褲 | — | short_shorts | ek-000257 | legs | L1 | variant |
+| side-tie skirt | — | — | unconfirmed | ek-018018 | legs | L1 | variant |
 | side-tie panties | 側繫帶內褲 | 紐パン | side-tie_panties | ek-006751 | legs | L0 | variant |
 | single pantsleg | 單邊長褲 | シングルパンツスレッグ | single_pantsleg | ek-004188 | legs | L1 | variant |
 | sleeveless dress | 無袖連衣裙 | ノースリーブワンピース | sleeveless_dress | ek-000243 | torso (spans legs) | L1 | variant |
@@ -213,14 +231,21 @@ color-design).
 | striped pants | 條紋褲 | ストライプ柄パンツ | striped_pants | ek-003054 | legs | L1 | variant |
 | striped shorts | 條紋短褲 | ストライプショートパンツ | striped_shorts | ek-004222 | legs | L1 | variant |
 | striped skirt | 條紋裙 | ストライプスカート | striped_skirt | ek-002422 | legs | L1 | variant |
+| swagged overskirt | — | — | unconfirmed | ek-018019 | legs | L3 | variant |
 | tight dress | 緊身連衣裙 | タイトワンピ | tight_dress | ek-005175 | torso (spans legs) | L1 | variant |
 | tight pants | 緊身褲 | タイトパンツ | tight_pants | ek-002738 | legs | L1 | variant |
+| tucked-up overskirt | — | — | unconfirmed | ek-018025 | legs | L3 | variant |
 | turtleneck dress | 高領連衣裙 | — | turtleneck_dress | ek-003430 | torso (spans legs) | L1 | variant |
 | vertical-striped dress | 豎條紋連衣裙 | — | vertical-striped_dress | ek-002746 | torso (spans legs) | L1 | variant |
 | vertical-striped panties | 豎條紋內褲 | 垂直縞模様のパンティー | vertical-striped_panties | ek-013411 | legs | L0 | variant |
 | vertical-striped pants | 豎條紋長褲 | 垂直縞模様のズボン | vertical-striped_pants | ek-005531 | legs | L1 | variant |
 | vertical-striped shorts | 豎條紋短褲 | 垂直縞模様のショートパンツ | vertical-striped_shorts | ek-006343 | legs | L1 | variant |
 | vertical-striped skirt | 豎條紋裙子 | 垂直縞模様のスカート | vertical-striped_skirt | ek-003746 | legs | L1 | variant |
+| mantua | 曼圖亞長裙 | マンチュア | unconfirmed | ek-014047 | torso (spans legs) | L1 | whole outfit |
+| robe à l'anglaise | 英式長裙 | ローブ・ア・ラングレーズ | unconfirmed | ek-014045 | torso (spans legs) | L1 | whole outfit |
+| robe à la française | 法式宮廷長裙 | ローブ・ア・ラ・フランセーズ | unconfirmed | ek-014043 | torso (spans legs) | L1 | whole outfit |
+| robe à la polonaise | 波蘭式長裙 | ローブ・ア・ラ・ポロネーズ | unconfirmed | ek-014044 | torso (spans legs) | L1 | whole outfit |
+| sacque | 寬身女袍 | — | unconfirmed | ek-018026 | torso (spans legs) | L1 | whole outfit |
 
 ## Footwear and hosiery
 
@@ -390,3 +415,44 @@ color-design).
 | vertical-striped pantyhose | 豎條紋連褲襪 | 垂直縞模様のパンスト | vertical-striped_pantyhose | ek-003956 | legs (spans feet) | L0 | variant |
 | vertical-striped socks | 豎條紋襪子 | 垂直縞模様の靴下 | vertical-striped_socks | ek-006017 | feet | L0 | variant |
 | vertical-striped thighhighs | 豎條紋過膝襪 | — | vertical-striped_thighhighs | ek-002121 | legs (spans feet) | L0 | variant |
+
+## Overskirt family guide
+
+The overskirt family spans four levels; mixing them unmarked pollutes selection. Construction terms name a cut. Operation terms name what is done to a base skirt (swagged, looped-up, tucked-up) and need that base skirt named too. Whole-gown terms bring their bodice with them; for the skirt effect alone, use the operation or construction term. Inner-structure terms sit under the skirt and give silhouette only. Rows stand in the garment-family files named in the guide; a tag cell reading `unconfirmed` means the mother lexicon holds no tag and none is invented.
+
+| Term (en) | Lexicon id | Row file | Level | Selection caution |
+|---|---|---|---|---|
+| kilt | ek-018015 | vocabulary-lower.md | construction | kilt: flat front aprons over side/back pleats; women's plaid skirts are often filed separately, so name the pleats and straps |
+| showgirl skirt | ek-002057 | vocabulary-lower.md | construction | showgirl skirt: sides and back only, front fully open over a leotard-like bottom; mutually exclusive with overskirt over a separate skirt |
+| pelvic curtain | ek-000636 | vocabulary-details-material.md | construction | pelvic curtain (maedare): front/back rectangular hanging panels; the front-panel word of the family |
+| kusazuri | ek-004458 | vocabulary-torso.md | construction | kusazuri: segmented hanging armour skirt; panel count is a design parameter |
+| tassets | ek-018016 | vocabulary-torso.md | construction | tassets: separate thigh plates under the faulds |
+| pteruges | ek-018017 | vocabulary-torso.md | construction | pteruges: strip skirt of a classical cuirass; teaching-level sources, mark confidence low |
+| wrap skirt | ek-014210 | vocabulary-lower.md | construction | wrap skirt: one panel wraps and ties; tagging practice is conservative, corpus may understate it |
+| sarong | ek-001570 | vocabulary-torso.md | construction | sarong: unshaped rectangle tied at the hip, unlike the cut wrap skirt |
+| side-tie skirt | ek-018018 | vocabulary-lower.md | construction | side-tie skirt: wrap closure tied at one side |
+| crinoline | ek-014068 | vocabulary-lower.md | inner structure | crinoline: full cage under the skirt; gives silhouette only, not an overskirt part |
+| bustle | ek-014075 | vocabulary-lower.md | inner structure | bustle: rear pad or half-cage; the visible pouf and front apron are separate drapery, name both |
+| robe à la polonaise | ek-014044 | vocabulary-lower.md | whole gown | robe à la polonaise: one-piece bodice plus swagged overskirt; for the skirt effect alone use swagged overskirt |
+| swagged overskirt | ek-018019 | vocabulary-lower.md | operation | swagged overskirt: cords draw the skirt into three swags over the underskirt |
+| looped-up overskirt | ek-018020 | vocabulary-lower.md | operation | looped-up overskirt (retroussée): lifted by loops; an operation over a base skirt, not a cut |
+| open-front overskirt | ek-018021 | vocabulary-lower.md | construction | open-front overskirt: whole front open over the underskirt panel; never front slit, which is a line |
+| peplum | ek-014517 | vocabulary-details-material.md | construction | peplum: short flared waist panel to the upper thigh; longer than mid-thigh it is an overskirt, and it pulls a modern top with it |
+| pannier | ek-014049 | vocabulary-lower.md | inner structure | pannier: side hip cages, flat front and back; silhouette only (the Japanese name covers any skirt support, wider than this) |
+| apron skirt | ek-014221 | vocabulary-lower.md | construction | apron skirt: front-only overskirt panel; the phrase has a recorded generation failure (the top turned into an apron), prefer tablier wording |
+| tablier front panel | ek-018022 | vocabulary-lower.md | construction | tablier front panel: apron panel sewn into the waistband, overskirt draping to sides and back |
+| panelled overskirt | ek-018023 | vocabulary-lower.md | construction | panelled overskirt: sewn gore panels shape the volume; panels do not swing separately |
+| separate hanging panels | ek-018024 | vocabulary-lower.md | construction | separate hanging panels: waist-fixed panels swinging independently, the cloth war-skirt form |
+| tucked-up overskirt | ek-018025 | vocabulary-lower.md | operation | tucked-up overskirt: hem tucked into the waistband; an operation with no historical name, never call it polonaise |
+| sacque | ek-018026 | vocabulary-lower.md | whole gown | sacque: sack-back pleats to the ground over panniers; same gown as robe à la française — pick one name, never both |
+| robe à la française | ek-014043 | vocabulary-lower.md | whole gown | robe à la française: open front over stomacher and petticoat, Watteau back pleats, pannier width |
+| robe à l'anglaise | ek-014045 | vocabulary-lower.md | whole gown | robe à l'anglaise: fitted-back open robe over a decorated petticoat |
+| mantua | ek-014047 | vocabulary-lower.md | whole gown | mantua: one-piece gown, front edges drawn back into drapery at the waist |
+| casaquin | ek-018027 | vocabulary-torso.md | whole gown | casaquin: hip-length fitted jacket with back pleats and flared skirt over a separate petticoat |
+| pet-en-l'air | ek-018028 | vocabulary-torso.md | whole gown | pet-en-l'air: short sack-back jacket over a separate petticoat |
+| caraco | ek-014109 | vocabulary-torso.md | whole gown | caraco: fitted jacket flaring below the waist over a separate petticoat; casaquin group |
+| redingote | ek-014054 | vocabulary-torso.md | whole gown | redingote: coat logic, lapels and buttons, front fully open over the inner skirt |
+| surcoat | ek-006139 | vocabulary-torso.md | construction | surcoat: shoulder-anchored front/back panels, sides open; brings the torso with it |
+| sideless surcoat | ek-018029 | vocabulary-torso.md | construction | sideless surcoat: armholes open shoulder to hip over the gown beneath |
+| safeguard | ek-018030 | vocabulary-torso.md | construction | safeguard: wrap-around riding overskirt over skirt or breeches |
+| tunic skirt | ek-018031 | vocabulary-lower.md | construction | tunic skirt: tunic-cut outer layer shorter than the underskirt |

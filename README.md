@@ -13,7 +13,7 @@ ekotoba is a visual vocabulary plugin for Claude Code, Codex, and Antigravity (a
 - Expand motifs with visual and non-visual settings
 - Search and verify dataset content
 
-**Dataset**: 15,045 vocabulary entries in 17 categories, 1,627 stock characters, 1,373 creators
+**Dataset**: 15,062 vocabulary entries in 17 categories, 1,627 stock characters, 1,373 creators
 - 1012 style records; 149 common styles verified; a further 43 styles have only their traits verified
 - 2614 verified composition, lighting, photography, colour scheme, colour name, design, clothing and hair vocabulary entries
 - 133 verified creators

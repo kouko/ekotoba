@@ -5,12 +5,17 @@ for detail entries for trims, fastenings and construction parts, and material-pa
 work; the mother lexicon keeps tag verification and cross-category
 lookup (sync rule in SKILL.md).
 
-Copy rule: tagged clothing terms only. Wearing-state terms are not
-copied, wherever the mother lexicon filed them (state stays prose;
+Copy rule: tagged clothing terms only, plus the enumerated
+overskirt-family exception in the family guide (vocabulary-lower.md):
+those construction, operation, whole-gown and inner-structure
+names are held even where the mother lexicon has
+no tag, and their tag cell reads `unconfirmed` — no tag is invented.
+Wearing-state terms are not copied,
+wherever the mother lexicon filed them (state stays prose;
 `toggle` owns switching), and colour
 variants whose base entry exists are not copied (colour belongs to
-color-design; the base entry stands here). Untagged terms stay in
-the mother lexicon.
+color-design; the base entry stands here). Other untagged terms stay
+in the mother lexicon.
 
 Part is the item's primary matrix part, with `spans` for secondary
 parts a cross-part item covers; never split or duplicate the item to
@@ -196,7 +201,7 @@ color-design).
 | pankou | 盤扣 | — | pankou | ek-012313 | torso | L1 | detail |
 | patch | 補丁 | パッチ | patch | ek-003652 | torso | L1 | detail |
 | peaked lapels | 戧駁領 | — | peaked_lapels | ek-013626 | torso | L1 | detail |
-| pelvic curtain | 胯部布簾 | 前垂れ | pelvic_curtain | ek-000636 | waist | L1 | detail |
+| peplum | — | ペプラム | unconfirmed | ek-014517 | waist | L3 | detail |
 | pink sleeves | 粉色袖子 | ピンクの袖 | pink_sleeves | ek-003204 | arms | L1 | detail |
 | pink trim | 粉色飾邊 | ピンクのトリム | pink_trim | ek-011919 | torso | L1 | detail |
 | plaid lapels | 格紋翻領 | — | plaid_lapels | ek-012747 | torso | L1 | detail |
@@ -308,6 +313,7 @@ color-design).
 | yellow trim | 黃色滾邊 | — | yellow_trim | ek-005750 | torso | L1 | detail |
 | zipper | 拉鏈 | ジッパー | zipper | ek-000751 | torso | L1 | detail |
 | zipper pull tab | 拉鏈拉頭 | — | zipper_pull_tab | ek-001279 | torso | L1 | detail |
+| pelvic curtain | 胯部布簾 | 前垂れ | pelvic_curtain | ek-000636 | waist | L3 | item |
 
 ## Pattern and fabric
 

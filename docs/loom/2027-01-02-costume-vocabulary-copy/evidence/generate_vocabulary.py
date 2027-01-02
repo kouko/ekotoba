@@ -134,6 +134,133 @@ OVERRIDES = {
     "detached_hood": ("head", "L2", "detail"),
 }
 
+# Overskirt family (Chang 2027-01-02): P0+P1+P2 of the overskirt
+# variants research, copied as a named exception to the tagged-only
+# rule. id -> (level, part, usual layer, role, caution). Levels:
+# construction / operation / whole gown / inner structure. Rows
+# already copied by the tagged rule keep their rule classification;
+# the guide in vocabulary-lower.md lists every family term.
+FAMILY = {
+    # P0
+    "ek-018015": ("construction", "legs", "L1", "item",
+                  "kilt: flat front aprons over side/back pleats; "
+                  "women's plaid skirts are often filed separately, "
+                  "so name the pleats and straps"),
+    "ek-002057": ("construction", "legs", "L3", "item",
+                  "showgirl skirt: sides and back only, front fully "
+                  "open over a leotard-like bottom; mutually exclusive "
+                  "with overskirt over a separate skirt"),
+    "ek-000636": ("construction", "waist", "L3", "item",
+                  "pelvic curtain (maedare): front/back rectangular "
+                  "hanging panels; the front-panel word of the family"),
+    "ek-004458": ("construction", "legs", "L2", "item",
+                  "kusazuri: segmented hanging armour skirt; panel "
+                  "count is a design parameter"),
+    "ek-018016": ("construction", "legs", "L2", "item",
+                  "tassets: separate thigh plates under the faulds"),
+    "ek-018017": ("construction", "legs", "L2", "item",
+                  "pteruges: strip skirt of a classical cuirass; "
+                  "teaching-level sources, mark confidence low"),
+    "ek-014210": ("construction", "legs", "L1", "item",
+                  "wrap skirt: one panel wraps and ties; tagging "
+                  "practice is conservative, corpus may understate it"),
+    "ek-001570": ("construction", "legs", "L1", "item",
+                  "sarong: unshaped rectangle tied at the hip, "
+                  "unlike the cut wrap skirt"),
+    "ek-018018": ("construction", "legs", "L1", "variant",
+                  "side-tie skirt: wrap closure tied at one side"),
+    "ek-014068": ("inner structure", "legs", "L0", "detail",
+                  "crinoline: full cage under the skirt; gives "
+                  "silhouette only, not an overskirt part"),
+    "ek-014075": ("inner structure", "legs", "L0", "detail",
+                  "bustle: rear pad or half-cage; the visible pouf "
+                  "and front apron are separate drapery, name both"),
+    # P1 (no tag in the mother lexicon; rows read unconfirmed)
+    "ek-014044": ("whole gown", "torso (spans legs)", "L1",
+                  "whole outfit",
+                  "robe à la polonaise: one-piece bodice plus "
+                  "swagged overskirt; for the skirt effect alone use "
+                  "swagged overskirt"),
+    "ek-018019": ("operation", "legs", "L3", "variant",
+                  "swagged overskirt: cords draw the skirt into "
+                  "three swags over the underskirt"),
+    "ek-018020": ("operation", "legs", "L3", "variant",
+                  "looped-up overskirt (retroussée): lifted by "
+                  "loops; an operation over a base skirt, not a cut"),
+    "ek-018021": ("construction", "legs", "L3", "variant",
+                  "open-front overskirt: whole front open over the "
+                  "underskirt panel; never front slit, which is a line"),
+    "ek-014517": ("construction", "waist", "L3", "detail",
+                  "peplum: short flared waist panel to the upper "
+                  "thigh; longer than mid-thigh it is an overskirt, "
+                  "and it pulls a modern top with it"),
+    "ek-014049": ("inner structure", "legs", "L0", "detail",
+                  "pannier: side hip cages, flat front and back; "
+                  "silhouette only (the Japanese name covers any "
+                  "skirt support, wider than this)"),
+    "ek-014221": ("construction", "legs", "L3", "item",
+                  "apron skirt: front-only overskirt panel; the "
+                  "phrase has a recorded generation failure (the top "
+                  "turned into an apron), prefer tablier wording"),
+    "ek-018022": ("construction", "legs", "L3", "detail",
+                  "tablier front panel: apron panel sewn into the "
+                  "waistband, overskirt draping to sides and back"),
+    "ek-018023": ("construction", "legs", "L3", "variant",
+                  "panelled overskirt: sewn gore panels shape the "
+                  "volume; panels do not swing separately"),
+    "ek-018024": ("construction", "legs", "L3", "variant",
+                  "separate hanging panels: waist-fixed panels "
+                  "swinging independently, the cloth war-skirt form"),
+    "ek-018025": ("operation", "legs", "L3", "variant",
+                  "tucked-up overskirt: hem tucked into the "
+                  "waistband; an operation with no historical name, "
+                  "never call it polonaise"),
+    # P2 (whole gown / obscure historical; bodice comes with them)
+    "ek-018026": ("whole gown", "torso (spans legs)", "L1",
+                  "whole outfit",
+                  "sacque: sack-back pleats to the ground over "
+                  "panniers; same gown as robe à la française — "
+                  "pick one name, never both"),
+    "ek-014043": ("whole gown", "torso (spans legs)", "L1",
+                  "whole outfit",
+                  "robe à la française: open front over stomacher "
+                  "and petticoat, Watteau back pleats, pannier width"),
+    "ek-014045": ("whole gown", "torso (spans legs)", "L1",
+                  "whole outfit",
+                  "robe à l'anglaise: fitted-back open robe over a "
+                  "decorated petticoat"),
+    "ek-014047": ("whole gown", "torso (spans legs)", "L1",
+                  "whole outfit",
+                  "mantua: one-piece gown, front edges drawn back "
+                  "into drapery at the waist"),
+    "ek-018027": ("whole gown", "torso (spans legs)", "L2", "item",
+                  "casaquin: hip-length fitted jacket with back "
+                  "pleats and flared skirt over a separate petticoat"),
+    "ek-018028": ("whole gown", "torso (spans legs)", "L2", "item",
+                  "pet-en-l'air: short sack-back jacket over a "
+                  "separate petticoat"),
+    "ek-014109": ("whole gown", "torso (spans legs)", "L2", "item",
+                  "caraco: fitted jacket flaring below the waist "
+                  "over a separate petticoat; casaquin group"),
+    "ek-014054": ("whole gown", "torso (spans arms, legs)", "L2",
+                  "whole outfit",
+                  "redingote: coat logic, lapels and buttons, front "
+                  "fully open over the inner skirt"),
+    "ek-006139": ("construction", "torso (spans legs)", "L3", "item",
+                  "surcoat: shoulder-anchored front/back panels, "
+                  "sides open; brings the torso with it"),
+    "ek-018029": ("construction", "torso (spans legs)", "L3",
+                  "variant",
+                  "sideless surcoat: armholes open shoulder to hip "
+                  "over the gown beneath"),
+    "ek-018030": ("construction", "legs", "L3", "item",
+                  "safeguard: wrap-around riding overskirt over "
+                  "skirt or breeches"),
+    "ek-018031": ("construction", "legs", "L3", "item",
+                  "tunic skirt: tunic-cut outer layer shorter than "
+                  "the underskirt"),
+}
+
 
 def load():
     return [json.loads(line)
@@ -326,6 +453,9 @@ def role_of(row):
 
 
 def classify(row):
+    if row["id"] in FAMILY:
+        _, part, layer, role, _ = FAMILY[row["id"]]
+        return part, layer, role
     part, layer, role = part_of(row), layer_of(row), role_of(row)
     override = OVERRIDES.get(tag(row))
     if override:
@@ -345,12 +475,17 @@ for {scope}. The copy in this skill is authoritative for costume
 work; the mother lexicon keeps tag verification and cross-category
 lookup (sync rule in SKILL.md).
 
-Copy rule: tagged clothing terms only. Wearing-state terms are not
-copied, wherever the mother lexicon filed them (state stays prose;
+Copy rule: tagged clothing terms only, plus the enumerated
+overskirt-family exception in the family guide (vocabulary-lower.md):
+those construction, operation, whole-gown and inner-structure
+names are held even where the mother lexicon has
+no tag, and their tag cell reads `unconfirmed` — no tag is invented.
+Wearing-state terms are not copied,
+wherever the mother lexicon filed them (state stays prose;
 `toggle` owns switching), and colour
 variants whose base entry exists are not copied (colour belongs to
-color-design; the base entry stands here). Untagged terms stay in
-the mother lexicon.
+color-design; the base entry stands here). Other untagged terms stay
+in the mother lexicon.
 
 Part is the item's primary matrix part, with `spans` for secondary
 parts a cross-part item covers; never split or duplicate the item to
@@ -387,6 +522,13 @@ def main():
              or tag(r).startswith(ABSENCE_PREFIX)]
     colour = [r for r in tagged if colour_variant(r)]
     keep = [r for r in tagged if r not in state and not colour_variant(r)]
+    by_id = {r["id"]: r for r in rows}
+    missing = [i for i in FAMILY if i not in by_id]
+    if missing:
+        raise SystemExit(f"FAMILY ids missing from mother lexicon: "
+                         f"{missing}; collect them there first")
+    exception = [by_id[i] for i in FAMILY if by_id[i] not in keep]
+    keep = keep + exception
 
     by_file = {}
     for row in keep:
@@ -406,19 +548,49 @@ def main():
             section_rows = sections.get(section, [])
             lines += [f"## {section}", "", HEADER.rstrip("\n")]
             for row in sorted(section_rows,
-                              key=lambda r: (classify(r)[2], tag(r))):
+                              key=lambda r: (classify(r)[2], tag(r) or name(r, "en"))):
                 part, layer, role = classify(row)
                 lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
                     cell(name(row, "en")), cell(name(row, "zh")),
-                    cell(name(row, "ja")), cell(tag(row)), row["id"],
+                    cell(name(row, "ja")),
+                    cell(tag(row)) if tag(row) else "unconfirmed",
+                    row["id"],
                     part, layer, role))
+            lines.append("")
+        if filename == "vocabulary-lower.md":
+            lines += ["## Overskirt family guide", "",
+                      "The overskirt family spans four levels; mixing "
+                      "them unmarked pollutes selection. Construction "
+                      "terms name a cut. Operation terms name what is "
+                      "done to a base skirt (swagged, looped-up, "
+                      "tucked-up) and need that base skirt named too. "
+                      "Whole-gown terms bring their bodice with them; "
+                      "for the skirt effect alone, use the operation "
+                      "or construction term. Inner-structure terms "
+                      "sit under the skirt and give silhouette only. "
+                      "Rows stand in the garment-family files named in the "
+                      "guide; "
+                      "a tag cell reading `unconfirmed` means the "
+                      "mother lexicon holds no tag and none is "
+                      "invented.", "",
+                      "| Term (en) | Lexicon id | Row file | Level | "
+                      "Selection caution |",
+                      "|---|---|---|---|---|"]
+            for lexicon_id, (level, _p, _l, _r, caution) in \
+                    FAMILY.items():
+                row_file = FILES[by_id[lexicon_id]
+                                 ["subcategory"]["value"]][0]
+                lines.append("| {} | {} | {} | {} | {} |".format(
+                    cell(name(by_id[lexicon_id], "en")), lexicon_id,
+                    row_file, level, caution))
             lines.append("")
         (OUT / filename).write_text("\n".join(lines))
 
     print(f"clothing terms: {len(rows)}; tagged: {len(tagged)}; "
-          f"untagged (not copied): {len(rows) - len(tagged)}")
+          f"untagged: {len(rows) - len(tagged)}")
     print(f"wearing-state excluded: {len(state)}; "
           f"colour variants with base excluded: {len(colour)}; "
+          f"overskirt-family exception rows: {len(exception)}; "
           f"copied: {len(keep)}")
     for sub in sorted(FILES):
         total = sum(1 for r in tagged if r["subcategory"]["value"] == sub)
