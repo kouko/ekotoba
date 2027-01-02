@@ -68,9 +68,9 @@ agy plugin install https://github.com/kouko/ekotoba
 | `character-design` | キャラクターを 4 段階でデザイン：人物と魅力 → ラフ案 → 案の選択と発展 → 細部の詰めと検証；`characters/<名前>.md` に保存；タグ検索に visual-lexicon を使用 |
 | `appearance-design` | 物語なしで顔・各パーツ・髪型全体を文字で調和させる；出典・条件・限界つきの構成の手がかりを厳選したカタログを参照；基本表情と代表的なポーズは任意で、通常のキャラクター設定ファイルとして保存可能；画像や画像用プロンプトは生成しない；物語や衣装は character-design か costume-design に任せる |
 | `costume-design` | キャラクター用でも独立アイデア用でも衣装をデザイン／修正；新しい衣装、シルエット、ディテール層の追加；visual-lexicon の語彙・タグ検索を使用；character-design から呼び出し可能 |
-| `color-design` | 横断的な配色デザインと色替え比較；専門リファレンス 6 モジュール、重ねられる 4 ストラテジー、1〜N 色の柔軟性、4 つのチェック；オフライン パレットコーパス（パレット 1,609 組＋日本・中国伝統色 372 色）；`palettes/<名前>.md` として保存；costume-design と character-design から呼び出し可能 |
-| `concept-design` | 絵のアイデアひとつを、物語・感情・小物・構図・光・色を含む一枚の文字設定へ発展；AI 補完部分とユーザー決定部分を明示；`scenes/<タイトル>.md` に保存；タグ検索に visual-lexicon を使用 |
-| `motif-expansion` | 独立した厳格カプセル化の代替展開レイヤー：視覚要素（第一の参照源は visual-lexicon、ユーザー入力と Web 検索も可）と非視覚の設定（性格、行動原理、習慣）に対応；中核用語を定義；カテゴリごとに既定で 3 方向を提示；appearance-design、costume-design、concept-design から呼び出し可能 |
+| `color-design` | 横断的な配色デザインと色替え比較；専門リファレンス 6 モジュール、重ねられる 4 ストラテジー、1〜N 色の柔軟性、4 つのチェック；オフライン パレットコーパス（パレット 1,609 組＋日本・中国伝統色 372 色）；`palettes/<名前>.md` として保存；costume-design、character-design、picture-design から呼び出し可能 |
+| `picture-design` | 絵のアイデアひとつを、物語・感情・小物・構図・光・色を含む一枚の文字設定へ発展；AI 補完部分とユーザー決定部分を明示；`scenes/<タイトル>.md` に保存；タグ検索に visual-lexicon を使用 |
+| `motif-expansion` | 独立した厳格カプセル化の代替展開レイヤー：視覚要素（第一の参照源は visual-lexicon、ユーザー入力と Web 検索も可）と非視覚の設定（性格、行動原理、習慣）に対応；中核用語を定義；カテゴリごとに既定で 3 方向を提示；appearance-design、costume-design、picture-design から呼び出し可能 |
 | `design-flow` | デザイン系スキルが共有する薄い進行役：成功基準つきのブリーフ、判定つきのステージゲート、判断記録、変更の規律；ドメインスキルからも、複数アセットをまたぐプロジェクトで直接も使用可能；アセット自体は設計しない |
 
 ---

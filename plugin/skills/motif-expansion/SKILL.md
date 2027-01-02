@@ -27,7 +27,7 @@ Before running the workflow, keep these exact terms and distinctions in mind:
 ### Two Entry Streams（兩種起手流派）
 
 - **Stream A — Character / Performance-first（キャラクター／演出優先派）**: Start from the core charm, silhouette, and memorable hook, then retrofit *reality*（リアリティ）details (wear, material, backstory) to make the hook believable. Typically used by `character-design`.
-- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then explore expression from that grounded base; deliberate deviation (*keren-mi* / *gap*) is optional when it serves the brief. Typically used by `concept-design`.
+- **Stream B — World / Setting-first（世界観／考拠優先派）**: Establish era, climate, culture, and functional rules first, then explore expression from that grounded base; deliberate deviation (*keren-mi* / *gap*) is optional when it serves the brief. Typically used by `picture-design`.
 
 ## 2. Information Sources（資料來源優先序）
 

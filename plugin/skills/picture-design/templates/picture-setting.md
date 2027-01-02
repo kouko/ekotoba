@@ -20,6 +20,7 @@ For the AI. Remove every comment from the finished file.
 | 標題 | | | 還沒決定 | — |
 | 用途（可省略） | | | 還沒決定 | — |
 | 想要的感受 | | | 還沒決定 | — |
+| 避免誤讀（可省略） | | | 還沒決定 | — |
 
 ## 故事（可省略）
 

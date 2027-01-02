@@ -16,7 +16,7 @@ Accept whatever detail the user or caller already has — never force an unneces
 | **1. Mood / theme only** | Era, mood, or keywords with no target object yet (e.g. 「大正浪漫帶一點神秘感」) | Return 2–3 concept palettes (optionally calling `motif-expansion` first if concrete visual carriers are missing). |
 | **2. Early-stage rough target** | Rough object without finalized cut/details (e.g. portrait, haori, 4-person team) | Map palettes to coarse structural slots for low-cost colour exploration. |
 | **3. Locked target colourways** | Concrete garment, outfit, or character with fixed cut and fabrics | Lock structure and finishes; generate 2–3 distinct colourway variants for side-by-side comparison. |
-| **4. Sibling-skill Context Lock** | Invoked by `costume-design`, `character-design`, `appearance-design`, or optional `concept-design` | Honor supplied hard constraints and return the settled palette plus 4-check results directly to the caller (no `palettes/` file saved unless requested). |
+| **4. Sibling-skill Context Lock** | Invoked by `costume-design`, `character-design`, `appearance-design`, or `picture-design` | Honor supplied hard constraints and return the settled palette plus 4-check results directly to the caller (no `palettes/` file saved unless requested). |
 
 ## 4-layer composable stacking (`1..N` unrestricted colours)
 

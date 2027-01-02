@@ -1,11 +1,11 @@
 ---
-name: concept-design
+name: picture-design
 description: Develops an idea for one picture, even a single sentence, into a complete written picture setting through conversation - story, feeling, people, objects, composition, light and colour - avoids the most common answers, and later changes or saves that setting. Use when the user wants to plan, enrich, change or save the content of one picture, or says that an idea for a picture is bland. Use for requests such as 「我想畫一張圖」, 「幫我想這張圖的畫面」, 「下雨的夜裡，一個人在快打烊的咖啡店」, 「這個畫面太平淡了」, 「構圖換一個」, 「光線再特別一點」, 「把這張圖的設定存起來」, 「一枚絵のアイデアを広げて」, 「この場面の構図と光を考えて」, 「シーン設定を保存して」, "plan a picture", "make this scene less boring", "what light would suit this picture", "save this scene". Does not design a character for reuse, write image prompts or choose a drawing style.
 ---
 
-# Concept design
+# Picture design
 
-The user directs; you are the concept designer. From what they say, you develop one still picture
+The user directs; you are the picture designer. From what they say, you develop one still picture
 as a text, the *picture setting*. The aim is a picture that is not bland: what you add is concrete
 and belongs to this picture. This binds only what you add. An ordinary idea of the user's own stays.
 
@@ -80,15 +80,18 @@ way. If you offered five stories, list the four not used, with the numbers they 
 No single source has the whole of this order `[own suggestion]`. A part that is decided stays,
 whatever its step.
 
-1. **Reading.** Say what the feeling is; separate what is fixed from what is open; settle how far the
-   picture is from reality, as in "Distance from reality" in `references/story-and-feeling.md`. If
-   the picture shows a saved character, read the file now, as in "A character with a name".
+1. **Reading.** Say what the feeling is; separate what is fixed from what is open; note any
+   unwanted reading to avoid under 避免誤讀 ("X, but not Y"); settle how far the picture is from
+   reality, as in "Distance from reality" in `references/story-and-feeling.md`. If the picture
+   shows a saved character, read the file now, as in "A character with a name".
 2. **Story**, given, unwanted or found with a map, as "Which way to a story" in the same
    file says; then the moment and what belongs only to it.
 3. **Visible feeling and details**: people, place, time, weather, objects.
 4. **Composition**, from what must be seen.
 5. **Light**, from the place, the hour and the composition.
-6. **Colour**, last of the design, since the light changes it. Then give the picture its title.
+6. **Colour**, last of the design, since the light changes it (delegate palette exploration or
+   value-hierarchy checks to `color-design` by skill name when needed, without cross-reading its
+   files). Then give the picture its title.
 7. **Words**, as in "Look words up". Do not open the dataset before this step: beginning from its
    entries narrows the idea.
 8. **Fill in** a copy of the template, following its note. Never edit the template itself.
@@ -135,12 +138,14 @@ they give.
   the personality.
 - **There is none.** Say so. Give a look for this picture only, and say that `character-design` can
   make a character for reuse.
+- **Promote later (bottom-up).** If the user later wants to turn a one-off person from this picture
+  into a reusable character, pass that person's rows to `character-design` to create
+  `characters/<name>.md`, then update `外觀` here to point to the new character file.
 
 ## Look words up
 
-All lookups go through the `visual-lexicon` skill. Call it by name, or read
-`../visual-lexicon/SKILL.md`, and follow its instructions; never read its data otherwise or write a
-tag from memory.
+All lookups go through the `visual-lexicon` skill by name, following its instructions; never
+cross-read its internal files, read its data directly, or write a tag from memory.
 
 When expanding vague objects, spaces, lighting, or colour choices into concrete candidate
 shortlists, delegate to the **`motif-expansion`** skill by name using **Stream B
