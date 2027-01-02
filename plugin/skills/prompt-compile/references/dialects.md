@@ -6,6 +6,8 @@
 - No negative field in the official APIs: positive restatement first.
 - Anchors as one frozen descriptive string, reused verbatim per image.
 - Colour name primary, hex auxiliary; exact colour is a check value.
+- Body axes use the fixed mapping sentences in SKILL.md; exclusions
+  stay positive-only, with no "not X" supplement.
 
 ## danbooru-tag (Illustrious/NoobAI family)
 
@@ -17,6 +19,8 @@
 - Short targeted negative; no `BREAK`.
 - Tags only from `visual-lexicon` or the file's tag column; otherwise
   `not in lexicon; tag unconfirmed`.
+- Body-axis tags follow the same lookup rule; no axis negative tag
+  without a confirmed lookup for that exact tag.
 
 ## Out of scope in this version
 

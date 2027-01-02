@@ -109,7 +109,7 @@ Read only the needed methods:
 
 | Need | Method |
 |---|---|
-| Build, proportions, outline and leading line | `references/body.md` |
+| Build, proportions, outline and leading line | `references/body.md`, `references/body-axes.md` |
 | Face, eyes, brows, hair, make-up and marks | `references/face-and-hair.md` |
 | Open impression or relevant proposal choice: sourced seeds, alternatives and gaps | `references/impression-combinations.md` |
 | Resting expression, optional basic expressions and representative pose | `references/expression-and-pose.md` |
@@ -127,7 +127,9 @@ recognition; prefer an existing facial feature's distinctive form. User-given
 and existing marks need no invented cause; AI-added acquired marks require
 established circumstances. Never sexualise a minor.
 
-Before final settings, check face alone (distinctive facial form; glasses or
+Before final settings, run the body-axes combination check in
+`references/body-axes.md` when any axis is settled (baseline
+deviation recorded deliberate or corrected), then check face alone (distinctive facial form; glasses or
 other removable accessories cannot independently pass), the same plain white
 shirt (recognition still carried by the person), and the leading line in the
 person's own parts when present. These text checks are `[own suggestion]`,

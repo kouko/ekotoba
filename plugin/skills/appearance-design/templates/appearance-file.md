@@ -53,6 +53,9 @@ Here, Who Decided refers only to the impression; each feature has its own mark i
 
 | Item | Visible Feature | Who Decided | Lexicon Word: Tag (Result) |
 |---|---|---|---|
+| Apparent Age | | undecided | — |
+| Proportion | | undecided | — |
+| Body Shape | | undecided | — |
 | Build | | undecided | — |
 | Head-to-Body Ratio (optional) | | undecided | — |
 | Silhouette | | undecided | — |
