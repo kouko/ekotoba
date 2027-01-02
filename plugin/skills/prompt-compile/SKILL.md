@@ -232,6 +232,35 @@ core and fails the gate. Left/right placement of a
 split or streak is an attribute: its loss in tags is listed, never
 silently dropped.
 
+### Costume mapping (both dialects)
+
+The chosen outfit compiles from its four axes. Settled silhouette
+fields and landmark prose lead the outfit segment, before item names:
+`silhouette_shape` as its outline in words (A-line widening to the
+hem, H-line straight, X-line with a defined waist, Y-line with
+upper-body emphasis, O-line cocoon volume), `balance` and
+`volume_distribution` as plain phrases, and each landmark with its
+relative ratio kept (a ratio written as 1.4 times shoulder width
+compiles as that ratio; never shrink it to "large"). Where enum and
+landmark prose conflict, the prose compiles and the enum is listed as
+rewritten. An X or Y made by costume landmarks compiles as clothing
+shape, never as body shape. The overall line compiles only through
+its concrete forms (pointed collar, rounded shoe toe); the identity
+line and abstract shape labels never compile. Layer-matrix items
+compile layer by layer, L0 edges that show (camisole strap, sock
+above the shoe) included; an interface `none` decision compiles as a
+positive statement of what shows instead (bare legs, bare feet in
+sandals), never silently dropped and never refilled by the model.
+Material prose compiles as surface response (stiff, matte, glossy,
+translucent); hue comes only from the settled colour rows. A
+signature carried prop compiles with its landmark size and carrying
+relation; an everyday prop compiles as an ordinary item. In
+`danbooru-tag`, silhouette and landmark wording with no confirmed
+carrier is listed as attribute loss, while a settled item name with
+no confirmed carrier follows the lexicon lookup rules below. An
+unsettled silhouette field or an old outfit file without the new rows
+stays open and is listed; no value is invented.
+
 ### Lexicon lookup rules (danbooru-tag)
 
 - **Quality tags are exempt**: family quality tags (`masterpiece` line)

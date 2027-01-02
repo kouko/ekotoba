@@ -1,4 +1,4 @@
-"""The costume-design skill's files: standalone entry, 4-layer stacking, 3 cultural archetypes, and source citations."""
+"""The costume-design skill's files: standalone entry, four axes, hybrid decision order, and source citations."""
 
 import re
 from pathlib import Path
@@ -50,16 +50,31 @@ def test_costume_design_no_cross_reading():
         assert "../motif-expansion/" not in text, f"{path.name} cross-reads motif-expansion"
 
 
-def test_four_layers_three_archetypes_and_per_part_callouts():
+def test_four_axes_and_decision_order():
     text = (REFERENCES / "costume.md").read_text(encoding="utf-8")
-    for layer in ("Layer 0", "Layer 1", "Layer 2", "Layer 3"):
+    for layer in ("L0 base", "L1 mid", "L2 shell", "L3 over"):
         assert layer in text, f"missing {layer}"
-    for archetype in ("立體剪裁", "平面剪裁", "無裁縫懸垂"):
-        assert archetype in text, f"missing {archetype}"
-    for zone in ("Base/Field", "Contrasting Material", "Trims, Fastenings"):
+    for part in ("head", "neck", "torso", "arms", "hands", "waist", "legs", "feet", "back"):
+        assert part in text, f"missing part {part}"
+    for field in ("silhouette_shape", "balance", "volume_distribution", "spans", "underneath"):
+        assert field in text, f"missing {field}"
+    for zone in ("Base/Field", "Contrasting Callouts", "Trims, Fastenings"):
         assert zone in text, f"missing {zone}"
-    assert "scale" in text.lower() or "尺度" in text
-    assert "strap" in text.lower() or "背帶" in text
+    for check in ("Interface compatibility", "Column scan", "deletion test", "reason gate"):
+        assert check.lower() in text.lower(), f"missing {check}"
+    for term in ("identity line", "overall line", "carried_props", "separate_part", "physics", "toggle"):
+        assert term in text, f"missing {term}"
+    # archetype is guidance prose only, never a per-item field
+    assert "製作原型" not in text
+    assert "scale" in text.lower()
+    assert "strap" in text.lower()
+
+
+def test_template_carries_silhouette_and_matrix_rows():
+    text = TEMPLATE.read_text(encoding="utf-8")
+    for row in ("剪影形狀", "左右平衡", "體積分布", "剪影地標", "整體線", "掃欄檢查", "介面相容檢查"):
+        assert row in text, f"template missing {row}"
+    assert "製作原型" not in text
 
 
 @pytest.mark.parametrize("name", ["outfit-styling.md", "costume.md", "fields.md"])
