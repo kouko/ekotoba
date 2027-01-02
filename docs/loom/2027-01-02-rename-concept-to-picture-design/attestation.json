@@ -1,0 +1,108 @@
+{
+  "schema": "loom-attestation/v2",
+  "change_id": "2027-01-02-rename-concept-to-picture-design",
+  "content_digest": "e32db109159a86d8db1912d3ce6e303a2f7687c1",
+  "executions": [
+    {
+      "kind": "package-tests",
+      "command": "uv run pytest",
+      "artifact": "",
+      "result": "pass",
+      "command_digest": "efbb60d087c678d2718a428ddea96c5458e79f8f334c3141eb3ddacd55ae91d8"
+    },
+    {
+      "kind": "adversarial",
+      "no_program": "Skill rename and Markdown documentation/contract updates verified by updated unit tests (tests/test_picture_design.py, tests/test_motif_expansion.py) and full 1265-test suite; no standalone adversarial probe program required."
+    }
+  ],
+  "verdicts": [
+    {
+      "reviewer": "skill-reviewer",
+      "vendor": "google",
+      "model": "gemini",
+      "lens": "skill",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "4b982d737bd0f0608db6aa224b3af724c0431351",
+      "review_target_sha": "cf0a15dca283ffb4623dd9c0913f732717a4e928",
+      "dimension_scores": {
+        "omission": "PASS — All intent Acceptance items (rename, 避免誤讀 with 4-column fields.md row, greyscale value-hierarchy check + color-design Mode 4 delegation by name, scenes/<title>.md in prompt-compile, bottom-up promotion to character-design) are present with concrete inputs; no Loom gate-registration marker applies to ekotoba plugin skills.",
+        "ambiguity": "PASS — New clauses are operationally clear; one minor wording tension between 'Guides only' and 'explicit ban list' for 避免誤讀 in fields.md is logged as a nit because prompt-compile unambiguously routes unwanted readings to Forbidden drift.",
+        "inconsistency": "PASS — Active cross-skill references (plugin.json, color-design, design-flow, motif-expansion, READMEs) align on picture-design. Polarity check against base on picture-design/SKILL.md (removing the ../visual-lexicon/SKILL.md cross-read fallback) tightens rather than reverses the rule and aligns with ratified PRINCIPLES.md #5 and Won't do.",
+        "incorrect-fact": "PASS_WITH_NOTES — Paths and skill names in the diff match the intent packet; however, the bundled packet omits the primary citation targets (gurney p.194, https://theasc.com/articles/onward-quest-for-magic) and full untouched file contents (spec.md, plan.md, acceptance-test-report.md, README*.md, and full bodies of renamed files), so those spans and full-file counts could not be independently opened and verified.",
+        "missing-population": "PASS — No measured rates, percentages, or aggregate counts without denominator/scope are introduced in the diff.",
+        "user-judgment-leak": "PASS — Changed skill prose delegates palette work, bottom-up character promotion, and misreading guards cleanly without asking the user technical or process questions.",
+        "deletion-first": "PASS — Every addition maps directly to confirmed intent or ratified PRINCIPLES.md #5, and the ../visual-lexicon/SKILL.md fallback was removed rather than preserved; no new skill or forwarding wrapper was introduced."
+      },
+      "findings": [
+        {
+          "severity": "nit",
+          "dimension": "ambiguity",
+          "anchor": "plugin/skills/picture-design/references/fields.md:33",
+          "text": "suggestion (clarity): The row says both 'gives downstream prompt compilation an explicit ban list' and 'Guides only'. Under prompt-compile/SKILL.md, guides-only fields never enter the prompt, while unwanted readings feed Forbidden drift checks against emitted text. A reader following prompt-compile still acts correctly, so this is a nit.",
+          "fix": "Replace 'Guides only' in the 避免誤讀（可省略） row with 'Guides only (checks Forbidden drift; never enters the prompt directly)' to match prompt-compile/SKILL.md verbatim."
+        }
+      ],
+      "model_check": {
+        "status": "unconfirmed",
+        "names": [],
+        "reason": "no-log"
+      }
+    },
+    {
+      "reviewer": "code-reviewer",
+      "vendor": "google",
+      "model": "gemini",
+      "lens": "code",
+      "verdict": "PASS_WITH_NOTES",
+      "reviewed_sha": "4b982d737bd0f0608db6aa224b3af724c0431351",
+      "review_target_sha": "cf0a15dca283ffb4623dd9c0913f732717a4e928",
+      "dimension_scores": {
+        "security": "PASS",
+        "architecture": "PASS",
+        "correctness": "PASS",
+        "naming": "PASS",
+        "tests": "PASS_WITH_NOTES — observed host pytest output via packet (41 passed in 2.15s for tests/test_picture_design.py and tests/test_motif_expansion.py; 0 skipped, 0 failed); sandbox cannot mount /Users/kouko/GitHub/ekotoba to run pytest independently or inspect full untouched test bodies",
+        "refactoring": "PASS",
+        "cross-task-coherence": "PASS",
+        "external-surface-grounding": "PASS",
+        "principles-conformance": "PASS",
+        "architecture-conformance": "N/A — no ARCHITECTURE.md in repository",
+        "deliberate-simplification": "PASS",
+        "deletion-first": "PASS"
+      },
+      "findings": [],
+      "model_check": {
+        "status": "unconfirmed",
+        "names": [],
+        "reason": "no-log"
+      }
+    }
+  ],
+  "findings": [],
+  "selection": null,
+  "intent_confirmed_sha": null,
+  "tested_commit": "cf0a15d",
+  "reviewed_commit": "51c717ef4beb49c7c4ff5ebe49c02216db5e28b8",
+  "acceptance_status": [
+    {
+      "acceptance": 1,
+      "status": "works"
+    },
+    {
+      "acceptance": 2,
+      "status": "works"
+    },
+    {
+      "acceptance": 3,
+      "status": "works"
+    },
+    {
+      "acceptance": 4,
+      "status": "works"
+    },
+    {
+      "acceptance": 5,
+      "status": "works"
+    }
+  ]
+}
