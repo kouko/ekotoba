@@ -59,12 +59,23 @@ Choose what matters for this character and leave the rest out. `[own suggestion]
 
 The ratio (頭身) is the total height counted in heads. The whole table is a rough guide without a reliable source. `[own suggestion]`
 
-| Heads | Often used for | Proportions |
+| Heads | Proportion class | Proportions |
 |---|---|---|
-| 2.0–3.5 | Miniature figures (ミニキャラ, SD) | Very large head, short limbs; legs about half of the length from neck to toe, so that they do not look too long |
-| 4.0–5.5 | Children, small or cute characters | Large head, fairly short legs |
-| 6.0–7.0 | Teenagers and many adults | Legs about half of the total height |
-| 7.5–9.0 | Tall, heroic or model-like adults | Small head, long legs |
+| 2-3 | chibi | Very large head, short limbs |
+| 4-5.5 | compact | Large head, fairly short legs |
+| 5.5-6.5 | stylized | Legs about half of the total height |
+| 6.5-7.5 | realistic-adult | Realistic adult figure |
+| 8+ | elongated | Small head, long legs |
+
+Age baselines and the combination check are in `body-axes.md`; the
+class alone never implies an age.
 
 - Head-to-Body Ratio in `fields.md` says when to record a ratio.
 - With a beginner, ask for the visible result, such as "large head and short legs, or tall with long legs?", not for a number.
+
+## Three body axes: apparent age, proportion, body shape
+
+Enum definitions, baseline bands and the combination check live in
+`body-axes.md`. Settle each axis on its own; never infer one from
+another, from real age, or from build prose. Rendering simplification
+is a style choice, not body data, and is not recorded here. `[own suggestion]`

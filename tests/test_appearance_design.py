@@ -102,3 +102,21 @@ def test_all_appearance_local_links_resolve():
             if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("//"):
                 continue
             assert (path.parent / target).is_file(), (path, target)
+
+
+def test_body_three_axes_rows():
+    for owner, template_name in ((SKILL, "appearance-file.md"), (CHARACTER, "character-file.md")):
+        template = sections((owner / "templates" / template_name).read_text())
+        rows = {row["Item"]: row for row in tables(template["Body"])}
+        definitions = sections((owner / "references/fields.md").read_text())
+        defined = {row["Item"]: row for row in tables(definitions["Body"]) if "Item" in row}
+        for name in ("Apparent Age", "Proportion", "Body Shape"):
+            assert rows[name]["Who Decided"] == "undecided"
+            assert all(defined[name].values())
+        assert "child, teen, young-adult, adult, middle-aged, elder" in defined["Apparent Age"]["Holds"]
+        for v in ("chibi","compact","stylized","realistic-adult","elongated"):
+            assert v in defined["Proportion"]["Holds"]
+        assert "trapezoid, inverted-triangle, rectangle, triangle, oval, hourglass" in defined["Body Shape"]["Holds"]
+        axes = (SKILL / "references/body-axes.md").read_text()
+        for token in ("apparent_age", "proportion", "body_shape", "baseline", "deliberate"):
+            assert token in axes

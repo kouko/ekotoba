@@ -7,6 +7,7 @@ reused; only the scene segment changes between compilations.
 | Segment | Source fields | Rule |
 |---|---|---|
 | Identity anchors | identifying features (in order), face and hair,  build,  fixed accessories,  signature colours | Frozen verbatim; coverage gate 100% |
+| Body axes | Apparent Age, Proportion, Body Shape rows when settled | Identity anchors: enum token is the core, prose supplement and exact ratio are attributes; a missing or undecided axis stays open, never inferred |
 | Outfit (chosen) | The selected outfit section, layer by layer | Rewritable per dialect; layer order loss listed in tags |
 | Scene | Request: pose, expression, composition, setting, light | Variable; unspecified parts stay open, never invented silently |
 | Forbidden drift | Negated anchors, era/world limits, unwanted readings, brief ban list | Checked against emitted text before delivery |

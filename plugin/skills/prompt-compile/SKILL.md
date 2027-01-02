@@ -36,6 +36,12 @@ Build the IR before any dialect text (`references/intermediate-representation.md
   denominator. Duplicate features (identifying features repeating face and hair) merge
   into one anchor. The IR anchor list is part of the output, so the
   next compilation can reuse it verbatim.
+- **Body axes**: Apparent Age, Proportion and Body Shape rows, when
+  settled, are identity anchors - the enum token is the core, the prose
+  supplement and any exact Head-to-Body Ratio are attributes. The three
+  axes are independent: never infer one from another, from real age, or
+  from build prose. A missing or undecided axis is listed as open and
+  no value is invented for it; settled axes still compile.
 - **Scene segment**: variable per image - pose, expression, composition,
   setting, light, outfit choice. Supplied by the request or marked open.
 - **Forbidden drift**: what must not change or appear - negated anchors,
@@ -73,6 +79,56 @@ and stopped if it still fails.
   inlined into the prompt. Count/gender tags derive only from age/sex
   rows; multi-character files compile one anchor set per character,
   labelled, never merged.
+
+### Body-axis mapping (both dialects)
+
+Fixed sentences for `natural`, placed in the Subject segment; an exact
+ratio replaces the band's head count. Only the visible part of a
+prose supplement compiles, as an attribute after its axis sentence;
+meta notes (deliberate-deviation records, relations to real age)
+are guides only, never compiled, and are listed as such. A visible
+supplement is rewritten positive-only like every natural sentence.
+
+| Axis | Value | natural sentence |
+|---|---|---|
+| Apparent Age | child / teen / young-adult / adult / middle-aged / elder | "a child" / "a teenager" / "a young adult" / "an adult" / "a middle-aged adult" / "an elderly person" |
+| Proportion | chibi | "chibi proportions, about two to three heads tall" |
+| Proportion | compact | "compact proportions, about four to five and a half heads tall" |
+| Proportion | stylized | "stylized proportions, about five and a half to six and a half heads tall" |
+| Proportion | realistic-adult | "realistic proportions, about seven heads tall" |
+| Proportion | elongated | "elongated proportions, about eight heads tall" |
+| Body Shape | trapezoid | "trapezoid build, shoulders slightly wider than the waist" |
+| Body Shape | inverted-triangle | "inverted-triangle build, broad shoulders and chest over a narrow waist" |
+| Body Shape | rectangle | "rectangle build, shoulders, waist and hips about the same width" |
+| Body Shape | triangle | "triangle build, waist and hips wider than the shoulders" |
+| Body Shape | oval | "oval build, widest through the midsection" |
+| Body Shape | hourglass | "hourglass build, chest and hips balanced over a narrow waist" |
+
+Exclusions stay positive-only in `natural`: never emit "not chibi" or
+any "not X" form. A short adult is carried by the positive sentences
+alone - apparent age plus proportion plus body shape. Example: adult +
+compact at about 5.5 heads + inverted-triangle compiles to "an adult,
+compact proportions, about five and a half heads tall,
+inverted-triangle build, broad shoulders and chest over a narrow
+waist". An unsettled axis contributes no sentence and is listed open;
+in particular no chibi wording is added or negated for an unsettled
+proportion.
+
+For `danbooru-tag`, axis tags follow the same lookup rules as every
+tag: batch-check candidate tags in the lexicon and emit only
+confirmed tags whose meaning matches the axis value. Confirmed
+carriers known at writing time: chibi proportion -> `chibi`;
+elongated -> `tall`; inverted-triangle -> `broad shoulders` plus
+`narrow waist`; hourglass (adult apparent age only) -> `wide hips`
+plus `narrow waist`; middle-aged -> `mature female` (it means
+middle-aged, never merely adult). Every other axis value has no
+confirmed carrier: its core is lost in this dialect, the coverage
+gate fails, and compilation stops and reports instead of delivering
+a prompt silently missing the axis. Never substitute `petite` for
+compact: it drags apparent age down. No negative axis tag without a
+confirmed lookup for that exact tag. Count-tag derivation uses
+Apparent Age when settled, but a minor real Age never yields an
+adult count tag.
 
 Other families (Pony, Midjourney) are out of scope for this version:
 say so and offer the two supported dialects instead of improvising.

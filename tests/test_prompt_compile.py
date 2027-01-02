@@ -20,3 +20,16 @@ def test_lexicon_lookup_rules():
     assert "Second round for candidates" in text
     assert "Compound tags split or downgrade" in text
     assert "Alias meaning check" in text
+
+def test_body_axis_mapping():
+    text = SKILL.read_text(encoding="utf-8")
+    for token in ("Apparent Age", "Proportion", "Body Shape",
+                  "never emit \"not chibi\"", "never infer one from another",
+                  "listed as open and"):
+        assert token in text
+    ir = (SKILL.parent / "references/intermediate-representation.md").read_text(encoding="utf-8")
+    assert "Body axes" in ir and "never inferred" in ir
+    for token in ("young-adult","middle-aged","compact proportions","elongated proportions",
+                  "trapezoid build","hourglass build","gate fails",
+                  "Never substitute `petite`","guides only, never compiled"):
+        assert token in text
