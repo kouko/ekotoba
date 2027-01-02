@@ -6485,3 +6485,20 @@
 {"key": "colour-combination:hong_kong_red_white_blue", "names": {"zh": {"value": "紅白藍", "source": "web-page", "url": "https://zh.wikipedia.org/wiki/紅白藍膠袋"}}}
 {"key": "colour:ja_navy", "names": {"ja": {"value": "ネイビー", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}, "en": {"value": "navy", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/ネイビー"}}}
 {"key": "colour:ja_cream_iro", "names": {"ja": {"value": "クリーム色", "source": "web-page", "url": "https://ja.wikipedia.org/wiki/クリーム色"}, "zh": {"value": "奶油色", "source": "web-page", "url": "https://cjjc.weblio.jp/content/クリーム色"}}}
+{"key": "clothing:kilt", "names": {"zh": {"value": "蘇格蘭裙", "source": "web-page", "url": "https://aatesaurus.cultura.gencat.cat/index.php?task=fetchTerm&arg=31349552&newLang=en_GB"}, "ja": {"value": "キルト", "source": "web-page", "url": "https://aatesaurus.cultura.gencat.cat/index.php?task=fetchTerm&arg=31349552&newLang=en_GB"}, "en": {"value": "kilt", "source": "web-page", "url": "https://aatesaurus.cultura.gencat.cat/index.php?task=fetchTerm&arg=31349552&newLang=en_GB"}}}
+{"key": "clothing:tassets", "names": {"en": {"value": "tassets", "source": "web-page", "url": "http://en.wikipedia.org/wiki/Faulds_(armour)"}}}
+{"key": "clothing:pteruges", "names": {"en": {"value": "pteruges", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Pteruges"}}}
+{"key": "clothing:side_tie_skirt", "names": {"en": {"value": "side-tie skirt", "source": "web-page", "url": "https://www.getty.edu/research/vocabularies/aat/300411737"}}}
+{"key": "clothing:swagged_overskirt", "names": {"en": {"value": "swagged overskirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:looped_up_overskirt", "names": {"en": {"value": "looped-up overskirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:open_front_overskirt", "names": {"en": {"value": "open-front overskirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:tablier_front_panel", "names": {"en": {"value": "tablier front panel", "source": "web-page", "url": "https://www.encyclo.co.uk/meaning-of-tablier"}}}
+{"key": "clothing:panelled_overskirt", "names": {"en": {"value": "panelled overskirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:separate_hanging_panels", "names": {"en": {"value": "separate hanging panels", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:tucked_up_overskirt", "names": {"en": {"value": "tucked-up overskirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
+{"key": "clothing:sacque", "names": {"zh": {"value": "寬身女袍", "source": "web-page", "url": "https://www.getty.edu/research/vocabularies/aat/300224538"}, "en": {"value": "sacque", "source": "web-page", "url": "https://www.getty.edu/research/vocabularies/aat/300224538"}}}
+{"key": "clothing:casaquin", "names": {"en": {"value": "casaquin", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Casaquin"}}}
+{"key": "clothing:pet_en_lair", "names": {"en": {"value": "pet-en-l'air", "source": "web-page", "url": "https://people.csail.mit.edu/sfelshin/revwar/glossary.html"}}}
+{"key": "clothing:sideless_surcoat", "names": {"en": {"value": "sideless surcoat", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Surcoat"}}}
+{"key": "clothing:safeguard", "names": {"en": {"value": "safeguard", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Safeguard_(costume)"}}}
+{"key": "clothing:tunic_skirt", "names": {"en": {"value": "tunic skirt", "source": "web-page", "url": "https://en.wikipedia.org/wiki/Overskirt"}}}
