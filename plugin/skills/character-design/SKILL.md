@@ -1,13 +1,15 @@
 ---
 name: character-design
-description: Turns an idea for a character into a reusable character file through conversation - build, face, hair, clothes, colours and habits, each written as something that can be seen - and later changes that file or adds an outfit. Use when the user wants to design, complete, save, change or dress a character, even from one sentence, or to see or hand over a character designed this way. Use for requests such as 「幫我設計一個角色」, 「我想做一個冷淡的女偵探」, 「把這個角色存起來」, 「把她的頭髮改短」, 「幫她加一套冬天的衣服」, 「キャラクターを作りたい」, 「キャラ設定を保存して」, 「この子の髪型を変えて」, 「冬服を追加して」, "design a character", "save this character", "change her hair", "give him another outfit". Does not write image prompts, and does not design the scene, mood, camera or light of one picture.
+description: Turns an idea for a character into a reusable character file through conversation - build, face, hair, clothes, colours and habits, each written as something that can be seen - and later changes that file or adds an outfit. Use when the user wants to design, complete, save, change or dress a character, even from one sentence, or to see or hand over a character designed this way. Use for requests such as "design an aloof detective", "add a winter outfit", "design a character", "save this character", "change her hair", "give him another outfit". Does not write image prompts, and does not design the scene, mood, camera or light of one picture.
 ---
 
 # Character design
 
 The user says who the character is; you turn it into a look, kept in one text file.
 
-Say the Chinese phrases below, and listen for them, in the conversation's language. Paths are
+Source instructions and canonical field names are English; proper names and domain know-how concepts may stay English or Japanese. For new character files, write headings, descriptions, labels, decision marks and lookup results in the conversation language. Retain necessary Japanese original terms as words, separately from exact stored dataset tags in the existing lexicon cell; never translate or invent tags. When reading, editing or continuing an existing file, preserve its labels, fixed values and ownership marks verbatim, with no automatic language migration.
+
+Use the conversation language for dialogue and recognize equivalent requests in that language. Paths are
 relative to this file's folder, except `characters/`, in the user's working folder.
 
 ## Which case is it
@@ -55,18 +57,18 @@ These rules govern every stage and outfit proposal. `[own suggestion]`
   is optional when proposals are hard to distinguish or the user asks.
 - Wait for the user's selection, adjustment, rejection or delegation. A clear
   selection settles the stated package and permits the next relevant stage.
-  A generic 「好」 after a menu does not select: ask which, or whether to delegate.
-  「不知道」 invites new concrete packages; repeating it does not grant permission
+  A generic "good" after a menu does not select: ask which, or whether to delegate.
+  "I do not know" invites new concrete packages; repeating it does not grant permission
   to choose. Reject-all produces new current-stage packages from the feedback.
-- If the user skips a decision, mark it 還沒決定, do not choose it, and go to the
+- If the user skips a decision, mark it undecided, do not choose it, and go to the
   next open decision that does not depend on it.
 - For an adjustment or mix, integrate it into one proposal, name what remains
   and what changed, distinguish the user's chosen parts from your joins, and
   stay at that decision until the revised package is settled. Do not treat
   “B, but less gloomy” as permission to begin the next stage.
-- 「你決定」 about this part delegates only this decision: choose it, mark your
-  additions AI 補的, and resume user selection at the next open stage.
-  「其他都你決定」 or an explicit request for quick completion delegates the
+- "you decide" about this part delegates only this decision: choose it, mark your
+  additions AI-added, and resume user selection at the next open stage.
+  "you decide everything else" or an explicit request for quick completion delegates the
   remainder; work through the stages without waits, retaining all fixed choices.
   It does not authorize saving or image generation.
 - Preserve accepted intent and form in later proposals. AI-provisional details
@@ -75,21 +77,21 @@ These rules govern every stage and outfit proposal. `[own suggestion]`
   Return only to the relevant decision, retaining unrelated choices; do not
   restart the whole design. Conflicting fixed choices stay until the user
   chooses a concrete resolution.
-- 「先這樣」 stops proposals and further lookup. Show current settings in the
-  existing format with unresolved parts 還沒決定; ask about saving if unsaved.
-  「先存」 uses the save rules below before further lookup. Resume at the first
+- "pause here" stops proposals and further lookup. Show current settings in the
+  existing format with unresolved parts undecided; ask about saving if unsaved.
+  "save now" uses the save rules below before further lookup. Resume at the first
   relevant open decision with accepted choices intact; ask for missing context
   only if it is no longer available. Do not store stage logs or unused menus.
 
-A **plain character** is a background passerby, 「畫面裡的路人」, or someone
-explicitly wanted plain, 「要很普通」. Use a simple applicable path without a
+A **plain character** is a background passerby, "a passerby in the picture", or someone
+explicitly wanted plain, "keep them plain". Use a simple applicable path without a
 core, three whole directions or features added for recognition; simple clothes
-have no 設計重點. Skip the six design checks below. If richer clothes are requested,
+have no Design Focus. Skip the six design checks below. If richer clothes are requested,
 design and check that outfit normally. Ordinary daily life, a job or ordinary
 clothes alone do not make a character plain; clarify only if the distinction
 matters and remains unclear.
 
-If no background is wanted, omit 背景 and invent no past event or life story
+If no background is wanted, omit Background and invent no past event or life story
 elsewhere; keep the core unless plain. Work and daily life may still explain
 features. Do not add a scar solely to make a character recognisable; prefer a distinctive form of an existing facial feature. Add a scar only when the user specifies it or the character's established circumstances give a concrete reason.
 
@@ -101,12 +103,13 @@ the templates. A partial show/save may happen earlier with unresolved marks.
 
 Before showing completed settings, check:
 
-- Every row fits its definition, 背景 has one or two sentences per cell, and
+- Every row fits its definition, Background has one or two sentences per cell, and
   every pointer leads to a row holding the feature in full.
 - No decided value remains "A or B"; every row needing lookup has a result and
-  every 找不到 had a second search.
+  every not found had a second search.
 - The finished description supports the selected main appeal and retains all
-  user-fixed conditions. Rows agree. Imagine the four usual habits together in each outfit with its
+  user-fixed conditions. Rows agree. Compare the usual habits and each selected
+  expression/pose variant separately in each outfit with its
   carried objects. Each hand does one thing at a time, or says when. Clothing
   does not hide what must show, or names the layering or deliberate hiding.
 - The six applicable design checks: obtain or reuse the same-white-shirt,
@@ -114,7 +117,7 @@ Before showing completed settings, check:
   recognition check in `references/concept.md`; the outfit check returned
   by `costume-design` for each outfit made or redesigned now (and verified here
   in the bidirectional integration check); and the accent check in
-  `references/colour.md` if it has 重點色.
+  `references/colour.md` if it has Accent Colour.
 
 For an unmet check, revise only AI-added choices, look up changes and recheck
 the affected dependencies plus overall consistency. Allow at most two
@@ -122,38 +125,41 @@ autonomous repair rounds per unresolved issue, also across returns. User-request
 revisions are new inputs, not silent retries. After two rounds, or if passing
 requires changing a user-fixed choice, stop repairs: retain it and report the
 failed point and a concrete suggestion in "Show and save". Leave a check out
-while its supporting rows are 還沒決定, and all six after 「先這樣」.
+while its supporting rows are undecided, and all six after "pause here".
 Text checks do not establish image recognition or aesthetic quality.
 
 **Written once.** A feature stands in full, with its words, notes and tag, only in its own section.
 Anywhere else, write a *pointer*: a short name that is clear by itself and where to look,
-「{短名稱}（見「{段落或項目}」）」, without side, size, state, notes or tag. For a row named like a
-section, write 見「平常的習慣」的「表情」.
+"{short name} (see {section or item})", without side, size, state, notes or tag. For a row named like a
+section, write "Expression in Usual Habits".
 
-**Who decided.** What the user said, or agreed to when asked about that very point, is 你決定的 and keeps
+**Who decided.** What the user said, or agreed to when asked about that very point, is user-decided and keeps
 its meaning. Only the user changes it: if you see a reason to, say so and suggest a change, but do not
-make it yourself. What you add or infer is AI 補的, also the exact value after 「再短一點」 or 「你決定」.
+make it yourself. What you add or infer is AI-added, also the exact value after "a little shorter" or "you decide".
 A yes to a whole character or outfit changes no mark. Explicit selection of a current-stage
-package makes only the values actually stated in that package 你決定的, including core,
+package makes only the values actually stated in that package user-decided, including core,
 shape, palette or material where stated. In a mix, only the parts specifically chosen are
-你決定的; how you join them, inferred details and all else you add remain AI 補的.
+user-decided; how you join them, inferred details and all else you add remain AI-added.
 Selecting refinement is not consent to save.
 
 - A feature or garment keeps one row, also for details that its definition does not name. The mark
   is that of the thing itself, and a note marks each point that the other side decided:
-  「長外套，{領型}（AI 補的）」 in the user's row, 「{顏色}（你決定的）」 in yours.
-- A row of pointers has the mark of the features it names; under 印象, that of the impression. If a
-  row would join items with different marks, make two; under 背景 they still count as one field.
+  "long coat, {collar} (AI-added)" in the user's row, "{colour} (user-decided)" in yours.
+- A row of pointers has the mark of the features it names; under Impression, that of the impression. If a
+  row would join items with different marks, make two; under Background they still count as one field.
 
-**What stays out.** The file holds only what lasts from picture to picture. If the user mentions
+**What stays out.** The file holds lasting settings and an explicitly selected
+reusable expression/pose repertoire. Variants are alternatives for later use,
+not states required in every picture or all at once; preserve the resting
+expression separately. If the user mentions
 the mood, camera, light, weather or place of one picture, leave it out and say that it is for
 planning that picture. Leave out a drawing style too: say that it is chosen when the prompt
 is written. If a mood is how the character usually is, it belongs in the file.
 
 **Character colour.** Only if the user mentions a game, a group or goods, or asks for it, propose one
-or a few 角色標示色 with the reason, including delegated completion. Write it only after they agree, or say
-「你決定」 about it. Otherwise delete the row and do not mention it. 成員色, 應援色, メンバーカラー and
-"member color" mean this row. If 代表色, 形象色, イメージカラー or "image color" is unclear in its context,
+or a few Character Colour with the reason, including delegated completion. Write it only after they agree, or say
+"you decide" about it. Otherwise delete the row and do not mention it. Member colour, support colour, メンバーカラー and
+"member color" mean this row. If representative colour, イメージカラー or "image color" is unclear in its context,
 ask one question: a colour on the body, or one for name, interface and goods?
 
 **Minors.** Never sexualise a character who is a minor.
@@ -170,8 +176,9 @@ ask a separate field question only when its missing fact blocks the current deci
 | A special colour, then the leading colour | `references/colour.md` |
 | Build, proportions, face, hair, make-up, marks, fixed accessories and hair/eye/skin colour | Invoke `appearance-design` by skill name (see "Appearance delegation") |
 | Unless plain: life and occasion, carried objects, style, outfit method, cut, details and wear; another outfit | Invoke `costume-design` by skill name (see "Costume delegation") |
-| 常用色, the colours of each outfit and their places | `references/colour.md` |
-| Usual stance, gaze, expression, hand habit; mixed expressions | `references/expression-and-pose.md` |
+| Common Colours, the colours of each outfit and their places | `references/colour.md` |
+| Basic expressions, mixed expressions and representative pose | Invoke `appearance-design` by skill name (see "Appearance delegation") |
+| Story-led gaze and hand habits | Apply the settled person and "Shared decisions"; preserve returned appearance choices |
 | Recognition checks, during final checks rather than as a question | `references/concept.md` |
 | A sheet for an illustrator, only when asked | `references/artist-sheet.md` |
 
@@ -180,10 +187,17 @@ ask a separate field question only when its missing fact blocks the current deci
 After the person and appeal are settled, invoke `appearance-design` by skill name
 for open appearance choices. Never cross-read its internal files. Pass the person,
 appeal, world, fixed and open choices, decision marks and desired roughness. It
-owns appearance proposals, motif expansion, palette exploration and the checks
+owns appearance proposals, optional basic expressions and representative pose,
+motif expansion, palette exploration and the checks
 that need no outfit. Begin outfit design only after the appearance is settled.
 Keep returned appearance rows word for word with their decision marks; pass its
 hair length/drape, fixed accessories and must-show marks to costume design.
+This includes returned expression/pose rows and their decision marks: reuse
+them without asking the same choice again. If only expressions or pose remain
+open, delegate that bounded choice with the settled appearance immutable;
+request no new whole-look alternatives. Preserve open/skipped rows too.
+Character-design retains story-led gaze/hand habits and narrative acting;
+one-picture states stay in that picture's planning, not this reusable file.
 
 Plain characters and local edits to saved characters keep their existing short
 paths without invoking `appearance-design`. Already fully-fixed looks need no
@@ -193,7 +207,7 @@ results before final assembly, including directly supplied fully-fixed non-plain
 looks. Pass immutable fixed rows and decision marks, the requested face-alone,
 same-white-shirt and leading-line checks, and any existing results. Skip this
 invocation for plain characters, local saved-character edits, checks with open
-supporting rows, and all checks after 「先這樣」. Retain fixed rows on failure
+supporting rows, and all checks after "pause here". Retain fixed rows on failure
 and report the unmet point and suggestion under the existing repair limit.
 A whole-look redesign of a saved character invokes
 `appearance-design` here; show the revised settings and write only after agreement.
@@ -207,14 +221,14 @@ When designing a new character's outfit, adding another outfit, or redesigning a
 
 Pass these handoff guardrails with the request:
 
-1. **Visual hierarchy and density budget**: keep the face leading, name the main focal point, and give the outfit's density budget (簡潔 / 適中 / 繁複).
-2. **World, realism, body, and palette alignment**: pass era/world, realism level, build and proportions, leading line (`主要線條`), hair/eye/skin colours, and fixed accessories (`固定配件`).
-3. **Neck/collar/shoulder boundary constraints**: note hair length/drape over the shoulders, fixed head or ear accessories, and body marks (`身體印記`) that must stay visible.
+1. **Visual hierarchy and density budget**: keep the face leading, name the main focal point, and give the outfit's density budget (simple / moderate / ornate).
+2. **World, realism, body, and palette alignment**: pass era/world, realism level, build and proportions, leading line (`Leading Line`), hair/eye/skin colours, and fixed accessories (`Fixed Accessories`).
+3. **Neck/collar/shoulder boundary constraints**: note hair length/drape over the shoulders, fixed head or ear accessories, and body marks (`Body Marks`) that must stay visible.
 4. **Bidirectional integration check**: when `costume-design` returns the outfit, `character-design` runs the final bidirectional integration check during assembly — confirming the shrunk silhouette, that the face still leads, and that no garment or strap unexpectedly hides required features.
 
-**Storage**: character-specific outfits stay embedded in `characters/<name>.md` (preserving existing file compatibility). If the character wears a reusable uniform or standalone garment saved in `costumes/<name>.md`, link to that file in the character's `服裝` section and record only character-specific wear and styling overrides instead of copying the full garment table.
+**Storage**: character-specific outfits stay embedded in `characters/<name>.md` (preserving existing file compatibility). If the character wears a reusable uniform or standalone garment saved in `costumes/<name>.md`, link to that file in the character's `Outfit` section and record only character-specific wear and styling overrides instead of copying the full garment table.
 
-**Exemptions**: plain characters (simple clothes with no 設計重點) and local edits to a single garment or colour on a saved character stay on `character-design`'s simplified or local path without full `costume-design` delegation.
+**Exemptions**: plain characters (simple clothes with no Design Focus) and local edits to a single garment or colour on a saved character stay on `character-design`'s simplified or local path without full `costume-design` delegation.
 
 ## Look words up
 
@@ -230,7 +244,7 @@ not trigger whole-character motif expansion or sampling.
 
 Design proposals are not verified vocabulary. Early lookup is allowed only when
 it helps the current choice, such as understanding a fashion style; defer
-exhaustive row lookup until refinement is settled. 「先這樣」 and 「先存」 follow
+exhaustive row lookup until refinement is settled. "pause here" and "save now" follow
 "Shared decisions" instead.
 
 - `find` looks up many details at once, each with a few short phrasings in Chinese, Japanese and
@@ -245,24 +259,24 @@ Many entries hold only names and a tag; then add the
 detail yourself. An entry for a drawing style, such as `1920s_(style)`, does not confirm an era.
 For a minor use only entries without a sexual meaning, such as `child`.
 
-In the last column write the word, its stored tag and one result: 「低馬尾：low_ponytail（已確認）」. If a
+In the last column write the word, its stored tag and one result: "low ponytail: low_ponytail (confirmed)". If a
 row holds several details, give each its own, separated by 「；」. In a table write a `|` inside a
 tag as `\|`, and tell the user that the stored tag has no backslash.
 
 | Result | When |
 |---|---|
-| 已確認 | The word means this detail, and `check` gives 確認. For a word without a tag: it is in the dataset and means this detail; write 無標籤 in place of the tag |
-| 只是相近 | The word is only similar, or covers only part of the detail; say which part |
-| 找不到 | No word fits after a second try with other phrasings. The detail stays in words, without a tag |
-| 未確認 | It could not be looked up, or the user stopped or saved before it was |
+| confirmed | The word means this detail, and `check` confirms the stored tag. For a word without a tag: it is in the dataset and means this detail; write no tag in place of the tag |
+| partial match | The word is only similar, or covers only part of the detail; say which part |
+| not found | No word fits after a second try with other phrasings. The detail stays in words, without a tag |
+| unconfirmed | It could not be looked up, or the user stopped or saved before it was |
 
-Look up every decided row, age, gender, 剪影 and 整套輪廓 included, except 名字, 個性, 顏色的由來,
-角色標示色, 主要線條, 設計重點 without a fashion style, 不適合的姿勢和原因, rows that only point, the colour table of an outfit and the rows under 人物核心, 背景 and
-可以改和不能改的; these, and a row that is 還沒決定, have —. Do not copy the dataset's own marks 已確認 and 未確認 on an entry: they are
+Look up every decided row, age, gender, Silhouette and Whole Outline included, except Name, Personality, Colour Origin,
+Character Colour, Leading Line, Design Focus without a fashion style, Unsuitable Poses and Reasons, rows that only point, the colour table of an outfit and the rows under Character Core, Background and
+Can Change and Cannot Change; these, and a row that is undecided, have —. Do not copy the dataset's own marks confirmed and unconfirmed on an entry: they are
 about its sources, not the word's fit.
 
 If `visual-lexicon` cannot be used, still finish the character, mark every row that needs a
-lookup 未確認, give no tags, and say why.
+lookup unconfirmed, give no tags, and say why.
 
 ## Show and save
 
@@ -283,14 +297,14 @@ lookup 未確認, give no tags, and say why.
    - For delegated completion, briefly name the relevant alternatives considered without
      turning the final file into a menu or inventing unused directions for fixed stages.
    - What was left out and why.
-   - An invitation to change it and the question 「要存成檔案嗎？」, or 「要改選、修改，還是存成檔案？」 if
+   - An invitation to change it and the question "Save to a file?", or "Choose another, adjust, or save to a file?" if
      other directions are listed, with the path, `characters/<name>.md`. If the name is open,
      propose one there.
-2. Save only when the user agrees, or at any time when they say 「先存」: then save before further
-   lookups and mark the open items 還沒決定. If the name is missing, ask for it first. Use another
+2. Save only when the user agrees, or at any time when they say "save now": then save before further
+   lookups and mark the open items undecided. If the name is missing, ask for it first. Use another
    place if they name one. Give the path of the saved file. If the discussion goes on, look up
    and write each later answer at once, as in "Change a saved character"; once every part is
-   settled, look up what is still 未確認, do "Final assembly and checks", and show the lines of
+   settled, look up what is still unconfirmed, do "Final assembly and checks", and show the lines of
    the checks.
 3. The file holds only the chosen direction. The other directions, the outfit method and the lines of the checks
    stay in the conversation.
@@ -302,7 +316,7 @@ lookup 未確認, give no tags, and say why.
 - If the file cannot be written, give its whole text to copy, and the reason.
 - **Another direction.** When the user switches or mixes, the same person returns. Keep the core, all
   that they decided except a direction they now give up, the special colour with its reason, and what
-  you added that the new shape does not contradict, such as name, 背景 and face. If it is unclear
+  you added that the new shape does not contradict, such as name, Background and face. If it is unclear
   whether a decided shape came from that direction, as in a saved file, keep it or ask; never drop it
   silently. Return to the affected stage under "Shared decisions", integrate the
   change and revisit only dependent form, clothing and colour placement. If old
@@ -316,34 +330,34 @@ lookup 未確認, give no tags, and say why.
 Read the file. If the user has not said what to change, ask only that. Write the change to the
 file at once, unless it is another outfit, a redesign or another direction, and show each changed
 item with its old and new value.
-For 「試試看」 or 「先不要改檔案」 show only the changed rows, and leave the file until the user agrees.
+For "try it" or "do not edit the file yet" show only the changed rows, and leave the file until the user agrees.
 
 For an unfinished appearance-only file, fill only the requested open story or
-outfit items marked 還沒決定. Preserve every settled appearance row word for word,
+outfit items marked undecided. Preserve every settled appearance row word for word,
 including AI-added rows and decision marks. Build a compatible core from that
 look rather than changing it to fit a new story; raise a conflict as a suggestion.
 Use the first relevant open stage without repeating settled appearance choices.
 
 - Change what was asked and what it directly contradicts, such as the colour table of an outfit. The
   words of a pointer change only if its short name no longer fits. The request also wins over
-  不能改: update that row too. All else stays word for word, earlier outfits included.
+  Cannot Change: update that row too. All else stays word for word, earlier outfits included.
 - A changed personality or impression also changes the features that showed the old one, and the
-  pointers to them; 體型 stays, only its pointer goes. A changed 背景 changes the features it explains,
-  and a changed feature changes what 背景 says of it. Keep what else the user decided,
-  and 個性 if it holds the word of a changed impression, and ask about it. If the user only removes
-  the 背景, the look stays.
+  pointers to them; Build stays, only its pointer goes. A changed Background changes the features it explains,
+  and a changed feature changes what Background says of it. Keep what else the user decided,
+  and Personality if it holds the word of a changed impression, and ask about it. If the user only removes
+  the Background, the look stays.
 - A changed core changes the habits, way of wearing and objects that showed the old one, and the pointers
   to them; retain the large shape unless an AI-provisional part conflicts, and keep what else the user decided.
-- A file may have no 人物核心, 主要線條, 顏色的由來, 整套輪廓 or 設計重點, such as an earlier one. Do not add them
-  unasked; only an outfit made now has 整套輪廓 and, as `fields.md` says, 設計重點. An earlier file may also still use the combined `痣、傷疤與固定配件` section; preserve it when reading or editing without converting its format unless the user asks. If there is
-  no 人物核心 and the user has not said whether the character is plain, judge from 身分, 個性, 背景 and
-  辨識特徵 whether it was meant so; if that stays unclear, ask only this before you make an
-  outfit. Directions for a file without a core start from 個性 and 背景.
-  An earlier row 想要的東西或缺點 stays under 背景; if the user changes what the character wants, change
+- A file may have no Character Core, Leading Line, Colour Origin, Whole Outline or Design Focus, such as an earlier one. Do not add them
+  unasked; only an outfit made now has Whole Outline and, as `fields.md` says, Design Focus. An earlier file may also still use the combined `痣、傷疤與固定配件` section; preserve it when reading or editing without converting its format unless the user asks. If there is
+  no Character Core and the user has not said whether the character is plain, judge from Identity, Personality, Background and
+  Recognition Features whether it was meant so; if that stays unclear, ask only this before you make an
+  outfit. Directions for a file without a core start from Personality and Background.
+  An earlier row 想要的東西或缺點 stays under Background; if the user changes what the character wants, change
   that row.
 - If the change makes something else impossible, such as short hair and the ribbon of a
   ponytail, do not invent a replacement. Keep what is still true of it with its mark, note only the
-  open point as 還沒決定, and ask about it in the same reply.
+  open point as undecided, and ask about it in the same reply.
 - For changed rows and another outfit, set who decided each row, look it up, and repeat the
   checks above together with the rows that stay. The outfit and accent checks may revise an
   outfit made or redesigned now; otherwise the six checks change nothing here unless the user asks; if the change itself breaks one, say so.
@@ -351,25 +365,25 @@ Use the first relevant open stage without repeating settled appearance choices.
   of one garment or one colour is not, and uses no outfit method or full `costume-design` delegation.
   Invoke `costume-design` by skill name with the four handoff guardrails in "Costume delegation"
   for that outfit only.
-  Keep the large shape: 整套輪廓 or, if missing, the outline of the present
-  garments. Take a density that the user names: 簡潔, 適中, 繁複 or words such as 「很簡單」. Otherwise go
-  one step up for 「華麗一點」 or "too plain", one down for 「簡單一點」 or "too ornate", or keep the
-  present one; without 設計重點, judge it from the garments. At the last step it stays: make the
-  most visible item clearer in 繁複, take details away in 簡潔. `[own suggestion]` Run both
-  outfit checks (with the bidirectional integration check here). If 主要線條 points to a garment that is replaced, update that place or take it out. Update
-  整套輪廓 and 設計重點 only if they exist; without 設計重點, name style, density and
+  Keep the large shape: Whole Outline or, if missing, the outline of the present
+  garments. Take a density that the user names: simple, moderate, ornate or words such as "very simple". Otherwise go
+  one step up for "more ornate" or "too plain", one down for "simpler" or "too ornate", or keep the
+  present one; without Design Focus, judge it from the garments. At the last step it stays: make the
+  most visible item clearer in ornate, take details away in simple. `[own suggestion]` Run both
+  outfit checks (with the bidirectional integration check here). If Leading Line points to a garment that is replaced, update that place or take it out. Update
+  Whole Outline and Design Focus only if they exist; without Design Focus, name style, density and
   most visible item in the reply. For a plain character stay on the simplified path without
   full `costume-design` delegation. Show and write a redesign like another outfit, below.
 - Another direction is made as "Show and save" says, for the outfit being discussed or the only
   one, otherwise ask which. That outfit is made now. Show it whole, and write it only after the user
   agrees. Other outfits change only where the new body or hair contradicts them; check their
-  整套輪廓 and 版型.
+  Whole Outline and Fit.
 - For another outfit, first offer integrated outfit packages under "Shared decisions", using only the
   development and refinement decisions of this outfit, and wait. Skip this wait if the user delegates,
   wants a quick result, has already described the outfit, or says to skip the look. `[own suggestion]`
   Once settled, show it whole, with its name, both tables and the lines for its method and checks.
   Invite changes and ask whether to write it to the file, or to save the whole character if it has none.
-  Write only after the user agrees, or at once if they said to skip the look, as in 「直接加進檔案」.
+  Write only after the user agrees, or at once if they said to skip the look, as in "add it directly to the file".
 - If a visible feature changes and there is a reference picture or a saved sheet, say it
   may no longer match and offer a new one.
 
@@ -377,7 +391,7 @@ Use the first relevant open stage without repeating settled appearance choices.
 
 Only when the user asks for a design sheet or a three-view specification: follow
 `references/artist-sheet.md` with a copy of `templates/artist-sheet.md`. Show it in the
-conversation, and save it only when the user agrees, as `characters/<name>-設定圖規格.md` unless they
+conversation, and save it only when the user agrees, as `characters/<name>-artist-sheet.md` unless they
 name another place. Otherwise do not mention that it exists.
 
 A sheet, a picture or a description shows one outfit: the one being discussed, or the only one.
@@ -385,7 +399,7 @@ Otherwise ask which.
 
 ## A picture
 
-Only when the user asks to see the character, such as 「畫出來看看」. Never offer the first one. Check
+Only when the user asks to see the character, such as "show me a picture". Never offer the first one. Check
 your current tools for one that makes images.
 
 **There is one:**
@@ -398,18 +412,18 @@ your current tools for one that makes images.
    hands rest, and write a repeated habit as one still moment. If stance and hand habit cannot both
    be shown, the stance wins. Leave out the rest, such as a turned body, and tell the user
    briefly what; the settings stay as they are. Write from the full
-   sections, not from pointers. Begin with the overall shape, 剪影 and the 整套輪廓 of this outfit, or
+   sections, not from pointers. Begin with the overall shape, Silhouette and the Whole Outline of this outfit, or
    what build, hair and garments give if a row is missing; only the view, such as front and full
    body, may stand before it. Then the details. Name each garment
    with its colour, without percentages.
-   Describe only what can be seen, never 角色標示色, 顏色的由來, 主要線條, 設計重點, 人物核心 or
-   the story under 背景. Leave out what is
-   還沒決定, and say so.
+   Describe only what can be seen, never Character Colour, Colour Origin, Leading Line, Design Focus, Character Core or
+   the story under Background. Leave out what is
+   undecided, and say so.
    A style that the user names is for this picture only.
 3. Look at the picture and say what differs from the settings, apart from what step 2 left out. If
    you cannot see it, say so and ask the user to compare; never describe an unseen picture.
 4. Ask whether it is right. Before approval, enter nothing.
-   - 「可以，就用這張」: write its place and outfit under 參考圖 in the character's file, instead of an
+   - "yes, use this picture": write its place and outfit under Reference Image in the character's file, instead of an
      earlier one. If the character is not saved yet, ask to save it first. Copy a picture from a
      temporary place beside the file; if you cannot, say that the link may stop working. If
      step 3 found differences, change the settings only if the user wants that.
@@ -417,7 +431,7 @@ your current tools for one that makes images.
      new picture from them.
    - Only the picture is wrong: keep the settings, and make one new picture if they want it.
 
-**There is none**, or the tool fails: say so, 「這裡沒有產圖工具」 or the reason it gave. Then
+**There is none**, or the tool fails: say so, "no image tool is available here" or the reason it gave. Then
 give a description to copy to another platform: one paragraph in plain words with the whole
 look, by every rule of step 2, also on what to leave out and to say. No model's commands, no
 quality words.

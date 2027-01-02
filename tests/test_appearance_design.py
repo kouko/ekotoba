@@ -15,16 +15,29 @@ CHARACTER = SKILL.parent / "character-design"
 def test_compatible_file():
     appearance = sections((SKILL / "templates/appearance-file.md").read_text())
     character = sections((CHARACTER / "templates/character-file.md").read_text())
-    assert "背景（可省略）" not in appearance
-    assert {"人物核心（可省略）", "服裝", "平常的習慣"} <= appearance.keys()
+    assert "Background (optional)" not in appearance
+    assert {"Character Core (optional)", "Outfit", "Usual Habits"} <= appearance.keys()
     for heading, body in appearance.items():
         assert heading in character
         expected = tables(character[heading])
         for row in tables(body):
-            assert row.keys() == next(item.keys() for item in expected if item["項目"] == row["項目"])
+            assert row.keys() == next(item.keys() for item in expected if item["Item"] == row["Item"])
+    for owner, template in ((SKILL, appearance), (CHARACTER, character)):
+        definitions = sections((owner / "references/fields.md").read_text())
+        for heading, required in {
+            "Usual Habits": {"Representative Pose (optional)"},
+            "Expression (optional)": {"Single Expression (optional)", "Mixed Expression (optional)"},
+        }.items():
+            rows = {row["Item"]: row for row in tables(template[heading])}
+            defined = {row["Item"]: row for row in tables(definitions[heading]) if "Item" in row}
+            assert required <= rows.keys()
+            for name in required:
+                assert rows[name]["Who Decided"] == "undecided"
+                assert rows[name]["Lexicon Word: Tag (Result)"] == "—"
+                assert all(defined[name].values())
 
 
-@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md"])
+@pytest.mark.parametrize("name", ["face-and-hair.md", "body.md", "expression-and-pose.md"])
 def test_single_home_with_sources(name):
     assert not (CHARACTER / "references" / name).exists()
     assert unsourced((SKILL / "references" / name).read_text()) == []
@@ -38,10 +51,20 @@ def test_local_paths_exist():
     assert all((SKILL / path).is_file() for path in named)
 
 
+def test_head_coordination_methods_have_conditions_and_sources():
+    guide = SKILL / "references/face-and-hair.md"
+    methods = tables(sections(guide.read_text())["Coordinating the whole head"])
+    assert methods
+    for method in methods:
+        assert {"Method", "Operation", "Applies when", "Limits", "Source"} == method.keys()
+        assert all(method.values())
+        assert re.search(r"https?://", method["Source"]), method
+
+
 def test_appearance_trigger():
     text = (SKILL / "SKILL.md").read_text().split("---")[1]
     assert "name: appearance-design" in text
-    for request in ("先設計長相", "先做素體", "先不要故事", "素体を作りたい"):
+    for request in ("design the appearance first", "make a base character", "no story yet", "design an avatar"):
         assert request in text
 
 
@@ -53,3 +76,29 @@ def test_registered_skill():
     links = re.findall(r"\[`appearance-design`\]\(([^)]+)\)", readme)
     assert links == ["plugin/skills/appearance-design/SKILL.md"]
     assert (root / links[0]).is_file()
+
+
+def test_catalogue_records_distinguish_impressions_from_construction_seeds():
+    guide = SKILL / "references/impression-combinations.md"
+    content = sections(guide.read_text())
+    impressions = tables(content["Supported impression routes"])
+    assert impressions
+    for target in {row["Target"] for row in impressions}:
+        routes = [row for row in impressions if row["Target"] == target]
+        assert len({row["Source family"] for row in routes}) >= 2, target
+    construction = tables(content["Construction seeds"])
+    assert {"locs", "age and face diversity", "hair texture"} <= {
+        row["Topic"] for row in construction
+    }
+    for row in impressions + construction:
+        assert {"Source family", "Source", "Supported seed", "Authored coordination", "Applies when", "Counterexample / limit"} <= row.keys()
+        assert all(row.values())
+        assert re.search(r"https?://", row["Source"]), row
+
+
+def test_all_appearance_local_links_resolve():
+    for path in SKILL.rglob("*.md"):
+        for target in re.findall(r"\]\(([^)]+\.md)(?:#[^)]*)?\)", path.read_text()):
+            if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target) or target.startswith("//"):
+                continue
+            assert (path.parent / target).is_file(), (path, target)

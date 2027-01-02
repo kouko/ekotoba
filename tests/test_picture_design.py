@@ -8,7 +8,7 @@ import json
 import re
 
 import pytest
-from test_character_design import MARKS, RESULTS, named_paths, sections, tables
+from test_character_design import named_paths, sections, tables
 from test_character_design import SKILL as CHARACTER_DESIGN
 
 SKILL = CHARACTER_DESIGN.parent / "picture-design"
@@ -18,6 +18,8 @@ DEFINITIONS = SKILL / "references" / "fields.md"
 METHODS = ["association.md", "story-and-feeling.md", "composition.md", "light-and-colour.md"]
 SOURCE = re.compile(r"\b(?:fukurou|sideranch|date1|date2|hikari|gurney|rikuno) p\.\d+|https?://[^\s)>]+|\[own suggestion\]")
 RESULT = "詞彙庫的詞：標籤（結果）"
+MARKS = {"你決定的", "AI 補的", "還沒決定"}
+RESULTS = {"已確認", "只是相近", "找不到", "未確認"}
 
 
 def read(path):
